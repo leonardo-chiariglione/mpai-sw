@@ -35,7 +35,9 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
     private const double ArrivedWithin = 15, Standing = 0.2, TooNear = 50;
     private RoadMap? map;
     private string? destination;
-    private bool propose, executeFirst;
+    private bool propose, executeFirst, chooseAtProposal;
+    private string? preferred, note;                           // the criterion asked for with the place; what the passenger is told that the map cannot judge
+    private Dictionary<string, List<string>> criteriaOf = [];   // Route ID -> the criteria it is the best Route for
     private string? selected;
     private List<(string Id, IReadOnlyList<RoadSegment> Segments)> candidates = [];
     private IReadOnlyList<RoadSegment>? route;                 // the Route driven
@@ -47,7 +49,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
     // THE DOMAIN KNOWLEDGE OF THE CAV (MMC-DKN, 2026-11-27): what the dialogue of the passenger is told of the CAV's domain - the places of its Offline Map, each with the
     // Way Point it is (its Reference), and what the passenger may ask. Given when the Offline Map comes; Domain Knowledge Retrieval in HCI finds in it what fits what was said.
     public const string KnowledgeType = "MMC-DKN-V2.5";
-    public const string AgreeItem = "Agree";
+    public const string AgreeItem = "Agree", CriterionReference = "HCIMessage.RouteCriterion:";
     public static JsonObject Knowledge(RoadMap map)
     {
         var items = new JsonArray();
@@ -58,7 +60,14 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
                 ["Text"] = $"{w.Name} is a place on the map of the car: the car can take the passenger there."
             });
         items.Add(new JsonObject { ["ItemID"] = "Places", ["Text"] = $"The places the car can take the passenger to: {string.Join(", ", map.WayPoints.Where(w => w.Name is { Length: > 0 }).Select(w => w.Name))}." });
-        items.Add(new JsonObject { ["ItemID"] = "Routes", ["Text"] = "Asked for a place, the car proposes the Routes to it with the time each takes, and moves only when the passenger agrees." });
+        // WHAT A ROUTE MAY BE CHOSEN BY (2026-12-18): the criteria the map has the data to judge, and those it has not; the words that name a criterion are the ontology's (HCIMessage.RouteCriterion:<Name>)
+        var judged = RouteCriteria.All.Where(c => RouteCriteria.Knows(map, c)).ToList(); var notJudged = RouteCriteria.All.Where(c => !RouteCriteria.Knows(map, c)).ToList();
+        items.Add(new JsonObject
+        {
+            ["ItemID"] = "Routes",
+            ["Text"] = "Asked for a place, the car proposes the Routes to it with the time each takes, and moves only when the passenger agrees. A Route can be asked for as: " + string.Join(", ", judged.Select(RouteCriteria.Said))
+                + (notJudged.Count > 0 ? ". The map has no data to tell which Route is: " + string.Join(", ", notJudged.Select(RouteCriteria.Said)) : "") + "."
+        });
         items.Add(new JsonObject { ["ItemID"] = "Commands", ["Text"] = "On the way the passenger may ask the car to stop, to wait (suspend) and to go on (resume), or to go to another place." });
         // A PLAIN YES (N-70, night 2026-12-05): after the Routes were proposed the passenger agrees with "Yes." or "Yes, go." - words no item of the Domain Type knowledge named, so
         // the CAV never set off (CaoTests.Step5TheOtherCases, "changed while driving"). Always in the knowledge (so never news); acted on only while Routes proposed are not driven.
@@ -84,22 +93,31 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         for (var i = 0; i < candidates.Count; i++)
         {
             var (id, segments) = candidates[i];
-            items.Add(RouteItem(id, i, Named(destination!), segments.Sum(s => map!.Length(s)), map!.TimeOf(segments)));
+            items.Add(RouteItem(id, i, Named(destination!), segments.Sum(s => map!.Length(s)), map!.TravelTime(segments), criteriaOf.GetValueOrDefault(id)));
         }
+        if (note is not null) items.Add(new JsonObject { ["ItemID"] = "RouteNote", ["Source"] = AmsTypes.Hci, ["Text"] = note });
         if (status is not null && destination is not null) items.Add(StateItem(status, Named(destination), routeId));
         return k;
     }
 
     // A Route proposed, as an item of the Domain Knowledge: its Name and Synonyms are what the passenger says to choose it - and, 2026-11-28, to ask about it ("how long",
     // "how far"): without them a question about the Route found nothing in it.
-    public static JsonObject RouteItem(string id, int index, string place, double metres, double seconds) => new()
+    public static JsonObject RouteItem(string id, int index, string place, double metres, double seconds, IReadOnlyList<string>? criteria = null)
     {
-        ["ItemID"] = id, ["Name"] = index == 0 ? "the first route" : "the second route",
-        ["Synonyms"] = index == 0 ? new JsonArray("the first one", "the fastest", "the quickest", "the shorter", "the shortest", "how long", "how far", "how much time")
-                                  : new JsonArray("the second one", "the other one", "the other route", "the alternative", "the longer"),
-        ["Reference"] = id, ["Source"] = AmsTypes.Hci,
-        ["Text"] = $"Route {id}, proposed to the {place}{(index == 0 ? ", the quickest" : ", another way")}: {metres:0} m, about {seconds:0} s."
-    };
+        // its Name and Synonyms are the ordinal ("the first one"); what the passenger may ask a Route to be - the quickest, the shortest, ... - is named by the ontology, not here
+        string[] ordinals = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
+        var ordinal = ordinals[Math.Min(index, ordinals.Length - 1)];
+        var synonyms = new List<string> { $"the {ordinal} one" };
+        if (index == 0) synonyms.AddRange(["how long", "how far", "how much time"]);
+        if (index == 1) synonyms.AddRange(["the other one", "the other route", "the alternative", "the longer"]);
+        var kind = criteria is { Count: > 0 } ? ", " + string.Join(" and ", criteria.Select(RouteCriteria.Said)) : criteria is null ? (index == 0 ? ", the quickest" : ", another way") : ", another way";
+        return new JsonObject
+        {
+            ["ItemID"] = id, ["Name"] = $"the {ordinal} route", ["Synonyms"] = new JsonArray(synonyms.Select(x => (JsonNode)x).ToArray()),
+            ["Reference"] = id, ["Source"] = AmsTypes.Hci,
+            ["Text"] = $"Route {id}, proposed to the {place}{kind}: {metres:0} m, about {seconds:0} s."
+        };
+    }
 
     // The state of the Route driven, as an item of the Domain Knowledge: named by what the passenger says to ask about the trip (2026-11-28; before, it had no Name).
     public static JsonObject StateItem(string status, string place, string? routeId) => new()
@@ -155,11 +173,29 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
                     // words of a request were said with it. A place already proposed is not proposed again.
                     var alone = place is not null && status != "Executing" && !named.Any(r => r.StartsWith("HCIMessage.", StringComparison.Ordinal))
                                 && (place != destination || candidates.Count == 0);
-                    if ((named.Contains("HCIMessage.RequestedRoutes") || alone) && place is not null)
+                    // WHAT THE ROUTE IS TO BE CHOSEN BY, named by the ontology (HCIMessage.RouteCriterion:<Name>): with the place of the Routes already proposed it chooses the Route that is best by it, and
+                    // that Route is driven, nothing is proposed again; with a new place the Routes are proposed and that one is driven at once; alone, it selects the Route. A criterion the map cannot
+                    // judge is not guessed: the passenger is told so (note), and the Routes proposed stand.
+                    var criterion = named.FirstOrDefault(r => r.StartsWith(CriterionReference, StringComparison.Ordinal))?[CriterionReference.Length..];
+                    var judges = criterion is not null && RouteCriteria.Knows(map!, criterion);
+                    var repeats = place is not null && place == destination && candidates.Count > 0 && status != "Executing" && (criterion is not null || chosenRoute is not null);
+                    if (repeats)
+                    {
+                        var pick = judges ? ForCriterion(criterion!) : null;
+                        selected = chosenRoute ?? pick ?? (criterion is null ? candidates[0].Id : null);
+                        if (selected is not null) command = "Execute";
+                        else { note = Unjudged(criterion!); await Give(ports, Now()); }
+                    }
+                    else if ((named.Contains("HCIMessage.RequestedRoutes") || alone || criterion is not null && place is not null) && place is not null)
                     {
                         destination = place; propose = true; candidates = [];
-                        executeFirst = false;
+                        executeFirst = false; (preferred, chooseAtProposal) = (criterion, criterion is not null);
                         selected = null;                         // a Route chosen among the earlier proposals is not one of the new ones
+                    }
+                    else if (criterion is not null && place is null && candidates.Count > 0 && status != "Executing")
+                    {
+                        if (judges && ForCriterion(criterion) is { } by) { selected = by; note = null; }
+                        else { note = Unjudged(criterion); await Give(ports, Now()); }
                     }
                     if (named.Contains("HCIMessage.SelectedRouteID") && chosenRoute is not null) selected = chosenRoute;
                     if (named.FirstOrDefault(r => r.StartsWith("HCIMessage.RouteCommand:", StringComparison.Ordinal)) is { } said)
@@ -208,10 +244,16 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
             {
                 propose = false;
                 candidates = Candidates(here, destination);
+                note = preferred is not null && !RouteCriteria.Knows(map!, preferred) ? Unjudged(preferred) : null;
                 if (candidates.Count == 0) context.Report($"no Route from {here.To} to {destination}");
                 await Tell(ports, ms, new JsonObject { ["RouteList"] = new JsonArray(candidates.Select(c => (JsonNode)RouteObject(c.Id, c.Segments, ms, true)).ToArray()) });
                 await Give(ports, Now());
-                if (executeFirst && candidates.Count > 0) { executeFirst = false; command = "Execute"; selected = candidates[0].Id; }
+                if (chooseAtProposal && candidates.Count > 0)
+                {
+                    chooseAtProposal = false;
+                    if (preferred is not null && ForCriterion(preferred) is { } pick) { command = "Execute"; selected = pick; }
+                }
+                else if (executeFirst && candidates.Count > 0) { executeFirst = false; command = "Execute"; selected = candidates[0].Id; }
             }
 
             if (command is not null)
@@ -262,21 +304,40 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         }
     }
 
+    // The Route proposed that is the best by the criterion, if there is one.
+    private string? ForCriterion(string criterion) => candidates.Select(c => c.Id).FirstOrDefault(id => criteriaOf.TryGetValue(id, out var by) && by.Contains(criterion));
+
+    private static string Unjudged(string criterion) => $"The map has no data on {RouteCriteria.Noun(criterion)}, so the car cannot tell which Route is {RouteCriteria.Said(criterion)}; the Routes proposed stand.";
+
     // The Routes to the Destination: the one of least time, and the best of those that
     // leave out one of its segments beyond the one the CAV is on.
     private List<(string, IReadOnlyList<RoadSegment>)> Candidates(RoadSegment here, string to)
     {
+        criteriaOf = [];
         if (map!.WayPoints.All(w => w.Id != to)) return [];                  // a place the map does not have
-        var fastest = here.To == to ? [] : map.FastestRoute(here.To, to);
-        if (fastest is null) return [];
-        var list = new List<(string, IReadOnlyList<RoadSegment>)> { ($"RTE{++count:D4}", [here, .. fastest]) };
-        IReadOnlyList<RoadSegment>? best = null;
-        foreach (var leftOut in fastest)
+        if (here.To != to && map.FastestRoute(here.To, to) is null) return [];
+        // THE ROUTES BY CRITERION (2026-12-18): the best Route by each criterion the map can judge - the quickest (with its traffic lights), the shortest, the one with fewest lights, fewest turns, past
+        // most buildings - the same Route counted once, and one more way where there is one
+        var pool = new List<IReadOnlyList<RoadSegment>>();
+        foreach (var criterion in RouteCriteria.All)
+            if (RouteCriteria.Best(map, here.To, to, criterion, here) is { } best && !pool.Any(p => p.SequenceEqual(best))) pool.Add(best);
+        var quickest = pool.FirstOrDefault() ?? [];
+        IReadOnlyList<RoadSegment>? other = null;
+        foreach (var leftOut in quickest)
         {
-            var without = new RoadMap(map!.Id, map.OriginLat, map.OriginLon, map.WayPoints, map.Segments.Where(s => s != leftOut).ToList());
-            if (without.FastestRoute(here.To, to) is { } other && (best is null || map.TimeOf(other) < map.TimeOf(best))) best = other;
+            var without = new RoadMap(map.Id, map.OriginLat, map.OriginLon, map.WayPoints, map.Segments.Where(s => s != leftOut).ToList());
+            if (without.FastestRoute(here.To, to) is { } alt && !pool.Any(p => p.SequenceEqual(alt)) && (other is null || map.TravelTime(alt) < map.TravelTime(other))) other = alt;
         }
-        if (best is not null) list.Add(($"RTE{++count:D4}", [here, .. best]));
+        if (other is not null) pool.Add(other);
+        var list = new List<(string, IReadOnlyList<RoadSegment>)>();
+        foreach (var rest in pool) { var id = $"RTE{++count:D4}"; list.Add((id, [here, .. rest])); criteriaOf[id] = []; }
+        // each Route is the best for the criteria whose best value it has
+        foreach (var criterion in RouteCriteria.All.Where(c => RouteCriteria.Knows(map, c)))
+        {
+            var values = list.Select(l => (l.Item1, V: RouteCriteria.Measure(map, l.Item2.Skip(1).ToList(), criterion))).ToList();
+            var target = RouteCriteria.MoreIsBetter(criterion) ? values.Max(v => v.V) : values.Min(v => v.V);
+            foreach (var v in values.Where(v => Math.Abs(v.V - target) < 1e-6)) criteriaOf[v.Item1].Add(criterion);
+        }
         return list;
     }
 

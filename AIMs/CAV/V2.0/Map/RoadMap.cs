@@ -9,7 +9,9 @@ namespace Mpai.Cav.Map;
 // geodetic coordinates the map states. Made from a seed, as the drives are.
 // A way point; some are places with a name, which the passenger may ask for (M3243).
 public sealed record WayPoint(string Id, double East, double North, string? Name = null, IReadOnlyList<string>? Aliases = null);      // Aliases: other names the passenger may say for the place (the Geometry Service gives them)
-public sealed record RoadSegment(string Id, string From, string To, double SpeedLimit, int Lanes);
+// Features: what the map knows of the road beyond its length and limit - "Lights" (the traffic lights met at its end), "Buildings" (the buildings along it), "Green" (the greenery along it) -
+// each only where the map has the data; without a key the map does not know, which is not the same as none (2026-12-18, the Routes by criterion: RouteCriteria).
+public sealed record RoadSegment(string Id, string From, string To, double SpeedLimit, int Lanes, IReadOnlyDictionary<string, double>? Features = null);
 
 public sealed class RoadMap
 {
@@ -98,6 +100,16 @@ public sealed class RoadMap
 
     public double TimeOf(IEnumerable<RoadSegment> route) => route.Sum(s => Length(s) / s.SpeedLimit);
 
+    // THE TIME A ROUTE TAKES with what the map knows of the road: its length at the limit and, for each traffic light at the end of a segment, the wait a car meets there on average. This is what
+    // "the quickest" means; TimeOf is the time at the limit alone.
+    public const double LightWait = 8;
+    public double TravelTime(IEnumerable<RoadSegment> route) => route.Sum(s => Length(s) / s.SpeedLimit + LightWait * Feature(s, "Lights"));
+
+    public static double Feature(RoadSegment s, string name) => s.Features is { } f && f.TryGetValue(name, out var v) ? v : 0;
+
+    // Whether the map has this data for its roads (some road states it, even as none).
+    public bool Knows(string feature) => Segments.Any(s => s.Features?.ContainsKey(feature) == true);
+
     // Geodetic coordinates of a point of the map's frame.
     public (double Lat, double Lon) Geodetic(double east, double north)
     {
@@ -124,13 +136,20 @@ public sealed class RoadMap
             {
                 ["type"] = "Feature",
                 ["geometry"] = new JsonObject { ["type"] = "LineString", ["coordinates"] = new JsonArray(Position(points[s.From]), Position(points[s.To])) },
-                ["properties"] = new JsonObject { ["SegmentID"] = s.Id, ["From"] = s.From, ["To"] = s.To, ["SpeedLimit"] = s.SpeedLimit, ["Lanes"] = s.Lanes, ["LaneWidth"] = LaneWidth }
+                ["properties"] = SegmentProperties(s)
             });
         return new JsonObject
         {
             ["type"] = "FeatureCollection", ["MapID"] = Id, ["Origin"] = new JsonObject { ["Lat"] = OriginLat, ["Lon"] = OriginLon },
             ["features"] = features
         };
+    }
+
+    private JsonObject SegmentProperties(RoadSegment s)
+    {
+        var p = new JsonObject { ["SegmentID"] = s.Id, ["From"] = s.From, ["To"] = s.To, ["SpeedLimit"] = s.SpeedLimit, ["Lanes"] = s.Lanes, ["LaneWidth"] = LaneWidth };
+        if (s.Features is { Count: > 0 } f) p["Features"] = new JsonObject(f.Select(x => new KeyValuePair<string, JsonNode?>(x.Key, x.Value)));
+        return p;
     }
 
     public static RoadMap FromGeoJson(JsonNode map)
@@ -149,7 +168,8 @@ public sealed class RoadMap
         var segments = features.Where(f => (string)f!["geometry"]!["type"]! == "LineString").Select(f =>
         {
             var p = f!["properties"]!;
-            return new RoadSegment((string)p["SegmentID"]!, (string)p["From"]!, (string)p["To"]!, (double)p["SpeedLimit"]!, (int)p["Lanes"]!);
+            var features = (p["Features"] as JsonObject)?.ToDictionary(x => x.Key, x => (double)x.Value!);
+            return new RoadSegment((string)p["SegmentID"]!, (string)p["From"]!, (string)p["To"]!, (double)p["SpeedLimit"]!, (int)p["Lanes"]!, features);
         }).ToList();
         return new RoadMap((string)map["MapID"]!, lat0, lon0, wayPoints, segments);
     }

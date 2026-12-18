@@ -97,6 +97,75 @@ public class AmsAgreementTests
         Assert.Equal(new[] { "RTE0003" }, Driven(p));
     }
 
+    // THE ROUTES BY CRITERION (2026-12-18, the user: "take me to the Theatre by the quickest route" only ever proposed Routes; and "shortest" is not "quickest" where a Route has more traffic lights).
+    // From A the harbour is reached straight on by B (200 m, a light at the end of each of its two segments) or round by C (283 m, no light, three buildings along it).
+    private static RoadMap Fork()
+    {
+        double v = Math.Round(50 / 3.6, 3);
+        WayPoint[] points = [new("S", -100, 0), new("A", 0, 0), new("B", 100, 0), new("C", 100, -100), new("D", 200, 0, "Harbour")];
+        RoadSegment Seg(string a, string b, double lights, double buildings) => new($"S{a}{b}", a, b, v, 1, new Dictionary<string, double> { ["Lights"] = lights, ["Buildings"] = buildings });
+        return new RoadMap("FORK", 45.0703, 7.6869, points, [Seg("S", "A", 0, 0), Seg("A", "B", 1, 0), Seg("B", "D", 1, 0), Seg("A", "C", 0, 2), Seg("C", "D", 0, 1)]);
+    }
+
+    private static async Task<DrivePorts> RunFork(params string[] says)
+    {
+        var map = Fork();
+        var sim = new Simulation(map, map.FastestRoute("S", "A")!, [], seed: 7);
+        var feds = await StandingFeds(sim, 30);
+        var inputs = new List<(TimeSpan, string, int, string)> { (TimeSpan.Zero, AmsTypes.Map, 1, map.ToOfflineMapObject(0)) };
+        inputs.AddRange(feds.Select(f => (f.At + TimeSpan.FromTicks(2), f.DataType, f.PortNumber, f.Json)));
+        var knowledge = DkrAimProcessor.Merge(DomainType, RouteSelectionPlanning.Knowledge(map));
+        for (var i = 0; i < says.Length; i++) inputs.Add((feds[2 + 6 * i].At + TimeSpan.FromTicks(3), RouteSelectionPlanning.KnowledgeType, 1, DkrAimProcessor.Retrieve(knowledge, says[i]).ToJsonString()));
+        var ports = new DrivePorts(inputs);
+        await new RouteSelectionPlanning(AmsProvider.Rsp).RunAsync(ports, AimContext.None);
+        return ports;
+    }
+
+    // The Route driven, by the way points it goes through.
+    private static string Way(DrivePorts p) => string.Join(" ", p.Written.Where(w => w.DataType == AmsTypes.Route).Select(w => string.Join(">", JsonNode.Parse(w.Json)!["RouteSegments"]!.AsArray().Select(r => (string)r!["WayPoint2ID"]!))));
+
+    [Theory]
+    [InlineData("Take me to the Harbour by the quickest route.", "A>C>D")]        // the lights make the straight one slower
+    [InlineData("Take me to the Harbour by the shortest route.", "A>B>D")]
+    [InlineData("Take me to the Harbour with the fewest traffic lights.", "A>C>D")]
+    [InlineData("Take me to the Harbour past the most buildings.", "A>C>D")]
+    public async Task APlaceAskedForByACriterionIsProposedAndDrivenByIt(string said, string way)
+    {
+        var p = await RunFork(said);
+        Assert.Single(Proposed(p));
+        Assert.Equal(way, Way(p));
+    }
+
+    [Fact]
+    public async Task ACriterionTheMapHasNoDataForIsNotGuessed()
+    {
+        var p = await RunFork("Take me to the Harbour by the route with more green.");
+        Assert.Single(Proposed(p));
+        Assert.Empty(Driven(p));
+        Assert.Contains(p.Written.Where(w => w.DataType == RouteSelectionPlanning.KnowledgeType), w => w.Json.Contains("no data on greenery"));
+    }
+
+    [Fact]
+    public async Task TheSamePlaceSaidAgainByACriterionChoosesItAndProposesNothingAgain()
+    {
+        var p = await RunFork("Take me to the Harbour.", "Take me to the Harbour by the shortest route.");
+        Assert.Single(Proposed(p));
+        Assert.Single(Driven(p));
+        Assert.Equal("RTE0002", Driven(p)[0]);
+    }
+
+    [Fact]
+    public void AMapStatesWhatItKnowsOfItsRoads()
+    {
+        var map = Fork();
+        Assert.True(RouteCriteria.Knows(map, "Lights"));
+        Assert.True(RouteCriteria.Knows(map, "Buildings"));
+        Assert.False(RouteCriteria.Knows(map, "Green"));
+        var back = RoadMap.FromOfflineMapObject(JsonNode.Parse(map.ToOfflineMapObject(0))!);
+        Assert.Equal(1, RoadMap.Feature(back.Segments.First(x => x.Id == "SAB"), "Lights"));
+        Assert.False(RouteCriteria.Knows(back, "Green"));
+    }
+
     [Fact]
     public void TheNamesOfTheNewsAreFound()
     {

@@ -50,16 +50,118 @@
     "the second one",
     "the third one",
     "that one",
-    "take the shorter",
-    "the fastest",
-    "the quickest",
-    "the most comfortable",
     "I'll take",
     "I prefer",
     "the other one"
    ],
    "Reference": "HCIMessage.SelectedRouteID",
    "Text": "When the CAV has proposed more than one Route, the passenger selects one of them, e.g. the shorter, the faster or the more comfortable.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "criterion-Time",
+   "Name": "by the quickest route",
+   "Synonyms": [
+    "the quickest route",
+    "the fastest route",
+    "by the fastest route",
+    "the quickest way",
+    "the fastest way",
+    "the quickest",
+    "the fastest",
+    "least time",
+    "in the least time",
+    "as fast as possible"
+   ],
+   "Reference": "HCIMessage.RouteCriterion:Time",
+   "Text": "A Route chosen by time: the one that takes the least time, counting the traffic lights met on the way.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "criterion-Distance",
+   "Name": "by the shortest route",
+   "Synonyms": [
+    "the shortest route",
+    "by the shortest way",
+    "the shortest way",
+    "the shortest",
+    "the shorter",
+    "the shorter route",
+    "least distance"
+   ],
+   "Reference": "HCIMessage.RouteCriterion:Distance",
+   "Text": "A Route chosen by distance: the one that is the shortest.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "criterion-Lights",
+   "Name": "with the fewest traffic lights",
+   "Synonyms": [
+    "fewest traffic lights",
+    "fewer traffic lights",
+    "the fewest lights",
+    "fewer lights",
+    "least traffic lights",
+    "avoiding traffic lights",
+    "without traffic lights",
+    "the route with fewer traffic lights"
+   ],
+   "Reference": "HCIMessage.RouteCriterion:Lights",
+   "Text": "A Route chosen by the traffic lights on it: the one that meets the fewest.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "criterion-Turns",
+   "Name": "with the fewest turns",
+   "Synonyms": [
+    "fewest turns",
+    "fewer turns",
+    "the fewest corners",
+    "fewer corners",
+    "the simplest route",
+    "the easiest route",
+    "the straightest route"
+   ],
+   "Reference": "HCIMessage.RouteCriterion:Turns",
+   "Text": "A Route chosen by its turns: the one that turns the fewest times.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "criterion-Buildings",
+   "Name": "past the most buildings",
+   "Synonyms": [
+    "more buildings",
+    "the most buildings",
+    "with more buildings",
+    "past more buildings",
+    "the route with more buildings",
+    "the built-up route",
+    "more houses",
+    "the route with more houses"
+   ],
+   "Reference": "HCIMessage.RouteCriterion:Buildings",
+   "Text": "A Route chosen by the buildings along it: the one that passes the most.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "criterion-Green",
+   "Name": "through the most green",
+   "Synonyms": [
+    "more green",
+    "the most green",
+    "with more green",
+    "through more green",
+    "the route with more green",
+    "more trees",
+    "the greener route",
+    "the greenest route",
+    "more parks",
+    "through the parks",
+    "the scenic route",
+    "the pleasant route"
+   ],
+   "Reference": "HCIMessage.RouteCriterion:Green",
+   "Text": "A Route chosen by the greenery along it: the one that passes the most. It needs the map to know where the green is.",
    "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
   },
   {

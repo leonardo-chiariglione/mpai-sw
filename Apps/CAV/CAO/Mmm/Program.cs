@@ -995,14 +995,29 @@ static class CityMap
             if (points.OrderBy(p => Math.Sqrt(Math.Pow(p.X - e.X, 2) + Math.Pow(p.Y - e.Y, 2))).First() is var near && Math.Sqrt(Math.Pow(near.X - e.X, 2) + Math.Pow(near.Y - e.Y, 2)) <= 15
                 && !Names.ContainsKey(near) && !places.Any(q => string.Equals(q.Name, e.Name, StringComparison.OrdinalIgnoreCase))) entered[near] = e.Name;
         var wayPoints = points.Select(p => new WayPoint(Id(p), p.X, p.Y, Names.GetValueOrDefault(p)?.Name ?? entered.GetValueOrDefault(p), Names.GetValueOrDefault(p)?.Aliases)).ToList();
+        // WHAT THE MAP KNOWS OF EACH ROAD BEYOND LENGTH AND LIMIT (2026-12-18, the Routes by criterion): the traffic lights at its end (the junctions of the world's signals) and the buildings along it
+        // (those of the world within 30 m of it). Of greenery the world has no data: the map states none, and the CAV says so when asked for the Route with more green.
+        var lit = (env["signals"] as JsonArray ?? []).OfType<JsonObject>().Select(g => (X: (double)g["junction"]![0]!, Y: (double)g["junction"]![1]!)).Distinct().ToList();
+        var built = (world["buildings"] as JsonArray ?? []).OfType<JsonObject>().Select(b => (X: (double)b["x"]!, Y: (double)b["y"]!)).ToList();
+        double Near((double X, double Y) q, (double X, double Y) a, (double X, double Y) b)
+        {
+            var (dx, dy) = (b.X - a.X, b.Y - a.Y); var l2 = dx * dx + dy * dy;
+            var t = l2 <= 0 ? 0 : Math.Clamp(((q.X - a.X) * dx + (q.Y - a.Y) * dy) / l2, 0, 1);
+            return Math.Sqrt(Math.Pow(q.X - (a.X + t * dx), 2) + Math.Pow(q.Y - (a.Y + t * dy), 2));
+        }
+        Dictionary<string, double> Features((double X, double Y) from, (double X, double Y) to) => new()
+        {
+            ["Lights"] = lit.Any(g => Math.Abs(g.X - to.X) < 1 && Math.Abs(g.Y - to.Y) < 1) ? 1 : 0,
+            ["Buildings"] = built.Count(b => Near(b, from, to) <= 30)
+        };
         var segments = new List<RoadSegment>();
         foreach (var s in streets)
         {
             var along = points.Where(p => On(p, s)).OrderBy(p => Math.Abs(s[0].X - s[1].X) < 1e-6 ? p.Y : p.X).ToList();
             foreach (var (a, b) in along.Zip(along.Skip(1)))
             {
-                segments.Add(new RoadSegment($"S{Id(a)}-{Id(b)}", Id(a), Id(b), Math.Round(50 / 3.6, 3), 1));
-                segments.Add(new RoadSegment($"S{Id(b)}-{Id(a)}", Id(b), Id(a), Math.Round(50 / 3.6, 3), 1));
+                segments.Add(new RoadSegment($"S{Id(a)}-{Id(b)}", Id(a), Id(b), Math.Round(50 / 3.6, 3), 1, Features(a, b)));
+                segments.Add(new RoadSegment($"S{Id(b)}-{Id(a)}", Id(b), Id(a), Math.Round(50 / 3.6, 3), 1, Features(b, a)));
             }
         }
         return new RoadMap("City-and-ProvingGround", 45.0703, 7.6869, wayPoints, segments);
