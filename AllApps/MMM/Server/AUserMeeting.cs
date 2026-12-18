@@ -41,7 +41,7 @@ public sealed partial class AUserAgent
     private JsonObject? MeetingState()
     {
         var inside = MeetingRoomOf();
-        if (inside is null && DomainState() is not null) return null;      // in a home the State is the home's
+        if (inside is null && Where() is { } now && HomeOf(now) is not null) return null;      // in a home the State is the home's
         var outside = inside is null ? SeatOfTheAUser() : null;
         if ((inside ?? outside?.Room) is not { } room || (string?)room["id"] is not { } roomId || room["door"] is not JsonObject door || (string?)door["id"] is not { } doorId || (string?)door["from"] is not { } corridor) return null;
         var me_ = User.Split('-')[0];
