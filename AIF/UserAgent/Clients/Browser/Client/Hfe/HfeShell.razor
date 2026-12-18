@@ -48,6 +48,7 @@
         }
       }
       <p class="note">@disclaimer</p>
+      @if (!string.IsNullOrEmpty(CurrentSet?.Ack)) { <p class="note">@CurrentSet!.Ack</p> }
     </div>
 
     <div class="own">

@@ -13,6 +13,17 @@ static class HealthRepository
     // ("cxr", "Chest X-ray", false) here (the data set below is ready).
     private static readonly (string Id, string Name, bool InStore)[] Aims = [("fall", "Fall detection", false)];
 
+    // THE FALL DATA SETS OFFERED (2026-12-18, after the licences were looked up): Erciyes (UCI, CC BY 4.0) and UMAFall (CC BY-NC 4.0, so a non-commercial demonstration only), each with the
+    // acknowledgement it asks for, shown on the page. UP-Fall is NOT offered: its project page states no licence or terms of redistribution, only a request to cite; add
+    // ("upfall", "UP-Fall", "upfall-windows.csv", "...") here once its terms are settled.
+    private static readonly (string Id, string Name, string File, string Ack)[] FallSets =
+    [
+        ("erciyes", "Erciyes", "erciyes-windows.csv",
+            "Erciyes: Özdemir, A. T., and Barshan, B., Simulated Falls and Daily Living Activities Data Set, UCI Machine Learning Repository, doi:10.24432/C52028, licence CC BY 4.0. Features computed from it by MPAI."),
+        ("umafall", "UMAFall", "umafall-windows.csv",
+            "UMAFall: Casilari, E., Santoyo-Ramón, J. A., and Cano-García, J. M., UMAFall: A Multisensor Dataset for the Research on Automatic Fall Detection, Universidad de Málaga, doi:10.6084/m9.figshare.4214283, licence CC BY-NC 4.0 (non-commercial use). Features computed from it by MPAI.")
+    ];
+
     public static JsonObject Listing(string root)
     {
         lock (Hold) return known ??= Build(root);
@@ -53,8 +64,8 @@ static class HealthRepository
         {
             var sets = new JsonArray();
             if (id == "fall")
-                foreach (var (setId, setName, file) in new[] { ("upfall", "UP-Fall", "upfall-windows.csv"), ("umafall", "UMAFall", "umafall-windows.csv"), ("erciyes", "Erciyes", "erciyes-windows.csv") })
-                    sets.Add((JsonNode)Set(setId, setName, Count(Path.Combine(root, "Test", "Data", "Fall", file), 0, 1)));
+                foreach (var (setId, setName, file, ack) in FallSets)
+                    sets.Add((JsonNode)Set(setId, setName, Count(Path.Combine(root, "Test", "Data", "Fall", file), 0, 1), ack));
             else
                 sets.Add((JsonNode)Set("nih", "NIH ChestX-ray14", Count(Path.Combine(root, "Test", "Data", "ChestXray", "features", "cxr-all-index.csv"), 1, 1)));
             aims.Add((JsonNode)new JsonObject { ["id"] = id, ["name"] = name, ["inStore"] = inStore, ["datasets"] = sets });
@@ -62,11 +73,11 @@ static class HealthRepository
         return new JsonObject { ["aims"] = aims };
     }
 
-    private static JsonObject Set(string id, string name, SortedDictionary<int, int> endUsers)
+    private static JsonObject Set(string id, string name, SortedDictionary<int, int> endUsers, string ack = "")
     {
         var list = new JsonArray();
         foreach (var (user, n) in endUsers) list.Add((JsonNode)new JsonObject { ["id"] = user.ToString(), ["records"] = n });
-        return new JsonObject { ["id"] = id, ["name"] = name, ["endUsers"] = list };
+        return new JsonObject { ["id"] = id, ["name"] = name, ["endUsers"] = list, ["acknowledgement"] = ack };
     }
 
     // the number of records of each End User: the End User is column 'column' of a comma-separated file with a header line
