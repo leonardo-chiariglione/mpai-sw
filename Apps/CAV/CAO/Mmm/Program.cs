@@ -117,6 +117,38 @@ if (await AskPlaces() is { } geometryPlaces)
     Console.WriteLine($"The Geometry Service named {geometryPlaces.Count} places: {string.Join(", ", geometryPlaces.Select(p => p.Name))}.");
 }
 else Console.WriteLine("No Geometry Service answered: the places are those of world.json.");
+// THE VEHICLE STAYS WHERE IT WAS (2026-12-18, the user: "I restarted MMM self-drive and the CAV disappears"): the world is persistent, and so is the Vehicle Item of a personal CAV. Where it
+// is already in the world - the program ended when the drive was over, or was started again - the program takes it up where it stands (the nearest point of the map, within 60 m), and does not
+// place it again in front of the Apartment.
+var kept = false;
+if (personal && !asTaxi && !waiting && !parked && test is null && await ExistingVehicle() is { } stood
+    && map.WayPoints.OrderBy(w => Math.Pow(w.East - stood.X, 2) + Math.Pow(w.North - stood.Y, 2)).First() is var near
+    && Math.Sqrt(Math.Pow(near.East - stood.X, 2) + Math.Pow(near.North - stood.Y, 2)) <= 60)
+{
+    var target = near.Id == Place(to) ? Place("Apartment") : Place(to);
+    if (map.FastestRoute(near.Id, target) is { } fromHere)
+    {
+        (route, kept) = (fromHere, true);
+        from = near.Name ?? near.Id;
+        sim = new Simulation(map, route, [], seed: 7);
+        sim.Mechanical(seed: 9);
+        Console.WriteLine($"{vehicle} is already in the world, at {from}: the CAV takes it up there, {route.Count} road segments to go.");
+    }
+}
+async Task<(double X, double Y, double Yaw)?> ExistingVehicle()
+{
+    foreach (var l in new[] { square, ProvingGround.ID })
+    {
+        var o = origins[l];
+        var r = await process.PerformAsync("MM-Capture", Uc2.C(at: l, with: new JsonObject
+        {
+            ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-start", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.2), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0)
+        }));
+        var me = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == vehicle);
+        if (me?["X"] is { } x && me["Y"] is { } y) return ((double)x + o.X, (double)y + o.Y, (double?)me["Yaw"] ?? 0);
+    }
+    return null;
+}
 async Task<IReadOnlyList<Geometry.Place>?> AskPlaces()
 {
     var known = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
@@ -240,6 +272,7 @@ else if (parked)
     if (moved.Http != 200) { Console.WriteLine($"MM-Move of {vehicle} from its bay: {moved.Http} {moved.Response.PaStatus?.Detail}"); return 1; }
     Console.WriteLine($"{cav} drove {vehicle} from its bay to the start of the test.");
 }
+else if (kept) Console.WriteLine($"{cav} keeps {vehicle} where it stands.");
 else
 {
     var added = await process.PerformAsync("MM-Add", Uc2.C(vehicle, at: loc, with: [model, Attitude(Pose(sim))]));
