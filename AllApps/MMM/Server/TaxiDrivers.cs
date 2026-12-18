@@ -31,8 +31,8 @@ public sealed class TaxiDrivers(MInstance m, string repo, string mmmUrl, string 
             var log = Path.Combine(Path.GetTempPath(), "MMM", $"taxi-driver-{DateTime.Now:yyyyMMdd-HHmmss}.log");
             Directory.CreateDirectory(Path.GetDirectoryName(log)!);
             var info = new ProcessStartInfo("dotnet") { WorkingDirectory = repo, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
-            foreach (var a in new[] { "run", "--no-build", "--project", project, "--", "--mmm", mmmUrl, "--who", Driver, "--first", "Taxi", "--last", "Driver", "--org", "Taxi operator",
-                                      "--email", "taxi-driver@example.invalid", "--credential", Credential(), "--taxi", "--listen" })
+            foreach (var a in CavLaunch.Args(repo, project, new[] { "--mmm", mmmUrl, "--who", Driver, "--first", "Taxi", "--last", "Driver", "--org", "Taxi operator",
+                                      "--email", "taxi-driver@example.invalid", "--credential", Credential(), "--taxi", "--listen" }))
                 info.ArgumentList.Add(a);
             try
             {

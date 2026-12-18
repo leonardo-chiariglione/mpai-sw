@@ -30,8 +30,8 @@ public sealed class GroundCavs(MInstance m, string repo, string mmmUrl, string f
                 var log = Path.Combine(Path.GetTempPath(), "MMM", $"ground-{name}-{DateTime.Now:yyyyMMdd-HHmmss}.log");
                 Directory.CreateDirectory(Path.GetDirectoryName(log)!);
                 var info = new ProcessStartInfo("dotnet") { WorkingDirectory = repo, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
-                foreach (var a in new[] { "run", "--no-build", "--project", project, "--", "--mmm", mmmUrl, "--who", name, "--first", name, "--last", "CAV", "--org", "Proving Ground",
-                                          "--email", $"{name.ToLowerInvariant()}-cav@example.invalid", "--credential", credentials[name], "--wait" })
+                foreach (var a in CavLaunch.Args(repo, project, new[] { "--mmm", mmmUrl, "--who", name, "--first", name, "--last", "CAV", "--org", "Proving Ground",
+                                          "--email", $"{name.ToLowerInvariant()}-cav@example.invalid", "--credential", credentials[name], "--wait" }))
                     info.ArgumentList.Add(a);
                 try
                 {

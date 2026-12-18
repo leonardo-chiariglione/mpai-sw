@@ -355,6 +355,9 @@ if (!args.Contains("--no-summary")) { meeting.Summarise = summary.SummariseAsync
 using var secretaryUnderstands = new SecretaryInterpreter(repo, llm);
 if (!args.Contains("--no-summary")) meeting.Interpret = secretaryUnderstands.InterpretAsync;
 meeting.SecretaryOnCreation = args.Contains("--world");      // in the world of Thalia the Secretary comes when a meeting is created: the convener's A-User (2026-12-17)
+// THE SECRETARY IS A ROLE, NOT A USER (2026-12-18, the user: "there is no user as Secretary: that is a role played in the MMM meeting"): in this world the room has no Secretary Persona of its own; one kept
+// from an earlier run (it stood in the Square) is taken away. The convener's A-User plays the role when a meeting is created.
+if (meeting.SecretaryOnCreation && m.Get(Meeting.SecretaryPersona) is not null) { m.Remove(Meeting.SecretaryPersona); Console.WriteLine("The room's own Secretary Persona, kept from an earlier run, is taken out of the Square: the Secretary is a role of an A-User."); }
 await meeting.StartAsync();
 // CreateMeeting (2026-12-10): the Process an Officer or the MMM Chair calls to create a meeting in this world.
 // the invitations go from the mailbox of MPAI as a Service (mail.json, Set-Mail.ps1), when this machine has one
