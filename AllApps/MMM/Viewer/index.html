@@ -1529,17 +1529,18 @@ async function showNow(info) {
   // the person in the auditorium starts the show if none is going on (one at a time)
   if (client.loc === s.id) fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => { });
 }
-// MMM SELF-DRIVE (2026-12-18, the user: "the app where an H-user calls its CAV, then visits MMM-city"): the person goes out of the apartment and its own CAV is called (the same call as Pete's
+// MMM SELF-DRIVE (2026-12-18, the user: "the app where an H-user calls its CAV, then visits MMM-city"): its own CAV is called (the same call as Pete's
 // "call my CAV": its Process starts and its vehicle waits in front of the Apartment). The person walks up to it and speaks to it: "CAV, take me out for a ride" (the CAV opens its door to its
 // owner when the owner's Persona is near it). The dialogue about the route, the stops, the battery and the views is the CAV's (HCI, an A-User): it is not made here.
 async function selfDriveNow(info) {
+  // The world is persistent (2026-12-18, the user: "I am no longer in the meeting room"): the Persona stays where the world has it; only the CAV is called. The person walks out to it.
   const say = t => { client.say['MMM self-drive'] = t; };
   await pause(1500);
   if (client.aboard) { say('You are in your CAV.'); return; }
-  if (roomOf(client.at)) { const out = await goOutside(); if (!out.ok) { say(`MMM self-drive: ${out.text}`); return; } }
   say('Calling your CAV: it comes to the front of the Apartment in about a minute.');
   const r = await callMyCav();
-  say(r.ok ? 'Your CAV is in front of the Apartment. Walk up to it and say "CAV, take me out for a ride".' : `MMM self-drive: ${r.text}`);
+  const inside = !!roomOf(client.at);
+  say(r.ok ? `Your CAV is in front of the Apartment. ${inside ? 'When you want to ride, walk out of the building and' : 'Walk'} up to it and say "CAV, take me out for a ride".` : `MMM self-drive: ${r.text}`);
 }
 // BUSINESS MEETING (2026-12-16), the App's two modes by who presses it: the MMM Chair is asked for the meeting to create (title, guests, the time it starts) and then, like everybody else, is
 // taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
