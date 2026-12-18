@@ -9,7 +9,9 @@ static class HealthRepository
     private static readonly object Hold = new();
 
     // THE AIMS A PERSON CAN CHOOSE. InStore says whether the AIM (the network, with its watermark) is in the MPAI Store: the two AIMs are still to be made and uploaded.
-    private static readonly (string Id, string Name, bool InStore)[] Aims = [("fall", "Fall detection", false), ("cxr", "Chest X-ray", false)];
+    // ONLY FALL DETECTION IS OFFERED (2026-12-18, the user): the chest X-ray network runs a DenseNet on every image, whose time on the server is not known; it is offered later by adding
+    // ("cxr", "Chest X-ray", false) here (the data set below is ready).
+    private static readonly (string Id, string Name, bool InStore)[] Aims = [("fall", "Fall detection", false)];
 
     public static JsonObject Listing(string root)
     {
