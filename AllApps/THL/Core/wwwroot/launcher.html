@@ -449,7 +449,7 @@ function aboutThaliaCard() {
   for (const t of ABOUT_THALIA_TEXT) { const p = document.createElement('p'); p.className = 'desc'; p.textContent = t; c.appendChild(p); }
   return c;
 }
-const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
+const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Health', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
 const NOT_PICKED = new Set(['VMS']);                                    // not an App to run: VMS is part of Avatar-Based Videoconference (the user: "NO TO VMS")
 let pickedType = null, pickedApp = null, shownApp = null;                                     // kept while Thalia redraws (the runs are refreshed)
