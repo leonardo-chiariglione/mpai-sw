@@ -1,0 +1,23 @@
+{
+    "Name": "Health Back End",
+    "Description": "See when the next federated learning round of the Health Secure Platform starts, and how many Front Ends have joined it.",
+    "WhatItDoes": "Health Back End is the Back End of the Health Secure Platform (MPAI-AIH). At a time the Manager chooses, the Back End starts a federated learning round: each Health Front End that has joined trains the neural network on health data of its own, and the Back End keeps the networks it receives and publishes the network that comes out. You can only look: you see the status of the round, when it starts and how many Front Ends have joined. No participant is named.",
+    "WebManual": [
+        "Press Run: the App opens on Thalia's stage.",
+        "You see the status of the next round: waiting, scheduled, running or closed.",
+        "You see when the round starts and how many Health Front Ends have joined it. Nobody is named.",
+        "Only the Manager sets the time of the round."
+    ],
+    "Warning": "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.",
+    "Icon": "icon.svg",
+    "Version": "1.0",
+    "Standard": "MPAI-AIH V1.1",
+    "UseCase": "HSP",
+    "NoModule": true,
+    "ComesWithThalia": true,
+    "Keywords": ["health", "federated learning", "back end", "neural network"],
+    "Categories": ["Health"],
+    "Languages": ["en"],
+    "Asks": [],
+    "Keeps": "The time of the next round and how many Front Ends have joined: no name, no health data."
+}

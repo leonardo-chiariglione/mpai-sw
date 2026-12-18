@@ -1,0 +1,37 @@
+@namespace Mpai.RcaWeb.Hbe
+
+@* HEALTH BACK END IN A BROWSER (2026-12-18): the status of the next federated learning round, its time and how many Health Front Ends have joined. Nobody is named. The Manager
+   sets the time; everybody else only looks. See HbeShell.razor.cs. *@
+
+<div class="asm hbe">
+  <header>
+    <h1>Health Back End</h1>
+    <p>The Back End of the Health Secure Platform (MPAI-AIH). At the time the Manager chooses, a federated learning round starts; the neural network that comes out of it is published.</p>
+  </header>
+  <div class="said"><div class="answer">@said</div></div>
+
+  <div class="hbebody">
+    <div class="own">
+      <h2>Next round: @StatusText</h2>
+      @if (at is not null)
+      {
+        <p><b>Starts:</b> @atText</p>
+      }
+      <p><b>Health Front Ends that have joined:</b> @joined</p>
+      <p class="note">@disclaimer</p>
+    </div>
+
+    @if (manager)
+    {
+      <div class="own">
+        <h2>Set the time of the round</h2>
+        <p>The time is your own clock's. Clearing it leaves no round scheduled.</p>
+        <div class="picks">
+          <input type="datetime-local" value="@chosen" @onchange="e => chosen = e.Value?.ToString() ?? string.Empty" />
+          <button class="act go" disabled="@busy" @onclick="SetAsync">Set the time</button>
+          <button class="act" disabled="@busy" @onclick="ClearAsync">Clear the time</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

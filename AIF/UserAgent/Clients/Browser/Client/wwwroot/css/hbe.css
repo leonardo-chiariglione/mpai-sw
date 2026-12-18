@@ -1,0 +1,11 @@
+/* HEALTH BACK END page (2026-12-18): its own rules; black on white, strong contrasts */
+.hbe header { display:block; flex:none; height:auto; padding:8px 16px 6px; border-bottom:2px solid #000; text-align:left; }
+.hbe header h1 { margin:0; font-size:22px; }
+.hbe header p { margin:2px 0 0; font-size:15px; color:#333; }
+.hbe .hbebody { flex:1; min-height:0; overflow:auto; padding:6px 16px 16px; font-size:16px; }
+.hbe h2 { font-size:18px; margin:14px 0 8px; }
+.hbe .own { margin-top:12px; border:2px solid #000; border-radius:10px; padding:8px 14px; max-width:900px; }
+.hbe .own p { font-size:15px; margin:0 0 8px; }
+.hbe .own .note { font-size:13px; color:#333; }
+.hbe .picks { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.hbe .picks input { font-size:16px; padding:4px 6px; border:2px solid #000; }

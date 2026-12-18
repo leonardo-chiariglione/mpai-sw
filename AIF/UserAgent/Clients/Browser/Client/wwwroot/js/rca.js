@@ -122,5 +122,9 @@ window.rca = (() => {
   });
   if (window.parent !== window) window.parent.postMessage({ Kind: 'thalia-lady-ask' }, '*');      // the question says nothing about the person
 
-  return { paneWords, paneListen, stopWav, svgPoint, unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
+  // a time as the person's own clock shows it (Health Back End, 2026-12-18)
+  function localTime(iso) { return new Date(iso).toLocaleString([], { dateStyle: 'full', timeStyle: 'short' }); }
+  function localInput(iso) { const d = new Date(iso), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function toUtc(local) { const t = Date.parse(local); return isNaN(t) ? '' : new Date(t).toISOString(); }
+  return { localTime, localInput, toUtc, paneWords, paneListen, stopWav, svgPoint, unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
 })();

@@ -389,6 +389,18 @@ static class ThlWeb
             var heard = (string?)JsonNode.Parse(Kept(new JsonObject { ["Data"] = Convert.ToBase64String(wav) }.ToJsonString()))!["Data"];
             return Results.Json(new Dictionary<string, object?> { ["object"] = Kept(Mpai.Cae.Usc.AudioObject.MakeFiles("tape", [(name, wav)])), ["listen"] = heard });
         }
+        // HEALTH BACK END (2026-12-18): the status of the next federated learning round, its time and how many Front Ends have joined - nobody is named; the Manager sets the time
+        HealthRound.Start(root);
+        app.MapGet("/api/health/state", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(HealthRound.State(IsMmmManager(ctx))));
+        app.MapPost("/api/health/schedule", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            if (!IsMmmManager(ctx)) return Results.Json(new { error = "Only the Manager sets the time of the round." }, statusCode: 403);
+            var said = await Given(ctx);
+            var (ok, why) = HealthRound.Schedule((string?)said["at"]);
+            return ok ? Results.Json(HealthRound.State(true)) : Results.Json(new { error = why }, statusCode: 400);
+        });
+
         app.MapGet("/api/arp/tapes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(TapeFiles().Keys));
         app.MapGet("/api/arp/tapes/{name}", async Task<IResult> (string name, HttpContext ctx) =>
         {
