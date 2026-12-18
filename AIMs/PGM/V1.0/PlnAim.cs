@@ -20,7 +20,7 @@ public sealed class PlnAim : PgmAim
     // The front door of a home: the place it leads into and the place in front of it.
     public const string LeadsInto = Mmm + "leadsInto", LeadsOutTo = Mmm + "leadsOutTo";
     // The context a place or an Item is in: a Doorway within the Room, a Room within the M-Instance.
-    public const string Within = Mmm + "within";
+    public const string Within = Mmm + "within", PlaceOf = Mmm + "placeOf";
 
     private readonly string _aucIn, _bknIn, _domainIn, _aucOut, _bknOut, _domainOut, _actionOut;
     private readonly Planning _planner;
@@ -105,6 +105,7 @@ public sealed class PlnAim : PgmAim
             if (kind == At) facts.Add(["at", subject, value]);
             else if (kind == OpenState && value == "Open") facts.Add(["open", subject]);
             else if (kind == Within) facts.Add(["within", subject, value]);
+            else if (kind == PlaceOf) facts.Add(["placeOf", subject, value]);
             else if (kind == Serves) { me = subject; human = value; }
             else if (kind == LeadsInto) (door, hall) = (subject, value);
             else if (kind == LeadsOutTo) (door, doorstep) = (subject, value);

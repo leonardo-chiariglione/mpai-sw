@@ -88,6 +88,25 @@ public class PlanningTests(ITestOutputHelper output)
         Assert.Equal("go to the door of the meeting room", Mpai.Mmc.Rba.ReadbackAim.Describe(r.Lines[0]));
     }
 
+    // "GO TO THE SEAT", "GO TO THE DOOR" (2026-12-18, the user: "if I want to tell her go to the coffee machine, that action should also be defined: this is not sustainable"): one Action,
+    // whatever the thing; where it is, is the State.
+    [Theory]
+    [InlineData("seat", "MeetingRoom-S2")]
+    [InlineData("door", "MeetingRoom-ByDoor")]
+    [InlineData("coffee machine", "MeetingRoom-Coffee")]
+    public void GoToAThingIsOneActionWhateverTheThingIs(string thing, string place)
+    {
+        var goal = new JsonObject { ["Objectives"] = new JsonArray(new JsonObject { ["ObjectiveID"] = "O1", ["Description"] = "go to " + thing, ["ActionType"] = "act",
+            ["IntentPayload"] = new JsonObject { ["Action"] = "GoToAThing", ["Parameters"] = new JsonObject { ["to"] = thing } }.ToJsonString() }) };
+        JsonObject Rel(string s, string r, string o) => new() { ["Relation"] = new JsonObject { ["Subject"] = s, ["Relation"] = r, ["Object"] = o } };
+        var state = new JsonObject { ["Relations"] = new JsonArray(Rel("Anna", PlnAim.At, "MeetingRoom"), Rel("Anna", PlnAim.Serves, "Pete"), Rel("seat", PlnAim.PlaceOf, "MeetingRoom-S2"),
+            Rel("door", PlnAim.PlaceOf, "MeetingRoom-ByDoor"), Rel("coffee machine", PlnAim.PlaceOf, "MeetingRoom-Coffee")) };
+        var (facts, me, human) = PlnAim.Facts(state);
+        var r = new Planning(Knowledge).Plan(goal, facts, me!, human!);
+        output.WriteLine(r.Workflow ?? r.Reason);
+        Assert.Equal([$"{Perform}MM-Animate At \"{place}\""], r.Lines);
+    }
+
     // The vocabulary is one file per language, English the reference: every language has every area English has, and says its own default greeting.
     [Fact]
     public void EveryLanguageHasEveryAreaOfEnglish()

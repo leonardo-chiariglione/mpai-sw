@@ -50,6 +50,8 @@ public sealed partial class AUserAgent
         Is(door, PlnAim.OpenState, IsOpen(door, hall) ? "Open" : "Closed");
         Is(door, PlnAim.LeadsInto, hall);
         Is(door, PlnAim.LeadsOutTo, doorstep);
+        Is("door", PlnAim.PlaceOf, hall + PlnAim.ByDoor);
+        Is("doorstep", PlnAim.PlaceOf, doorstep);
         // ALL THE M-LOCATIONS, EACH IN ITS CONTEXT: a place within the place that contains it, the outermost within the M-Instance; and the Items that stand in a place.
         foreach (var (id, _) in m.List("MMM-LOC")) Is(id, PlnAim.Within, m.Get(id)?.Location ?? m.ID);
         foreach (var item in new[] { door, (string?)m.InfoOf(User)?["Persona"] }) if (item is not null && m.Get(item)?.Location is { } place) Is(item, PlnAim.Within, place);

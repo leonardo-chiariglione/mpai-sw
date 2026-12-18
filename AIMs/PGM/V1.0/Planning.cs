@@ -41,6 +41,25 @@ public sealed class Planning
     // goal: the draft Goal. state: what is the case now, e.g. at|Leo|Apt-Hall and open|Apt-FrontDoor. me: who is to act, as it is called. human: its H-User.
     public Result Plan(JsonObject goal, IEnumerable<string[]> state, string me, string human)
     {
+        // WHAT THE ORDER TOLD OF AN ACTION is what the Action is planned with: its Needs are met by the thing asked for ("seat"), not by any one (2026-12-18, "go to the seat")
+        var asking = (goal["Objectives"] as JsonArray ?? []).OfType<JsonObject>().Select(Asked).Where(a => a is not null).Select(a => a!.Value).ToList();
+        if (asking.Count > 0)
+        {
+            var made = new JsonArray();
+            foreach (var a in actions.OfType<JsonObject>())
+            {
+                var text = a.ToJsonString();
+                if (asking.FirstOrDefault(x => x.Action == (string?)a["Name"]) is { Action: not null } given)
+                    foreach (var (n, v) in given.Parameters) if (v.Length > 0 && n != "secretary") text = text.Replace("\"?" + n + "\"", "\"" + v.Replace("\\", "").Replace("\"", "") + "\"");
+                made.Add(JsonNode.Parse(text));
+            }
+            return new Planning(this, made).Plan(goal, state, me, human, true);
+        }
+        return Plan(goal, state, me, human, true);
+    }
+    private Planning(Planning from, JsonArray actionsGiven) { actions = actionsGiven; expectations = from.expectations; events = from.events; rules = from.rules; derived = from.derived; relations = from.relations; space = from.space; }
+    private Result Plan(JsonObject goal, IEnumerable<string[]> state, string me, string human, bool _)
+    {
         var objectives = Ordered(goal["Objectives"]!.AsArray().OfType<JsonObject>().ToList());
         if (objectives.Count == 0) return No("the Goal has no objective");
         var facts = new HashSet<string>(state.Select(Key), StringComparer.Ordinal) { Key(["serves", me, human]) };

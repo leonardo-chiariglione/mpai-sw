@@ -88,7 +88,7 @@ STATEMENTS = [
     ('Participant', 'mayDo', 'AskingForASummary'), ('Participant', 'mayDo', 'RaisingTheHand'),
     ('Guest', 'shouldDo', 'WaitingForTheStart'), ('Secretary', 'shouldDo', 'KeepingMinutes'), ('Secretary', 'shouldNotDo', 'ClosingTheMeeting'),
 ]
-STATEMENTS += [(a['_Id'], 'realises', a['_Realises']) for a in MA.ACTIONS] + [(a['_Id'], 'performedBy', a.get('_PerformedBy', a['Performer'])) for a in MA.ACTIONS] \
+STATEMENTS += [(a['_Id'], 'realises', a['_Realises']) for a in MA.ACTIONS if '_Realises' in a] + [(a['_Id'], 'performedBy', a.get('_PerformedBy', a['Performer'])) for a in MA.ACTIONS] \
     + [(a['_Id'], 'askedBy', a['AskedBy']) for a in MA.ACTIONS]
 
 # ---- other words for a Place or a Thing (the names people use for it; the MMM Meeting App's room is also "the MMM room")

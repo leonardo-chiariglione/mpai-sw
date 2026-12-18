@@ -35,7 +35,7 @@ public sealed class OntologyIndex
     public ActionInfo? ActionOf(Term t) => actions.GetValueOrDefault(t.Iri);
     // The Actions an A-User may be asked for (they say what they need to be told) and what they take: name (what it is), separated by ' | '.
     public const string AskedForBy = "It can be asked for by giving: ", ReadBackAs = "It is read back as: ";
-    public IEnumerable<(Term Term, ActionInfo Action)> Askable => Terms.Where(t => actions.TryGetValue(t.Iri, out var a) && a.Ask is { Count: > 0 }).Select(t => (t, actions[t.Iri]));
+    public IEnumerable<(Term Term, ActionInfo Action)> Askable => Terms.Where(t => actions.TryGetValue(t.Iri, out var a) && a.Ask is not null).Select(t => (t, actions[t.Iri]));
 
     private readonly Dictionary<string, List<string>> statements;   // term IRI -> what is known of it, each as a sentence
 
@@ -143,7 +143,7 @@ public sealed class OntologyIndex
         var what = $"{Regex.Replace(t.Words.Trim(), @"^(in|at|to|on|of|by|from)\s+", "", RegexOptions.IgnoreCase)}: {("AEIOU".Contains(t.Kind[0]) ? "an" : "a")} {t.Kind} of the {t.Ontology} ontology";
         var text = statements.TryGetValue(t.Iri, out var known) ? what + ". " + string.Join(". ", known.Take(4)) : what;
         if (actions.TryGetValue(t.Iri, out var self))
-            return text + ". " + DoSentence(self) + (self.Say.Length > 0 ? ". " + ReadBackAs + self.Say : "") + (self.Ask is { Count: > 0 } ask ? (self.Say.Length > 0 && ".?!".Contains(self.Say[^1]) ? " " : ". ") + AskedForBy + string.Join(" | ", ask.Select(x => $"{x.Key} ({x.Value})")) : "");
+            return text + ". " + DoSentence(self) + (self.Say.Length > 0 ? ". " + ReadBackAs + self.Say : "") + (self.Ask is { } ask ? (self.Say.Length > 0 && ".?!".Contains(self.Say[^1]) ? " " : ". ") + AskedForBy + string.Join(" | ", ask.Select(x => $"{x.Key} ({x.Value})")) : "");
         if (realisedBy.TryGetValue(t.Iri, out var by))
             text += ". It is carried out by " + string.Join(" or ", by.Take(2).Select(i => actions[i]).Select(a => $"the Action \"{a.Words}\" ({DoSentence(a)})"));
         return text;

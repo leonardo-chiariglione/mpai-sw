@@ -67,6 +67,11 @@
    "Words": "a chair"
   },
   {
+   "Id": "Seat",
+   "Kind": "Thing",
+   "Words": "a seat, where one person sits: a chair or the sofa"
+  },
+  {
    "Id": "Table",
    "Kind": "Thing",
    "Words": "the table"
@@ -195,6 +200,11 @@
    "Id": "TellTheResident",
    "Kind": "Action",
    "Words": "tell the resident who is at the door"
+  },
+  {
+   "Id": "GoToAThing",
+   "Kind": "Action",
+   "Words": "go to a place or to a thing: a seat, my seat, the door, the coffee machine"
   }
  ],
  "Relations": [
@@ -344,6 +354,11 @@
   ],
   [
    "Sofa",
+   "usedFor",
+   "Sitting"
+  ],
+  [
+   "Seat",
    "usedFor",
    "Sitting"
   ],
@@ -589,6 +604,16 @@
    "Id": "serves",
    "Words": 2,
    "Said": "{0} serves {1}"
+  },
+  {
+   "Id": "placeOf",
+   "Words": 2,
+   "Said": "the place of {0} is {1}"
+  },
+  {
+   "Id": "arrived",
+   "Words": 1,
+   "Said": "{0} has gone where it was asked to go"
   }
  ],
  "Actions": [
@@ -1008,6 +1033,45 @@
    ],
    "Id": "TellTheResident",
    "Words": "tell the resident who is at the door"
+  },
+  {
+   "Name": "GoToAThing",
+   "Action": "MM-Animate",
+   "Performer": "?a",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?to",
+    "?place"
+   ],
+   "Needs": [
+    [
+     "placeOf",
+     "?to",
+     "?place"
+    ]
+   ],
+   "Adds": [
+    [
+     "arrived",
+     "?a"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "the State does not say where the thing is",
+    "the place is closed to the A-User"
+   ],
+   "Basis": "The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side.",
+   "Right": "MM-Animate",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) MM-Animate At \"?place\""
+   ],
+   "Id": "GoToAThing",
+   "Words": "go to a place or to a thing: a seat, my seat, the door, the coffee machine",
+   "Ask": {
+    "to": "the thing or the place to go to, in the words of the sentence without \"the\", \"a\" or \"my\" (seat, door, coffee machine, kitchen)"
+   },
+   "Say": "I will go to {to}. Shall I?"
   }
  ]
 }

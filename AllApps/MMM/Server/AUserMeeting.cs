@@ -11,6 +11,7 @@ namespace Mpai.Mmm.Server;
 public sealed partial class AUserAgent
 {
     private bool meetingKnown;
+    private string? lastSeat;      // the seat of the meeting room the A-User last sat in
 
     // The meeting room the Persona is in (the room itself or one of its seats), with its door: null when it is elsewhere.
     private JsonObject? MeetingRoomOf()
@@ -31,6 +32,11 @@ public sealed partial class AUserAgent
             ["Relation"] = new JsonObject { ["Subject"] = subject, ["Relation"] = relation, ["Object"] = value }, ["Source"] = "captured"
         });
         Is(me_, PlnAim.At, roomId);
+        // the seat the A-User had in this room, kept when it is seated and carried to the planner: "return to your seat" is a walk to it
+        if (Where() is { } here && here != roomId && here.StartsWith(roomId + "-", StringComparison.Ordinal)) lastSeat = here;
+        // WHERE THE THINGS ARE, by the words a person uses for them: the place of each is a fact of the State, so that "go to the seat" and "go to the door" are one Action of the A-User
+        if (lastSeat is not null) Is("seat", PlnAim.PlaceOf, lastSeat);
+        Is("door", PlnAim.PlaceOf, roomId + PlnAim.ByDoor);
         Is(me_, PlnAim.Serves, HUserName());
         Is(doorId, PlnAim.OpenState, "Open");          // the doors of the building stand open: who may go through is the Rights of the M-Instance
         Is(doorId, PlnAim.LeadsInto, roomId);

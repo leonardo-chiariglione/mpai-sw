@@ -430,3 +430,10 @@ ACTIONS = [
   ]
  }
 ]
+
+# ---- going to a place or to a Thing is the one Action of every domain (_shared/common_actions.py)
+import importlib.util as _u, os as _o
+_spec = _u.spec_from_file_location('common_actions', _o.path.join(_o.path.dirname(__file__), '..', '..', '_shared', 'common_actions.py'))
+CA = _u.module_from_spec(_spec); _spec.loader.exec_module(CA)
+FACTS.update(CA.FACTS)
+ACTIONS.extend(CA.ACTIONS)

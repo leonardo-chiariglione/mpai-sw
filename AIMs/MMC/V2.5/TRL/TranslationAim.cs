@@ -114,6 +114,9 @@ public sealed class TranslationAim : PgmAim
                 if (name == "message") return v;
                 var own = new HashSet<string>(System.Text.RegularExpressions.Regex.Split(actionWords.ToLowerInvariant(), @"\W+"));
                 return System.Text.RegularExpressions.Regex.Split(v.ToLowerInvariant(), @"\W+").Where(x => x.Length > 0).All(own.Contains) ? null : v;
+            case "to":
+                // the thing or place in the sentence's words: "the seat", "my seat" is "seat"
+                return System.Text.RegularExpressions.Regex.Replace(v.ToLowerInvariant(), @"^(the|a|an|my|your|our)\s+", "").Trim();
             case "secretary":
                 return v.ToLowerInvariant() is "you" or "yourself" or "myself" or "i" ? "me" : v;
             default: return v;

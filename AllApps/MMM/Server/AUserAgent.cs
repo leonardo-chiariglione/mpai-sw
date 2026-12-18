@@ -415,25 +415,26 @@ public sealed partial class AUserAgent
     }
 
     // The A-User takes a seat of the room named, else of the room it is in: it asks the Building Service for the Right, and moves its Persona there itself (MM-Move, sitting).
-    private async Task SitAsync(string said)
+    private async Task<bool> SitAsync(string said, string? seatId = null)
     {
         var world = World.Load(repo);
         var all = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>().Select(r => (Building: b, Room: r))).ToList();
         var from = Where();
-        if (from is null) { Say("A-User", "I am nowhere yet: I cannot sit."); return; }
+        if (from is null) { Say("A-User", "I am nowhere yet: I cannot sit."); return false; }
         bool Named((JsonObject Building, JsonObject Room) x) => x.Room["seats"] is JsonArray && (said.Contains(((string?)x.Room["name"] ?? "").ToLowerInvariant()) || (string?)x.Room["kind"] is { } k && said.Contains(k));
         var home = HomeOf(from);
         var target = all.Where(Named).OrderByDescending(x => (string?)x.Building["id"] == home).FirstOrDefault();
         if (target.Room is null && said.Contains("sofa")) target = all.FirstOrDefault(x => (string?)x.Room["kind"] == "living");
         if (target.Room is null) target = all.FirstOrDefault(x => x.Room["seats"] is JsonArray s && ((string?)x.Room["id"] == from || s.Any(q => (string?)q?["id"] == from)));
-        if (target.Room is null) { Say("A-User", "Where shall I sit? Say for example: sit down in the living room."); return; }
+        if (target.Room is null) { Say("A-User", "Where shall I sit? Say for example: sit down in the living room."); return false; }
+        if (seatId is not null && all.FirstOrDefault(x => x.Room["seats"] is JsonArray ss && ss.Any(q => (string?)q?["id"] == seatId)) is { Room: not null } owning) target = owning;
         var name = ((string?)target.Room["name"] ?? "room").ToLowerInvariant();
         var taken = m.View().Split(", ").Select(v => v.TrimEnd('~')).Where(v => !v.StartsWith(Persona + "@", StringComparison.Ordinal)).Select(v => v[(v.IndexOf('@') + 1)..]).ToHashSet();
         // THE HUMAN'S OWN CHAIR (the one behind the desk) is taken only when the human asks for it.
         var mine = System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(on|in|at) my (own )?(chair|seat)\b");
-        var seats = target.Room["seats"]!.AsArray().OfType<JsonObject>().Where(q => ((bool?)q["own"] == true) == mine).ToList();
-        var seat = seats.FirstOrDefault(q => (string?)q["id"] == from) ?? seats.FirstOrDefault(q => !taken.Contains((string)q["id"]!));
-        if (seat is null) { Say("A-User", $"There is no free seat in the {name}."); return; }
+        var seats = target.Room["seats"]!.AsArray().OfType<JsonObject>().Where(q => seatId is not null || ((bool?)q["own"] == true) == mine).ToList();
+        var seat = (seatId is not null ? seats.FirstOrDefault(q => (string?)q["id"] == seatId) : null) ?? seats.FirstOrDefault(q => (string?)q["id"] == from) ?? seats.FirstOrDefault(q => !taken.Contains((string)q["id"]!));
+        if (seat is null) { Say("A-User", $"There is no free seat in the {name}."); return false; }
         var id = (string)seat["id"]!;
         var yaw = (double)seat["yaw"]!;
         // "in front of me": of the free seats, the one the human is looking at most directly; and, as with "facing me", turned to the human
@@ -456,11 +457,12 @@ public sealed partial class AUserAgent
                 yaw = (Math.Atan2(-((double)info["X"]! - x), (double)info["Y"]! - y) * 180 / Math.PI + 360) % 360;
             }
         }
-        if (GrantSeat is null || !await GrantSeat(User, Persona, id)) { Say("A-User", $"I was not given a seat in the {name}."); return; }
+        if (GrantSeat is null || !await GrantSeat(User, Persona, id)) { Say("A-User", $"I was not given a seat in the {name}."); return false; }
         var pa = $"PA-Sit-{Persona}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
         var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(id)));
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw > 180 ? yaw - 360 : yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
         Say("A-User", r.Http is >= 200 and < 300 ? $"I am sitting in the {name}." : $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        return r.Http is >= 200 and < 300;
     }
 
     // Where the A-User's Persona is: the M-Location it stands in.

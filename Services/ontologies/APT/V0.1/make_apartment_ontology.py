@@ -19,7 +19,7 @@ import importlib.util
 # The Actions of other ontologies that Planning may put in a plan beside the door's (_Planned): read from where they are written, not copied
 _spec = importlib.util.spec_from_file_location('meeting_actions', os.path.join(HERE, '..', '..', 'MTG', 'V0.1', 'meeting_actions.py'))
 MA = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(MA)
-PLANNED = [a for a in MA.ACTIONS if a.get('_Planned')]
+PLANNED = [a for a in MA.ACTIONS if a.get('_Planned') and a['Name'] not in {x['Name'] for x in AA.ACTIONS}]
 BASE = 'https://ontologies.mpai.community/APT/V0.1/apartment#'
 
 # ---- the kinds of terms and the terms: (id, parent, the words for it)
@@ -29,7 +29,7 @@ TERMS = [
     ('Doorstep', 'Outside', 'on the doorstep, outside the front door'), ('EntranceHall', 'Inside', 'in the entrance hall'),
     ('LivingRoom', 'Inside', 'in the living room'), ('Kitchen', 'Inside', 'in the kitchen'), ('Bedroom', 'Inside', 'in the bedroom'), ('Bathroom', 'Inside', 'in the bathroom'),
     ('FrontDoor', 'Thing', 'the front door'), ('InnerDoor', 'Thing', 'an inner door'), ('Doorbell', 'Thing', 'the doorbell'), ('Sofa', 'Thing', 'the sofa'),
-    ('Chair', 'Thing', 'a chair'), ('Table', 'Thing', 'the table'),
+    ('Chair', 'Thing', 'a chair'), ('Seat', 'Thing', 'a seat, where one person sits: a chair or the sofa'), ('Table', 'Thing', 'the table'),
     ('Resident', 'Role', 'the resident'), ('Guest', 'Role', 'a guest'), ('Visitor', 'Role', 'a visitor'),
     ('Visit', 'Activity', 'a visit'), ('Arriving', 'Activity', 'arriving'), ('Ringing', 'Activity', 'ringing the bell'), ('Knocking', 'Activity', 'knocking'),
     ('GoingToTheDoor', 'Activity', 'going to the door'), ('OpeningTheDoor', 'Activity', 'opening the front door'), ('Greeting', 'Activity', 'greeting'),
@@ -59,7 +59,7 @@ STATEMENTS = [
     ('Bedroom', 'partOf', 'Inside'), ('Bathroom', 'partOf', 'Inside'),
     ('FrontDoor', 'isAt', 'EntranceHall'), ('FrontDoor', 'isAt', 'Doorstep'), ('InnerDoor', 'isAt', 'Inside'),
     ('Doorbell', 'isAt', 'Doorstep'), ('Doorbell', 'isNotAt', 'Inside'), ('Doorbell', 'heardAt', 'Inside'), ('Doorbell', 'usedFor', 'Ringing'),
-    ('Sofa', 'isAt', 'LivingRoom'), ('Sofa', 'usedFor', 'Sitting'), ('Chair', 'usedFor', 'Sitting'), ('Table', 'isAt', 'LivingRoom'),
+    ('Sofa', 'isAt', 'LivingRoom'), ('Sofa', 'usedFor', 'Sitting'), ('Seat', 'usedFor', 'Sitting'), ('Chair', 'usedFor', 'Sitting'), ('Table', 'isAt', 'LivingRoom'),
     ('Ringing', 'doneFrom', 'Doorstep'), ('Knocking', 'doneFrom', 'Doorstep'), ('Ringing', 'doneBy', 'Visitor'), ('Knocking', 'doneBy', 'Visitor'),
     ('GoingToTheDoor', 'doneBy', 'Resident'), ('OpeningTheDoor', 'doneBy', 'Resident'), ('OpeningTheDoor', 'doneFrom', 'EntranceHall'),
     ('InvitingIn', 'doneBy', 'Resident'), ('ClosingTheDoor', 'doneBy', 'Resident'), ('OfferingASeat', 'doneBy', 'Resident'), ('ComingIn', 'doneBy', 'Guest'),

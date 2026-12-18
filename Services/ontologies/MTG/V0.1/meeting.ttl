@@ -81,6 +81,7 @@ mtg:RevokeSharing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action 
 mtg:LowerHandOfAnother a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "lower the hand of another participant"@en .
 mtg:EndTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "end the meeting"@en .
 mtg:SendAMeetingNotice a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "send an MMM meeting notice, with the time it starts and how long it lasts"@en .
+mtg:GoToAThing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "go to a place or to a thing: a seat, my seat, the door, the coffee machine"@en .
 
 mtg:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
 mtg:isAt a owl:ObjectProperty ; rdfs:domain mtg:Thing ; rdfs:range mtg:Place ; rdfs:label "X is Y"@en .
@@ -225,6 +226,7 @@ mtg:RevokeSharing mtg:performedBy mtg:Convener .
 mtg:LowerHandOfAnother mtg:performedBy mtg:Convener .
 mtg:EndTheMeeting mtg:performedBy mtg:Convener .
 mtg:SendAMeetingNotice mtg:performedBy mtg:AUser .
+mtg:GoToAThing mtg:performedBy mtg:AUser .
 mtg:RaiseHand mtg:askedBy mtg:Participant .
 mtg:LowerHand mtg:askedBy mtg:Participant .
 mtg:LowerHandAfterSpeaking mtg:askedBy mtg:Secretary .
@@ -250,6 +252,7 @@ mtg:RevokeSharing mtg:askedBy mtg:Convener .
 mtg:LowerHandOfAnother mtg:askedBy mtg:Convener .
 mtg:EndTheMeeting mtg:askedBy mtg:Convener .
 mtg:SendAMeetingNotice mtg:askedBy mtg:Convener .
+mtg:GoToAThing mtg:askedBy mtg:Participant .
 
 mtg:Fact a owl:Class ; rdfs:label "Fact"@en ; rdfs:comment "A relation of the facts Planning reasons over: an Action needs, adds and removes facts of these relations."@en .
 mtg:processAction a owl:AnnotationProperty ; rdfs:label "processAction"@en .
@@ -285,6 +288,8 @@ mtg:fact_admitted a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} is admitted 
 mtg:fact_convened a owl:NamedIndividual, mtg:Fact ; rdfs:label "the meeting has been convened"@en ; mtg:arity 0 .
 mtg:fact_serves a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} serves {1}"@en ; mtg:arity 2 .
 mtg:fact_noticeSent a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} has sent the notice of a meeting"@en ; mtg:arity 1 .
+mtg:fact_placeOf a owl:NamedIndividual, mtg:Fact ; rdfs:label "the place of {0} is {1}"@en ; mtg:arity 2 .
+mtg:fact_arrived a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} has gone where it was asked to go"@en ; mtg:arity 1 .
 mtg:arity a owl:AnnotationProperty ; rdfs:label "number of words"@en .
 mtg:RaiseHand mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
 mtg:RaiseHand mtg:askedBy "Participant" .
@@ -507,3 +512,13 @@ mtg:SendAMeetingNotice mtg:fails "no guest is named" .
 mtg:SendAMeetingNotice mtg:right "MM-Send \"CreateMeeting\"" .
 mtg:SendAMeetingNotice mtg:basis "The A-User calls the CreateMeeting Process of the M-Instance in the name of its H-User: the meeting is created with the time it starts and how long it lasts, the guests are invited and the notice is emailed to them in the H-User's name." .
 mtg:SendAMeetingNotice mtg:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message\" To \"CreateMeeting\"" .
+mtg:GoToAThing mtg:processAction "MM-Animate" ; mtg:performer "?a" .
+mtg:GoToAThing mtg:askedBy "Participant" .
+mtg:GoToAThing mtg:parameters "[\"?to\", \"?place\"]" .
+mtg:GoToAThing mtg:needs "[\"placeOf\", \"?to\", \"?place\"]" .
+mtg:GoToAThing mtg:adds "[\"arrived\", \"?a\"]" .
+mtg:GoToAThing mtg:fails "the State does not say where the thing is" .
+mtg:GoToAThing mtg:fails "the place is closed to the A-User" .
+mtg:GoToAThing mtg:right "MM-Animate" .
+mtg:GoToAThing mtg:basis "The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side." .
+mtg:GoToAThing mtg:wdl "perform (MMM-PAT-V2.2) MM-Animate At \"?place\"" .
