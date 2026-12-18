@@ -20,7 +20,7 @@ namespace Mpai.Mmm.Server;
 // Module and binds this class's devices (HostDevice) to its boundary; it no longer starts the Module or reads its Ports itself.
 public sealed partial class AUserAgent
 {
-    public const string Module = "1PGM-ATU-V1.0-I01";
+    public const string Module = AUserModule.Atu;
     public string User { get; }
     public string Persona { get; }
     private readonly MInstance m;

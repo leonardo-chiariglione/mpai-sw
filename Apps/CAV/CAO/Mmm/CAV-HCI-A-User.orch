@@ -1,0 +1,51 @@
+# =============================================================================
+#  CAV-HCI-A-User.orch - the HCI of a CAV working as an A-User (MPAI-CAV V3.0 with the A-User of MPAI-PGM V1.0) - 2026-12-18
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  The CAV is a Process of the M-Instance that a human runs; its HCI deals with the people in and
+#  around it. Where the passenger gives it an order the ontology knows (the automobile ontology,
+#  AUTO), the HCI is an A-User: its User Agent (Apps\CAV\CAO\Mmm\CavHciAUser.cs) runs this
+#  workflow, whose one Module, the A-User Module (PGM-ATU), runs on an AIF Controller of its own,
+#  inside the program of the CAV - not in the world's. The devices are those of the A-Users of the
+#  MMM (Apps\MMM\LIFE\A-User\MMM-LIFE-A-User.orch): the words differ, the binding is the same.
+#    Command   - the passenger's order, written, and who gave it; also the Domain Knowledge
+#    Answering - its yes or no to what the A-User said back
+#    Room      - the M-Instance and the CAV as the State, and the Responses of the Process Actions
+#    Response / Doing / Avatar / Plan - what the Module gives: the Response, the Actions, the speech
+#  It names no AIM.
+# =============================================================================
+
+workflow CAV-HCI-A-User over 1PGM-ATU-V1.0-I01
+
+on Start:
+
+    ask Controller to start
+
+    stream  Command         (PGM-HCM-V1.0)  from device "Command"
+    stream  Text            (OSD-BTO-V1.5)  from device "Command"
+    stream  Sentence        (MMC-TDO-V2.5:1) from device "Command"
+    stream  Who             (string)        from device "Command"
+    stream  Answer          (MMC-TDO-V2.5:2) from device "Answering"
+    stream  Speech          (OSD-BSO-V1.5)  from device "Hearing"
+    stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
+    stream  Event           (MMM-EVT-V3.0)  from device "Hearing"
+    stream  Sight           (OSD-BVO-V1.5)  from device "Seeing"
+    stream  RoomAnswer      (MMM-PAC-V3.0)  from device "Room"
+    stream  State           (MMC-STT-V2.5)  from device "Room"
+    stream  Geometry        (OSD-LOC-V1.5)  from device "Room"
+    stream  Knowledge       (MMC-DKN-V2.5)  from device "Command"
+
+    deliver Response        (PGM-HCM-V1.0)  to device "Response"
+    deliver Action          (MMM-ACT-V3.0)  to device "Doing"
+    deliver RoomRequest     (MMM-PAC-V3.0)  to device "Room"
+    deliver Avatar          (PAF-PAV-V1.6)  to device "Avatar"
+    deliver Plan            (MMC-WKF-V2.5)  to device "Plan"
+
+    prompt "I am ready: tell me what to do."
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+
+    ask Controller to stop

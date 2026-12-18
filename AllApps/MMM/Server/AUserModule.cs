@@ -14,10 +14,13 @@ internal sealed class AUserModule
     private static readonly string[] Aims =
     [
         "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1PGM-PLN-V1.0-I01",
-        "1PAF-PDX-V1.6-I01", AUserAgent.Module, "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01",
+        "1PAF-PDX-V1.6-I01", Atu, "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01",
         // the Autonomous User of the H-A User Dialogue Architecture (2026-12-17): Translation, Planning, Read-back & Acceptance, State Generation, Execution, Harmoniser
         "1MMC-TRL-V2.5-I01", "1MMC-PLN-V2.5-I01", "1MMC-RBA-V2.5-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-HRM-V1.0-I01"
     ];
+
+    // The A-User Module the Controller starts (PGM-ATU): the one every A-User of the MMM runs, the A-Users of the world and the HCI of a CAV.
+    public const string Atu = "1PGM-ATU-V1.0-I01";
 
     public ControllerApi Api { get; }
 
@@ -25,7 +28,7 @@ internal sealed class AUserModule
     public static string? SpokenWordsOf(JsonObject pav) =>
         pav["SPOOrSPOID"] is JsonArray { Count: > 0 } speeches && speeches[0] is JsonObject speech && (string?)speech["DescrMetadata"] is { Length: > 0 } words ? words : null;
 
-    public AUserModule(string repo, string folder, string persona, IEnumerable<string> doors, IEnumerable<string> places, IEnumerable<string> placeIds, JsonObject knowledge, JsonArray rights, ILanguageModel model, ISpeechSynthesiser voice, bool plansOrders = true, JsonObject? rules = null)
+    public AUserModule(string repo, string folder, string persona, IEnumerable<string> doors, IEnumerable<string> places, IEnumerable<string> placeIds, JsonObject knowledge, JsonArray rights, ILanguageModel model, ISpeechSynthesiser voice, bool plansOrders = true, JsonObject? rules = null, JsonObject? settingsMore = null)
     {
         Directory.CreateDirectory(folder);
         foreach (var aim in Aims) File.Copy(Path.Combine(repo, "AIMs", "AMDs", aim + ".json"), Path.Combine(folder, aim + ".json"), overwrite: true);
@@ -48,6 +51,14 @@ internal sealed class AUserModule
         if (plansOrders) { settings["1PGM-BKN-V1.0-I01"]![BknAim.OrdersSetting] = BknAim.PlanOrders; settings["1PGM-BKN-V1.0-I01"]![BknAim.InstructionsSetting] = "1"; }
         if (doors.Any() || places.Any())
             settings["1PGM-PRC-V1.0-I01"] = new JsonObject { [PrcAim.ItemsSetting] = doors.Any() ? string.Join(",", doors) : " ", [PrcAim.MLocationsSetting] = string.Join(",", places) };
+        // WHAT THE DOMAIN OF THIS A-USER CHANGES (2026-12-18, the HCI A-User of a CAV): settings of its own for the AIMs, added to those above or over them - the ontologies it is given, the knowledge Planning
+        // reads, whether Translation starts from the fixed orders of the apartment.
+        foreach (var (aim, more) in settingsMore ?? [])
+            if (more is JsonObject given)
+            {
+                var into = settings[aim] as JsonObject ?? (JsonObject)(settings[aim] = new JsonObject())!;
+                foreach (var (key, value) in given) into[key] = value?.DeepClone();
+            }
         File.WriteAllText(Path.Combine(folder, "settings.json"), settings.ToJsonString());
         Api = new ControllerApi(folder, Path.Combine(folder, "settings.json"), store => new Provider(store, model, voice));
     }

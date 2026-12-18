@@ -7,6 +7,8 @@ using Mpai.Cav.Ams;
 using Mpai.Cav.Ess;
 using Mpai.Cav.Hci;
 using Mpai.Cav.Map;
+using Mpai.Cav.Mmm;
+using Mpai.Pgm;
 using Mpai.Cav.Mas;
 using Mpai.Cav.Recordings;
 using Mpai.Cav.Ua;
@@ -414,13 +416,35 @@ try
         .RegisterDevice("Map", cabin.Map).RegisterDevice("PointOfView", cabin.PointOfView).RegisterDevice("Journal", cabin.Journal)
         .RegisterAcquire("OSD-BTO-V1.5", (bool _, string? _) => Task.FromResult<string?>(MpaiJson.ToJson(BasicTextObject.FromText(storage))));
     var interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine("  " + line));
+    // THE HCI AS AN A-USER (2026-12-18): what the passenger on board writes that the ontology (AUTO) knows as an order - "I want to get out" - is the A-User's; it says it back and, on the yes, the CAV
+    // stops (a stop line ahead, which its perception obeys: as at a red light) and opens the door. Anything else is answered by the dialogue of the CAV, as before.
+    async Task<bool> StopTheCav()
+    {
+        double s0, v0; lock (sim) { s0 = sim.EgoS; v0 = sim.EgoSpeed; }
+        if (v0 < 0.2) return true;
+        ride.StopAsked = true;
+        sim.StopLines["passenger-stop"] = s0 + v0 * v0 / (2 * Hard) + 3;
+        for (var i = 0; i < 150; i++) { await Task.Delay(200); lock (sim) v0 = sim.EgoSpeed; if (v0 < 0.2) return true; }
+        return false;
+    }
+    CavHciAUser? hci = null;
+    if (listen)
+    {
+        try
+        {
+            hci = new CavHciAUser(root, process, vehicle, new OllamaModel(Environment.GetEnvironmentVariable("PGM_LLM_MODEL") is { Length: > 0 } llm ? llm : "llama3.2:3b"), StopTheCav,
+                () => { lock (sim) return sim.EgoSpeed >= 0.2; }, async words => { if (ride.Passenger is { } to) await ride.Tell(process, to, new JsonObject { ["Say"] = words }); });
+            hci.Start();
+        }
+        catch (Exception e) { Console.WriteLine($"The HCI A-User did not start ({e.Message}): the dialogue of the CAV answers alone."); hci = null; }
+    }
     var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async persona =>
     {   // the passenger on board is moved onto the seat by the CAV, under the Right its User gave it (2026-12-10)
         // where the vehicle IS (2026-12-12: from the start of the route it put Philip at the north end of Rank Street, behind the taxis): its Item, as the M-Instance has it
         var here = await VehicleNow() ?? latest ?? Pose(sim); var s = Taxis.Beside(here.X, here.Y, here.Yaw, personal ? Taxis.FrontSeat : Taxis.Seat); var spot = (s.X, s.Y, here.Yaw);
         var r = await process.PerformAsync("MM-Move", Uc2.C(persona, from: ride.Loc, to: LocOf(spot), with: Attitude(spot, persona + "-seat")));
         Console.WriteLine($"  {persona} moved onto the seat ({r.Http})");
-    }, moving.Token)) : Task.CompletedTask;
+    }, moving.Token, hci)) : Task.CompletedTask;
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
@@ -477,10 +501,17 @@ try
             double speedNow; lock (sim) speedNow = sim.EgoSpeed;
             if (speedNow < 0.2) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(2)) { Console.WriteLine("The CAV stopped the Route at the passenger's word: the door opens."); break; } }
         }
+        // THE HCI A-USER'S STOP (2026-12-18): the passenger's order, said back and accepted, made the CAV stop; where it stands, the door opens as at an arrival.
+        if (listen && ride.StopAsked)
+        {
+            double speedNow; lock (sim) speedNow = sim.EgoSpeed;
+            if (speedNow < 0.2) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(2)) { Console.WriteLine("The CAV stopped at the passenger's order (the HCI A-User): the door opens."); break; } }
+        }
     }
     if (cabin.Failure is not null)       // which AIM did not do its part
         foreach (var x in api.Status(interpreter.ModuleId).Aims.Where(x => x.Status.ToString() is not ("Alive" or "Running") || x.Reports.Count > 0))
             Console.WriteLine($"  AIM {x.Aim}: {x.Status} {x.Reason} {string.Join("; ", x.Reports.TakeLast(3))}");
+    hci?.Stop();
     stop.Cancel();
     try { await run.WaitAsync(TimeSpan.FromSeconds(60)); } catch (Exception) { }
     foreach (var (at, text) in cabin.Said.Skip(said)) Console.WriteLine($"{at,6:0.0} s  the CAV: {text}");
@@ -715,7 +746,7 @@ static string Passenger(string root, string text, string voice)
 // GETTING IN (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the passenger's User also sends Messages in words - "open the door", then
 // "aboard <its Persona> <the M-Location it is in>" once its Persona sits in the taxi and it has given this Process the Right to move it for the ride, and "out" when it has got out.
 // The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
-static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<string, Task> seat, CancellationToken stop)
+static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<string, Task> seat, CancellationToken stop, CavHciAUser? hci = null)
 {
     var seen = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
     ride.Seen = seen;
@@ -781,8 +812,13 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                 // WHAT THE PASSENGER ON BOARD SAYS TO THE CAV IN WRITING (2026-12-10, "Taxi, ..."; 2026-12-07 it took only a destination): the CAV hears it as the passenger's words
                 else if (words.Length > 0 && ride.Passenger == from)
                 {
-                    cabin.Hear(from, Passenger(Root(), words, "en_GB-alan-medium"));
-                    Console.WriteLine($"  {from}: {words} (written)");
+                    // an order of the ontology, or the yes to what the A-User said back, is the HCI A-User's (2026-12-18); anything else is for the dialogue of the CAV
+                    if (hci is not null && await hci.TakesAsync(words, from)) Console.WriteLine($"  {from}: {words} (written, for the HCI A-User)");
+                    else
+                    {
+                        cabin.Hear(from, Passenger(Root(), words, "en_GB-alan-medium"));
+                        Console.WriteLine($"  {from}: {words} (written)");
+                    }
                 }
                 // NOT YET ON BOARD, THE FARE PAID (2026-12-10, "Taxi, take me to ..." said beside the taxi): kept, and the passenger is asked to get on - it touches the door
                 else if (words.Length > 0)
@@ -946,6 +982,7 @@ sealed class Ride
 {
     public string? Passenger, Persona, Loc;
     public volatile bool Out;
+    public volatile bool StopAsked;                    // the HCI A-User made the CAV stop at the passenger's order
     public HashSet<string> Seen = [];
     public Dictionary<string, string> Wanted = [];      // what a passenger asked before being on board
     private readonly Dictionary<string, int> replies = [];

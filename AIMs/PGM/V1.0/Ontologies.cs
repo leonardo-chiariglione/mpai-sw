@@ -36,6 +36,9 @@ public sealed class OntologyIndex
     // The Actions an A-User may be asked for (they say what they need to be told) and what they take: name (what it is), separated by ' | '.
     public const string AskedForBy = "It can be asked for by giving: ", ReadBackAs = "It is read back as: ";
     public IEnumerable<(Term Term, ActionInfo Action)> Askable => Terms.Where(t => actions.TryGetValue(t.Iri, out var a) && a.Ask is not null).Select(t => (t, actions[t.Iri]));
+    // WHETHER WHAT WAS SAID IS ASKING FOR SOMETHING THE A-USER MAY BE ASKED FOR (2026-12-18): its words name an Action that has an Ask, or an Activity such an Action carries out (a saying of the Activity).
+    public bool AsksForAnAction(string text) => Find(text).Any(h => actions.TryGetValue(h.Term.Iri, out var a) && a.Ask is not null
+        || realisedBy.TryGetValue(h.Term.Iri, out var by) && by.Any(x => actions.TryGetValue(x, out var b) && b.Ask is not null));
 
     private readonly Dictionary<string, List<string>> statements;   // term IRI -> what is known of it, each as a sentence
 
