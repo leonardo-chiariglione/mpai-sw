@@ -1,0 +1,745 @@
+{
+  "Draft": true,
+  "Actions": [
+    {
+      "Name": "CallTheTaxi",
+      "Action": "MM-Send",
+      "Performer": "Passenger",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?place"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?p",
+          "?place"
+        ],
+        [
+          "free",
+          "?cav"
+        ]
+      ],
+      "Adds": [
+        [
+          "called",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "no taxi is free"
+      ],
+      "Basis": "The passenger calls from where it is, or waits at the rank (HailingATaxi, WaitingAtTheRank).",
+      "Right": "MM-Send \"?cav\""
+    },
+    {
+      "Name": "GiveTheDestination",
+      "Action": "MM-Send",
+      "Performer": "Passenger",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?d"
+      ],
+      "Needs": [
+        [
+          "called",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Adds": [
+        [
+          "destinationIs",
+          "?p",
+          "?d"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "the destination is not known to the A-User of the CAV"
+      ],
+      "Basis": "Said once; it may be changed before the ride starts (ChangingTheDestination).",
+      "Right": "MM-Send \"?cav\""
+    },
+    {
+      "Name": "QuoteTheFare",
+      "Action": "MM-Send",
+      "Performer": "HCIAUser",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?fare"
+      ],
+      "Needs": [
+        [
+          "destinationIs",
+          "?p",
+          "?d"
+        ]
+      ],
+      "Adds": [
+        [
+          "fareQuoted",
+          "?p",
+          "?fare"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [],
+      "Basis": "The fare is on a card of the taxi service.",
+      "Right": "MM-Send \"?p\""
+    },
+    {
+      "Name": "ConfirmTheFare",
+      "Action": "MM-Send",
+      "Performer": "Passenger",
+      "Parameters": [
+        "?p",
+        "?cav"
+      ],
+      "Needs": [
+        [
+          "fareQuoted",
+          "?p",
+          "?fare"
+        ]
+      ],
+      "Adds": [
+        [
+          "fareConfirmed",
+          "?p"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "the passenger does not agree: the ride is cancelled (CancellingTheRide)"
+      ],
+      "Basis": "No ride starts before the fare is confirmed.",
+      "Right": "MM-Send \"?cav\""
+    },
+    {
+      "Name": "ComeToThePassenger",
+      "Action": "MM-Move",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?place"
+      ],
+      "Needs": [
+        [
+          "called",
+          "?p",
+          "?cav"
+        ],
+        [
+          "fareConfirmed",
+          "?p"
+        ],
+        [
+          "at",
+          "?p",
+          "?place"
+        ]
+      ],
+      "Adds": [
+        [
+          "at",
+          "?cav",
+          "?place"
+        ],
+        [
+          "stopped",
+          "?cav"
+        ]
+      ],
+      "Removes": [
+        [
+          "free",
+          "?cav"
+        ]
+      ],
+      "Fails": [
+        "an obstacle on the way",
+        "no Right to be at the place"
+      ],
+      "Basis": "The CAV is the Process that moves the Vehicle Item.",
+      "Right": "MM-Move \"?cav\""
+    },
+    {
+      "Name": "GiveTheRightForTheRide",
+      "Action": "MM-Send",
+      "Performer": "TaxiOperator",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?place"
+      ],
+      "Needs": [
+        [
+          "fareConfirmed",
+          "?p"
+        ],
+        [
+          "at",
+          "?cav",
+          "?place"
+        ],
+        [
+          "at",
+          "?p",
+          "?place"
+        ]
+      ],
+      "Adds": [
+        [
+          "rightForRide",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [],
+      "Basis": "Rule 2: a Process asked by another that holds the Right is granted it; here the Right is for the ride.",
+      "Right": "MM-Send \"?p\""
+    },
+    {
+      "Name": "OpenTheTaxiDoor",
+      "Action": "Property Change",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav"
+      ],
+      "Needs": [
+        [
+          "rightForRide",
+          "?p",
+          "?cav"
+        ],
+        [
+          "stopped",
+          "?cav"
+        ]
+      ],
+      "Adds": [
+        [
+          "doorOpen",
+          "?cav"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "no Right for the ride"
+      ],
+      "Basis": "The CAV opens the door with a Property Change; the passenger does not.",
+      "Right": "Property Change \"?cav\""
+    },
+    {
+      "Name": "GetIn",
+      "Action": "MM-Animate",
+      "Performer": "Passenger",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?place"
+      ],
+      "Needs": [
+        [
+          "doorOpen",
+          "?cav"
+        ],
+        [
+          "at",
+          "?p",
+          "?place"
+        ],
+        [
+          "at",
+          "?cav",
+          "?place"
+        ]
+      ],
+      "Adds": [
+        [
+          "aboard",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Removes": [
+        [
+          "at",
+          "?p",
+          "?place"
+        ]
+      ],
+      "Fails": [
+        "no Right to be in the taxi"
+      ],
+      "Basis": "The passenger takes the seat and fastens the seat belt (TakingTheSeat, FasteningTheSeatBelt).",
+      "Right": "MM-Animate \"?cav\""
+    },
+    {
+      "Name": "CloseTheTaxiDoor",
+      "Action": "Property Change",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav"
+      ],
+      "Needs": [
+        [
+          "doorOpen",
+          "?cav"
+        ],
+        [
+          "aboard",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Adds": [],
+      "Removes": [
+        [
+          "doorOpen",
+          "?cav"
+        ]
+      ],
+      "Fails": [],
+      "Basis": "The ride does not start with a door open.",
+      "Right": "Property Change \"?cav\""
+    },
+    {
+      "Name": "ChooseTheRoute",
+      "Action": "MM-Send",
+      "Performer": "HCIAUser",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?d"
+      ],
+      "Needs": [
+        [
+          "destinationIs",
+          "?p",
+          "?d"
+        ],
+        [
+          "aboard",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Adds": [
+        [
+          "route",
+          "?cav",
+          "?d"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "no route to the destination"
+      ],
+      "Basis": "Chosen by the A-User of the CAV, or selected by the passenger (SelectingARoute).",
+      "Right": "MM-Send \"?p\""
+    },
+    {
+      "Name": "SetOff",
+      "Action": "MM-Move",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?d"
+      ],
+      "Needs": [
+        [
+          "aboard",
+          "?p",
+          "?cav"
+        ],
+        [
+          "route",
+          "?cav",
+          "?d"
+        ],
+        [
+          "stopped",
+          "?cav"
+        ],
+        [
+          "not",
+          [
+            "doorOpen",
+            "?cav"
+          ]
+        ]
+      ],
+      "Adds": [
+        [
+          "moving",
+          "?cav"
+        ]
+      ],
+      "Removes": [
+        [
+          "stopped",
+          "?cav"
+        ]
+      ],
+      "Fails": [
+        "a door is open",
+        "the road is blocked"
+      ],
+      "Basis": "The CAV moves the Vehicle Item along the route.",
+      "Right": "MM-Move \"?cav\""
+    },
+    {
+      "Name": "StopAtTheLight",
+      "Action": "MM-Move",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?l"
+      ],
+      "Needs": [
+        [
+          "moving",
+          "?cav"
+        ],
+        [
+          "redLight",
+          "?l"
+        ]
+      ],
+      "Adds": [
+        [
+          "stopped",
+          "?cav"
+        ]
+      ],
+      "Removes": [
+        [
+          "moving",
+          "?cav"
+        ]
+      ],
+      "Fails": [],
+      "Basis": "The stop line is where the car stops; the traffic light is a Signal of the road.",
+      "Right": "MM-Move \"?cav\""
+    },
+    {
+      "Name": "GoOnAtGreen",
+      "Action": "MM-Move",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?l"
+      ],
+      "Needs": [
+        [
+          "stopped",
+          "?cav"
+        ],
+        [
+          "greenLight",
+          "?l"
+        ],
+        [
+          "aboard",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Adds": [
+        [
+          "moving",
+          "?cav"
+        ]
+      ],
+      "Removes": [
+        [
+          "stopped",
+          "?cav"
+        ]
+      ],
+      "Fails": [
+        "something in the way"
+      ],
+      "Basis": "It does not go before the light is green.",
+      "Right": "MM-Move \"?cav\""
+    },
+    {
+      "Name": "ArriveAtTheDestination",
+      "Action": "MM-Move",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?d"
+      ],
+      "Needs": [
+        [
+          "moving",
+          "?cav"
+        ],
+        [
+          "nearDestination",
+          "?cav",
+          "?d"
+        ]
+      ],
+      "Adds": [
+        [
+          "at",
+          "?cav",
+          "?d"
+        ],
+        [
+          "stopped",
+          "?cav"
+        ]
+      ],
+      "Removes": [
+        [
+          "moving",
+          "?cav"
+        ]
+      ],
+      "Fails": [
+        "the kerb side is not free"
+      ],
+      "Basis": "It stops on the kerb side; the A-User says that the ride has arrived (AnnouncingTheArrival).",
+      "Right": "MM-Move \"?cav\""
+    },
+    {
+      "Name": "OpenTheDoorAtTheDestination",
+      "Action": "Property Change",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?d"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?cav",
+          "?d"
+        ],
+        [
+          "stopped",
+          "?cav"
+        ],
+        [
+          "rightForRide",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Adds": [
+        [
+          "doorOpen",
+          "?cav"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [],
+      "Basis": "The Right for the ride is still held: it is taken back after the passenger is out.",
+      "Right": "Property Change \"?cav\""
+    },
+    {
+      "WDL": [
+        "perform (MMM-PAT-V2.2) MM-Move Nil \"?cav\" With \"Speed=0\""
+      ],
+      "Name": "StopTheCav",
+      "Action": "MM-Move",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav"
+      ],
+      "Needs": [
+        [
+          "moving",
+          "?cav"
+        ]
+      ],
+      "Adds": [
+        [
+          "stopped",
+          "?cav"
+        ]
+      ],
+      "Removes": [
+        [
+          "moving",
+          "?cav"
+        ]
+      ],
+      "Fails": [
+        "the CAV cannot stop safely here"
+      ],
+      "Basis": "The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side.",
+      "Right": "MM-Move \"?cav\""
+    },
+    {
+      "WDL": [
+        "perform (MMM-PAT-V2.2) Property Change Nil \"?cav\" With \"OpenState=Open\""
+      ],
+      "Name": "LetThePassengerOut",
+      "Action": "Property Change",
+      "Performer": "HCIAUser",
+      "Parameters": [
+        "?p",
+        "?cav"
+      ],
+      "Needs": [
+        [
+          "aboard",
+          "?p",
+          "?cav"
+        ],
+        [
+          "stopped",
+          "?cav"
+        ]
+      ],
+      "Adds": [
+        [
+          "doorOpen",
+          "?cav"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "the CAV cannot stop safely here"
+      ],
+      "Basis": "The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut).",
+      "Right": "Property Change \"?cav\""
+    },
+    {
+      "Name": "GetOut",
+      "Action": "MM-Animate",
+      "Performer": "Passenger",
+      "Parameters": [
+        "?p",
+        "?cav",
+        "?d"
+      ],
+      "Needs": [
+        [
+          "aboard",
+          "?p",
+          "?cav"
+        ],
+        [
+          "doorOpen",
+          "?cav"
+        ],
+        [
+          "at",
+          "?cav",
+          "?d"
+        ]
+      ],
+      "Adds": [
+        [
+          "at",
+          "?p",
+          "?d"
+        ]
+      ],
+      "Removes": [
+        [
+          "aboard",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Fails": [],
+      "Basis": "The passenger leaves the taxi.",
+      "Right": "MM-Animate \"?cav\""
+    },
+    {
+      "Name": "TakeTheRightBack",
+      "Action": "MM-Send",
+      "Performer": "TaxiOperator",
+      "Parameters": [
+        "?p",
+        "?cav"
+      ],
+      "Needs": [
+        [
+          "rightForRide",
+          "?p",
+          "?cav"
+        ],
+        [
+          "not",
+          [
+            "aboard",
+            "?p",
+            "?cav"
+          ]
+        ]
+      ],
+      "Adds": [],
+      "Removes": [
+        [
+          "rightForRide",
+          "?p",
+          "?cav"
+        ]
+      ],
+      "Fails": [],
+      "Basis": "After the passenger is out.",
+      "Right": "MM-Send \"?p\""
+    },
+    {
+      "Name": "ReturnToTheBay",
+      "Action": "MM-Move",
+      "Performer": "CAVProcess",
+      "Parameters": [
+        "?p",
+        "?cav"
+      ],
+      "Needs": [
+        [
+          "not",
+          [
+            "aboard",
+            "?p",
+            "?cav"
+          ]
+        ],
+        [
+          "not",
+          [
+            "rightForRide",
+            "?p",
+            "?cav"
+          ]
+        ]
+      ],
+      "Adds": [
+        [
+          "free",
+          "?cav"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [],
+      "Basis": "The taxi is free again at a bay.",
+      "Right": "MM-Move \"?cav\""
+    }
+  ]
+}

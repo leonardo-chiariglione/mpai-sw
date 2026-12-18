@@ -358,6 +358,16 @@ def write():
         'Relations': [{'Id': r, 'Subject': d, 'Object': g, 'Said': t} for r, d, g, t in RELATIONS],
         'Statements': [[ident(s), r, ident(o)] for s, r, o in STATEMENTS],
         **AK.vocabulary(TA.ACTIONS, TA.FACTS, TA.PLAN_KIND)}, indent=1) + '\n')
+    # WHAT PLANNING READS FOR A CAV (2026-12-18): the Actions of this ontology, and no space, no events, no expectations, no rules of an apartment. A Module of the HCI A-User of a CAV is given this folder
+    # (Planning.Knowledge); the State it plans from (aboard, stopped, moving...) comes from the CAV.
+    plan = os.path.join(HERE, 'planning'); os.makedirs(plan, exist_ok=True)
+    putp = lambda name, what: open(os.path.join(plan, name), 'w', encoding='utf-8', newline='\n').write(json.dumps(what, indent=2, ensure_ascii=False) + '\n')
+    open(os.path.join(plan, 'actions.json'), 'w', encoding='utf-8', newline='\n').write(AK.planner_file(TA.ACTIONS))
+    putp('events.json', {'Draft': True, 'Note': 'No Basic Event of a Goal is met here yet.', 'Events': []})
+    putp('others.json', {'Draft': True, 'Note': 'No expectation yet.', 'Expectations': []})
+    putp('rules.json', {'Draft': True, 'Rules': [{'Deontic': 'May Not', 'Text': 'An A-User performs no Action that its Workflow does not need.'}],
+                        'Rights': 'The Rights the CAV holds for the Process Actions its Actions need (Property Change of the door, MM-Move of the Vehicle).'})
+    putp('space.json', {'Draft': True, 'Facts': [], 'Derived': [], 'Relations': {}, 'Note': 'The facts of the ride come with the State.'})
     print(len(TERMS), 'terms,', len(KINDS), 'kinds,', len(RELATIONS) + 1, 'relations,', len(STATEMENTS), 'statements,', sum(len(v) for v in SAYINGS.values()), 'sayings,', len(graph), 'triples')
 
 if __name__ == '__main__':

@@ -30,7 +30,8 @@ public static class OrderGoal
     {
         var schema = new JsonObject { ["type"] = "object", ["properties"] = new JsonObject { ["instruction"] = new JsonObject { ["type"] = "boolean" } }, ["required"] = new JsonArray("instruction") };
         const string system = "A User says something to another User who serves it. Say whether the sentence asks the other User to DO something (an order, an instruction, a request for an action) "
-            + "or not (a question, a statement, a greeting, thanks). 'where are you' and 'hello' are not; 'go to the kitchen', 'bring me a glass' and 'please close the window' are.";
+            + "or not (a question, a statement, a greeting, thanks). 'where are you' and 'hello' are not; 'go to the kitchen', 'bring me a glass' and 'please close the window' are. "
+            + "What the speaker says they want or need done ('I want to ...', 'I need to ...') is a request too.";
         try { return JsonNode.Parse(await model.AnswerAsync(system, "The sentence: " + sentence, schema)) is JsonObject a && a["instruction"]?.GetValue<bool>() == true; }
         catch (Exception e) { Console.WriteLine($"Could not tell whether the sentence is an order: {e.Message}"); return false; }
     }

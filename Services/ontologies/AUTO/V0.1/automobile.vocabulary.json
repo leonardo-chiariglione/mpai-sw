@@ -1860,6 +1860,18 @@
    "Sayings": []
   },
   {
+   "Id": "StopTheCav",
+   "Kind": "Action",
+   "Words": "stop the taxi where it is",
+   "Sayings": []
+  },
+  {
+   "Id": "LetThePassengerOut",
+   "Kind": "Action",
+   "Words": "let the passenger out of the taxi: stop, if it is moving, and open the door",
+   "Sayings": []
+  },
+  {
    "Id": "GetOut",
    "Kind": "Action",
    "Words": "get out of the taxi",
@@ -4317,6 +4329,16 @@
    "OpeningTheDoor"
   ],
   [
+   "StopTheCav",
+   "realises",
+   "StoppingTheRide"
+  ],
+  [
+   "LetThePassengerOut",
+   "realises",
+   "StoppingTheRide"
+  ],
+  [
    "GetOut",
    "realises",
    "GettingOut"
@@ -4405,6 +4427,16 @@
    "OpenTheDoorAtTheDestination",
    "performedBy",
    "CAVProcess"
+  ],
+  [
+   "StopTheCav",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "LetThePassengerOut",
+   "performedBy",
+   "HCIAUser"
   ],
   [
    "GetOut",
@@ -5105,6 +5137,84 @@
    "Id": "OpenTheDoorAtTheDestination",
    "Words": "open the door at the destination",
    "Realises": "OpeningTheDoor"
+  },
+  {
+   "WDL": [
+    "perform (MMM-PAT-V2.2) MM-Move Nil \"?cav\" With \"Speed=0\""
+   ],
+   "Name": "StopTheCav",
+   "Action": "MM-Move",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav"
+   ],
+   "Needs": [
+    [
+     "moving",
+     "?cav"
+    ]
+   ],
+   "Adds": [
+    [
+     "stopped",
+     "?cav"
+    ]
+   ],
+   "Removes": [
+    [
+     "moving",
+     "?cav"
+    ]
+   ],
+   "Fails": [
+    "the CAV cannot stop safely here"
+   ],
+   "Basis": "The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side.",
+   "Right": "MM-Move \"?cav\"",
+   "Id": "StopTheCav",
+   "Words": "stop the taxi where it is",
+   "Realises": "StoppingTheRide"
+  },
+  {
+   "WDL": [
+    "perform (MMM-PAT-V2.2) Property Change Nil \"?cav\" With \"OpenState=Open\""
+   ],
+   "Name": "LetThePassengerOut",
+   "Action": "Property Change",
+   "Performer": "HCIAUser",
+   "Parameters": [
+    "?p",
+    "?cav"
+   ],
+   "Needs": [
+    [
+     "aboard",
+     "?p",
+     "?cav"
+    ],
+    [
+     "stopped",
+     "?cav"
+    ]
+   ],
+   "Adds": [
+    [
+     "doorOpen",
+     "?cav"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "the CAV cannot stop safely here"
+   ],
+   "Basis": "The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut).",
+   "Right": "Property Change \"?cav\"",
+   "Id": "LetThePassengerOut",
+   "Words": "let the passenger out of the taxi: stop, if it is moving, and open the door",
+   "Realises": "StoppingTheRide",
+   "Ask": {},
+   "Say": "I will stop here and open the door. Shall I?"
   },
   {
    "Name": "GetOut",

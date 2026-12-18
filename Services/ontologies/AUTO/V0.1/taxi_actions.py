@@ -18,8 +18,8 @@ FACTS = {
 CAV, PAX, HCI, OP = 'CAVProcess', 'Passenger', 'HCIAUser', 'TaxiOperator'
 
 
-def act(i, words, realises, performer, action, needs, adds, removes, fails, right, basis, params=('?p', '?cav')):
-    return {'_Id': i, '_Words': words, '_Realises': realises, 'Name': i, 'Action': action, 'Performer': performer, 'Parameters': list(params),
+def act(i, words, realises, performer, action, needs, adds, removes, fails, right, basis, params=('?p', '?cav'), **extra):
+    return {**extra, '_Id': i, '_Words': words, '_Realises': realises, 'Name': i, 'Action': action, 'Performer': performer, 'Parameters': list(params),
             'Needs': needs, 'Adds': adds, 'Removes': removes, 'Fails': fails, 'Basis': basis, 'Right': right}
 
 
@@ -55,6 +55,14 @@ ACTIONS = [
         ['the kerb side is not free'], 'MM-Move "?cav"', 'It stops on the kerb side; the A-User says that the ride has arrived (AnnouncingTheArrival).', ('?p', '?cav', '?d')),
     act('OpenTheDoorAtTheDestination', 'open the door at the destination', 'OpeningTheDoor', CAV, 'Property Change', [['at', '?cav', '?d'], ['stopped', '?cav'], ['rightForRide', '?p', '?cav']], [['doorOpen', '?cav']], [],
         [], 'Property Change "?cav"', 'The Right for the ride is still held: it is taken back after the passenger is out.', ('?p', '?cav', '?d')),
+    # WHAT THE HCI A-USER DOES FOR "I want to get out" (2026-12-18): the passenger gets out by themself (GetOut); what the A-User of the CAV is asked for is the stop and the door. It is asked
+    # for by the passenger (the sayings are those of StoppingTheRide), read back, and on the yes the CAV stops - if it is moving - and opens the door. How the CAV is told to stop is settled with the CAV program.
+    act('StopTheCav', 'stop the taxi where it is', 'StoppingTheRide', CAV, 'MM-Move', [['moving', '?cav']], [['stopped', '?cav']], [['moving', '?cav']],
+        ['the CAV cannot stop safely here'], 'MM-Move "?cav"', 'The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side.', ('?p', '?cav'),
+        WDL=['perform (MMM-PAT-V2.2) MM-Move Nil "?cav" With "Speed=0"']),
+    act('LetThePassengerOut', 'let the passenger out of the taxi: stop, if it is moving, and open the door', 'StoppingTheRide', HCI, 'Property Change', [['aboard', '?p', '?cav'], ['stopped', '?cav']], [['doorOpen', '?cav']], [],
+        ['the CAV cannot stop safely here'], 'Property Change "?cav"', 'The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut).',
+        ('?p', '?cav'), _Ask={}, _Say='I will stop here and open the door. Shall I?', WDL=['perform (MMM-PAT-V2.2) Property Change Nil "?cav" With "OpenState=Open"']),
     act('GetOut', 'get out of the taxi', 'GettingOut', PAX, 'MM-Animate', [['aboard', '?p', '?cav'], ['doorOpen', '?cav'], ['at', '?cav', '?d']], [['at', '?p', '?d']], [['aboard', '?p', '?cav']],
         [], 'MM-Animate "?cav"', 'The passenger leaves the taxi.', ('?p', '?cav', '?d')),
     act('TakeTheRightBack', 'take the Right for the ride back', 'TakingTheRightBack', OP, 'MM-Send', [['rightForRide', '?p', '?cav'], ['not', ['aboard', '?p', '?cav']]], [], [['rightForRide', '?p', '?cav']],

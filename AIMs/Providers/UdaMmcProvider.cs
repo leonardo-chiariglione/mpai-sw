@@ -28,7 +28,8 @@ public sealed class UdaMmcProvider : IAimProvider
         {
             "1MMC-TRL-V2.5-I01" => new Mpai.Mmc.Trl.TranslationAim(aimName, ports, _model ?? OllamaModel.From(settings))
             {
-                AsksDomainAccess = settings.TryGetValue(Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting, out var asks) && asks == "1"
+                AsksDomainAccess = settings.TryGetValue(Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting, out var asks) && asks == "1",
+                FixedOrders = !(settings.TryGetValue(Mpai.Mmc.Trl.TranslationAim.FixedOrdersSetting, out var fixedOrders) && fixedOrders == "0")
             },
             "1MMC-PLN-V2.5-I01" => new Mpai.Mmc.Pln.PlanningAim(aimName, ports, System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root,
                 settings.TryGetValue(PlnAim.KnowledgeSetting, out var k) && k.Length > 0 ? k : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))),

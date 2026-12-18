@@ -213,8 +213,9 @@ public sealed class Planning
         // Adds hold.
         if ((string?)objective["ActionType"] == "act" && Asked(objective) is { } asked && actions.OfType<JsonObject>().FirstOrDefault(a => (string?)a["Name"] == asked.Action) is { } named)
         {
-            var done = named["Adds"]!.AsArray().Select(a => Key(Filled(Words(a), new Dictionary<string, string> { ["?a"] = here["?me"] }))).ToList();
-            return facts => done.All(facts.Contains);
+            // (what the Action adds may name a thing the order did not give - the CAV, in doorOpen ?cav: it is done when the Adds hold for some thing the State has)
+            var done = named["Adds"]!.AsArray().Select(a => Filled(Words(a), new Dictionary<string, string> { ["?a"] = here["?me"] })).ToList();
+            return facts => Bindings(done, 0, Everything(facts), new()).Any();
         }
         if (objective["Happens"] is JsonObject happens)
         {

@@ -32,6 +32,11 @@ public sealed class TranslationAim : PgmAim
     // any other sentence is passed on as before. Without Domain Access (the setting Translation.AsksDomainAccess) a sentence that is no order is passed on at once.
     public const string AsksDomainAccessSetting = "Translation.AsksDomainAccess";
     public bool AsksDomainAccess { get; init; }
+
+    // THE FIXED ORDERS (2026-12-18). The steps Translation knows beforehand (OrderGoal: the door, the bell, the greeting) belong to the apartment use case. A Module of another domain - the HCI A-User of a CAV -
+    // turns them off (Translation.FixedOrders = 0) and every sentence goes to Domain Access, to be matched to an Action of the ontologies it is given. The default is on, as before.
+    public const string FixedOrdersSetting = "Translation.FixedOrders";
+    public bool FixedOrders { get; init; } = true;
     private readonly Dictionary<string, (JsonObject Tdo, string Sentence, string? From)> _asked = new();
 
     private Task<bool> IsInstructionAsync(string sentence) => OrderGoal.IsInstructionAsync(_model, sentence);
@@ -67,7 +72,7 @@ public sealed class TranslationAim : PgmAim
         var properties = new JsonObject { ["action"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray(options.Select(o => (JsonNode)o.Id).Append("none").ToArray()) } };
         foreach (var w in options.SelectMany(o => o.Wants).GroupBy(w => w.Name)) properties[w.Key] = new JsonObject { ["type"] = "string" };
         var schema = new JsonObject { ["type"] = "object", ["properties"] = properties, ["required"] = new JsonArray("action") };
-        var system = "A User says something to another User who serves it. Say which of these things the sentence asks the other User to do, or none, and take from the sentence what that thing needs to be told; "
+        var system = "A User says something to another User who serves it. Say which of these things the sentence asks the other User to do, or none - answer none unless the sentence clearly asks for one of them - and take from the sentence what that thing needs to be told; "
             + "leave out what the sentence does not say - above all a title, which is only what the sentence calls the meeting (the words 'MMM meeting' are no title) and a message, which is only what is to be said to the guests. "
             + "'You will serve as secretary' said to the one addressed means the secretary is me. The time now is " + DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm'Z'") + " UTC. Things: "
             + string.Join(" ", options.Select(o => $"{o.Id}: {o.Words}. Needs: " + string.Join("; ", o.Wants.Select(w => $"{w.Name} = {w.What}")) + "."));
@@ -153,7 +158,7 @@ public sealed class TranslationAim : PgmAim
         if (Read(message, _tdo) is { } tdo && TextOf(tdo) is { Length: > 0 } sentence)
         {
             var session = Session.Of(tdo);
-            var order = await OrderGoal.Of(_model, sentence, session);
+            var order = FixedOrders ? await OrderGoal.Of(_model, sentence, session) : null;
             if (TurnTrace.Enabled) Console.WriteLine($"DIAGTRL sentence=[{sentence}] from=[{from}] order={(order is null ? "null" : "goal")}");
             if (order is null && AsksDomainAccess)
             {

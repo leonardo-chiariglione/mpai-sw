@@ -1,0 +1,10 @@
+{
+  "Draft": true,
+  "Rules": [
+    {
+      "Deontic": "May Not",
+      "Text": "An A-User performs no Action that its Workflow does not need."
+    }
+  ],
+  "Rights": "The Rights the CAV holds for the Process Actions its Actions need (Property Change of the door, MM-Move of the Vehicle)."
+}

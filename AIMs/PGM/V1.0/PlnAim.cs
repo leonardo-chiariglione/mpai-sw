@@ -109,6 +109,9 @@ public sealed class PlnAim : PgmAim
             else if (kind == Serves) { me = subject; human = value; }
             else if (kind == LeadsInto) (door, hall) = (subject, value);
             else if (kind == LeadsOutTo) (door, doorstep) = (subject, value);
+            // ANY OTHER RELATION OF AN ONTOLOGY is a fact under its own name (2026-12-18): aboard(Leo, MyCav), stopped(MyCav), doorOpen(MyCav) - what the Actions of the ontology need and change.
+            else if (kind is not null && kind.LastIndexOf('#') is > 0 and var hash && hash < kind.Length - 1)
+                facts.Add(value.Length > 0 ? [kind[(hash + 1)..], subject, value] : [kind[(hash + 1)..], subject]);
         }
         if (door is not null && hall is not null && doorstep is not null)
         {

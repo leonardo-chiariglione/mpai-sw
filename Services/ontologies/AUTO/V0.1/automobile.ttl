@@ -292,6 +292,8 @@ auto:StopAtTheLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Acti
 auto:GoOnAtGreen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "go on when the light is green"@en .
 auto:ArriveAtTheDestination a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "arrive at the destination and stop"@en .
 auto:OpenTheDoorAtTheDestination a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "open the door at the destination"@en .
+auto:StopTheCav a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "stop the taxi where it is"@en .
+auto:LetThePassengerOut a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "let the passenger out of the taxi: stop, if it is moving, and open the door"@en .
 auto:GetOut a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "get out of the taxi"@en .
 auto:TakeTheRightBack a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "take the Right for the ride back"@en .
 auto:ReturnToTheBay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "return to a bay of the rank and be free"@en .
@@ -750,6 +752,8 @@ auto:StopAtTheLight auto:realises auto:StoppingAtALight .
 auto:GoOnAtGreen auto:realises auto:GoingOnAtGreen .
 auto:ArriveAtTheDestination auto:realises auto:Arriving .
 auto:OpenTheDoorAtTheDestination auto:realises auto:OpeningTheDoor .
+auto:StopTheCav auto:realises auto:StoppingTheRide .
+auto:LetThePassengerOut auto:realises auto:StoppingTheRide .
 auto:GetOut auto:realises auto:GettingOut .
 auto:TakeTheRightBack auto:realises auto:TakingTheRightBack .
 auto:ReturnToTheBay auto:realises auto:ReturningToTheBay .
@@ -768,6 +772,8 @@ auto:StopAtTheLight auto:performedBy auto:CAVProcess .
 auto:GoOnAtGreen auto:performedBy auto:CAVProcess .
 auto:ArriveAtTheDestination auto:performedBy auto:CAVProcess .
 auto:OpenTheDoorAtTheDestination auto:performedBy auto:CAVProcess .
+auto:StopTheCav auto:performedBy auto:CAVProcess .
+auto:LetThePassengerOut auto:performedBy auto:HCIAUser .
 auto:GetOut auto:performedBy auto:Passenger .
 auto:TakeTheRightBack auto:performedBy auto:TaxiOperator .
 auto:ReturnToTheBay auto:performedBy auto:CAVProcess .
@@ -934,6 +940,24 @@ auto:OpenTheDoorAtTheDestination auto:needs "[\"rightForRide\", \"?p\", \"?cav\"
 auto:OpenTheDoorAtTheDestination auto:adds "[\"doorOpen\", \"?cav\"]" .
 auto:OpenTheDoorAtTheDestination auto:right "Property Change \"?cav\"" .
 auto:OpenTheDoorAtTheDestination auto:basis "The Right for the ride is still held: it is taken back after the passenger is out." .
+auto:StopTheCav auto:processAction "MM-Move" ; auto:performer "CAVProcess" .
+auto:StopTheCav auto:parameters "[\"?p\", \"?cav\"]" .
+auto:StopTheCav auto:needs "[\"moving\", \"?cav\"]" .
+auto:StopTheCav auto:adds "[\"stopped\", \"?cav\"]" .
+auto:StopTheCav auto:removes "[\"moving\", \"?cav\"]" .
+auto:StopTheCav auto:fails "the CAV cannot stop safely here" .
+auto:StopTheCav auto:right "MM-Move \"?cav\"" .
+auto:StopTheCav auto:basis "The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side." .
+auto:StopTheCav auto:wdl "perform (MMM-PAT-V2.2) MM-Move Nil \"?cav\" With \"Speed=0\"" .
+auto:LetThePassengerOut auto:processAction "Property Change" ; auto:performer "HCIAUser" .
+auto:LetThePassengerOut auto:parameters "[\"?p\", \"?cav\"]" .
+auto:LetThePassengerOut auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:LetThePassengerOut auto:needs "[\"stopped\", \"?cav\"]" .
+auto:LetThePassengerOut auto:adds "[\"doorOpen\", \"?cav\"]" .
+auto:LetThePassengerOut auto:fails "the CAV cannot stop safely here" .
+auto:LetThePassengerOut auto:right "Property Change \"?cav\"" .
+auto:LetThePassengerOut auto:basis "The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut)." .
+auto:LetThePassengerOut auto:wdl "perform (MMM-PAT-V2.2) Property Change Nil \"?cav\" With \"OpenState=Open\"" .
 auto:GetOut auto:processAction "MM-Animate" ; auto:performer "Passenger" .
 auto:GetOut auto:parameters "[\"?p\", \"?cav\", \"?d\"]" .
 auto:GetOut auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
