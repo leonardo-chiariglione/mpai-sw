@@ -1581,7 +1581,13 @@ async function selfDriveNow(info) {
     say('You are in your CAV. Starting its driver again: it is ready in about a minute.');
     const r = await callMyCav();
     if (!r.ok) { say(`MMM self-drive: ${r.text}`); return; }
-    await sendTo(client.aboard.driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
+    // The CAV moves the Persona onto the front seat only under the Right to MM-Move it for the ride (the one the User gives when it gets in): given again here, because the Process is new. The page
+    // moves the eyes to that seat at once, as board() does, and then tells the CAV that the Persona is aboard.
+    const { taxi: taxiId, driver } = client.aboard, t = (client.things ?? []).find(x => x.ID === taxiId);
+    const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
+    if (given.http !== 200) { say(`The CAV could not be given the Right to seat you (${given.http}).`); return; }
+    if (t) { const [sx, sy] = besideTaxi(t, seatOf(taxiId)); Object.assign(client, { x: sx, y: sy, yaw: ((t.Yaw ?? 0) + 360) % 360, sent: '' }); await sendPose(); }
+    await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
     say('Your CAV is running and you are in it. Write "CAV, ..." to speak to it.');
     return;
   }
