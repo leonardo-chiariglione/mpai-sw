@@ -11,7 +11,7 @@ namespace Mpai.Pgm;
 // was asked. The model cannot add a step nor reword the order. The places are not named here: ?frontDoor and ?home are those of the State Planning reads.
 public static class OrderGoal
 {
-    private static readonly string[] Steps = ["stand_outside", "ring_bell", "wait_for_door", "tell_identity_if_asked", "open_door", "ask_who", "report_visitor", "greet_visitor", "other"];
+    private static readonly string[] Steps = ["stand_outside", "go_to_door", "ring_bell", "wait_for_door", "tell_identity_if_asked", "open_door", "ask_who", "report_visitor", "greet_visitor", "other"];
 
     // Language: that of the order (OrderVocabulary.LanguageOf), in which the A-User answers. Greeting: the words of the greeting, when one is asked.
     public sealed record Order(JsonObject Goal, bool OnBell, bool EveryTime, IReadOnlyList<string> Asked, string Language = "en", string Greeting = "Hello.");
@@ -46,6 +46,7 @@ public static class OrderGoal
         var schema = new JsonObject { ["type"] = "object", ["properties"] = properties, ["required"] = new JsonArray(properties.Select(p => (JsonNode)p.Key).ToArray()) };
         const string system = "A User gives an order to another User who serves it, in their apartment. The order is given to you whole and then in parts. For each part, say what it asks: "
             + "stand_outside: leave the apartment, go out, stand or wait in front of the entrance door; "
+            + "go_to_door: walk up to the door and stay there, inside, next to it (the part does not say out, outside, leave or the doorstep); "
             + "ring_bell: ring or press the doorbell; "
             + "wait_for_door: wait until the door OPENS (only when the part speaks of the door opening); "
             + "tell_identity_if_asked: say YOUR OWN name to somebody (the part says 'your identity', 'your name' or 'who you are'); "
@@ -75,6 +76,9 @@ public static class OrderGoal
             // a greeting is known by its words (any language of the list), whatever the model made of it
             if (said[i] != "report_visitor" && Greeting(parts[i]) is not null) said[i] = "greet_visitor";
             if (said[i] == "wait_for_door" && !Regex.IsMatch(part, @"\bopen")) said[i] = "stand_outside";
+            // "walk to the door" (2026-12-18, the user: Anna left the room): the door is walked up to, on this side of it; going out needs the words out, outside, leave, exit or the doorstep
+            if (said[i] is "stand_outside" or "other" && Regex.IsMatch(part, @"\b(go|walk|come|move|head|get|step)\b[^.]*\b(to|toward|towards|up to|next to)\b[^.]*\bdoor\b|\b(next to|beside|near|approach)\b[^.]*\bdoor\b")
+                && !Regex.IsMatch(part, @"\b(out|outside|outdoors|leave|exit|doorstep|front of|behind)\b")) said[i] = "go_to_door";
             // going out is only for a part that speaks of out or of the door: the model took "sing me a song" for it, and an A-User never does what was not ordered
             if (said[i] == "stand_outside" && !OrderVocabulary.Of("GoingOut").IsMatch(part)) said[i] = "other";
         }
@@ -125,6 +129,7 @@ public static class OrderGoal
             switch (step)
             {
                 case "stand_outside": Add("be outside, in front of the front door")["States"] = new JsonArray(State("outsideOf", "?home"), State("inFrontOf", "?frontDoor")); break;
+                case "go_to_door": Add("be next to the door, inside")["States"] = new JsonArray(State("byDoor", "?frontDoor")); break;
                 case "ring_bell": Add("ring the bell")["Happens"] = new JsonObject { ["Action"] = "MM-Add", ["Item"] = Item("DoorbellSound") }; break;
                 case "wait_for_door": Add("wait for the door to open")["Await"] = Event("door-opened", "Property Change", new JsonObject { ["ID"] = "?frontDoor" }); break;
                 case "tell_identity_if_asked":

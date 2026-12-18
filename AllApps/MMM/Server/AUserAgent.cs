@@ -694,6 +694,14 @@ public sealed partial class AUserAgent
                 if (avatar is null) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                 // the place as the Module names it (the name the human says) is the M-Location of that name
                 var at = Of("AtItem") is { } place ? places.GetValueOrDefault(place, place) : null;
+                // THE PLACE BY THE DOOR, INSIDE (2026-12-18, "walk to the door": Anna left the room): the Persona walks up to the door on its own side and stays in the room
+                if (at is not null && at.EndsWith(PlnAim.ByDoor, StringComparison.Ordinal) && FrontDoorOf(at[..^PlnAim.ByDoor.Length]) is { } byDoor && (string?)byDoor["id"] is { } byDoorId)
+                {
+                    await ApproachAsync(byDoorId);
+                    Say("A-User", "walking to the door");
+                    await AnswerAsync(pac, rq, true, "");
+                    return;
+                }
                 // A CLOSED DOOR ON THE WAY is opened first, as the A-User may (2026-11-27: the doors are Items; closed, a door stops a Persona)
                 if (at is not null)
                     foreach (var door in m.ClosedBetween(Where(), at))

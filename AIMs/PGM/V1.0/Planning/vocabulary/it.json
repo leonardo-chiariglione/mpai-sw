@@ -42,6 +42,7 @@
   "Replies": {
     "Steps": {
       "stand_outside": "uscire, chiudermi la porta alle spalle e stare davanti alla porta",
+      "go_to_door": "andare fino alla porta e restare accanto a essa",
       "ring_bell": "suonare il campanello",
       "wait_for_door": "aspettare che la porta si apra",
       "tell_identity_if_asked": "dire chi sono se me lo chiedono",

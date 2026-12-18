@@ -67,6 +67,7 @@
     "Note": "What the A-User says about an order, in the language of the order. {0} is filled in; {greeting} is the greeting's own words.",
     "Steps": {
       "stand_outside": "go out, close the door behind me and stand in front of it",
+      "go_to_door": "walk to the door and stay by it",
       "ring_bell": "ring the bell",
       "wait_for_door": "wait for the door to open",
       "tell_identity_if_asked": "say who I am if I am asked",

@@ -50,6 +50,7 @@ public sealed class ReadbackAim : PgmAim
             var parts = id.Split('-').ToList();
             if (parts.Count > 1 && parts[0] == "Apt") parts.RemoveAt(0);
             string Words(string x) => System.Text.RegularExpressions.Regex.Replace(x, "(?<=[a-z])(?=[A-Z])", " ").ToLowerInvariant();
+            if (parts.Count > 1 && parts[^1] == "ByDoor") return $"the door of the {Words(string.Join(" ", parts.Take(parts.Count - 1)))}";
             return parts.Count > 1 && parts[^1] == "Doorstep" ? $"the doorstep of the {Words(string.Join(" ", parts.Take(parts.Count - 1)))}" : "the " + Words(string.Join(" ", parts));
         }
         var offer = System.Text.RegularExpressions.Regex.Match(line, @"^\s*offer\s+(\w+)");

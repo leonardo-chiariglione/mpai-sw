@@ -68,6 +68,26 @@ public class PlanningTests(ITestOutputHelper output)
         Assert.Null(await OrderGoal.Of(new OnePerPart("stand_outside"), "prépare-moi un café", default));
     }
 
+    // "WALK TO THE DOOR" (2026-12-18, the user: Anna left the room): the door is walked up to, on this side of it; the A-User does not go out and does not close the door behind it.
+    [Fact]
+    public async Task WalkToTheDoorStaysInsideTheRoom()
+    {
+        var order = await OrderGoal.Of(new OnePerPart("stand_outside"), "walk to the door", default);
+        Assert.NotNull(order);
+        Assert.Equal(["go_to_door"], order.Asked);
+        Assert.Equal(["stand_outside"], (await OrderGoal.Of(new OnePerPart("stand_outside"), "go out and stand in front of the door", default))!.Asked);
+        Assert.Equal(["stand_outside"], (await OrderGoal.Of(new OnePerPart("stand_outside"), "leave the room through the door", default))!.Asked);
+        JsonObject Rel(string s, string r, string o) => new() { ["Relation"] = new JsonObject { ["Subject"] = s, ["Relation"] = r, ["Object"] = o } };
+        var state = new JsonObject { ["Relations"] = new JsonArray(Rel("Anna", PlnAim.At, "MeetingRoom"), Rel("Anna", PlnAim.Serves, "Pete"), Rel("MeetingRoom-door", PlnAim.OpenState, "Open"),
+            Rel("MeetingRoom-door", PlnAim.LeadsInto, "MeetingRoom"), Rel("MeetingRoom-door", PlnAim.LeadsOutTo, "MeetingsWing")) };
+        var (facts, me, human) = PlnAim.Facts(state);
+        var r = new Planning(Knowledge).Plan(order.Goal, facts, me!, human!);
+        output.WriteLine(r.Workflow ?? r.Reason);
+        Assert.NotNull(r.Workflow);
+        Assert.Equal([$"{Perform}MM-Animate At \"MeetingRoom-ByDoor\""], r.Lines);
+        Assert.Equal("go to the door of the meeting room", Mpai.Mmc.Rba.ReadbackAim.Describe(r.Lines[0]));
+    }
+
     // The vocabulary is one file per language, English the reference: every language has every area English has, and says its own default greeting.
     [Fact]
     public void EveryLanguageHasEveryAreaOfEnglish()

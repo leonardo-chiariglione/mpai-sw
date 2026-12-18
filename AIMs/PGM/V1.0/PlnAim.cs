@@ -94,6 +94,7 @@ public sealed class PlnAim : PgmAim
     }
 
     // The State of Domain Access as the facts Planning searches: where each is, which doors are open, and who serves whom (the one that is to act, and its H-User).
+    public const string ByDoor = "-ByDoor";      // the place by the door, inside: the id of the room behind the door and this
     public static (List<string[]> Facts, string? Me, string? Human) Facts(JsonObject? state)
     {
         var facts = new List<string[]>();
@@ -113,6 +114,9 @@ public sealed class PlnAim : PgmAim
             facts.AddRange([["frontDoor", door], ["hall", hall], ["doorstep", doorstep],
                 ["connects", door, hall, doorstep], ["connects", door, doorstep, hall], ["reaches", hall, door], ["reaches", doorstep, door],
                 ["inside", hall, "Home"], ["outsideOf", doorstep, "Home"], ["inFrontOf", doorstep, door], ["bellAt", doorstep, hall]]);
+            // THE PLACE BY THE DOOR, INSIDE (2026-12-18, "walk to the door"): on this side of the door, in the room behind it; reached by walking in the room, through no door
+            var by = hall + ByDoor;
+            facts.AddRange([["byDoor", by, door], ["connects", "Beside-" + door, hall, by], ["connects", "Beside-" + door, by, hall], ["open", "Beside-" + door], ["reaches", by, door]]);
         }
         return (facts, me, human);
     }

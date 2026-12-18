@@ -88,6 +88,18 @@
         "?o"
       ]
     ],
+    "byDoor": [
+      [
+        "at",
+        "?s",
+        "?l"
+      ],
+      [
+        "byDoor",
+        "?l",
+        "?o"
+      ]
+    ],
     "openState": [
       [
         "open",
