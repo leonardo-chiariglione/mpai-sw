@@ -1479,6 +1479,17 @@ async function takeMe(wanted) {
   if (p.none && /\bout\b/.test(wanted)) p = { kind: 'square' };
   if (p.none) return { ok: false, text: 'I find no place of that name in this world.' };
   if (p.which) return { ok: false, text: `which one do you mean: ${p.which.join(', ')}?` };
+  // "in front of my apartment" / "outside the library" (2026-12-18, the user: he said go in front of my apartment and the Persona went inside): the pavement outside the front door of that building, facing it
+  if (/\b(in front of|outside)\b/.test(wanted) && p.building && p.kind !== 'desk' && !client.aboard) {
+    const through = []; for (let r = p.room ?? p.building.rooms?.[0]; r?.door && through.length < 8; r = p.building.rooms.find(x => x.id === r.door.from)) through.unshift(r.door);
+    const front = through[0];
+    if (!front) return { ok: false, text: `I find no front door of the ${p.building.name}.` };
+    const [ox, oy] = origin['MVS'] ?? [0, 0];
+    const x = front.axis === 'x' ? front.x + front.outside * 2 : front.x, y = front.axis === 'y' ? front.y + front.outside * 2 : front.y;
+    const yaw = front.axis === 'x' ? (front.outside < 0 ? 90 : 270) : (front.outside < 0 ? 180 : 0);
+    const mv = await moveTo('MVS', ox, oy, x, y, yaw);
+    return mv.http === 200 ? { ok: true, text: `I am in front of the ${p.building.name}.` } : { ok: false, text: `I could not go there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  }
   if (p.kind === 'square') { await document.getElementById('outBtn').onclick(); return { ok: client.loc === 'MVS', text: client.loc === 'MVS' ? 'Metaverse Square.' : 'You could not go out: see what the M-Instance said.' }; }
   if (p.kind === 'rank') return toTaxiRank();
   // AN ENVIRONMENT OUTSIDE THE CITY IS REACHED BY TAXI, AND THE TAXI IS TOLD BY THE PERSON: no further than the rank

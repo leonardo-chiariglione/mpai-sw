@@ -40,6 +40,7 @@ public static class Pete
             + "cannot (anything else; target: what was asked). One step for each thing asked: never add a step that was not asked. "
             + "Examples. 'head outside and then see Maria' is go_outside, go_to_someone Maria. 'get up and walk over to the kitchen' is stand_up, go_to_place kitchen. "
             + "'would you take yourself to the library' is go_to_place library. 'arrange a conference' is create_meeting. 'call my CAV' or 'bring my car round' is call_cav. 'out you go' is go_outside. 'buy me a coffee' is cannot. 'go to the bus station' is go_to_place bus station: a named place is always go_to_place. "
+            + "'go in front of my apartment' is the single step go_to_place in front of apartment, and 'wait outside the library' is go_to_place outside library: the words in front of and outside stay in the target. "
             + (places.Count > 0 ? $"Places of this world: {string.Join(", ", places)}. " : "")
             + (others.Count > 0 ? $"Persons: {string.Join(", ", others)}." : "");
         var answer = JsonNode.Parse(await model.AnswerAsync(system, said, schema)) as JsonObject;
