@@ -1575,7 +1575,16 @@ async function selfDriveNow(info) {
   // The world is persistent (2026-12-18, the user: "I am no longer in the meeting room"): the Persona stays where the world has it; only the CAV is called. The person walks out to it.
   const say = t => { client.say['MMM self-drive'] = t; };
   await pause(1500);
-  if (client.aboard) { say('You are in your CAV.'); return; }
+  if (client.aboard) {
+    // ABOARD, AND THE CAV'S PROGRAM IS GONE (2026-12-18: the world was restarted, or the CAV program replaced, during a ride): the CAV is called - the world starts its program if it has stopped - and told that
+    // you are aboard, so that it takes you into its front seat and answers you again.
+    say('You are in your CAV. Starting its driver again: it is ready in about a minute.');
+    const r = await callMyCav();
+    if (!r.ok) { say(`MMM self-drive: ${r.text}`); return; }
+    await sendTo(client.aboard.driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
+    say('Your CAV is running and you are in it. Write "CAV, ..." to speak to it.');
+    return;
+  }
   say('Calling your CAV: it comes to the front of the Apartment in about a minute.');
   const r = await callMyCav();
   const inside = !!roomOf(client.at);
