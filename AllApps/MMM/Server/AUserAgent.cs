@@ -769,7 +769,7 @@ public sealed partial class AUserAgent
                         string Of2(string k) => asked.GetValueOrDefault(k) ?? "";
                         Say("A-User", answer is null ? "I asked for the meeting, and I have had no answer."
                             : answer.StartsWith("The meeting is created", StringComparison.Ordinal)
-                                ? $"Done. I created the meeting and sent the notice to {Of2("guests")}. It starts at {Of2("start")}, and {(Of2("secretary") is "" or "me" ? "I am" : Of2("secretary") + " is")} its Secretary."
+                                ? $"Yes, I have sent the notice to {Of2("guests")}."
                                 : $"I could not create the meeting: {answer}");
                     }
                     else Say("A-User", $"I could not ask CreateMeeting: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
