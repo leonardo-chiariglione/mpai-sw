@@ -67,8 +67,9 @@ public static class Taxis
     // THE PASSENGER'S SEAT AND THE DOOR (2026-11-28, the author: "make my persona get in"), metres in the frame of a taxi whose yaw is 0 (it faces north, its right side is east): the
     // seat behind the front passenger's, and the place on the pavement outside its door. Turned by the yaw of the taxi (positive turns to the west) and added to where the taxi is.
     public static readonly (double X, double Y) Seat = (0.42, -0.75), Door = (1.5, -0.8);
-    // The seat of the owner of a personal CAV (2026-12-18, the user: the windscreen was too far from where the person sits): the front seat on the right, beside the place of the driver; the taxi's seat is the rear one.
-    public static readonly (double X, double Y) FrontSeat = (0.42, 0.15);
+    // The seat of the owner of a personal CAV (2026-12-18, the user: "I want to sit at the driver's seat, not in the back seat"): the driver's seat, at the front on the left (the wheel is on the left, as the
+    // CAV drives on the right); the taxi's seat is the rear one on the right.
+    public static readonly (double X, double Y) FrontSeat = (-0.42, 0.15);
     public static (double X, double Y) Beside(double x, double y, double yawDegrees, (double X, double Y) offset)
     {
         var a = yawDegrees * Math.PI / 180;

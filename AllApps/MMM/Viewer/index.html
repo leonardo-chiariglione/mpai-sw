@@ -1578,15 +1578,20 @@ async function selfDriveNow(info) {
   if (client.aboard) {
     // ABOARD, AND THE CAV'S PROGRAM IS GONE (2026-12-18: the world was restarted, or the CAV program replaced, during a ride): the CAV is called - the world starts its program if it has stopped - and told that
     // you are aboard, so that it takes you into its front seat and answers you again.
-    say('You are in your CAV. Starting its driver again: it is ready in about a minute.');
+    // THE DRIVER'S SEAT (2026-12-18, the user: "I want to sit at the driver's seat, not in the back seat", whether the CAV's program runs or not): the Persona is the User's own, so the User moves it
+    // there at once (MM-Move of its Persona, as it does when it walks) - not through the CAV, which may be gone. The page follows where the world has the Persona, so it is the world that is moved.
+    const { taxi: taxiId, driver } = client.aboard, t = (client.things ?? []).find(x => x.ID === taxiId);
+    if (t) {
+      const [sx, sy] = besideTaxi(t, seatOf(taxiId)), yaw = ((t.Yaw ?? 0) + 360) % 360;
+      const moved = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: client.loc, With: [spatial('SA-' + client.name, sx - client.ox, sy - client.oy, yaw)] });
+      if (moved.http !== 200) { say(`I could not put you in the driver's seat (${moved.http}).`); return; }
+      Object.assign(client, { x: sx, y: sy, yaw, sent: '' });
+    }
+    say('You are in the driver\'s seat. Starting the CAV\'s driver: it is ready in about a minute.');
     const r = await callMyCav();
     if (!r.ok) { say(`MMM self-drive: ${r.text}`); return; }
-    // The CAV moves the Persona onto the front seat only under the Right to MM-Move it for the ride (the one the User gives when it gets in): given again here, because the Process is new. The page
-    // moves the eyes to that seat at once, as board() does, and then tells the CAV that the Persona is aboard.
-    const { taxi: taxiId, driver } = client.aboard, t = (client.things ?? []).find(x => x.ID === taxiId);
     const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
-    if (given.http !== 200) { say(`The CAV could not be given the Right to seat you (${given.http}).`); return; }
-    if (t) { const [sx, sy] = besideTaxi(t, seatOf(taxiId)); Object.assign(client, { x: sx, y: sy, yaw: ((t.Yaw ?? 0) + 360) % 360, sent: '' }); await sendPose(); }
+    if (given.http !== 200) { say(`The CAV could not be given the Right to carry you (${given.http}).`); return; }
     await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
     say('Your CAV is running and you are in it. Write "CAV, ..." to speak to it.');
     return;
@@ -2953,8 +2958,8 @@ function payCard(taxi, has) {
 // closes the door and, as it drives, moves the Persona with the taxi. At the arrival it opens the door and says so: the User takes the Right back, moves its Persona out onto the
 // pavement and says "out". The seat and the door are where Client/Taxis.cs says (Taxis.Seat, Taxis.Door), on the frame of a taxi of yaw 0 (it faces north, its right side is east).
 const TAXI_SEAT = [0.42, -0.75], TAXI_DOOR = [1.5, -0.8];
-// THE SEAT OF A RIDE (2026-12-18, the user: the windscreen was far and the rear window was beside the rider): a taxi's passenger sits at the rear right; the owner of a personal CAV, at the front right - the seat the CAV puts it on (Taxis.FrontSeat).
-const TAXI_FRONT_SEAT = [0.42, 0.15];
+// THE SEAT OF A RIDE (2026-12-18, the user: the windscreen was far and the rear window was beside the rider): a taxi's passenger sits at the rear right; the owner of a personal CAV, in the driver's seat - the seat the CAV puts it on (Taxis.FrontSeat).
+const TAXI_FRONT_SEAT = [-0.42, 0.15];     // the driver's seat (the CAV drives on the right, so the wheel is on the left: west of the centre of a car that faces north)
 const seatOf = id => /^CAV-My.+-Vehicle$/.test(id) ? TAXI_FRONT_SEAT : TAXI_SEAT;
 // A RIDE (2026-12-12): a taxi of the rank, or the CAV of a person (Apps\CAV\CAO\Mmm --personal: its vehicle CAV-My<name>-Vehicle, driven by the Process CAV-My<name>) - the same door, seat and dialogue.
 const isRide = id => /^Taxi-\d+$/.test(id) || /^CAV-My.+-Vehicle$/.test(id);
