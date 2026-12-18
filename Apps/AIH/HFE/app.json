@@ -2,7 +2,6 @@
     "Name": "Health Front End",
     "Description": "Health Front End (HFE) is a demo implementation of the client component of the MPAI AI for Health - Health Secure Platform (AIH-HSP) standard, available from the panoply of Thalia-web applications.\nYou can download an AI Module that processes AIH Data drawn from a publicly available database and trains the neural network inside it using a sample of health data selected by you (the more health data you use, the better the AI Module performs its task).\nYour HFE sends the AI Module with the trained neural network in it when the companion Health Back End (HBE) application calls. The HBE applies Federated Learning to the neural networks collected and uploads the AI Module that contains the improved neural network to the MPAI Store.",
     "WebManual": [
-        "Press Run: the App opens on Thalia's stage.",
         "Choose the AIM: Fall detection. The AIM is taken from the MPAI Store; the page says if an AIM is not there yet.",
         "Choose the data: a data set of the repository and one of its End Users. These are public data sets, not data of yours.",
         "Press Join the next round. You can change your choice, or withdraw, until the round starts.",
