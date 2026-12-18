@@ -2830,7 +2830,9 @@ function startTaxi() {
     for (let i = 0; i < 20 && !(client.things ?? []).some(t => t.ID === client.persona); i++) await pause(500);   // until the own Persona is seen
     const me = (client.things ?? []).find(t => t.ID === client.persona);
     // riding means being AT THE SEAT (2026-12-12: Philip, who stood within 1.3 m of Taxi-3, was taken for a passenger and never paid): within 35 cm of the seat, where the CAV puts a Persona it carries
-    const taxi = me && (client.things ?? []).find(t => isRide(t.ID) && (([sx, sy]) => Math.hypot(sx - me.X, sy - me.Y) < 0.35)(besideTaxi(t, seatOf(t.ID))));
+    // A personal CAV also takes a Persona that stands at either of its seats, the front one or the rear one of the rides before 2026-12-18 (the world keeps a Persona where it was): it is inside the car, aboard.
+    const near = (t, seat, r) => (([sx, sy]) => Math.hypot(sx - me.X, sy - me.Y) < r)(besideTaxi(t, seat));
+    const taxi = me && (client.things ?? []).find(t => isRide(t.ID) && (near(t, seatOf(t.ID), 0.35) || /^CAV-My.+-Vehicle$/.test(t.ID) && (near(t, TAXI_FRONT_SEAT, 0.9) || near(t, TAXI_SEAT, 0.9))));
     const driver = taxi && await driverOf(taxi.ID);
     if (!driver || client.aboard) return;
     client.aboard = { taxi: taxi.ID, driver };
