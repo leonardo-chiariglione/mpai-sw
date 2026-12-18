@@ -34,10 +34,10 @@ static class HealthRepository
             {
                 var id = (string?)entry["id"]; if (id is null) continue;
                 var l3 = JsonNode.Parse(await StoreHttp.GetStringAsync(url + "/MPAI/Store/L3/" + Uri.EscapeDataString(id)));
-                if (((string?)l3?["Description"] ?? "").StartsWith("Fall detection", StringComparison.Ordinal)) { aimId = id; version = (string?)entry["version"] ?? ((int?)entry["version"])?.ToString(); break; }
+                if (((string?)l3?["Description"] ?? "").StartsWith("Fall detection", StringComparison.Ordinal)) { aimId = id; version = entry["version"]?.ToString(); break; }
             }
         }
-        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException) { }
+        catch (Exception) { }                                              // a Store that does not answer, or answers something else: the AIM is not in it
         foreach (var a in shown["aims"]!.AsArray().OfType<JsonObject>().Where(a => (string?)a["id"] == "fall"))
         {
             a["inStore"] = aimId is not null;
