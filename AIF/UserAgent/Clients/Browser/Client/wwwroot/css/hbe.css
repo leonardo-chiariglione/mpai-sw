@@ -13,5 +13,5 @@
 .hbe .main { flex:1 1 0; min-width:0; }
 .hbe .how { flex:0 0 38%; max-width:520px; margin-top:12px; border:2px solid #000; border-radius:10px; padding:8px 18px 12px; background:#fff; color:#000; }
 .hbe .how h2 { margin-top:6px; }
-.hbe .how li { font-size:15px; margin:0 0 8px; }
+.hbe .how li { font-size:19px; line-height:1.4; margin:0 0 8px; }
 @media (max-width:900px) { .hbe .cols { flex-direction:column; } .hbe .how { flex:none; max-width:none; width:100%; box-sizing:border-box; } }

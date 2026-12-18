@@ -2,7 +2,6 @@
     "Name": "Health Back End",
     "Description": "Health Back End (HBE) is a demo implementation of the server component of the MPAI AI for Health - Health Secure Platform (AIH-HSP) standard, available from the panoply of Thalia-web applications.\nAt a time selected by the Manager, the HBE calls all companion Health Front End (HFE) applications that have joined and collects the AI Modules with the neural networks they have trained on health data selected by their users. The HBE applies Federated Learning to the neural networks collected and uploads the AI Module that contains the improved neural network to the MPAI Store.\nYou can only see the status of the round, when it starts and how many Health Front Ends have joined. Nobody is named.",
     "WebManual": [
-        "Press Run: the App opens on Thalia's stage.",
         "You see the status of the next round: waiting, scheduled, running or closed.",
         "You see when the round starts and how many Health Front Ends have joined it. Nobody is named.",
         "Only the Manager sets the time of the round."
