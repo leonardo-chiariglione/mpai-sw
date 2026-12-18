@@ -74,7 +74,7 @@
     "as fast as possible"
    ],
    "Reference": "HCIMessage.RouteCriterion:Time",
-   "Text": "A Route chosen by time: the one that takes the least time, counting the traffic lights met on the way.",
+   "Text": "QUICKEST: the Route that takes the least time to drive. Its time is the time of each road at its speed limit plus the wait at each traffic light on the way (about 8 s each). A longer Route with fewer traffic lights can be the quickest.",
    "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
   },
   {
@@ -90,7 +90,7 @@
     "least distance"
    ],
    "Reference": "HCIMessage.RouteCriterion:Distance",
-   "Text": "A Route chosen by distance: the one that is the shortest.",
+   "Text": "SHORTEST: the Route of the least distance, the sum of the lengths of its roads, whatever the speed limits and the traffic lights. The shortest need not be the quickest.",
    "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
   },
   {
@@ -107,7 +107,7 @@
     "the route with fewer traffic lights"
    ],
    "Reference": "HCIMessage.RouteCriterion:Lights",
-   "Text": "A Route chosen by the traffic lights on it: the one that meets the fewest.",
+   "Text": "FEWEST TRAFFIC LIGHTS: the Route that meets the fewest traffic lights on the way, whatever its length.",
    "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
   },
   {
@@ -123,7 +123,7 @@
     "the straightest route"
    ],
    "Reference": "HCIMessage.RouteCriterion:Turns",
-   "Text": "A Route chosen by its turns: the one that turns the fewest times.",
+   "Text": "FEWEST TURNS: the Route that changes direction the fewest times (a turn is a change of more than 30 degrees from one road to the next), whatever its length.",
    "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
   },
   {
@@ -140,7 +140,7 @@
     "the route with more houses"
    ],
    "Reference": "HCIMessage.RouteCriterion:Buildings",
-   "Text": "A Route chosen by the buildings along it: the one that passes the most.",
+   "Text": "MOST BUILDINGS: the Route that passes the most buildings for each 100 m driven (the buildings within 30 m of its roads), so that a longer Route is not better for being longer.",
    "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
   },
   {
@@ -161,7 +161,7 @@
     "the pleasant route"
    ],
    "Reference": "HCIMessage.RouteCriterion:Green",
-   "Text": "A Route chosen by the greenery along it: the one that passes the most. It needs the map to know where the green is.",
+   "Text": "MOST GREEN: the Route that passes the most greenery for each 100 m driven. It needs the map to know where the green is; where it does not, the CAV says so and does not guess.",
    "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
   },
   {

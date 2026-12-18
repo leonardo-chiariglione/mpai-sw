@@ -90,11 +90,12 @@ public class AmsAgreementTests
     [Fact]
     public async Task ANewProposalForgetsTheRouteChosenBefore()
     {
-        // the second Route chosen to the station, then another place asked for, then yes: the first Route to the hospital, not "no Route RTE0002 proposed"
+        // a Route chosen to the station (on this map one Route is best by every criterion, so there is no second one, and none is made up), then another place asked for, then yes: the first
+        // Route to the hospital, not "no Route RTE0001 proposed"
         var p = await Run((2, "Take me to the central station."), (6, "The second one."), (10, "Take me to the hospital instead."), (16, "Yes, let's go."));
         Assert.Equal(2, Proposed(p).Count);
         Assert.Contains("W20", Proposed(p)[1]);
-        Assert.Equal(new[] { "RTE0003" }, Driven(p));
+        Assert.Equal(new[] { "RTE0002" }, Driven(p));
     }
 
     // THE ROUTES BY CRITERION (2026-12-18, the user: "take me to the Theatre by the quickest route" only ever proposed Routes; and "shortest" is not "quickest" where a Route has more traffic lights).

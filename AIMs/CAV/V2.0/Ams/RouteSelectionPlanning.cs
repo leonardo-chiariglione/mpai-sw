@@ -65,7 +65,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         items.Add(new JsonObject
         {
             ["ItemID"] = "Routes",
-            ["Text"] = "Asked for a place, the car proposes the Routes to it with the time each takes, and moves only when the passenger agrees. A Route can be asked for as: " + string.Join(", ", judged.Select(RouteCriteria.Said))
+            ["Text"] = "Asked for a place, the car proposes the Routes to it with the time each takes, and moves only when the passenger agrees. Only the Routes that differ are proposed: where one Route is the best by every criterion, it is the only one. A Route can be asked for as: " + string.Join(", ", judged.Select(RouteCriteria.Said))
                 + (notJudged.Count > 0 ? ". The map has no data to tell which Route is: " + string.Join(", ", notJudged.Select(RouteCriteria.Said)) : "") + "."
         });
         items.Add(new JsonObject { ["ItemID"] = "Commands", ["Text"] = "On the way the passenger may ask the car to stop, to wait (suspend) and to go on (resume), or to go to another place." });
@@ -110,7 +110,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         var synonyms = new List<string> { $"the {ordinal} one" };
         if (index == 0) synonyms.AddRange(["how long", "how far", "how much time"]);
         if (index == 1) synonyms.AddRange(["the other one", "the other route", "the alternative", "the longer"]);
-        var kind = criteria is { Count: > 0 } ? ", " + string.Join(" and ", criteria.Select(RouteCriteria.Said)) : criteria is null ? (index == 0 ? ", the quickest" : ", another way") : ", another way";
+        var kind = criteria is { Count: > 0 } ? ", " + string.Join(" and ", criteria.Select(RouteCriteria.Said)) : "";
         return new JsonObject
         {
             ["ItemID"] = id, ["Name"] = $"the {ordinal} route", ["Synonyms"] = new JsonArray(synonyms.Select(x => (JsonNode)x).ToArray()),
@@ -317,18 +317,10 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         if (map!.WayPoints.All(w => w.Id != to)) return [];                  // a place the map does not have
         if (here.To != to && map.FastestRoute(here.To, to) is null) return [];
         // THE ROUTES BY CRITERION (2026-12-18): the best Route by each criterion the map can judge - the quickest (with its traffic lights), the shortest, the one with fewest lights, fewest turns, past
-        // most buildings - the same Route counted once, and one more way where there is one
+        // most buildings - the same Route counted once: where one Route is the best by every criterion it is the only one proposed, none is made up to give a choice
         var pool = new List<IReadOnlyList<RoadSegment>>();
         foreach (var criterion in RouteCriteria.All)
             if (RouteCriteria.Best(map, here.To, to, criterion, here) is { } best && !pool.Any(p => p.SequenceEqual(best))) pool.Add(best);
-        var quickest = pool.FirstOrDefault() ?? [];
-        IReadOnlyList<RoadSegment>? other = null;
-        foreach (var leftOut in quickest)
-        {
-            var without = new RoadMap(map.Id, map.OriginLat, map.OriginLon, map.WayPoints, map.Segments.Where(s => s != leftOut).ToList());
-            if (without.FastestRoute(here.To, to) is { } alt && !pool.Any(p => p.SequenceEqual(alt)) && (other is null || map.TravelTime(alt) < map.TravelTime(other))) other = alt;
-        }
-        if (other is not null) pool.Add(other);
         var list = new List<(string, IReadOnlyList<RoadSegment>)>();
         foreach (var rest in pool) { var id = $"RTE{++count:D4}"; list.Add((id, [here, .. rest])); criteriaOf[id] = []; }
         // each Route is the best for the criteria whose best value it has
