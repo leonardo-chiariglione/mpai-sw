@@ -67,6 +67,21 @@ road('Rank-Street', 'Rank Street', [(RANK_X, SQUARE_EDGE), (RANK_X, YS[1])])
 APT_FRONT = (-35.0, 20.0)
 m.box('asphalt', XS[1], APT_FRONT[1] - HALF, -0.05, APT_FRONT[0] + HALF, APT_FRONT[1] + HALF, Z_ROAD)
 road('Apartment-Street', 'Apartment Street', [(XS[1], APT_FRONT[1]), APT_FRONT])
+# THE CAMPUS STREETS (2026-12-18, the user: "add the necessary roads to connect all major buildings in the MMM-City"): the buildings of the campus - the Theatre, the Cafe, the Library and the MPAI
+# building - had no road, so no CAV could be sent to them. Each street is straight and starts ON a street that exists (the CAV's Offline Map joins streets where one ends on another), and ends
+# in front of the building, where its door is (Theatre: the main door on its north face; MPAI: the door on its west face, towards the Square; the Cafe and the Library: the face towards the street).
+# The Apartment Street goes on east along the north side of the Square (y=20, clear of its 15 m half-size) to the Library and, by the Square's east side, to the MPAI door.
+CAMPUS_STREETS = [
+    ('Theatre-Street', 'Theatre Street', (XS[1], -22.0), (-40.0, -22.0)),      # from Avenue x=-66 to the front of the Theatre (door at (-40, -27))
+    ('Cafe-Street', 'Cafe Street', (XS[1], 0.0), (-40.0, 0.0)),                # from Avenue x=-66 to the west face of the Cafe (x=-34.5)
+    ('Library-Street', 'Library Street', APT_FRONT, (13.0, 20.0)),             # on from the end of the Apartment Street, along the south face of the Library (y=25.5)
+    ('MPAI-Street', 'MPAI Street', (13.0, 20.0), (13.0, 0.0)),                 # from it, south to the front of the MPAI door at (18, 0)
+]
+for rid, rname, a, b in CAMPUS_STREETS:
+    (ax, ay), (bx, by) = a, b
+    m.box('asphalt', min(ax, bx) - (HALF if ax == bx else 0.0), min(ay, by) - (HALF if ay == by else 0.0), -0.05,
+          max(ax, bx) + HALF, max(ay, by) + HALF, Z_ROAD)
+    road(rid, rname, [a, b])
 # The Stadium (2026-12-12): for now only the space, a block of the grid with no buildings (a pitch and a sidewalk round it); its street leaves Street y=-66 to the middle of the block.
 STADIUM = (XS[2], YS[0], XS[3], YS[1])
 STADIUM_GATE = ((XS[2] + XS[3]) / 2, (YS[0] + YS[1]) / 2)

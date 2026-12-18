@@ -27704,6 +27704,78 @@
     "twoWay": true
    },
    {
+    "id": "Theatre-Street",
+    "name": "Theatre Street",
+    "kind": "urban",
+    "centreline": [
+     [
+      -66.0,
+      -22.0
+     ],
+     [
+      -40.0,
+      -22.0
+     ]
+    ],
+    "lanes": 2,
+    "laneWidth": 3.5,
+    "twoWay": true
+   },
+   {
+    "id": "Cafe-Street",
+    "name": "Cafe Street",
+    "kind": "urban",
+    "centreline": [
+     [
+      -66.0,
+      0.0
+     ],
+     [
+      -40.0,
+      0.0
+     ]
+    ],
+    "lanes": 2,
+    "laneWidth": 3.5,
+    "twoWay": true
+   },
+   {
+    "id": "Library-Street",
+    "name": "Library Street",
+    "kind": "urban",
+    "centreline": [
+     [
+      -35.0,
+      20.0
+     ],
+     [
+      13.0,
+      20.0
+     ]
+    ],
+    "lanes": 2,
+    "laneWidth": 3.5,
+    "twoWay": true
+   },
+   {
+    "id": "MPAI-Street",
+    "name": "MPAI Street",
+    "kind": "urban",
+    "centreline": [
+     [
+      13.0,
+      20.0
+     ],
+     [
+      13.0,
+      0.0
+     ]
+    ],
+    "lanes": 2,
+    "laneWidth": 3.5,
+    "twoWay": true
+   },
+   {
     "id": "Stadium-Street",
     "name": "Stadium Street",
     "kind": "urban",
