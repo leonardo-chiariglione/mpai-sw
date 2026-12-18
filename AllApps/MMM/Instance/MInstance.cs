@@ -1503,14 +1503,24 @@ public sealed class MInstance
                      .Any(t => Matches(t, action, item, location));
         if (denied) return false;
         for (var l = location; l is not null && items.TryGetValue(l, out var it); l = it.Location)
-            if (it.Holder == process || it.Public) return true;
+            if (Holds(process, it) || it.Public) return true;
         return false;
     }
 
     // THE RIGHTS A PROCESS HOLDS NOW. A Rights Item may carry a RightsTime: a Simple Time whose Start and End differ is the period the Rights are valid for (the Rights of a meeting
     // last as long as the meeting does); after its End they are not held. A Rights Item without one, or whose times are the same instant, does not expire.
-    private IEnumerable<JsonObject> Live(string process) =>
-        (holdings.GetValueOrDefault(process) ?? []).Select(r => items[r].Body!).Where(b => !Expired(b));
+    // THE RIGHTS OF AN H-USER ARE ITS A-USERS' TOO (2026-12-18, the user: "rights held by an H-User are shared with the A-Users unless those rights are explicitly withdrawn"): an A-User
+    // holds what its own Rights say and what its H-User holds now - never a copy, so that what the H-User gains or loses the A-User gains or loses with it. A May Not of either withdraws
+    // the matching May of both: that is how a Right is withdrawn from an A-User. What a Right names for one Item (the seat of the H-User's Persona) is the H-User's alone, since it names it.
+    private IEnumerable<JsonObject> Live(string process)
+    {
+        IEnumerable<JsonObject> Own(string p) => (holdings.GetValueOrDefault(p) ?? []).Select(r => items[r].Body!).Where(b => !Expired(b));
+        return processes.GetValueOrDefault(process) is { Kind: "User", Autonomous: true } && HumanProcessOf(process) is { } human && human != process ? Own(process).Concat(Own(human)) : Own(process);
+    }
+
+    // Does the Process, or the H-User it acts for, hold the Item? An A-User walks into the places of its H-User as it does its own.
+    private bool Holds(string process, Item it) =>
+        it.Holder == process || (processes.GetValueOrDefault(process) is { Kind: "User", Autonomous: true } && HumanProcessOf(process) is { } human && human != process && it.Holder == human);
 
     // The time the M-Instance goes by (a test moves it).
     public Func<DateTimeOffset> Clock { get; set; } = () => DateTimeOffset.UtcNow;
