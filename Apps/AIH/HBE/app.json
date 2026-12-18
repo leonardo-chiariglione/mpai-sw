@@ -1,7 +1,6 @@
 {
     "Name": "Health Back End",
-    "Description": "See when the next federated learning round of the Health Secure Platform starts, and how many Front Ends have joined it.",
-    "WhatItDoes": "Health Back End is the Back End of the Health Secure Platform (MPAI-AIH). At a time the Manager chooses, the Back End starts a federated learning round: each Health Front End that has joined trains the neural network on health data of its own, and the Back End keeps the networks it receives and publishes the network that comes out. You can only look: you see the status of the round, when it starts and how many Front Ends have joined. No participant is named.",
+    "Description": "Health Back End (HBE) is a demo implementation of the server component of the MPAI AI for Health - Health Secure Platform (AIH-HSP) standard, available from the panoply of MPAI applications in Thalia-web.\n\nAt a time selected by the Manager, the HBE calls the companion Health Front End (HFE) applications that have joined, and collects the AI Modules with the neural networks they have trained on health data selected by their users.\n\nThe HBE applies Federated Learning to the neural networks collected and uploads the AI Module that contains the improved neural network to the MPAI Store. You can only look: you see the status of the round, when it starts and how many Health Front Ends have joined. Nobody is named.",
     "WebManual": [
         "Press Run: the App opens on Thalia's stage.",
         "You see the status of the next round: waiting, scheduled, running or closed.",
@@ -15,9 +14,18 @@
     "UseCase": "HSP",
     "NoModule": true,
     "ComesWithThalia": true,
-    "Keywords": ["health", "federated learning", "back end", "neural network"],
-    "Categories": ["Health"],
-    "Languages": ["en"],
+    "Keywords": [
+        "health",
+        "federated learning",
+        "back end",
+        "neural network"
+    ],
+    "Categories": [
+        "Health"
+    ],
+    "Languages": [
+        "en"
+    ],
     "Asks": [],
     "Keeps": "The time of the next round and how many Front Ends have joined: no name, no health data."
 }

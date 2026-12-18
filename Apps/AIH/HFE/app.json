@@ -1,7 +1,6 @@
 {
     "Name": "Health Front End",
-    "Description": "Choose the fall detection AIM and health data from the repository, and join the next federated learning round.",
-    "WhatItDoes": "Health Front End is the Front End of the Health Secure Platform (MPAI-AIH). You choose an AIM that holds a neural network, fall detection, and the health data of one End User of a public data set from the repository used to test federated learning. You join the next round: when the Manager starts it, your Front End trains the network on that data and sends the trained network to the Back End. Nobody is named: the Back End shows only how many Front Ends have joined.",
+    "Description": "Health Front End (HFE) is a demo implementation of the client component of the MPAI AI for Health - Health Secure Platform (AIH-HSP) standard, available from the panoply of MPAI applications in Thalia-web.\n\nYou can download an AI Module that processes AIH Data drawn from a publicly available database and trains the neural network inside it using a sample of health data selected by you (the more health data you use, the better the AI Module performs its task).\n\nYour HFE sends the AI Module with the trained neural network in it when the companion Health Back End (HBE) application calls. The HBE applies Federated Learning to the neural networks collected and uploads the AI Module that contains the improved neural network to the MPAI Store.",
     "WebManual": [
         "Press Run: the App opens on Thalia's stage.",
         "Choose the AIM: Fall detection. The AIM is taken from the MPAI Store; the page says if an AIM is not there yet.",
@@ -16,9 +15,20 @@
     "UseCase": "HSP",
     "NoModule": true,
     "ComesWithThalia": true,
-    "Keywords": ["health", "federated learning", "front end", "fall"],
-    "Categories": ["Health"],
-    "Languages": ["en"],
-    "Asks": ["the AIM and the health data you choose"],
+    "Keywords": [
+        "health",
+        "federated learning",
+        "front end",
+        "fall"
+    ],
+    "Categories": [
+        "Health"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "the AIM and the health data you choose"
+    ],
     "Keeps": "Your choice of AIM and data until the round, under a mark that does not name you."
 }

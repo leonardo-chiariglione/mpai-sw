@@ -19,6 +19,7 @@ public partial class HbeShell : ComponentBase
     private string? at;
     private int joined;
     private bool manager, busy;
+    private List<string> manual = [];
 
     private string StatusText => status switch
     {
@@ -38,6 +39,7 @@ public partial class HbeShell : ComponentBase
 
     protected override async Task OnInitializedAsync()
     {
+        try { manual = [.. JsonNode.Parse(await Http.GetStringAsync("api/appinfo/HBE"))!["manual"]!.AsArray().Select(x => (string)x!)]; } catch { }
         await LoadAsync();
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }

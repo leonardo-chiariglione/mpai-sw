@@ -22,6 +22,7 @@ public partial class HfeShell : ComponentBase
     private string aim = "", dataset = "", endUser = "", mine = "", disclaimer = "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.";
     private string said = "Choose an AIM and the data, then join the next round.";
     private bool busy;
+    private List<string> manual = [];
 
     private Aim? Current => aims.FirstOrDefault(a => a.Id == aim);
     private Set? CurrentSet => Current?.Sets.FirstOrDefault(s => s.Id == dataset);
@@ -36,6 +37,7 @@ public partial class HfeShell : ComponentBase
 
     protected override async Task OnInitializedAsync()
     {
+        try { manual = [.. JsonNode.Parse(await Http.GetStringAsync("api/appinfo/HFE"))!["manual"]!.AsArray().Select(x => (string)x!)]; } catch { }
         try
         {
             var root = JsonNode.Parse(await Http.GetStringAsync("api/health/repository"))!;

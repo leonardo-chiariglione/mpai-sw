@@ -497,7 +497,7 @@ function typePicker(items) {
     if (infoFor !== id) return;                                             // the mouse has moved on
     place();
     info.innerHTML = '<h4>What it does</h4><p class="what"></p>';
-    info.querySelector('.what').textContent = d.whatItDoes || (items.find(i => i.id === id) || {}).name || id;
+    info.querySelector('.what').textContent = d.whatItDoes || (items.find(i => i.id === id) || {}).name || id; info.querySelector('.what').style.whiteSpace = 'pre-line';
     if (d.warning) { const w = document.createElement('p'); w.className = 'warning'; w.textContent = '⚠ ' + d.warning; info.appendChild(w); }
     const h = document.createElement('h4'); h.textContent = 'How to use it'; info.appendChild(h);
     if (Array.isArray(d.manual) && d.manual.length) { const ol = document.createElement('ol'); for (const line of d.manual) { const li = document.createElement('li'); li.textContent = line; ol.appendChild(li); } info.appendChild(ol); }
@@ -534,7 +534,7 @@ function appCard(id, sides, ws) {
     card.innerHTML = `<div class="head"><img alt="" src="${a.icon}"><div><h3></h3><div class="id"></div></div></div><p class="desc"></p>`;
     card.querySelector('h3').textContent = a.name;
     card.querySelector('.id').textContent = `${id} - Module ${a.module || '?'}`;
-    card.querySelector('.desc').textContent = a.description;
+    card.querySelector('.desc').textContent = a.description; card.querySelector('.desc').style.whiteSpace = 'pre-line';      // paragraphs of an App's description
     const warnOf = Object.values(sides).map(s => s && s.warning).find(Boolean) || a.warning;
     if (warnOf) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '⚠ ' + warnOf; card.querySelector('.desc').after(w); }
     for (const where of ws) card.appendChild(row(id, where, sides[where]));

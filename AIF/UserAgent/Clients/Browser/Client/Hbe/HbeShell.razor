@@ -11,6 +11,8 @@
   <div class="said"><div class="answer">@said</div></div>
 
   <div class="hbebody">
+  <div class="cols">
+  <div class="main">
     <div class="own">
       <h2>Next round: @StatusText</h2>
       @if (at is not null)
@@ -33,5 +35,12 @@
         </div>
       </div>
     }
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in manual) { <li>@line</li> }</ol> }
+  </aside>
+  </div>
   </div>
 </div>
