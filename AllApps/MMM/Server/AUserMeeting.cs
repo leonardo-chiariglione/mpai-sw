@@ -21,26 +21,52 @@ public sealed partial class AUserAgent
             .FirstOrDefault(r => (string?)r["kind"] == "meeting" && r["door"] is JsonObject && ((string?)r["id"] is { } id) && (at == id || at.StartsWith(id + "-", StringComparison.Ordinal)));
     }
 
-    // The State of a meeting room, in the terms of the home's: where the A-User is, whom it serves, what the door leads into and out to, and where each place is.
+    private string? SeatFile => OrderFile is null ? null : Path.Combine(Path.GetDirectoryName(OrderFile)!, "seat.txt");
+
+    // The meeting room of the world and the seat the A-User has in it: the seat it last sat in (kept in a file, so that it is still its seat after a restart), else the first seat nobody has.
+    private (JsonObject Room, string Seat)? SeatOfTheAUser()
+    {
+        var rooms = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
+            .Where(r => (string?)r["kind"] == "meeting" && r["door"] is JsonObject && r["seats"] is JsonArray).ToList();
+        if (lastSeat is null && SeatFile is { } f && File.Exists(f)) lastSeat = File.ReadAllText(f).Trim();
+        if (lastSeat is not null && rooms.FirstOrDefault(r => r["seats"]!.AsArray().Any(q => (string?)q?["id"] == lastSeat)) is { } mine) return (mine, lastSeat);
+        var taken = m.View().Split(", ").Select(v => v.TrimEnd('~')).Where(v => !v.StartsWith(Persona + "@", StringComparison.Ordinal)).Select(v => v[(v.IndexOf('@') + 1)..]).ToHashSet();
+        foreach (var r in rooms)
+            if (r["seats"]!.AsArray().OfType<JsonObject>().Where(q => (bool?)q["own"] != true).Select(q => (string)q["id"]!).FirstOrDefault(id => !taken.Contains(id)) is { } free) return (r, free);
+        return null;
+    }
+
+    // The State of a meeting room, in the terms of the home's: where the A-User is, whom it serves, what the door leads into and out to, and where each place is. From outside the room it
+    // says where the A-User's seat and the door are, so that "return to your seat" is a walk to it.
     private JsonObject? MeetingState()
     {
-        if (MeetingRoomOf() is not { } room || (string?)room["id"] is not { } roomId || room["door"] is not JsonObject door || (string?)door["id"] is not { } doorId || (string?)door["from"] is not { } corridor) return null;
+        var inside = MeetingRoomOf();
+        if (inside is null && DomainState() is not null) return null;      // in a home the State is the home's
+        var outside = inside is null ? SeatOfTheAUser() : null;
+        if ((inside ?? outside?.Room) is not { } room || (string?)room["id"] is not { } roomId || room["door"] is not JsonObject door || (string?)door["id"] is not { } doorId || (string?)door["from"] is not { } corridor) return null;
         var me_ = User.Split('-')[0];
         var relations = new JsonArray();
         void Is(string subject, string relation, string value) => relations.Add(new JsonObject
         {
             ["Relation"] = new JsonObject { ["Subject"] = subject, ["Relation"] = relation, ["Object"] = value }, ["Source"] = "captured"
         });
-        Is(me_, PlnAim.At, roomId);
+        Is(me_, PlnAim.At, inside is not null ? roomId : Where() ?? corridor);
         // the seat the A-User had in this room, kept when it is seated and carried to the planner: "return to your seat" is a walk to it
-        if (Where() is { } here && here != roomId && here.StartsWith(roomId + "-", StringComparison.Ordinal)) lastSeat = here;
+        if (inside is not null && Where() is { } here && here != roomId && here.StartsWith(roomId + "-", StringComparison.Ordinal) && here != lastSeat)
+        {
+            lastSeat = here;
+            if (SeatFile is { } sf) File.WriteAllText(sf, here);
+        }
         // WHERE THE THINGS ARE, by the words a person uses for them: the place of each is a fact of the State, so that "go to the seat" and "go to the door" are one Action of the A-User
-        if (lastSeat is not null) Is("seat", PlnAim.PlaceOf, lastSeat);
+        if ((lastSeat ?? outside?.Seat) is { } seat) Is("seat", PlnAim.PlaceOf, seat);
         Is("door", PlnAim.PlaceOf, roomId + PlnAim.ByDoor);
         Is(me_, PlnAim.Serves, HUserName());
-        Is(doorId, PlnAim.OpenState, "Open");          // the doors of the building stand open: who may go through is the Rights of the M-Instance
-        Is(doorId, PlnAim.LeadsInto, roomId);
-        Is(doorId, PlnAim.LeadsOutTo, corridor);
+        if (inside is not null)
+        {
+            Is(doorId, PlnAim.OpenState, "Open");          // the doors of the building stand open: who may go through is the Rights of the M-Instance
+            Is(doorId, PlnAim.LeadsInto, roomId);
+            Is(doorId, PlnAim.LeadsOutTo, corridor);
+        }
         foreach (var (id, _) in m.List("MMM-LOC")) Is(id, PlnAim.Within, m.Get(id)?.Location ?? m.ID);
         if ((string?)m.InfoOf(User)?["Persona"] is { } persona && m.Get(persona)?.Location is { } place) Is(persona, PlnAim.Within, place);
         return new JsonObject { ["Header"] = "MMC-STT-V2.5", ["StateID"] = PgmAim.NewId("stt"), ["StateTime"] = PgmAim.Time(), ["Relations"] = relations };
