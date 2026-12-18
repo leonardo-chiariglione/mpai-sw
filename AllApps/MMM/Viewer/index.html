@@ -1571,31 +1571,39 @@ async function showNow(info) {
 // MMM SELF-DRIVE (2026-12-18, the user: "the app where an H-user calls its CAV, then visits MMM-city"): its own CAV is called (the same call as Pete's
 // "call my CAV": its Process starts and its vehicle waits in front of the Apartment). The person walks up to it and speaks to it: "CAV, take me out for a ride" (the CAV opens its door to its
 // owner when the owner's Persona is near it). The dialogue about the route, the stops, the battery and the views is the CAV's (HCI, an A-User): it is not made here.
+// IN ITS OWN CAV (2026-12-18, the user: "make sure that you save the driver's seat in the CAV. I do not want to spend another hour in the future"): the Persona that is in the CAV of its User is put
+// in the driver's seat and its driver is made ready - when it is pressed in Self-drive, and also whenever the page finds the Persona already inside it (after the world or the CAV's program was
+// restarted, the page loaded again), so that nobody has to do anything to be seated again. Once at a time.
+let seating = false;
+async function seatInMyCav(say) {
+  if (seating || !client.aboard) return;
+  seating = true;
+  try {
+      // ABOARD, AND THE CAV'S PROGRAM IS GONE (2026-12-18: the world was restarted, or the CAV program replaced, during a ride): the CAV is called - the world starts its program if it has stopped - and told that
+      // you are aboard, so that it takes you into its front seat and answers you again.
+      // THE DRIVER'S SEAT (2026-12-18, the user: "I want to sit at the driver's seat, not in the back seat", whether the CAV's program runs or not): the Persona is the User's own, so the User moves it
+      // there at once (MM-Move of its Persona, as it does when it walks) - not through the CAV, which may be gone. The page follows where the world has the Persona, so it is the world that is moved.
+      const { taxi: taxiId, driver } = client.aboard, t = (client.things ?? []).find(x => x.ID === taxiId);
+      if (t) {
+        const [sx, sy] = besideTaxi(t, seatOf(taxiId)), yaw = ((t.Yaw ?? 0) + 360) % 360;
+        const moved = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: client.loc, With: [spatial('SA-' + client.name, sx - client.ox, sy - client.oy, yaw)] });
+        if (moved.http !== 200) { say(`I could not put you in the driver's seat (${moved.http}).`); return; }
+        Object.assign(client, { x: sx, y: sy, yaw, sent: '' });
+      }
+      say('You are in the driver\'s seat. Starting the CAV\'s driver: it is ready in about a minute.');
+      const r = await callMyCav();
+      if (!r.ok) { say(`MMM self-drive: ${r.text}`); return; }
+      const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
+      if (given.http !== 200) { say(`The CAV could not be given the Right to carry you (${given.http}).`); return; }
+      await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
+      say('Your CAV is running and you are in it. Write "CAV, ..." to speak to it.');
+  } finally { seating = false; }
+}
 async function selfDriveNow(info) {
   // The world is persistent (2026-12-18, the user: "I am no longer in the meeting room"): the Persona stays where the world has it; only the CAV is called. The person walks out to it.
   const say = t => { client.say['MMM self-drive'] = t; };
   await pause(1500);
-  if (client.aboard) {
-    // ABOARD, AND THE CAV'S PROGRAM IS GONE (2026-12-18: the world was restarted, or the CAV program replaced, during a ride): the CAV is called - the world starts its program if it has stopped - and told that
-    // you are aboard, so that it takes you into its front seat and answers you again.
-    // THE DRIVER'S SEAT (2026-12-18, the user: "I want to sit at the driver's seat, not in the back seat", whether the CAV's program runs or not): the Persona is the User's own, so the User moves it
-    // there at once (MM-Move of its Persona, as it does when it walks) - not through the CAV, which may be gone. The page follows where the world has the Persona, so it is the world that is moved.
-    const { taxi: taxiId, driver } = client.aboard, t = (client.things ?? []).find(x => x.ID === taxiId);
-    if (t) {
-      const [sx, sy] = besideTaxi(t, seatOf(taxiId)), yaw = ((t.Yaw ?? 0) + 360) % 360;
-      const moved = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: client.loc, With: [spatial('SA-' + client.name, sx - client.ox, sy - client.oy, yaw)] });
-      if (moved.http !== 200) { say(`I could not put you in the driver's seat (${moved.http}).`); return; }
-      Object.assign(client, { x: sx, y: sy, yaw, sent: '' });
-    }
-    say('You are in the driver\'s seat. Starting the CAV\'s driver: it is ready in about a minute.');
-    const r = await callMyCav();
-    if (!r.ok) { say(`MMM self-drive: ${r.text}`); return; }
-    const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
-    if (given.http !== 200) { say(`The CAV could not be given the Right to carry you (${given.http}).`); return; }
-    await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
-    say('Your CAV is running and you are in it. Write "CAV, ..." to speak to it.');
-    return;
-  }
+  if (client.aboard) { await seatInMyCav(say); return; }
   say('Calling your CAV: it comes to the front of the Apartment in about a minute.');
   const r = await callMyCav();
   const inside = !!roomOf(client.at);
@@ -2848,6 +2856,8 @@ function startTaxi() {
     if (!driver || client.aboard) return;
     client.aboard = { taxi: taxi.ID, driver };
     client.say['User'] = `You are in ${taxi.ID}.`;
+    // inside the CAV of its own User: the driver's seat and its driver are made ready here, with no need to press Self-drive (the world or the CAV's program may have been restarted)
+    if (/^CAV-My.+-Vehicle$/.test(taxi.ID)) seatInMyCav(t => { client.say['CAV'] = t; });
     await listenTo(taxi.ID, driver);
   })();
 }
