@@ -237,7 +237,7 @@ async Task Announce(string text)
     if (await Task.Run(() => Announcement(root, text)) is { } pcm) say["Speech"] = Convert.ToBase64String(pcm);
     Console.WriteLine($"  announced to {to}: '{text}' ({await ride.Tell(process, to, say)})");
 }
-(double X, double Y, double Yaw) SeatOf((double X, double Y, double Yaw) taxi) { var s = Taxis.Beside(taxi.X, taxi.Y, taxi.Yaw, Taxis.Seat); return (s.X, s.Y, taxi.Yaw); }
+(double X, double Y, double Yaw) SeatOf((double X, double Y, double Yaw) taxi) { var s = Taxis.Beside(taxi.X, taxi.Y, taxi.Yaw, personal ? Taxis.FrontSeat : Taxis.Seat); return (s.X, s.Y, taxi.Yaw); }
 var moving = new CancellationTokenSource();
 var mover = Task.Run(async () =>
 {
@@ -417,7 +417,7 @@ try
     var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async persona =>
     {   // the passenger on board is moved onto the seat by the CAV, under the Right its User gave it (2026-12-10)
         // where the vehicle IS (2026-12-12: from the start of the route it put Philip at the north end of Rank Street, behind the taxis): its Item, as the M-Instance has it
-        var here = await VehicleNow() ?? latest ?? Pose(sim); var s = Taxis.Beside(here.X, here.Y, here.Yaw, Taxis.Seat); var spot = (s.X, s.Y, here.Yaw);
+        var here = await VehicleNow() ?? latest ?? Pose(sim); var s = Taxis.Beside(here.X, here.Y, here.Yaw, personal ? Taxis.FrontSeat : Taxis.Seat); var spot = (s.X, s.Y, here.Yaw);
         var r = await process.PerformAsync("MM-Move", Uc2.C(persona, from: ride.Loc, to: LocOf(spot), with: Attitude(spot, persona + "-seat")));
         Console.WriteLine($"  {persona} moved onto the seat ({r.Http})");
     }, moving.Token)) : Task.CompletedTask;
