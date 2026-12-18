@@ -53,13 +53,13 @@
 
     <div class="own">
       <h2>3. The round</h2>
-      @if (mine is not null)
+      @if (mine.Length > 0)
       {
         <p><b>You have joined</b> with @mine.</p>
       }
       <div class="picks">
-        <button class="act go" disabled="@(busy || endUser.Length == 0)" @onclick="JoinAsync">@(mine is null ? "Join the next round" : "Change my choice")</button>
-        @if (mine is not null) { <button class="act" disabled="@busy" @onclick="LeaveAsync">Withdraw</button> }
+        <button class="act go" disabled="@(busy || endUser.Length == 0)" @onclick="JoinAsync">@(mine.Length == 0 ? "Join the next round" : "Change my choice")</button>
+        @if (mine.Length > 0) { <button class="act" disabled="@busy" @onclick="LeaveAsync">Withdraw</button> }
       </div>
     </div>
   </div>
@@ -67,6 +67,7 @@
     <h2>How to use it</h2>
     @if (manual.Count == 0) { <p>Not written yet.</p> }
     else { <ol>@foreach (var line in manual) { <li>@line</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
   </aside>
   </div>
   </div>

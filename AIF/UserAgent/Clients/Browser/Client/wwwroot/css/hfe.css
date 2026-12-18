@@ -18,3 +18,4 @@
 .hfe .how h2 { margin-top:6px; }
 .hfe .how li { font-size:19px; line-height:1.4; margin:0 0 8px; }
 @media (max-width:900px) { .hfe .cols { flex-direction:column; } .hfe .how { flex:none; max-width:none; width:100%; box-sizing:border-box; } }
+.hfe .how .where { font-size:15px; margin:14px 0 4px; padding-top:10px; border-top:1px solid #000; color:#222; }
