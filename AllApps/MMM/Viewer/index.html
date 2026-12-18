@@ -60,7 +60,7 @@
 <body>
 <div id="panel"><h1 id="title">M-Instance</h1><div id="recent" class="muted">waiting for the M-Instance...</div></div>
 <div id="notice"></div>
-<div id="bar"><button id="ghostBtn" style="order:7" title="G">Leave my body</button><button id="exitBtn" style="order:99" title="Close the world: your Persona stays where it is">Exit</button></div><div id="handsList"></div>
+<div id="bar"><button id="ghostBtn" style="order:7;display:none" title="G">Leave my body</button><button id="exitBtn" style="order:99;display:none" title="Close the world: your Persona stays where it is">Exit</button></div><div id="handsList"></div>
 <div id="summary" hidden><h2><span id="summaryTitle">Summary</span><span><button id="summaryClose" title="Close this panel">&times;</button><button id="summaryUpdate" title="A new summary, from everything said until now">Update</button></span></h2><div id="summaryText"></div></div>
 <div id="secHelp" hidden><h3 id="secHead">Say to the Secretary</h3>
 <input id="secText" type="text" placeholder="Write to the Secretary, then Enter (for example: raise my hand)" autocomplete="off" style="width:100%;box-sizing:border-box;margin:2px 0 6px;padding:6px 8px;font-size:14px;background:#111;color:#eee;border:1px solid #f2c94c;border-radius:6px">
@@ -1716,6 +1716,8 @@ async function peteStep(step) {
     case 'go_to_someone': return goToSomeone(target);
     case 'create_meeting': return createMeeting(client.hName);
     case 'call_cav': return callMyCav();
+    case 'leave_body': return window.mmmGhost(true) ? { ok: true, text: 'You are out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. Say: return to your body.' } : { ok: true, text: 'You are out of your body already.' };      // the H-User's own: it is done, nothing is said back
+    case 'return_body': return window.mmmGhost(false) ? { ok: true, text: 'You are back in your body.' } : { ok: true, text: 'You are in your body.' };
     case 'stand_up': if (client.seated) await standUp(); return { ok: !client.seated, text: client.seated ? 'I could not stand up.' : 'I am standing.' };
     case 'sit': if (client.seated) return { ok: true, text: 'I am sitting.' };
       if (client.at === lifeSeat(LIFE.desk)?.room) return takeMe('desk');
@@ -2836,6 +2838,7 @@ const GROUND_TESTS = [            // as Apps\CAV\CAO\Mmm\Ground.cs: the CAV runs
 ];
 function startGround() {
   client.groundStarted = true;
+  return;      // THE CAVs BUTTON IS DROPPED (2026-12-18, the user: no buttons at the foot of the page; the Stop button of Thalia closes the App): the Proving Ground CAVs are not called from a button any more
   const b = barAdd(document.createElement('button'), 9);
   b.textContent = 'CAVs'; b.title = 'At the Proving Ground: choose one of the CAVs Alpha, Beta, Gamma and a test for it to run.';
   let listening = false;
@@ -3233,6 +3236,7 @@ if (client) {
     ghostBtn.textContent = 'Back in my body'; client.say['User'] = 'Out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. G brings you back.';
   }
   ghostBtn.addEventListener('click', e => { toggleGhost(); ghostBtn.blur(); });
+  window.mmmGhost = want => { if (!!client.ghost === want) return false; toggleGhost(); return true; };      // "Leo, leave your body" / "Leo, return to your body" (2026-12-18)
   addEventListener('keydown', e => { if (e.key.toLowerCase() === 'g' && !e.repeat && !/input|textarea/i.test(e.target.tagName)) toggleGhost(); });
   join();
 }
