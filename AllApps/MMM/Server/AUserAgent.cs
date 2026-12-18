@@ -424,10 +424,10 @@ public sealed partial class AUserAgent
         bool Named((JsonObject Building, JsonObject Room) x) => x.Room["seats"] is JsonArray && (said.Contains(((string?)x.Room["name"] ?? "").ToLowerInvariant()) || (string?)x.Room["kind"] is { } k && said.Contains(k));
         var home = HomeOf(from);
         var target = all.Where(Named).OrderByDescending(x => (string?)x.Building["id"] == home).FirstOrDefault();
+        if (seatId is not null && all.FirstOrDefault(x => x.Room["seats"] is JsonArray ss && ss.Any(q => (string?)q?["id"] == seatId)) is { Room: not null } owning) target = owning;
         if (target.Room is null && said.Contains("sofa")) target = all.FirstOrDefault(x => (string?)x.Room["kind"] == "living");
         if (target.Room is null) target = all.FirstOrDefault(x => x.Room["seats"] is JsonArray s && ((string?)x.Room["id"] == from || s.Any(q => (string?)q?["id"] == from)));
         if (target.Room is null) { Say("A-User", "Where shall I sit? Say for example: sit down in the living room."); return false; }
-        if (seatId is not null && all.FirstOrDefault(x => x.Room["seats"] is JsonArray ss && ss.Any(q => (string?)q?["id"] == seatId)) is { Room: not null } owning) target = owning;
         var name = ((string?)target.Room["name"] ?? "room").ToLowerInvariant();
         var taken = m.View().Split(", ").Select(v => v.TrimEnd('~')).Where(v => !v.StartsWith(Persona + "@", StringComparison.Ordinal)).Select(v => v[(v.IndexOf('@') + 1)..]).ToHashSet();
         // THE HUMAN'S OWN CHAIR (the one behind the desk) is taken only when the human asks for it.
@@ -464,6 +464,10 @@ public sealed partial class AUserAgent
         Say("A-User", r.Http is >= 200 and < 300 ? $"I am sitting in the {name}." : $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
         return r.Http is >= 200 and < 300;
     }
+
+    private bool IsSeatOfAMeetingRoom(string place) =>
+        World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
+            .Any(r => (string?)r["kind"] == "meeting" && r["seats"] is JsonArray seats && seats.Any(q => (string?)q?["id"] == place));
 
     // Where the A-User's Persona is: the M-Location it stands in.
     private string? Where() => (string?)m.InfoOf(User)?["Location"];
@@ -696,6 +700,12 @@ public sealed partial class AUserAgent
                 if (avatar is null) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                 // the place as the Module names it (the name the human says) is the M-Location of that name
                 var at = Of("AtItem") is { } place ? places.GetValueOrDefault(place, place) : null;
+                // A SEAT IS GIVEN BY THE BUILDING SERVICE (2026-12-18, "return to your seat": "may not take Anna's Persona to MeetingRoom-S2"): going to a seat of a meeting room is taking it, as to sit is
+                if (at is not null && IsSeatOfAMeetingRoom(at))
+                {
+                    await AnswerAsync(pac, rq, await SitAsync("", at), "InsRights");
+                    return;
+                }
                 // THE PLACE BY THE DOOR, INSIDE (2026-12-18, "walk to the door": Anna left the room): the Persona walks up to the door on its own side and stays in the room
                 if (at is not null && at.EndsWith(PlnAim.ByDoor, StringComparison.Ordinal) && FrontDoorOf(at[..^PlnAim.ByDoor.Length]) is { } byDoor && (string?)byDoor["id"] is { } byDoorId)
                 {
