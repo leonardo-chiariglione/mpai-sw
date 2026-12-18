@@ -428,7 +428,8 @@ try
         return false;
     }
     CavHciAUser? hci = null;
-    if (listen)
+    // OFF UNLESS ASKED (2026-12-18): started inside this program it kept ~20 threads at full speed on the server (the load of the whole machine); set CAV_HCI_AUSER=1 to start it, until the cause is found
+    if (listen && Environment.GetEnvironmentVariable("CAV_HCI_AUSER") == "1")
     {
         try
         {
