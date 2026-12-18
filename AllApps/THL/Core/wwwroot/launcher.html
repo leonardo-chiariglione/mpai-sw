@@ -492,6 +492,7 @@ function typePicker(items) {
   document.querySelector('.content')?.addEventListener('scroll', () => { if (info.isConnected && info.innerHTML) place(); });
   const explain = async id => {
     infoFor = id; shownApp = id;
+    if (typeOf(id) === 'Health') { info.innerHTML = ''; return; }          // the Health Apps say what they do on their card and how to use them on their page
     let d = appInfo.get(id);
     if (!d) { info.innerHTML = '<p class="empty">...</p>'; try { d = await (await fetch('/api/appinfo/' + encodeURIComponent(id), { cache: 'no-store' })).json(); appInfo.set(id, d); } catch { d = { id }; } }
     if (infoFor !== id) return;                                             // the mouse has moved on
