@@ -1,0 +1,63 @@
+@namespace Mpai.RcaWeb.Hfe
+
+@* HEALTH FRONT END IN A BROWSER (2026-12-18): choose the AIM and the health data of one End User of the repository, and join the next federated learning round. Nobody is named.
+   See HfeShell.razor.cs. *@
+
+<div class="asm hfe">
+  <header>
+    <h1>Health Front End</h1>
+    <p>The Front End of the Health Secure Platform (MPAI-AIH). Choose an AIM and health data from the repository, and join the next federated learning round.</p>
+  </header>
+  <div class="said"><div class="answer">@said</div></div>
+
+  <div class="hfebody">
+    <div class="own">
+      <h2>1. The AIM</h2>
+      <div class="picks">
+        @foreach (var a in aims)
+        {
+          <label class="act @(a.Id == aim ? "on" : "")"><input type="radio" name="aim" checked="@(a.Id == aim)" @onchange="() => ChooseAim(a.Id)" /> @a.Name</label>
+        }
+      </div>
+      @if (Current is { } c)
+      {
+        <p class="note">@(c.InStore ? "This AIM is in the MPAI Store." : "This AIM is not in the MPAI Store yet: it is still to be made and uploaded.")</p>
+      }
+    </div>
+
+    <div class="own">
+      <h2>2. The data</h2>
+      @if (Current is { } cur)
+      {
+        @if (cur.Sets.All(s => s.Users.Count == 0))
+        {
+          <p>The repository holds no data for this AIM on this machine.</p>
+        }
+        else
+        {
+          <div class="picks">
+            <select value="@dataset" @onchange="e => ChooseSet(e.Value?.ToString() ?? string.Empty)">
+              @foreach (var s in cur.Sets) { <option value="@s.Id">@s.Name (@s.Users.Count End Users)</option> }
+            </select>
+            <select value="@endUser" @onchange="e => endUser = e.Value?.ToString() ?? string.Empty">
+              @foreach (var u in CurrentSet?.Users ?? []) { <option value="@u.Id">End User @u.Id (@u.Records records)</option> }
+            </select>
+          </div>
+        }
+      }
+      <p class="note">@disclaimer</p>
+    </div>
+
+    <div class="own">
+      <h2>3. The round</h2>
+      @if (mine is not null)
+      {
+        <p><b>You have joined</b> with @mine.</p>
+      }
+      <div class="picks">
+        <button class="act go" disabled="@(busy || endUser.Length == 0)" @onclick="JoinAsync">@(mine is null ? "Join the next round" : "Change my choice")</button>
+        @if (mine is not null) { <button class="act" disabled="@busy" @onclick="LeaveAsync">Withdraw</button> }
+      </div>
+    </div>
+  </div>
+</div>

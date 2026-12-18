@@ -1,0 +1,58 @@
+// THE REPOSITORY OF HEALTH DATA (2026-12-18): the public data sets used to test federated learning. Fall: UP-Fall, UMAFall, Erciyes (the windows of features of each End User,
+// Test\Data\Fall); chest X-ray: the NIH ChestX-ray14 images kept as features (Test\Data\ChestXray\features). A person picks one End User of one data set. Read when first asked and
+// kept; a data set that is not on this machine is listed as empty. The lists name no one: an End User is a number of the public data set.
+using System.Text.Json.Nodes;
+
+static class HealthRepository
+{
+    private static JsonObject? known;
+    private static readonly object Hold = new();
+
+    // THE AIMS A PERSON CAN CHOOSE. InStore says whether the AIM (the network, with its watermark) is in the MPAI Store: the two AIMs are still to be made and uploaded.
+    private static readonly (string Id, string Name, bool InStore)[] Aims = [("fall", "Fall detection", false), ("cxr", "Chest X-ray", false)];
+
+    public static JsonObject Listing(string root)
+    {
+        lock (Hold) return known ??= Build(root);
+    }
+
+    private static JsonObject Build(string root)
+    {
+        var aims = new JsonArray();
+        foreach (var (id, name, inStore) in Aims)
+        {
+            var sets = new JsonArray();
+            if (id == "fall")
+                foreach (var (setId, setName, file) in new[] { ("upfall", "UP-Fall", "upfall-windows.csv"), ("umafall", "UMAFall", "umafall-windows.csv"), ("erciyes", "Erciyes", "erciyes-windows.csv") })
+                    sets.Add((JsonNode)Set(setId, setName, Count(Path.Combine(root, "Test", "Data", "Fall", file), 0, 1)));
+            else
+                sets.Add((JsonNode)Set("nih", "NIH ChestX-ray14", Count(Path.Combine(root, "Test", "Data", "ChestXray", "features", "cxr-all-index.csv"), 1, 1)));
+            aims.Add((JsonNode)new JsonObject { ["id"] = id, ["name"] = name, ["inStore"] = inStore, ["datasets"] = sets });
+        }
+        return new JsonObject { ["aims"] = aims };
+    }
+
+    private static JsonObject Set(string id, string name, SortedDictionary<int, int> endUsers)
+    {
+        var list = new JsonArray();
+        foreach (var (user, n) in endUsers) list.Add((JsonNode)new JsonObject { ["id"] = user.ToString(), ["records"] = n });
+        return new JsonObject { ["id"] = id, ["name"] = name, ["endUsers"] = list };
+    }
+
+    // the number of records of each End User: the End User is column 'column' of a comma-separated file with a header line
+    private static SortedDictionary<int, int> Count(string file, int column, int skip)
+    {
+        var d = new SortedDictionary<int, int>();
+        if (!File.Exists(file)) return d;
+        foreach (var line in File.ReadLines(file).Skip(skip))
+        {
+            var parts = line.Split(',', column + 2);
+            if (parts.Length > column && int.TryParse(parts[column], out var user)) d[user] = d.GetValueOrDefault(user) + 1;
+        }
+        return d;
+    }
+
+    public static bool Valid(string root, string aim, string dataset, string endUser) =>
+        Listing(root)["aims"]!.AsArray().OfType<JsonObject>().FirstOrDefault(a => (string?)a["id"] == aim)?["datasets"]!.AsArray().OfType<JsonObject>().FirstOrDefault(s => (string?)s["id"] == dataset)
+            ?["endUsers"]!.AsArray().OfType<JsonObject>().Any(u => (string?)u["id"] == endUser) == true;
+}

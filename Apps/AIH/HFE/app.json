@@ -1,0 +1,24 @@
+{
+    "Name": "Health Front End",
+    "Description": "Choose an AIM with a neural network (fall detection or chest X-ray) and health data from the repository, and join the next federated learning round.",
+    "WhatItDoes": "Health Front End is the Front End of the Health Secure Platform (MPAI-AIH). You choose an AIM that holds a neural network, fall detection or chest X-ray, and the health data of one End User of a public data set from the repository used to test federated learning. You join the next round: when the Manager starts it, your Front End trains the network on that data and sends the trained network to the Back End. Nobody is named: the Back End shows only how many Front Ends have joined.",
+    "WebManual": [
+        "Press Run: the App opens on Thalia's stage.",
+        "Choose the AIM: Fall detection or Chest X-ray. The AIM is taken from the MPAI Store; the page says if an AIM is not there yet.",
+        "Choose the data: a data set of the repository and one of its End Users. These are public data sets, not data of yours.",
+        "Press Join the next round. You can change your choice, or withdraw, until the round starts.",
+        "Health Back End shows when the round starts and how many Front Ends joined."
+    ],
+    "Warning": "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.",
+    "Icon": "icon.svg",
+    "Version": "1.0",
+    "Standard": "MPAI-AIH V1.1",
+    "UseCase": "HSP",
+    "NoModule": true,
+    "ComesWithThalia": true,
+    "Keywords": ["health", "federated learning", "front end", "fall", "chest X-ray"],
+    "Categories": ["Health"],
+    "Languages": ["en"],
+    "Asks": ["the AIM and the health data you choose"],
+    "Keeps": "Your choice of AIM and data until the round, under a mark that does not name you."
+}

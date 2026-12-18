@@ -401,6 +401,22 @@ static class ThlWeb
             return ok ? Results.Json(HealthRound.State(true)) : Results.Json(new { error = why }, statusCode: 400);
         });
 
+        // HEALTH FRONT END (2026-12-18): the repository of health data, and joining the next round with the AIM and the End User of a data set chosen; nobody is named, a person sees only their own join
+        app.MapGet("/api/health/repository", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(HealthRepository.Listing(root)));
+        app.MapGet("/api/health/mine", async Task<IResult> (HttpContext ctx) =>
+            await SignedIn(ctx) is not { } w || w.Person.Email is not { Length: > 0 } email ? Results.StatusCode(401) : Results.Json(HealthRound.Mine(email) ?? new JsonObject()));
+        app.MapPost("/api/health/join", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is not { } w || w.Person.Email is not { Length: > 0 } email) return Results.StatusCode(401);
+            var said = await Given(ctx);
+            string aim = (string?)said["aim"] ?? "", set = (string?)said["dataset"] ?? "", user = (string?)said["endUser"] ?? "";
+            if (!HealthRepository.Valid(root, aim, set, user)) return Results.Json(new { error = "That data is not in the repository." }, statusCode: 400);
+            var (ok, why) = HealthRound.Join(email, aim, set, user);
+            return ok ? Results.Json(HealthRound.Mine(email)) : Results.Json(new { error = why }, statusCode: 409);
+        });
+        app.MapPost("/api/health/leave", async Task<IResult> (HttpContext ctx) =>
+            await SignedIn(ctx) is not { } w || w.Person.Email is not { Length: > 0 } email ? Results.StatusCode(401) : Results.Json(new { left = HealthRound.Leave(email) }));
+
         app.MapGet("/api/arp/tapes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(TapeFiles().Keys));
         app.MapGet("/api/arp/tapes/{name}", async Task<IResult> (string name, HttpContext ctx) =>
         {

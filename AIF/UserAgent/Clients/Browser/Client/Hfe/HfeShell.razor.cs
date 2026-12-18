@@ -1,0 +1,98 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
+
+namespace Mpai.RcaWeb.Hfe;
+
+// HEALTH FRONT END, THE PAGE IN A BROWSER (2026-12-18). It lists the AIMs and the data of the repository (api/health/repository), and joins the next round with the AIM and the End
+// User chosen (api/health/join). It shows only the person's own join; nobody else is named, here or anywhere.
+public partial class HfeShell : ComponentBase
+{
+    [Inject] private HttpClient Http { get; set; } = default!;
+    [Inject] private IJSRuntime Js { get; set; } = default!;
+
+    private sealed record User(string Id, int Records);
+    private sealed record Set(string Id, string Name, List<User> Users);
+    private sealed record Aim(string Id, string Name, bool InStore, List<Set> Sets);
+
+    private List<Aim> aims = [];
+    private string aim = "", dataset = "", endUser = "", mine = "", disclaimer = "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.";
+    private string said = "Choose an AIM and the data, then join the next round.";
+    private bool busy;
+
+    private Aim? Current => aims.FirstOrDefault(a => a.Id == aim);
+    private Set? CurrentSet => Current?.Sets.FirstOrDefault(s => s.Id == dataset);
+
+    private DotNetObjectReference<HfeShell>? pane;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first) await Js.InvokeVoidAsync("rca.paneListen", pane = DotNetObjectReference.Create(this));
+        await Js.InvokeVoidAsync("rca.paneWords", "", said, false, false, false);
+    }
+    [JSInvokable] public void PaneCommand(string words) { said = "This App takes no commands: choose and press the buttons."; StateHasChanged(); }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var root = JsonNode.Parse(await Http.GetStringAsync("api/health/repository"))!;
+            aims = [.. root["aims"]!.AsArray().Select(a => new Aim((string)a!["id"]!, (string)a["name"]!, (bool)a["inStore"]!,
+                [.. a["datasets"]!.AsArray().Select(s => new Set((string)s!["id"]!, (string)s["name"]!, [.. s["endUsers"]!.AsArray().Select(u => new User((string)u!["id"]!, (int)u["records"]!))]))]))];
+            await ShowMineAsync(JsonNode.Parse(await Http.GetStringAsync("api/health/mine")));
+            if (aims.Count > 0) ChooseAim(aim.Length > 0 ? aim : aims[0].Id);
+        }
+        catch (Exception e) { said = "The repository could not be read: " + e.Message; }
+        if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
+            try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
+    }
+
+    private void ChooseAim(string id)
+    {
+        aim = id;
+        var set = Current?.Sets.FirstOrDefault(s => s.Users.Count > 0) ?? Current?.Sets.FirstOrDefault();
+        ChooseSet(set?.Id ?? "");
+    }
+
+    private void ChooseSet(string id)
+    {
+        dataset = id;
+        endUser = CurrentSet?.Users.FirstOrDefault()?.Id ?? "";
+    }
+
+    private Task ShowMineAsync(JsonNode? m)
+    {
+        if (m?["aim"] is { } a)
+        {
+            aim = (string)a!; dataset = (string?)m["dataset"] ?? ""; endUser = (string?)m["endUser"] ?? "";
+            var shown = aims.FirstOrDefault(x => x.Id == aim);
+            mine = $"{shown?.Name ?? aim}, {shown?.Sets.FirstOrDefault(s => s.Id == dataset)?.Name ?? dataset}, End User {endUser}";
+            said = "You have joined the next round. You can change your choice or withdraw until it starts.";
+        }
+        else mine = "";
+        return Task.CompletedTask;
+    }
+
+    private async Task JoinAsync()
+    {
+        busy = true;
+        try
+        {
+            using var answer = await Http.PostAsync("api/health/join", new StringContent(JsonSerializer.Serialize(new { aim, dataset, endUser }), Encoding.UTF8, "application/json"));
+            var body = JsonNode.Parse(await answer.Content.ReadAsStringAsync());
+            if (answer.IsSuccessStatusCode) await ShowMineAsync(body); else said = (string?)body?["error"] ?? "You could not join.";
+        }
+        catch (Exception e) { said = "You could not join: " + e.Message; }
+        finally { busy = false; }
+    }
+
+    private async Task LeaveAsync()
+    {
+        busy = true;
+        try { using var answer = await Http.PostAsync("api/health/leave", new StringContent("{}", Encoding.UTF8, "application/json")); mine = ""; said = "You have withdrawn from the next round."; }
+        catch (Exception e) { said = "You could not withdraw: " + e.Message; }
+        finally { busy = false; }
+    }
+}

@@ -1,0 +1,14 @@
+/* HEALTH FRONT END page (2026-12-18): its own rules; black on white, strong contrasts */
+.hfe header { display:block; flex:none; height:auto; padding:8px 16px 6px; border-bottom:2px solid #000; text-align:left; }
+.hfe header h1 { margin:0; font-size:22px; }
+.hfe header p { margin:2px 0 0; font-size:15px; color:#333; }
+.hfe .hfebody { flex:1; min-height:0; overflow:auto; padding:6px 16px 16px; font-size:16px; }
+.hfe h2 { font-size:18px; margin:14px 0 8px; }
+.hfe .own { margin-top:12px; border:2px solid #000; border-radius:10px; padding:8px 14px; max-width:900px; }
+.hfe .own p { font-size:15px; margin:0 0 8px; }
+.hfe .own .note { font-size:13px; color:#333; }
+.hfe .picks { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.hfe .picks input { font-size:16px; padding:4px 6px; border:2px solid #000; }
+.hfe .picks select { font-size:16px; padding:4px 6px; border:2px solid #000; background:#fff; color:#000; }
+.hfe .picks .act.on { background:#000; color:#fff; }
+.hfe .picks .act input { margin-right:6px; }
