@@ -16,7 +16,7 @@ public partial class HfeShell : ComponentBase
 
     private sealed record User(string Id, int Records);
     private sealed record Set(string Id, string Name, List<User> Users);
-    private sealed record Aim(string Id, string Name, bool InStore, List<Set> Sets);
+    private sealed record Aim(string Id, string Name, bool InStore, List<Set> Sets, string StoreAim = "", string StoreVersion = "");
 
     private List<Aim> aims = [];
     private string aim = "", dataset = "", endUser = "", mine = "", disclaimer = "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.";
@@ -42,7 +42,7 @@ public partial class HfeShell : ComponentBase
         {
             var root = JsonNode.Parse(await Http.GetStringAsync("api/health/repository"))!;
             aims = [.. root["aims"]!.AsArray().Select(a => new Aim((string)a!["id"]!, (string)a["name"]!, (bool)a["inStore"]!,
-                [.. a["datasets"]!.AsArray().Select(s => new Set((string)s!["id"]!, (string)s["name"]!, [.. s["endUsers"]!.AsArray().Select(u => new User((string)u!["id"]!, (int)u["records"]!))]))]))];
+                [.. a["datasets"]!.AsArray().Select(s => new Set((string)s!["id"]!, (string)s["name"]!, [.. s["endUsers"]!.AsArray().Select(u => new User((string)u!["id"]!, (int)u["records"]!))]))], (string?)a["storeAim"] ?? "", (string?)a["storeVersion"] ?? ""))];
             await ShowMineAsync(JsonNode.Parse(await Http.GetStringAsync("api/health/mine")));
             if (aims.Count > 0) ChooseAim(aim.Length > 0 ? aim : aims[0].Id);
         }

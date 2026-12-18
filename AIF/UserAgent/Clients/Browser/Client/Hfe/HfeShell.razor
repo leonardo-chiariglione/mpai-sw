@@ -23,7 +23,7 @@
       </div>
       @if (Current is { } c)
       {
-        <p class="note">@(c.InStore ? "This AIM is in the MPAI Store." : "This AIM is not in the MPAI Store yet: it is still to be made and uploaded.")</p>
+        <p class="note">@(c.InStore ? $"This AIM is in the MPAI Store: {c.StoreAim}, version {c.StoreVersion}." : "This AIM is not in the MPAI Store.")</p>
       }
     </div>
 

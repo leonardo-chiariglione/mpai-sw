@@ -402,7 +402,7 @@ static class ThlWeb
         });
 
         // HEALTH FRONT END (2026-12-18): the repository of health data, and joining the next round with the AIM and the End User of a data set chosen; nobody is named, a person sees only their own join
-        app.MapGet("/api/health/repository", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(HealthRepository.Listing(root)));
+        app.MapGet("/api/health/repository", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(await HealthRepository.WithStoreAsync(HealthRepository.Listing(root))));
         app.MapGet("/api/health/mine", async Task<IResult> (HttpContext ctx) =>
             await SignedIn(ctx) is not { } w || w.Person.Email is not { Length: > 0 } email ? Results.StatusCode(401) : Results.Json(HealthRound.Mine(email) ?? new JsonObject()));
         app.MapPost("/api/health/join", async Task<IResult> (HttpContext ctx) =>

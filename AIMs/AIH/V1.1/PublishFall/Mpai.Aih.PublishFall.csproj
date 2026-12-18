@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 2026-12-18: puts the Fall detection AIM (AIH-NNM-V1.1 wrapping the fall network) in an MPAI Store Service: registers the Health Back End as a machine Implementer (once),
+       MPAI (the admin key of the Store) approves it, and the Back End signs and submits the L3. Run it where the Store runs (the Store reads the package and the model from the disk). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nnm\Mpai.Aih.Nnm.csproj" />
+  </ItemGroup>
+</Project>

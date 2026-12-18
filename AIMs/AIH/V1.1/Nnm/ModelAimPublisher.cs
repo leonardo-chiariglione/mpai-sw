@@ -70,7 +70,8 @@ public sealed class ModelAimPublisher
     }
     // THE BACK END PUBLISHES: wraps the model (an ML Model Object, AIP-MLO-V1.0) in a new AIM, keeps the model where it implements, submits the L3 and the model to the
     // MPAI Store for approval, and gives the AIM's identifier.
-    public string Upload(JsonObject model, JsonObject? aimLicence = null)
+    // description: what the L3 says the AIM is (default: that it wraps the model and processes AIH Data with it).
+    public string Upload(JsonObject model, JsonObject? aimLicence = null, string? description = null)
     {
         var implementerId = _implementerId;                                        // the Back End: with the Store Service, the Implementer it is registered as
         var n = _service is not null
@@ -104,7 +105,7 @@ public sealed class ModelAimPublisher
         {
             ["Identifier"] = new JsonObject { ["ImplementerID"] = implementerId, ["ImplementationID"] = implementation, ["AIMInstID"] = aim },
             ["Header"] = "AIF-AMM-V3.0", ["AIMType"] = Type, ["APIProfile"] = ApiProfile,
-            ["Description"] = $"This AIM wraps the Neural Network Model {model["MLModelObjectID"]} and processes AIH Data with it: AIH Data in, the AIH Data resulting from the processing out.",
+            ["Description"] = description ?? $"This AIM wraps the Neural Network Model {model["MLModelObjectID"]} and processes AIH Data with it: AIH Data in, the AIH Data resulting from the processing out.",
             ["InternalTypes"] = new JsonArray(new JsonObject { ["Name"] = "AIHData", ["DataType"] = AihJson.AihData }, new JsonObject { ["Name"] = "NNModel", ["DataType"] = "AIP-MLO-V1.0" }),
             ["ExternalPorts"] = new JsonArray(
                 new JsonObject { ["Name"] = "AIHDataIn", ["Direction"] = "Input", ["DataType"] = AihJson.AihData, ["Depth"] = 8, ["Technology"] = "Software", ["Protocol"] = "", ["IsRemote"] = false },

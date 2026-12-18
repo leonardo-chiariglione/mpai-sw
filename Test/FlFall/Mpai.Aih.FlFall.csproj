@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\AIMs\AIH\V1.1\HFL\Mpai.Aih.Hfl.csproj" />
+    <ProjectReference Include="..\..\AIMs\AIH\V1.1\Nnm\Mpai.Aih.Nnm.csproj" />
   </ItemGroup>
 
 </Project>

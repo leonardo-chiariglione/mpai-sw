@@ -18,6 +18,34 @@ static class HealthRepository
         lock (Hold) return known ??= Build(root);
     }
 
+    // WHETHER THE MPAI STORE HAS THE AIM, asked each time (the Store of this machine: THL_STORE_URL, default http://127.0.0.1:5020). The Fall detection AIM is the one whose L3 is of
+    // AIH-NNM-V1.1 and whose Description begins "Fall detection"; the latest one is named, with its version. A Store that does not answer leaves InStore false.
+    private static readonly HttpClient StoreHttp = new() { Timeout = TimeSpan.FromSeconds(3) };
+
+    public static async Task<JsonObject> WithStoreAsync(JsonObject listing)
+    {
+        var shown = (JsonObject)listing.DeepClone();
+        var url = (Environment.GetEnvironmentVariable("THL_STORE_URL") ?? "http://127.0.0.1:5020").TrimEnd('/');
+        string? aimId = null; string? version = null;
+        try
+        {
+            var all = JsonNode.Parse(await StoreHttp.GetStringAsync(url + "/MPAI/Store/L3?name=AIH-NNM-V1.1"))!.AsArray();
+            foreach (var entry in all.OfType<JsonObject>().OrderByDescending(e => (string?)e["published"]))
+            {
+                var id = (string?)entry["id"]; if (id is null) continue;
+                var l3 = JsonNode.Parse(await StoreHttp.GetStringAsync(url + "/MPAI/Store/L3/" + Uri.EscapeDataString(id)));
+                if (((string?)l3?["Description"] ?? "").StartsWith("Fall detection", StringComparison.Ordinal)) { aimId = id; version = (string?)entry["version"] ?? ((int?)entry["version"])?.ToString(); break; }
+            }
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException) { }
+        foreach (var a in shown["aims"]!.AsArray().OfType<JsonObject>().Where(a => (string?)a["id"] == "fall"))
+        {
+            a["inStore"] = aimId is not null;
+            if (aimId is not null) { a["storeAim"] = aimId; a["storeVersion"] = version; }
+        }
+        return shown;
+    }
+
     private static JsonObject Build(string root)
     {
         var aims = new JsonArray();

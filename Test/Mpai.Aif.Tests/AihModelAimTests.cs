@@ -109,6 +109,47 @@ public class AihModelAimTests : IDisposable
         Assert.Equal("Red", await Judge(built, new byte[2000]));                       // nothing to judge in the data: the model's colour
     }
 
+    // THE FALL DETECTION NETWORK AS AN AIM (2026-12-18): the model it wraps is the 32-256-128-64-1 network; windows in the Health Data, a Risk out, and the network, trained on the
+    // windows that carry a label, at the ML Model Object output. (Windows made up here: a fall has a large first feature.)
+    [Fact]
+    public async Task TheFallNetworkAimFindsFallsAndLearnsFromLabelledWindows()
+    {
+        var rng = new Random(5);
+        float[] Window(bool fall) { var w = new float[32]; for (var i = 0; i < 32; i++) w[i] = (float)rng.NextDouble(); if (fall) { w[0] += 3; w[1] += 3; } return w; }
+        string Item(float[] w, float? label) => Convert.ToBase64String((label is null ? w : new[] { label.Value }.Concat(w)).SelectMany(BitConverter.GetBytes).ToArray());
+        var initial = new JsonObject
+        {
+            ["Header"] = "AIP-MLO-V1.0", ["MLModelObjectID"] = "fall-0",
+            ["MLModelData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(Mpai.Aih.FlFall.Mlp.Init(new Random(1)).SelectMany(BitConverter.GetBytes).ToArray()) }),
+            ["DescrMetadata"] = "fall"
+        };
+        var aim = Store().Upload(initial);
+        var repository = new AimRepository(Repo); repository.Obtain(aim, Source());
+        var built = Assert.IsType<NnmAimProcessor>(Build(repository, aim));
+        Assert.True(built.IsFall);
+        JsonObject Aih(IEnumerable<string> items) => new()
+        {
+            ["Header"] = "AIH-AHD-V1.1", ["AIHDataID"] = "d1", ["UserID"] = "u",
+            ["AIHData"] = new JsonObject { ["HealthData"] = new JsonObject { ["Header"] = "AIH-HLD-V1.1", ["HealthDataData"] = new JsonArray(items.Select(i => (JsonNode)new JsonObject { ["Data"] = i }).ToArray()) } }
+        };
+        var training = Enumerable.Range(0, 120).Select(i => (W: Window(i % 4 == 0), Fall: i % 4 == 0)).ToList();
+        var data = Aih(training.Select(t => Item(t.W, t.Fall ? 1f : 0f))).ToJsonString();
+        var amds = new AmdStore(Repository.Amds); amds.Scan();
+        var key = AimPortReader.Load(amds, AihProvider.Ara).Input(AihJson.AihData);
+        var answer = await built.ProcessAsync(new Message { MessageId = "m1", MessageType = "AIHData", DataType = "AIH-AHD-V1.1", Payload = data,
+            Ports = new Dictionary<string, string> { [key] = data } });
+        Assert.NotEqual(Message.ErrorType, answer.MessageType);
+        var model = Assert.IsType<JsonObject>(JsonNode.Parse(answer.Ports!.Values.First(v => v.Contains("AIP-MLO-V1.0"))));
+        var trained = NnmAimProcessor.Weights(model);
+        Assert.Equal(Mpai.Aih.FlFall.Mlp.ParameterCount, trained.Length);
+        // The trained network finds the falls of windows it has not seen.
+        var test = Enumerable.Range(0, 80).Select(i => (W: Window(i % 4 == 0), Fall: i % 4 == 0)).ToList();
+        var mean = Enumerable.Range(0, 32).Select(f => test.Average(t => t.W[f])).ToArray();                       // the AIM standardises the windows it is given by their own mean and deviation
+        var sd = Enumerable.Range(0, 32).Select(f => (float)Math.Sqrt(test.Average(t => (t.W[f] - mean[f]) * (t.W[f] - mean[f])))).ToArray();
+        var right = test.Count(t => (Mpai.Aih.FlFall.Mlp.Logit(trained, t.W.Select((v, f) => (v - mean[f]) / sd[f]).ToArray()) > 0) == t.Fall);
+        Assert.True(right >= 72, $"{right} of 80 right");
+    }
+
     [Fact]
     public void EachModelIsAnAimOfItsOwn()
     {
