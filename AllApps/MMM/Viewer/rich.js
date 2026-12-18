@@ -136,6 +136,7 @@ const CAR = {
   yellow:   m => new THREE_.MeshPhysicalMaterial({ color: 0xffc400, metalness: 0.35, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.6 }),
   carbody:  m => new THREE_.MeshPhysicalMaterial({ color: m.color.clone(), metalness: 0.55, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.6 }),
   cabin:    m => new THREE_.MeshPhysicalMaterial({ color: 0x2a3d52, metalness: 0.35, roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 3.2 }),
+  cavglass: m => new THREE_.MeshPhysicalMaterial({ color: 0xa6bccc, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.22, envMapIntensity: 2.4, side: THREE_.DoubleSide, depthWrite: false }),      // the clear panes of a CAV (2026-12-18)
   tyre:     m => new THREE_.MeshStandardMaterial({ color: 0x151515, metalness: 0, roughness: 0.92 }),
   hub:      m => new THREE_.MeshStandardMaterial({ color: 0xd4d6d8, metalness: 1, roughness: 0.22, envMapIntensity: 1.8 }),
   grille:   m => new THREE_.MeshStandardMaterial({ color: 0x1a1a1c, metalness: 0.8, roughness: 0.35 }),

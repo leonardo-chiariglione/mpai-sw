@@ -268,7 +268,8 @@ def car(m, body, extrude_x, length=2.32, taxi=True, cav=False):
     loft(m, body, [(y, max(hw(y), 0.015), 0.3 + 0.03 * (abs(y) / L) ** 4, zt(y)) for y in ys], 36, 5.0)
     # the greenhouse: the glass in a rounded section, narrower than the body, and a roof over it
     gs = [(-0.95, 0.1, 0.98, 1.0), (-0.8, 0.62, 0.98, 1.18), (-0.5, 0.74, 0.98, 1.42), (-0.3, 0.78, 0.98, 1.5), (0.9, 0.78, 0.98, 1.5), (1.1, 0.77, 0.98, 1.42), (1.3, 0.72, 0.98, 1.22), (1.46, 0.5, 0.98, 1.05), (1.5, 0.1, 0.98, 1.0)]
-    loft(m, 'cabin', gs, 32, 4.6)
+    if cav: cav_greenhouse(m, body)                                                                      # a CAV: clear panes held by a solid frame (2026-12-18)
+    else: loft(m, 'cabin', gs, 32, 4.6)
     for x0, x1 in ((0.7, 0.94), (-0.94, -0.7)):                                                           # wheels: the tyre, the hub on its outer face, a cap
         for y in (-0.62 * L, 0.62 * L):
             extrude_x(m, 'tyre', circle(y, 0.33, 0.33, 28), x0, x1)
@@ -298,6 +299,67 @@ def car(m, body, extrude_x, length=2.32, taxi=True, cav=False):
         m.box('grille', -0.14, -0.3, 1.34, 0.14, -0.22, 1.4)
         for x in (-0.55, 0.55): m.box('grille', x - 0.08, -L - 0.01, 0.38, x + 0.08, -L + 0.02, 0.47)    # the radars
         m.box('grille', -0.1, -L - 0.01, 0.38, 0.1, -L + 0.02, 0.47)
+
+
+# ------------------------------------------------------------------ the greenhouse of a CAV: clear panes held by a solid frame (2026-12-18)
+# The user, from inside the CAV: the windows were black boards; they must be transparent, and joined by the solid body of the car (pillars, roof, sills). So the CAV has its glass as clear
+# panes (material cavglass) and its frame - the three pillars on each side, the roof, the headers and the sills - in the colour of the body.
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _sub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _quad(m, mat, a, b, c, d):
+    """A flat quadrilateral a, b, c, d (in the car's frame x, y, z), the front of its triangles on the side of cross(b - a, c - a)."""
+    pos, nor, idx = m.prims.setdefault(mat, ([], [], []))
+    n = _norm(_cross(_sub(b, a), _sub(c, a)))
+    tr = lambda p: (p[0], p[2], -p[1])                                          # to glTF: (x, z, -y)
+    base = len(pos)
+    for p in (a, b, c, d):
+        pos.append(tr(p)); nor.append(tr(n))
+    idx.extend((base, base + 1, base + 2, base, base + 2, base + 3))
+
+
+def _beam(m, mat, p0, p1, t, up=(1.0, 0.0, 0.0)):
+    """A straight beam of square section t from p0 to p1, its faces turned outwards."""
+    d = _sub(p1, p0)
+    n1 = _cross(d, up)
+    if abs(n1[0]) + abs(n1[1]) + abs(n1[2]) < 1e-6: n1 = _cross(d, (0.0, 1.0, 0.0))
+    n1 = _norm(n1); n2 = _norm(_cross(d, n1))
+    h = t / 2
+    def corner(p, s1, s2): return (p[0] + s1 * h * n1[0] + s2 * h * n2[0], p[1] + s1 * h * n1[1] + s2 * h * n2[1], p[2] + s1 * h * n1[2] + s2 * h * n2[2])
+    ring = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
+    A = [corner(p0, *s) for s in ring]; B = [corner(p1, *s) for s in ring]
+    centre = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2)
+    faces = [(A[k], A[(k + 1) % 4], B[(k + 1) % 4], B[k]) for k in range(4)] + [(A[0], A[3], A[2], A[1]), (B[0], B[1], B[2], B[3])]
+    for f in faces:
+        mid = tuple(sum(p[i] for p in f) / 4 for i in range(3))
+        n = _cross(_sub(f[1], f[0]), _sub(f[2], f[0]))
+        if n[0] * (mid[0] - centre[0]) + n[1] * (mid[1] - centre[1]) + n[2] * (mid[2] - centre[2]) < 0: f = (f[0], f[3], f[2], f[1])
+        _quad(m, mat, *f)
+
+
+def cav_greenhouse(m, body):
+    z0, z1 = 0.97, 1.5                                   # the line of the shoulder, and the roof
+    hb, ht = 0.80, 0.70                                  # half-width at the shoulder and at the roof (the sides lean in)
+    yfb, yft, yrb, yrt = -0.92, -0.32, 1.45, 0.92        # front and rear, at the shoulder and at the roof (the windscreen and the rear window lean)
+    g = 'cavglass'
+    _quad(m, g, (-hb, yfb, z0), (hb, yfb, z0), (ht, yft, z1), (-ht, yft, z1))                  # the windscreen
+    _quad(m, g, (hb, yrb, z0), (-hb, yrb, z0), (-ht, yrt, z1), (ht, yrt, z1))                  # the rear window
+    _quad(m, g, (hb, yfb, z0), (hb, yrb, z0), (ht, yrt, z1), (ht, yft, z1))                    # the side windows, one on each side, held by the pillars
+    _quad(m, g, (-hb, yrb, z0), (-hb, yfb, z0), (-ht, yft, z1), (-ht, yrt, z1))
+    for s in (1, -1):
+        _beam(m, body, (s * hb, yfb, z0), (s * ht, yft, z1), 0.09)                              # the A pillar, at the windscreen
+        _beam(m, body, (s * hb, 0.30, z0), (s * ht, 0.30, z1), 0.09)                            # the B pillar, between the doors
+        _beam(m, body, (s * hb, yrb, z0), (s * ht, yrt, z1), 0.10)                              # the C pillar, at the rear window
+        _beam(m, body, (s * ht, yft, z1), (s * ht, yrt, z1), 0.07)                              # the roof rail
+        _beam(m, body, (s * hb, yfb, z0), (s * hb, yrb, z0), 0.07)                              # the sill
+    for y in (yft, yrt): _beam(m, body, (-ht, y, z1), (ht, y, z1), 0.08)                          # the headers of the roof
+    for y in (yfb, yrb): _beam(m, body, (-hb, y, z0), (hb, y, z0), 0.07)                          # the cowl and the rear shelf
+    rbox(m, body, 0.0, (yft + yrt) / 2, z1 - 0.03, 2 * ht + 0.04, (yrt - yft) + 0.04, 0.08, 0.03)   # the roof
 
 
 def _cyl_in(m, mat, cx, cy, z0, z1, r, n=24):
