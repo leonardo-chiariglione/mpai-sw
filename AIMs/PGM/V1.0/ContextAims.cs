@@ -315,8 +315,12 @@ public sealed class DacAim : PgmAim
         r["OntologyQueryID"] = NewId("onq"); r["OntologyQueryTime"] = Time(); r["RequestID"] = (string?)rq["OntologyQueryID"] ?? "";
         r["Part"] = (string?)rq["Part"] ?? "ItemsAndSpace";
         var hits = Ontologies.Find((string?)rq["Query"] ?? "");
-        r["Found"] = hits.Count > 0;
         var entries = hits.Select(h => (JsonNode)new JsonObject { ["Term"] = h.Term.Iri, ["Meaning"] = Ontologies.Meaning(h.Term) }).ToList();
+        // THE GEOMETRY IS A SERVICE OF DOMAIN ACCESS (2026-12-18, the user: "DAC includes ontology and MMM Geometry. MMM Geometry is a Location Service"): the places of the geometry the Module was given that the
+        // words of the Query name are answered with the ontologies' terms, each with what the geometry says of it.
+        if (Geometry is not null)
+            entries.AddRange(Space.Named(Geometry, (string?)rq["Query"] ?? "").Select(p => (JsonNode)new JsonObject { ["Term"] = "geometry:" + p.Id, ["Meaning"] = p.Meaning }));
+        r["Found"] = entries.Count > 0;
         // WHAT THE A-USER MAY BE ASKED FOR (2026-12-17): about its Actions, the ontologies also give the Actions that can be asked for, with what each needs to be told
         if ((string?)rq["Part"] == "ActionsAndProcessActions")
             entries.AddRange(Ontologies.Askable.Where(a => hits.All(h => h.Term.Iri != a.Term.Iri)).Select(a => (JsonNode)new JsonObject { ["Term"] = a.Term.Iri, ["Meaning"] = Ontologies.Meaning(a.Term) }));

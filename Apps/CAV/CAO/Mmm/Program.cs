@@ -67,7 +67,10 @@ var record = test is not null ? new TestRecord() : null;
 var world = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject();
 var env = ProvingGround.Environment(world) ?? throw new InvalidOperationException("world.json has no Proving Ground: run AllApps\\MMM\\World\\make_proving_ground.py");
 var (ex, ey) = ((double)env["x"]!, (double)env["y"]!);
-var map = CityMap.Of(world, env);
+// THE PUBLIC BUILDINGS ARE PLACES (2026-12-18, the user: "the CAV's A-User gets spatial information from Domain Access's MMM Geometry"): the geometry of the world - the Location Object that Domain Access holds - says
+// where each public building is entered, and the map names the point of the roads that is nearest to that door by the name of the building (the Theatre), where nothing named it before
+var entrances = Space.Entrances(Space.OfWorld(world, "MI1", (_, _) => [], _ => false));
+var map = CityMap.Of(world, env, entrances: entrances);
 var sq = world["square"]!; var square = (string)sq["id"]!;
 var origins = new Dictionary<string, (double X, double Y)> { [square] = ((double)sq["x"]!, (double)sq["y"]!), [ProvingGround.ID] = (ex, ey) };
 var pgBounds = env["bounds"]!.AsArray().Select(v => (double)v!).ToArray();
@@ -110,7 +113,7 @@ var vehicle = $"{cav}-Vehicle";
 // Taxi Service is asked for a taxi. The map the CAV drives on is named from its answer; with no Service to answer (an M-Instance without one) the map keeps the names of world.json.
 if (await AskPlaces() is { } geometryPlaces)
 {
-    map = CityMap.Of(world, env, geometryPlaces);
+    map = CityMap.Of(world, env, geometryPlaces, entrances);
     Console.WriteLine($"The Geometry Service named {geometryPlaces.Count} places: {string.Join(", ", geometryPlaces.Select(p => p.Name))}.");
 }
 else Console.WriteLine("No Geometry Service answered: the places are those of world.json.");
@@ -971,7 +974,7 @@ static string? MessageText(JsonNode? n) => n switch
 static class CityMap
 {
     // The places are the Geometry Service's: asked of it by a Message (Program: AskPlaces); with none to answer, what world.json records of them, which is what the Service itself reads.
-    public static RoadMap Of(JsonObject world, JsonObject env, IReadOnlyList<Geometry.Place>? places = null)
+    public static RoadMap Of(JsonObject world, JsonObject env, IReadOnlyList<Geometry.Place>? places = null, IReadOnlyList<(string Name, double X, double Y)>? entrances = null)
     {
         places ??= Geometry.Places(world);
         var Names = places.GroupBy(p => (p.X, p.Y)).ToDictionary(g => g.Key, g => g.Last());
@@ -986,7 +989,12 @@ static class CityMap
                          let p = (X: a[0].X, Y: b[0].Y) where On(p, a) && On(p, b) select p).ToList();
         var points = corners.Concat(crossings).Distinct().ToList();
         string Id((double X, double Y) p) => $"J{p.X.ToString(CultureInfo.InvariantCulture)}_{p.Y.ToString(CultureInfo.InvariantCulture)}";
-        var wayPoints = points.Select(p => new WayPoint(Id(p), p.X, p.Y, Names.GetValueOrDefault(p)?.Name, Names.GetValueOrDefault(p)?.Aliases)).ToList();
+        // the point of the roads nearest to the entrance of a public building (within 15 m) is the building's, if the places did not name it already
+        var entered = new Dictionary<(double X, double Y), string>();
+        foreach (var e in entrances ?? [])
+            if (points.OrderBy(p => Math.Sqrt(Math.Pow(p.X - e.X, 2) + Math.Pow(p.Y - e.Y, 2))).First() is var near && Math.Sqrt(Math.Pow(near.X - e.X, 2) + Math.Pow(near.Y - e.Y, 2)) <= 15
+                && !Names.ContainsKey(near) && !places.Any(q => string.Equals(q.Name, e.Name, StringComparison.OrdinalIgnoreCase))) entered[near] = e.Name;
+        var wayPoints = points.Select(p => new WayPoint(Id(p), p.X, p.Y, Names.GetValueOrDefault(p)?.Name ?? entered.GetValueOrDefault(p), Names.GetValueOrDefault(p)?.Aliases)).ToList();
         var segments = new List<RoadSegment>();
         foreach (var s in streets)
         {

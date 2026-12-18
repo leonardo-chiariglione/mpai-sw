@@ -32,6 +32,7 @@ public sealed class CavHciAUser
     private int commands;
     private volatile string? passenger;
     private DateTime waitingSince = DateTime.MinValue;
+    private readonly JsonObject geometry;
 
     // True from the first words the A-User says back to an order, until the passenger answers (or a minute has passed).
     public bool Waiting => DateTime.UtcNow - waitingSince < TimeSpan.FromMinutes(1) && waitingSince != DateTime.MinValue;
@@ -42,6 +43,8 @@ public sealed class CavHciAUser
     public CavHciAUser(string repo, MmmClient process, string vehicle, ILanguageModel model, Func<Task<bool>> stopTheCav, Func<bool> moving, Func<string, Task> tell)
     {
         (this.repo, this.process, this.vehicle, this.stopTheCav, this.moving, this.tell) = (repo, process, vehicle, stopTheCav, moving, tell);
+        // THE GEOMETRY OF THE WORLD, which Domain Access holds for the A-User and answers from as its Location Service (2026-12-18): the one the A-Users of the MMM are given, built from the same data
+        geometry = Space.OfWorld(JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject(), "MI1", (_, _) => [], _ => false);
         var folder = Path.Combine(Path.GetTempPath(), "cav-hci-a-user", $"{vehicle}-{Environment.ProcessId}");
         // THE ONTOLOGY IT READS: AUTO only - the apartment's and the meeting's Actions are not those of a CAV
         var ontologies = Path.Combine(folder, "ontologies", "AUTO", "V0.1"); Directory.CreateDirectory(ontologies);
@@ -103,6 +106,7 @@ public sealed class CavHciAUser
             ["TextDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = words })
         };
         room.Produce("MMC-STT-V2.5", StateOf(from).ToJsonString());
+        room.Produce("OSD-LOC-V1.5", geometry.ToJsonString());      // the geometry, to Domain Access, with the State
         if (answers) { waitingSince = DateTime.MinValue; answering.Produce("MMC-TDO-V2.5", tdo.ToJsonString()); return true; }
         var hc = new JsonObject
         {

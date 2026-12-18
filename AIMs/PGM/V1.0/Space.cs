@@ -40,6 +40,82 @@ public static class Space
         ["SubLocations"] = new JsonArray(children.Select(c => (JsonNode)new JsonObject { ["SubLocIDOrSubLoc"] = new JsonArray(c) }).ToArray())
     };
 
+    // THE GEOMETRY OF THE WORLD as a Location Object (2026-12-18: moved here from the User Agent of the A-Users of the MMM, so that the A-User of a CAV is given the same geometry): each building,
+    // its rooms, their doors and, outside each front door of a home, the place to stand in front of it. In world.json a room is placed from its building and its footprint from the room; a door
+    // is placed in the world. closedBetween: the doors that are closed between two places (the M-Instance has them); doorstepExists: whether the place outside a front door is an Item of it.
+    public static JsonObject OfWorld(JsonObject world, string id, Func<string, string, IEnumerable<string>> closedBetween, Func<string, bool> doorstepExists)
+    {
+        var buildings = new List<JsonObject>();
+        foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())
+        {
+            var rooms = (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+            if (rooms.Count == 0) continue;
+            var home = (bool?)b["public"] != true && rooms.All(r => (bool?)r["public"] != true);
+            var places = new List<JsonObject>();
+            foreach (var r in rooms)
+            {
+                double x = (double)b["x"]! + (double)r["x"]!, y = (double)b["y"]! + (double)r["y"]!;
+                var f = r["footprint"]!.AsArray();
+                var height = (double?)r["height"] ?? 3.0;
+                places.Add(Place((string)r["id"]!, (string?)r["name"] ?? (string)r["id"]!, "room", x + (double)f[0]!, y + (double)f[1]!, x + (double)f[2]!, y + (double)f[3]!, height));
+                // a desk, where a room has the human's own chair: the Location of that chair
+                foreach (var own in (r["seats"] as JsonArray ?? []).OfType<JsonObject>().Where(q => (bool?)q["own"] == true))
+                {
+                    double ox = x + (double)own["x"]!, oy = y + (double)own["y"]!;
+                    places.Add(Place((string)r["id"]! + "-Desk", "desk", "desk " + (string)r["id"]!, ox - 0.4, oy - 0.4, ox + 0.4, oy + 0.4, 1.0));
+                }
+                if (r["door"] is not JsonObject d || (string?)d["id"] is not { } door) continue;
+                double dx = (double)d["x"]!, dy = (double)d["y"]!, half = ((double?)d["width"] ?? 1.2) / 2;
+                var alongY = (string?)d["axis"] == "y";      // "y": one goes through it along y
+                var state = closedBetween((string)d["from"]!, (string)d["to"]!).Contains(door) ? "closed" : "open";
+                places.Add(Place(door, (string?)d["name"] ?? door, $"door {(string)d["from"]!} {(string)d["to"]!} {state}",
+                    dx - (alongY ? half : 0.1), dy - (alongY ? 0.1 : half), dx + (alongY ? half : 0.1), dy + (alongY ? 0.1 : half), 2.2));
+                var step = (string)r["id"]! + "-Doorstep";
+                if (!home || !doorstepExists(step)) continue;
+                var out_ = (double?)d["outside"] ?? -1;
+                double sx = alongY ? dx : dx + out_, sy = alongY ? dy + out_ : dy;
+                places.Add(Place(step, "outside the front door", "doorstep " + door, sx - 1.5, sy - 1.5, sx + 1.5, sy + 1.5, height));
+            }
+            buildings.Add(Location((string)b["id"]!, (string?)b["name"] ?? (string)b["id"]!, home ? "home" : "building", places, []));
+        }
+        return Location(id, "the world", "world", [], buildings);
+    }
+
+    // WHERE THE PUBLIC BUILDINGS ARE ENTERED (2026-12-18): for each building that is no home, the point of its entrance door (the door that joins a room of the building to the outside), by the
+    // name of the building. This is what a CAV is asked to be taken to: the Location Object says where, the roads say how.
+    public static IReadOnlyList<(string Name, double X, double Y)> Entrances(JsonObject world)
+    {
+        var found = new List<(string, double, double)>();
+        foreach (var b in (world["SubLocations"] as JsonArray ?? []).Select(e => e?["SubLocIDOrSubLoc"]?[0] as JsonObject).OfType<JsonObject>().Where(b => (string?)b["DescrMetadata"] == "building"))
+        {
+            var boxes = BoxesOf(b); var rooms = boxes.Where(q => q.What == "room").Select(q => q.Id).ToHashSet();
+            var entrance = boxes.Where(q => q.What.StartsWith("door ", StringComparison.Ordinal)).Select(q => (Box: q, Part: q.What.Split(' ')))
+                .FirstOrDefault(d => d.Part.Length == 4 && !rooms.Contains(d.Part[1]) && rooms.Contains(d.Part[2]));
+            if (entrance.Box is { } door) found.Add(((string?)b["LocationName"] ?? "", (door.MinX + door.MaxX) / 2, (door.MinY + door.MaxY) / 2));
+        }
+        return found;
+    }
+
+    // THE PLACES OF THE GEOMETRY THAT WORDS NAME (2026-12-18, Domain Access answers for its Location Service): the buildings and the rooms whose names are in the words, each with what the geometry
+    // says of it (what it is and, for a public building, where its entrance door is).
+    public static IReadOnlyList<(string Id, string Name, string Meaning)> Named(JsonObject world, string words)
+    {
+        var said = " " + string.Join(' ', System.Text.RegularExpressions.Regex.Split(words.ToLowerInvariant(), @"[^\p{L}\p{N}']+").Where(w => w.Length > 0)) + " ";
+        bool In(string name) => name.Length > 0 && said.Contains(" " + string.Join(' ', System.Text.RegularExpressions.Regex.Split(name.ToLowerInvariant(), @"[^\p{L}\p{N}']+").Where(w => w.Length > 0)) + " ");
+        var entrances = Entrances(world).ToDictionary(e => e.Name, e => e);
+        var found = new List<(string, string, string)>();
+        foreach (var b in (world["SubLocations"] as JsonArray ?? []).Select(e => e?["SubLocIDOrSubLoc"]?[0] as JsonObject).OfType<JsonObject>())
+        {
+            var name = (string?)b["LocationName"] ?? ""; var kind = (string?)b["DescrMetadata"] ?? "building";
+            if (In(name))
+                found.Add(((string)b["LocationObjectID"]!, name, $"{name}: a {kind} of the geometry of the domain" + (entrances.TryGetValue(name, out var e)
+                    ? string.Create(CultureInfo.InvariantCulture, $", entered by its door at {e.X:0.#} {e.Y:0.#}") : "")));
+            foreach (var q in BoxesOf(b).Where(q => q.What == "room" && In(q.Name)))
+                found.Add((q.Id, q.Name, $"{q.Name}: a room of the {name}, in the geometry of the domain"));
+        }
+        return found;
+    }
+
     private static List<Box> BoxesOf(JsonObject location) =>
         (location["BasicLocations"] as JsonArray ?? []).Select(e => e?["BasicLocIDOrBasicLoc"]?[0] as JsonObject).OfType<JsonObject>().Select(b =>
         {
