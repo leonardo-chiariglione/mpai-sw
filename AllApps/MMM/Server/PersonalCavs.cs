@@ -29,7 +29,7 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
             Directory.CreateDirectory(Path.GetDirectoryName(log)!);
             var info = new ProcessStartInfo("dotnet") { WorkingDirectory = repo, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
             foreach (var a in CavLaunch.Args(repo, project, new[] { "--mmm", mmmUrl, "--who", who, "--first", owner, "--last", "CAV", "--org", "Personal CAV",
-                                      "--email", $"{who.ToLowerInvariant()}@example.invalid", "--credential", Credential(who), "--personal", "--owner", owner, "--listen" }))
+                                      "--email", $"{who.ToLowerInvariant()}@example.invalid", "--credential", Credential(who), "--personal", "--owner", owner, "--call-owner", (string?)m.InfoOf(owner)?["HUserName"] is { Length: > 0 } called ? called : owner, "--listen" }))
                 info.ArgumentList.Add(a);
             try
             {

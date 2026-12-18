@@ -47,6 +47,7 @@ var asTaxi = args.Contains("--taxi");
 // it opens its door to its owner when its outside camera sees the owner's Persona near it and the owner speaks to it.
 var personal = args.Contains("--personal");
 var owner = Arg(args, "--owner", "");
+CallName.Owner = owner; CallName.Called = Arg(args, "--call-owner", owner);      // what the owner is called ("Leo"), as the M-Instance has it for its H-User: the CAV says that, not the login name
 var listen = args.Contains("--listen");
 var ridden = (asTaxi || personal) && listen;            // a passenger rides: the vehicle waits for it, and moves only once it is on board
 // A taxi goes to the Proving Ground: its arrival is the Entrance Plaza, where the street from the city comes in (2026-11-29, the author: "make the Entrance Plaza the
@@ -185,6 +186,22 @@ async Task<bool> OutsideCameraSees(string user)
     foreach (var t in things.Where(t => (string?)t["Kind"] == "Persona" && ((string?)t["ID"])?.StartsWith(user, StringComparison.OrdinalIgnoreCase) == true))
         if (t["X"] is { } x && t["Y"] is { } y && Math.Sqrt(Math.Pow((double)x - (here.X - o.X), 2) + Math.Pow((double)y - (here.Y - o.Y), 2)) <= 15) return true;
     return false;
+}
+// ALREADY ABOARD (2026-12-18, the user: "I dont know whether the door is open. I have always been aboard"): the world keeps the owner's Persona in the vehicle when the CAV's program is
+// started again, and the new program has no passenger. The owner's Persona within 0.9 m of a seat of the vehicle is on board: its words are the passenger's, no door is opened and no "get in" said.
+async Task<(string Persona, string Loc)?> OwnerAboard(string user)
+{
+    if (!string.Equals(user, owner, StringComparison.OrdinalIgnoreCase)) return null;
+    var here = latest ?? Pose(sim); var o = origins[LocOf(here)];
+    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: LocOf(here), with: new JsonObject
+    {
+        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-inside", ["CartPosition"] = new JsonArray(here.X - o.X, here.Y - o.Y, 1.2), ["Orientation"] = new JsonArray(here.Yaw, 0.0, 0.0)
+    }));
+    var seats = new[] { Taxis.FrontSeat, Taxis.Seat }.Select(q => Taxis.Beside(here.X, here.Y, here.Yaw, q)).ToArray();
+    var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>() ?? [];
+    foreach (var t in things.Where(t => (string?)t["Kind"] == "Persona" && ((string?)t["ID"])?.StartsWith(user, StringComparison.OrdinalIgnoreCase) == true))
+        if (t["X"] is { } x && t["Y"] is { } y && seats.Any(q => Math.Sqrt(Math.Pow((double)x - (q.X - o.X), 2) + Math.Pow((double)y - (q.Y - o.Y), 2)) <= 0.9)) return ((string)t["ID"]!, LocOf(here));
+    return null;
 }
 if (asTaxi)
 {
@@ -445,7 +462,7 @@ try
         var here = await VehicleNow() ?? latest ?? Pose(sim); var s = Taxis.Beside(here.X, here.Y, here.Yaw, personal ? Taxis.FrontSeat : Taxis.Seat); var spot = (s.X, s.Y, here.Yaw);
         var r = await process.PerformAsync("MM-Move", Uc2.C(persona, from: ride.Loc, to: LocOf(spot), with: Attitude(spot, persona + "-seat")));
         Console.WriteLine($"  {persona} moved onto the seat ({r.Http})");
-    }, moving.Token, hci)) : Task.CompletedTask;
+    }, moving.Token, hci, personal ? (async user => await OwnerAboard(user)) : null)) : Task.CompletedTask;
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
@@ -747,12 +764,17 @@ static string Passenger(string root, string text, string voice)
 // GETTING IN (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the passenger's User also sends Messages in words - "open the door", then
 // "aboard <its Persona> <the M-Location it is in>" once its Persona sits in the taxi and it has given this Process the Right to move it for the ride, and "out" when it has got out.
 // The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
-static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<string, Task> seat, CancellationToken stop, CavHciAUser? hci = null)
+static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<string, Task> seat, CancellationToken stop, CavHciAUser? hci = null, Func<string, Task<(string Persona, string Loc)?>>? aboardNow = null)
 {
     var seen = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
     ride.Seen = seen;
     var told = 0; var heardSpeech = 0; DateTime? waitingSince = null;
     var paid = new HashSet<string>();                                              // the passengers that paid the fare
+    Task<bool> TakeAboard(string who, (string Persona, string Loc) inside)
+    {   // the owner was on board when this program started: it is the passenger, with no word about a door
+        if (ride.Passenger is null) { (ride.Passenger, ride.Persona, ride.Loc) = (who, inside.Persona, inside.Loc); Console.WriteLine($"  {inside.Persona} was on board when the CAV started: its words are the passenger's"); }
+        return Task.FromResult(true);
+    }
     while (!stop.IsCancellationRequested && !cabin.Finished.IsCompleted)
     {
         foreach (var (id, from) in await process.InboxAsync())
@@ -781,14 +803,15 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                 var words = (MessageText(item) ?? "").Trim();
                 // THE PERSONAL CAV (2026-12-12): its owner speaks to it from outside; its outside camera must see the owner's Persona near it before the door opens
                 if (recognise is not null && ride.Passenger != from && words.Length > 0 && !words.Equals("open the door", StringComparison.OrdinalIgnoreCase)
-                    && !words.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) && !words.Equals("out", StringComparison.OrdinalIgnoreCase))
+                    && !words.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) && !words.Equals("out", StringComparison.OrdinalIgnoreCase)
+                    && !(aboardNow is not null && await aboardNow(from) is { } inside && await TakeAboard(from, inside)))
                 {
                     if (await recognise(from))
                     {
                         if (Asked(words) is { } wishes) ride.Wanted[from] = wishes;
                         var opened = await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
                         Console.WriteLine($"  {from} seen by the outside camera: the door is open ({opened.Http})");
-                        await ride.Tell(process, from, new JsonObject { ["Say"] = $"I see you, {from}. The door is open: please get in.", ["GetIn"] = true });
+                        await ride.Tell(process, from, new JsonObject { ["Say"] = $"I see you, {CallName.Of(from)}. The door is open: please get in.", ["GetIn"] = true });
                     }
                     else await ride.Tell(process, from, new JsonObject { ["Say"] = "I do not see you: please come in front of me." });
                     continue;
@@ -1001,6 +1024,13 @@ sealed class Ride
         foreach (var (id, from) in await process.InboxAsync())
             if (Seen.Add(id) && from == Passenger && (await process.ReadAsync(id)).Item is { } item && item.ToJsonString().Contains("\"out\"", StringComparison.OrdinalIgnoreCase)) Out = true;
     }
+}
+
+// THE NAME THE CAV SAYS (2026-12-18, the user: "in the CAV I am not LeonardoChiariglione, I am Leo"): the owner is called by the name its H-User has in the M-Instance, which the world gives with --call-owner.
+file static class CallName
+{
+    public static string Owner = "", Called = "";
+    public static string Of(string user) => string.Equals(user, Owner, StringComparison.OrdinalIgnoreCase) && Called.Length > 0 ? Called : user;
 }
 
 // The Module that speaks the CAV's announcements: kept, so that the voice is loaded once.

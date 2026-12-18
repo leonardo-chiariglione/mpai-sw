@@ -1403,7 +1403,7 @@ function deskPanel() {
   $p('#dkHide').onclick = () => { const b = $p('#dkBody'); b.hidden = !b.hidden; $p('#dkHide').textContent = b.hidden ? '+' : '-'; };
   const say = (who, text, colour) => deskShows(who === 'Desk' ? '' : who, text, colour);
   const past = []; let at = 0;
-  const handle = async text => { if (!text) return; past.push(text); at = past.length; deskTo = null; deskShows('', ''); let r; try { r = await deskUnderstand(text); } catch (err) { r = { ok: false, text: 'That could not be done: ' + (err?.message ?? err) }; } if (!r?.text) r = { ok: r?.ok ?? true, text: r?.ok === false ? 'That was not done.' : 'Done.' }; deskShows('', r.text, r.ok ? '#9fd28c' : '#f8b'); };
+  const handle = async text => { if (!text) return; past.push(text); at = past.length; deskTo = null; deskShows('', ''); let r; try { r = await deskUnderstand(text); if (r?.silent) return; } catch (err) { r = { ok: false, text: 'That could not be done: ' + (err?.message ?? err) }; } if (!r?.text) r = { ok: r?.ok ?? true, text: r?.ok === false ? 'That was not done.' : 'Done.' }; deskShows('', r.text, r.ok ? '#9fd28c' : '#f8b'); };
   const send = () => { const t = $p('#dkText').value.trim(); $p('#dkText').value = ''; handle(t); };
   $p('#dkSend').onclick = send; $p('#dkText').onkeydown = e => {
     if (e.key === 'Enter') send();
@@ -1661,7 +1661,7 @@ async function toTaxiCav(words) {
     return client.hail(words);
   }
   const sent = await sendTo(client.aboard.driver, `Taxi-Say-${client.name}-${Date.now()}`, words);
-  return sent.http === 200 ? { ok: true, text: 'Taxi: ...' } : { ok: false, text: 'The taxi did not hear you.' };      // until the CAV's answer, which then takes its place
+  return sent.http === 200 ? { ok: true, silent: true } : { ok: false, text: 'The taxi did not hear you.' };      // nothing is shown until the CAV's own answer comes (2026-12-18, the user: there should be no "Taxi: ...")
 }
 // A DIALOGUE WITH THALIA (2026-12-07): what is said goes to her; she answers, in writing and aloud, and what she is to do is done here.
 let thaliaBefore = [];
@@ -2794,7 +2794,7 @@ function startTaxi() {
       await listenTo(taxi, driver);
     }
     const sent = await sendTo(driver, `Taxi-Say-${client.name}-${Date.now()}`, words);
-    return sent.http === 200 ? { ok: true, text: 'Taxi: ...' } : { ok: false, text: 'The taxi did not hear you.' };
+    return sent.http === 200 ? { ok: true, silent: true } : { ok: false, text: 'The taxi did not hear you.' };
   }
   client.hail = hail;
   client.endTaxi = () => stop();
