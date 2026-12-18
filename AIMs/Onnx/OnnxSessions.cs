@@ -60,7 +60,19 @@ public static class OnnxSessions
             }
         }
         else Say(modelPath, "CPU");
-        return new InferenceSession(modelPath);
+        return new InferenceSession(modelPath, CpuOptions());
+    }
+
+    // THE THREADS OF A CPU SESSION (2026-12-18): by default a session keeps one thread per logical core and lets them spin between runs. The personal CAV on the Thalia server (18 cores) has several
+    // models run many times a second and held 17 threads at full speed all the time - the whole machine slowed down. A session now has a few threads (MPAI_ONNX_THREADS, default a quarter of the
+    // cores, 2 to 6) and its idle threads sleep instead of spinning.
+    private static SessionOptions CpuOptions()
+    {
+        var options = new SessionOptions();
+        var threads = int.TryParse(Environment.GetEnvironmentVariable("MPAI_ONNX_THREADS"), out var n) && n > 0 ? n : Math.Clamp(Environment.ProcessorCount / 4, 2, 6);
+        options.IntraOpNumThreads = threads;
+        options.AddSessionConfigEntry("session.intra_op.allow_spinning", "0");
+        return options;
     }
 
     // ONE SESSION OF A MODEL FOR EVERY AIM THAT HOLDS IT (N-51, 2026-11-27). On the MAS instance every Module Instance has a Controller of its own and so AIMs of its own; an
