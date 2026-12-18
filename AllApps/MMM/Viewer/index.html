@@ -1701,12 +1701,17 @@ async function goToSomeone(name) {
 }
 // "Leo, call my CAV" (2026-12-12): the Apartment's CAV Process of this person is started; its vehicle waits in front of the Apartment, and the person walks out to it and speaks to it ("CAV, take me out for a ride").
 async function callMyCav() {
-  const mine = () => (client.things ?? []).find(t => t.ID === `CAV-My${client.name.replace(/[^\p{L}\p{N}]/gu, '')}-Vehicle`);
-  if (mine()) return { ok: true, text: 'Your CAV is in front of the Apartment.' };
-  const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
-  if (!r || r.state === 'none') return { ok: false, text: r?.text ?? 'Nobody answers for the CAVs.' };
-  for (let i = 0; i < 60 && !mine(); i++) await pause(3000);
-  return mine() ? { ok: true, text: 'Your CAV is in front of the Apartment: go out and say "CAV, take me out for a ride".' } : { ok: false, text: 'Your CAV did not come.' };
+  // THE VEHICLE OF A WORLD THAT WENT ON IS NOT ITS DRIVER (2026-12-18, the user: "CAV, take me out for a ride" - the taxi... and then nothing): the world keeps the vehicle where it was, but its Process is
+  // gone when the world's program is restarted. So the M-Instance is always asked: it says "ready" when the Process is alive and the vehicle in place, and starts the Process when it is not.
+  let started = 0;
+  for (let i = 0; i < 60; i++) {
+    const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
+    if (!r || r.state === 'none') return { ok: false, text: r?.text ?? 'Nobody answers for the CAVs.' };
+    if (r.state === 'coming' && !started) started = Date.now();      // its Process was just started: the vehicle is there, but the Process takes about a minute to listen
+    if (r.state === 'ready' && (!started || Date.now() - started > 50000)) return { ok: true, text: 'Your CAV is in front of the Apartment: go out and say "CAV, take me out for a ride".' };
+    await pause(3000);
+  }
+  return { ok: false, text: 'Your CAV did not come.' };
 }
 async function peteStep(step) {
   const target = String(step.target ?? '');
