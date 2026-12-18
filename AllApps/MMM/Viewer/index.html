@@ -2830,7 +2830,7 @@ function startTaxi() {
     for (let i = 0; i < 20 && !(client.things ?? []).some(t => t.ID === client.persona); i++) await pause(500);   // until the own Persona is seen
     const me = (client.things ?? []).find(t => t.ID === client.persona);
     // riding means being AT THE SEAT (2026-12-12: Philip, who stood within 1.3 m of Taxi-3, was taken for a passenger and never paid): within 35 cm of the seat, where the CAV puts a Persona it carries
-    const taxi = me && (client.things ?? []).find(t => isRide(t.ID) && (([sx, sy]) => Math.hypot(sx - me.X, sy - me.Y) < 0.35)(besideTaxi(t, TAXI_SEAT)));
+    const taxi = me && (client.things ?? []).find(t => isRide(t.ID) && (([sx, sy]) => Math.hypot(sx - me.X, sy - me.Y) < 0.35)(besideTaxi(t, seatOf(t.ID))));
     const driver = taxi && await driverOf(taxi.ID);
     if (!driver || client.aboard) return;
     client.aboard = { taxi: taxi.ID, driver };
@@ -2945,6 +2945,9 @@ function payCard(taxi, has) {
 // closes the door and, as it drives, moves the Persona with the taxi. At the arrival it opens the door and says so: the User takes the Right back, moves its Persona out onto the
 // pavement and says "out". The seat and the door are where Client/Taxis.cs says (Taxis.Seat, Taxis.Door), on the frame of a taxi of yaw 0 (it faces north, its right side is east).
 const TAXI_SEAT = [0.42, -0.75], TAXI_DOOR = [1.5, -0.8];
+// THE SEAT OF A RIDE (2026-12-18, the user: the windscreen was far and the rear window was beside the rider): a taxi's passenger sits at the rear right; the owner of a personal CAV, at the front right - the seat the CAV puts it on (Taxis.FrontSeat).
+const TAXI_FRONT_SEAT = [0.42, 0.15];
+const seatOf = id => /^CAV-My.+-Vehicle$/.test(id) ? TAXI_FRONT_SEAT : TAXI_SEAT;
 // A RIDE (2026-12-12): a taxi of the rank, or the CAV of a person (Apps\CAV\CAO\Mmm --personal: its vehicle CAV-My<name>-Vehicle, driven by the Process CAV-My<name>) - the same door, seat and dialogue.
 const isRide = id => /^Taxi-\d+$/.test(id) || /^CAV-My.+-Vehicle$/.test(id);
 const taxiSeen = new Map();      // taxi -> { now: [x, y], was: [x, y] }, as the refreshes of the viewer found it
@@ -2971,7 +2974,7 @@ async function board(taxiId, driver) {
   await sendTo(driver, `Taxi-Door-${client.name}-${Date.now()}`, 'open the door');
   for (let i = 0; i < 40 && taxi()?.Properties?.OpenState !== 'Open'; i++) await pause(250);
   if (taxi()?.Properties?.OpenState !== 'Open') { client.say[taxiId] = `${taxiId} did not open its door.`; return; }
-  const t = taxi(), [sx, sy] = besideTaxi(t, TAXI_SEAT);
+  const t = taxi(), [sx, sy] = besideTaxi(t, seatOf(taxiId));
   Object.assign(client, { x: sx, y: sy, yaw: ((t.Yaw ?? 0) + 360) % 360, sent: '' });
   client.aboard = { taxi: taxiId, driver };                                  // onto the seat: the CAV moves the Persona there, under the Right given it
   await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
@@ -3784,7 +3787,7 @@ renderer.setAnimationLoop(() => {
     if (d.seat && d.real) { const c = lookingAtScreen ? compactSeat(d.seat.q, lookWall) : null; d.target.set(c ? d.seat.cx + c.x : d.real.x, d.target.y, c ? -(d.seat.cy + c.y) : d.real.z); d.yaw = c ? c.yaw : d.real.yaw; }
     const cab = d.rideIn ? drawn.get(d.rideIn) : null;
     if (cab) {          // a Persona in a taxi: at the seat of the taxi as it is drawn
-      const [sx, sy] = besideTaxi({ X: cab.object.position.x, Y: -cab.object.position.z, Yaw: cab.yaw ?? 0 }, TAXI_SEAT);
+      const [sx, sy] = besideTaxi({ X: cab.object.position.x, Y: -cab.object.position.z, Yaw: cab.yaw ?? 0 }, seatOf(d.rideIn));
       d.target.x = sx; d.target.z = -sy; d.yaw = cab.yaw ?? d.yaw;
       d.object.position.set(sx, d.target.y, -sy);
     }
