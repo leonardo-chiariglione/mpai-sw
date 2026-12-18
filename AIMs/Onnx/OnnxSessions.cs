@@ -47,7 +47,16 @@ public static class OnnxSessions
             try
             {
                 options = new SessionOptions();
-                options.AppendExecutionProvider_CUDA(0);
+                // THE GPU MEMORY OF A SESSION (2026-12-18, the user: "look at what runs in the GPU"): on the Thalia server the personal CAV's program held 6.3 GB of the 16 GB card for seven small models
+                // (the card was full: 15.9 of 16.3 GB, its use 8%). By default each session's arena grows by doubling and the convolution search tries every algorithm (a workspace for each, a pause at
+                // each new input shape). Here the arena grows by what is asked and the algorithm is chosen by heuristic (MPAI_ONNX_CUDA_EXHAUSTIVE=1 restores the search).
+                using var cuda = new OrtCUDAProviderOptions();
+                cuda.UpdateOptions(new Dictionary<string, string>
+                {
+                    ["device_id"] = "0", ["arena_extend_strategy"] = "kSameAsRequested",
+                    ["cudnn_conv_algo_search"] = Environment.GetEnvironmentVariable("MPAI_ONNX_CUDA_EXHAUSTIVE") == "1" ? "EXHAUSTIVE" : "HEURISTIC"
+                });
+                options.AppendExecutionProvider_CUDA(cuda);
                 var session = new InferenceSession(modelPath, options);
                 Say(modelPath, "CUDA");
                 return session;
