@@ -1485,7 +1485,12 @@ async function takeMe(wanted) {
     const front = through[0];
     if (!front) return { ok: false, text: `I find no front door of the ${p.building.name}.` };
     const [ox, oy] = origin['MVS'] ?? [0, 0];
-    const x = front.axis === 'x' ? front.x + front.outside * 2 : front.x, y = front.axis === 'y' ? front.y + front.outside * 2 : front.y;
+    // THE FREE PLACE (2026-12-18, the user: the Persona was put where its CAV stands): not within the size of any Item standing there plus a metre; else along the front, one way and the other, in steps of 1.2 m
+    const bx = front.axis === 'x' ? front.x + front.outside * 2 : front.x, by = front.axis === 'y' ? front.y + front.outside * 2 : front.y;
+    const reach = t => isRide(t.ID) ? 3 : t.Footprint ? Math.max(t.Footprint[0], t.Footprint[1]) / 2 + 0.8 : t.Kind === 'Persona' ? 1.0 : 0;      // how far from the middle of an Item nobody is put: a vehicle 3 m, an obstacle its size, a Persona 1 m
+    const taken = (px, py) => (client.things ?? []).some(t => t.ID !== client.persona && Number.isFinite(t.X) && Number.isFinite(t.Y) && reach(t) > 0 && Math.hypot(t.X - px, t.Y - py) < reach(t));
+    let x = bx, y = by;
+    for (const k of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) { const px = front.axis === 'x' ? bx : bx + k * 1.2, py = front.axis === 'x' ? by + k * 1.2 : by; if (!taken(px, py)) { x = px; y = py; break; } }
     const yaw = front.axis === 'x' ? (front.outside < 0 ? 90 : 270) : (front.outside < 0 ? 180 : 0);
     const mv = await moveTo('MVS', ox, oy, x, y, yaw);
     return mv.http === 200 ? { ok: true, text: `I am in front of the ${p.building.name}.` } : { ok: false, text: `I could not go there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
