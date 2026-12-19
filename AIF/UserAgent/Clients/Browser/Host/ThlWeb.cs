@@ -832,14 +832,18 @@ const ask = async d => (await fetch('/api/account/decide', { method: 'POST', hea
 
     // THE WORLD, STARTED AT THE PRESS (2026-12-05): when nothing answers on its port, AllApps\MMM\Run\Run-Life.ps1 starts it and returns when it answers. One start at a time.
     private static readonly SemaphoreSlim WorldStart = new(1, 1);
-    // ffmpeg: on the PATH, else where winget puts it (the same as the App of this computer, Apps\OSD\TMA\App)
+    // ffmpeg, as everywhere else in this software (AudioDecoding.cs, ArrayDecoding.cs): the program named by MPAI_FFMPEG, else the one on the PATH, else the one winget installed
     private static string? FfmpegPath()
     {
+        if (Environment.GetEnvironmentVariable("MPAI_FFMPEG") is { Length: > 0 } given && File.Exists(given)) return given;
         var exe = OperatingSystem.IsWindows() ? "ffmpeg.exe" : "ffmpeg";
-        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
-            if (dir.Length > 0 && File.Exists(Path.Combine(dir, exe))) return Path.Combine(dir, exe);
+        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+            try { var f = Path.Combine(dir.Trim('"'), exe); if (File.Exists(f)) return f; } catch (ArgumentException) { }
         var winget = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "WinGet", "Packages");
-        return Directory.Exists(winget) ? Directory.EnumerateFiles(winget, exe, SearchOption.AllDirectories).FirstOrDefault() : null;
+        if (Directory.Exists(winget))
+            foreach (var package in Directory.EnumerateDirectories(winget, "*FFmpeg*"))
+                foreach (var f in Directory.EnumerateFiles(package, exe, SearchOption.AllDirectories)) return f;
+        return null;
     }
 
     private static async Task RunFfmpeg(string exe, string arguments, CancellationToken cancel)

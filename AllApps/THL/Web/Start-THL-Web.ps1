@@ -40,6 +40,9 @@ if (-not $env:THL_MMM_MANAGER) {
     }
 }
 $env:THL_MMM_ALLOWED = $Allowed
+# The programs of the software that are not models sit in AppSW (ffmpeg cuts a programme into its pictures and sound); MPAI_FFMPEG says where, as the rest of the software reads it
+$ff = Join-Path $root 'AppSW\ffmpeg\ffmpeg.exe'
+if (Test-Path $ff) { $env:MPAI_FFMPEG = $ff }
 
 $base = Get-Content (Join-Path $root 'Apps\MAS\Service\mas-server-AI.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $cfg = [ordered]@{}
