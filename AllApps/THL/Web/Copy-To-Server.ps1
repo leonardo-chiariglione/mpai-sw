@@ -32,7 +32,7 @@ $groups['AMDs']                         = @('AIMs\AMDs')
 $groups['Avatar, page, pictures, schemas'] = @('AIF\UserAgent\Assets', 'AIF\UserAgent\Orchestration\MPAI-MAS.orch', 'AIF\UserAgent\PhysicalLayer\Browser', 'AllApps\THL\Core\wwwroot',
                                              'Access\THL\seasons', 'Access\CAE', 'Apps\CAE\ASM\Access\AsmApplicationContext.json', 'Services\schemas')
 # the Apps: the files the Service and the host read, not the build trees (Standalone, Host, Server, Controller, Ua, Voice)
-$apps = [ordered]@{ ACR = 'MMC'; MAC = 'MMC'; AMQ = 'MMC'; NPR = 'MMC'; MTS = 'MMC'; MCA = 'MMC'; ARP = 'CAE'; EAE = 'CAE'; ASM = 'CAE'; HBE = 'AIH'; HFE = 'AIH' }
+$apps = [ordered]@{ ACR = 'MMC'; MAC = 'MMC'; AMQ = 'MMC'; NPR = 'MMC'; MTS = 'MMC'; MCA = 'MMC'; ARP = 'CAE'; EAE = 'CAE'; ASM = 'CAE'; HBE = 'AIH'; HFE = 'AIH'; TMA = 'OSD' }
 $appFiles = @()
 foreach ($id in $apps.Keys) {
     $d = "Apps\$($apps[$id])\$id"
@@ -40,7 +40,7 @@ foreach ($id in $apps.Keys) {
 }
 $appFiles += 'Apps\CAE\ASM\Grammar'
 $groups['The nine Apps'] = $appFiles
-$groups['Test files of the pages'] = @('Test\App\AMQ', 'Test\App\ARP', 'Test\App\NPR', 'Test\App\EAE', 'Test\Data\Capture', 'Test\Data\Speech', 'Test\Data\Newspapers', 'Test\Data\Music',
+$groups['Test files of the pages'] = @('Test\App\AMQ', 'Test\App\ARP', 'Test\App\NPR', 'Test\App\EAE', 'Test\App\TMA', 'Test\Data\Capture', 'Test\Data\Speech', 'Test\Data\Newspapers', 'Test\Data\Music',
                                        'Test\Data\Images\Animals', 'Test\Data\Images\Landscapes', 'Test\Data\Images\Landscapes-public-domain', 'Test\Data\Images\Monuments', 'Test\Data\Images\People')
 
 # THE ACCESS STORE: the AIMs of the nine Apps (see the report of 2026-12-14), their AMDs, the Uris they declare, the folder of each
@@ -126,7 +126,7 @@ $t = Get-Content $ps1 -Raw -Encoding UTF8
 # Thalia-web is a subfolder of the master folder: the master folder is its parent, and its own files are beside the script
 $t = $t.Replace("`$root = (Resolve-Path (Join-Path `$PSScriptRoot '..\..\..')).Path", "`$root = (Resolve-Path (Join-Path `$PSScriptRoot '..')).Path")
 $t = $t.Replace("`$dir = Join-Path `$root 'Support\THL-Web'", "`$dir = `$PSScriptRoot")
-$t = [regex]::Replace($t, "\`$cfg\['Apps'\]\s*=\s*@\([^)]*\)", "`$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'ACR', 'MAC', 'ASM', 'EAE', 'ARP', 'HBE', 'HFE')")
+$t = [regex]::Replace($t, "\`$cfg\['Apps'\]\s*=\s*@\([^)]*\)", "`$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'ACR', 'MAC', 'ASM', 'EAE', 'ARP', 'HBE', 'HFE', 'TMA')")
 # the GPU build (service-gpu, made with -p:MpaiOnnxGpu=true) brings its CUDA and cuDNN libraries in runtimes\win-x64\native; cuDNN loads its parts by the search path
 if ($t -notmatch 'runtimes.win-x64.native') { $t = $t -replace "(?m)^(\`$svc = Join-Path \`$dir 'service'[^\r\n]*)", ('$1' + "`r`n" + "`$env:PATH = (Join-Path `$svc 'runtimes\win-x64\native') + ';' + `$env:PATH") }
 Set-Content $ps1 $t -Encoding UTF8

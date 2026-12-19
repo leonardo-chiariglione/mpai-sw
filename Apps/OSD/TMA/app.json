@@ -13,6 +13,13 @@
         "Press Show the results to see them in Thalia.",
         "Cancel a dialog, or press Stop in Thalia, to end the App."
     ],
+    "WebManual": [
+        "Choose a programme from the list: these are programmes kept on the server.",
+        "Type how many seconds of it to analyse, from its start (5 to 120). Optionally, type what the programme is about and who is in it.",
+        "Press Analyse the programme. The server splits the part you asked for into its pictures and sound, and the Module analyses them. This takes several times as long as the part analysed. The pictures and the sound stay on the server.",
+        "The page shows how many scenes have been found so far. The analysis is finished when nothing new has come for 150 seconds. Press Stop to end it earlier.",
+        "The page then says how many scenes were found and who said what. You can take the Event Descriptors as a file (event-descriptors.json)."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-OSD V1.5",

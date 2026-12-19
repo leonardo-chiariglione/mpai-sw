@@ -418,6 +418,70 @@ static class ThlWeb
         app.MapPost("/api/health/leave", async Task<IResult> (HttpContext ctx) =>
             await SignedIn(ctx) is not { } w || w.Person.Email is not { Length: > 0 } email ? Results.StatusCode(401) : Results.Json(new { left = HealthRound.Leave(email) }));
 
+        // TELEVISION MEDIA ANALYSIS (2026-12-19): the programmes of Test\App\TMA on this machine. The host splits the part asked for as TV Splitting would (ffmpeg: the pictures, 5 a second
+        // at 960 x 540, and the sound, 16 kHz mono); the pictures and the sound stay here and the page is given marks in their place (SceneKept.cs), which this host puts back when the
+        // page gives them to the Module. What the Module gives (the Multimodal Event Descriptors) comes to the page the same way, and the person takes the whole file from /api/tma/events.
+        var programmeFolder = Path.Combine(root, "Test", "App", "TMA");
+        string[] programmeTypes = [".mp4", ".mkv", ".avi", ".mov", ".webm"];
+        Dictionary<string, string> Programmes() => !Directory.Exists(programmeFolder) ? new() : Directory.GetFiles(programmeFolder).Where(f => programmeTypes.Contains(Path.GetExtension(f).ToLowerInvariant()))
+            .OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToDictionary(f => Path.GetFileName(f), f => f, StringComparer.Ordinal);
+        app.MapGet("/api/tma/programmes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(Programmes().Keys));
+        var splitting = new SemaphoreSlim(1, 1);                                           // one programme is split at a time
+        app.MapPost("/api/tma/prepare", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
+            if (await SignedIn(ctx) is null) return Results.Text("Sign in with your email and password first.", statusCode: 401);
+            var said = await Given(ctx);
+            if (!Programmes().TryGetValue((string?)said["name"] ?? "", out var video)) return Results.Text("That programme is not here.", statusCode: 404);
+            var seconds = Math.Clamp(double.TryParse(said["seconds"]?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var n) ? n : 30, 5, 120);
+            var ffmpeg = FfmpegPath();
+            if (ffmpeg is null) return Results.Text("ffmpeg is not on this machine: the programme cannot be split.", statusCode: 503);
+            await splitting.WaitAsync(ctx.RequestAborted);
+            var temp = Path.Combine(Path.GetTempPath(), "mpai-tma-web-" + Guid.NewGuid().ToString("N")[..8]);
+            try
+            {
+                Directory.CreateDirectory(Path.Combine(temp, "frames"));
+                var span = seconds.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                var wav = Path.Combine(temp, "audio.wav");
+                await RunFfmpeg(ffmpeg, $"-v error -y -t {span} -i \"{video}\" -an -vf fps=5,scale=960:540 -q:v 4 \"{Path.Combine(temp, "frames", "f%05d.jpg")}\"", ctx.RequestAborted);
+                await RunFfmpeg(ffmpeg, $"-v error -y -t {span} -i \"{video}\" -vn -ac 1 -ar 16000 -c:a pcm_s16le \"{wav}\"", ctx.RequestAborted);
+                var jpgs = Directory.GetFiles(Path.Combine(temp, "frames"), "*.jpg").Order(StringComparer.Ordinal).ToList();
+                if (jpgs.Count == 0 || !File.Exists(wav)) return Results.Text("The programme has no pictures or no sound.", statusCode: 422);
+                var played = new FileInfo(wav).Length / 32000.0;
+                var visual = new JsonObject
+                {
+                    ["Header"] = "OSD-BVO-V1.5", ["MInstanceID"] = "tma-web", ["BasicVisualObjectID"] = Path.GetFileNameWithoutExtension(video),
+                    ["BasicVisualObjectData"] = new JsonArray(jpgs.Select(f => (JsonNode)new JsonObject { ["Data"] = Convert.ToBase64String(File.ReadAllBytes(f)) }).ToArray()),
+                    ["BasicVisualObjectProperties"] = new JsonObject { ["FrameRate"] = 5.0 }
+                };
+                var speech = new JsonObject
+                {
+                    ["Header"] = "OSD-BSO-V1.5", ["MInstanceID"] = "tma-web", ["BasicSpeechObjectID"] = "programme-speech",
+                    ["BasicSpeechObjectData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(File.ReadAllBytes(wav)) }),
+                    ["BasicSpeechObjectTime"] = new JsonObject
+                    {
+                        ["Header"] = "OSD-STM-V1.5", ["SimpleTimeID"] = "programme",
+                        ["SimpleTimeData"] = new JsonArray(new JsonObject { ["FlagsByte"] = 0, ["StartTime"] = 0.0, ["EndTime"] = played, ["AccuracyMode"] = "single", ["AccuracyPlusMinus"] = 0.0, ["TimeType"] = false, ["TimeUnit"] = "00" })
+                    }
+                };
+                var session = ctx.Request.Cookies[SessionCookie] ?? "";
+                string Kept(JsonObject o) => Encoding.UTF8.GetString(SceneKept.Slim(session, Encoding.UTF8.GetBytes(o.ToJsonString())));
+                return Results.Json(new Dictionary<string, object?> { ["visual"] = Kept(visual), ["speech"] = Kept(speech), ["pictures"] = jpgs.Count, ["played"] = Math.Round(played, 1) });
+            }
+            catch (Exception e) when (e is InvalidOperationException or IOException) { Console.WriteLine("[TMA] a programme was not split: " + e.Message); return Results.Text("The programme could not be split: " + e.Message, statusCode: 422); }
+            finally { try { Directory.Delete(temp, true); } catch (IOException) { } splitting.Release(); }
+        });
+        // the Multimodal Event Descriptors as the person takes them: the page gives what it holds (marks in place of the pictures and sound) and receives the whole
+        app.MapPost("/api/tma/events", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
+            if (await SignedIn(ctx) is null) return Results.Text("Sign in with your email and password first.", statusCode: 401);
+            if (ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = 200_000_000;
+            var given = await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync();
+            return SceneKept.Restore(ctx.Request.Cookies[SessionCookie] ?? "", given) is { } whole
+                ? Results.Text(whole, "application/json") : Results.Text("A picture or a sound of these descriptors is no longer kept here: run the analysis again.", statusCode: 422);
+        });
+
         app.MapGet("/api/arp/tapes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(TapeFiles().Keys));
         app.MapGet("/api/arp/tapes/{name}", async Task<IResult> (string name, HttpContext ctx) =>
         {
@@ -725,6 +789,24 @@ const ask = async d => (await fetch('/api/account/decide', { method: 'POST', hea
 
     // THE WORLD, STARTED AT THE PRESS (2026-12-05): when nothing answers on its port, AllApps\MMM\Run\Run-Life.ps1 starts it and returns when it answers. One start at a time.
     private static readonly SemaphoreSlim WorldStart = new(1, 1);
+    // ffmpeg: on the PATH, else where winget puts it (the same as the App of this computer, Apps\OSD\TMA\App)
+    private static string? FfmpegPath()
+    {
+        var exe = OperatingSystem.IsWindows() ? "ffmpeg.exe" : "ffmpeg";
+        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
+            if (dir.Length > 0 && File.Exists(Path.Combine(dir, exe))) return Path.Combine(dir, exe);
+        var winget = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "WinGet", "Packages");
+        return Directory.Exists(winget) ? Directory.EnumerateFiles(winget, exe, SearchOption.AllDirectories).FirstOrDefault() : null;
+    }
+
+    private static async Task RunFfmpeg(string exe, string arguments, CancellationToken cancel)
+    {
+        using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, arguments) { RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true })!;
+        var err = await p.StandardError.ReadToEndAsync(cancel);
+        await p.WaitForExitAsync(cancel);
+        if (p.ExitCode != 0) throw new InvalidOperationException("ffmpeg failed: " + err.Trim());
+    }
+
     private static async Task<string?> StartMmmWorld(string root, string? app = null)      // app: the App that is run ("taxi", "life"; none: the conference) - only what that App uses is loaded (2026-12-09, the user)
     {
         var port = int.TryParse(Environment.GetEnvironmentVariable("THL_MMM_PORT"), out var given) ? given : 7099;

@@ -126,6 +126,13 @@ app.MapGet("/arp/ARP.orch", () =>
     return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
 });
 
+// THE WORKFLOW OF TELEVISION MEDIA ANALYSIS, which its page in the browser runs (Client\Tma), from the App's folder.
+app.MapGet("/tma/OSD-TMA.orch", () =>
+{
+    var file = Path.Combine(root, "Apps", "OSD", "TMA", "OSD-TMA.orch");
+    return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
+});
+
 // THE WORKFLOW OF ENHANCED AUDIOCONFERENCE EXPERIENCE, which its page in the browser runs (Client\Eae), from the App's folder.
 app.MapGet("/eae/EAE.orch", () =>
 {

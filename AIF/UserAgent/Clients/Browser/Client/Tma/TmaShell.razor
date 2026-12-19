@@ -1,0 +1,66 @@
+@namespace Mpai.RcaWeb.Tma
+
+@* TELEVISION MEDIA ANALYSIS IN A BROWSER (2026-12-19): choose a television programme of this server, say how many seconds of it to analyse and, if you wish, what it is about; the Module
+   says who speaks when, what is said and what is shown. The pictures and the sound stay on the server. See TmaShell.razor.cs. *@
+
+<div class="asm hfe tma">
+  <header>
+    <h1>Television Media Analysis</h1>
+    <p>Demo implementation of Television Media Analysis (MPAI-OSD). Choose a programme: the Module says who speaks when, what is said and what is shown.</p>
+  </header>
+  <div class="said"><div class="answer">@said</div></div>
+
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own">
+      <h2>1. The programme</h2>
+      @if (programmes.Count == 0)
+      {
+        <p>There is no programme on this server.</p>
+      }
+      else
+      {
+        <div class="picks">
+          <select value="@programme" disabled="@busy" @onchange="e => programme = e.Value?.ToString() ?? string.Empty">
+            @foreach (var p in programmes) { <option value="@p">@p</option> }
+          </select>
+        </div>
+      }
+    </div>
+
+    <div class="own">
+      <h2>2. How much of it, and what it is about</h2>
+      <div class="picks">
+        <label>Seconds from the start (5 to 120): <input type="number" min="5" max="120" step="5" disabled="@busy" @bind="seconds" /></label>
+      </div>
+      <p class="note">The analysis takes several times as long as the part analysed.</p>
+      <div class="picks">
+        <input type="text" size="60" placeholder="What the programme is about and who is in it (you may leave this empty)" disabled="@busy" @bind="about" />
+      </div>
+    </div>
+
+    <div class="own">
+      <h2>3. The analysis</h2>
+      <div class="picks">
+        <button class="act go" disabled="@(busy || programme.Length == 0)" @onclick="AnalyseAsync">@(busy ? "Analysing..." : "Analyse the programme")</button>
+        @if (busy) { <button class="act" @onclick="Stop">Stop</button> }
+      </div>
+      @if (result is { } r)
+      {
+        <p><b>@r.Heading</b></p>
+        @foreach (var line in r.Utterances) { <p class="note">@line</p> }
+        @if (eventsUrl is not null) { <p><a href="@eventsUrl" download="event-descriptors.json">Take the Event Descriptors (event-descriptors.json)</a></p> }
+        else if (events is not null) { <button class="act" disabled="@busy" @onclick="TakeAsync">Prepare the Event Descriptors file</button> }
+      }
+    </div>
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in manual) { <li>@line</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
+  </div>
+</div>

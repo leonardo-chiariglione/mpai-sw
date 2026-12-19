@@ -45,7 +45,7 @@ public partial class RcaShell : ComponentBase
     private WebAppDirectory.Descriptor? intro;
     protected override async Task OnInitializedAsync()
     {
-        if (directApp is { Length: > 0 } && directApp is not ("ASM" or "ARP" or "EAE" or "NPR" or "HBE" or "HFE"))
+        if (directApp is { Length: > 0 } && directApp is not ("ASM" or "ARP" or "EAE" or "NPR" or "HBE" or "HFE" or "TMA"))
             try { intro = await Directory().DescriptorAsync(directApp); } catch { }
         if (intro is { Start.Length: > 0 }) Instruction = intro.Start;      // what the App says before Start (app.json: Start)
     }

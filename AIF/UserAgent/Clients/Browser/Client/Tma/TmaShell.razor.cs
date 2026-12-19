@@ -1,0 +1,175 @@
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
+
+using Mpai.Core;
+using Mpai.Mas.Client;
+using Mpai.Ua;
+using Mpai.Wdl;
+
+namespace Mpai.RcaWeb.Tma;
+
+// TELEVISION MEDIA ANALYSIS, THE USER AGENT, IN A BROWSER (2026-12-19). As the App of this computer (Apps/OSD/TMA/App), it runs the Workflow Description OSD-TMA.orch against ONE Module,
+// 1OSD-TMA-V1.5-I01, held by the Controller of MPAI as a Service, and supplies only devices: "Programme", which gives what TV Splitting would (the auxiliary text, the pictures and the
+// sound), and "Events", which is handed the Multimodal Event Descriptors as the Module gives them (the last holds them all). It names no AIM. THE PICTURES AND THE SOUND STAY ON THE
+// MACHINE OF THE HOST: the host splits the programme (ffmpeg) and the page holds marks in their place (Host\SceneKept.cs); the host puts them back on the way to the Module.
+public partial class TmaShell : ComponentBase
+{
+    [Inject] private HttpClient Http { get; set; } = default!;
+    [Inject] private IJSRuntime Js { get; set; } = default!;
+
+    private sealed record Shown(string Heading, List<string> Utterances);
+
+    private static readonly TimeSpan Quiet = TimeSpan.FromSeconds(150), Longest = TimeSpan.FromMinutes(60);
+    private List<string> programmes = [], manual = [];
+    private string programme = "", about = "";
+    private double seconds = 30;
+    private string said = "Choose a programme and press Analyse the programme. It takes several times as long as the part analysed.";
+    private bool busy;
+    private Shown? result;
+    private JsonObject? events;                 // the last Multimodal Event Descriptors, with marks in place of pictures and sound
+    private string? eventsUrl;
+    private CancellationTokenSource? stop;
+
+    // THALIA'S PANE: what the App says is The Response; My Command is answered, though this App is worked with its buttons
+    private DotNetObjectReference<TmaShell>? pane;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first) await Js.InvokeVoidAsync("rca.paneListen", pane = DotNetObjectReference.Create(this));
+        await Js.InvokeVoidAsync("rca.paneWords", "", said, false, false, false);
+    }
+    [JSInvokable] public void PaneCommand(string words) { said = "This App takes no commands: choose a programme and press the buttons."; StateHasChanged(); }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { manual = [.. JsonNode.Parse(await Http.GetStringAsync("api/appinfo/TMA"))!["manual"]!.AsArray().Select(x => (string)x!)]; } catch { }
+        try
+        {
+            programmes = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/tma/programmes")) ?? [];
+            if (programmes.Count > 0) programme = programmes[0];
+        }
+        catch (Exception e) { said = "The programmes could not be listed: " + e.Message; }
+        if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
+            try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
+    }
+
+    private void Stop() { stop?.Cancel(); said = "Stopping..."; }
+
+    private async Task AnalyseAsync()
+    {
+        if (busy || programme.Length == 0) return;
+        busy = true; result = null; events = null; eventsUrl = null;
+        var count = 0;
+        var changed = System.Diagnostics.Stopwatch.StartNew();
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        said = $"{programme}: splitting the programme into its pictures and sound..."; StateHasChanged();
+        try
+        {
+            var span = Math.Clamp(seconds, 5, 120);
+            using var prepared = await Http.PostAsync("api/tma/prepare", new StringContent(JsonSerializer.Serialize(new { name = programme, seconds = span }), Encoding.UTF8, "application/json"));
+            if (!prepared.IsSuccessStatusCode) { said = await prepared.Content.ReadAsStringAsync(); return; }
+            var split = JsonNode.Parse(await prepared.Content.ReadAsStringAsync())!;
+            string visual = (string)split["visual"]!, speech = (string)split["speech"]!;
+            string? text = string.IsNullOrWhiteSpace(about) ? null : new JsonObject
+            {
+                ["Header"] = "OSD-TXO-V1.5", ["TextObjectID"] = "auxiliary",
+                ["BasicTextObjects"] = new JsonArray(JsonNode.Parse(MpaiJson.ToJson(BasicTextObject.FromText(about.Trim())))!)
+            }.ToJsonString();
+            said = $"{programme}: {(int)split["pictures"]!} pictures and {(double)split["played"]!:0.#} seconds of sound given to the Module. Analysing (it takes a while)..."; StateHasChanged();
+
+            var workflow = new WorkflowReader().Read(await Http.GetStringAsync("tma/OSD-TMA.orch"));
+            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            var devices = new DeviceRegistry();
+            devices.RegisterDevice("Programme", new Programme(text, visual, speech));
+            devices.RegisterDevice("Events", new Sink(json =>
+            {
+                if (JsonNode.Parse(json) is not JsonObject mev) return;
+                events = mev; count++; changed.Restart();
+                said = $"{programme}: {(mev["MultimodalSceneDescriptors"] as JsonArray)?.Count ?? 0} scenes so far, after {clock.Elapsed.TotalSeconds:0} seconds. The analysis is finished when nothing new comes for {Quiet.TotalSeconds:0} seconds.";
+                InvokeAsync(StateHasChanged);
+            }));
+            stop = new CancellationTokenSource(Longest);
+            var run = new WorkflowInterpreter(north, devices, line => Console.WriteLine("[workflow] " + line)).RunAsync(workflow, stop.Token);
+            while (!run.IsCompleted && !stop.IsCancellationRequested)
+            {
+                await Task.WhenAny(run, Task.Delay(1000));
+                if (count > 0 && changed.Elapsed > Quiet) stop.Cancel();             // nothing new has come: it has settled
+            }
+            try { await run; } catch (OperationCanceledException) { }
+            if (events is null) { said = "The Module gave no Event Descriptors."; return; }
+            result = Read(events);
+            said = $"{programme}: {result.Heading} In {clock.Elapsed.TotalSeconds:0} seconds.";
+        }
+        catch (Exception e) { Console.Error.WriteLine(e); said = "The programme could not be analysed: " + e.Message; }
+        finally { busy = false; stop = null; StateHasChanged(); }
+    }
+
+    // The whole file of Event Descriptors, asked of the host, which puts the pictures and sound back where the page holds marks
+    private async Task TakeAsync()
+    {
+        if (events is null) return;
+        try
+        {
+            using var answer = await Http.PostAsync("api/tma/events", new StringContent(events.ToJsonString(), Encoding.UTF8, "application/json"));
+            var body = await answer.Content.ReadAsStringAsync();
+            if (!answer.IsSuccessStatusCode) { said = body; return; }
+            var whole = JsonNode.Parse(body)!.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
+            eventsUrl = "data:application/json;base64," + Convert.ToBase64String(Encoding.UTF8.GetBytes(whole));
+        }
+        catch (Exception e) { said = "The file could not be prepared: " + e.Message; }
+    }
+
+    // WHAT THE EVENT DESCRIPTORS SAY: the scenes, the utterances with their speaker and words
+    private static string Words(JsonNode? n)
+    {
+        if (n is JsonObject o)
+        {
+            if (o["Data"] is JsonValue v && v.TryGetValue<string>(out var s)) return s;
+            foreach (var (_, child) in o) { var found = Words(child); if (found.Length > 0) return found; }
+        }
+        else if (n is JsonArray a) foreach (var child in a) { var found = Words(child); if (found.Length > 0) return found; }
+        return "";
+    }
+
+    private static Shown Read(JsonObject mev)
+    {
+        var scenes = mev["MultimodalSceneDescriptors"] as JsonArray ?? [];
+        JsonNode? Part(JsonNode? x, string name) => x?["BasicMultimodalSceneDescriptorsData"]?[0]?["BXSOrBXSID"]?[name];
+        var speech = scenes.Count(x => Part(x, "BasicSpeechSceneDescriptors") is not null);
+        var pictures = scenes.Count(x => Part(x, "BasicVisualSceneDescriptors") is not null);
+        var lines = new List<string>();
+        foreach (var u in scenes.Select(x => Part(x, "BasicSpeechSceneDescriptors")?[0]?["ObjectIDOrObject"]?[0]).Where(o => o is not null))
+        {
+            var who = Words(u!["BasicSpeechDataQualifier"]?["Attributes"]?["Metadata"]?["SpeakerIdentity"]);
+            var said = Words(u["BasicSpeechDataQualifier"]?["Attributes"]?["Metadata"]?["ContentDescription"]?["TextObject"]);
+            lines.Add($"{(who.Length > 0 ? who : "Someone")}: {(said.Length > 0 ? said : "(no words)")}");
+        }
+        return new Shown($"{scenes.Count} scenes: {speech} of speech, {pictures} of pictures.", lines);
+    }
+
+    // The device named "Programme": TV Splitting's stand-in. It gives the auxiliary text (if there is one), the pictures and the sound, each once, and then waits for the workflow to end.
+    private sealed class Programme(string? auxiliary, string visual, string speech) : IDevice
+    {
+        public Task DeliverAsync(string type, string value, CancellationToken cancel) => Task.CompletedTask;
+        public async IAsyncEnumerable<(string DataType, string Json)> ReadAsync([EnumeratorCancellation] CancellationToken cancel)
+        {
+            if (auxiliary is not null) yield return ("OSD-TXO-V1.5", auxiliary);
+            yield return ("OSD-BVO-V1.5", visual);
+            yield return ("OSD-BSO-V1.5", speech);
+            await Task.Delay(Timeout.Infinite, cancel);
+        }
+        public Task SafeStopAsync() => Task.CompletedTask;
+    }
+
+    private sealed class Sink(Action<string> take) : IDevice
+    {
+        public Task DeliverAsync(string type, string json, CancellationToken cancel) { take(json); return Task.CompletedTask; }
+        public async IAsyncEnumerable<(string DataType, string Json)> ReadAsync([EnumeratorCancellation] CancellationToken cancel) { await Task.Delay(Timeout.Infinite, cancel); yield break; }
+        public Task SafeStopAsync() => Task.CompletedTask;
+    }
+}

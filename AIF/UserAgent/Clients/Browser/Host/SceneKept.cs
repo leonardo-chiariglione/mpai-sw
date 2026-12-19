@@ -26,8 +26,8 @@ static class SceneKept
 
     private static readonly ConcurrentDictionary<string, Kept> BySession = new(StringComparer.Ordinal);
 
-    // The outputs whose audio the page has no use for: the Audio Scene, the Audio Object and the Multimodal Scene.
-    private static readonly Regex SceneOutput = new(@"/Output/(OSD-ASD|OSD-AUO|OSD-MSD)-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
+    // The outputs whose audio and pictures the page has no use for: the Audio Scene, the Audio Object, the Multimodal Scene and the Multimodal Event Descriptors (TMA).
+    private static readonly Regex SceneOutput = new(@"/Output/(OSD-ASD|OSD-AUO|OSD-MSD|OSD-MEV)-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
 
     public static bool Carries(string rest) => SceneOutput.IsMatch(rest);
 
@@ -84,7 +84,7 @@ static class SceneKept
     // THE RECORDINGS AND VOICES OF EAE STAY HERE TOO (2026-12-05): the page holds marks; the audio travels only when the person plays it. A Module that was given a kept capture
     // has its Audio Scene sent to the page the same way.
     private static readonly ConcurrentDictionary<string, bool> GivenKept = new(StringComparer.Ordinal);
-    private static readonly Regex CaptureInput = new(@"^(?<module>[^/]+/MODULE/[^/]+)/Input/OSD-BAO-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
+    private static readonly Regex CaptureInput = new(@"^(?<module>[^/]+/MODULE/[^/]+)/Input/OSD-(BAO|BVO|BSO)-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
     private static readonly Regex VoicesOutput = new(@"^(?<module>[^/]+/MODULE/[^/]+)/Output/OSD-(BAS|BAO)-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
 
     public static bool TakesCapture(string rest) => CaptureInput.IsMatch(rest);
