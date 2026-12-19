@@ -311,6 +311,7 @@ internal static class Program
             providers.Add(new MqaProvider(s));                   // MPAI-MMC MQA (N-50, 2026-11-25): last, so that what the others build (ASR, NLU, PMX, VII of TMA) is built as before
             providers.Add(new Mpai.Cav.Hci.HciProvider(s, Mpai.Core.MpaiPaths.Root));   // CAV-HCI (N-50 l, 2026-11-25): the Module of the HCI App on the instance; last, as MQA
             providers.Add(new PgmAuaProvider(s, Mpai.Core.MpaiPaths.Root));        // PGM-AUA (2026-11-26): the A-User Module of the door App
+            providers.Add(new Mpai.Nnw.Watermarking.NnwProvider(s));                  // NNW-NNT V1.2 (2026-12-19): the AIMs that watermark and the Sub-AIMs of the Modules that evaluate the watermark
             providers.Add(new Mpai.Xrv.XrvProvider());                              // XRV-LTP (2026-11-26): the Module of the Live Theatrical Performance App
             return new CompositeProvider(providers.ToArray());
         }

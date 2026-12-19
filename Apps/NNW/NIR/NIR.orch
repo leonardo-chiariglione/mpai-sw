@@ -1,0 +1,29 @@
+# =============================================================================
+#  NIR.orch - No Inference Robustness (MPAI-NNW NNT V1.2)
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  One Controller, one Module: 1NNW-NIR-V1.2-I01. It modifies the watermarked parameters, retrieves the Payload from them and counts the Symbols that differ from the original.
+#  The User Agent offers the Controller data identified by Data Type and Port Number, and asks for data identified the same way. It names no AIM.
+#  Each device is one Port's data, so that two Ports of one Data Type are told apart by the device that gives them.
+# =============================================================================
+
+workflow NNW-NIR over 1NNW-NIR-V1.2-I01
+
+on Start:
+
+    ask Controller to start
+
+    deliver RetrievedPayload (NNW-PLD-V1.2:1) to device "Retrieved"
+    deliver CountError       (NNW-CER-V1.2:1) to device "Errors"
+
+    stream OriginalPayload        (NNW-PLD-V1.2:1) from device "Payload"
+    stream WatermarkedParameters  (NNW-PRM-V1.2:1) from device "Parameters"
+
+    prompt "No Inference Robustness: modifying the watermarked network and reading the Payload back."
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+
+    ask Controller to stop

@@ -1,0 +1,74 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "NNW-CMP-V1.2-I01",
+    "AIMInstID": "1NNW-CMP-V1.2-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "NNW-CMP-V1.2",
+  "APIProfile": "Basic",
+  "Description": "Comparator: compares the original Payload with the retrieved one and gives the count of the Symbols that differ, from which the Symbol Error Rate follows.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "OriginalPayload",
+      "Direction": "Input",
+      "DataType": "NNW-PLD-V1.2",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "RetrievedPayload",
+      "Direction": "Input",
+      "DataType": "NNW-PLD-V1.2",
+      "PortNumber": 2,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "CountError",
+      "Direction": "Output",
+      "DataType": "NNW-CER-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/NNW/V1.2/Watermarking",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Nnw.Watermarking",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.2",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.5 GB",
+      "Request": "1 GB",
+      "Maximum": "2 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Medium",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+    "Name": "Neural Network Watermarking Evaluation",
+    "Description": "Inserts a watermark in a neural network and measures what it costs and what it withstands: the imperceptibility of the watermark and its robustness against pruning, noise and quantisation.",
+    "WhatItDoes": "Neural Network Watermarking Evaluation tests a traceability watermark in a neural network with the reference software of MPAI-NNW NNT V1.2 and the method of its technical report, NCT (No-Constraint Traceability, Institut Mines-Telecom). Imperceptibility: the network is trained without and with the watermark, and what each infers from the same testing data is compared. Robustness: the watermarked network is modified (pruning, noise, quantisation) and the Payload is read back from it.",
+    "Icon": "icon.svg",
+    "Version": "1.2",
+    "Standard": "MPAI-NNW NNT V1.2",
+    "UseCase": "NNT",
+    "NoModule": true,
+    "Manual": [
+        "Choose the test: imperceptibility (watermark inserted after or during training) or robustness against a modification.",
+        "For robustness, choose the modification and its strength.",
+        "Type the Payload: a string of 0 and 1 (16 symbols are used here).",
+        "Press Run. The network is small and the images are synthetic: a run takes seconds to a minute."
+    ],
+    "Warning": "A demonstration with a small network and synthetic chest-like images. The watermark method is NCT, made available by Institut Mines-Telecom for demonstration purposes only.",
+    "Keywords": [
+        "watermark",
+        "neural network",
+        "traceability",
+        "imperceptibility",
+        "robustness"
+    ],
+    "Categories": [
+        "Neural networks"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "the test",
+        "the modification and its strength",
+        "the Payload"
+    ],
+    "Keeps": "Nothing."
+}

@@ -1,0 +1,23 @@
+{
+    "Name": "Robustness against a modification",
+    "Description": "Modifies a watermarked network (pruning, noise or quantisation) and counts the Symbols of the Payload that do not survive.",
+    "Icon": "icon.svg",
+    "Version": "1.2",
+    "Standard": "MPAI-NNW NNT V1.2",
+    "ComponentOf": "NNT",
+    "UseCase": "NIR",
+    "Module": "1NNW-NIR-V1.2-I01",
+    "Keywords": [
+        "watermark",
+        "neural network",
+        "traceability"
+    ],
+    "Categories": [
+        "Neural networks"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [],
+    "Keeps": "Nothing."
+}

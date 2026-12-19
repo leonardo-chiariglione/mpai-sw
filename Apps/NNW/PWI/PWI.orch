@@ -1,0 +1,28 @@
+# =============================================================================
+#  PWI.orch - Post-Training Watermark Insertion (MPAI-NNW NNT V1.2)
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  One Controller, one Module: 1NNW-PWI-V1.2-I01. It puts the Payload in a trained network without training it again.
+#  The User Agent offers the Controller data identified by Data Type and Port Number, and asks for data identified the same way. It names no AIM.
+#  Each device is one Port's data, so that two Ports of one Data Type are told apart by the device that gives them.
+# =============================================================================
+
+workflow NNW-PWI over 1NNW-PWI-V1.2-I01
+
+on Start:
+
+    ask Controller to start
+
+    deliver WatermarkedModel (AIP-MLO-V1.0:1) to device "Marked"
+
+    stream UnwatermarkedModel (AIP-MLO-V1.0:1) from device "Network"
+    stream Payload            (NNW-PLD-V1.2:1) from device "Payload"
+
+    prompt "Post-Training Watermark Insertion: putting the Payload in the trained network."
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+
+    ask Controller to stop

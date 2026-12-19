@@ -1,4 +1,4 @@
-# THL WEB (MPAI-THL V1.0, Profiles; 2026-12-04): the server of the web application on this machine.
+﻿# THL WEB (MPAI-THL V1.0, Profiles; 2026-12-04): the server of the web application on this machine.
 #   - an MPAI as a Service instance of its own (https, this machine only): the Apps whose client is the browser and the MMM Conference; every call needs the session of its person;
 #   - the web application, published for production, served by its host (--Thl true) on this machine only.
 # INVITED PEOPLE: D:\AI\Support\THL-Web\allowed.txt, one email per line (not in the repository). With no such file nobody can register or sign in.
@@ -48,7 +48,7 @@ $base = Get-Content (Join-Path $root 'Apps\MAS\Service\mas-server-AI.json') -Raw
 $cfg = [ordered]@{}
 foreach ($p in $base.PSObject.Properties) { if ($p.Name -ne 'WarmUpDirectory') { $cfg[$p.Name] = $p.Value } }
 $cfg['ListenUrl']         = "https://localhost:$ServicePort/"
-$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST', 'AES', 'SME', 'SRS', 'CPP', 'TEC', 'ASM', 'EAE', 'ARP', 'CEC', 'HCI', 'HBE', 'HFE', 'TMA')
+$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST', 'AES', 'SME', 'SRS', 'CPP', 'TEC', 'ASM', 'EAE', 'ARP', 'CEC', 'HCI', 'HBE', 'HFE', 'TMA', 'NNT', 'NTI', 'WTI', 'NIR', 'PWI')
 $cfg['RequireSession']    = $true
 $cfg['AllowedEmailsFile'] = $Allowed
 if ($Public)   { $cfg['MmmAddress'] = $Public }

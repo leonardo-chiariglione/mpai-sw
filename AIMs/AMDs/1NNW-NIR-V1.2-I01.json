@@ -1,0 +1,170 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "NNW-NIR-V1.2-I01",
+    "AIMInstID": "1NNW-NIR-V1.2-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "NNW-NIR-V1.2",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Execution": "Continuous",
+  "Description": "No Inference Robustness: the Module that evaluates the robustness of a watermark when the payload is retrieved from the parameters: it modifies the watermarked parameters, decodes the payload from the modified parameters and compares it with the original payload.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "OriginalPayload",
+      "Direction": "Input",
+      "DataType": "NNW-PLD-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "WatermarkedParameters",
+      "Direction": "Input",
+      "DataType": "NNW-PRM-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "RetrievedPayload",
+      "Direction": "Output",
+      "DataType": "NNW-PLD-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "CountError",
+      "Direction": "Output",
+      "DataType": "NNW-CER-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "NNW-MFM-V1.2-I01",
+        "AIMInstID": "1NNW-MFM-V1.2-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "NNW-NWD-V1.2-I01",
+        "AIMInstID": "1NNW-NWD-V1.2-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "NNW-CMP-V1.2-I01",
+        "AIMInstID": "1NNW-CMP-V1.2-I01",
+        "Relation": "Internal"
+      }
+    }
+  ],
+  "Topology": [
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "NNW-PLD-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "1NNW-CMP-V1.2-I01",
+        "DataType": "NNW-PLD-V1.2",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "NNW-PRM-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "1NNW-MFM-V1.2-I01",
+        "DataType": "NNW-PRM-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1NNW-MFM-V1.2-I01",
+        "DataType": "NNW-PRM-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "1NNW-NWD-V1.2-I01",
+        "DataType": "NNW-PRM-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1NNW-NWD-V1.2-I01",
+        "DataType": "NNW-PLD-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "1NNW-CMP-V1.2-I01",
+        "DataType": "NNW-PLD-V1.2",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1NNW-NWD-V1.2-I01",
+        "DataType": "NNW-PLD-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "NNW-PLD-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1NNW-CMP-V1.2-I01",
+        "DataType": "NNW-CER-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "NNW-CER-V1.2"
+      }
+    }
+  ],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/NNW/V1.2/Watermarking",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Nnw.Watermarking",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.2",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.5 GB",
+      "Request": "1 GB",
+      "Maximum": "2 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Medium",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/"
+    }
+  ]
+}

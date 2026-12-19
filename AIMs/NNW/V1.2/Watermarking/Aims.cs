@@ -97,19 +97,25 @@ public sealed class DwiAimProcessor : IAimProcessor
             if (choice.Bits != payload.Length) return Fail(message, $"the Locator's method carries {choice.Bits} bits, the Payload has {payload.Length}.");
             var seed = NnwJson.KeyForInsertion(_storage, reference, method is null, choice.Name);
 
-            var model = HspModel.From(start);
-            var net = Trainer.NetworkOf(model.NetworkFile, shape);
-            var head = model.Head.Length == net.FeatureCount + 1 ? (float[])model.Head.Clone() : new float[net.FeatureCount + 1];
-            Trainer.Train(net, head, cases, _settings, new NctMark(seed, payload, choice.ValuesPerBit, targets));
-            var trained = new HspModel { Head = head, Cases = cases.Count, NetworkFile = net.ToOnnx() };
-            var from = start["MLModelObjectID"]?.GetValue<string>() ?? "model";
-            var result = trained.Into(start, from + ">dwi", $"trained on {cases.Count} cases with the watermark inserted during training: {choice.Name}");
+            var result = Train(start, shape, cases, payload, choice, seed, _settings);
             return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "WatermarkedModel", DataType = NnwJson.Model, Payload = result.ToJsonString(), Ports = new() { [_out] = result.ToJsonString() } });
         }
         catch (Exception e) when (e is FormatException or InvalidOperationException or ArgumentException or NotSupportedException) { return Fail(message, e.Message); }
     }
 
     private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-DWI-V1.2: " + why));
+
+    // The During-Training insertion itself: the model trained on the cases with the mark inserted before it trains (the AIMs that insert during training use it).
+    internal static JsonObject Train(JsonObject start, int[] shape, List<TrainingCase> cases, bool[] payload, MethodChoice choice, byte[] seed, Trainer.Settings settings)
+    {
+        var model = HspModel.From(start);
+        var net = Trainer.NetworkOf(model.NetworkFile, shape);
+        var head = model.Head.Length == net.FeatureCount + 1 ? (float[])model.Head.Clone() : new float[net.FeatureCount + 1];
+        Trainer.Train(net, head, cases, settings, new NctMark(seed, payload, choice.ValuesPerBit, choice.Targets));
+        var trained = new HspModel { Head = head, Cases = cases.Count, NetworkFile = net.ToOnnx() };
+        var from = start["MLModelObjectID"]?.GetValue<string>() ?? "model";
+        return trained.Into(start, from + ">dwi", $"trained on {cases.Count} cases with the watermark inserted during training: {choice.Name}");
+    }
 }
 
 public sealed class PwiAimProcessor : IAimProcessor
@@ -136,26 +142,33 @@ public sealed class PwiAimProcessor : IAimProcessor
             if (choice.Bits != payload.Length) return Fail(message, $"the Locator's method carries {choice.Bits} bits, the Payload has {payload.Length}.");
             var seed = NnwJson.KeyForInsertion(_storage, reference, method is null, choice.Name);
 
-            var marked = model.DeepClone().AsObject();
-            var items = (marked["MLModelData"] as JsonArray)?.OfType<JsonObject>().ToList() ?? new List<JsonObject>();
-            var done = 0;
-            foreach (var item in items)
-            {
-                if (item["Data"]?.GetValue<string>() is not { Length: > 0 } b64) continue;
-                byte[] bytes; try { bytes = Convert.FromBase64String(b64); } catch (FormatException) { continue; }
-                if (!OnnxFloats.IsOnnx(bytes)) continue;
-                item["Data"] = Convert.ToBase64String(NoConstraint.InsertOnnx(bytes, seed, payload, targets, choice.ValuesPerBit));
-                done++;
-            }
-            if (done == 0) return Fail(message, "the model carries no ONNX file with float tensors: a format this Implementation does not support.");
-            marked["MLModelObjectID"] = (model["MLModelObjectID"]?.GetValue<string>() ?? "model") + "-wm";
-            marked["DescrMetadata"] = $"{model["DescrMetadata"]?.GetValue<string>()} - watermarked: {choice.Name}".TrimStart(' ', '-');
+            var marked = Insert(model, payload, choice, seed);
             return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "WatermarkedModel", DataType = NnwJson.Model, Payload = marked.ToJsonString(), Ports = new() { [_out] = marked.ToJsonString() } });
         }
         catch (Exception e) when (e is FormatException or InvalidOperationException or ArgumentException or NotSupportedException) { return Fail(message, e.Message); }
     }
 
     private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-PWI-V1.2: " + why));
+
+    // The Post-Training insertion itself (the AIMs that insert without training use it).
+    internal static JsonObject Insert(JsonObject model, bool[] payload, MethodChoice choice, byte[] seed)
+    {
+        var marked = model.DeepClone().AsObject();
+        var items = (marked["MLModelData"] as JsonArray)?.OfType<JsonObject>().ToList() ?? new List<JsonObject>();
+        var done = 0;
+        foreach (var item in items)
+        {
+            if (item["Data"]?.GetValue<string>() is not { Length: > 0 } b64) continue;
+            byte[] bytes; try { bytes = Convert.FromBase64String(b64); } catch (FormatException) { continue; }
+            if (!OnnxFloats.IsOnnx(bytes)) continue;
+            item["Data"] = Convert.ToBase64String(NoConstraint.InsertOnnx(bytes, seed, payload, choice.Targets, choice.ValuesPerBit));
+            done++;
+        }
+        if (done == 0) throw new FormatException("the model carries no ONNX file with float tensors: a format this Implementation does not support.");
+        marked["MLModelObjectID"] = (model["MLModelObjectID"]?.GetValue<string>() ?? "model") + "-wm";
+        marked["DescrMetadata"] = $"{model["DescrMetadata"]?.GetValue<string>()} - watermarked: {choice.Name}".TrimStart(' ', '-');
+        return marked;
+    }
 }
 
 public sealed class WexAimProcessor : IAimProcessor
@@ -177,25 +190,31 @@ public sealed class WexAimProcessor : IAimProcessor
         {
             var model = NnwJson.Required(message, _model, "ModifiedModel");
             var targets = NnwJson.Targets(message, _locator, out var method, out var reference);
-            var key = NnwJson.KeyRecordIn(_storage, reference ?? NnwJson.DefaultKeyReference);
-            method ??= key.Method;          // without a Locator: the method the insertion wrote with the key
-            if (method is null) return Fail(message, "no Locator, and no method with the key in Storage: the method gives the number of bits of the Payload.");
-            var seed = NoConstraint.Seed(key.Reals);
-            var choice = Methods.Of(method, targets, 0);
-            var onnx = HspModel.OnnxFiles(model).FirstOrDefault() ?? throw new FormatException("the model carries no ONNX file with float tensors.");
-            var found = NoConstraint.ExtractOnnx(onnx, seed, choice.Bits, targets, choice.ValuesPerBit);
-            var result = new JsonObject
-            {
-                ["Header"] = NnwJson.Payload, ["PayloadID"] = "pld-" + Guid.NewGuid().ToString("N")[..12], ["PayloadTime"] = DateTime.UtcNow.ToString("o"),
-                ["PayloadData"] = NnwJson.SymbolsOf(found.Payload),
-                ["DescrMetadata"] = $"{(found.Present ? "mark present" : "mark NOT present")}: strength {found.Strength:F2}, threshold {found.Threshold:F2}, correlation {found.Correlation:F4} ({choice.Name})"
-            };
+            var result = Extract(model, _storage, targets, method, reference);
             return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "RetrievedPayload", DataType = NnwJson.Payload, Payload = result.ToJsonString(), Ports = new() { [_out] = result.ToJsonString() } });
         }
         catch (Exception e) when (e is FormatException or InvalidOperationException or ArgumentException or NotSupportedException) { return Fail(message, e.Message); }
     }
 
     private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-WEX-V1.2: " + why));
+
+    // The extraction itself (the AIMs that retrieve the Payload from the parameters use it).
+    internal static JsonObject Extract(JsonObject model, ISharedStorage? storage, IReadOnlyCollection<string>? targets, string? method, string? reference)
+    {
+        var key = NnwJson.KeyRecordIn(storage, reference ?? NnwJson.DefaultKeyReference);
+        method ??= key.Method;          // without a Locator: the method the insertion wrote with the key
+        if (method is null) throw new FormatException("no Locator, and no method with the key in Storage: the method gives the number of bits of the Payload.");
+        var seed = NoConstraint.Seed(key.Reals);
+        var choice = Methods.Of(method, targets, 0);
+        var onnx = HspModel.OnnxFiles(model).FirstOrDefault() ?? throw new FormatException("the model carries no ONNX file with float tensors.");
+        var found = NoConstraint.ExtractOnnx(onnx, seed, choice.Bits, targets, choice.ValuesPerBit);
+        return new JsonObject
+        {
+            ["Header"] = NnwJson.Payload, ["PayloadID"] = "pld-" + Guid.NewGuid().ToString("N")[..12], ["PayloadTime"] = DateTime.UtcNow.ToString("o"),
+            ["PayloadData"] = NnwJson.SymbolsOf(found.Payload),
+            ["DescrMetadata"] = $"{(found.Present ? "mark present" : "mark NOT present")}: strength {found.Strength:F2}, threshold {found.Threshold:F2}, correlation {found.Correlation:F4} ({choice.Name})"
+        };
+    }
 }
 
 // The Data these AIMs take and give, made and read (for the User Agents and the parties that send them Data).
@@ -306,22 +325,37 @@ public static class NnwJson
         new HspModel { Head = new float[featureCount + 1], Cases = 0, NetworkFile = network }.Into(new JsonObject { ["Header"] = Model }, id, "untrained");
 }
 
-// Builds the three AIMs for a Controller.
+// Builds the AIMs for a Controller: the three that watermark, and the Sub-AIMs of the evaluation Modules (Evaluation.cs).
 public sealed class NnwProvider : IAimProvider
 {
     public const string Dwi = "1NNW-DWI-V1.2-I01", Pwi = "1NNW-PWI-V1.2-I01", Wex = "1NNW-WEX-V1.2-I01";
+    public const string Mtr1 = "1NNW-MTR-V1.2-I01", Mtr2 = "1NNW-MTR-V1.2-I02", Uwm = "1NNW-UWM-V1.2-I01", Wmm = "1NNW-WMM-V1.2-I01", Nwe = "1NNW-NWE-V1.2-I01",
+                        Wwe = "1NNW-WWE-V1.2-I01", Mfm = "1NNW-MFM-V1.2-I01", Nwd = "1NNW-NWD-V1.2-I01", Cmp = "1NNW-CMP-V1.2-I01";
+    private static readonly HashSet<string> Aims = [Dwi, Pwi, Wex, Mtr1, Mtr2, Uwm, Wmm, Nwe, Wwe, Mfm, Nwd, Cmp];
     private readonly AmdStore _amds;
     public NnwProvider(AmdStore amds) => _amds = amds;
 
-    public bool CanCreate(string aimName) => aimName is Dwi or Pwi or Wex;
+    public bool CanCreate(string aimName) => Aims.Contains(aimName);
     public string? ImplementationOf(string aimName) => CanCreate(aimName) ? typeof(NnwProvider).Assembly.Location : null;
 
-    public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, ISharedStorage? storage) => aimName switch
+    public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, ISharedStorage? storage)
     {
+        if (!CanCreate(aimName)) throw new InvalidOperationException($"{aimName} is not an AIM of this provider.");
+        var ports = AimPortReader.Load(_amds, aimName);
         // each AIM is given the Storage of its Module, where the key is (NNW-NNT V1.2, Locator)
-        Dwi => new DwiAimProcessor(aimName, AimPortReader.Load(_amds, aimName), settings, storage),
-        Pwi => new PwiAimProcessor(aimName, AimPortReader.Load(_amds, aimName), storage),
-        Wex => new WexAimProcessor(aimName, AimPortReader.Load(_amds, aimName), storage),
-        _ => throw new InvalidOperationException($"{aimName} is not an AIM of this provider.")
-    };
+        return aimName switch
+        {
+            Dwi => new DwiAimProcessor(aimName, ports, settings, storage),
+            Pwi => new PwiAimProcessor(aimName, ports, storage),
+            Wex => new WexAimProcessor(aimName, ports, storage),
+            Mtr1 or Mtr2 => new ModuleTrainerAim(aimName, ports, settings),
+            Uwm => new InferringModuleAim(aimName, "NNW-UWM-V1.2", "unwatermarked", ports),
+            Wmm => new InferringModuleAim(aimName, "NNW-WMM-V1.2", "watermarked", ports),
+            Nwe => new NtiEmbedderAim(aimName, ports, storage),
+            Wwe => new WtiEmbedderAim(aimName, ports, settings, storage),
+            Mfm => new ModificationAim(aimName, ports),
+            Nwd => new NirDecoderAim(aimName, ports, storage),
+            _ => new ComparatorAim(aimName, ports)
+        };
+    }
 }

@@ -17,10 +17,10 @@ internal static class Deployments
 {
     public static (string Amds, string Settings) Prepare(IReadOnlyCollection<string> apps, string amdDir, string settingsPath)
     {
-        var asm = apps.Contains("ASM"); var tma = apps.Contains("TMA");
-        if (!asm && !tma) return (amdDir, settingsPath);
+        var asm = apps.Contains("ASM"); var tma = apps.Contains("TMA"); var nnt = apps.Contains("NNT");
+        if (!asm && !tma && !nnt) return (amdDir, settingsPath);
         if (!string.Equals(Path.GetFullPath(amdDir).TrimEnd('\\'), Path.GetFullPath(MpaiPaths.Amds).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
-        { Console.WriteLine("  Deployments:   ASM/TMA are prepared only from the L3s of the software (AIMs\\AMDs): not this time"); return (amdDir, settingsPath); }
+        { Console.WriteLine("  Deployments:   ASM/TMA/NNT are prepared only from the L3s of the software (AIMs\\AMDs): not this time"); return (amdDir, settingsPath); }
 
         var folder = Path.Combine(Path.GetTempPath(), "mpai-mas-deployment-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
         Directory.CreateDirectory(folder);
@@ -55,6 +55,19 @@ internal static class Deployments
             settings = Path.Combine(folder, "aim-settings.json");
             File.WriteAllText(settings, all.ToJsonString());
             Console.WriteLine($"  Deployments:   TMA - the models of its AIMs from {Models()}");
+        }
+        if (nnt)
+        {
+            // NNT (NNW-NNT V1.2): the network the Module Trainer and the training embedder start from (Models\nnw) and its input shape
+            var all = JsonNode.Parse(File.ReadAllText(settings))!.AsObject();
+            foreach (var aim in new[] { "1NNW-MTR-V1.2-I01", "1NNW-MTR-V1.2-I02", "1NNW-WWE-V1.2-I01" })
+            {
+                var o = all[aim] as JsonObject ?? new JsonObject(); all[aim] = o;
+                o["Network"] ??= Path.Combine(root, "Models", "nnw", "chest-cnn.onnx"); o["Shape"] ??= "1,64,64"; o["NetworkEpochs"] ??= "5"; o["HeadEpochs"] ??= "300";
+            }
+            settings = Path.Combine(folder, "aim-settings.json");
+            File.WriteAllText(settings, all.ToJsonString());
+            Console.WriteLine("  Deployments:   NNT - the network of its trainers from Models\\nnw");
         }
         return (amds, settings);
     }

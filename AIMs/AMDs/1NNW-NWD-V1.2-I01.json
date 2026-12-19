@@ -1,0 +1,64 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "NNW-NWD-V1.2-I01",
+    "AIMInstID": "1NNW-NWD-V1.2-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "NNW-NWD-V1.2",
+  "APIProfile": "Basic",
+  "Description": "NIR Watermark Decoder: retrieves the payload inserted in the parameters of a Module (No Inference Robustness) and gives the retrieved payload.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "ModifiedParameters",
+      "Direction": "Input",
+      "DataType": "NNW-PRM-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "RetrievedPayload",
+      "Direction": "Output",
+      "DataType": "NNW-PLD-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/NNW/V1.2/Watermarking",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Nnw.Watermarking",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.2",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.5 GB",
+      "Request": "1 GB",
+      "Maximum": "2 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Medium",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/"
+    }
+  ]
+}

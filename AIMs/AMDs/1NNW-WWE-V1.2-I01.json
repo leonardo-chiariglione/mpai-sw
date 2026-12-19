@@ -1,0 +1,81 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "NNW-WWE-V1.2-I01",
+    "AIMInstID": "1NNW-WWE-V1.2-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "NNW-WWE-V1.2",
+  "APIProfile": "Basic",
+  "Description": "WTI Watermark Embedder: embeds the payload in the parameters of a Module while it trains it (With Training Imperceptibility) and gives the watermarked parameters.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "UntrainedParameters",
+      "Direction": "Input",
+      "DataType": "NNW-PRM-V1.2",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "TrainingDataset",
+      "Direction": "Input",
+      "DataType": "NNW-DST-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Payload",
+      "Direction": "Input",
+      "DataType": "NNW-PLD-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "WatermarkedParameters",
+      "Direction": "Output",
+      "DataType": "NNW-PRM-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/NNW/V1.2/Watermarking",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Nnw.Watermarking",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.2",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.5 GB",
+      "Request": "1 GB",
+      "Maximum": "2 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Medium",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/"
+    }
+  ]
+}

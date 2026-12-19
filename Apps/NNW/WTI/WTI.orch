@@ -1,0 +1,32 @@
+# =============================================================================
+#  NNW-WTI.orch - With Training Imperceptibility (MPAI-NNW NNT V1.2)
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  One Controller, one Module: 1NNW-WTI-V1.2-I01. It trains a network without and with a watermark, infers from the same testing data with both, and gives the two inferences.
+#  The User Agent offers the Controller data identified by Data Type and Port Number, and asks for data identified the same way. It names no AIM.
+#  Each device is one Port's data, so that two Ports of one Data Type are told apart by the device that gives them.
+# =============================================================================
+
+workflow NNW-WTI over 1NNW-WTI-V1.2-I01
+
+on Start:
+
+    ask Controller to start
+
+    deliver UnwatermarkedInference (NNW-INF-V1.2:1) to device "Plain"
+    deliver WatermarkedInference   (NNW-INF-V1.2:2) to device "Marked"
+
+    stream TrainingDataset1 (NNW-DST-V1.2:1) from device "TrainingOne"
+    stream TestingDataset1  (NNW-DST-V1.2:2) from device "TestingOne"
+    stream TrainingDataset2 (NNW-DST-V1.2:3) from device "TrainingTwo"
+    stream TestingDataset2  (NNW-DST-V1.2:4) from device "TestingTwo"
+    stream Payload          (NNW-PLD-V1.2:1) from device "Payload"
+
+    prompt "With Training Imperceptibility: training the network without and with the watermark, then comparing what they infer."
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+
+    ask Controller to stop

@@ -1,0 +1,242 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "NNW-WTI-V1.2-I01",
+    "AIMInstID": "1NNW-WTI-V1.2-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "NNW-WTI-V1.2",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Execution": "Continuous",
+  "Description": "With Training Imperceptibility: the Module that evaluates the imperceptibility of a watermark inserted during training: a Module Trainer trains the Module (1) and the Unwatermarked Module infers; the WTI Watermark Embedder trains (2) and embeds the payload, and the Watermarked Module infers. The two inferences are the outputs.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "TrainingDataset1",
+      "Direction": "Input",
+      "DataType": "NNW-DST-V1.2",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "TestingDataset1",
+      "Direction": "Input",
+      "DataType": "NNW-DST-V1.2",
+      "PortNumber": 2,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "TrainingDataset2",
+      "Direction": "Input",
+      "DataType": "NNW-DST-V1.2",
+      "PortNumber": 3,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "TestingDataset2",
+      "Direction": "Input",
+      "DataType": "NNW-DST-V1.2",
+      "PortNumber": 4,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Payload",
+      "Direction": "Input",
+      "DataType": "NNW-PLD-V1.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "UnwatermarkedInference",
+      "Direction": "Output",
+      "DataType": "NNW-INF-V1.2",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "WatermarkedInference",
+      "Direction": "Output",
+      "DataType": "NNW-INF-V1.2",
+      "PortNumber": 2,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "NNW-MTR-V1.2-I01",
+        "AIMInstID": "1NNW-MTR-V1.2-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "NNW-UWM-V1.2-I01",
+        "AIMInstID": "1NNW-UWM-V1.2-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "NNW-WWE-V1.2-I01",
+        "AIMInstID": "1NNW-WWE-V1.2-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "NNW-WMM-V1.2-I01",
+        "AIMInstID": "1NNW-WMM-V1.2-I01",
+        "Relation": "Internal"
+      }
+    }
+  ],
+  "Topology": [
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "NNW-DST-V1.2",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1NNW-MTR-V1.2-I01",
+        "DataType": "NNW-DST-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1NNW-MTR-V1.2-I01",
+        "DataType": "NNW-PRM-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "1NNW-UWM-V1.2-I01",
+        "DataType": "NNW-PRM-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "NNW-DST-V1.2",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1NNW-UWM-V1.2-I01",
+        "DataType": "NNW-DST-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1NNW-UWM-V1.2-I01",
+        "DataType": "NNW-INF-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "NNW-INF-V1.2",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "NNW-DST-V1.2",
+        "PortNumber": 3
+      },
+      "Input": {
+        "AIMInstID": "1NNW-WWE-V1.2-I01",
+        "DataType": "NNW-DST-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "NNW-PLD-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "1NNW-WWE-V1.2-I01",
+        "DataType": "NNW-PLD-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1NNW-WWE-V1.2-I01",
+        "DataType": "NNW-PRM-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "1NNW-WMM-V1.2-I01",
+        "DataType": "NNW-PRM-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "NNW-DST-V1.2",
+        "PortNumber": 4
+      },
+      "Input": {
+        "AIMInstID": "1NNW-WMM-V1.2-I01",
+        "DataType": "NNW-DST-V1.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1NNW-WMM-V1.2-I01",
+        "DataType": "NNW-INF-V1.2"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "NNW-INF-V1.2",
+        "PortNumber": 2
+      }
+    }
+  ],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/NNW/V1.2/Watermarking",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Nnw.Watermarking",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.2",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.5 GB",
+      "Request": "1 GB",
+      "Maximum": "2 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Medium",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/"
+    }
+  ]
+}

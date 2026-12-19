@@ -1,0 +1,23 @@
+{
+    "Name": "Imperceptibility, watermark inserted after training",
+    "Description": "Trains a network, infers with it, inserts the watermark without training, and infers again.",
+    "Icon": "icon.svg",
+    "Version": "1.2",
+    "Standard": "MPAI-NNW NNT V1.2",
+    "ComponentOf": "NNT",
+    "UseCase": "NTI",
+    "Module": "1NNW-NTI-V1.2-I01",
+    "Keywords": [
+        "watermark",
+        "neural network",
+        "traceability"
+    ],
+    "Categories": [
+        "Neural networks"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [],
+    "Keeps": "Nothing."
+}

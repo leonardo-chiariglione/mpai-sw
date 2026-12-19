@@ -1,0 +1,23 @@
+{
+    "Name": "Watermark a trained network",
+    "Description": "Puts a Payload in a trained network without training it again.",
+    "Icon": "icon.svg",
+    "Version": "1.2",
+    "Standard": "MPAI-NNW NNT V1.2",
+    "ComponentOf": "NNT",
+    "UseCase": "PWI",
+    "Module": "1NNW-PWI-V1.2-I01",
+    "Keywords": [
+        "watermark",
+        "neural network",
+        "traceability"
+    ],
+    "Categories": [
+        "Neural networks"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [],
+    "Keeps": "Nothing."
+}
