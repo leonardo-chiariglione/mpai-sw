@@ -285,6 +285,7 @@ internal static class Program
         // people using one App never read each other's outputs or share its AIMs. The providers are built ONCE and given to every Controller: the engines they build (the
         // models) are loaded once and serve every Module; each Module gets AIMs of its own.
         IAimProvider? providersOnce = null;
+        IAimProvider? tmaProvider = null;
         var providersLock = new object();
         IAimProvider Providers(AmdStore s) { lock (providersLock) return providersOnce ??= BuildProviders(s); }
         IAimProvider BuildProviders(AmdStore s)
@@ -301,7 +302,9 @@ internal static class Program
             providers.Add(new Mpai.Cae.Usc.UscProvider(s));     // CAE-USC V2.5: the Modules of Add Emotion to Speech and Speak Model with Emotion
             providers.Add(new Mpai.Cui.CuiProvider());          // MPAI-CUI CPP V2.1: Company Performance Prediction (2026-11-18)
             providers.Add(new Mpai.Mmc.Cps.CpsProvider(s));     // MPAI-MMC CAS and CPS (N-49, 2026-11-24)
-            providers.Add(new Mpai.Osd.Tma.Provider.TmaProvider(s));   // MPAI-OSD TMA (N-49): after the others, so that an AIM another provider builds is built as before; its models come from the settings of the deployment
+            tmaProvider = new Mpai.Osd.Tma.Provider.TmaProvider(s);
+            providers.Add(tmaProvider);   // MPAI-OSD TMA (N-49): after the others, so that an AIM another provider builds is built as before; its models come from the settings of the deployment
+                                          // (the Module of TMA itself is built with this provider FIRST: MakeController, 2026-12-19)
             providers.Add(new Mpai.Cae.Asm.AsmProvider(amdDir));      // CAE-ASM (N-49): its editing AIMs, and the Voice Command Interface and the leaf AIMs it uses
             providers.Add(new Mpai.Providers.VciProvider(s));
             providers.Add(new Mpai.Providers.LeafAimsProvider(s));
@@ -350,9 +353,17 @@ internal static class Program
         else Console.WriteLine("  Trust:         no Trust Anchor configured (the Trust Protocol is off)");
 
         // A Controller of a Module Instance: as this one, the same AIM hosts and the same Trust.
-        ControllerApi MakeController()
+        // The Multimodal Scene Multiplexing and the second speech recogniser are built by two providers, with the behaviour each App needs (the Conversation App of HMC: the last Scene of
+        // each kind in one message; Television Media Analysis: each Scene once, given again with its words and its speaker). The Module of TMA is therefore built with the provider of
+        // TMA first; every other Module keeps the order above.
+        IAimProvider ProvidersFor(string module, AmdStore s)
         {
-            var c = new ControllerApi(amdDir, settingsPath, Providers);
+            var shared = Providers(s);
+            return module == "1OSD-TMA-V1.5-I01" && tmaProvider is not null ? new CompositeProvider(tmaProvider, shared) : shared;
+        }
+        ControllerApi MakeController(string module)
+        {
+            var c = new ControllerApi(amdDir, settingsPath, s => ProvidersFor(module, s));
             foreach (var (aim, where) in north.Controller.AimHosts) c.Controller.AimHosts[aim] = where;
             c.Controller.AimHostKey = north.Controller.AimHostKey;
             if (north.Controller.Trust is { } domain)

@@ -23,7 +23,7 @@ internal sealed class ControllerApiRunner : IModuleRunner, IContinuousModuleRunn
     // ONE MODULE FOR EACH OF ITS USERS (2026-11-26). A Module Instance a client starts (MODULE/Start) runs in a Controller of its own, made by makeController as the Service's
     // own is made: its own AIMs, its own sessions and its own storage, so two people using one App do not read each other's outputs. Every call of this runner names either a
     // Module (the Service's own Modules, started at load and warmed up) or a Module Instance (the key the server gave it); Of() says which Controller and which Module it is.
-    private readonly Func<ControllerApi>? makeController;
+    private readonly Func<string, ControllerApi>? makeController;
     private readonly ConcurrentDictionary<string, (ControllerApi Api, int Id, string Name)> instances = new(StringComparer.Ordinal);
 
     // What a new Controller of a Module Instance must hold before it is used (the Shared Storage of its Module, where the Service keeps it).
@@ -47,7 +47,7 @@ internal sealed class ControllerApiRunner : IModuleRunner, IContinuousModuleRunn
         ControllerApi? api = null;
         try
         {
-            api = makeController();
+            api = makeController(moduleName);
             var error = api.StartFlow(moduleName, out var moduleId);
             if (error != AifError.OK)
             {
@@ -146,10 +146,20 @@ internal sealed class ControllerApiRunner : IModuleRunner, IContinuousModuleRunn
         ControllerApi north,
         AmdStore store,
         Func<ControllerApi>? makeController = null)
+        : this(north, store, makeController is null ? (Func<string, ControllerApi>?)null : _ => makeController())
+    {
+    }
+
+    // A Controller made for the Module it is to run (2026-12-19): the Service builds the AIMs of Television Media Analysis with its own provider first, as two Apps give
+    // the same AIM (the Multimodal Scene Multiplexing) a different behaviour.
+    public ControllerApiRunner(
+        ControllerApi north,
+        AmdStore store,
+        Func<string, ControllerApi> makeControllerFor)
     {
         this.north = north;
         this.store = store;
-        this.makeController = makeController;
+        this.makeController = makeControllerFor;
     }
 
     public IReadOnlyList<BoundaryPort> PortsOf(

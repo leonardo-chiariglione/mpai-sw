@@ -31,7 +31,8 @@ public partial class TmaShell : ComponentBase
     private string programme = "", about = "";
     private double seconds = 30;
     private string said = "Choose a programme and press Analyse the programme. It takes several times as long as the part analysed.";
-    private bool busy, canGive;
+    private bool busy, canGive, viewing;
+    private int version;                        // changes when the person gives another video, so that the player does not show the old one
     private const string Own = "Your video";
     private Shown? result;
     private JsonObject? events;                 // the last Multimodal Event Descriptors, with marks in place of pictures and sound
@@ -73,7 +74,7 @@ public partial class TmaShell : ComponentBase
             using var answer = await Http.PostAsync("api/tma/own?name=" + Uri.EscapeDataString(e.File.Name), content);
             if (!answer.IsSuccessStatusCode) { said = await answer.Content.ReadAsStringAsync(); return; }
             if (!programmes.Contains(Own)) programmes.Add(Own);
-            programme = Own; result = null; events = null; eventsUrl = null;
+            programme = Own; version++; result = null; events = null; eventsUrl = null;
             said = "Your video is on the server. Say how many seconds of it to analyse, and press Analyse the programme.";
         }
         catch (IOException) { said = "That video is too large: at most 150 MB."; }

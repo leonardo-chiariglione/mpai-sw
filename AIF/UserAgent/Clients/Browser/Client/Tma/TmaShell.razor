@@ -26,8 +26,14 @@
           <select value="@programme" disabled="@busy" @onchange="e => programme = e.Value?.ToString() ?? string.Empty">
             @foreach (var p in programmes) { <option value="@p">@p</option> }
           </select>
+          <button class="act" disabled="@(programme.Length == 0)" @onclick="() => viewing = !viewing">@(viewing ? "Hide the video" : "View video")</button>
           @if (programmes.Contains(Own)) { <button class="act" disabled="@busy" @onclick="RemoveOwnAsync">Remove my video</button> }
         </div>
+        @if (viewing && programme.Length > 0)
+        {
+          <video controls preload="metadata" style="max-width:100%;max-height:50vh;margin-top:.5rem" src="@("api/tma/video/" + Uri.EscapeDataString(programme) + "?v=" + version)" @key="@(programme + version)"></video>
+          <p class="note">The video plays in your browser: mp4 and webm play everywhere; mkv, avi and mov may not play in some browsers, but they are analysed all the same.</p>
+        }
       }
       @if (canGive)
       {

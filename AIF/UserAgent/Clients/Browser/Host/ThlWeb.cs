@@ -438,6 +438,14 @@ static class ThlWeb
         }
         app.MapGet("/api/tma/programmes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is not { } w ? Results.StatusCode(401) : Results.Json(new { programmes = Programmes(w.Person).Keys, canGive = OwnFolder(w.Person) is not null }));
         // THE PERSON'S OWN VIDEO: the body of the request is the file itself (mp4, mkv, avi, mov or webm, at most 150 MB); it stays on this machine and only for this person
+        // the programme as it is, to be seen in the page (a person's own video is theirs alone: Programmes() gives it only to them); the browser asks for the parts it plays
+        app.MapGet("/api/tma/video/{name}", async Task<IResult> (string name, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is not { } who) return Results.StatusCode(401);
+            if (!Programmes(who.Person).TryGetValue(name, out var video) || !File.Exists(video)) return Results.NotFound();
+            var type = Path.GetExtension(video).ToLowerInvariant() switch { ".mp4" => "video/mp4", ".webm" => "video/webm", ".mov" => "video/quicktime", ".mkv" => "video/x-matroska", ".avi" => "video/x-msvideo", _ => "application/octet-stream" };
+            return Results.File(video, type, enableRangeProcessing: true);
+        });
         app.MapPost("/api/tma/own", async Task<IResult> (HttpContext ctx) =>
         {
             if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
