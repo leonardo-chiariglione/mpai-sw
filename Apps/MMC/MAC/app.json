@@ -1,6 +1,6 @@
 ﻿{
     "Name": "Qualify for access",
-    "Description": "Show your face and say a sentence: access is granted if you are registered.",
+    "Description": "**Qualify for access** checks whether you are a person registered with the **Register for access** application.\nYou show your face and say a sentence; Qualify for access computes **descriptors** and compares them with those registered by the Register for access application.\nThe avatar tells you whether Qualify for access has **recognised** you.\nSome Thalia applications rely on Register for access. You can **delete** your descriptors now, but you will not be able to use those applications.\nIn any case, your descriptors will be **deleted** 24 hours after you have registered them with the Register for access application.",
     "WhatItDoes": "**Qualify for access** checks whether you are a person registered with the **Register for access** application.\nYou show your face and say a sentence; Qualify for access computes **descriptors** and compares them with those registered by the Register for access application.\nThe avatar tells you whether Qualify for access has **recognised** you.\nSome Thalia applications rely on Register for access. You can **delete** your descriptors now, but you will not be able to use those applications.\nIn any case, your descriptors will be **deleted** 24 hours after you have registered them with the Register for access application.",
     "Manual": [
         "**Register** first with the Register for access application.",

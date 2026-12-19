@@ -271,10 +271,10 @@ app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
     try
     {
         var steps = await Mpai.Mmm.Server.Pete.UnderstandAsync(thaliaModel, said, Of("places"), Of("others"), (string?)asked?["home"] ?? "");
-        Console.WriteLine($"Pete - {caller}: {said} - {steps.ToJsonString()}");
+        Console.WriteLine($"H-User command - {caller}: {said} - {steps.ToJsonString()}");
         return Results.Content(steps.ToJsonString(), "application/json");
     }
-    catch (Exception e) { Console.WriteLine("Pete: " + e.Message); return Results.StatusCode(503); }
+    catch (Exception e) { Console.WriteLine("H-User command: " + e.Message); return Results.StatusCode(503); }
 });
 app.MapPost("/viewer/auser/command", async (HttpContext ctx) =>
 {

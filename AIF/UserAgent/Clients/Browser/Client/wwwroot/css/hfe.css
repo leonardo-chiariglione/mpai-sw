@@ -19,3 +19,20 @@
 .hfe .how li { font-size:19px; line-height:1.4; margin:0 0 8px; }
 @media (max-width:900px) { .hfe .cols { flex-direction:column; } .hfe .how { flex:none; max-width:none; width:100%; box-sizing:border-box; } }
 .hfe .how .where { font-size:15px; margin:14px 0 4px; padding-top:10px; border-top:1px solid #000; color:#222; }
+
+/* REGISTER FOR ACCESS and QUALIFY FOR ACCESS (2026-12-19): the arrangement of the Health Front End on the page of RcaShell */
+.acc .picks { gap:10px; }
+.acc .mode { display:flex; gap:4px; margin-left:auto; }
+.acc .mode button { font:600 14px "Segoe UI", system-ui, sans-serif; padding:4px 14px; border-radius:7px; border:2px solid #b3261e; background:#b3261e; color:#fff; cursor:pointer; }
+.acc .mode button.on { background:#1d3f9e; border-color:#1d3f9e; color:#fff; }
+.acc .mode button.ask { animation:askvoice 1s ease-in-out infinite; }
+.acc #avatar { display:block; width:100%; height:300px; border:0; background:#fff; }
+body.lady-in-pane .acc .avatarcard { display:none; }
+.acc .shown { margin:0; font-size:17px; white-space:pre-wrap; }
+.acc textarea { width:100%; box-sizing:border-box; font:16px "Segoe UI", system-ui, sans-serif; padding:6px; border:2px solid #000; border-radius:7px; background:#fff; color:#000; margin-bottom:8px; resize:none; }
+.acc textarea:disabled { border-color:#9aa0ad; background:#eef0f5; }
+.acc .status { font:600 12px "Segoe UI", system-ui, sans-serif; color:#333; }
+.acc .how li b { font-weight:700; }
+/* the steps are numbered by the page as shown: the avatar's box is not there in Thalia, and the numbers do not skip */
+.acc .main { counter-reset:step; }
+.acc .own.step h2::before { counter-increment:step; content:counter(step) ". "; }

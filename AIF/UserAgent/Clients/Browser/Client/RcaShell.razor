@@ -33,6 +33,75 @@ else if (directApp == "EAE")
 {
   <Mpai.RcaWeb.Eae.EaeShell />   @* Enhanced Audioconference Experience has a page of its own (Eae\EaeShell.razor) *@
 }
+else if (directApp is "ACR" or "MAC")
+{
+@* REGISTER FOR ACCESS and QUALIFY FOR ACCESS, ARRANGED AS THE HEALTH FRONT END IS (2026-12-19, the user): the title and what it is on top, the steps as numbered boxes on the left, "How to use it" on the right.
+   The same engine as every App of this shell (Start, Stop, the words typed, Voice and Text); only the page is laid out so. *@
+<div class="asm hfe acc">
+  <header>
+    <h1>@(intro?.Name ?? AppTitle)</h1>
+    <p>@intro?.Description</p>
+  </header>
+  <div class="said"><div class="answer">@Instruction</div></div>
+
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own step">
+      <h2>Start</h2>
+      <div class="picks">
+        @if (awaitWord is not null)
+        {
+          <button class="act go" @onclick="Awaited">@awaitWord</button>
+        }
+        @if (!started)
+        {
+          <button class="act go" @onclick="StartAsync">Start</button>
+        }
+        else
+        {
+          <button class="act stop" disabled="@(!stopEnabled)" @onclick="StopClicked">Stop</button>
+        }
+        <div class="mode">
+          <button class="@(modeChosen && voiceOn ? "on" : "") @(needsVoice ? "ask" : "")" @onclick="() => SetVoiceAsync(true)">Voice</button>
+          <button class="@(modeChosen && !voiceOn ? "on" : "")" @onclick="() => SetVoiceAsync(false)">Text</button>
+        </div>
+      </div>
+      @if (intro is { Asks.Count: > 0 }) { <p class="note">It will ask for: @(string.Join(", ", intro.Asks)).</p> }
+    </div>
+
+    <div class="own step avatarcard">
+      <h2>The avatar</h2>
+      <iframe id="avatar" src="avatar/cav-webview.html" allow="autoplay"></iframe>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Shown))
+    {
+      <div class="own"><h2>What the App shows</h2><p class="shown">@Shown</p></div>
+    }
+
+    @* ONLY REGISTER FOR ACCESS ASKS FOR A NAME, and the person types it here (2026-12-19, the user); Qualify for access asks for nothing to be typed, so it has no such box *@
+    @if (directApp == "ACR")
+    {
+      <div class="own step">
+        <h2>Your name</h2>
+        <p class="note">Type your name when requested by the avatar.</p>
+        <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
+        <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
+      </div>
+    }
+    <p class="note status">@StatusLine</p>
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (accessManual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in accessManual) { <li>@Bold(line)</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
+  </div>
+</div>
+}
 else
 {
 <div class="rca">

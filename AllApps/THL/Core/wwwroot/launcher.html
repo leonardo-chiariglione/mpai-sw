@@ -562,7 +562,7 @@ function appCard(id, sides, ws) {
     card.innerHTML = `<div class="head"><img alt="" src="${a.icon}"><div><h3></h3><div class="id"></div></div></div><p class="desc"></p>`;
     card.querySelector('h3').textContent = a.name;
     card.querySelector('.id').textContent = `${id} - Module ${a.module || '?'}`;
-    card.querySelector('.desc').textContent = a.description; card.querySelector('.desc').style.whiteSpace = 'pre-line';      // paragraphs of an App's description
+    withBold(card.querySelector('.desc'), a.description); card.querySelector('.desc').style.whiteSpace = 'pre-line';      // paragraphs of an App's description
     const warnOf = Object.values(sides).map(s => s && s.warning).find(Boolean) || a.warning;
     if (warnOf) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '⚠ ' + warnOf; card.querySelector('.desc').after(w); }
     for (const where of ws) card.appendChild(row(id, where, sides[where]));
@@ -828,7 +828,7 @@ function storeCard(a) {
   card.innerHTML = `<div class="fh" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h3 style="margin:0"></h3><div class="id"></div></div><span class="chip"></span></div><p class="desc"></p><div class="buttons" style="display:flex;gap:8px"><button class="act secondary more">Details</button></div><div class="detail" hidden></div>`;
   card.querySelector('h3').textContent = a.name;
   card.querySelector('.id').textContent = `${a.id} ${a.version} - Module ${a.module || '?'}${a.standard ? ' - ' + a.standard : ''}`;
-  card.querySelector('.desc').textContent = a.description;
+  withBold(card.querySelector(".desc"), a.description);
   if (a.warning) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '⚠ ' + a.warning; card.querySelector('.desc').after(w); }
   const chip = card.querySelector('.chip'); chip.textContent = (STATE_TEXT[a.state] || a.state) + (a.runsHere === false && a.state === 'available' ? ' - not run by Thalia yet' : ''); chip.classList.add(a.state);
   const more = card.querySelector('.more'), box = card.querySelector('.detail');
