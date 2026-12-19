@@ -33,7 +33,7 @@ else if (directApp == "EAE")
 {
   <Mpai.RcaWeb.Eae.EaeShell />   @* Enhanced Audioconference Experience has a page of its own (Eae\EaeShell.razor) *@
 }
-else if (directApp is "ACR" or "MAC")
+else if (directApp is "ACR" or "MAC" or "MTS")
 {
 @* REGISTER FOR ACCESS and QUALIFY FOR ACCESS, ARRANGED AS THE HEALTH FRONT END IS (2026-12-19, the user): the title and what it is on top, the steps as numbered boxes on the left, "How to use it" on the right.
    The same engine as every App of this shell (Start, Stop, the words typed, Voice and Text); only the page is laid out so. *@
@@ -90,6 +90,8 @@ else if (directApp is "ACR" or "MAC")
         <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
       </div>
     }
+    @if (directApp is "ACR" or "MAC")
+    {
     <div class="own step">
       <h2>Show your face</h2>
       <p class="note">Look at the camera to show your face.</p>
@@ -98,6 +100,24 @@ else if (directApp is "ACR" or "MAC")
       <h2>Say a sentence</h2>
       <p class="note">Make sure that your microphone is active.</p>
     </div>
+    }
+    @* SAY IT IN A LANGUAGE (2026-12-19, the user): the same page; the languages are chosen here and the sentence is said or typed here *@
+    @if (directApp == "MTS")
+    {
+      <div class="own step">
+        <h2>Choose the languages</h2>
+        <p class="note">Choose the input language and the output language, then press OK.</p>
+        <label>Input language <select disabled="@(!choosingLanguages)" @bind="langFrom">@foreach (var l in Languages) { <option value="@l.Code">@l.Name</option> }</select></label>
+        <label>Output language <select disabled="@(!choosingLanguages)" @bind="langTo">@foreach (var l in Languages) { <option value="@l.Code">@l.Name</option> }</select></label>
+        <div class="picks"><button class="act go" disabled="@(!choosingLanguages)" @onclick="LanguagesChosen">OK</button></div>
+      </div>
+      <div class="own step">
+        <h2>Say a sentence</h2>
+        <p class="note">Say a sentence in the input language, or type it in the box and press Enter.</p>
+        <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
+        <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
+      </div>
+    }
     <p class="note status">@StatusLine</p>
   </div>
   <aside class="how">
