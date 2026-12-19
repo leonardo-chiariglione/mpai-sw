@@ -1,12 +1,21 @@
 {
     "Name": "MMM meeting",
-    "Description": "A meeting in the Meetings wing of the MPAI building: the MMM Chair creates it, with the time it starts, and the invited people take part.",
-    "WhatItDoes": "MMM meeting takes you into the MMM world and to the meeting room of the MPAI building. The MMM Chair is first asked for the meeting to create: its title, the guests, the time it starts (now, or later) and a message; the guests are invited by email in the Chair's name. Everybody else is taken to the meeting room: a guest who comes before the start is told when it starts and is seated then.",
+    "Description": "MMM meeting takes you into the MMM world and to the **meeting room** of the MPAI building. The **MMM Chair** is first asked for the meeting to create: its **title**, the **guests**, the **time** it starts (now, or later) and a **message**; the guests are invited by **email** in the Chair's name. Everybody else is taken to the meeting room: a guest who comes before the start is told when it starts and is seated then.",
+    "WhatItDoes": "MMM meeting takes you into the MMM world and to the **meeting room** of the MPAI building. The **MMM Chair** is first asked for the meeting to create: its **title**, the **guests**, the **time** it starts (now, or later) and a **message**; the guests are invited by **email** in the Chair's name. Everybody else is taken to the meeting room: a guest who comes before the start is told when it starts and is seated then.",
     "Manual": [
-        "Press Run: Thalia enters the MMM for you. If it is your first Metaverse App, you register in the MMM first: your role (Visitor or Participant), the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users.",
-        "As the MMM Chair you are asked for the meeting to create: the title, the guests, the time it starts and a message. The guests receive an email from you; a guest who is not yet in Thalia is let in by your invitation and registers with the code sent to their email.",
-        "A Participant is taken to the meeting room. Before the start time a guest is told when the meeting starts and is seated then; keep the page open.",
-        "An invited Visitor is admitted to the meeting room like a Participant; a Visitor who is not invited sees the atrium only."
+        "Press **Run** and wait: Thalia enters the MMM for you. The first time may take up to a minute.",
+        "**First time**: Thalia asks you to register in the MMM. You give your role, **Visitor** or **Participant**, the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users. A Visitor is forgotten when leaving and registers again next time; a Participant is kept. When you register you get **one H-User**, **two A-Users** and a **villa** of your own.",
+        "You are in the MMM through **Users**: your **H-User**, which you drive yourself, and your **A-Users**, which act on their own on your orders. Each User has a **Persona**, its avatar, and holds **Rights** of its own in the MMM: a User goes and does only where it holds the Right, and says so when it may not. Behind every User there is a human. You interact with your Users by **voice** or by **text**.",
+        "As the **MMM Chair** you are asked for the meeting to create: the **title**, the **guests**, the **time** it starts (now, or later) and a **message**. Only the Chair does this.",
+        "The guests receive an **email** from you. A guest who is not yet in Thalia is let in by your invitation and registers with the **code** sent to their email.",
+        "A **Participant** is taken to the meeting room. Before the start time a guest is told **when the meeting starts** and is seated then: keep the page open.",
+        "An invited **Visitor** is admitted to the meeting room like a Participant; a Visitor who is not invited sees the **Atrium** only.",
+        "**Rights** decide where a User can go. The Metaverse Square, the Atrium, the Library and the Cafe are open to everybody; Participants also have the Members area; Officers also the meeting rooms and the offices of the MPAI building. A place a User has no Right for stays closed to it.",
+        "In the meeting room everybody is seated at the round table with a Persona of their own; what is said is heard by the people in the room as **speech**.",
+        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write.",
+        "The MMM is **intermittently persistent**: when it is closed, everything is kept as it was. Every Item, your Persona and those of your A-Users included, is at the same place when the MMM comes back, and no entry or restart moves or resets anybody. Only what is momentary, such as speech being said, is not kept.",
+        "When the meeting ends, the people who took part hold no more **Rights** in the room: the Rights were given for the meeting only.",
+        "To leave, press **Stop** on the stage bar: the world keeps everybody where they are."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",
@@ -14,9 +23,19 @@
     "UseCase": "TEC",
     "NoModule": true,
     "ComesWithThalia": true,
-    "Keywords": ["metaverse", "meeting", "MMM"],
-    "Categories": ["Metaverse"],
-    "Languages": ["en"],
-    "Asks": ["a microphone, to speak in the meeting"],
+    "Keywords": [
+        "metaverse",
+        "meeting",
+        "MMM"
+    ],
+    "Categories": [
+        "Metaverse"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "a microphone, to speak in the meeting"
+    ],
     "Keeps": "The MMM world goes on from its last run."
 }

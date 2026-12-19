@@ -1,14 +1,20 @@
 {
     "Name": "MMM Self-drive",
-    "Description": "Ride your own Connected Autonomous Vehicle in MMM city: your Persona goes out of your apartment, your CAV comes to the front, you get on and it takes you where you say.",
-    "WhatItDoes": "MMM Self-drive takes you into the MMM world and out of your apartment, and calls your own Connected Autonomous Vehicle: a Process of the M-Instance that belongs to you, with no fare and no hire. Its vehicle waits in front of the Apartment. When your Persona is next to it and you ask for a ride, its door opens, you get on, and you tell it where to go in MMM city. It proposes the route, says it, and goes when you say yes.",
+    "Description": "MMM Self-drive takes you into the MMM world and out of your villa, and calls your **own** Connected Autonomous Vehicle: a **Process** of the M-Instance that belongs to you, with no fare and no hire. Its vehicle, an **Item**, waits in front of your villa. When your Persona is next to it and you ask for a ride, its door opens, you get on, and you **tell it where to go** in MMM city. It proposes the route, says it, and goes when you say **yes**.",
+    "WhatItDoes": "MMM Self-drive takes you into the MMM world and out of your villa, and calls your **own** Connected Autonomous Vehicle: a **Process** of the M-Instance that belongs to you, with no fare and no hire. Its vehicle, an **Item**, waits in front of your villa. When your Persona is next to it and you ask for a ride, its door opens, you get on, and you **tell it where to go** in MMM city. It proposes the route, says it, and goes when you say **yes**.",
     "Manual": [
-        "You are taken out of your apartment and your CAV is called: it comes to the front of the Apartment in about a minute.",
-        "Walk your Persona up to the vehicle: W and S walk, A and D turn.",
-        "Say \"CAV, take me out for a ride\": when your Persona is next to it, the door opens and your Persona gets in. Only you can board your own CAV.",
-        "Say where to go, for example \"CAV, take me to the Proving Ground\" or \"to the Stadium\". The CAV tells you the route it proposes and does not move until you say yes.",
-        "Say \"stop\", \"pause the ride\" or \"carry on\" to halt it at the end of the segment it is on, or to go on.",
-        "On arrival the door opens and your Persona gets out. Say \"CAV, take me out for a ride\" again for another ride."
+        "Press **Run** and wait: Thalia enters the MMM for you and takes you out of your villa. The first time may take up to a minute.",
+        "**First time**: Thalia asks you to register in the MMM. You give your role, **Visitor** or **Participant**, the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users. A Visitor is forgotten when leaving and registers again next time; a Participant is kept. When you register you get **one H-User**, **two A-Users** and a **villa** of your own.",
+        "You are in the MMM through **Users**: your **H-User**, which you drive yourself, and your **A-Users**, which act on their own on your orders. Each User has a **Persona**, its avatar, and holds **Rights** of its own in the MMM: a User goes and does only where it holds the Right, and says so when it may not. Behind every User there is a human. You interact with your Users by **voice** or by **text**.",
+        "Your **CAV** is called: it comes to the front of your villa in about a minute. The CAV is a **Process** of the MMM, the vehicle is an **Item**; the CAV drives the vehicle.",
+        "**Walk** your Persona up to the vehicle: **W** and **S** walk, **A** and **D** turn.",
+        "Say **\"CAV, take me out for a ride\"**: when your Persona is next to it, the door opens and your Persona gets in. **Only you** can board your own CAV.",
+        "Say where to go, for example **\"CAV, take me to the Proving Ground\"** or **\"to the Stadium\"**. The CAV tells you the **route** it proposes and does **not move** until you say **yes**.",
+        "Say **\"stop\"**, **\"pause the ride\"** or **\"carry on\"** to halt it at the end of the segment it is on, or to go on.",
+        "On arrival the door opens and your Persona gets out. Say **\"CAV, take me out for a ride\"** again for another ride.",
+        "The ride is recorded by the CAV in its own data, the CAV's **black box**: it is not yours, and nothing is kept for you.",
+        "The MMM is **intermittently persistent**: when it is closed, everything is kept as it was. Every Item, your Persona and those of your A-Users included, is at the same place when the MMM comes back, and no entry or restart moves or resets anybody. Only what is momentary, such as speech being said, is not kept.",
+        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",
@@ -16,7 +22,7 @@
     "UseCase": "TEC",
     "NoModule": true,
     "ComesWithThalia": true,
-    "Client": "the MMM world of the User's MMM Account, entered outside the apartment (go=selfdrive)",
+    "Client": "the MMM world of the User's MMM Account, entered outside the villa (go=selfdrive)",
     "Keywords": [
         "self-drive",
         "car",

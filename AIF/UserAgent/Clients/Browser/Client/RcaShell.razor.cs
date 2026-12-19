@@ -47,7 +47,7 @@ public partial class RcaShell : ComponentBase
     private static Microsoft.AspNetCore.Components.RenderFragment Bold(string text) => BoldText.Of(text);
     protected override async Task OnInitializedAsync()
     {
-        if (directApp is { Length: > 0 } && directApp is not ("ASM" or "ARP" or "EAE" or "NPR" or "HBE" or "HFE" or "TMA" or "NNT"))
+        if (directApp is { Length: > 0 } && directApp is not ("ASM" or "ARP" or "EAE" or "NPR" or "HBE" or "HFE" or "TMA" or "NNT" or "LIFE" or "MEET" or "SHOW" or "SDR"))
             try { intro = await Directory().DescriptorAsync(directApp); } catch { }
         if (intro is { Start.Length: > 0 }) Instruction = intro.Start;      // what the App says before Start (app.json: Start)
         // HOW TO USE IT beside the steps of Register for access and Qualify for access (2026-12-19): the lines of the App's own descriptor, as the picker shows them

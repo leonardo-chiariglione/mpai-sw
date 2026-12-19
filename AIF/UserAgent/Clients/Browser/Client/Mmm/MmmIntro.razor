@@ -1,0 +1,52 @@
+@namespace Mpai.RcaWeb.Mmm
+@using Microsoft.AspNetCore.Components.Web
+@inject HttpClient Http
+@inject IJSRuntime Js
+
+@* THE FIRST PAGE OF THE METAVERSE APPS (My MMM Life, MMM meeting, MMM show, MMM Self-drive; 2026-12-19, the user): the page of the other Apps -
+   the title and what the App does on top, the Start box on the left, How to use it on the right. Start tells Thalia, which then enters the MMM for the person
+   and shows the world in place of this page. The words are the App's own (app.json), as the Thalia card shows them. *@
+<div class="asm hfe acc">
+  <header>
+    <h1>@(name.Length > 0 ? name : App)</h1>
+    <p>@BoldText.Of(what)</p>
+  </header>
+  <div class="said"><div class="answer">Press Start: Thalia enters the MMM for you.</div></div>
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own step">
+      <h2>Start</h2>
+      <p class="note">Thalia enters the MMM for you and opens the world here. The first time it may take up to a minute. If it is your first Metaverse App, you register in the MMM first. The microphone is opened only when you press Voice under the avatar.</p>
+      <div class="picks"><button class="act go" @onclick="StartAsync">Start</button></div>
+    </div>
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in manual) { <li>@BoldText.Of(line)</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
+  </div>
+</div>
+
+@code {
+    [Parameter] public string App { get; set; } = "";
+    private string name = "", what = "";
+    private List<string> manual = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var d = System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync("api/appinfo/" + App))!;
+            name = (string?)d["name"] ?? "";
+            what = (string?)d["whatItDoes"] ?? "";
+            manual = [.. d["manual"]!.AsArray().Select(x => (string)x!)];
+        }
+        catch { }
+    }
+
+    private async Task StartAsync() => await Js.InvokeVoidAsync("rca.mmmStart", App);
+}

@@ -1,12 +1,18 @@
 {
     "Name": "MMM show",
-    "Description": "A show in the Theatre of MMM city: you take a seat in the auditorium and watch the performers on the stage.",
-    "WhatItDoes": "MMM show takes you into the MMM world and to the Theatre of MMM city: the foyer and the auditorium are open to everybody, the stage is the performers'. You are seated in a free seat of the auditorium, looking at the stage, with your A-Users in the seats next to yours. The performers are Personae that play a script; what they say is heard in the auditorium as speech, and the audience applauds at the end.",
+    "Description": "MMM show takes you into the MMM world and to the **Theatre** of MMM city: the foyer and the auditorium are open to **everybody**, the stage is the **performers'**. You are seated in a free seat of the auditorium, looking at the stage, with your **A-Users** in the seats next to yours. The performers are Personae that play a **script**; what they say is heard in the auditorium as speech, and the audience **applauds** at the end.",
+    "WhatItDoes": "MMM show takes you into the MMM world and to the **Theatre** of MMM city: the foyer and the auditorium are open to **everybody**, the stage is the **performers'**. You are seated in a free seat of the auditorium, looking at the stage, with your **A-Users** in the seats next to yours. The performers are Personae that play a **script**; what they say is heard in the auditorium as speech, and the audience **applauds** at the end.",
     "Manual": [
-        "Press Run: Thalia enters the MMM for you. If it is your first Metaverse App, you register in the MMM first: your role (Visitor or Participant), the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users.",
-        "You are taken to the auditorium of the Theatre and seated in a free seat, facing the stage.",
-        "Watch and listen: the performers speak from the stage, and you hear them in the auditorium.",
-        "To leave, say where you want to go, for example: Thalia, take me to my studio."
+        "Press **Run** and wait: Thalia enters the MMM for you. The first time may take up to a minute.",
+        "**First time**: Thalia asks you to register in the MMM. You give your role, **Visitor** or **Participant**, the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users. A Visitor is forgotten when leaving and registers again next time; a Participant is kept. When you register you get **one H-User**, **two A-Users** and a **villa** of your own.",
+        "You are in the MMM through **Users**: your **H-User**, which you drive yourself, and your **A-Users**, which act on their own on your orders. Each User has a **Persona**, its avatar, and holds **Rights** of its own in the MMM: a User goes and does only where it holds the Right, and says so when it may not. Behind every User there is a human. You interact with your Users by **voice** or by **text**.",
+        "You are taken to the **auditorium** of the Theatre and seated in a free seat, facing the stage, with your A-Users next to you.",
+        "**Watch** and **listen**: the performers speak from the stage, and you hear them in the auditorium as speech.",
+        "The performers are **Personae** that play a script; the stage is theirs, and the audience stays in the auditorium. At the end the audience **applauds**.",
+        "The foyer and the auditorium are open to **everybody**: no special Right is needed to see a show. The stage is reserved to the performers' Rights.",
+        "The MMM is **intermittently persistent**: when it is closed, everything is kept as it was. Every Item, your Persona and those of your A-Users included, is at the same place when the MMM comes back, and no entry or restart moves or resets anybody. Only what is momentary, such as speech being said, is not kept.",
+        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write.",
+        "To **leave**, say where you want to go, for example: **\"Thalia, take me to my studio\"**. Or press **Stop** on the stage bar: the world keeps everybody where they are."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",
@@ -14,9 +20,20 @@
     "UseCase": "TEC",
     "NoModule": true,
     "ComesWithThalia": true,
-    "Keywords": ["metaverse", "theatre", "show", "MMM"],
-    "Categories": ["Metaverse"],
-    "Languages": ["en"],
-    "Asks": ["a microphone, to speak to your A-Users"],
+    "Keywords": [
+        "metaverse",
+        "theatre",
+        "show",
+        "MMM"
+    ],
+    "Categories": [
+        "Metaverse"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "a microphone, to speak to your A-Users"
+    ],
     "Keeps": "The MMM world goes on from its last run."
 }

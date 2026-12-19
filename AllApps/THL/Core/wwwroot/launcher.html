@@ -365,6 +365,11 @@ async function startMeetingByCommand(aUsers) {
   const to = $('#stFrame').contentWindow, at = new URL(stagedUrl).origin, given = await meetingForm('world', aUsers);
   to.postMessage({ type: 'mmm-meeting-form', given: given || null }, at);
 }
+// THE FIRST PAGE OF A METAVERSE APP: its Start button enters the MMM, and the world takes the place of the page
+addEventListener('message', e => {
+  if (e.data?.type !== 'mmm-intro-start' || !lifeRun?.intro || e.source !== $('#stFrame').contentWindow) return;
+  toLife(lifeRun.go, true);
+});
 addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
   if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers);
@@ -381,7 +386,7 @@ function lifeButtons() {
   t.onclick = () => { lifeMedium = 'text'; tellLife({ type: 'mmm-medium', voice: false }); lifeButtons(); $('#myCommand').focus(); };
 }
 setInterval(() => {
-  const on = staged?.id === 'LIFE' && lifeRun?.phase === 'running';
+  const on = staged?.id === 'LIFE' && lifeRun?.phase === 'running' && !lifeRun.intro;
   if (on) { lifeOn = true; lifeButtons(); }
   else if (lifeOn) { lifeOn = false; lifeMedium = null; const sw = $('#sw'), [v, t] = sw.children; sw.classList.remove('app'); v.className = t.className = ''; v.onclick = t.onclick = null; thaliaMedium(); }
 }, 500);
@@ -1407,11 +1412,18 @@ async function enterNow() {
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) askMmmAddress(enterNow);
 }
 // MY MMM LIFE (2026-12-01): Thalia enters the MMM for the person, and the world opens with the Persona seated at its desk in the studio of its apartment (go=life).
-async function toLife(go = 'life') {
+async function toLife(go = 'life', started = false) {
   // IN THALIA, not in a window of its own (2026-12-07): her environment stays around the world. The taxi rank (go=taxi) is the same world, entered elsewhere, and stays in Thalia too
   // (2026-12-09, the user: the right pane - My command and the Response - must be present in all Apps).
   if (catalogue?.web) {
-    if (lifeRun?.phase === 'running' && lifeRun.go === go) { stage('LIFE', lifeRun.where); return; }
+    // THE FIRST PAGE (2026-12-19, the user): each Metaverse App first shows its own page - what it does, how to use it - with the Start button; Start enters the MMM
+    const first = { life: 'LIFE', meet: 'MEET', show: 'SHOW', selfdrive: 'SDR' }[go];
+    if (lifeRun?.phase === 'running' && lifeRun.go === go && !lifeRun.intro) { stage('LIFE', lifeRun.where); return; }
+    if (!started && first) {
+      if (lifeRun) { unstage(); lifeRun = null; }
+      lifeRun = { app: 'LIFE', go, where: 'mas', phase: 'running', url: '/app/' + first, intro: true };
+      stage('LIFE', 'mas'); drawStage(); return;
+    }
     if (lifeRun) { unstage(); lifeRun = null; }
     lifeRun = { app: 'LIFE', go, where: 'mas', phase: 'starting the MMM (up to a minute)', url: null };
     stage('LIFE', 'mas');

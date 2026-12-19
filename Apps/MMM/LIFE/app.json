@@ -1,15 +1,21 @@
 {
     "Name": "MMM life",
-    "Description": "Your life in the MMM: you sit at your desk, in the studio of your apartment, and from there you set up and run what your A-Users do.",
-    "WhatItDoes": "My MMM Life takes you into the MMM world, seated at your desk in the studio of your apartment: an entrance hall with the front door, a living room and the studio. From the desk you say, in plain words, where your A-Users go and how you talk to each of them - for example \"I talk to Leo in text\", \"Leo, sit down in the living room\", \"Anna, sit down in the studio looking at me\" - and the desk says back what it understood before it is done. Then each A-User has a panel of its own: you speak to one, you write to another.",
+    "Description": "My MMM Life takes you into the MMM world, **seated** at your **desk** in the studio of your villa: an entrance hall with the front door, a living room and the studio. From the desk you **say**, in plain words, where your A-Users go and how you talk to each of them, and the desk says back what it understood **before** it is done. Then each A-User has a **panel** of its own: you speak to one, you write to another. Your villa, your A-Users and where they are are **kept** for the next time.",
+    "WhatItDoes": "My MMM Life takes you into the MMM world, **seated** at your **desk** in the studio of your villa: an entrance hall with the front door, a living room and the studio. From the desk you **say**, in plain words, where your A-Users go and how you talk to each of them, and the desk says back what it understood **before** it is done. Then each A-User has a **panel** of its own: you speak to one, you write to another. Your villa, your A-Users and where they are are **kept** for the next time.",
     "Manual": [
-        "Press Run: Thalia enters the MMM for you, and the world opens with your Persona seated at the desk in the studio of your apartment.",
-        "Your A-Users are registered in the Chair Console (Register an A-User: a name, such as Anna or Leo, and one of the A-Users' Personae). As the MMM Chair you may register as many as you want.",
-        "At the desk, write or hold to speak: \"I talk to Leo in text\", \"I talk to Anna in voice\" - how you will talk to each A-User.",
-        "\"Leo, sit down in the living room\": the desk puts Leo's Persona on a free seat of the living room (the sofa or the armchair). \"Anna, sit down in the studio looking at me\": on the free chair of the studio, turned to face you.",
-        "The desk says back what it understood, and what it did not; nothing is guessed.",
-        "Each A-User then has its panel: the one you talk to in voice has Hold to speak and answers aloud; the one you talk to in text has a box and answers in writing. What you tell it there is for the A-User itself, which decides how to do it.",
-        "The rooms are those of your apartment: entrance hall (front door), living room, studio."
+        "Press **Run** and wait: Thalia enters the MMM for you and shows the world here, with your Persona seated at the desk in the studio of your villa. The first time may take up to a minute.",
+        "**First time**: Thalia asks you to register in the MMM. You give your role, **Visitor** or **Participant**, the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users. A Visitor is forgotten when leaving and registers again next time; a Participant is kept. When you register you get **one H-User**, **two A-Users** and a **villa** of your own.",
+        "You are in the MMM through **Users**: your **H-User**, which you drive yourself, and your **A-Users**, which act on their own on your orders. Each User has a **Persona**, its avatar, and holds **Rights** of its own in the MMM: a User goes and does only where it holds the Right, and says so when it may not. Behind every User there is a human. You interact with your Users by **voice** or by **text**.",
+        "The MMM is **intermittently persistent**: when it is closed, everything is kept as it was. Every Item, your Persona and those of your A-Users included, is at the same place when the MMM comes back, and no entry or restart moves or resets anybody. Only what is momentary, such as speech being said, is not kept.",
+        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write.",
+        "At the desk, say or write how you will talk to each A-User: **\"I talk to Leo in text\"**, **\"I talk to Anna in voice\"**.",
+        "Say where an A-User goes: **\"Leo, sit down in the living room\"** puts Leo's Persona on a free seat of the living room (the sofa or the armchair); **\"Anna, sit down in the studio looking at me\"**, on the free chair of the studio, turned to face you.",
+        "The desk says back what it understood, and what it did not: **nothing is guessed**. Correct it and say it again.",
+        "Each A-User then has its **panel**: the one you talk to in voice has Hold to speak and answers aloud; the one you talk to in text has a box and answers in writing. What you tell it there is for the A-User itself, which decides how to do it.",
+        "An A-User acts only within its **orders** and its own **Rights**: if what it is told goes against its order or beyond its Rights, it says it may not do that. It never does more than it was told.",
+        "**Rights** decide where a User can go. The Metaverse Square, the Atrium, the Library and the Cafe are open to everybody; Participants also have the Members area; Officers also the meeting rooms and the offices of the MPAI building. A place a User has no Right for stays closed to it.",
+        "The rooms are those of your villa: **entrance hall** (front door), **living room**, **studio**.",
+        "To leave, press **Stop** on the stage bar: the world keeps everybody where they are."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",
@@ -17,9 +23,20 @@
     "UseCase": "TEC",
     "NoModule": true,
     "ComesWithThalia": true,
-    "Keywords": ["metaverse", "apartment", "A-User", "MMM"],
-    "Categories": ["Metaverse"],
-    "Languages": ["en"],
-    "Asks": ["a microphone, to speak to an A-User or to the desk"],
-    "Keeps": "The MMM world goes on from its last run: your apartment, your A-Users and where they are."
+    "Keywords": [
+        "metaverse",
+        "villa",
+        "A-User",
+        "MMM"
+    ],
+    "Categories": [
+        "Metaverse"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "a microphone, to speak to an A-User or to the desk"
+    ],
+    "Keeps": "The MMM world goes on from its last run: your villa, your A-Users and where they are."
 }
