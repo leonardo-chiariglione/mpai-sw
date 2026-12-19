@@ -89,6 +89,14 @@ else if (directApp is "ACR" or "MAC")
         <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
         <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
       </div>
+      <div class="own step">
+        <h2>Show your face</h2>
+        <p class="note">Look at the camera to show your face.</p>
+      </div>
+      <div class="own step">
+        <h2>Say a sentence</h2>
+        <p class="note">Make sure that your microphone is active.</p>
+      </div>
     }
     <p class="note status">@StatusLine</p>
   </div>
