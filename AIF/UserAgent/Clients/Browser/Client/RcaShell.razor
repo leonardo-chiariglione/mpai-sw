@@ -67,7 +67,7 @@ else if (directApp is "ACR" or "MAC" or "MTS")
           <button class="@(modeChosen && !voiceOn ? "on" : "")" @onclick="() => SetVoiceAsync(false)">Text</button>
         </div>
       </div>
-      @if (intro is { Asks.Count: > 0 }) { <p class="note">It will ask for: @(string.Join(", ", intro.Asks)). Press the Voice button under the avatar.</p> }
+      @if (intro is { Asks.Count: > 0 }) { <p class="note">It will ask for: @(string.Join(", ", intro.Asks)). Press the Voice button under the avatar.@(directApp == "MTS" ? " The first time, the App may take a minute or two to come up, because its Models have to be loaded." : "")</p> }
     </div>
 
     <div class="own step avatarcard">
@@ -106,14 +106,14 @@ else if (directApp is "ACR" or "MAC" or "MTS")
     {
       <div class="own step">
         <h2>Choose the languages</h2>
-        <p class="note">Choose the input language and the output language, then press OK.</p>
+        <p class="note">Choose the input language and the output language, then press OK. Chinese and Japanese can be used as input only.</p>
         <label>Input language <select disabled="@(!choosingLanguages)" @bind="langFrom">@foreach (var l in Languages) { <option value="@l.Code">@l.Name</option> }</select></label>
         <label>Output language <select disabled="@(!choosingLanguages)" @bind="langTo">@foreach (var l in Languages) { <option value="@l.Code">@l.Name</option> }</select></label>
         <div class="picks"><button class="act go" disabled="@(!choosingLanguages)" @onclick="LanguagesChosen">OK</button></div>
       </div>
       <div class="own step">
         <h2>Say a sentence</h2>
-        <p class="note">Say a sentence in the input language, or type it in the box and press Enter.</p>
+        <p class="note">Say a sentence in the input language, or type it in the box and press Enter. The translation appears under the boxes and the avatar says it.</p>
         <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
         <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
       </div>
