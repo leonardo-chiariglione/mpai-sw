@@ -2,10 +2,9 @@
     "Name": "Health Front End",
     "Description": "Health Front End (HFE) is a demo implementation of the client component of the MPAI AI for Health - Health Secure Platform (AIH-HSP) standard, available from the panoply of Thalia-web applications.\nYou can download an AI Module that processes AIH Data drawn from a publicly available database and trains the neural network inside it using a sample of health data selected by you (the more health data you use, the better the AI Module performs its task).\nYour HFE sends the AI Module with the trained neural network in it when the companion Health Back End (HBE) application calls. The HBE applies Federated Learning to the neural networks collected and uploads the AI Module that contains the improved neural network to the MPAI Store.",
     "WebManual": [
-        "Choose the AIM: Fall detection. The AIM is taken from the MPAI Store; the page says if an AIM is not there yet.",
-        "Choose the data: a data set of the repository and one of its End Users. These are public data sets, not data of yours.",
-        "Press Join the next round. You can change your choice, or withdraw, until the round starts.",
-        "Health Back End shows when the round starts and how many Front Ends joined."
+        "Choose the AIM. Currently only a Fall detection AIM is available. It is taken from the MPAI Store and run on the server. Other AIMs will be added later.",
+        "Choose the data. Two selections should be made (note that these are public data sets, not data of yours). The data set is a collection of health recordings made in one of two studies, Erciyes and UMAFall. The number in brackets indicates the number of End Users it contains. The End User is one person who took part in the selected study. People are shown only by a number, never by name. Your Front End uses the recordings of that one End User.",
+        "Join the next round. A round is one step of federated learning. When the round starts, each Front End that has joined trains the neural network inside the AIM with the data it has chosen, and sends the trained AIM back. The Health Back End combines the neural networks it has collected into an improved one and uploads the improved AIM to the MPAI Store. The Manager sets when the round starts. Until then you can change your choice or withdraw."
     ],
     "Warning": "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.",
     "Icon": "icon.svg",
