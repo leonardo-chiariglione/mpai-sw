@@ -270,7 +270,7 @@ app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
     List<string> Of(string key) => (asked?[key] as System.Text.Json.Nodes.JsonArray)?.Select(n => (string?)n ?? "").Where(n => n.Length > 0).ToList() ?? [];
     try
     {
-        var steps = await Mpai.Mmm.Server.Pete.UnderstandAsync(thaliaModel, said, Of("places"), Of("others"));
+        var steps = await Mpai.Mmm.Server.Pete.UnderstandAsync(thaliaModel, said, Of("places"), Of("others"), (string?)asked?["home"] ?? "");
         Console.WriteLine($"Pete - {caller}: {said} - {steps.ToJsonString()}");
         return Results.Content(steps.ToJsonString(), "application/json");
     }

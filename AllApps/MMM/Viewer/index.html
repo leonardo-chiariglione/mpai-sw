@@ -1678,8 +1678,11 @@ async function thaliaSays(said, aUsers) {
 }
 // LEO UNDERSTANDS (2026-12-10, the user: "what follows should not be pre-cooked phrases but be decently understood"): the language model turns what is said into steps, done here in order.
 async function peteUnderstands(said, aUsers) {
-  const places = W ? [W.square.name, W.city?.taxiRank?.name, ...(W.environments ?? []).map(e => e.name), ...(W.buildings ?? []).flatMap(b => [b.name, ...(b.rooms ?? []).map(r => r.name)])].filter(Boolean) : [];
-  const r = await fetch('pete/understand', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, places, others: aUsers.map(a => a.Name) }) }).catch(() => null);
+  // A HOME IS SOMEBODY'S (2026-12-19, the user: Philip said "go to my villa" and the answer was that no such name is known): the places offered are those of the world, and of the homes only the person's
+  // own - as placeIn finds only that one - and the language model is told which it is, so that "my villa" or "my home" is that one and not the first villa of the list.
+  const own = W?.buildings?.find(b => b.home && b.id === LIFE.building);
+  const places = W ? [W.square.name, W.city?.taxiRank?.name, ...(W.environments ?? []).map(e => e.name), ...(W.buildings ?? []).filter(b => !b.home || b.id === LIFE.building).flatMap(b => [b.name, ...(b.rooms ?? []).map(r => r.name)])].filter(Boolean) : [];
+  const r = await fetch('pete/understand', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, places, home: own?.name ?? '', others: aUsers.map(a => a.Name) }) }).catch(() => null);
   return r?.ok ? (await r.json()).steps : null;
 }
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; return null; };
