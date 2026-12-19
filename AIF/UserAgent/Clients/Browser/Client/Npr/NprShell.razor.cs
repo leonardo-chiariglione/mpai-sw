@@ -25,6 +25,8 @@ public partial class NprShell : ComponentBase, IAsyncDisposable
     [Inject] private IJSRuntime Js { get; set; } = default!;
 
     private sealed record Page(string Name, string Path);
+    private sealed record About(string Name, string What, List<string> Manual);
+    private About? about;
 
     private const string Top = "Data/Newspapers";
     private const string VoiceModule = "1MAS-APP-V1.1-I01";       // gives this client its voice, as to the other App pages
@@ -47,6 +49,12 @@ public partial class NprShell : ComponentBase, IAsyncDisposable
     {
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
+        try
+        {
+            var d = System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync("api/appinfo/NPR"))!;
+            about = new About((string?)d["name"] ?? "", (string?)d["whatItDoes"] ?? "", [.. d["manual"]!.AsArray().Select(x => (string)x!)]);
+        }
+        catch { }
         try { await ListAsync(Top); }
         catch (Exception e) { Console.Error.WriteLine(e); }
         if (pages.Count == 0) answer = "The newspaper pages could not be listed.";

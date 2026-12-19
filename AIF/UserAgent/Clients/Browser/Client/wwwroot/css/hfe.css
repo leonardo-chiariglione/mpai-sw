@@ -57,3 +57,8 @@ body.lady-in-pane .acc .avatarcard { display:none; }
 .acc .pictures button, .acc .testdata button { font:14px "Segoe UI", system-ui, sans-serif; margin:0 6px 4px 0; padding:2px 12px; border:1px solid #000; border-radius:7px; background:#fff; color:#000; cursor:pointer; }
 .acc .pictures button:hover, .acc .testdata button:hover { background:#0033b3; color:#fff; }
 .acc #stageimg { max-width:100%; border:2px solid #000; }
+/* READ NEWSPAPERS on the page of Register for access (2026-12-19) */
+.acc .paper { margin-top:6px; overflow:auto; border:2px solid #000; }
+.acc .paper:empty { display:none; }
+.acc .paper img { max-width:100%; height:auto; display:block; }
+.acc .paper img.point { cursor:crosshair; }

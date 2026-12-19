@@ -1,35 +1,50 @@
 @namespace Mpai.RcaWeb.Npr
 
-@* NEWSPAPER READING IN A BROWSER, on the model of the page of Audio Scene Management: the words, the newspaper page, the avatar, the pages to choose, the green button. See NprShell.razor.cs. *@
+@* NEWSPAPER READING IN A BROWSER, arranged as the page of Register for access (2026-12-19, the user): the title and what it does on top, the steps as numbered boxes on the left,
+   How to use it on the right. Nothing is pressed first: the page opens on the list of pages. See NprShell.razor.cs. *@
 
-<div class="asm npr">
-  <div class="top">
-    <div class="said"><div class="answer">@answer</div></div>
-  </div>
+<div class="asm hfe acc npr">
+  <header>
+    <h1>@(about?.Name ?? "Read newspapers")</h1>
+    <p>@BoldText.Of(about?.What ?? "")</p>
+  </header>
+  <div class="said"><div class="answer">@answer</div></div>
 
-  <div class="middle">
-    <div class="paper">
-      @if (image is not null)
-      {
-        <img id="nprpage" src="@image" alt="@pageName" @onclick="Clicked" class="@(pointing is null ? "" : "point")" />
-      }
-    </div>
-    <div class="side">
-      <iframe id="avatar" src="/avatar/cav-webview.html" allow="autoplay"></iframe>
-      <button class="act stop" disabled="@(!speaking)" @onclick="StopReading">Stop reading</button>
-    </div>
-
-    @if (listShown)
-    {
-      <div class="profile files">
-        <div class="head"><b>Choose a page</b>@if (image is not null) { <button class="act" @onclick="() => listShown = false">Close</button> }</div>
-        @foreach (var p in pages) { <button class="file" @onclick="() => ChooseAsync(p)">@p.Name</button> }
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own step">
+      <h2>Choose a page</h2>
+      <p class="note">Choose a newspaper page from the list. It appears below. Choose another page at any time.</p>
+      <div class="picks">
+        @foreach (var p in pages) { <button class="act" @onclick="() => ChooseAsync(p)">@p.Name</button> }
       </div>
-    }
-  </div>
+    </div>
 
-  <div class="bottom">
-    <button class="start" @onclick="() => listShown = true">Choose a page</button>
+    <div class="own step avatarcard">
+      <h2>The avatar</h2>
+      <iframe id="avatar" src="/avatar/cav-webview.html" allow="autoplay"></iframe>
+    </div>
+
+    <div class="own step">
+      <h2>Click on a column</h2>
+      <p class="note">Click at the top of a column of the page: the avatar reads its text aloud. Click another column to have it read.</p>
+      <div class="picks"><button class="act stop" disabled="@(!speaking)" @onclick="StopReading">Stop reading</button></div>
+      <div class="paper">
+        @if (image is not null)
+        {
+          <img id="nprpage" src="@image" alt="@pageName" @onclick="Clicked" class="@(pointing is null ? "" : "point")" />
+        }
+      </div>
+    </div>
+    <p class="note status">@status</p>
   </div>
-  <footer>@status</footer>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (about is null || about.Manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in about.Manual) { <li>@BoldText.Of(line)</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
+  </div>
 </div>

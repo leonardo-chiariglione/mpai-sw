@@ -1,15 +1,19 @@
 {
     "Name": "Read newspapers",
-    "Description": "Choose the image of a newspaper page, click at the top of a column, and the avatar reads it aloud.",
-    "WhatItDoes": "The App reads a newspaper page aloud, one column at a time. You choose the image of a page, click on the column you want, and the avatar reads its text. You can go from column to column of the same page.",
+    "Description": "The App **reads a newspaper page aloud**, one column at a time. You **choose** the image of a page, **click** at the top of the column you want, and the avatar **reads its text**. You can go from column to column of the same page, or choose another page. The App uses small, general models to recognise the printed text and to speak it, so **do not expect too much**: on a dense or noisy page it can **misread words** or **take in text from a neighbouring column**. The pages are those kept on the server, in English.",
+    "WhatItDoes": "The App **reads a newspaper page aloud**, one column at a time. You **choose** the image of a page, **click** at the top of the column you want, and the avatar **reads its text**. You can go from column to column of the same page, or choose another page. The App uses small, general models to recognise the printed text and to speak it, so **do not expect too much**: on a dense or noisy page it can **misread words** or **take in text from a neighbouring column**. The pages are those kept on the server, in English.",
     "Manual": [
-        "In Thalia, press Run on the App's card: the App opens on the list of newspaper pages (starting can take a minute or two).",
-        "Choose a page.",
-        "The avatar says: \"Click on a column and I will read it.\"",
-        "Click on a column of the page (the pointer is a cross while the App waits for the click).",
-        "The avatar reads the text of that column aloud; Stop reading silences the avatar.",
-        "Click another column to have it read, or press Choose a page to read another page.",
-        "To end, press Stop on Thalia's stage bar."
+        "Press **Run** and wait until the App shows its page (starting may take a minute or two).",
+        "**Choose** a newspaper page from the list. It appears on the page. The avatar says: \"Click on a column and I will read it.\"",
+        "**Click** at the top of the column you want: the pointer is a **cross** while the App waits for the click.",
+        "The avatar **reads the text** of that column aloud. **Stop reading** silences the avatar.",
+        "**Click** another column to have it read, or **choose** another page.",
+        "Nothing is heard by a microphone here: the App is worked with the **mouse**.",
+        "**The models**: the text is recognised by **PaddleOCR** (a general model for printed text in Latin script), and the voice is made by a **Piper** voice. They are demonstration models: **do not expect too much** from them.",
+        "**What to expect**: the App reads the **lines near your click**, not the whole page, and takes the text of the column you clicked. Click **at the top** of the column, on its text, not on a picture or between columns.",
+        "**What not to expect**: on a dense page, a poor scan or very small print, words can be **misread**, lines can be **missed**, and text of a neighbouring column can be **mixed in**. Headlines, captions and advertisements may be read badly. It reads **printed English** in Latin script: not handwriting, and not other scripts.",
+        "The pages are **kept on the server**: you cannot give a page of your own.",
+        "Press **Stop** to end the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",
