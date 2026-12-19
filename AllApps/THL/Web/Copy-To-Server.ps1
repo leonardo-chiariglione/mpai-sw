@@ -129,7 +129,7 @@ $t = Get-Content $ps1 -Raw -Encoding UTF8
 # Thalia-web is a subfolder of the master folder: the master folder is its parent, and its own files are beside the script
 $t = $t.Replace("`$root = (Resolve-Path (Join-Path `$PSScriptRoot '..\..\..')).Path", "`$root = (Resolve-Path (Join-Path `$PSScriptRoot '..')).Path")
 $t = $t.Replace("`$dir = Join-Path `$root 'Support\THL-Web'", "`$dir = `$PSScriptRoot")
-$t = [regex]::Replace($t, "\`$cfg\['Apps'\]\s*=\s*@\([^)]*\)", "`$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'ACR', 'MAC', 'ASM', 'EAE', 'ARP', 'HBE', 'HFE', 'TMA', 'NNT', 'NTI', 'WTI', 'NIR', 'PWI')")
+$t = [regex]::Replace($t, "\`$cfg\['Apps'\]\s*=\s*@\([^)]*\)", "`$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'ACR', 'MAC', 'ASM', 'EAE', 'ARP', 'HBE', 'HFE', 'TMA', 'CPP', 'NNT', 'NTI', 'WTI', 'NIR', 'PWI')")
 # the GPU build (service-gpu, made with -p:MpaiOnnxGpu=true) brings its CUDA and cuDNN libraries in runtimes\win-x64\native; cuDNN loads its parts by the search path
 if ($t -notmatch 'runtimes.win-x64.native') { $t = $t -replace "(?m)^(\`$svc = Join-Path \`$dir 'service'[^\r\n]*)", ('$1' + "`r`n" + "`$env:PATH = (Join-Path `$svc 'runtimes\win-x64\native') + ';' + `$env:PATH") }
 Set-Content $ps1 $t -Encoding UTF8
