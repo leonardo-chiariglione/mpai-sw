@@ -177,6 +177,7 @@ else
   @if (choosingCompany)
   {
     <div class="company">
+     <div class="cppmain">
       <div class="languages">
         <span>A company:</span>
         @foreach (var c in companies) { <button @onclick="() => PickCompany(c.Name, c.File)">@c.Name</button> }
@@ -216,6 +217,15 @@ else
           }
         </div>
       }
+     </div>
+     <aside class="cppabout">
+      <h4>About Company Performance Prediction</h4>
+      <p>Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its climate, cyber and secondary risks), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most.</p>
+      <h4>The data the model was trained on</h4>
+      <p>The financial model was trained on the Polish Companies Bankruptcy dataset (UCI Machine Learning Repository, the 5year file; Tomczak, 2016; licence CC BY 4.0): 5,910 companies, 410 of which went bankrupt, described by ten financial ratios. It is a regularised logistic regression. On 1,773 companies held out from the training its AUC was 0.76 (0.74 for the reference model). It is calibrated to that sample, where bankruptcies are over-represented, and not to any population of companies.</p>
+      <h4>Warning</h4>
+      <p class="cppwarn">This is a demonstration implementation of Company Performance Prediction. No financial or investment decision should be made using this CPP implementation. The model was trained on companies of Poland and is not for real companies.</p>
+     </aside>
     </div>
   }
 

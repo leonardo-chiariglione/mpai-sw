@@ -102,8 +102,17 @@ body.lady-in-pane .rca main:not(:has(aside)) ~ footer { margin-top: auto; }
 .elements { margin-top: 8px; }
 .elements h4 { margin: 10px 0 4px; }
 .elements .elhead { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-.elements .el { display: grid; grid-template-columns: minmax(12rem, 20rem) 250px 8.5rem auto; gap: 4px 12px; align-items: center; padding: 1px 0; }
+.elements .el { display: grid; grid-template-columns: minmax(12rem, 18rem) 250px 6rem auto; gap: 4px 12px; align-items: center; padding: 1px 0; }
 .elements .elval { font-variant-numeric: tabular-nums; text-align: right; }
 .elements .elback { font-size: .85em; }
 .elements .elhead { position: sticky; top: 0; z-index: 2; background: var(--bg, #fff); padding: 6px 0; border-bottom: 1px solid #c9c9c9; }
 .elements .elhead .run { font-weight: bold; padding: 4px 12px; }
+
+/* Company Performance Prediction: the panel on the left, the description, the training data and the warning on the right (2026-12-19) */
+.company { flex-direction: row; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }
+.company .cppmain { flex: 1 1 36rem; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.company .cppabout { flex: 0 1 24rem; font-size: .92rem; }
+.company .cppabout h4 { margin: 0 0 4px; }
+.company .cppabout p { margin: 0 0 12px; }
+.company .cppabout .cppwarn { border: 2px solid #b00020; padding: 8px 10px; font-weight: bold; }
+.elements .elback { justify-self: start; width: auto; }
