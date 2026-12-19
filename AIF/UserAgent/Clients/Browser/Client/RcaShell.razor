@@ -67,7 +67,7 @@ else if (directApp is "ACR" or "MAC")
           <button class="@(modeChosen && !voiceOn ? "on" : "")" @onclick="() => SetVoiceAsync(false)">Text</button>
         </div>
       </div>
-      @if (intro is { Asks.Count: > 0 }) { <p class="note">It will ask for: @(string.Join(", ", intro.Asks)).</p> }
+      @if (intro is { Asks.Count: > 0 }) { <p class="note">It will ask for: @(string.Join(", ", intro.Asks)). Press the Voice button under the avatar.</p> }
     </div>
 
     <div class="own step avatarcard">
@@ -80,7 +80,7 @@ else if (directApp is "ACR" or "MAC")
       <div class="own"><h2>What the App shows</h2><p class="shown">@Shown</p></div>
     }
 
-    @* ONLY REGISTER FOR ACCESS ASKS FOR A NAME, and the person types it here (2026-12-19, the user); Qualify for access asks for nothing to be typed, so it has no such box *@
+    @* ONLY REGISTER FOR ACCESS ASKS FOR A NAME, and the person types it here (2026-12-19, the user); Qualify for access asks for nothing to be typed, so it has no such box. Both then ask for the face and a sentence *@
     @if (directApp == "ACR")
     {
       <div class="own step">
@@ -89,15 +89,15 @@ else if (directApp is "ACR" or "MAC")
         <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
         <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
       </div>
-      <div class="own step">
-        <h2>Show your face</h2>
-        <p class="note">Look at the camera to show your face.</p>
-      </div>
-      <div class="own step">
-        <h2>Say a sentence</h2>
-        <p class="note">Make sure that your microphone is active.</p>
-      </div>
     }
+    <div class="own step">
+      <h2>Show your face</h2>
+      <p class="note">Look at the camera to show your face.</p>
+    </div>
+    <div class="own step">
+      <h2>Say a sentence</h2>
+      <p class="note">Make sure that your microphone is active.</p>
+    </div>
     <p class="note status">@StatusLine</p>
   </div>
   <aside class="how">
