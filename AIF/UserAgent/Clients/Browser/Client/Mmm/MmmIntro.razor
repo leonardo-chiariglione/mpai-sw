@@ -20,6 +20,18 @@
       <p class="note">Thalia enters the MMM for you and opens the world here. The first time it may take up to a minute. If it is your first Metaverse App, you register in the MMM first. The microphone is opened only when you press Voice under the avatar.</p>
       <div class="picks"><button class="act go" @onclick="StartAsync">Start</button></div>
     </div>
+    <div class="own step">
+      <h2>Register (first time)</h2>
+      <p class="note">Give your role, Visitor or Participant, the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users.</p>
+    </div>
+    <div class="own step">
+      <h2>Your Users and your villa</h2>
+      <p class="note">You get one H-User, two A-Users and a villa. You interact with your Users by voice or by text.</p>
+    </div>
+    <div class="own step">
+      <h2>@Last.Title</h2>
+      <p class="note">@Last.Note</p>
+    </div>
   </div>
   <aside class="how">
     <h2>How to use it</h2>
@@ -47,6 +59,16 @@
         }
         catch { }
     }
+
+    // what the App does once the person is in the world: the last box of the page
+    private (string Title, string Note) Last => App switch
+    {
+        "LIFE" => ("At your desk", "Say or write where your A-Users go and how you talk to each of them; the desk says back what it understood before it is done."),
+        "MEET" => ("The meeting", "The MMM Chair creates it: title, guests, start time and message. The guests are invited by email and are seated when it starts."),
+        "SHOW" => ("The show", "You are seated in the auditorium with your A-Users. Watch and listen: the performers speak from the stage."),
+        "SDR" => ("Your ride", "Say \"CAV, take me out for a ride\", then where to go. Your CAV proposes the route and moves only when you say yes."),
+        _ => ("In the MMM", "")
+    };
 
     private async Task StartAsync() => await Js.InvokeVoidAsync("rca.mmmStart", App);
 }
