@@ -1307,7 +1307,7 @@ function signInView() {
   if (signCard.parentElement !== v) { v.innerHTML = ''; if (catalogue.web) v.appendChild(aboutThaliaCard()); v.appendChild(signCard); }      // drawn once: what is being typed stays
 }
 function signInCard(knownEmail) {
-  const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '460px';
+  const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '520px';
   const link = (cls, text) => `<a href="#" class="${cls}" style="color:var(--accent)">${text}</a>`;
   const show = (mode, email, password = '') => {
     const T = {
