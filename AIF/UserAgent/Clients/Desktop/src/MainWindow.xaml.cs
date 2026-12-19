@@ -1416,8 +1416,52 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or System.Text.Json.JsonException or KeyNotFoundException) { }
 
-        var panel = new System.Windows.Controls.StackPanel { Margin = new Thickness(14) };
+        var left = new System.Windows.Controls.StackPanel { Margin = new Thickness(14, 14, 14, 0) };
         var problem = new System.Windows.Controls.TextBlock { Foreground = System.Windows.Media.Brushes.DarkRed, TextWrapping = TextWrapping.Wrap };
+
+        // THE ELEMENTS OF THE TWO DESCRIPTORS (2026-12-19): a slider for each, placed at the value of the company chosen, with a button that puts it back there.
+        var elements = new System.Windows.Controls.StackPanel();
+        var sliderOf = new List<(CompanyElement Element, System.Windows.Controls.Slider Slider)>();
+        var countText = new System.Windows.Controls.TextBlock { Text = "Choose a company.", Foreground = System.Windows.Media.Brushes.Gray, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
+        void UpdateCount()
+        {
+            var moved = sliderOf.Count(x => Math.Abs(x.Element.Value - x.Element.Selected) >= 1e-9);
+            countText.Text = moved == 0 ? "Nothing moved yet." : moved == 1 ? "1 element moved." : $"{moved} elements moved.";
+        }
+        void Rebuild()
+        {
+            elements.Children.Clear(); sliderOf.Clear();
+            if (_company?.Company is null) return;
+            foreach (var (part, title) in new[] { ("FinancialDescriptors", "Financial Descriptors"), ("GovernanceDescriptors", "Governance Descriptors") })
+            {
+                elements.Children.Add(new System.Windows.Controls.TextBlock { Text = title, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 10, 0, 4) });
+                foreach (var el in _company.Elements.Where(x => x.Part == part))
+                {
+                    var row = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 1, 0, 1) };
+                    row.Children.Add(new System.Windows.Controls.TextBlock { Text = el.Name, Width = 250, VerticalAlignment = VerticalAlignment.Center });
+                    if (el.Kind == ElementKind.Text)
+                    {
+                        row.Children.Add(new System.Windows.Controls.TextBlock { Text = "", Width = 250 });
+                        row.Children.Add(new System.Windows.Controls.TextBlock { Text = el.Words, Margin = new Thickness(0, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
+                        elements.Children.Add(row); continue;
+                    }
+                    var slider = new System.Windows.Controls.Slider { Minimum = el.Min, Maximum = el.Max, Value = el.Value, Width = el.SliderPixels, HorizontalAlignment = HorizontalAlignment.Left, SmallChange = el.Step, LargeChange = el.Step * 10 };
+                    var holder = new System.Windows.Controls.Grid { Width = 250 }; holder.Children.Add(slider);
+                    var value = new System.Windows.Controls.TextBlock { Width = 90, TextAlignment = TextAlignment.Right, Text = el.Show(el.Value), VerticalAlignment = VerticalAlignment.Center };
+                    var back = new System.Windows.Controls.Button { Content = el.Show(el.Selected), MinWidth = 80, Margin = new Thickness(10, 0, 0, 0), IsEnabled = false, ToolTip = "Put the slider back to the value of the company" };
+                    slider.ValueChanged += (_, e) =>
+                    {
+                        el.Value = e.NewValue; value.Text = el.Show(el.Value);
+                        back.IsEnabled = Math.Abs(el.Value - el.Selected) >= 1e-9; UpdateCount();
+                    };
+                    back.Click += (_, _) => slider.Value = el.Selected;
+                    row.Children.Add(holder); row.Children.Add(value); row.Children.Add(back);
+                    elements.Children.Add(row); sliderOf.Add((el, slider));
+                }
+            }
+            UpdateCount();
+        }
+
         var list = new System.Windows.Controls.ComboBox { Width = 300, ItemsSource = companies.Select(c => c.Name).ToList(), Margin = new Thickness(0, 0, 8, 0) };
         var horizon = new System.Windows.Controls.ComboBox { Width = 70, ItemsSource = new[] { "12", "24", "36" }, SelectedIndex = 0 };
         double Months() => double.Parse((string)horizon.SelectedItem, System.Globalization.CultureInfo.InvariantCulture);
@@ -1427,6 +1471,7 @@ public partial class MainWindow : Window
             if (problem.Text.Length > 0) return;
             if (_lastReport is not null) { ShowReportIn(_reportBefore!, _lastReport, _lastName); }
             _lastReport = null; _lastName = name; _reportNow!.Children.Clear();
+            Rebuild();
         }
         var choose = new System.Windows.Controls.Button { Content = "Choose", Width = 80 };
         choose.Click += async (_, _) =>
@@ -1449,36 +1494,63 @@ public partial class MainWindow : Window
         row1.Children.Add(list); row1.Children.Add(choose); row1.Children.Add(own);
         row1.Children.Add(new System.Windows.Controls.TextBlock { Text = "  within ", VerticalAlignment = VerticalAlignment.Center }); row1.Children.Add(horizon);
         row1.Children.Add(new System.Windows.Controls.TextBlock { Text = " months", VerticalAlignment = VerticalAlignment.Center });
-        panel.Children.Add(new System.Windows.Controls.TextBlock { Text = "A company", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
-        panel.Children.Add(row1);
-        panel.Children.Add(problem);
+        left.Children.Add(new System.Windows.Controls.TextBlock { Text = "A company", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
+        left.Children.Add(row1);
+        left.Children.Add(problem);
 
-        panel.Children.Add(new System.Windows.Controls.TextBlock { Text = "What if (% change of the company as chosen)", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 12, 0, 6) });
-        var sliders = new Dictionary<string, System.Windows.Controls.Slider>();
-        foreach (var (code, name) in CompanyDevice.KeyFigures)
-        {
-            var row = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
-            var value = new System.Windows.Controls.TextBlock { Width = 50, Text = "0 %" };
-            var slider = new System.Windows.Controls.Slider { Minimum = -50, Maximum = 100, Width = 240, TickFrequency = 5, IsSnapToTickEnabled = true, ToolTip = name };
-            slider.ValueChanged += (_, e) => value.Text = $"{e.NewValue:+0;-0;0} %";
-            row.Children.Add(new System.Windows.Controls.TextBlock { Text = name, Width = 250 }); row.Children.Add(slider); row.Children.Add(value);
-            panel.Children.Add(row); sliders[code] = slider;
-        }
-        var apply = new System.Windows.Controls.Button { Content = "Apply", Width = 80, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 0) };
-        apply.Click += (_, _) => _company?.WhatIf(sliders.ToDictionary(k => k.Key, k => k.Value.Value / 100.0));
-        panel.Children.Add(apply);
+        var run = new System.Windows.Controls.Button { Content = "Run again with these values", FontWeight = FontWeights.Bold, Padding = new Thickness(12, 4, 12, 4) };
+        run.Click += (_, _) => _company?.Apply();
+        var allBack = new System.Windows.Controls.Button { Content = "All back to the company", Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(8, 0, 0, 0) };
+        allBack.Click += (_, _) => { foreach (var (element, slider) in sliderOf) slider.Value = element.Selected; };
+        var bar = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 6) };
+        bar.Children.Add(new System.Windows.Controls.TextBlock { Text = "What if: ", FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
+        bar.Children.Add(run); bar.Children.Add(allBack); bar.Children.Add(countText);
+        left.Children.Add(bar);
 
+        var below = new System.Windows.Controls.StackPanel { Margin = new Thickness(14, 0, 14, 14) };
+        below.Children.Add(elements);
         var reports = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
         _reportBefore = new System.Windows.Controls.StackPanel { Width = 330, Margin = new Thickness(0, 0, 12, 0) };
         _reportNow = new System.Windows.Controls.StackPanel { Width = 330 };
         reports.Children.Add(_reportBefore); reports.Children.Add(_reportNow);
-        panel.Children.Add(reports);
-        panel.Children.Add(new System.Windows.Controls.TextBlock { Text = "Demonstration model trained on Polish companies (CC BY 4.0), not for real companies.", Foreground = System.Windows.Media.Brushes.Gray, Margin = new Thickness(0, 10, 0, 0) });
+        below.Children.Add(new System.Windows.Controls.TextBlock { Text = "The new report appears below, beside the one before.", Foreground = System.Windows.Media.Brushes.Gray, Margin = new Thickness(0, 10, 0, 0) });
+        below.Children.Add(reports);
+        below.Children.Add(new System.Windows.Controls.TextBlock { Text = "Demonstration model trained on Polish companies (CC BY 4.0), not for real companies.", Foreground = System.Windows.Media.Brushes.Gray, Margin = new Thickness(0, 10, 0, 0) });
+        var main = new System.Windows.Controls.DockPanel();
+        System.Windows.Controls.DockPanel.SetDock(left, System.Windows.Controls.Dock.Top);
+        main.Children.Add(left);
+        main.Children.Add(new System.Windows.Controls.ScrollViewer { Content = below, VerticalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Auto });
+
+        // THE RIGHT-HAND PANEL: what the App is, the data the model was trained on, and the warning
+        System.Windows.Controls.TextBlock Head(string t) => new() { Text = t, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 4) };
+        System.Windows.Controls.TextBlock Para(string t) => new() { Text = t, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) };
+        var about = new System.Windows.Controls.StackPanel { Margin = new Thickness(14) };
+        about.Children.Add(Head("About Company Performance Prediction"));
+        about.Children.Add(Para("Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its climate, cyber and secondary risks), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most."));
+        about.Children.Add(Head("The data the model was trained on"));
+        about.Children.Add(Para("The financial model was trained on the Polish Companies Bankruptcy dataset (UCI Machine Learning Repository, the 5year file; Tomczak, 2016; licence CC BY 4.0): 5,910 companies, 410 of which went bankrupt, described by ten financial ratios. It is a regularised logistic regression. On 1,773 companies held out from the training its AUC was 0.76 (0.74 for the reference model). It is calibrated to that sample, where bankruptcies are over-represented, and not to any population of companies."));
+        about.Children.Add(Head("Warning"));
+        about.Children.Add(new System.Windows.Controls.Border
+        {
+            BorderBrush = System.Windows.Media.Brushes.Firebrick, BorderThickness = new Thickness(2), Padding = new Thickness(8),
+            Child = new System.Windows.Controls.TextBlock
+            {
+                Text = "This is a demonstration implementation of Company Performance Prediction. No financial or investment decision should be made using this CPP implementation. The model was trained on companies of Poland and is not for real companies.",
+                TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.Bold
+            }
+        });
+        var root = new System.Windows.Controls.Grid();
+        root.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        root.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(340) });
+        System.Windows.Controls.Grid.SetColumn(main, 0);
+        var aboutScroll = new System.Windows.Controls.ScrollViewer { Content = about, VerticalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Auto };
+        System.Windows.Controls.Grid.SetColumn(aboutScroll, 1);
+        root.Children.Add(main); root.Children.Add(aboutScroll);
 
         _companyWindow = new Window
         {
-            Title = "Company Performance Prediction", Owner = this, Width = 760, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Content = new System.Windows.Controls.ScrollViewer { Content = panel, VerticalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Auto, MaxHeight = 900 }
+            Title = "Company Performance Prediction", Owner = this, Width = 1180, Height = Math.Min(900, SystemParameters.WorkArea.Height - 60), WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = root
         };
         _companyWindow.Closed += (_, _) => _companyWindow = null;
         _companyWindow.Show();

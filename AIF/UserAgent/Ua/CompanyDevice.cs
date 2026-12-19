@@ -217,6 +217,8 @@ public sealed class CompanyElement(string part, int index, string code, string n
     public double Value { get; set; } = selected;
     public DateTime Date { get; init; }              // Year: the day and month the activity started on, kept
     public string? Words { get; init; }              // Text: shown, not moved
+    // A slider is as long as its positions need: a yes/no two, a share a hundred, an amount several hundred (about 0.6 px a position, at least 48 and at most 240).
+    public int SliderPixels => (int)Math.Clamp(24 + (Max - Min) / Math.Max(Step, 1e-9) * 0.6, 48, 240);
 
     public string Show(double v) => Kind switch
     {
