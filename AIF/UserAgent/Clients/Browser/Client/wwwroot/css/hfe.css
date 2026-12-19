@@ -36,3 +36,15 @@ body.lady-in-pane .acc .avatarcard { display:none; }
 /* the steps are numbered by the page as shown: the avatar's box is not there in Thalia, and the numbers do not skip */
 .acc .main { counter-reset:step; }
 .acc .own.step h2::before { counter-increment:step; content:counter(step) ". "; }
+/* COMPANY PERFORMANCE PREDICTION on the page of Register for access (2026-12-19) */
+.acc .company button, .acc .reports button, .acc .languages button { font:600 14px "Segoe UI", system-ui, sans-serif; padding:4px 10px; border-radius:7px; border:2px solid #0033b3; background:#0033b3; color:#fff; cursor:pointer; }
+.acc .company button:disabled, .acc .reports button:disabled { opacity:.5; cursor:default; }
+.acc .report { background:#fff; border:2px solid #000; border-radius:0; color:#000; }
+.acc .report ul, .acc .note { color:#333; }
+.acc .company .types { grid-template-columns:repeat(2,1fr); }
+.acc .company .cppmain { min-width:0; }
+.acc .elements .el { grid-template-columns:minmax(8rem,12rem) 150px 5rem auto; }
+.acc .cppabout { font-size:13px; line-height:1.4; }
+.acc .cppabout h4 { margin:10px 0 4px; font-size:14px; }
+.acc .cppabout p { margin:0 0 8px; }
+.acc .cppabout .cppwarn { border:2px solid #b00020; padding:6px 8px; font-weight:bold; }

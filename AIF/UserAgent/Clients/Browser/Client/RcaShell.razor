@@ -33,7 +33,7 @@ else if (directApp == "EAE")
 {
   <Mpai.RcaWeb.Eae.EaeShell />   @* Enhanced Audioconference Experience has a page of its own (Eae\EaeShell.razor) *@
 }
-else if (directApp is "ACR" or "MAC" or "MTS" or "MCA")
+else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP")
 {
 @* REGISTER FOR ACCESS and QUALIFY FOR ACCESS, ARRANGED AS THE HEALTH FRONT END IS (2026-12-19, the user): the title and what it is on top, the steps as numbered boxes on the left, "How to use it" on the right.
    The same engine as every App of this shell (Start, Stop, the words typed, Voice and Text); only the page is laid out so. *@
@@ -102,6 +102,14 @@ else if (directApp is "ACR" or "MAC" or "MTS" or "MCA")
     </div>
     }
     @* SAY IT IN A LANGUAGE (2026-12-19, the user): the same page; the languages are chosen here and the sentence is said or typed here *@
+    @if (directApp == "CPP")
+    {
+      <div class="own step">
+        <h2>Choose a company</h2>
+        <p class="note">Press a ready-made company, or give a JSON file of your own, and choose the horizon: 12, 24 or 36 months. The report appears below; move the sliders to ask what if.</p>
+        @CppBody
+      </div>
+    }
     @if (directApp is "MTS" or "MCA")
     {
       @if (directApp == "MTS")
@@ -127,6 +135,7 @@ else if (directApp is "ACR" or "MAC" or "MTS" or "MCA")
     <h2>How to use it</h2>
     @if (accessManual.Count == 0) { <p>Not written yet.</p> }
     else { <ol>@foreach (var line in accessManual) { <li>@Bold(line)</li> }</ol> }
+    @if (directApp == "CPP") { @CppAbout }
     <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
   </aside>
   </div>
@@ -278,90 +287,6 @@ else
     </div>
   }
 
-  @if (choosingCompany)
-  {
-    <div class="company">
-     <div class="cppmain">
-      <div class="languages types">
-        @foreach (var c in companies) { <button @onclick="() => PickCompany(c.Name, c.File)">@c.Name</button> }
-      </div>
-      <p class="note">Choose a company type, then use the sliders to change its values and press Run again.</p>
-      <div class="languages">
-        <label>Or a file of your own: <InputFile OnChange="CompanyFileChosen" accept=".json,application/json" /></label>
-        <label>Within <select @onchange="HorizonChosen"><option value="12" selected>12</option><option value="24">24</option><option value="36">36</option></select> months</label>
-      </div>
-      @if (companyProblem is not null) { <span class="problem">@companyProblem</span> }
-      @if (company?.Company is not null)
-      {
-        <div class="elements">
-          @{ var moved = company.Elements.Count(x => x.Kind != Mpai.Ua.ElementKind.Text && Math.Abs(x.Value - x.Selected) >= 1e-9); }
-          <div class="elhead"><b>What if, for @company.Name:</b> each slider starts at the value of the company.
-            <button class="run" @onclick="ApplyWhatIf">Run again with these values</button>
-            <button @onclick="BackToCompany">All back to the company</button>
-            <span class="note">@(moved == 0 ? "Nothing moved yet." : moved == 1 ? "1 element moved." : $"{moved} elements moved.") The new report appears below, beside the one before.</span></div>
-          @foreach (var (part, title) in new[] { ("FinancialDescriptors", "Financial Descriptors"), ("GovernanceDescriptors", "Governance Descriptors") })
-          {
-            <h4>@title</h4>
-            @foreach (var el in company.Elements.Where(x => x.Part == part))
-            {
-              <div class="el">
-                <span class="elname">@el.Name</span>
-                @if (el.Kind == Mpai.Ua.ElementKind.Text)
-                {
-                  <span class="elval">@el.Words</span>
-                }
-                else
-                {
-                  <input type="range" min="@Num(el.Min)" max="@Num(el.Max)" step="@Num(el.Step)" value="@Num(el.Value)" style="width:@(SliderWidth(el))px" @oninput="e => Moved(el, e)" />
-                  <span class="elval">@el.Show(el.Value)</span>
-                  <button class="elback" disabled="@(Math.Abs(el.Value - el.Selected) < 1e-9)" title="Put the slider back to the value of the company" @onclick="() => el.Value = el.Selected">@el.Show(el.Selected)</button>
-                }
-              </div>
-            }
-          }
-        </div>
-      }
-     </div>
-     <aside class="cppabout">
-      <h4>About Company Performance Prediction</h4>
-      <p>Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its climate, cyber and secondary risks), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most.</p>
-      <h4>The data the model was trained on</h4>
-      <p>The financial model was trained on the Polish Companies Bankruptcy dataset (UCI Machine Learning Repository, the 5year file; Tomczak, 2016; licence CC BY 4.0): 5,910 companies, 410 of which went bankrupt, described by ten financial ratios. It is a regularised logistic regression. On 1,773 companies held out from the training its AUC was 0.76 (0.74 for the reference model). It is calibrated to that sample, where bankruptcies are over-represented, and not to any population of companies.</p>
-      <h4>Warning</h4>
-      <p class="cppwarn">This is a demonstration implementation of Company Performance Prediction. No financial or investment decision should be made using this CPP implementation. The model was trained on companies of Poland and is not for real companies.</p>
-     </aside>
-    </div>
-  }
-
-  @if (report is not null || previousReport is not null)
-  {
-    <div class="reports">
-      @foreach (var (r, name) in new[] { (previousReport, previousName), (report, reportName) })
-      {
-        @if (r is not null)
-        {
-          <div class="report">
-            <h3>@name</h3>
-            <div class="gauge"><span>Default within the horizon</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@(r.Default ?? 0)"></meter><b>@Pct(r.Default)</b></div>
-            <ul>@foreach (var (what, weight) in r.DefaultWeights.Take(5)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
-            <div class="gauge"><span>Organisation adds</span><b>@Pct(r.Organisation)</b></div>
-            <ul>@foreach (var (what, weight) in r.OrganisationWeights.Take(3)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
-            @foreach (var (risk, p, weights) in r.Discontinuity.Take(1))
-            {
-              <div class="gauge"><span>Discontinuity</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@(p ?? 0)"></meter><b>@Pct(p)</b></div>
-              <ul>@foreach (var (what, weight) in weights.Take(4)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
-            }
-            @if (r.Secondary is not null)
-            {
-              <div class="gauge"><span>With secondary risks</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@r.Secondary"></meter><b>@Pct(r.Secondary)</b></div>
-            }
-          </div>
-        }
-      }
-    </div>
-    <p class="note">Demonstration model trained on Polish companies (CC BY 4.0), not for real companies.</p>
-  }
-
   @if (choosingSections)
   {
     <div class="languages sections">
@@ -425,4 +350,97 @@ else
 
   <footer>@StatusLine</footer>
 </div>
+}
+
+
+@code {
+    // COMPANY PERFORMANCE PREDICTION, laid out as the page of Register for access (2026-12-19): the company and its report here, About on the right
+    private RenderFragment CppBody => @<text>
+  @if (choosingCompany)
+  {
+    <div class="company">
+     <div class="cppmain">
+      <div class="languages types">
+        @foreach (var c in companies) { <button @onclick="() => PickCompany(c.Name, c.File)">@c.Name</button> }
+      </div>
+      <p class="note">Choose a company type, then use the sliders to change its values and press Run again.</p>
+      <div class="languages">
+        <label>Or a file of your own: <InputFile OnChange="CompanyFileChosen" accept=".json,application/json" /></label>
+        <label>Within <select @onchange="HorizonChosen"><option value="12" selected>12</option><option value="24">24</option><option value="36">36</option></select> months</label>
+      </div>
+      @if (companyProblem is not null) { <span class="problem">@companyProblem</span> }
+      @if (company?.Company is not null)
+      {
+        <div class="elements">
+          @{ var moved = company.Elements.Count(x => x.Kind != Mpai.Ua.ElementKind.Text && Math.Abs(x.Value - x.Selected) >= 1e-9); }
+          <div class="elhead"><b>What if, for @company.Name:</b> each slider starts at the value of the company.
+            <button class="run" @onclick="ApplyWhatIf">Run again with these values</button>
+            <button @onclick="BackToCompany">All back to the company</button>
+            <span class="note">@(moved == 0 ? "Nothing moved yet." : moved == 1 ? "1 element moved." : $"{moved} elements moved.") The new report appears below, beside the one before.</span></div>
+          @foreach (var (part, title) in new[] { ("FinancialDescriptors", "Financial Descriptors"), ("GovernanceDescriptors", "Governance Descriptors") })
+          {
+            <h4>@title</h4>
+            @foreach (var el in company.Elements.Where(x => x.Part == part))
+            {
+              <div class="el">
+                <span class="elname">@el.Name</span>
+                @if (el.Kind == Mpai.Ua.ElementKind.Text)
+                {
+                  <span class="elval">@el.Words</span>
+                }
+                else
+                {
+                  <input type="range" min="@Num(el.Min)" max="@Num(el.Max)" step="@Num(el.Step)" value="@Num(el.Value)" style="width:@(SliderWidth(el))px" @oninput="e => Moved(el, e)" />
+                  <span class="elval">@el.Show(el.Value)</span>
+                  <button class="elback" disabled="@(Math.Abs(el.Value - el.Selected) < 1e-9)" title="Put the slider back to the value of the company" @onclick="() => el.Value = el.Selected">@el.Show(el.Selected)</button>
+                }
+              </div>
+            }
+          }
+        </div>
+      }
+     </div>
+    </div>
+  }
+
+  @if (report is not null || previousReport is not null)
+  {
+    <div class="reports">
+      @foreach (var (r, name) in new[] { (previousReport, previousName), (report, reportName) })
+      {
+        @if (r is not null)
+        {
+          <div class="report">
+            <h3>@name</h3>
+            <div class="gauge"><span>Default within the horizon</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@(r.Default ?? 0)"></meter><b>@Pct(r.Default)</b></div>
+            <ul>@foreach (var (what, weight) in r.DefaultWeights.Take(5)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
+            <div class="gauge"><span>Organisation adds</span><b>@Pct(r.Organisation)</b></div>
+            <ul>@foreach (var (what, weight) in r.OrganisationWeights.Take(3)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
+            @foreach (var (risk, p, weights) in r.Discontinuity.Take(1))
+            {
+              <div class="gauge"><span>Discontinuity</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@(p ?? 0)"></meter><b>@Pct(p)</b></div>
+              <ul>@foreach (var (what, weight) in weights.Take(4)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
+            }
+            @if (r.Secondary is not null)
+            {
+              <div class="gauge"><span>With secondary risks</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@r.Secondary"></meter><b>@Pct(r.Secondary)</b></div>
+            }
+          </div>
+        }
+      }
+    </div>
+    <p class="note">Demonstration model trained on Polish companies (CC BY 4.0), not for real companies.</p>
+  }
+
+    </text>;
+    private RenderFragment CppAbout => @<text>
+     <aside class="cppabout">
+      <h4>About Company Performance Prediction</h4>
+      <p>Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its climate, cyber and secondary risks), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most.</p>
+      <h4>The data the model was trained on</h4>
+      <p>The financial model was trained on the Polish Companies Bankruptcy dataset (UCI Machine Learning Repository, the 5year file; Tomczak, 2016; licence CC BY 4.0): 5,910 companies, 410 of which went bankrupt, described by ten financial ratios. It is a regularised logistic regression. On 1,773 companies held out from the training its AUC was 0.76 (0.74 for the reference model). It is calibrated to that sample, where bankruptcies are over-represented, and not to any population of companies.</p>
+      <h4>Warning</h4>
+      <p class="cppwarn">This is a demonstration implementation of Company Performance Prediction. No financial or investment decision should be made using this CPP implementation. The model was trained on companies of Poland and is not for real companies.</p>
+     </aside>
+    </text>;
 }
