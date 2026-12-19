@@ -48,3 +48,4 @@ body.lady-in-pane .acc .avatarcard { display:none; }
 .acc .cppabout h4 { margin:10px 0 4px; font-size:14px; }
 .acc .cppabout p { margin:0 0 8px; }
 .acc .cppabout .cppwarn { border:2px solid #b00020; padding:6px 8px; font-weight:bold; }
+.acc .cppwarn { border:2px solid #b00020; padding:6px 8px; font-weight:bold; margin:10px 0 0; }
