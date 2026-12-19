@@ -1,7 +1,7 @@
 {
     "Name": "Television Media Analysis",
-    "Description": "Analyse a television programme: who speaks when, what is said and what is shown.",
-    "WhatItDoes": "Television Media Analysis watches and listens to a television programme you give it and describes it: its scenes, who speaks when, what is said and which faces are shown. You get the Multimodal Event Descriptors in a file in your Downloads folder. People are named only if they are in the gallery of registered people; otherwise the App says who speaks when, not who they are.",
+    "Description": "Television Media Analysis watches and listens to a **television programme** and describes it: its **scenes**, **who speaks when**, **what is said** and **which faces are shown**. You choose a programme kept on the server, or give your own video, and say how many seconds of it to analyse. The App works with small, general models, so **do not expect too much**: it analyses a short part of the programme, it takes several times as long as that part, and it can be wrong. People are **named** only if they have registered with **Register for access**; otherwise the App says who speaks when, not who they are.",
+    "WhatItDoes": "Television Media Analysis watches and listens to a **television programme** and describes it: its **scenes**, **who speaks when**, **what is said** and **which faces are shown**. You choose a programme kept on the server, or give your own video, and say how many seconds of it to analyse. The App works with small, general models, so **do not expect too much**: it analyses a short part of the programme, it takes several times as long as that part, and it can be wrong. People are **named** only if they have registered with **Register for access**; otherwise the App says who speaks when, not who they are.",
     "Manual": [
         "Press Run: Thalia starts the App's Controller, then a dialog opens in front of Thalia.",
         "Choose the video of the programme (mp4, mkv, avi, mov or webm).",
@@ -14,20 +14,38 @@
         "Cancel a dialog, or press Stop in Thalia, to end the App."
     ],
     "WebManual": [
-        "Choose a programme from the list: these are programmes kept on the server. Or give your own video (mp4, mkv, avi, mov or webm, at most 150 MB): it is kept on the server for you alone, until you give another one or press Remove my video.",
-        "Type how many seconds of it to analyse, from its start (5 to 120). Optionally, type what the programme is about and who is in it.",
-        "Press Analyse the programme. The server splits the part you asked for into its pictures and sound, and the Module analyses them. This takes several times as long as the part analysed. The pictures and the sound stay on the server.",
-        "The page shows how many scenes have been found so far. The analysis is finished when nothing new has come for 150 seconds. Press Stop to end it earlier.",
-        "The page then says how many scenes were found and who said what. You can take the Event Descriptors as a file (event-descriptors.json)."
+        "**Choose** a programme from the list: these are programmes kept on the server. Or **give your own** video (mp4, mkv, avi, mov or webm, at most 150 MB): it is kept on the server for you alone, until you give another one or press Remove my video.",
+        "**Type** how many seconds of it to analyse, from its start (5 to 120). Optionally, type **what the programme is about** and who is in it: it helps the recognition of the words.",
+        "Press **Analyse the programme**. The server splits the part you asked for into its pictures and sound, and the Module analyses them. This takes **several times as long** as the part analysed. The pictures and the sound stay on the server.",
+        "The page shows how many scenes have been found so far. The analysis is finished when nothing new has come for 150 seconds. Press **Stop** to end it earlier.",
+        "The page then says how many scenes were found and who said what. You can take the **Event Descriptors** as a file (event-descriptors.json).",
+        "**The models**: the Module chains small, general models: **Whisper** for the words, a model for the **speakers**, one to find the **faces** and one to recognise them, and a general detector of **objects**. They are demonstration models: **do not expect too much** from them, and do not rely on the result.",
+        "**What it does**: it cuts the programme into **scenes**, says **who speaks when**, writes **what is said**, and says which **faces** and objects are shown, with their positions in the picture.",
+        "**What not to expect**: it analyses only the **first 120 seconds** at most, from pictures reduced to 5 a second and a mono sound, so fine details are lost. Words can be wrong with music, noise, overlapping voices or accents; faces can be missed when small, turned or hidden; it works on speech in English.",
+        "**People**: a person is **named** only if they are registered in the gallery of the server, which is done with **Register for access**. If nobody is registered, or the person is not, the App says who speaks when, not who they are."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-OSD V1.5",
     "UseCase": "TMA",
     "Module": "1OSD-TMA-V1.5-I01",
-    "Keywords": ["television", "programme", "speakers", "faces", "transcript", "events"],
-    "Categories": ["Television"],
-    "Languages": ["en"],
-    "Asks": ["a video of the programme", "optionally, a text that says what the programme is about"],
+    "Keywords": [
+        "television",
+        "programme",
+        "speakers",
+        "faces",
+        "transcript",
+        "events"
+    ],
+    "Categories": [
+        "Television"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "a video of the programme",
+        "optionally, a text that says what the programme is about"
+    ],
     "Keeps": "Nothing: the Multimodal Event Descriptors are written where the user says."
 }
