@@ -62,3 +62,7 @@ body.lady-in-pane .acc .avatarcard { display:none; }
 .acc .paper:empty { display:none; }
 .acc .paper img { max-width:100%; height:auto; display:block; }
 .acc .paper img.point { cursor:crosshair; }
+/* SPEECH Apps on the page of Register for access (2026-12-19) */
+.acc table.sections { border-collapse: collapse; margin: 6px 0; }
+.acc table.sections th, .acc table.sections td { padding: 2px 4px; text-align: left; }
+.acc label { margin-right: 1rem; }

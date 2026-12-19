@@ -37,7 +37,7 @@ else if (directApp == "EAE")
 {
   <Mpai.RcaWeb.Eae.EaeShell />   @* Enhanced Audioconference Experience has a page of its own (Eae\EaeShell.razor) *@
 }
-else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA")
+else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA" or "AES" or "SME" or "SRS")
 {
 @* REGISTER FOR ACCESS and QUALIFY FOR ACCESS, ARRANGED AS THE HEALTH FRONT END IS (2026-12-19, the user): the title and what it is on top, the steps as numbered boxes on the left, "How to use it" on the right.
    The same engine as every App of this shell (Start, Stop, the words typed, Voice and Text); only the page is laid out so. *@
@@ -121,6 +121,69 @@ else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA
       <div class="own step">
         <h2>Ask your question</h2>
         <p class="note">Speak your question in English, or type it in the box and press Enter. Ask short questions about what the picture shows: the model is small, so do not expect too much. The avatar answers aloud.</p>
+        <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
+        <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
+      </div>
+    }
+    @* ADD EMOTION TO SPEECH, SPEAK MODEL WITH EMOTION, SPEECH RESTORATION SYSTEM (2026-12-19, the user): the same page; the speech, the sections and the emotion are chosen here *@
+    @if (directApp is "AES" or "SME" or "SRS")
+    {
+      <div class="own step">
+        <h2>@(directApp == "AES" ? "Your sentence" : directApp == "SME" ? "Your sentence and the model" : "The recording and the network")</h2>
+        <p class="note">@(directApp == "AES" ? "Say a sentence in a flat voice, or choose one of the sample files, or a WAV file of your own."
+          : directApp == "SME" ? "Say a sentence in a flat voice, or choose a reading or a WAV file. Then give the model the same way: say it, or choose an example or a WAV file."
+          : "Choose a damaged recording, a ready-made one or a WAV file of the same speaker. Then choose the network that restores it.")</p>
+        @PictureChooser
+        @if (choosingSpeechFile && testData is null) { <div class="picks"><label class="act">A WAV file...<InputFile OnChange="SpeechFileChosen" accept=".wav,audio/wav,audio/x-wav" /></label></div> }
+        @if (speechExamples.Count > 0)
+        {
+          <div class="picks">
+            @foreach (var e in speechExamples.ToList()) { <button class="act" @onclick="() => PickExample(e.Pick)">@e.Label</button> }
+          </div>
+        }
+      </div>
+      @if (directApp == "SRS")
+      {
+        <div class="own step">
+          <h2>The damaged sections</h2>
+          <p class="note">For a ready-made recording the table is already filled in. For your own file, write where each section starts and ends, in seconds, and the words said there.</p>
+          @if (choosingSections)
+          {
+            <table class="sections">
+              <tr><th>From (s)</th><th>To (s)</th><th>Words said there</th><th></th></tr>
+              @foreach (var r in sectionRows.ToList())
+              {
+                <tr>
+                  <td><input type="number" step="0.01" min="0" style="width:5em" @bind="r.From" /></td>
+                  <td><input type="number" step="0.01" min="0" style="width:5em" @bind="r.To" /></td>
+                  <td><input type="text" style="width:12em" @bind="r.Words" /></td>
+                  <td><button class="act" @onclick="() => RemoveSection(r)">Remove</button></td>
+                </tr>
+              }
+            </table>
+            <div class="picks"><button class="act" @onclick="AddSection">Add a section</button><button class="act go" @onclick="SectionsChosen">OK</button></div>
+            @if (sectionProblem is not null) { <span class="problem">@sectionProblem</span> }
+          }
+        </div>
+      }
+      else
+      {
+        <div class="own step">
+          <h2>The emotion</h2>
+          <p class="note">Choose an emotion from the list, set how strong it is with the slider, and press OK.</p>
+          <label>Emotion <select disabled="@(!choosingEmotion)" @bind="emotionPick">@foreach (var e in emotionsOffered) { <option value="@e.Category">@e.Name</option> }</select></label>
+          <label>How strong <input type="range" min="0" max="100" step="5" disabled="@(!choosingEmotion)" @bind="emotionDegree" @bind:event="oninput" /> @emotionDegree %</label>
+          <div class="picks"><button class="act go" disabled="@(!choosingEmotion)" @onclick="EmotionChosen">OK</button></div>
+        </div>
+      }
+      <div class="own step">
+        <h2>Hear it</h2>
+        <p class="note">Your sentence is played back with the result. Press Play again to hear it once more.</p>
+        <div class="picks"><button class="act" disabled="@(lastSpeechWav is null)" @onclick="PlayAgain">Play again</button></div>
+      </div>
+      <div class="own step">
+        <h2>Text</h2>
+        <p class="note">If you chose Text, type here what the avatar asks for and press Enter.</p>
         <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
         <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
       </div>

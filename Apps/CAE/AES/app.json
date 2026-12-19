@@ -1,29 +1,41 @@
 {
     "Name": "Add Emotion to Speech",
-    "Demo": "A demo implementation of the CAE-AES use case \u201cAdd your preferred emotion to an utterance\u201d.",
+    "Demo": "A demo implementation of the CAE-AES use case “Add your preferred emotion to an utterance”.",
     "Interaction": "Choose your preferred interaction - voice or text - under the face of the lady.",
     "Start": "Choose Voice or Text in the right pane, then press Start.",
-    "Description": "Give emotionless speech an emotion you name, at the degree you say.",
-    "WhatItDoes": "Add Emotion to Speech takes a sentence spoken in a flat voice and gives it the emotion you choose, as strong as you want it. You hear your sentence again, spoken with that emotion, and you can try other emotions and other sentences as many times as you like.",
+    "Description": "**Add Emotion to Speech** takes a **sentence** spoken in a flat voice and gives it the **emotion** you choose, as **strong** as you want. You hear your sentence again, spoken with that emotion, and you can try **other emotions** and other sentences as many times as you like. The App works in **English**, and the emotion is made by a **table of rules**, not by a neural network: **do not expect too much**, the result is a demonstration of the idea and may sound less natural than a real speaker.",
+    "WhatItDoes": "**Add Emotion to Speech** takes a **sentence** spoken in a flat voice and gives it the **emotion** you choose, as **strong** as you want. You hear your sentence again, spoken with that emotion, and you can try **other emotions** and other sentences as many times as you like. The App works in **English**, and the emotion is made by a **table of rules**, not by a neural network: **do not expect too much**, the result is a demonstration of the idea and may sound less natural than a real speaker.",
     "Manual": [
-        "Press Run: Thalia shows the App on its stage. On this machine its Module starts first, which can take a minute or two.",
-        "Choose Voice or Text in the right pane, then press Start. The microphone opens only when you choose Voice.",
-        "The avatar asks for a sentence, and the list of sample files appears.",
-        "Say a sentence in a flat voice, without emotion, or choose one of the sample files instead.",
-        "Choose an emotion from the list (Anger, Calmness, Disgust, Fear, Happiness, Hurt, Pride or shame, Retrospection, Sadness), set how strong it is with the slider, and press OK.",
-        "Your sentence is played back with the emotion; press Play again to hear it once more.",
-        "The avatar then asks whether you want to try another sentence: yes, and you go round again to try another emotion; no, and the App ends.",
-        "The App works in English. The emotion is produced by a table of rules that takes the place of a neural network.",
-        "Press Stop on Thalia's stage to end the App. Nothing is kept."
+        "Press **Run** and wait until the App shows its Start button (starting may take a minute or two).",
+        "Press **Start**. The microphone opens only when you choose **Voice** (Thalia gives the App the microphone chosen in **Devices**).",
+        "The avatar **asks for a sentence** and the list of sample files appears.",
+        "**Say** a sentence in a flat voice, without emotion, or **choose** one of the sample files instead.",
+        "**Choose an emotion** from the list (Anger, Calmness, Disgust, Fear, Happiness, Hurt, Pride or shame, Retrospection, Sadness), set **how strong** it is with the slider, and press **OK**.",
+        "Your sentence is **played back** with the emotion; press **Play again** to hear it once more.",
+        "The avatar asks whether you want to **try another sentence**: yes, and you go round again to try another emotion; no, and the App ends.",
+        "**The method**: the emotion is produced by a **table of rules** that takes the place of a neural network. It changes how the voice is spoken, not what is said.",
+        "**What to expect**: a flat sentence in **English**, a few seconds long, spoken clearly. The same sentence with different emotions lets you hear the difference; a strong degree gives a stronger, less natural result.",
+        "**What not to expect**: the result is **not a real actor**: it may sound artificial, and some emotions will be more convincing than others. A noisy recording or a sentence that already has an emotion gives a poor result.",
+        "Press **Stop** to end the App. **Nothing is kept**."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-CAE V2.5",
     "UseCase": "USC",
     "Module": "1CAE-AES-V2.5-I01",
-    "Keywords": ["speech", "emotion"],
-    "Categories": ["Audio"],
-    "Languages": ["en"],
-    "Asks": ["the emotionless speech", "an emotion and its degree and a language"],
+    "Keywords": [
+        "speech",
+        "emotion"
+    ],
+    "Categories": [
+        "Audio"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "the emotionless speech",
+        "an emotion and its degree and a language"
+    ],
     "Keeps": "Nothing: the speech with emotion is written where the user says."
 }

@@ -1,26 +1,42 @@
 {
     "Name": "Speech Restoration System",
-    "Description": "Repair a recording of speech where words are lost under noise: the lost words are said again in the voice of the speaker. The voice is a network trained on 1, 5, 15, 30 or 60 minutes of ONE speaker, the LJ Speech reader: compare them.",
-    "WhatItDoes": "Speech Restoration System repairs a recording of speech in which some words are covered by noise: it says the lost words again in the voice of the speaker and puts them back in their place. The voice is a neural network trained on 1, 5, 15, 30 or 60 minutes of one speaker, the reader of the LJ Speech audiobook, so you can compare how close each network comes to her voice. It restores her speech, not anyone else's.",
+    "Description": "**Speech Restoration System** repairs a **recording of speech** in which some words are **covered by noise**: it says the **lost words again** in the voice of the speaker and puts them back in their place. The voice is a **neural network** trained on 1, 5, 15, 30 or 60 minutes of **one speaker**, the reader of the LJ Speech audiobook, so you can **compare** how close each network comes to her voice. It restores **her** speech, not anyone else's, and it is a **demonstration**: **do not expect too much**, the restored words may sound different from hers.",
+    "WhatItDoes": "**Speech Restoration System** repairs a **recording of speech** in which some words are **covered by noise**: it says the **lost words again** in the voice of the speaker and puts them back in their place. The voice is a **neural network** trained on 1, 5, 15, 30 or 60 minutes of **one speaker**, the reader of the LJ Speech audiobook, so you can **compare** how close each network comes to her voice. It restores **her** speech, not anyone else's, and it is a **demonstration**: **do not expect too much**, the restored words may sound different from hers.",
     "Manual": [
-        "Press Run: Thalia shows the App on its stage. On this machine its Module starts first, which can take a minute or two.",
-        "Press Start: the avatar says what the App does.",
-        "Choose a damaged recording: press one of the six ready-made ones (LJ016-0277, LJ031-0059, LJ043-0017, LJ015-0154, LJ032-0216, LJ010-0313), or choose a WAV file of the same speaker.",
-        "A table of the damaged sections opens: for a ready-made recording it is already filled in; for your own file, write where each section starts and ends, in seconds, and the words said there.",
-        "Add a section or Remove one as needed; the sections go in order of time, each ends after it starts and has its words; press OK.",
-        "Choose the network: LJ-01min, LJ-05min, LJ-15min, LJ-30min, LJ-60min, or LJ-00min (the voice generator before it heard the reader).",
-        "The restored recording is played; press Play again to hear it once more.",
-        "The avatar then asks whether you want to go round once more: yes, and you choose the same recording and another network to compare; no, and the App ends.",
-        "Press Stop on Thalia's stage to end the App. Nothing is kept."
+        "Press **Run** and wait until the App shows its Start button (starting may take a minute or two).",
+        "Press **Start**: the avatar says what the App does.",
+        "**Choose a damaged recording**: press one of the six **ready-made** ones (LJ016-0277, LJ031-0059, LJ043-0017, LJ015-0154, LJ032-0216, LJ010-0313), or choose a **WAV file** of the same speaker.",
+        "A **table of the damaged sections** opens: for a ready-made recording it is already filled in; for your own file, write where each section **starts and ends**, in seconds, and the **words said there**.",
+        "**Add a section** or **Remove** one as needed; the sections go in order of time, each ends after it starts and has its words; press **OK**.",
+        "**Choose the network**: LJ-01min, LJ-05min, LJ-15min, LJ-30min, LJ-60min, or LJ-00min (the voice generator before it heard the reader).",
+        "The **restored recording** is played; press **Play again** to hear it once more.",
+        "The avatar asks whether you want to **go round once more**: yes, and you choose the same recording and **another network** to compare; no, and the App ends.",
+        "**The models**: each network is a neural voice generator **trained on minutes of one speaker**, from 1 to 60. The more minutes it heard, the closer its voice is expected to be to hers; LJ-00min has not heard her at all.",
+        "**What to expect**: **English** speech of the **same speaker** (the LJ Speech reader), and a table that gives the **words said** in each damaged section. The sections have to be right: if the words are wrong, the restored words are wrong.",
+        "**What not to expect**: it does **not recognise** the lost words: **you give them**. It does not restore **another speaker**, and a network trained on little speech sounds less like her. The restored words may sound different from the rest of the recording.",
+        "Press **Stop** to end the App. **Nothing is kept**."
     ],
     "Icon": "icon.svg",
     "Version": "1.1",
     "Standard": "MPAI-CAE V2.5",
     "UseCase": "USC",
     "Module": "1CAE-SRS-V2.5-I01",
-    "Keywords": ["speech", "restoration", "voice", "damaged"],
-    "Categories": ["Audio"],
-    "Languages": ["en"],
-    "Asks": ["a damaged recording (ready-made, or a WAV file of the same speaker)", "where it is damaged and the words said there", "the network that restores it"],
+    "Keywords": [
+        "speech",
+        "restoration",
+        "voice",
+        "damaged"
+    ],
+    "Categories": [
+        "Audio"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "a damaged recording (ready-made, or a WAV file of the same speaker)",
+        "where it is damaged and the words said there",
+        "the network that restores it"
+    ],
     "Keeps": "Nothing: the restored speech is played; the stand-alone App writes it where the user says."
 }
