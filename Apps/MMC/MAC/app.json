@@ -1,14 +1,14 @@
 ﻿{
     "Name": "Qualify for access",
     "Description": "Show your face and say a sentence: access is granted if you are registered.",
-    "WhatItDoes": "Qualify for access checks whether you are a person registered with the App Register for access (ACR). You show your face and say a sentence; the Module compares them with those registered, and the avatar tells you whether you are recognised. Nothing is kept.",
+    "WhatItDoes": "**Qualify for access** checks whether you are a person registered with the **Register for access** application.\nYou show your face and say a sentence; Qualify for access computes **descriptors** and compares them with those registered by the Register for access application.\nThe avatar tells you whether Qualify for access has **recognised** you.\nSome Thalia applications rely on Register for access. You can **delete** your descriptors now, but you will not be able to use those applications.\nIn any case, your descriptors will be **deleted** 24 hours after you have registered them with the Register for access application.",
     "Manual": [
-        "Register first with the App Register for access (ACR).",
-        "Press Run and wait until the App shows its Start button (starting may take a minute or two).",
-        "Press Start, and allow the microphone and the camera if the browser asks.",
-        "The avatar welcomes you: look at the camera.",
-        "When asked, say a short sentence.",
-        "The avatar says whether you are recognised: your face and your voice must be those of one registered person.",
+        "**Register** first with the Register for access application.",
+        "Press **Run** and wait until the App shows its Start button (starting may take some time because Models may need to be loaded).",
+        "Press **Start** and **allow** the microphone and the camera if the browser asks. They are the ones you chose under **Devices**: Thalia gives them to its Apps.",
+        "The avatar welcomes you: **look** at the camera.",
+        "When asked, **say** a short sentence.",
+        "The avatar says whether you are recognised.",
         "The App then ends; press Stop to end it earlier."
     ],
     "Icon": "icon.svg",
@@ -36,5 +36,5 @@
         "camera",
         "microphone"
     ],
-    "Keeps": "Nothing: your face and your voice are compared with those registered, and forgotten."
+    "Keeps": "Nothing: your face and your voice are compared with those registered, and forgotten. The descriptors you registered are deleted 24 hours after you registered them."
 }

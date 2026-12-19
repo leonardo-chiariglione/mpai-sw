@@ -74,13 +74,17 @@
   .pinfo p { margin:0 0 10px; } .pinfo .warning { color:var(--warn); font-weight:600; }
   .pinfo ol { margin:0; padding-left:20px; } .pinfo li { margin:0 0 5px; }
   .picker { display:grid; grid-template-columns:minmax(150px,max-content) 1fr; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; backdrop-filter:blur(10px); min-height:120px; }
-  .ptypes { border-right:1px solid var(--line); padding:6px 0; }
-  .ptype { display:flex; justify-content:space-between; gap:10px; padding:7px 14px; cursor:pointer; color:var(--muted); }
+  .ptypes { border-right:1px solid var(--line); padding:10px; display:flex; flex-direction:column; gap:4px; background:linear-gradient(180deg,#f4f7ff,#ffffff); }
+  .ptype { display:flex; align-items:center; gap:10px; padding:7px 12px 7px 8px; border-radius:11px; cursor:pointer; color:var(--ink); font-weight:600; border:1px solid transparent; transition:background .12s, transform .12s; }
   .ptype span { white-space:nowrap; }      /* a Type is one line: the column is as wide as its longest name */
-  .ptype .pn { font-size:12px; opacity:.75; }
-  .ptype:hover, .ptype.on { background:var(--accent); color:var(--on); }
-  .papps { padding:6px 0; }
-  .pabout { padding:6px 18px; max-width:520px; line-height:1.45; }
+  .ptype .pi { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:#e3eaff; font-size:16px; line-height:1; flex:none; }
+  .ptype .pt { flex:1; }
+  .ptype .pn { font-size:12px; font-weight:600; min-width:22px; text-align:center; padding:1px 7px; border-radius:999px; background:#eef1f7; color:var(--muted); }
+  .ptype:hover { background:#e3eaff; border-color:#c3d0f5; transform:translateX(2px); }
+  .ptype.on { background:var(--accent); color:var(--on); box-shadow:0 2px 8px rgba(0,51,179,.35); }
+  .ptype.on .pi { background:rgba(255,255,255,.22); } .ptype.on .pn { background:rgba(255,255,255,.25); color:var(--on); }
+  .papps { padding:10px 0; }
+  .pabout { padding:10px 22px; max-width:640px; line-height:1.55; }
   .pabout p { margin:0 0 10px; }
   .papp { padding:7px 14px; cursor:pointer; color:var(--ink); }
   .papp:hover { background:#d6e0ff; } .papp.on { background:var(--accent); color:var(--on); font-weight:600; }
@@ -440,15 +444,37 @@ const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', AS
   CPP: 'Finance', TMA: 'Television', LIFE: 'Metaverse', MEET: 'Metaverse', SHOW: 'Metaverse', SDR: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text', NNT: 'Watermarking' };
 // ABOUT THALIA (2026-12-15), THL Web only: a Type of its own, first in the list, whose panel says what Thalia is instead of listing Apps; the same words are over the sign-in card.
 const ABOUT_THALIA = 'About Thalia';
-const ABOUT_THALIA_TEXT = ['Welcome to Thalia, a demo service of AI-based applications based on MPAI standards.',
-  'The purpose is NOT to demonstrate the quality of MPAI applications. Thalia demonstrates that it is possible to implement AI-based applications in a variety of application domains using MPAI standard components.',
-  'Register to access Thalia. You will receive a confirmation of your registration.'];
+// THE WORDS OF THALIA'S FIRST SCREEN (2026-12-19, the user, with the bold words of Welcome to Thalia.docx): a paragraph is a list of pieces - plain text, {b} bold, {a, href} a link
+const ABOUT_THALIA_TEXT = [
+  ['Welcome to Thalia, a ', { b: 'demo service' }, ' of AI-based applications based on MPAI standards (', { a: 'https://mpai.community/standards/', href: 'https://mpai.community/standards/' }, ').'],
+  ['The ', { b: 'purpose' }, ' of Thalia is to show that it is possible to implement AI-based applications in a variety of domains using MPAI standard components.'],
+  ['There is ', { b: 'no intention' }, ' to claim that the quality of MPAI applications is any better as quality depends on the specific technologies used by an implementation.'],
+  ['Thalia runs on a ', { b: 'limited-capability server' }, ' that supports one user at a time. When there are concurrent users, the experience may be limited.'],
+  [{ b: 'Comments' }, ' to the Thalia demo service should be sent to Secretariat (', { a: 'secretariat@mpai.community', href: 'mailto:secretariat@mpai.community' }, ').'],
+  [{ b: 'Devices' }, ': Thalia gives its Apps the microphone, the camera and the screen you choose under Devices. Your choice goes with each App when you Run it; a device that is not there when an App starts is replaced by the one your computer uses by default.'],
+  [{ b: 'Register' }, ' to access Thalia. You will receive a confirmation of your registration.']];
+// BOLD WORDS IN AN APP'S TEXTS (2026-12-19, Welcome to Thalia.docx): in what an app.json says, **these** are shown in bold; nothing else is markup
+function withBold(el, text) {
+  el.textContent = '';
+  String(text).split('**').forEach((piece, k) => { if (!piece) return; if (k % 2) { const b = document.createElement('b'); b.textContent = piece; el.appendChild(b); } else el.appendChild(document.createTextNode(piece)); });
+}
+function thaliaParagraph(parts, className = '') {
+  const p = document.createElement('p'); if (className) p.className = className;
+  for (const x of parts) {
+    if (typeof x === 'string') p.appendChild(document.createTextNode(x));
+    else if (x.b) { const b = document.createElement('b'); b.textContent = x.b; p.appendChild(b); }
+    else { const a = document.createElement('a'); a.textContent = x.a; a.href = x.href; a.style.color = 'var(--accent)'; if (!x.href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; } p.appendChild(a); }
+  }
+  return p;
+}
 function aboutThaliaCard() {
-  const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '460px';
+  const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '520px';
   c.innerHTML = '<b style="font-size:19px"></b>'; c.firstChild.textContent = ABOUT_THALIA;
-  for (const t of ABOUT_THALIA_TEXT) { const p = document.createElement('p'); p.className = 'desc'; p.textContent = t; c.appendChild(p); }
+  for (const t of ABOUT_THALIA_TEXT) c.appendChild(thaliaParagraph(t, 'desc'));
   return c;
 }
+// THE LIST OF TYPES, MADE TO LOOK LIKE ONE (2026-12-19, the user: "a little spartan"): a picture, the name and how many Apps it holds, in a tile
+const TYPE_ICON = { [ABOUT_THALIA]: 'ℹ️', Access: '🔑', Audio: '🎧', Conference: '👥', 'Connected Autonomous Vehicle': '🚗', Conversation: '💬', Finance: '📈', Health: '❤️', Metaverse: '🌐', Performance: '🎭', Search: '🔎', Speech: '🎙️', Television: '📺', Text: '📰', Watermarking: '💧' };
 const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Health', 'Metaverse', 'Performance', 'Search', 'Speech', 'Television', 'Text', 'Watermarking', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
 const NOT_PICKED = new Set(['VMS']);                                    // not an App to run: VMS is part of Avatar-Based Videoconference (the user: "NO TO VMS")
@@ -469,7 +495,7 @@ function typePicker(items) {
     pickedType = t;
     left.querySelectorAll('.ptype').forEach(d => d.classList.toggle('on', d.dataset.t === t));
     right.innerHTML = '';
-    if (t === ABOUT_THALIA) { const a = document.createElement('div'); a.className = 'pabout'; for (const x of ABOUT_THALIA_TEXT) { const p = document.createElement('p'); p.textContent = x; a.appendChild(p); } right.appendChild(a); return; }
+    if (t === ABOUT_THALIA) { const a = document.createElement('div'); a.className = 'pabout'; for (const x of ABOUT_THALIA_TEXT) a.appendChild(thaliaParagraph(x)); right.appendChild(a); return; }
     for (const i of items.filter(i => typeOf(i.id) === t).sort((x, y) => x.name.localeCompare(y.name))) {
       const b = document.createElement('div'); b.className = 'papp'; b.textContent = i.name; b.title = i.id;
       b.classList.toggle('on', i.id === pickedApp); b.onclick = () => open(i, b); b.onmouseenter = () => explain(i.id); right.appendChild(b);
@@ -498,17 +524,18 @@ function typePicker(items) {
     if (infoFor !== id) return;                                             // the mouse has moved on
     place();
     info.innerHTML = '<h4>What it does</h4><p class="what"></p>';
-    info.querySelector('.what').textContent = d.whatItDoes || (items.find(i => i.id === id) || {}).name || id; info.querySelector('.what').style.whiteSpace = 'pre-line';
+    withBold(info.querySelector('.what'), d.whatItDoes || (items.find(i => i.id === id) || {}).name || id); info.querySelector('.what').style.whiteSpace = 'pre-line';
     if (d.warning) { const w = document.createElement('p'); w.className = 'warning'; w.textContent = '⚠ ' + d.warning; info.appendChild(w); }
     const h = document.createElement('h4'); h.textContent = 'How to use it'; info.appendChild(h);
-    if (Array.isArray(d.manual) && d.manual.length) { const ol = document.createElement('ol'); for (const line of d.manual) { const li = document.createElement('li'); li.textContent = line; ol.appendChild(li); } info.appendChild(ol); }
+    if (Array.isArray(d.manual) && d.manual.length) { const ol = document.createElement('ol'); for (const line of d.manual) { const li = document.createElement('li'); withBold(li, line); ol.appendChild(li); } info.appendChild(ol); }
     else { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Not written yet.'; info.appendChild(p); }
   };
   // THL Web has no Other (2026-12-16, the user: "remove the Other category"): an App without a Type is not in its table
   for (const t of (catalogue && catalogue.web ? [ABOUT_THALIA, ...TYPE_ORDER.filter(x => x !== 'Other')] : TYPE_ORDER)) {
     const k = t === ABOUT_THALIA ? 0 : items.filter(i => typeOf(i.id) === t).length; if (!k && t !== ABOUT_THALIA) continue;
     const d = document.createElement('div'); d.className = 'ptype'; d.dataset.t = t;
-    d.innerHTML = `<span></span><span class="pn">${t === ABOUT_THALIA ? '' : k}</span>`; d.firstChild.textContent = t;
+    d.innerHTML = `<span class="pi"></span><span class="pt"></span><span class="pn">${t === ABOUT_THALIA ? '' : k}</span>`; d.querySelector('.pi').textContent = TYPE_ICON[t] ?? '◆'; d.querySelector('.pt').textContent = t;
+    if (t === ABOUT_THALIA) d.querySelector('.pn').remove();
     d.onmouseenter = () => show(t); d.onclick = () => show(t); left.appendChild(d);
   }
   // THE PANEL GOES when the mouse leaves the picker and the panel (a moment's grace to cross from one to the other), on Escape, on a click elsewhere, and with the picker
@@ -1257,6 +1284,10 @@ function aboutView() {
       <iframe src="https://www.youtube.com/embed/ITG6fff89yM" title="About MPAI" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
     <p class="desc" style="margin-top:8px"><a href="https://youtu.be/ITG6fff89yM" target="_blank" rel="noopener" style="color:var(--accent)">Open the video on YouTube</a> - it needs the Internet.</p>`;
+  // THE CARD CAN BE CLOSED (2026-12-19, the user: "add a close button to the card"): back to the Apps, which also ends the video, whose frame is no longer drawn
+  const close = document.createElement('button'); close.className = 'act'; close.textContent = 'Close'; close.title = 'Close the video and go to the Apps';
+  close.style.cssText = 'position:absolute;top:12px;right:12px'; close.onclick = () => document.querySelector('.rail button[data-view="apps"]').click();
+  card.style.position = 'relative'; card.appendChild(close);
   v.appendChild(card);
 }
 
