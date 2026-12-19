@@ -1,7 +1,7 @@
 {
     "Name": "Say it in a language",
-    "Description": "Speak in one language and hear the avatar say it in another.",
-    "WhatItDoes": "You speak or type a sentence in one language and the avatar says it in another language. The App translates what you said, shows the translation as text and has the avatar speak it.",
+    "Description": "You speak or type a sentence in one language and the avatar says it in another language. The App translates what you said, shows the translation as text and has the avatar speak it. Voices in Chinese and Japanese can be used as input, the output is only in text.",
+    "WhatItDoes": "You speak or type a sentence in one language and the avatar says it in another language. The App translates what you said, shows the translation as text and has the avatar speak it. Voices in Chinese and Japanese can be used as input, the output is only in text.",
     "Manual": [
         "In Thalia, press Run on the App's card: the App appears on the stage with the avatar (starting can take a minute or two).",
         "Press Start in the App; if the browser asks to use the microphone, allow it (Thalia gives the App the microphone chosen in Devices).",
