@@ -524,7 +524,7 @@ function typePicker(items) {
   document.querySelector('.content')?.addEventListener('scroll', () => { if (info.isConnected && info.innerHTML) place(); });
   const explain = async id => {
     infoFor = id; shownApp = id;
-    if (typeOf(id) === 'Health' || typeOf(id) === 'Access' || typeOf(id) === 'Conversation' || typeOf(id) === 'Finance' || typeOf(id) === 'Metaverse') { info.innerHTML = ''; return; }          // the Health, Access, Conversation, Finance and Metaverse Apps (2026-12-19, the user: the third card of Register for access removed) say what they do on their card and how to use them on their page
+    if (typeOf(id) === 'Health' || typeOf(id) === 'Access' || typeOf(id) === 'Conversation' || typeOf(id) === 'Finance' || typeOf(id) === 'Metaverse' || typeOf(id) === 'Search') { info.innerHTML = ''; return; }          // the Health, Access, Conversation, Finance, Metaverse and Search Apps (2026-12-19, the user: the third card of Register for access removed) say what they do on their card and how to use them on their page
     let d = appInfo.get(id);
     if (!d) { info.innerHTML = '<p class="empty">...</p>'; try { d = await (await fetch('/api/appinfo/' + encodeURIComponent(id), { cache: 'no-store' })).json(); appInfo.set(id, d); } catch { d = { id }; } }
     if (infoFor !== id) return;                                             // the mouse has moved on

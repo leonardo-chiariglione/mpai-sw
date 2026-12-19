@@ -37,7 +37,7 @@ else if (directApp == "EAE")
 {
   <Mpai.RcaWeb.Eae.EaeShell />   @* Enhanced Audioconference Experience has a page of its own (Eae\EaeShell.razor) *@
 }
-else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP")
+else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA")
 {
 @* REGISTER FOR ACCESS and QUALIFY FOR ACCESS, ARRANGED AS THE HEALTH FRONT END IS (2026-12-19, the user): the title and what it is on top, the steps as numbered boxes on the left, "How to use it" on the right.
    The same engine as every App of this shell (Start, Stop, the words typed, Voice and Text); only the page is laid out so. *@
@@ -106,6 +106,25 @@ else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP")
     </div>
     }
     @* SAY IT IN A LANGUAGE (2026-12-19, the user): the same page; the languages are chosen here and the sentence is said or typed here *@
+    @* WHAT'S IN A PICTURE (2026-12-19, the user): the same page; the picture is chosen here, shown here, and the question is said or typed here *@
+    @if (directApp is "AMQ" or "MQA")
+    {
+      <div class="own step">
+        <h2>Choose a picture</h2>
+        <p class="note">Choose a picture from the list, or give one of your own. It appears below.</p>
+        @PictureChooser
+      </div>
+      @if (stageImage is not null)
+      {
+        <div class="own"><h2>Your picture</h2><img id="stageimg" src="@stageImage" alt="@stageTitle" @onclick="StageClicked" /><p class="note">@stageTitle</p></div>
+      }
+      <div class="own step">
+        <h2>Ask your question</h2>
+        <p class="note">Speak your question in English, or type it in the box and press Enter. Ask short questions about what the picture shows: the model is small, so do not expect too much. The avatar answers aloud.</p>
+        <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
+        <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
+      </div>
+    }
     @if (directApp == "CPP")
     {
       <div class="own step">
@@ -239,43 +258,7 @@ else
     </div>
   }
 
-  @if ((choosingPicture || choosingSpeechFile) && testData is { } td)
-  {
-      <div class="picture testdata">
-        <div><b>Test@(td.Dir.Length > 0 ? "\\" + td.Dir.Replace('/', '\\') : "")</b></div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">
-          @if (td.Dir.Length > 0) { <button @onclick='() => OpenTestData(td.Dir.Contains("/") ? td.Dir[..td.Dir.LastIndexOf("/")] : "")'>&#8593; up</button> }
-          @foreach (var f in td.Folders) { var to = f; <button @onclick="() => OpenTestData(to)">&#128193; @to[(to.LastIndexOf('/') + 1)..]</button> }
-          @foreach (var f in td.Files) { var file = f; <button @onclick="() => TestDataPictureChosen(file)">@file[(file.LastIndexOf('/') + 1)..]</button> }
-        </div>
-      </div>
-  }
-  @if (choosingPicture && pictureTable is { } rows)
-  {
-    <div class="pictures">
-      <div class="head"><b>Choose a picture</b><label>Another file... <InputFile OnChange="PictureChosen" accept="image/*" /></label></div>
-      <table>
-        @foreach (var row in rows)
-        {
-          <tr>
-            <th>@row.Group</th>
-            <td>@row.Subject</td>
-            <td>
-              @for (var i = 0; i < row.Files.Length; i++)
-              {
-                var file = row.Files[i];
-                <button @onclick="() => TestDataPictureChosen(file)">@(row.Subject.Length == 0 ? Path.GetFileNameWithoutExtension(file) : (i + 1).ToString())</button>
-              }
-            </td>
-          </tr>
-        }
-      </table>
-    </div>
-  }
-  else if (choosingPicture)
-  {
-    @if (testData is null) { <div class="picture"><InputFile OnChange="PictureChosen" accept="image/*" /></div> }
-  }
+  @PictureChooser
 
   @if (choosingSpeechFile)
   {
@@ -360,6 +343,47 @@ else
 
 @code {
     // COMPANY PERFORMANCE PREDICTION, laid out as the page of Register for access (2026-12-19): the company and its report here, About on the right
+
+    // THE PICTURES TO CHOOSE FROM (the files of the App, a table, a file of one's own): shared by the generic page and the page of What's in a picture
+    private RenderFragment PictureChooser => @<text>
+  @if ((choosingPicture || choosingSpeechFile) && testData is { } td)
+  {
+      <div class="picture testdata">
+        <div><b>Test@(td.Dir.Length > 0 ? "\\" + td.Dir.Replace('/', '\\') : "")</b></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">
+          @if (td.Dir.Length > 0) { <button @onclick='() => OpenTestData(td.Dir.Contains("/") ? td.Dir[..td.Dir.LastIndexOf("/")] : "")'>&#8593; up</button> }
+          @foreach (var f in td.Folders) { var to = f; <button @onclick="() => OpenTestData(to)">&#128193; @to[(to.LastIndexOf('/') + 1)..]</button> }
+          @foreach (var f in td.Files) { var file = f; <button @onclick="() => TestDataPictureChosen(file)">@file[(file.LastIndexOf('/') + 1)..]</button> }
+        </div>
+      </div>
+  }
+  @if (choosingPicture && pictureTable is { } rows)
+  {
+    <div class="pictures">
+      <div class="head"><b>Choose a picture</b><label>Another file... <InputFile OnChange="PictureChosen" accept="image/*" /></label></div>
+      <table>
+        @foreach (var row in rows)
+        {
+          <tr>
+            <th>@row.Group</th>
+            <td>@row.Subject</td>
+            <td>
+              @for (var i = 0; i < row.Files.Length; i++)
+              {
+                var file = row.Files[i];
+                <button @onclick="() => TestDataPictureChosen(file)">@(row.Subject.Length == 0 ? Path.GetFileNameWithoutExtension(file) : (i + 1).ToString())</button>
+              }
+            </td>
+          </tr>
+        }
+      </table>
+    </div>
+  }
+  else if (choosingPicture)
+  {
+    @if (testData is null) { <div class="picture"><InputFile OnChange="PictureChosen" accept="image/*" /></div> }
+  }
+    </text>;
     private RenderFragment CppBody => @<text>
   @if (choosingCompany)
   {

@@ -49,3 +49,11 @@ body.lady-in-pane .acc .avatarcard { display:none; }
 .acc .cppabout p { margin:0 0 8px; }
 .acc .cppabout .cppwarn { border:2px solid #b00020; padding:6px 8px; font-weight:bold; }
 .acc .cppwarn { border:2px solid #b00020; padding:6px 8px; font-weight:bold; margin:10px 0 0; }
+/* WHAT'S IN A PICTURE on the page of Register for access (2026-12-19) */
+.acc .pictures { border:2px solid #000; padding:6px 10px; max-height:40vh; overflow:auto; margin-top:6px; }
+.acc .pictures .head { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+.acc .pictures table { border-collapse:collapse; width:100%; margin-top:4px; }
+.acc .pictures th, .acc .pictures td { text-align:left; padding:2px 10px 2px 0; border-bottom:1px solid #ccc; }
+.acc .pictures button, .acc .testdata button { font:14px "Segoe UI", system-ui, sans-serif; margin:0 6px 4px 0; padding:2px 12px; border:1px solid #000; border-radius:7px; background:#fff; color:#000; cursor:pointer; }
+.acc .pictures button:hover, .acc .testdata button:hover { background:#0033b3; color:#fff; }
+.acc #stageimg { max-width:100%; border:2px solid #000; }
