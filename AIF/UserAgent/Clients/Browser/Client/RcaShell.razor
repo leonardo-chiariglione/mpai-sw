@@ -188,13 +188,32 @@ else
       @if (companyProblem is not null) { <span class="problem">@companyProblem</span> }
       @if (company?.Company is not null)
       {
-        <div class="whatif">
-          <span>What if, for @company.Name:</span>
-          @foreach (var (code, name) in Mpai.Ua.CompanyDevice.KeyFigures)
+        <div class="elements">
+          @{ var moved = company.Elements.Count(x => x.Kind != Mpai.Ua.ElementKind.Text && Math.Abs(x.Value - x.Selected) >= 1e-9); }
+          <div class="elhead"><b>What if, for @company.Name:</b> each slider starts at the value of the company.
+            <button class="run" @onclick="ApplyWhatIf">Run again with these values</button>
+            <button @onclick="BackToCompany">All back to the company</button>
+            <span class="note">@(moved == 0 ? "Nothing moved yet." : moved == 1 ? "1 element moved." : $"{moved} elements moved.") The new report appears below, beside the one before.</span></div>
+          @foreach (var (part, title) in new[] { ("FinancialDescriptors", "Financial Descriptors"), ("GovernanceDescriptors", "Governance Descriptors") })
           {
-            <label>@name <input type="range" min="-50" max="100" step="5" @bind="whatIf[code]" @bind:event="oninput" /> @(whatIf[code] > 0 ? "+" : "")@whatIf[code] %</label>
+            <h4>@title</h4>
+            @foreach (var el in company.Elements.Where(x => x.Part == part))
+            {
+              <div class="el">
+                <span class="elname">@el.Name</span>
+                @if (el.Kind == Mpai.Ua.ElementKind.Text)
+                {
+                  <span class="elval">@el.Words</span>
+                }
+                else
+                {
+                  <input type="range" min="@Num(el.Min)" max="@Num(el.Max)" step="@Num(el.Step)" value="@Num(el.Value)" style="width:@(SliderWidth(el))px" @oninput="e => Moved(el, e)" />
+                  <span class="elval">@el.Show(el.Value)</span>
+                  <button class="elback" disabled="@(Math.Abs(el.Value - el.Selected) < 1e-9)" title="Put the slider back to the value of the company" @onclick="() => el.Value = el.Selected">@el.Show(el.Selected)</button>
+                }
+              </div>
+            }
           }
-          <button @onclick="ApplyWhatIf">Apply</button>
         </div>
       }
     </div>

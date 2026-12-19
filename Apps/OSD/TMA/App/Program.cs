@@ -80,6 +80,12 @@ internal static class Program
             {
                 ["Header"] = "OSD-BSO-V1.5", ["MInstanceID"] = "tma-app", ["BasicSpeechObjectID"] = "programme-speech",
                 ["BasicSpeechObjectData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(File.ReadAllBytes(wav)) }),
+                // what the bytes are: a WAV file (its sampling frequency and precision are in its header)
+                ["BasicSpeechDataQualifier"] = new JsonObject
+                {
+                    ["Header"] = "TFA-SPQ-V1.5", ["SpeechQualifierID"] = "programme-speech-qualifier", ["SubTypes"] = new JsonObject(),
+                    ["Formats"] = new JsonObject { ["TransportFormats"] = new JsonObject { ["FileFormat"] = "WAV" } }
+                },
                 // The sound of a programme as TV Splitting gives it: its time is that of the programme, from 0.
                 ["BasicSpeechObjectTime"] = new JsonObject
                 {

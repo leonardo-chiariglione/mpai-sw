@@ -509,6 +509,12 @@ static class ThlWeb
                 {
                     ["Header"] = "OSD-BSO-V1.5", ["MInstanceID"] = "tma-web", ["BasicSpeechObjectID"] = "programme-speech",
                     ["BasicSpeechObjectData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(File.ReadAllBytes(wav)) }),
+                    // what the bytes are: a WAV file (its sampling frequency and precision are in its header)
+                    ["BasicSpeechDataQualifier"] = new JsonObject
+                    {
+                        ["Header"] = "TFA-SPQ-V1.5", ["SpeechQualifierID"] = "programme-speech-qualifier", ["SubTypes"] = new JsonObject(),
+                        ["Formats"] = new JsonObject { ["TransportFormats"] = new JsonObject { ["FileFormat"] = "WAV" } }
+                    },
                     ["BasicSpeechObjectTime"] = new JsonObject
                     {
                         ["Header"] = "OSD-STM-V1.5", ["SimpleTimeID"] = "programme",

@@ -41,12 +41,102 @@ public sealed class CompanyDevice : IDevice
         if (Problem(company) is { } why) return why;
         Company = (JsonObject)company.DeepClone(); Name = name;
         financial = (JsonObject)company["FinancialDescriptors"]!.DeepClone();
+        BuildElements();
         Months = months ?? (company["PredictionHorizon"] is JsonValue h && h.TryGetValue<double>(out var m) && m > 0 ? m : Months);
         given.Writer.TryWrite(("number", Months.ToString("R", CultureInfo.InvariantCulture)));
         foreach (var (type, part) in Parts)
             if (Company[part] is JsonObject datum) given.Writer.TryWrite((type, datum.ToJsonString()));
         return null;
     }
+
+    // THE ELEMENTS OF THE TWO DESCRIPTORS (2026-12-19): each figure of the Financial Descriptors and each item of the Governance Descriptors the company holds, with a slider range,
+    // placed at the value the company has (Selected). A person moves Value; Apply gives both Data Types again with the values moved, and BackToCompany puts every Value to Selected again.
+    public IReadOnlyList<CompanyElement> Elements { get; private set; } = [];
+
+    public void BackToCompany() { foreach (var e in Elements) e.Value = e.Selected; }
+
+    // Both Data Types again, from the company as it was chosen with each element that was moved set to its Value (an element not moved keeps its text as the file gives it).
+    public void Apply()
+    {
+        if (Company is null) return;
+        foreach (var (type, part) in new[] { ("CUI-FND-V2.1", "FinancialDescriptors"), ("CUI-GVS-V2.1", "GovernanceDescriptors") })
+        {
+            var copy = (JsonObject)Company[part]!.DeepClone();
+            foreach (var e in Elements.Where(x => x.Part == part && x.Kind != ElementKind.Text && Math.Abs(x.Value - x.Selected) > 1e-9))
+                if (ItemsOf(copy, part).ElementAtOrDefault(e.Index) is { } item) item["value"] = e.ToText();
+            if (part == "FinancialDescriptors") financial = copy;
+            given.Writer.TryWrite((type, copy.ToJsonString()));
+        }
+    }
+
+    private static readonly Dictionary<string, (string Name, bool Signed)> FinancialNames = new()
+    {
+        ["CEA1"] = ("Revenues", false), ["CEBDIFFVAL"] = ("Operating result (EBIT)", true), ["CEB5abc"] = ("Depreciation and amortisation", false),
+        ["CEC3"] = ("Interest and other financial expenses", true), ["CEUTILE"] = ("Net profit or loss", true), ["SPACTOT"] = ("Current assets", false),
+        ["SPACITOT"] = ("Inventories", false), ["SPPDTOTENTRO"] = ("Debts due within 12 months", false), ["SPPDTOTOLTRE"] = ("Debts due after 12 months", false),
+        ["SPPDTOT"] = ("Total debts", false), ["SPPATOT"] = ("Equity", true), ["SPPTOT"] = ("Total liabilities and equity (total assets)", false)
+    };
+
+    // The items of a descriptors part in the order the Module reads them: the Financial Descriptors' items period after period, the Governance Descriptors' items.
+    private static IEnumerable<JsonObject> ItemsOf(JsonObject descriptors, string part) =>
+        part == "FinancialDescriptors" ? Inputs(descriptors)
+        : (descriptors["GovernanceDescriptors"]?["EFQ"]?["input"] as JsonArray ?? []).OfType<JsonObject>();
+
+    private static double? Lenient(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return null;
+        var t = text.Trim();
+        if (System.Text.RegularExpressions.Regex.IsMatch(t, @"^-?\d{1,3}(\.\d{3})+$")) t = t.Replace(".", "");       // "1.200.000"
+        return double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) ? d : null;
+    }
+
+    private void BuildElements()
+    {
+        var list = new List<CompanyElement>();
+        var periods = (Company?["FinancialDescriptors"]?["FinancialDescriptors"]?["AQ"] as JsonArray)?.Count ?? 1;
+        var financialItems = Company?["FinancialDescriptors"] is JsonObject fd ? ItemsOf(fd, "FinancialDescriptors").ToList() : [];
+        var scale = financialItems.Select(i => Math.Abs(Lenient((string?)i["value"]) ?? 0)).DefaultIfEmpty(0).Max();
+        if (scale <= 0) scale = 1000;
+        for (var i = 0; i < financialItems.Count; i++)
+        {
+            var code = (string?)financialItems[i]["code"] ?? "?";
+            if (Lenient((string?)financialItems[i]["value"]) is not { } v) continue;
+            var (name, signed) = FinancialNames.TryGetValue(code, out var n) ? n : (code, v < 0);
+            var span = Math.Abs(v) > 0 ? 2 * Math.Abs(v) : scale / 10;
+            var (min, max) = signed ? (-span, span) : (0, span);
+            if (!signed && v < 0) (min, max) = (v * 2, -v * 2);
+            var step = Math.Pow(10, Math.Floor(Math.Log10((max - min) / 400)));
+            list.Add(new CompanyElement("FinancialDescriptors", i, code, periods > 1 ? $"{name} (period {i + 1})" : name, ElementKind.Amount, min, max, Math.Max(step, 1), v));
+        }
+        var governanceItems = Company?["GovernanceDescriptors"] is JsonObject gd ? ItemsOf(gd, "GovernanceDescriptors").ToList() : [];
+        var shareNumber = 0;
+        for (var i = 0; i < governanceItems.Count; i++)
+        {
+            var code = (string?)governanceItems[i]["code"] ?? "?";
+            var text = governanceItems[i]["value"] is JsonValue jv && jv.TryGetValue<string>(out var s) ? s : null;
+            switch (code)
+            {
+                case "SINDACO": list.Add(Flag(i, code, "Statutory auditor (board of auditors)", text)); break;
+                case "REVOBBLIGATORIA": list.Add(Flag(i, code, "Audit is mandatory", text)); break;
+                case "CAPMINIMILEGGE": list.Add(Flag(i, code, "Capital below the legal limit", text)); break;
+                case "QUOTE":
+                    if (Lenient(text) is { } share) list.Add(new CompanyElement("GovernanceDescriptors", i, code, $"Share held by shareholder {++shareNumber} (%)", ElementKind.Share, 0, 100, 1, share));
+                    break;
+                case "ANAGRDATAINIZIO":
+                    if (DateTime.TryParseExact(text, "d/M/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var started))
+                        list.Add(new CompanyElement("GovernanceDescriptors", i, code, "Activity started (year)", ElementKind.Year, 1900, Math.Max(DateTime.Now.Year, started.Year), 1, started.Year) { Date = started });
+                    break;
+                default:
+                    if (!string.IsNullOrWhiteSpace(text))
+                        list.Add(new CompanyElement("GovernanceDescriptors", i, code, code == "SOCREV" ? "Audit firm" : code, ElementKind.Text, 0, 0, 1, 0) { Words = text });
+                    break;
+            }
+        }
+        Elements = list;
+    }
+
+    private static CompanyElement Flag(int index, string code, string name, string? text) =>
+        new("GovernanceDescriptors", index, code, name, ElementKind.Flag, 0, 1, 1, Lenient(text) is { } v && v != 0 ? 1 : 0);
 
     public void GiveHorizon(double months)
     {
@@ -108,6 +198,43 @@ public sealed class CompanyDevice : IDevice
     }
 
     public Task SafeStopAsync() => Task.CompletedTask;
+}
+
+public enum ElementKind { Amount, Flag, Share, Year, Text }
+
+// ONE ELEMENT of the Financial or Governance Descriptors with its slider: the range, and the value the company has (Selected) beside the one the person has set (Value).
+public sealed class CompanyElement(string part, int index, string code, string name, ElementKind kind, double min, double max, double step, double selected)
+{
+    public string Part { get; } = part;
+    public int Index { get; } = index;               // its place among the items of its part
+    public string Code { get; } = code;
+    public string Name { get; } = name;
+    public ElementKind Kind { get; } = kind;
+    public double Min { get; } = min;
+    public double Max { get; } = max;
+    public double Step { get; } = step;
+    public double Selected { get; } = selected;
+    public double Value { get; set; } = selected;
+    public DateTime Date { get; init; }              // Year: the day and month the activity started on, kept
+    public string? Words { get; init; }              // Text: shown, not moved
+
+    public string Show(double v) => Kind switch
+    {
+        ElementKind.Flag => v >= 0.5 ? "Yes" : "No",
+        ElementKind.Share => v.ToString("0", CultureInfo.InvariantCulture) + " %",
+        ElementKind.Year => v.ToString("0", CultureInfo.InvariantCulture),
+        ElementKind.Text => Words ?? "",
+        _ => v.ToString("N0", CultureInfo.InvariantCulture)
+    };
+
+    // As the Descriptors carry it.
+    public string ToText() => Kind switch
+    {
+        ElementKind.Flag => Value >= 0.5 ? "1" : "0",
+        ElementKind.Year => new DateTime((int)Value, Date.Month, Math.Min(Date.Day, DateTime.DaysInMonth((int)Value, Date.Month))).ToString("dd/MM/yyyy", CultureInfo.InvariantCulture),
+        ElementKind.Share => Math.Round(Value).ToString("0", CultureInfo.InvariantCulture),
+        _ => Math.Round(Value, 2).ToString("R", CultureInfo.InvariantCulture)
+    };
 }
 
 // WHAT COMPANY PERFORMANCE PREDICTION GAVE, as a person reads it: the probabilities and what weighs most in each (the explanation the descriptors carry).

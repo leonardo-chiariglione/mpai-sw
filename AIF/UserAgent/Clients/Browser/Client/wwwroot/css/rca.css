@@ -97,3 +97,13 @@ footer { font-family: Consolas, monospace; font-size: 11px; color: #667788; min-
 body.lady-in-pane #avatar { display: none; }
 body.lady-in-pane .rca main:not(:has(aside)) { display: none; }
 body.lady-in-pane .rca main:not(:has(aside)) ~ footer { margin-top: auto; }
+
+/* COMPANY PERFORMANCE PREDICTION: each element of the Financial and Governance Descriptors with a slider (2026-12-19) */
+.elements { margin-top: 8px; }
+.elements h4 { margin: 10px 0 4px; }
+.elements .elhead { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.elements .el { display: grid; grid-template-columns: minmax(12rem, 20rem) 250px 8.5rem auto; gap: 4px 12px; align-items: center; padding: 1px 0; }
+.elements .elval { font-variant-numeric: tabular-nums; text-align: right; }
+.elements .elback { font-size: .85em; }
+.elements .elhead { position: sticky; top: 0; z-index: 2; background: var(--bg, #fff); padding: 6px 0; border-bottom: 1px solid #c9c9c9; }
+.elements .elhead .run { font-weight: bold; padding: 4px 12px; }

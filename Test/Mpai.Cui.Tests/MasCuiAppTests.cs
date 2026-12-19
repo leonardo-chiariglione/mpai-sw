@@ -15,6 +15,41 @@ public class MasCuiAppTests
 {
     private static readonly string App = Path.Combine(Repo.Root, "Apps", "CUI", "CPP");
 
+    // THE SLIDERS OF EACH ELEMENT (2026-12-19): every figure of the Financial Descriptors and every item of the Governance Descriptors a company holds has an element, placed at the
+    // value the company has; Apply gives both Data Types again with the moved value, the rest as the file has it; BackToCompany puts every element back.
+    [Fact]
+    public async Task EachElementStartsAtTheValueOfTheCompanyAndApplyGivesBothDescriptorsAgain()
+    {
+        var company = (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(App, "Files", "companies", "healthy-small.json")))!;
+        var device = new CompanyDevice();
+        Assert.Null(device.Give(company, "healthy", 12));
+        Assert.Contains(device.Elements, e => e.Code == "SPPDTOT" && e.Part == "FinancialDescriptors");
+        Assert.Contains(device.Elements, e => e.Code == "QUOTE" && e.Part == "GovernanceDescriptors");
+        Assert.Contains(device.Elements, e => e.Code == "ANAGRDATAINIZIO" && e.Kind == ElementKind.Year);
+        Assert.All(device.Elements, e => Assert.Equal(e.Selected, e.Value));
+        Assert.All(device.Elements.Where(e => e.Kind != ElementKind.Text), e => Assert.InRange(e.Selected, e.Min, e.Max));
+
+        var debts = device.Elements.First(e => e.Code == "SPPDTOT");
+        debts.Value = debts.Selected * 2;
+        var flag = device.Elements.First(e => e.Kind == ElementKind.Flag);
+        flag.Value = 1 - flag.Selected;
+        device.Apply();
+
+        using var cancel = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var given = new List<(string DataType, string Json)>();
+        await foreach (var d in device.ReadAsync(cancel.Token)) { given.Add(d); if (given.Count == 1 + CompanyDevice.Parts.Count(p => company[p.Part] is not null) + 2) break; }
+        var last = given.TakeLast(2).ToDictionary(g => g.DataType, g => JsonNode.Parse(g.Json)!.AsObject());
+        Assert.Equal(CompanyDevice.Figure(company["FinancialDescriptors"]!.AsObject(), "SPPDTOT")!.Value * 2, CompanyDevice.Figure(last["CUI-FND-V2.1"], "SPPDTOT")!.Value, 2);
+        var original = company["GovernanceDescriptors"]!["GovernanceDescriptors"]!["EFQ"]!["input"]!.AsArray();
+        var now = last["CUI-GVS-V2.1"]["GovernanceDescriptors"]!["EFQ"]!["input"]!.AsArray();
+        Assert.Equal(original.Count, now.Count);
+        Assert.NotEqual((string?)original[flag.Index]!["value"], (string?)now[flag.Index]!["value"]);
+        Assert.Equal(original.Select(i => (string?)i!["value"]).Where((_, i) => i != flag.Index), now.Select(i => (string?)i!["value"]).Where((_, i) => i != flag.Index));
+
+        device.BackToCompany();
+        Assert.All(device.Elements, e => Assert.Equal(e.Selected, e.Value));
+    }
+
     // The workflow reads; it binds every input of the Module to the device "Company" and every output to the device "Report".
     [Fact]
     public void TheWorkflowBindsTheCompanyAndTheReport()

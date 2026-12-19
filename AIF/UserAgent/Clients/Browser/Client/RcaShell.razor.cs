@@ -318,7 +318,6 @@ public partial class RcaShell : ComponentBase
             lastSpeechWav = null;      // Play again belongs to the run that gave the speech (N-81: it stayed for the next run and after the end, and played the old result)
             // the company panel and its reports belong to the run of Company Performance Prediction (N-81: they stayed on screen into the next App)
             choosingCompany = false; report = previousReport = null; reportName = previousName = null; companyProblem = null;
-            foreach (var k in whatIf.Keys.ToList()) whatIf[k] = 0;
             typing = false;
             stageImage = null;
             stageVideo = null;
@@ -920,7 +919,6 @@ public partial class RcaShell : ComponentBase
     private double horizon = 12;
     private CompanyReport? report, previousReport;
     private string? reportName, previousName;
-    private readonly Dictionary<string, double> whatIf = CompanyDevice.KeyFigures.ToDictionary(f => f.Code, _ => 0.0);
 
     private async Task LoadCompaniesAsync()
     {
@@ -957,7 +955,6 @@ public partial class RcaShell : ComponentBase
         if (companyProblem is not null) return;
         if (report is not null) { previousReport = report; previousName = reportName; }        // the company before, beside the new one
         report = null; reportName = name;
-        foreach (var k in whatIf.Keys.ToList()) whatIf[k] = 0;
         Refresh();
     }
 
@@ -966,7 +963,19 @@ public partial class RcaShell : ComponentBase
         if (double.TryParse(e.Value?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var m)) { horizon = m; company?.GiveHorizon(m); }
     }
 
-    private void ApplyWhatIf() => company?.WhatIf(whatIf.ToDictionary(k => k.Key, k => k.Value / 100.0));
+    private void ApplyWhatIf() => company?.Apply();
+
+    private void BackToCompany() => company?.BackToCompany();
+
+    // A slider is as long as its positions need: a yes/no two, a share a hundred, an amount several hundred (about 0.6 px a position, at least 48 and at most 240).
+    private static int SliderWidth(Mpai.Ua.CompanyElement el) => (int)Math.Clamp(24 + (el.Max - el.Min) / Math.Max(el.Step, 1e-9) * 0.6, 48, 240);
+
+    private static string Num(double v) => v.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+
+    private static void Moved(Mpai.Ua.CompanyElement element, ChangeEventArgs e)
+    {
+        if (double.TryParse(e.Value?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v)) element.Value = v;
+    }
 
     private static string Pct(double? p) => p is { } x ? (x * 100).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " %" : "-";
 

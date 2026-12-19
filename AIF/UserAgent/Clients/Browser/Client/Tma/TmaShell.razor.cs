@@ -24,7 +24,7 @@ public partial class TmaShell : ComponentBase
     [Inject] private HttpClient Http { get; set; } = default!;
     [Inject] private IJSRuntime Js { get; set; } = default!;
 
-    private sealed record Shown(string Heading, List<string> Utterances);
+    private sealed record Shown(string Heading, List<Row> Rows);
 
     private static readonly TimeSpan Quiet = TimeSpan.FromSeconds(150), Longest = TimeSpan.FromMinutes(60);
     private List<string> programmes = [], manual = [];
@@ -172,20 +172,78 @@ public partial class TmaShell : ComponentBase
         return "";
     }
 
+    // THE SCENES AS A TIMELINE (2026-12-19): one row for each thing that happens, in the order of time - when, what is heard, what is said, what is seen. A speech scene gives a row with
+    // its voice and words; a scene of pictures gives a row for its start and, for each face label, a row where it appears and one where it is no longer seen.
+    private sealed record Row(double Time, string Audio, string Text, string Visual);
+
+    private static string Clock(double s) => $"{(int)(s / 60)}:{(s % 60).ToString("00.0", CultureInfo.InvariantCulture)}";
+
+    private static double? Num(JsonNode? n) => n is JsonValue v && v.TryGetValue<double>(out var d) ? d : null;
+
+    private static (double From, double To)? SpanOf(JsonNode? time) =>
+        time?["SimpleTimeData"]?[0] is JsonObject d && Num(d["StartTime"]) is { } f && Num(d["EndTime"]) is { } t ? (f, t) : null;
+
+    private static string Place(JsonNode? attitude) =>
+        attitude?["Position"]?["CartPosition"] is JsonArray p && p.Count >= 2 && Num(p[0]) is { } x && Num(p[1]) is { } y ? $"({x:0}, {y:0})" : "";
+
     private static Shown Read(JsonObject mev)
     {
         var scenes = mev["MultimodalSceneDescriptors"] as JsonArray ?? [];
         JsonNode? Part(JsonNode? x, string name) => x?["BasicMultimodalSceneDescriptorsData"]?[0]?["BXSOrBXSID"]?[name];
         var speech = scenes.Count(x => Part(x, "BasicSpeechSceneDescriptors") is not null);
         var pictures = scenes.Count(x => Part(x, "BasicVisualSceneDescriptors") is not null);
-        var lines = new List<string>();
-        foreach (var u in scenes.Select(x => Part(x, "BasicSpeechSceneDescriptors")?[0]?["ObjectIDOrObject"]?[0]).Where(o => o is not null))
+        var rows = new List<Row>();
+        var faces = new List<(string Label, double Time, string Place)>();
+        var picturesEnd = 0.0;
+        foreach (var scene in scenes)
         {
-            var who = Words(u!["BasicSpeechDataQualifier"]?["Attributes"]?["Metadata"]?["SpeakerIdentity"]);
-            var said = Words(u["BasicSpeechDataQualifier"]?["Attributes"]?["Metadata"]?["ContentDescription"]?["TextObject"]);
-            lines.Add($"{(who.Length > 0 ? who : "Someone")}: {(said.Length > 0 ? said : "(no words)")}");
+            var span = SpanOf(scene?["BMSDescriptorsSpaceTime"]?["Time"]);
+            if (Part(scene, "BasicSpeechSceneDescriptors")?[0]?["ObjectIDOrObject"]?[0] is JsonObject u)
+            {
+                var meta = u["BasicSpeechDataQualifier"]?["Attributes"]?["Metadata"];
+                var label = meta?["SpeakerIdentity"]?["InstanceIdentifierData"]?[0]?["InstanceLabel"] is JsonValue l && l.TryGetValue<string>(out var s) ? s : "";
+                var who = label.Length == 0 || label is "speech" or "person" ? "voice not named" : label;
+                var words = Words(meta?["ContentDescription"]?["TextObject"]);
+                var from = span?.From ?? SpanOf(u["BasicSpeechObjectTime"])?.From ?? 0;
+                var to = span?.To ?? from;
+                var at = Place(u["BasicSpeechObjectSpaceTime"]?["SpatialAttitude1"]);
+                rows.Add(new Row(from, $"Speech {Clock(from)} to {Clock(to)}, {who}", words.Length > 0 ? words : "(no words)", at.Length > 0 ? $"the speaker is seen at {at}" : ""));
+            }
+            if (Part(scene, "BasicVisualSceneDescriptors") is not null)
+            {
+                var from = span?.From ?? 0; var to = span?.To ?? from;
+                rows.Add(new Row(from, "", "", $"Pictures from {Clock(from)} to {Clock(to)}"));
+                picturesEnd = Math.Max(picturesEnd, to);
+                foreach (var o in scene!["BasicObjectsData"] as JsonArray ?? [])
+                {
+                    var attitude = o?["BXOSpaceTime"]?["SpatialAttitude1"];
+                    var name = o?["BXOOrBXOID"]?["VisualQualifier"]?["Attributes"]?["ObjectID"]?["InstanceIdentifierData"]?[0]?["InstanceLabel"] is JsonValue lv && lv.TryGetValue<string>(out var ls) ? ls
+                             : attitude?["ObjectID"] is JsonValue ov && ov.TryGetValue<string>(out var os) ? os : "a face";
+                    if (SpanOf(o?["BXOSpaceTime"]?["Time"]) is { } moment) faces.Add((name, moment.From, Place(attitude)));
+                }
+            }
         }
-        return new Shown($"{scenes.Count} scenes: {speech} of speech, {pictures} of pictures.", lines);
+        // each face label: where it is first seen, and where it is seen no more (a gap of more than two seconds ends a stay)
+        var lastSeen = faces.Count > 0 ? faces.Max(f => f.Time) : 0;
+        foreach (var group in faces.GroupBy(f => f.Label))
+        {
+            var times = group.Select(f => f.Time).Distinct().Order().ToList();
+            var most = group.GroupBy(f => Math.Round(f.Time, 2)).Max(g => g.Count());
+            var stayFrom = times[0]; var previous = times[0];
+            void Stay(double from, double to)
+            {
+                var first = group.Where(f => Math.Abs(f.Time - from) < 1e-6).Select(f => f.Place).FirstOrDefault() ?? "";
+                rows.Add(new Row(from, "", "", $"{group.Key} appears{(first.Length > 0 ? " at " + first : "")}{(most > 1 ? $" (up to {most} at once)" : "")}"));
+                if (to < lastSeen - 0.5) rows.Add(new Row(to, "", "", $"{group.Key} is no longer seen"));
+            }
+            foreach (var t in times.Skip(1))
+            {
+                if (t - previous > 2) { Stay(stayFrom, previous); stayFrom = t; }
+                previous = t;
+            }
+            Stay(stayFrom, previous);
+        }
+        return new Shown($"{scenes.Count} scenes: {speech} of speech, {pictures} of pictures.", [.. rows.OrderBy(r => r.Time).ThenBy(r => r.Audio.Length == 0)]);
     }
 
     // The device named "Programme": TV Splitting's stand-in. It gives the auxiliary text (if there is one), the pictures and the sound, each once, and then waits for the workflow to end.
