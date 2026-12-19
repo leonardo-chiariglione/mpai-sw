@@ -33,6 +33,7 @@ public partial class NntShell : ComponentBase
     private double strength = 0.3;
     private bool busy;
     private List<string> manual = [];
+    private string what = "";
     private string[] headings = ["", "", ""];
     private List<string[]> rows = [];
     private CancellationTokenSource? stop;
@@ -52,7 +53,7 @@ public partial class NntShell : ComponentBase
 
     protected override async Task OnInitializedAsync()
     {
-        try { manual = [.. JsonNode.Parse(await Http.GetStringAsync("api/appinfo/NNT"))!["manual"]!.AsArray().Select(x => (string)x!)]; } catch { }
+        try { var info = JsonNode.Parse(await Http.GetStringAsync("api/appinfo/NNT"))!; manual = [.. info["manual"]!.AsArray().Select(x => (string)x!)]; what = (string?)info["whatItDoes"] ?? ""; } catch { }
     }
 
     private void Stop() { stop?.Cancel(); }

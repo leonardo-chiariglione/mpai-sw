@@ -1,17 +1,22 @@
 {
     "Name": "Neural Network Performance",
-    "Description": "Inserts a watermark in a neural network and measures what it costs and what it withstands: the imperceptibility of the watermark and its robustness against pruning, noise and quantisation.",
-    "WhatItDoes": "Neural Network Performance tests a traceability watermark in a neural network with the reference software of MPAI-NNW NNT V1.2 and the method of its technical report, NCT (No-Constraint Traceability, Institut Mines-Telecom). Imperceptibility: the network is trained without and with the watermark, and what each infers from the same testing data is compared. Robustness: the watermarked network is modified (pruning, noise, quantisation) and the Payload is read back from it.",
+    "Description": "Neural Network Performance tests a **traceability watermark** in a **neural network**: it inserts the watermark and measures **what it costs** and **what it withstands**. **Imperceptibility**: the network is trained without and with the watermark and what each infers from the same testing images is compared. **Robustness**: the watermarked network is modified (pruning, noise or quantisation) and the **Payload** is read back from it. It is a **demonstration**: the network is small and the images are synthetic, so **do not expect too much**.",
+    "WhatItDoes": "Neural Network Performance tests a **traceability watermark** in a **neural network**: it inserts the watermark and measures **what it costs** and **what it withstands**. **Imperceptibility**: the network is trained without and with the watermark and what each infers from the same testing images is compared. **Robustness**: the watermarked network is modified (pruning, noise or quantisation) and the **Payload** is read back from it. It is a **demonstration**: the network is small and the images are synthetic, so **do not expect too much**.",
     "Icon": "icon.svg",
     "Version": "1.2",
     "Standard": "MPAI-NNW NNT V1.2",
     "UseCase": "NNT",
     "NoModule": true,
     "Manual": [
-        "Choose the test: imperceptibility (watermark inserted after or during training) or robustness against a modification.",
-        "For robustness, choose the modification and its strength.",
-        "Type the Payload: a string of 0 and 1 (16 symbols are used here).",
-        "Press Run. The network is small and the images are synthetic: a run takes seconds to a minute."
+        "**Choose the test**: the **imperceptibility** of the watermark, inserted after training or during training, or its **robustness** against a modification.",
+        "For robustness, **choose the modification** (pruning, noise or quantisation) and its **strength**.",
+        "**Type the Payload**: the Symbols hidden in the network, a string of 0 and 1 (2 to 64 symbols; 16 are proposed).",
+        "Press **Run**. The network is small and the images are synthetic: a run takes **seconds to a minute**. Press **Stop** to end it earlier.",
+        "The page shows a **table** and a **verdict**. For imperceptibility, it compares what the network without and with the watermark infers from the same images. For robustness, it shows the Payload read back from the modified network and counts the Symbols that **differ**.",
+        "**The method**: the watermark is **NCT** (No-Constraint Traceability, Institut Mines-Telecom), made available by Institut Mines-Telecom for demonstration only, with the reference software of MPAI-NNW NNT V1.2.",
+        "**What it is**: a **demonstration** on a small network and **synthetic chest-like images**, not on a real clinical network. **Do not expect too much**: the numbers show how the test works, not how a real network would behave.",
+        "**What not to expect**: results on **your own network or images**: you cannot give them. A strong modification can erase the watermark, and a Payload read back with some Symbols wrong is a normal outcome of the test, not an error.",
+        "**Nothing is kept** of your run: the App keeps no data of yours."
     ],
     "Warning": "A demonstration with a small network and synthetic chest-like images. The watermark method is NCT, made available by Institut Mines-Telecom for demonstration purposes only.",
     "Keywords": [
