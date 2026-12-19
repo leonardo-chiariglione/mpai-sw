@@ -36,8 +36,8 @@ else
   {
     <header class="intro">
       <h1>@intro.Name</h1>
-      @if (intro.Demo.Length > 0) { <p>@intro.Demo</p> }
-      @if (intro.Interaction.Length > 0) { <p>@intro.Interaction</p> }
+      @if (intro.Demo.Length > 0 && directApp != "CPP") { <p>@intro.Demo</p> }          @* CPP has its description beside the sliders *@
+      @if (intro.Interaction.Length > 0 && directApp != "CPP") { <p>@intro.Interaction</p> }
     </header>
   }
   else if (!string.IsNullOrEmpty(AppTitle))
@@ -106,7 +106,7 @@ else
   {
     <p class="shown">@Shown</p>
   }
-  <p class="instruction">@Instruction</p>
+  @if (directApp != "CPP") { <p class="instruction">@Instruction</p> }
 
   @if (choosingLanguages)
   {
@@ -178,10 +178,10 @@ else
   {
     <div class="company">
      <div class="cppmain">
-      <div class="languages">
-        <span>A company:</span>
+      <div class="languages types">
         @foreach (var c in companies) { <button @onclick="() => PickCompany(c.Name, c.File)">@c.Name</button> }
       </div>
+      <p class="note">Choose a company type, then use the sliders to change its values and press Run again.</p>
       <div class="languages">
         <label>Or a file of your own: <InputFile OnChange="CompanyFileChosen" accept=".json,application/json" /></label>
         <label>Within <select @onchange="HorizonChosen"><option value="12" selected>12</option><option value="24">24</option><option value="36">36</option></select> months</label>

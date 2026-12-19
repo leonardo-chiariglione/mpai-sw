@@ -1522,8 +1522,8 @@ public partial class MainWindow : Window
         main.Children.Add(new System.Windows.Controls.ScrollViewer { Content = below, VerticalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Auto });
 
         // THE RIGHT-HAND PANEL: what the App is, the data the model was trained on, and the warning
-        System.Windows.Controls.TextBlock Head(string t) => new() { Text = t, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 4) };
-        System.Windows.Controls.TextBlock Para(string t) => new() { Text = t, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) };
+        System.Windows.Controls.TextBlock Head(string t) => new() { Text = t, FontWeight = FontWeights.SemiBold, FontSize = 19, Margin = new Thickness(0, 0, 0, 6) };
+        System.Windows.Controls.TextBlock Para(string t) => new() { Text = t, TextWrapping = TextWrapping.Wrap, FontSize = 16, Margin = new Thickness(0, 0, 0, 16) };
         var about = new System.Windows.Controls.StackPanel { Margin = new Thickness(14) };
         about.Children.Add(Head("About Company Performance Prediction"));
         about.Children.Add(Para("Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its climate, cyber and secondary risks), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most."));
@@ -1536,12 +1536,12 @@ public partial class MainWindow : Window
             Child = new System.Windows.Controls.TextBlock
             {
                 Text = "This is a demonstration implementation of Company Performance Prediction. No financial or investment decision should be made using this CPP implementation. The model was trained on companies of Poland and is not for real companies.",
-                TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.Bold
+                TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.Bold, FontSize = 16
             }
         });
         var root = new System.Windows.Controls.Grid();
         root.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        root.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(340) });
+        root.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         System.Windows.Controls.Grid.SetColumn(main, 0);
         var aboutScroll = new System.Windows.Controls.ScrollViewer { Content = about, VerticalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Auto };
         System.Windows.Controls.Grid.SetColumn(aboutScroll, 1);
