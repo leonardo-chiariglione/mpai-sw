@@ -5,7 +5,7 @@
     "Manual": [
         "Press **Run** and wait until the App shows its Start button (starting may take a minute or two).",
         "Press **Start**: the avatar says what the App does.",
-        "**Choose** a company: press one of the ready-made ones, or give a JSON file of your own.",
+        "**Choose** a company: press one of the ready-made ones, or give the data of a company of your own: its Financial Descriptors, its Governance Descriptors and, where available, its risk descriptors, as MPAI-CUI specifies them.",
         "**Choose** the horizon: 12, 24 or 36 months.",
         "The report shows the **probability of default**, the probability of discontinuity and the figures that weigh most.",
         "**Choose** another company: its report appears beside the one before.",
@@ -33,7 +33,7 @@
         "en"
     ],
     "Asks": [
-        "a company (ready-made, or a JSON file of your own)",
+        "a company (ready-made, or the Financial Descriptors, Governance Descriptors and risk descriptors of your own)",
         "the prediction horizon",
         "what-if changes of five figures"
     ],
