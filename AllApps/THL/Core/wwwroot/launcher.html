@@ -493,6 +493,7 @@ function typePicker(items) {
   const open = (i, b) => { pickedApp = i.id; right.querySelectorAll('.papp').forEach(x => x.classList.toggle('on', x === b)); detail.innerHTML = ''; detail.appendChild(i.card()); const col = document.querySelector('.content'), under = detail.getBoundingClientRect().bottom - col.getBoundingClientRect().bottom; if (under > 0) col.scrollTop += under + 8; };
   const show = t => {
     pickedType = t;
+    if (pickedApp && typeOf(pickedApp) !== t) { pickedApp = null; detail.innerHTML = ''; }          // the card of an App belongs to its own category (2026-12-19, the user: Register for access stayed under About Thalia)
     left.querySelectorAll('.ptype').forEach(d => d.classList.toggle('on', d.dataset.t === t));
     right.innerHTML = '';
     if (t === ABOUT_THALIA) { const a = document.createElement('div'); a.className = 'pabout'; for (const x of ABOUT_THALIA_TEXT) a.appendChild(thaliaParagraph(x)); right.appendChild(a); return; }
