@@ -32,13 +32,14 @@ $groups['AMDs']                         = @('AIMs\AMDs')
 $groups['Avatar, page, pictures, schemas'] = @('AIF\UserAgent\Assets', 'AIF\UserAgent\Orchestration\MPAI-MAS.orch', 'AIF\UserAgent\PhysicalLayer\Browser', 'AllApps\THL\Core\wwwroot',
                                              'Access\THL\seasons', 'Access\CAE', 'Apps\CAE\ASM\Access\AsmApplicationContext.json', 'Services\schemas')
 # the Apps: the files the Service and the host read, not the build trees (Standalone, Host, Server, Controller, Ua, Voice)
-$apps = [ordered]@{ ACR = 'MMC'; MAC = 'MMC'; AMQ = 'MMC'; NPR = 'MMC'; MTS = 'MMC'; MCA = 'MMC'; ARP = 'CAE'; EAE = 'CAE'; ASM = 'CAE'; HBE = 'AIH'; HFE = 'AIH'; TMA = 'OSD' }
+$apps = [ordered]@{ ACR = 'MMC'; MAC = 'MMC'; AMQ = 'MMC'; NPR = 'MMC'; MTS = 'MMC'; MCA = 'MMC'; ARP = 'CAE'; EAE = 'CAE'; ASM = 'CAE'; HBE = 'AIH'; HFE = 'AIH'; TMA = 'OSD'; CPP = 'CUI' }
 $appFiles = @()
 foreach ($id in $apps.Keys) {
     $d = "Apps\$($apps[$id])\$id"
     $appFiles += Get-ChildItem $d -File | Where-Object { $_.Extension -in '.json', '.orch', '.svg' } | ForEach-Object { $_.FullName.Substring($src.Length + 1) }
 }
 $appFiles += 'Apps\CAE\ASM\Grammar'
+$appFiles += 'Apps\CUI\CPP\Files'              # CPP: the ready-made companies its page offers (2026-12-19)
 $groups['The nine Apps'] = $appFiles
 $groups['Test files of the pages'] = @('Test\App\AMQ', 'Test\App\ARP', 'Test\App\NPR', 'Test\App\EAE', 'Test\App\TMA', 'Test\Data\Capture', 'Test\Data\Speech', 'Test\Data\Newspapers', 'Test\Data\Music',
                                        'Test\Data\Images\Animals', 'Test\Data\Images\Landscapes', 'Test\Data\Images\Landscapes-public-domain', 'Test\Data\Images\Monuments', 'Test\Data\Images\People')

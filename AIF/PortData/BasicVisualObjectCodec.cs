@@ -131,6 +131,16 @@ public sealed class BasicVisualObjectCodec : IPortDataCodec
         // An Object in the internal form already (flat Data) is returned as it is.
         if (root["BasicVisualObjectData"] is null && root["Data"] is not null) return root.ToJsonString();
 
+        // A VIDEO - several pictures in BasicVisualObjectData, each with its own Data (the pictures of a television programme as TV Splitting gives them, with their FrameRate in
+        // BasicVisualObjectProperties) - is returned as it is: the typed model below holds ONE picture, and would keep the first and drop the rest and the frame rate
+        // (2026-12-19: Television Media Analysis through a Controller found no Scene of pictures; the Module has read the frames of this form since its first test).
+        if (root["BasicVisualObjectData"] is JsonArray frames)
+        {
+            var inline = 0;
+            foreach (var frame in frames) if (frame is JsonObject { } f && f["Data"] is not null) inline++;
+            if (inline > 1) return root.ToJsonString();
+        }
+
         var visual = new BasicVisualObject
         {
             BasicVisualObjectID = (string?)root["BasicVisualObjectID"] ?? string.Empty,
