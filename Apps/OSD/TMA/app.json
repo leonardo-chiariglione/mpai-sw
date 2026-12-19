@@ -26,7 +26,7 @@
     "UseCase": "TMA",
     "Module": "1OSD-TMA-V1.5-I01",
     "Keywords": ["television", "programme", "speakers", "faces", "transcript", "events"],
-    "Categories": ["Media"],
+    "Categories": ["Television"],
     "Languages": ["en"],
     "Asks": ["a video of the programme", "optionally, a text that says what the programme is about"],
     "Keeps": "Nothing: the Multimodal Event Descriptors are written where the user says."

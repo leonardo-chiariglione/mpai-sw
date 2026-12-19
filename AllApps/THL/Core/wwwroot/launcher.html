@@ -437,7 +437,7 @@ function render() {
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
 const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HBE: 'Health', HFE: 'Health', HCI: 'Connected Autonomous Vehicle', CAO: 'Metaverse', TEC: 'Metaverse', AVS: 'Conference', VCA: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
-  CPP: 'Finance', TMA: 'Media', LIFE: 'Metaverse', MEET: 'Metaverse', SHOW: 'Metaverse', SDR: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
+  CPP: 'Finance', TMA: 'Television', LIFE: 'Metaverse', MEET: 'Metaverse', SHOW: 'Metaverse', SDR: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
 // ABOUT THALIA (2026-12-15), THL Web only: a Type of its own, first in the list, whose panel says what Thalia is instead of listing Apps; the same words are over the sign-in card.
 const ABOUT_THALIA = 'About Thalia';
 const ABOUT_THALIA_TEXT = ['Welcome to Thalia, a demo service of AI-based applications based on MPAI standards.',
@@ -449,7 +449,7 @@ function aboutThaliaCard() {
   for (const t of ABOUT_THALIA_TEXT) { const p = document.createElement('p'); p.className = 'desc'; p.textContent = t; c.appendChild(p); }
   return c;
 }
-const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Health', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
+const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Health', 'Metaverse', 'Performance', 'Search', 'Speech', 'Television', 'Text', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
 const NOT_PICKED = new Set(['VMS']);                                    // not an App to run: VMS is part of Avatar-Based Videoconference (the user: "NO TO VMS")
 let pickedType = null, pickedApp = null, shownApp = null;                                     // kept while Thalia redraws (the runs are refreshed)
