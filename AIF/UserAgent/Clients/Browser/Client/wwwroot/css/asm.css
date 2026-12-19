@@ -119,3 +119,5 @@ body.lady-in-pane .asm .bottom:not(.naming) input, body.lady-in-pane .asm .botto
 body.lady-in-pane .rca .row textarea, body.lady-in-pane .rca .row .enter { display:none; }
 /* and what an App says is The Response there: not written a second time on its page */
 body.lady-in-pane .asm .said { display:none; }
+/* ASM: the page of the scene waits behind the first page until Start, at its full size so that the avatar in it is made at its size (2026-12-19) */
+.asm[hidden] { display:flex !important; position:absolute; left:-20000px; top:0; width:100vw; height:100vh; visibility:hidden; }

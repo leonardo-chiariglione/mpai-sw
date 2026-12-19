@@ -5,7 +5,37 @@
 @* AUDIO SCENE MANAGEMENT IN A BROWSER: the words, the scene from above, the avatar, what the person loads and says. See AsmShell.razor.cs. *@
 
 @* the arrows bring back past instructions from anywhere on the page, whatever is displayed (2026-12-07): tabindex, so that a click on a table or the scene stays within it *@
-<div class="asm" tabindex="-1" style="outline:none" @onkeydown="ArrowsAsync">
+@* THE FIRST PAGE (2026-12-19, the user): the same arrangement as Register for access and Qualify for access - the title and what it does on top, the boxes on the left, How to use it on the right -
+   and the Start button here. The page of the scene is below and is shown once the App has started; it stays in the page (hidden) so that the avatar is there when Start is pressed. *@
+@if (!started)
+{
+<div class="asm hfe acc">
+  <header>
+    <h1>@(about?.Name ?? "Audio Scene Management")</h1>
+    <p>@BoldText.Of(about?.What ?? "")</p>
+  </header>
+  <div class="said"><div class="answer">@answer</div></div>
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own step">
+      <h2>Start</h2>
+      <p class="note">It will ask for: typed text, microphone, and where to keep your sounds and scenes. Press the Voice button under the avatar to speak. The first time, it takes a minute.</p>
+      <div class="picks"><button class="act go" @onclick="StartAsync">Start</button></div>
+    </div>
+    <p class="note status">@status</p>
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (about is null || about.Manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in about.Manual) { <li>@BoldText.Of(line)</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
+  </div>
+</div>
+}
+<div class="asm" tabindex="-1" style="outline:none" @onkeydown="ArrowsAsync" hidden="@(!started)">
   <div class="top">
     <div class="said">
       <div><b>My Command:</b> @heard</div>
@@ -61,11 +91,7 @@
     <div class="ask">What do I call it? Press Enter to keep the name in the box, or type another and press Enter.</div>
   }
   <div class="bottom @(naming is null ? "" : "naming")">
-    @if (!started)
-    {
-      <button class="start" @onclick="StartAsync">Start</button>
-    }
-    else
+    @if (started)
     {
       <input id="asmtyped" @ref="typedBox" @bind="typed" @bind:event="oninput" @onkeydown="Key" disabled="@(voice && naming is null)"
              placeholder="@(naming is null ? "Type what you want, for example: move the violin 2 metres to the right" : "Type the name and press Enter")" />

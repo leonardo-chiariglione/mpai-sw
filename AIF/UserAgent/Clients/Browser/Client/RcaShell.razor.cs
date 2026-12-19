@@ -44,17 +44,7 @@ public partial class RcaShell : ComponentBase
     // WHAT THE PAGE SAYS AT ITS TOP is what the App says of itself (app.json: Name, Demo, Interaction; Start is the first line in the pane).
     private WebAppDirectory.Descriptor? intro;
     private List<string> accessManual = [];
-    // **these** words of a line are shown in bold (what an app.json says; nothing else in it is markup)
-    private static Microsoft.AspNetCore.Components.RenderFragment Bold(string text) => builder =>
-    {
-        var parts = text.Split("**");
-        for (var k = 0; k < parts.Length; k++)
-        {
-            if (parts[k].Length == 0) continue;
-            if (k % 2 == 1) { builder.OpenElement(0, "b"); builder.AddContent(1, parts[k]); builder.CloseElement(); }
-            else builder.AddContent(2, parts[k]);
-        }
-    };
+    private static Microsoft.AspNetCore.Components.RenderFragment Bold(string text) => BoldText.Of(text);
     protected override async Task OnInitializedAsync()
     {
         if (directApp is { Length: > 0 } && directApp is not ("ASM" or "ARP" or "EAE" or "NPR" or "HBE" or "HFE" or "TMA" or "NNT"))

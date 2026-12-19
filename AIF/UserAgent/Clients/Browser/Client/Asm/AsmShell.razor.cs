@@ -29,6 +29,9 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
     [Inject] private IJSRuntime Js { get; set; } = default!;
 
     private bool started, ready, voice, profileShown, speaking, playing;
+    // what the first page says: the descriptor of the App (app.json), the same lines as Thalia's list
+    private sealed record About(string Name, string What, List<string> Manual);
+    private About? about;
     private string heard = "", answer = "Press Start. The first time it takes a minute.", status = "", typed = "";
     private TaskCompletionSource<string?>? naming;
     private CancellationTokenSource? stopping, speakingStop;
@@ -53,6 +56,16 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
 
     // IN THALIA her Voice and Text, and her words, are in Thalia's pane: what is shown there follows this page, and what is pressed there comes here.
     private DotNetObjectReference<AsmShell>? self;
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var d = JsonNode.Parse(await Http.GetStringAsync("api/appinfo/ASM"))!;
+            about = new About((string?)d["name"] ?? "Audio Scene Management", (string?)d["whatItDoes"] ?? "",
+                              [.. (d["manual"]?.AsArray() ?? []).Select(x => (string)x!)]);
+        }
+        catch { }
+    }
     protected override async Task OnAfterRenderAsync(bool first)
     {
         if (first) await Js.InvokeVoidAsync("rca.paneListen", self = DotNetObjectReference.Create(this));
