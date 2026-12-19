@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 
 using Mpai.Core;
@@ -30,7 +31,8 @@ public partial class TmaShell : ComponentBase
     private string programme = "", about = "";
     private double seconds = 30;
     private string said = "Choose a programme and press Analyse the programme. It takes several times as long as the part analysed.";
-    private bool busy;
+    private bool busy, canGive;
+    private const string Own = "Your video";
     private Shown? result;
     private JsonObject? events;                 // the last Multimodal Event Descriptors, with marks in place of pictures and sound
     private string? eventsUrl;
@@ -50,12 +52,45 @@ public partial class TmaShell : ComponentBase
         try { manual = [.. JsonNode.Parse(await Http.GetStringAsync("api/appinfo/TMA"))!["manual"]!.AsArray().Select(x => (string)x!)]; } catch { }
         try
         {
-            programmes = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/tma/programmes")) ?? [];
+            var listed = JsonNode.Parse(await Http.GetStringAsync("api/tma/programmes"))!;
+            programmes = [.. listed["programmes"]!.AsArray().Select(x => (string)x!)];
+            canGive = (bool?)listed["canGive"] ?? false;
             if (programmes.Count > 0) programme = programmes[0];
         }
         catch (Exception e) { said = "The programmes could not be listed: " + e.Message; }
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
+    }
+
+    private async Task OwnChosenAsync(InputFileChangeEventArgs e)
+    {
+        busy = true; said = $"Sending your video ({e.File.Name}); it takes as long as your line allows..."; StateHasChanged();
+        try
+        {
+            using var stream = e.File.OpenReadStream(150L * 1024 * 1024);
+            using var content = new StreamContent(stream);
+            content.Headers.ContentType = new("application/octet-stream");
+            using var answer = await Http.PostAsync("api/tma/own?name=" + Uri.EscapeDataString(e.File.Name), content);
+            if (!answer.IsSuccessStatusCode) { said = await answer.Content.ReadAsStringAsync(); return; }
+            if (!programmes.Contains(Own)) programmes.Add(Own);
+            programme = Own; result = null; events = null; eventsUrl = null;
+            said = "Your video is on the server. Say how many seconds of it to analyse, and press Analyse the programme.";
+        }
+        catch (IOException) { said = "That video is too large: at most 150 MB."; }
+        catch (Exception x) { said = "Your video could not be sent: " + x.Message; }
+        finally { busy = false; }
+    }
+
+    private async Task RemoveOwnAsync()
+    {
+        try
+        {
+            using var answer = await Http.PostAsync("api/tma/own/remove", new StringContent("{}", Encoding.UTF8, "application/json"));
+            programmes.Remove(Own);
+            if (programme == Own) programme = programmes.FirstOrDefault() ?? "";
+            said = "Your video is removed from the server.";
+        }
+        catch (Exception x) { said = "Your video could not be removed: " + x.Message; }
     }
 
     private void Stop() { stop?.Cancel(); said = "Stopping..."; }

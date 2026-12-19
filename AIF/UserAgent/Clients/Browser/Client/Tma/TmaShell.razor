@@ -1,4 +1,5 @@
 @namespace Mpai.RcaWeb.Tma
+@using Microsoft.AspNetCore.Components.Forms
 
 @* TELEVISION MEDIA ANALYSIS IN A BROWSER (2026-12-19): choose a television programme of this server, say how many seconds of it to analyse and, if you wish, what it is about; the Module
    says who speaks when, what is said and what is shown. The pictures and the sound stay on the server. See TmaShell.razor.cs. *@
@@ -25,6 +26,14 @@
           <select value="@programme" disabled="@busy" @onchange="e => programme = e.Value?.ToString() ?? string.Empty">
             @foreach (var p in programmes) { <option value="@p">@p</option> }
           </select>
+          @if (programmes.Contains(Own)) { <button class="act" disabled="@busy" @onclick="RemoveOwnAsync">Remove my video</button> }
+        </div>
+      }
+      @if (canGive)
+      {
+        <p class="note">Or give your own video: mp4, mkv, avi, mov or webm, at most 150 MB. It is kept on the server for you alone, until you give another one or remove it.</p>
+        <div class="picks">
+          <label class="act">Your video...<InputFile OnChange="OwnChosenAsync" accept=".mp4,.mkv,.avi,.mov,.webm,video/*" disabled="@busy" /></label>
         </div>
       }
     </div>

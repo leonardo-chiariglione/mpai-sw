@@ -14,7 +14,7 @@
         "Cancel a dialog, or press Stop in Thalia, to end the App."
     ],
     "WebManual": [
-        "Choose a programme from the list: these are programmes kept on the server.",
+        "Choose a programme from the list: these are programmes kept on the server. Or give your own video (mp4, mkv, avi, mov or webm, at most 150 MB): it is kept on the server for you alone, until you give another one or press Remove my video.",
         "Type how many seconds of it to analyse, from its start (5 to 120). Optionally, type what the programme is about and who is in it.",
         "Press Analyse the programme. The server splits the part you asked for into its pictures and sound, and the Module analyses them. This takes several times as long as the part analysed. The pictures and the sound stay on the server.",
         "The page shows how many scenes have been found so far. The analysis is finished when nothing new has come for 150 seconds. Press Stop to end it earlier.",

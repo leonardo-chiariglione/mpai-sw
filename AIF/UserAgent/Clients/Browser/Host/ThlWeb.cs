@@ -423,16 +423,59 @@ static class ThlWeb
         // page gives them to the Module. What the Module gives (the Multimodal Event Descriptors) comes to the page the same way, and the person takes the whole file from /api/tma/events.
         var programmeFolder = Path.Combine(root, "Test", "App", "TMA");
         string[] programmeTypes = [".mp4", ".mkv", ".avi", ".mov", ".webm"];
-        Dictionary<string, string> Programmes() => !Directory.Exists(programmeFolder) ? new() : Directory.GetFiles(programmeFolder).Where(f => programmeTypes.Contains(Path.GetExtension(f).ToLowerInvariant()))
-            .OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToDictionary(f => Path.GetFileName(f), f => f, StringComparer.Ordinal);
-        app.MapGet("/api/tma/programmes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(Programmes().Keys));
+        const string OwnVideo = "Your video";
+        const long OwnMost = 150L * 1024 * 1024;                                                     // the most a person can give: their own video, kept here for them alone
+        // the video a person gave: one for each person, in a folder named by a hash of their email, replaced by the next they give (or removed by them)
+        string? OwnFolder(Person person) => person.Email is not { Length: > 0 } email ? null : Path.Combine(root, "Support", "THL-Web", "tma-own",
+            Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(email.Trim().ToLowerInvariant())))[..24]);
+        string? OwnFile(Person person) => OwnFolder(person) is { } d && Directory.Exists(d) ? Directory.GetFiles(d).FirstOrDefault(f => Path.GetFileName(f).StartsWith("video", StringComparison.Ordinal)) : null;
+        Dictionary<string, string> Programmes(Person person)
+        {
+            var list = !Directory.Exists(programmeFolder) ? new() : Directory.GetFiles(programmeFolder).Where(f => programmeTypes.Contains(Path.GetExtension(f).ToLowerInvariant()))
+                .OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToDictionary(f => Path.GetFileName(f), f => f, StringComparer.Ordinal);
+            if (OwnFile(person) is { } own) list[OwnVideo] = own;
+            return list;
+        }
+        app.MapGet("/api/tma/programmes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is not { } w ? Results.StatusCode(401) : Results.Json(new { programmes = Programmes(w.Person).Keys, canGive = OwnFolder(w.Person) is not null }));
+        // THE PERSON'S OWN VIDEO: the body of the request is the file itself (mp4, mkv, avi, mov or webm, at most 150 MB); it stays on this machine and only for this person
+        app.MapPost("/api/tma/own", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
+            if (await SignedIn(ctx) is not { } w) return Results.Text("Sign in with your email and password first.", statusCode: 401);
+            if (OwnFolder(w.Person) is not { } folder) return Results.Text("Your video cannot be kept: this server does not know whose it would be.", statusCode: 503);
+            var extension = Path.GetExtension(ctx.Request.Query["name"].ToString()).ToLowerInvariant();
+            if (!programmeTypes.Contains(extension)) return Results.Text("That is not a video this page takes: mp4, mkv, avi, mov or webm.", statusCode: 415);
+            if (ctx.Request.ContentLength is > OwnMost) return Results.Text("That video is too large: at most 150 MB.", statusCode: 413);
+            if (ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = OwnMost;
+            Directory.CreateDirectory(folder);
+            var part = Path.Combine(folder, "incoming.part");
+            try
+            {
+                await using (var file = File.Create(part)) await ctx.Request.Body.CopyToAsync(file, ctx.RequestAborted);
+                foreach (var old in Directory.GetFiles(folder, "video*")) File.Delete(old);
+                File.Move(part, Path.Combine(folder, "video" + extension));
+                return Results.Json(new { name = OwnVideo });
+            }
+            catch (Exception e) when (e is IOException or Microsoft.AspNetCore.Http.BadHttpRequestException or OperationCanceledException)
+            {
+                try { File.Delete(part); } catch (IOException) { }
+                return Results.Text("Your video could not be received" + (e is Microsoft.AspNetCore.Http.BadHttpRequestException ? ": it is too large (at most 150 MB)." : "."), statusCode: 400);
+            }
+        });
+        app.MapPost("/api/tma/own/remove", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
+            if (await SignedIn(ctx) is not { } w) return Results.StatusCode(401);
+            if (OwnFolder(w.Person) is { } folder && Directory.Exists(folder)) foreach (var old in Directory.GetFiles(folder)) File.Delete(old);
+            return Results.Ok();
+        });
         var splitting = new SemaphoreSlim(1, 1);                                           // one programme is split at a time
         app.MapPost("/api/tma/prepare", async Task<IResult> (HttpContext ctx) =>
         {
             if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
-            if (await SignedIn(ctx) is null) return Results.Text("Sign in with your email and password first.", statusCode: 401);
+            if (await SignedIn(ctx) is not { } who) return Results.Text("Sign in with your email and password first.", statusCode: 401);
             var said = await Given(ctx);
-            if (!Programmes().TryGetValue((string?)said["name"] ?? "", out var video)) return Results.Text("That programme is not here.", statusCode: 404);
+            if (!Programmes(who.Person).TryGetValue((string?)said["name"] ?? "", out var video)) return Results.Text("That programme is not here.", statusCode: 404);
             var seconds = Math.Clamp(double.TryParse(said["seconds"]?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var n) ? n : 30, 5, 120);
             var ffmpeg = FfmpegPath();
             if (ffmpeg is null) return Results.Text("ffmpeg is not on this machine: the programme cannot be split.", statusCode: 503);
