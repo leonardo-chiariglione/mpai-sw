@@ -174,4 +174,20 @@ public class NnwEvaluationTests(ITestOutputHelper output)
             () => retrieved is not null && errors is not null);
         Assert.Equal(0, JsonNode.Parse(errors!)!["CountErrorData"]!.GetValue<int>());
     }
+
+    // The Service and the page refuse a Data Type they do not know: the Data Types of these Modules cross the wire as the JSON instance of their schema.
+    [Fact]
+    public void TheDataTypesOfTheModulesCrossTheWire()
+    {
+        var codecs = Mpai.Aif.PortData.PortDataCodecs.Default();
+        var files = Path.Combine(Repository.Root, "Apps", "NNW", "NNT", "Files");
+        var wrapped = NnwEvaluation.ParametersOf("p", JsonNode.Parse(File.ReadAllText(Path.Combine(files, "trained-network.json")))!.AsObject()).ToJsonString();
+        foreach (var (type, json) in new[] { ("NNW-DST-V1.2", File.ReadAllText(Path.Combine(files, "testing.json"))), ("NNW-PLD-V1.2", NnwJson.PayloadObject("p", Bits).ToJsonString()),
+                                             ("NNW-PRM-V1.2", wrapped), ("AIP-MLO-V1.0", File.ReadAllText(Path.Combine(files, "trained-network.json"))) })
+        {
+            Assert.True(codecs.Knows(type), type);
+            Assert.Equal(json, codecs.ToInternal(type, codecs.ToWire(type, json)));
+        }
+        foreach (var type in new[] { "NNW-INF-V1.2", "NNW-CER-V1.2", "NNW-WLC-V1.2" }) Assert.True(codecs.Knows(type), type);
+    }
 }

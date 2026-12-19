@@ -106,6 +106,15 @@ public sealed class PortDataCodecs
             .Register(new JsonObjectCodec("MMM-ACT-V2.2"))
             .Register(new JsonObjectCodec("MMM-PAC-V2.2"))
             // Live Theatrical Performance (XRV-LTP, 2026-11-26): the show's documents and the data of the two venues, so that the LTP App can run its Module on the MAS instance
+            // Neural Network Performance (MPAI-NNW NNT V1.2, 2026-12-19): the datasets, Payload, Parameters, Inferences and error count of the evaluation Modules, and the ML Model Object the
+            // watermarking AIMs take and give, the JSON instance of their schema, inside and on the wire.
+            .Register(new JsonObjectCodec("NNW-DST-V1.2"))
+            .Register(new JsonObjectCodec("NNW-PLD-V1.2"))
+            .Register(new JsonObjectCodec("NNW-PRM-V1.2"))
+            .Register(new JsonObjectCodec("NNW-INF-V1.2"))
+            .Register(new JsonObjectCodec("NNW-CER-V1.2"))
+            .Register(new JsonObjectCodec("NNW-WLC-V1.2"))
+            .Register(new JsonObjectCodec("AIP-MLO-V1.0"))
             .Register(new JsonObjectCodec("XRV-SCR-V1.0"))
             .Register(new JsonObjectCodec("XRV-ATB-V1.0"))
             .Register(new JsonObjectCodec("XRV-SVA-V1.0"))

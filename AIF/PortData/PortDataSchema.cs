@@ -73,6 +73,13 @@ public static class PortDataSchema
         ["CAE-UCM-V1.0"] = "CAE3/V1.0/data/UserCommand.json",
 
         // The Data Types of Company Performance Prediction (the Governance Descriptors carry the Header of the Governance Statements).
+        ["NNW-DST-V1.2"] = "NNW1/V1.2/data/Dataset.json",
+        ["NNW-PLD-V1.2"] = "NNW1/V1.2/data/Payload.json",
+        ["NNW-PRM-V1.2"] = "NNW1/V1.2/data/Parameters.json",
+        ["NNW-INF-V1.2"] = "NNW1/V1.2/data/Inference.json",
+        ["NNW-CER-V1.2"] = "NNW1/V1.2/data/CountError.json",
+        ["NNW-WLC-V1.2"] = "NNW1/V1.2/data/Locator.json",
+        ["AIP-MLO-V1.0"] = "AIP/V1.0/data/MLModelObject.json",
         ["CUI-FND-V2.1"] = "CUI1/V2.1/data/FinancialDescriptors.json",
         ["CUI-GVS-V2.1"] = "CUI1/V2.1/data/GovernanceDescriptors.json",
         ["CUI-LRD-V2.1"] = "CUI1/V2.1/data/ClimateRiskDescriptors.json",
