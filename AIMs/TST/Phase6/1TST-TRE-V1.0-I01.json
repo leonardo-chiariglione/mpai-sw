@@ -8,8 +8,8 @@
   "InternalTypes":    [],
 
   "ExternalPorts":    [{"Name": "A",     "Direction": "Input",  "DataType": "TST-TXT-V1.0", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                       {"Name": "B",     "Direction": "Input",  "DataType": "TST-TXT-V1.0", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                       {"Name": "P",     "Direction": "Input",  "DataType": "TST-TXT-V1.0", "PortNumber": 3, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                       {"Name": "B",     "Direction": "Input",  "DataType": "TST-TXT-V1.0", "PortNumber": 2, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                       {"Name": "P",     "Direction": "Input",  "DataType": "TST-TXT-V1.0", "PortNumber": 3, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "EchoA", "Direction": "Output", "DataType": "TST-TXT-V1.0", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "EchoB", "Direction": "Output", "DataType": "TST-TXT-V1.0", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "EchoP", "Direction": "Output", "DataType": "TST-TXT-V1.0", "PortNumber": 3, "Technology": "Software", "Protocol": "", "IsRemote": false}],

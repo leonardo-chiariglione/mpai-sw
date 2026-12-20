@@ -143,6 +143,31 @@ public sealed partial class ContinuousExecutor
     // The leaf AIMs, as the Controller checks them at Start (M3215 3.5).
     public IEnumerable<DescriptorNode> Aims => leaves.Values;
 
+    // A LOOP IN THE TOPOLOGY (EXE-3): the AIMs that feed each other round, or null where there is none. An exchange fires each AIM once, after the AIMs that feed it, so a Module with
+    // a loop cannot run as one; the Controller refuses it at Start rather than leave its AIMs unfired.
+    public string? LoopOfAims()
+    {
+        var next = channels.Where(c => !c.Writer.IsBoundary)
+                           .SelectMany(c => c.Readers.Select(r => (From: c.Writer.Aim, To: r.Reader.Aim)))
+                           .GroupBy(e => e.From).ToDictionary(g => g.Key, g => g.Select(e => e.To).Distinct().ToList());
+        var state = new Dictionary<string, int>();     // 1 = on the way, 2 = done
+        var path = new List<string>();
+        string? found = null;
+        bool Visit(string aim)
+        {
+            state[aim] = 1; path.Add(aim);
+            foreach (var to in next.GetValueOrDefault(aim) ?? new List<string>())
+            {
+                if (state.GetValueOrDefault(to) == 1) { found = string.Join(" -> ", path.Skip(path.IndexOf(to)).Append(to)); return true; }
+                if (state.GetValueOrDefault(to) == 0 && Visit(to)) return true;
+            }
+            path.RemoveAt(path.Count - 1); state[aim] = 2;
+            return false;
+        }
+        foreach (var aim in next.Keys.ToList()) if (state.GetValueOrDefault(aim) == 0 && Visit(aim)) break;
+        return found;
+    }
+
     public int DeadlinesMissed(string aim)
     {
         lock (misses) return misses.GetValueOrDefault(aim).All;
@@ -614,8 +639,8 @@ public sealed partial class ContinuousExecutor
         }
     }
 
-    // EXE-6 FOR AN AIM THAT READS ITS OWN PORTS, not yet on (2026-11-14): AIMs of other standards declare required inputs their Modules do not supply, and would not
-    // run. To be switched on once their Metadata says truthfully which inputs are optional.
+    // EXE-6 FOR AN AIM THAT READS ITS OWN PORTS, still off (tried on 2026-12-20): the test AIMs now declare their unsupplied inputs optional, but the CAV AIMs wait for each other in a chain and for the vehicle's feedback inputs
+    // (CAV-INT, CAV-TRJ, CAV-FED), and the Highway test reads the indicator too late (night request N-93). To be switched on once their Metadata says truthfully which inputs are optional.
     private const bool GateRequiredInputs = false;
 
     // Until a Message is pending on every required input Port connected in the Module (EXE-6): what an AIM that reads its own Ports waits for before it runs.

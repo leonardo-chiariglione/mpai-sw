@@ -166,11 +166,12 @@ public class AccessSourcesTests : IDisposable
         Assert.Equal(AifError.OK, Agent(Path.Combine(work, "a1")).MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));
 
         Declare(file.Uri, new string('0', 64), false);                                      // not the data it names
-        var refused = Assert.ThrowsAny<Exception>(() => Agent(Path.Combine(work, "a2")).MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));
-        Assert.Contains("there is no such Source", refused.Message);
+        var agent2 = Agent(Path.Combine(work, "a2"));
+        Assert.Equal(AifError.Failed, agent2.MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));   // an outcome, not an exception (CTR-6)
+        Assert.Contains("there is no such Source", agent2.LastRefusal);
 
         Declare(new Uri(Path.Combine(work, "absent.bin")).AbsoluteUri, file.Sha, false);   // nothing there
-        Assert.ThrowsAny<Exception>(() => Agent(Path.Combine(work, "a3")).MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));
+        Assert.Equal(AifError.Failed, Agent(Path.Combine(work, "a3")).MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));
 
         Declare(new Uri(Path.Combine(work, "absent.bin")).AbsoluteUri, file.Sha, true);    // optional: the Module starts
         Assert.Equal(AifError.OK, Agent(Path.Combine(work, "a4")).MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));
@@ -228,22 +229,25 @@ public class AccessSourcesTests : IDisposable
             l3["AccessSources"] = list;
             File.WriteAllText(Path.Combine(amds, "1TST-NOP-V1.0-I01.json"), l3.ToJsonString());
         }
+        string? why = null;
         AifError Start(string access)
         {
             var amdStore = new AmdStore(amds); amdStore.Scan();
             var ua = new UserAgent(amdStore) { Access = new AccessStore(Path.Combine(work, access)) };
             ua.MPAI_AIFU_Controller_Initialize();
-            return ua.MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _);
+            var outcome = ua.MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _);
+            why = ua.LastRefusal;
+            return outcome;
         }
 
         Declare(paired);
         Assert.Equal(AifError.OK, Start("b1"));
 
         Declare(paired[1]);                                                                       // the partner is not declared
-        Assert.Contains("declares its Access wrongly", Assert.ThrowsAny<Exception>(() => Start("b2")).Message);
+        Assert.Equal(AifError.Failed, Start("b2")); Assert.Contains("declares its Access wrongly", why);
 
         Declare(paired[0] with { Uri = absent, IsOptional = true }, paired[1]);                  // the partner cannot be obtained
-        Assert.Contains("valid only with data", Assert.ThrowsAny<Exception>(() => Start("b3")).Message);
+        Assert.Equal(AifError.Failed, Start("b3")); Assert.Contains("valid only with data", why);
 
         Declare(paired[0] with { Uri = absent, IsOptional = true }, paired[1] with { IsOptional = true });   // both optional: the Module starts, the data is not given
         Assert.Equal(AifError.OK, Start("b4"));

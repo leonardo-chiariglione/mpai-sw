@@ -22,6 +22,20 @@ public sealed class RemoteTransport : ChannelTransport
 
     public override string Name => "Remote";
 
+    // THE GRANT OF A CHANNEL END (COM-4, CTR-H5). The Controller issues each Module it places a key, and gives it to the AIM hosts of that Module over the link it admitted. The Grant of a
+    // Channel end is the keyed hash of the Channel and the reader end it is for; every Message that crosses a link carries it, and the receiving transport checks it at every Message - so a peer
+    // that was not given the Module's key, or a frame made for another Channel or another end, delivers nothing.
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte[]> grantKeys = new(StringComparer.Ordinal);
+
+    public static byte[] NewGrantKey() => System.Security.Cryptography.RandomNumberGenerator.GetBytes(32);
+    public void SetGrantKey(string module, byte[] key) => grantKeys[module] = key;
+    public void ForgetGrantKey(string module) => grantKeys.TryRemove(module, out _);
+
+    private string? GrantOf(ChannelSpec spec, PortEnd reader) =>
+        grantKeys.TryGetValue(spec.Module, out var key)
+            ? Convert.ToBase64String(System.Security.Cryptography.HMACSHA256.HashData(key, System.Text.Encoding.UTF8.GetBytes($"{spec.Id}>{reader}")))
+            : null;
+
     // What a Message's JSON becomes as it leaves this machine: the payloads it
     // references inlined, by the store that holds them (M3215 3.6).
     public Func<ChannelSpec, string, string>? Leaving { get; set; }
@@ -67,7 +81,8 @@ public sealed class RemoteTransport : ChannelTransport
                 ["Json"]       = Leaving?.Invoke(spec, message.Json) ?? message.Json,
                 ["Stamp"]      = message.Stamp.ToString("O"),
                 ["Sequence"]   = message.Sequence,
-                ["Timeout"]    = timeoutMs
+                ["Timeout"]    = timeoutMs,
+                ["Grant"]      = GrantOf(spec, reader)
             }, cancel);
         }
         catch (Exception) when (link.IsClosed && !cancel.IsCancellationRequested)
@@ -82,6 +97,16 @@ public sealed class RemoteTransport : ChannelTransport
     {
         var core = Core(frame["Channel"]!.GetValue<string>());
         if (core is null) return new JsonObject { ["Ok"] = false, ["Error"] = "unknown Channel" };
+
+        // THE GRANT, AT EVERY MESSAGE (COM-4): where the Module has a key, a frame without the Grant of its Channel end is refused.
+        var readerEnd = EndOf(frame["Reader"]!);
+        if (GrantOf(core.Spec, readerEnd) is { } expected)
+        {
+            var given = frame["Grant"]?.GetValue<string>();
+            if (given is null || !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                    System.Text.Encoding.UTF8.GetBytes(expected), System.Text.Encoding.UTF8.GetBytes(given)))
+                return new JsonObject { ["Ok"] = false, ["Error"] = "no Grant for this Channel end" };
+        }
         var message = new PortMessage
         {
             DataType   = frame["DataType"]!.GetValue<string>(),
@@ -91,7 +116,7 @@ public sealed class RemoteTransport : ChannelTransport
         message.Stamp = DateTimeOffset.Parse(frame["Stamp"]!.GetValue<string>());
         message.Sequence = frame["Sequence"]!.GetValue<long>();
         Arrived?.Invoke(core.Spec, message);
-        var reader = EndOf(frame["Reader"]!);
+        var reader = readerEnd;
         var timeout = frame["Timeout"]!.GetValue<int>();
 
         // For a reader on a third machine - an AIM on one host writing to an AIM

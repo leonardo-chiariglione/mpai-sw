@@ -612,6 +612,14 @@ public sealed class UserAgent
                 moduleId = -1;
                 return AifError.Failed;
             }
+            catch (Exception refused) when (refused is not OperationCanceledException and not OutOfMemoryException)
+            {
+                // ANYTHING ELSE THAT STOPS A START (CTR-6): a Topology that does not load, an Access that cannot be obtained or does not suit this machine, a Metadata that is wrong, an AIM host that does not answer. MODULE_Start
+                // answers an outcome, never an exception: FAILED, and why in LastRefusal.
+                LastRefusal = refused.Message;
+                moduleId = -1;
+                return AifError.Failed;
+            }
         }
     }
 
@@ -798,6 +806,10 @@ public sealed class UserAgent
             // A PERIOD OR A DEADLINE the Controller cannot honour refuses the Module
             // (M3215 3.5): in an exchange, which runs when the User Agent asks; or a
             // Period shorter than this Controller can keep.
+            // A LOOP IN THE TOPOLOGY of a Module that is an exchange (EXE-3): its AIMs would wait for each other, and be skipped. Refused here, and why.
+            if (!graph.Root.IsContinuous && channels.LoopOfAims() is { } loop)
+                throw new InvalidOperationException($"{name}: the AIMs {loop} feed each other round in the Topology, and {name} is not Execution: Continuous.");
+
             foreach (var aim in channels.Aims)
             {
                 if ((aim.Period is not null || aim.Deadline is not null) && !graph.Root.IsContinuous)
@@ -839,11 +851,15 @@ public sealed class UserAgent
 
             if (placedHere)
             {
+                // THE KEY OF THIS MODULE'S GRANTS (COM-4): issued here, given to each host over its admitted link, held here to check what arrives.
+                var grantKey = RemoteTransport.NewGrantKey();
+                RemoteTransport.SetGrantKey(hostModule, grantKey);
                 foreach (var client in hosts)
                 {
                     var (specs, aims) = channels.PlacedPart(placement.Where(p => p.Value == client.Address).Select(p => p.Key).ToHashSet());
                     var reply = client.AskAsync("Start", hostModule, new JsonObject
                     {
+                        ["GrantKey"] = Convert.ToBase64String(grantKey),
                         ["Channels"] = new JsonArray(specs.Select(s => (JsonNode)RemoteTransport.SpecJson(s)).ToArray()),
                         ["Aims"]     = new JsonArray(aims.Select(a => (JsonNode)new JsonObject { ["Aim"] = a.Aim, ["OnDegraded"] = a.OnDegraded }).ToArray())
                     }).GetAwaiter().GetResult();
@@ -908,6 +924,7 @@ public sealed class UserAgent
         OnHosts(module, "Stop");
         OnHosts(module, "Release");
         hostModules.TryRemove(module.HostModule, out _);
+        RemoteTransport.ForgetGrantKey(module.HostModule);
         module.Host.Dispose();
         AIF.SharedStorage.RuledStore.Ended(module.HostModule);
         AIF.SharedStorage.RuledStore.SweepAll();   // what was kept as long as the Module ran goes with it (Storage 3)

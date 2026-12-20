@@ -232,6 +232,7 @@ public sealed class AimHostServer
                 served.Clock.Offset = offset;
                 Console.WriteLine($"[AIM host] the Controller's clock is {offset.TotalMilliseconds:0.###} ms from this one's (round trip {roundTrip.TotalMilliseconds:0.###} ms)");
 
+                if (frame["GrantKey"]?.GetValue<string>() is { } grantKey) served.Transport.SetGrantKey(module, Convert.FromBase64String(grantKey));
                 var executor = new ContinuousExecutor(placed, frame["Channels"]!.AsArray().Select(c => RemoteTransport.SpecOf(c!)), hosted.Host,
                                                       served.Transport, module, served.Clock)
                 {

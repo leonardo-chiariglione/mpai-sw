@@ -175,8 +175,9 @@ public class AccessAcceleratorTests : IDisposable
         }
 
         Declare(false, "CUDA");
-        var refused = Assert.ThrowsAny<Exception>(() => Agent(Path.Combine(work, "a1")).MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));
-        Assert.Contains("none of its entries is for this machine", refused.Message);
+        var agent1 = Agent(Path.Combine(work, "a1"));
+        Assert.Equal(AifError.Failed, agent1.MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));   // an outcome, not an exception (CTR-6)
+        Assert.Contains("none of its entries is for this machine", agent1.LastRefusal);
 
         Declare(true, "CUDA");                                                             // optional: the Module starts
         Assert.Equal(AifError.OK, Agent(Path.Combine(work, "a2")).MPAI_AIFU_MODULE_Start("1TST-NOP-V1.0-I01", new TestAims(), AimSettings.Empty, out _));

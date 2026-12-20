@@ -273,8 +273,9 @@ public class ContinuousTests
 
     private static string Refusal(ControllerApi api, string module)
     {
-        try { var started = api.StartFlow(module, out var id); api.StopFlow(id); return "started: " + started; }
-        catch (InvalidOperationException refused) { return "refused: " + refused.Message; }
+        var started = api.StartFlow(module, out var id);
+        if (started == AifError.Failed && api.StartRefusal is { } refused) return "refused: " + refused;     // an outcome with its reason, not an exception (CTR-6)
+        api.StopFlow(id); return "started: " + started;
     }
 
     private sealed class TestClock(DateTimeOffset epoch) : AIF.Channels.IClock
@@ -361,6 +362,7 @@ public class ContinuousTests
             string started;
             try { started = api.StartFlow($"1{name}-V1.0-I01", out module).ToString(); }
             catch (Exception failure) { result[name] = "does not start: " + MetadataTests.Short(failure.Message, 140); continue; }
+            if (started == "Failed" && api.StartRefusal is { } why) { result[name] = "does not start: " + MetadataTests.Short(why, 140); continue; }     // an outcome with its reason (CTR-6)
             if (started != "OK") { result[name] = "does not start: " + started; continue; }
             api.SharedStorageInit(module, storage);             // not the repository's own Shared Storage
 

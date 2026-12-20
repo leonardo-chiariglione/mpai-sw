@@ -53,8 +53,8 @@ public class RemoteTests
     {
         var name = $"1{module}-V1.0-I01";
         int id;
-        try { api.StartFlow(name, out id); }
-        catch (InvalidOperationException refused) { return "refused: " + refused.Message; }
+        var started = api.StartFlow(name, out id);
+        if (started == AifError.Failed && api.StartRefusal is { } refused) return "refused: " + refused;     // an outcome with its reason (CTR-6)
         string outcome;
         if (continuous)
         {

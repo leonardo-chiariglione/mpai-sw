@@ -162,8 +162,8 @@ public class TrustVerificationTests
         var name = $"1{module}-V1.0-I01";
         AifError outcome;
         int id;
-        try { outcome = api.StartFlow(name, out id); }
-        catch (InvalidOperationException refused) { return "refused: " + refused.Message; }
+        outcome = api.StartFlow(name, out id);
+        if (outcome == AifError.Failed && api.Controller.LastRefusal is { } refused) return "refused: " + refused;     // an outcome with its reason, not an exception (CTR-6)
         if (outcome == AifError.NotTrusted)
             return "NOT_TRUSTED: " + Regex.Replace(api.Controller.LastRefusal ?? "", @"1TST-RXP-V1\.0-I01#[0-9a-f]{32}", "<instance>");
         if (outcome != AifError.OK) return outcome.ToString();
