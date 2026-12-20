@@ -14,7 +14,7 @@ cui:BusinessDiscontinuity a owl:Class ; rdfs:label "Business Discontinuity"@en ;
 cui:PredictionHorizon a owl:Class ; rdfs:label "Prediction Horizon"@en ; skos:definition "Number of months for which Company Performance Prediction is sought."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
     skos:notation "CUI-PRH" .
 cui:CompanyPerformancePrediction a owl:Class ; rdfs:label "Company Performance Prediction"@en ; skos:definition "The set of Organisation Descriptors, Primary Default Descriptors, Primary Discontinuity Descriptors, and Secondary Discontinuity Probability."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
-cui:Descriptors a owl:Class ; rdfs:label "Descriptors"@en ; skos:definition "Data describing a Company, produced from its Statements or by the processing of the AIMs of CUI-CPP."@en ; dcterms:source "MPAI choice: the common class of the six Descriptors of the Definitions"@en .
+cui:Descriptors a owl:Class ; rdfs:label "Descriptors"@en ; skos:definition "Data describing a Company, produced from its Statements or by the processing of the AIMs of CUI-CPP."@en ; dcterms:source "MPAI choice: the common class of the Descriptors of the Definitions"@en .
 cui:FinancialDescriptors a owl:Class ; rdfs:label "Financial Descriptors"@en ; skos:definition "Data produced based on a set of accounting principles driving maintenance and reporting of company accounts so that financial statements can be consistent, transparent, and comparable across companies."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
     rdfs:subClassOf cui:Descriptors ;
     skos:notation "CUI-FND" ;
@@ -35,16 +35,12 @@ cui:PrimaryDiscontinuityDescriptors a owl:Class ; rdfs:label "Primary Discontinu
     rdfs:subClassOf cui:Descriptors ;
     skos:notation "CUI-DSD" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json> .
-cui:PrimaryRiskDescriptors a owl:Class ; rdfs:label "Primary Risk Descriptors"@en ; skos:definition "Descriptors provided by the Company being assessed about the Risks for which compliant Machine Learning Modules are available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+cui:CyberRiskDescriptors a owl:Class ; rdfs:label "Cyber Risk Descriptors"@en ; skos:definition "Descriptors provided by the Company being assessed about Cyber Risk, for which a compliant Machine Learning Module is available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/cyber-risk-descriptors/> ;
     rdfs:subClassOf cui:Descriptors ;
-    skos:notation "CUI-PRD" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryRiskDescriptors.json> .
-cui:CyberRiskDescriptors a owl:Class ; rdfs:label "Cyber Risk Descriptors"@en ; skos:definition "The Primary Risk Descriptors of Cyber Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/primary-risk-descriptors/> ;
-    rdfs:subClassOf cui:PrimaryRiskDescriptors ;
     skos:notation "CUI-YRD" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/CyberRiskDescriptors.json> .
-cui:ClimateRiskDescriptors a owl:Class ; rdfs:label "Climate Risk Descriptors"@en ; skos:definition "The Primary Risk Descriptors of Climate Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/primary-risk-descriptors/> ;
-    rdfs:subClassOf cui:PrimaryRiskDescriptors ;
+cui:ClimateRiskDescriptors a owl:Class ; rdfs:label "Climate Risk Descriptors"@en ; skos:definition "Descriptors provided by the Company being assessed about Climate Risk, for which a compliant Machine Learning Module is available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/climate-risk-descriptors/> ;
+    rdfs:subClassOf cui:Descriptors ;
     skos:notation "CUI-LRD" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/ClimateRiskDescriptors.json> .
 cui:SecondaryDiscontinuityProbability a owl:Class ; rdfs:label "Secondary Discontinuity Probability"@en ; skos:definition "The probability that a company being assessed with an MPAI-CUI implementation suffers from a discontinuity in its business operations."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
@@ -175,8 +171,10 @@ cui:probabilityOfDefault a owl:ObjectProperty ; rdfs:label "gives the probabilit
 cui:probabilityOfDiscontinuity a owl:ObjectProperty ; rdfs:label "gives the probability of"@en ; rdfs:domain cui:PrimaryDiscontinuityDescriptors ; rdfs:range cui:BusinessDiscontinuity ; skos:definition "Primary Discontinuity Descriptors give, for each Machine Learning Model processing a Risk, the probability of Business Discontinuity."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
     rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json> .
 cui:secondaryProbabilityOf a owl:ObjectProperty ; rdfs:label "is the probability of"@en ; rdfs:domain cui:SecondaryDiscontinuityProbability ; rdfs:range cui:BusinessDiscontinuity ; skos:definition "The Secondary Discontinuity Probability is the probability that the Company suffers from a discontinuity in its business operations."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
-cui:aboutPrimaryRisk a owl:ObjectProperty ; rdfs:label "is about"@en ; rdfs:domain cui:PrimaryRiskDescriptors ; rdfs:range cui:PrimaryRisk ; skos:definition "Primary Risk Descriptors are about the Risks for which compliant Machine Learning Modules are available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryRiskDescriptors.json> .
+cui:aboutCyberRisk a owl:ObjectProperty ; rdfs:label "is about"@en ; rdfs:domain cui:CyberRiskDescriptors ; rdfs:range cui:CyberRisk ; skos:definition "Cyber Risk Descriptors are about Cyber Risk, for which a compliant Machine Learning Module is available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/cyber-risk-descriptors/> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/CyberRiskDescriptors.json> .
+cui:aboutClimateRisk a owl:ObjectProperty ; rdfs:label "is about"@en ; rdfs:domain cui:ClimateRiskDescriptors ; rdfs:range cui:ClimateRisk ; skos:definition "Climate Risk Descriptors are about Climate Risk, for which a compliant Machine Learning Module is available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/climate-risk-descriptors/> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/ClimateRiskDescriptors.json> .
 cui:aboutRisk a owl:ObjectProperty ; rdfs:label "is about"@en ; rdfs:domain cui:SecondaryRiskStatement ; rdfs:range cui:Risk ; skos:definition "A Secondary Risk Statement is about one Risk of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
     rdfs:seeAlso <https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json> .
 cui:hasStatement a owl:ObjectProperty ; rdfs:label "has Statement"@en ; rdfs:domain cui:SecondaryRiskStatements ; rdfs:range cui:SecondaryRiskStatement ; skos:definition "The Secondary Risk Statements are a Statement for each Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;

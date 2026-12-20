@@ -18,7 +18,7 @@ BASE = HOST + '/CUI1/V2.1/cui#'
 WEB = 'https://mpai.community/standards/mpai-cui/cpp/v2-1/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
 RTX = DT + 'risk-taxonomy/'
-SRM, SRS, PRD = DT + 'secondary-risk-matrix/', DT + 'secondary-risk-statements/', DT + 'primary-risk-descriptors/'
+SRM, SRS, CRD, LRD = DT + 'secondary-risk-matrix/', DT + 'secondary-risk-statements/', DT + 'cyber-risk-descriptors/', DT + 'climate-risk-descriptors/'
 SCH = 'https://services.mpai.community/schemas/CUI1/V2.1/data/'
 CHOICE = 'MPAI choice'
 XSD = 'http://www.w3.org/2001/XMLSchema#'
@@ -33,15 +33,14 @@ CLASSES = [
     ('BusinessDiscontinuity', 'Business Discontinuity', None, 'An interruption of the operations of a company for a period of time less than 2% of the Prediction Horizon.', DEF, None, None),
     ('PredictionHorizon', 'Prediction Horizon', None, 'Number of months for which Company Performance Prediction is sought.', DEF, None, 'CUI-PRH'),
     ('CompanyPerformancePrediction', 'Company Performance Prediction', None, 'The set of Organisation Descriptors, Primary Default Descriptors, Primary Discontinuity Descriptors, and Secondary Discontinuity Probability.', DEF, None, None),
-    ('Descriptors', 'Descriptors', None, 'Data describing a Company, produced from its Statements or by the processing of the AIMs of CUI-CPP.', CHOICE + ': the common class of the six Descriptors of the Definitions', None, None),
+    ('Descriptors', 'Descriptors', None, 'Data describing a Company, produced from its Statements or by the processing of the AIMs of CUI-CPP.', CHOICE + ': the common class of the Descriptors of the Definitions', None, None),
     ('FinancialDescriptors', 'Financial Descriptors', 'Descriptors', 'Data produced based on a set of accounting principles driving maintenance and reporting of company accounts so that financial statements can be consistent, transparent, and comparable across companies.', DEF, SCH + 'FinancialDescriptors.json', 'CUI-FND'),
     ('GovernanceDescriptors', 'Governance Descriptors', 'Descriptors', 'A set of indices/parameters that are used to assess the adequacy of the organisational model.', DEF, SCH + 'GovernanceDescriptors.json', 'CUI-GVD'),
     ('OrganisationDescriptors', 'Organisation Descriptors', 'Descriptors', 'A set of indices/parameters that include a Company Assessment and a vector of numbers representing the importance of a particular Governance Descriptor on the Company Assessment.', DEF, SCH + 'OrganisationDescriptors.json', 'CUI-ORD'),
     ('PrimaryDefaultDescriptors', 'Primary Default Descriptors', 'Descriptors', 'The Primary Default Probability, and two vectors of numbers representing the importance of a particular Governance Descriptor and of a particular Financial Descriptor on the Primary Default Probability.', DEF, SCH + 'PrimaryDefaultDescriptors.json', 'CUI-DFD'),
     ('PrimaryDiscontinuityDescriptors', 'Primary Discontinuity Descriptors', 'Descriptors', 'A vector of Primary Discontinuity Probabilities for each Machine Learning Model processing a Risk, and a matrix of numbers representing the importance of Governance Descriptors and Financial Descriptors.', DEF, SCH + 'PrimaryDiscontinuityDescriptors.json', 'CUI-DSD'),
-    ('PrimaryRiskDescriptors', 'Primary Risk Descriptors', 'Descriptors', 'Descriptors provided by the Company being assessed about the Risks for which compliant Machine Learning Modules are available.', DEF, SCH + 'PrimaryRiskDescriptors.json', 'CUI-PRD'),
-    ('CyberRiskDescriptors', 'Cyber Risk Descriptors', 'PrimaryRiskDescriptors', 'The Primary Risk Descriptors of Cyber Risk.', PRD, SCH + 'CyberRiskDescriptors.json', 'CUI-YRD'),
-    ('ClimateRiskDescriptors', 'Climate Risk Descriptors', 'PrimaryRiskDescriptors', 'The Primary Risk Descriptors of Climate Risk.', PRD, SCH + 'ClimateRiskDescriptors.json', 'CUI-LRD'),
+    ('CyberRiskDescriptors', 'Cyber Risk Descriptors', 'Descriptors', 'Descriptors provided by the Company being assessed about Cyber Risk, for which a compliant Machine Learning Module is available.', CRD, SCH + 'CyberRiskDescriptors.json', 'CUI-YRD'),
+    ('ClimateRiskDescriptors', 'Climate Risk Descriptors', 'Descriptors', 'Descriptors provided by the Company being assessed about Climate Risk, for which a compliant Machine Learning Module is available.', LRD, SCH + 'ClimateRiskDescriptors.json', 'CUI-LRD'),
     ('SecondaryDiscontinuityProbability', 'Secondary Discontinuity Probability', None, 'The probability that a company being assessed with an MPAI-CUI implementation suffers from a discontinuity in its business operations.', DEF, None, 'CUI-SRP'),
     ('Statements', 'Statements', None, 'What the Company being assessed states about itself.', CHOICE + ': the common class of the four Statements of the Definitions', None, None),
     ('FinancialStatements', 'Financial Statements', 'Statements', 'Statements by the Company being assessed about Company financial data.', DEF, SCH + 'FinancialStatements.json', 'CUI-FNS'),
@@ -110,7 +109,8 @@ RELATIONS = [
     ('probabilityOfDefault', 'gives the probability of', 'PrimaryDefaultDescriptors', 'CompanyDefault', 'Primary Default Descriptors give the Primary Default Probability: the probability of Company Default.', DEF, SCH + 'PrimaryDefaultDescriptors.json'),
     ('probabilityOfDiscontinuity', 'gives the probability of', 'PrimaryDiscontinuityDescriptors', 'BusinessDiscontinuity', 'Primary Discontinuity Descriptors give, for each Machine Learning Model processing a Risk, the probability of Business Discontinuity.', DEF, SCH + 'PrimaryDiscontinuityDescriptors.json'),
     ('secondaryProbabilityOf', 'is the probability of', 'SecondaryDiscontinuityProbability', 'BusinessDiscontinuity', 'The Secondary Discontinuity Probability is the probability that the Company suffers from a discontinuity in its business operations.', DEF, None),
-    ('aboutPrimaryRisk', 'is about', 'PrimaryRiskDescriptors', 'PrimaryRisk', 'Primary Risk Descriptors are about the Risks for which compliant Machine Learning Modules are available.', DEF, SCH + 'PrimaryRiskDescriptors.json'),
+    ('aboutCyberRisk', 'is about', 'CyberRiskDescriptors', 'CyberRisk', 'Cyber Risk Descriptors are about Cyber Risk, for which a compliant Machine Learning Module is available.', CRD, SCH + 'CyberRiskDescriptors.json'),
+    ('aboutClimateRisk', 'is about', 'ClimateRiskDescriptors', 'ClimateRisk', 'Climate Risk Descriptors are about Climate Risk, for which a compliant Machine Learning Module is available.', LRD, SCH + 'ClimateRiskDescriptors.json'),
     ('aboutRisk', 'is about', 'SecondaryRiskStatement', 'Risk', 'A Secondary Risk Statement is about one Risk of the Risk Taxonomy.', SRS, SCH + 'SecondaryRiskStatements.json'),
     ('hasStatement', 'has Statement', 'SecondaryRiskStatements', 'SecondaryRiskStatement', 'The Secondary Risk Statements are a Statement for each Risk.', SRS, SCH + 'SecondaryRiskStatements.json'),
     ('statedImpact', 'has stated Impact', 'SecondaryRiskStatement', 'StatementLevel', 'The extent of damage or disruption that would result if the Risk occurred.', SRS, SCH + 'SecondaryRiskStatements.json'),
@@ -237,7 +237,7 @@ def chapter():
     e = html.escape
     def src(s):
         if not s.startswith('http'): return e(s)
-        label = {DEF: 'Definitions', RTX: 'Risk Taxonomy', SRM: 'Secondary Risk Matrix', SRS: 'Secondary Risk Statements', PRD: 'Primary Risk Descriptors'}.get(s) or s.replace(DT, '').strip('/').replace('-', ' ').title()
+        label = {DEF: 'Definitions', RTX: 'Risk Taxonomy', SRM: 'Secondary Risk Matrix', SRS: 'Secondary Risk Statements', CRD: 'Cyber Risk Descriptors', LRD: 'Climate Risk Descriptors'}.get(s) or s.replace(DT, '').strip('/').replace('-', ' ').title()
         return f'<a href="{e(s)}">{e(label)}</a>'
     def hold(h):
         if not h: return ''

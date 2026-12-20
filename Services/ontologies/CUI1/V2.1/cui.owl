@@ -36,7 +36,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors">
     <rdfs:label xml:lang="en">Descriptors</rdfs:label>
     <skos:definition xml:lang="en">Data describing a Company, produced from its Statements or by the processing of the AIMs of CUI-CPP.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: the common class of the six Descriptors of the Definitions</dcterms:source>
+    <dcterms:source xml:lang="en">MPAI choice: the common class of the Descriptors of the Definitions</dcterms:source>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#FinancialDescriptors">
     <rdfs:label xml:lang="en">Financial Descriptors</rdfs:label>
@@ -78,28 +78,20 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-DSD</skos:notation>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskDescriptors">
-    <rdfs:label xml:lang="en">Primary Risk Descriptors</rdfs:label>
-    <skos:definition xml:lang="en">Descriptors provided by the Company being assessed about the Risks for which compliant Machine Learning Modules are available.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryRiskDescriptors.json"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
-    <skos:notation>CUI-PRD</skos:notation>
-  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRiskDescriptors">
     <rdfs:label xml:lang="en">Cyber Risk Descriptors</rdfs:label>
-    <skos:definition xml:lang="en">The Primary Risk Descriptors of Cyber Risk.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/primary-risk-descriptors/"/>
+    <skos:definition xml:lang="en">Descriptors provided by the Company being assessed about Cyber Risk, for which a compliant Machine Learning Module is available.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/cyber-risk-descriptors/"/>
     <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/CyberRiskDescriptors.json"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-YRD</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#ClimateRiskDescriptors">
     <rdfs:label xml:lang="en">Climate Risk Descriptors</rdfs:label>
-    <skos:definition xml:lang="en">The Primary Risk Descriptors of Climate Risk.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/primary-risk-descriptors/"/>
+    <skos:definition xml:lang="en">Descriptors provided by the Company being assessed about Climate Risk, for which a compliant Machine Learning Module is available.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/climate-risk-descriptors/"/>
     <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/ClimateRiskDescriptors.json"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-LRD</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryDiscontinuityProbability">
@@ -425,13 +417,21 @@
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryDiscontinuityProbability"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#BusinessDiscontinuity"/>
   </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#aboutPrimaryRisk">
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#aboutCyberRisk">
     <rdfs:label xml:lang="en">is about</rdfs:label>
-    <skos:definition xml:lang="en">Primary Risk Descriptors are about the Risks for which compliant Machine Learning Modules are available.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryRiskDescriptors.json"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskDescriptors"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRisk"/>
+    <skos:definition xml:lang="en">Cyber Risk Descriptors are about Cyber Risk, for which a compliant Machine Learning Module is available.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/cyber-risk-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/CyberRiskDescriptors.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRiskDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRisk"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#aboutClimateRisk">
+    <rdfs:label xml:lang="en">is about</rdfs:label>
+    <skos:definition xml:lang="en">Climate Risk Descriptors are about Climate Risk, for which a compliant Machine Learning Module is available.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/climate-risk-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/ClimateRiskDescriptors.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ClimateRiskDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ClimateRisk"/>
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#aboutRisk">
     <rdfs:label xml:lang="en">is about</rdfs:label>
