@@ -110,7 +110,7 @@
   .desc { color:var(--muted); font-size:14px; margin:0; }
   .where { border-top:1px solid var(--line); padding-top:9px; display:grid; grid-template-columns:max-content 1fr auto; gap:6px 10px; align-items:center; }
   .where > .desc { grid-column:1 / -1; }
-  .label { font-weight:600; font-size:13px; }
+  .label { font-weight:600; font-size:13px; white-space:nowrap; }
   .status { font-size:13px; color:var(--muted); }
   .status.ok { color:var(--ok); } .status.bad { color:var(--bad); } .status.busy { color:var(--warn); }
   .buttons { display:flex; gap:8px; flex-wrap:wrap; }
@@ -583,7 +583,7 @@ function appCard(id, sides, ws) {
     withBold(card.querySelector('.desc'), a.description); card.querySelector('.desc').style.whiteSpace = 'pre-line';      // paragraphs of an App's description
     const warnOf = Object.values(sides).map(s => s && s.warning).find(Boolean) || a.warning;
     if (warnOf) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '⚠ ' + warnOf; card.querySelector('.desc').after(w); }
-    for (const where of ws) card.appendChild(row(id, where, sides[where]));
+    for (const where of ws.filter(w => !catalogue.web || w === 'mas')) card.appendChild(row(id, where, sides[where]));      // THL Web: one place, MPAI as a Service
     if (!isRemote()) card.appendChild(needs(sides.local || a));
     if (!isRemote() && sides.local && sides.local.obtained) card.appendChild(obtainedFooter(sides.local));
     return card;
@@ -1571,7 +1571,7 @@ async function settingsView() {
 
 function row(id, where, entry) {
   const div = document.createElement('div'); div.className = 'where';
-  const label = where === 'local' ? 'On this machine' : 'MPAI as a Service';
+  const label = where === 'local' ? 'On this machine' : catalogue.web ? 'MPAI as a Service:' : 'MPAI as a Service';      // THL Web (2026-12-20, the user): a colon after the name of the place
   const run = runOf(id, where);
   let text, cls = '';
   if (!entry && !run) { text = where === 'mas' ? (catalogue.masProblem ? 'the Service is not running: Run starts it' : 'not offered by the Service') : 'not on this machine'; }
@@ -1579,7 +1579,7 @@ function row(id, where, entry) {
   else if (run && run.phase.startsWith('failed')) { text = run.phase; cls = 'bad'; }
   else if (run && (run.phase.startsWith('stopped') || run.phase.startsWith('ended'))) { text = /exit code 0/.test(run.phase) ? 'ended' : run.phase; }
   else if (run) { text = run.phase + '...'; cls = 'busy'; }
-  else { text = where === 'local' ? (entry.canRun ? 'ready to run' : 'cannot run: ' + entry.why) : entry.notInBrowser ? 'not working yet in a browser' : 'offered'; }
+  else { text = where === 'local' ? (entry.canRun ? 'ready to run' : 'cannot run: ' + entry.why) : entry.notInBrowser ? 'not working yet in a browser' : catalogue.web ? 'ready to run' : 'offered'; }
   div.innerHTML = `<span class="label"></span><span class="status ${cls}"></span><span class="buttons"></span>`;
   div.querySelector('.label').textContent = label;
   div.querySelector('.status').textContent = text;
