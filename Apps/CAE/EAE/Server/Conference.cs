@@ -15,7 +15,7 @@ public sealed class Conference(ModuleHost module, ArrayGeometry array, double se
 {
     public sealed class Participant
     {
-        public string Id = ""; public string Role = ""; public WebSocket Ws = null!;
+        public string Id = ""; public string Role = ""; public WebSocket Ws = null!; public bool QualifierOk;
         public readonly SemaphoreSlim Sending = new(1, 1);
     }
 

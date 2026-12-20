@@ -61,12 +61,21 @@ function audio(b) {                                       // 0x02, length of the
 }
 
 // The room: the channels of the microphone array (Microphone Unit), brought to 16 kHz, interleaved, in chunks of 100 ms.
+// The Audio Qualifier (TFA-AUQ-V1.5) of the sound this page sends: 16-bit integer PCM, 16 kHz, speech. Sent once on each connection, before the first frame.
+function audioQualifier() {
+  return { Header: "TFA-AUQ-V1.5", AudioQualifierID: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), SubTypes: "Speech",
+    Formats: { ContentFormat: { RawData: {
+      SampleSpace: { Header: "TFA-PCM-V1.5", PCM: { SamplingFrequency: 16000, SamplePrecision: 16, Precision: 16 } },
+      TransformSpace: { Sequence: "Interleaved", Precision: "integer16" } } } },
+    Attributes: { Source: { Vocal: "Real" } } };
+}
+function sendQualifierOnce() { if (!ws.qualifierSent) { ws.send(JSON.stringify({ t: "audio-qualifier", Qualifier: audioQualifier() })); ws.qualifierSent = true; } }
 async function capture(channels, rate) {
   let mic;
   try { mic = await U.microphone.array(channels, rate); }
   catch (e) { $("status").textContent = "no microphone: " + e.message; return; }
   if (mic.channels !== channels) { mic.close(); $("status").textContent = `The microphone gives ${mic.channels} channel(s) and the room's array has ${channels}: nothing is sent.`; return; }
-  mic.onChunk(buf => { if (ws.readyState === 1) { const f = new Uint8Array(1 + buf.byteLength); f[0] = 1; f.set(new Uint8Array(buf), 1); ws.send(f); } });
+  mic.onChunk(buf => { if (ws.readyState === 1) { sendQualifierOnce(); const f = new Uint8Array(1 + buf.byteLength); f[0] = 1; f.set(new Uint8Array(buf), 1); ws.send(f); } });
   $("status").textContent = `Capturing ${channels} channels.`;
 }
 

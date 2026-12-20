@@ -115,7 +115,7 @@ app.Map("/ws", async context =>
 
             if (received.MessageType == WebSocketMessageType.Binary)
             {
-                if (who is not null && bytes.Length > 1 && bytes[0] == 1) await meeting.Audio(who, bytes[1..]);
+                if (who is { QualifierOk: true } && bytes.Length > 1 && bytes[0] == 1) await meeting.Audio(who, bytes[1..]);
                 continue;
             }
 
@@ -139,6 +139,11 @@ app.Map("/ws", async context =>
                     await Meeting.SendText(who, meeting.Welcome(who));
                     await meeting.BroadcastScenes();
                     await Meeting.SendText(who, new JsonObject { ["t"] = "minutes", ["text"] = meeting.MinutesText() });
+                    break;
+                case "audio-qualifier" when who is not null:
+                    var refusal = AudioQualifierGate.Check(json["Qualifier"]);
+                    who.QualifierOk = refusal is null;
+                    if (refusal is not null) await Meeting.SendText(who, new JsonObject { ["t"] = "error", ["text"] = refusal });
                     break;
                 case "chat" when who is not null:
                     await meeting.Chat(who, (string?)json["text"] ?? "");

@@ -381,8 +381,18 @@ diagEl.style.cssText = 'position:fixed;left:0;bottom:0;z-index:40;background:#00
 document.body.appendChild(diagEl);
 setInterval(() => { diagEl.style.display = joined ? 'block' : 'none'; diagEl.textContent = `sound: ${U.loudspeaker.state()} | mic: ${diagInfo.mic} | sent ${diagInfo.sent} | received ${diagInfo.got}`; }, 700);
 let muted = false, micLevel = 0;
+// The Audio Qualifier (TFA-AUQ-V1.5) of the sound this page sends: 16-bit integer PCM, 16 kHz, speech. Sent once on each connection, before the first frame.
+function audioQualifier() {
+  return { Header: "TFA-AUQ-V1.5", AudioQualifierID: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), SubTypes: "Speech",
+    Formats: { ContentFormat: { RawData: {
+      SampleSpace: { Header: "TFA-PCM-V1.5", PCM: { SamplingFrequency: 16000, SamplePrecision: 16, Precision: 16 } },
+      TransformSpace: { Sequence: "Interleaved", Precision: "integer16" } } } },
+    Attributes: { Source: { Vocal: "Real" } } };
+}
+function sendQualifierOnce() { if (!ws.qualifierSent) { ws.send(JSON.stringify({ t: "audio-qualifier", Qualifier: audioQualifier() })); ws.qualifierSent = true; } }
 function sendPcm(f32) {
   if (!ws || ws.readyState !== 1) return;
+  sendQualifierOnce();
   const out = new DataView(new ArrayBuffer(1 + 2 * f32.length)); out.setUint8(0, 1);
   let peak = 0;
   for (let i = 0; i < f32.length; i++) { const v = Math.max(-1, Math.min(1, f32[i])); peak = Math.max(peak, Math.abs(v)); out.setInt16(1 + 2 * i, v < 0 ? v * 32768 : v * 32767, true); }

@@ -93,11 +93,18 @@ app.Map("/ws", async context =>
 
             if (received.MessageType == WebSocketMessageType.Binary)
             {
-                if (who is { Role: "room" } && bytes.Length > 1 && bytes[0] == 1) conference.Audio(bytes[1..]);
+                if (who is { Role: "room", QualifierOk: true } && bytes.Length > 1 && bytes[0] == 1) conference.Audio(bytes[1..]);
                 continue;
             }
 
             JsonNode? json; try { json = JsonNode.Parse(Encoding.UTF8.GetString(bytes)); } catch (JsonException) { continue; }
+            if ((string?)json?["t"] == "audio-qualifier" && who is not null)
+            {
+                var refusal = AudioQualifierGate.Check(json["Qualifier"]);
+                who.QualifierOk = refusal is null;
+                if (refusal is not null) await Conference.SendText(who, new JsonObject { ["t"] = "error", ["text"] = refusal });
+                continue;
+            }
             if ((string?)json?["t"] != "join" || who is not null) continue;
             if (code.Length > 0 && !CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(((string?)json["code"] ?? "").Trim().ToUpperInvariant()), Encoding.UTF8.GetBytes(code.ToUpperInvariant())))
             {

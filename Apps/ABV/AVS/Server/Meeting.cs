@@ -37,6 +37,7 @@ public sealed class Meeting : IDisposable
     {
         public string Id = ""; public string Avatar = ""; public int Seat; public bool Secretary; public string Lang = "auto"; public bool Chair;
         public WebSocket? Ws;
+        public bool QualifierOk;                                                                 // its audio Qualifier was accepted: only then are its sound frames taken
         public readonly SemaphoreSlim SendLock = new(1, 1);
         public AimModule? Vct, Vcr;                                                              // its Modules, each under a Controller of its own
         public readonly Dictionary<string, SeatView> View = new(StringComparer.Ordinal);       // what this participant's VCR last gave, by avatar ID
