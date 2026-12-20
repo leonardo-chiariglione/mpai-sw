@@ -59,7 +59,7 @@ public sealed class RuntimePort
     // Routing is by DataType. This is the only tie-breaker when one AIM
     // declares two ports of the same Direction and DataType - port NAMES are
     // advisory and cannot be used for it.
-    public int? PortNumber { get; init; }
+    public int? PortNumber { get; set; }
 
     // An input the AIM can do without. In an exchange an AIM runs on what it has
     // received and the flag is documentation; in continuous execution it decides

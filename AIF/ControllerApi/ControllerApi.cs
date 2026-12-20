@@ -910,10 +910,7 @@ public sealed partial class ControllerApi : IControllerApi, IDisposable
         var ports = (_ua.BoundaryPorts(started.Id) ?? Array.Empty<RuntimePort>())
             .Where(p => p.Direction == direction && p.Accepts(dataType))
             .ToList();
-        return ports.FirstOrDefault(p => p.PortNumber == portNumber)
-            ?? (ports.All(p => p.PortNumber is null) && portNumber >= 1 && portNumber <= ports.Count
-                ? ports[portNumber - 1]
-                : null);
+        return ports.FirstOrDefault(p => p.PortNumber == portNumber);     // exact: a number no Port has is NO_SUCH_PORT
     }
 
     // The Data Type an MPAI Object says it is: its Header. Null for a datum that

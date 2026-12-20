@@ -347,6 +347,7 @@ public sealed partial class ContinuousExecutor
     private static RuntimePort? OwnPort(DescriptorNode aim, string direction, string dataType, int number)
     {
         var candidates = aim.Ports.Where(p => p.Direction == direction && p.Accepts(dataType)).ToList();
+        // A number the Topology cites that the AIM does not declare, where the AIM has one Port of that Data Type: that Port. The published L2s cite such numbers (MMC-CAS, MMC-CPS and PGM-USD for EDP and PGM-ASR).
         return candidates.FirstOrDefault(p => NumberOf(aim, p) == number) ?? (candidates.Count == 1 ? candidates[0] : null);
     }
 
@@ -354,9 +355,7 @@ public sealed partial class ContinuousExecutor
     // Number (PortKey), never its name.
     private static string KeyOf(DescriptorNode aim, RuntimePort port) => PortKey.Of(port.DataType, NumberOf(aim, port));
 
-    private static int NumberOf(DescriptorNode aim, RuntimePort port) =>
-        port.PortNumber ??
-        aim.Ports.Where(p => p.Direction == port.Direction && p.DataType == port.DataType).ToList().IndexOf(port) + 1;
+    private static int NumberOf(DescriptorNode aim, RuntimePort port) => port.PortNumber ?? 1;     // numbered at import (Controller): every Port has its number
 
     private static PortBehaviour BehaviourOf(RuntimePort? port) => port is null
         ? PortBehaviour.Default

@@ -195,6 +195,11 @@ public sealed class Controller
                     Bout = port.TryGetProperty("Bout", out var bout) && bout.ValueKind == JsonValueKind.True
                 });
             }
+
+            // THE ONE RULE FOR A PORT NUMBER THE AMD DOES NOT STATE: the Port is the n-th of its Direction and Data Type, counted from 1, in the order declared. It is given here, once, and from then on every Port
+            // has its number: a Port is found by its Data Type and number alone, and a number that no Port has is NO_SUCH_PORT, never the only Port of the type.
+            foreach (var port in node.Ports.Where(p => p.PortNumber is null).ToList())
+                port.PortNumber = node.Ports.Where(p => p.Direction == port.Direction && p.DataType == port.DataType).ToList().IndexOf(port) + 1;
         }
 
         // A Port's DataType is a string, or an ARRAY of strings when the Port
@@ -425,7 +430,7 @@ public sealed class Controller
                     "the line must state which by PortNumber.");
 
             var port = side.Cited is int n
-                ? typed.FirstOrDefault(p => (p.PortNumber ?? 1) == n) ?? (typed.Count == 1 ? typed[0] : null)
+                ? typed.FirstOrDefault(p => p.PortNumber == n) ?? (typed.Count == 1 ? typed[0] : null)
                 : typed.FirstOrDefault();
 
             if (port is null)
@@ -462,6 +467,7 @@ public sealed class Controller
                 $"{childDirection} Port of {dataType}.");
 
         var number = side.Cited ?? 1;
+
         return new Endpoint(child.AIMName, dataType, number);
     }
 
