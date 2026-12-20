@@ -10,7 +10,7 @@
         "Type the language you speak and the language of the answer (en, it, fr, de, es or pt).",
         "With the camera, look at it and speak when asked: up to three turns, and saying nothing ends the conversation.",
         "For each turn, the machine's answer is shown in Thalia and spoken aloud.",
-        "At the end, the folder Downloads\\MPAI HMC\\CEC opens, with avatar-N.json and answer-N.wav for each turn.",
+        "At the end, the folder of the answers opens in your Downloads folder, with the Portable Avatar and the spoken answer of each turn.",
         "Press Show the results to see them in Thalia.",
         "Cancel a dialog, or press Stop in Thalia, to end the App."
     ],

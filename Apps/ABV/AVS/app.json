@@ -9,7 +9,7 @@
         "Speak: the others hear you from your seat. Drag with the mouse, or use the arrow keys, to look left or right; Mute silences your microphone.",
         "In the Organiser panel: Secretary on or off decides whether the minutes are taken; Ask to leave removes a participant.",
         "The minutes and the chat are on the right; everybody sees the minutes grow.",
-        "End the conference: everybody sees the minutes and can download them; your copy is kept in Downloads\\MPAI ABV.",
+        "End the conference: everybody sees the minutes and can download them; your copy is kept in your Downloads folder.",
         "Press Stop on the App's card to close the server: nobody can join any more. One conference is held at a time."
     ],
     "Icon": "icon.svg",
