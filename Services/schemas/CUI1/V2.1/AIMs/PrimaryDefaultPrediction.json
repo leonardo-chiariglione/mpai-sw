@@ -14,7 +14,7 @@
   "ExternalPorts":  [
     { "Name": "PredictionHorizon"        , "Direction": "Input"  , "DataType": "number"            , "Technology": "Software", "Protocol": "", "IsRemote": false },
     { "Name": "FinancialDescriptors"     , "Direction": "Input"  , "DataType": "CUI-FND-V2.1"      , "Technology": "Software", "Protocol": "", "IsRemote": false },
-    { "Name": "PrimaryDefaultDescriptors", "Direction": "Output" , "DataType": "CUI-PDD-V2.1"      , "Technology": "Software", "Protocol": "", "IsRemote": false }
+    { "Name": "PrimaryDefaultDescriptors", "Direction": "Output" , "DataType": "CUI-DFD-V2.1"      , "Technology": "Software", "Protocol": "", "IsRemote": false }
   ],
 
   "SubAIMs":  [ ],

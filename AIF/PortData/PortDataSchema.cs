@@ -81,13 +81,14 @@ public static class PortDataSchema
         ["NNW-WLC-V1.2"] = "NNW1/V1.2/data/Locator.json",
         ["AIP-MLO-V1.0"] = "AIP/V1.0/data/MLModelObject.json",
         ["CUI-FND-V2.1"] = "CUI1/V2.1/data/FinancialDescriptors.json",
-        ["CUI-GVS-V2.1"] = "CUI1/V2.1/data/GovernanceDescriptors.json",
+        ["CUI-GVD-V2.1"] = "CUI1/V2.1/data/GovernanceDescriptors.json",
+        ["CUI-GVS-V2.1"] = "CUI1/V2.1/data/GovernanceStatements.json",
         ["CUI-LRD-V2.1"] = "CUI1/V2.1/data/ClimateRiskDescriptors.json",
-        ["CUI-CRD-V2.1"] = "CUI1/V2.1/data/CyberRiskDescriptors.json",
+        ["CUI-YRD-V2.1"] = "CUI1/V2.1/data/CyberRiskDescriptors.json",
         ["CUI-SRS-V2.1"] = "CUI1/V2.1/data/SecondaryRiskStatements.json",
         ["CUI-ORD-V2.1"] = "CUI1/V2.1/data/OrganisationDescriptors.json",
-        ["CUI-PDD-V2.1"] = "CUI1/V2.1/data/PrimaryDefaultDescriptors.json",
-        ["CUI-PSD-V2.1"] = "CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json",
+        ["CUI-DFD-V2.1"] = "CUI1/V2.1/data/PrimaryDefaultDescriptors.json",
+        ["CUI-DSD-V2.1"] = "CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json",
         ["CUI-SRM-V2.1"] = "CUI1/V2.1/data/SecondaryRiskMatrix.json"
     };
 

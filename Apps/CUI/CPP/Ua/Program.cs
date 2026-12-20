@@ -23,8 +23,8 @@ namespace Mpai.Cui.Ua;
 //   CuiUa --financial <file> --governance <file> [--climate <file>] [--cyber <file>] [--secondary <file>] [--horizon <months>] [--controller http://127.0.0.1:5061] [--wait <seconds>]
 //         [--json <out.json>] [--workflow <CUI-CPP.orch>]
 //
-// Each file is the JSON instance of one Data Type of MPAI-CUI V2.1: Financial Descriptors (CUI-FND), Governance Descriptors (CUI-GVS) and, optionally, Climate Risk Descriptors (CUI-LRD), Cyber Risk
-// Descriptors (CUI-CRD) and Secondary Risk Statements (CUI-SRS). It is checked against its published schema. The Prediction Horizon (12 months if not said) is a parameter, not a part of the data. Each is
+// Each file is the JSON instance of one Data Type of MPAI-CUI V2.1: Financial Descriptors (CUI-FND), Governance Descriptors (CUI-GVD) and, optionally, Climate Risk Descriptors (CUI-LRD), Cyber Risk
+// Descriptors (CUI-YRD) and Secondary Risk Statements (CUI-SRS). It is checked against its published schema. The Prediction Horizon (12 months if not said) is a parameter, not a part of the data. Each is
 // given to the Module by a device the workflow binds to its Port - by Data Type and Port Number - and what the Module gives is delivered to the Report device, which prints it: the descriptors and the
 // explanation each carries. The User Agent starts and stops the Module through the Controller API of a Controller that is a program of its own (CuiController); it names no AIM and reads no storage.
 internal static class Program
@@ -33,7 +33,7 @@ internal static class Program
 
     // The option that gives the file of each Data Type.
     private static readonly (string Option, string DataType)[] Options =
-        [("--financial", "CUI-FND-V2.1"), ("--governance", "CUI-GVS-V2.1"), ("--climate", "CUI-LRD-V2.1"), ("--cyber", "CUI-CRD-V2.1"), ("--secondary", "CUI-SRS-V2.1")];
+        [("--financial", "CUI-FND-V2.1"), ("--governance", "CUI-GVD-V2.1"), ("--climate", "CUI-LRD-V2.1"), ("--cyber", "CUI-YRD-V2.1"), ("--secondary", "CUI-SRS-V2.1")];
 
     private static async Task<int> Main(string[] args)
     {
@@ -88,7 +88,7 @@ internal static class Program
         string Pct(double? v) => v is { } x ? (x * 100).ToString("0.0", CultureInfo.InvariantCulture) + " %" : "?";
         double? Num(JsonNode? n) => n is JsonValue v && v.TryGetValue<double>(out var d) ? d : null;
         s.AppendLine($"Company Performance Prediction - Prediction Horizon {months.ToString("0.##", CultureInfo.InvariantCulture)} months");
-        if (data.TryGetValue("CUI-PDD-V2.1", out var pdd) && JsonNode.Parse(pdd)?["PrimaryDefaultDescriptors"]?[0] is { } d0)
+        if (data.TryGetValue("CUI-DFD-V2.1", out var pdd) && JsonNode.Parse(pdd)?["PrimaryDefaultDescriptors"]?[0] is { } d0)
         {
             s.AppendLine();
             s.AppendLine($"Primary Default probability: {Pct(Num(d0["PrimaryDefaultProbability"]))}");
@@ -102,7 +102,7 @@ internal static class Program
             foreach (var i in (o0["GovernanceDescriptorsImpact"] as JsonArray) ?? [])
                 s.AppendLine($"    {i?["GovernaceDescriptorID"],-26} {Num(i?["GovernanceDescriptorImpact"])?.ToString("0.0", CultureInfo.InvariantCulture),6} % of the score");
         }
-        if (data.TryGetValue("CUI-PSD-V2.1", out var psd) && JsonNode.Parse(psd)?["PrimaryDiscontinuityDescriptors"] is JsonArray entries)
+        if (data.TryGetValue("CUI-DSD-V2.1", out var psd) && JsonNode.Parse(psd)?["PrimaryDiscontinuityDescriptors"] is JsonArray entries)
         {
             s.AppendLine();
             foreach (var e in entries)
@@ -148,7 +148,7 @@ internal sealed class ReportDevice(bool secondaryAsked) : IDevice
     {
         data[dataType] = json;
         Interlocked.Exchange(ref lastDelivery, Environment.TickCount64);
-        if (data.ContainsKey("CUI-ORD-V2.1") && data.ContainsKey("CUI-PDD-V2.1") && data.ContainsKey("CUI-PSD-V2.1") && (!secondaryAsked || data.ContainsKey("number"))) done.TrySetResult(true);
+        if (data.ContainsKey("CUI-ORD-V2.1") && data.ContainsKey("CUI-DFD-V2.1") && data.ContainsKey("CUI-DSD-V2.1") && (!secondaryAsked || data.ContainsKey("number"))) done.TrySetResult(true);
         return Task.CompletedTask;
     }
 

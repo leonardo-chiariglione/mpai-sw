@@ -14,7 +14,7 @@ try {
     $d.Filter = 'MPAI-CUI data (*.json)|*.json'; $d.Multiselect = $true; $d.InitialDirectory = Join-Path $app 'Samples\healthy'
     if ($d.ShowDialog() -ne 'OK') { throw 'Cancelled.' }
     # the Header of each file says its Data Type
-    $options = @{ 'CUI-FND-V2.1' = '--financial'; 'CUI-GVS-V2.1' = '--governance'; 'CUI-LRD-V2.1' = '--climate'; 'CUI-CRD-V2.1' = '--cyber'; 'CUI-SRS-V2.1' = '--secondary' }
+    $options = @{ 'CUI-FND-V2.1' = '--financial'; 'CUI-GVD-V2.1' = '--governance'; 'CUI-LRD-V2.1' = '--climate'; 'CUI-YRD-V2.1' = '--cyber'; 'CUI-SRS-V2.1' = '--secondary' }
     $data = @()
     foreach ($f in $d.FileNames) {
         $header = (Get-Content -Raw -Encoding UTF8 $f | ConvertFrom-Json).Header

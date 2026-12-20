@@ -10,9 +10,9 @@ public static class CuiTypes
 {
     // The Governance Descriptors have the Header of the Governance Statements: V2.0 gives them the same.
     public const string PredictionHorizon = "number", SecondaryProbability = "number",
-                        FinancialStatements = "CUI-FNS-V2.1", GovernanceStatements = "CUI-GVS-V2.1", FinancialDescriptors = "CUI-FND-V2.1", GovernanceDescriptors = "CUI-GVS-V2.1",
-                        ClimateRisk = "CUI-LRD-V2.1", CyberRisk = "CUI-CRD-V2.1", Organisation = "CUI-ORD-V2.1", PrimaryDefault = "CUI-PDD-V2.1",
-                        PrimaryDiscontinuity = "CUI-PSD-V2.1", SecondaryStatements = "CUI-SRS-V2.1", SecondaryMatrix = "CUI-SRM-V2.1";
+                        FinancialStatements = "CUI-FNS-V2.1", GovernanceStatements = "CUI-GVS-V2.1", FinancialDescriptors = "CUI-FND-V2.1", GovernanceDescriptors = "CUI-GVD-V2.1",
+                        ClimateRisk = "CUI-LRD-V2.1", CyberRisk = "CUI-YRD-V2.1", Organisation = "CUI-ORD-V2.1", PrimaryDefault = "CUI-DFD-V2.1",
+                        PrimaryDiscontinuity = "CUI-DSD-V2.1", SecondaryStatements = "CUI-SRS-V2.1", SecondaryMatrix = "CUI-SRM-V2.1";
 }
 
 // A datum that is not what its Data Type says, or that the AIM cannot compute from: the AIM reports it and goes on.

@@ -49,7 +49,7 @@ public class CompanyInputTests
     }
 
     [Theory]
-    [InlineData("CUI-FND-V2.1")] [InlineData("CUI-GVS-V2.1")] [InlineData("CUI-LRD-V2.1")] [InlineData("CUI-CRD-V2.1")] [InlineData("CUI-SRS-V2.1")]
+    [InlineData("CUI-FND-V2.1")] [InlineData("CUI-GVD-V2.1")] [InlineData("CUI-LRD-V2.1")] [InlineData("CUI-YRD-V2.1")] [InlineData("CUI-SRS-V2.1")]
     public void EachDataTypeIsAcceptedAndAnythingElseRefused(string type)
     {
         var all = Data("all-risks");
@@ -64,7 +64,7 @@ public class CompanyInputTests
 
     // The schema is applied, not only the Header: for each Data Type, an instance with one wrong value.
     [Theory]
-    [InlineData("CUI-FND-V2.1", "oType")] [InlineData("CUI-GVS-V2.1", "oType")] [InlineData("CUI-LRD-V2.1", "MInstanceID")] [InlineData("CUI-CRD-V2.1", "CyberRisk")] [InlineData("CUI-SRS-V2.1", "SecondaryRiskStatementsData")]
+    [InlineData("CUI-FND-V2.1", "oType")] [InlineData("CUI-GVD-V2.1", "oType")] [InlineData("CUI-LRD-V2.1", "MInstanceID")] [InlineData("CUI-YRD-V2.1", "CyberRisk")] [InlineData("CUI-SRS-V2.1", "SecondaryRiskStatementsData")]
     public void AnInstanceThatDoesNotFollowItsSchemaIsRefused(string type, string member)
     {
         var datum = JsonNode.Parse(Data("all-risks")[type])!.AsObject();
@@ -78,14 +78,14 @@ public class CompanyInputTests
     {
         var all = Data("all-risks");
         var device = new CompanyDevice();
-        Assert.Null(device.GiveOwn("CUI-GVS-V2.1", all["CUI-GVS-V2.1"], 24));
+        Assert.Null(device.GiveOwn("CUI-GVD-V2.1", all["CUI-GVD-V2.1"], 24));
         Assert.Equal(["Financial Descriptors"], device.OwnMissing);
-        Assert.NotNull(device.GiveOwn("CUI-FND-V2.1", all["CUI-GVS-V2.1"], 24));
+        Assert.NotNull(device.GiveOwn("CUI-FND-V2.1", all["CUI-GVD-V2.1"], 24));
         Assert.Null(device.Company);
         Assert.Empty(await Given(device));
         Assert.Null(device.GiveOwn("CUI-FND-V2.1", all["CUI-FND-V2.1"], 24));
         var given = await Given(device);
-        Assert.Equal(["number", "CUI-FND-V2.1", "CUI-GVS-V2.1"], given.Select(g => g.Type));
+        Assert.Equal(["number", "CUI-FND-V2.1", "CUI-GVD-V2.1"], given.Select(g => g.Type));
         Assert.Equal("24", given[0].Json);
         Assert.False(device.GivesSecondaryRisks);
         Assert.Null(device.GiveOwn("CUI-SRS-V2.1", all["CUI-SRS-V2.1"], 24));
@@ -118,7 +118,7 @@ public class CompanyInputTests
                     {
                         Assert.Null(device.Give(Data(company), company, 12));
                         foreach (var (type, json) in await Given(device)) Assert.Equal(AifError.OK, api.InputWrite(id, type, 1, json, 5000));
-                        foreach (var type in new[] { "CUI-ORD-V2.1", "CUI-PDD-V2.1", "CUI-PSD-V2.1", "number" })
+                        foreach (var type in new[] { "CUI-ORD-V2.1", "CUI-DFD-V2.1", "CUI-DSD-V2.1", "number" })
                             for (var r = api.OutputRead(id, type, 1, 3000); r is { Ok: true, Json: { } j }; r = api.OutputRead(id, type, 1, 800)) latest[type] = j;
                     }
                     return CompanyReport.Of(latest, device.GivesSecondaryRisks);

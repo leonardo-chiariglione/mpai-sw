@@ -87,7 +87,7 @@ public class CompanyAppTests
 
                 // What it printed is what the AIM computes with the model the Controller obtained as Access data.
                 var out1 = JsonNode.Parse(File.ReadAllText(Path.Combine(work, "distressed-out.json")))!;
-                var p1 = (double)out1["CUI-PDD-V2.1"]!["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
+                var p1 = (double)out1["CUI-DFD-V2.1"]!["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
                 var expected = (double)new PrimaryDefaultPrediction("direct", fixedModel: PdModel.Load(model)).Compute(new Dictionary<string, JsonNode>
                 {
                     [CuiTypes.PredictionHorizon] = JsonValue.Create(12)!, [CuiTypes.FinancialDescriptors] = Companies.Financial(false)
@@ -96,7 +96,7 @@ public class CompanyAppTests
 
                 var healthy = RunUa(url, FilesOf(Path.Combine(Samples, "healthy")), Path.Combine(work, "healthy-out.json"));
                 Assert.True(healthy.Exit == 0, $"exit {healthy.Exit}: {healthy.Error}\n{healthy.Output}");
-                var p2 = (double)JsonNode.Parse(File.ReadAllText(Path.Combine(work, "healthy-out.json")))!["CUI-PDD-V2.1"]!["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
+                var p2 = (double)JsonNode.Parse(File.ReadAllText(Path.Combine(work, "healthy-out.json")))!["CUI-DFD-V2.1"]!["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
                 Assert.True(p2 < p1, $"the healthy company {p2:F3} is less likely to default than the distressed one {p1:F3}");
             }
             finally { try { Directory.Delete(work, true); } catch { } }

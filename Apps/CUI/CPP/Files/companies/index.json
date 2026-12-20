@@ -8,7 +8,7 @@
      "file": "Apps/CPP/Files/companies/healthy-small/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/healthy-small/GovernanceDescriptors.json"
     }
    ]
@@ -21,7 +21,7 @@
      "file": "Apps/CPP/Files/companies/blue-chip/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/blue-chip/GovernanceDescriptors.json"
     }
    ]
@@ -34,7 +34,7 @@
      "file": "Apps/CPP/Files/companies/average/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/average/GovernanceDescriptors.json"
     }
    ]
@@ -47,7 +47,7 @@
      "file": "Apps/CPP/Files/companies/family-owned/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/family-owned/GovernanceDescriptors.json"
     }
    ]
@@ -60,7 +60,7 @@
      "file": "Apps/CPP/Files/companies/leveraged/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/leveraged/GovernanceDescriptors.json"
     }
    ]
@@ -73,7 +73,7 @@
      "file": "Apps/CPP/Files/companies/loss-making/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/loss-making/GovernanceDescriptors.json"
     }
    ]
@@ -86,7 +86,7 @@
      "file": "Apps/CPP/Files/companies/distressed/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/distressed/GovernanceDescriptors.json"
     }
    ]
@@ -99,7 +99,7 @@
      "file": "Apps/CPP/Files/companies/startup/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/startup/GovernanceDescriptors.json"
     }
    ]
@@ -112,7 +112,7 @@
      "file": "Apps/CPP/Files/companies/climate-exposed/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/climate-exposed/GovernanceDescriptors.json"
     },
     {
@@ -129,11 +129,11 @@
      "file": "Apps/CPP/Files/companies/cyber-attacked/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/cyber-attacked/GovernanceDescriptors.json"
     },
     {
-     "DataType": "CUI-CRD-V2.1",
+     "DataType": "CUI-YRD-V2.1",
      "file": "Apps/CPP/Files/companies/cyber-attacked/CyberRiskDescriptors.json"
     }
    ]
@@ -146,7 +146,7 @@
      "file": "Apps/CPP/Files/companies/all-risks/FinancialDescriptors.json"
     },
     {
-     "DataType": "CUI-GVS-V2.1",
+     "DataType": "CUI-GVD-V2.1",
      "file": "Apps/CPP/Files/companies/all-risks/GovernanceDescriptors.json"
     },
     {
@@ -154,7 +154,7 @@
      "file": "Apps/CPP/Files/companies/all-risks/ClimateRiskDescriptors.json"
     },
     {
-     "DataType": "CUI-CRD-V2.1",
+     "DataType": "CUI-YRD-V2.1",
      "file": "Apps/CPP/Files/companies/all-risks/CyberRiskDescriptors.json"
     },
     {

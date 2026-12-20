@@ -2,7 +2,7 @@
   "$id":                             "https://services.mpai.community/schemas/CUI1/V2.1/data/FinancialDescriptors.json",
   "title":                           "Financial Descriptors V2.1",
   "type":                            "object",
-  "required":                        [ "oType" ] ,
+  "required":                        [ "Header", "oType" ] ,
   "properties":                      {
     "Header":                        {    "type": "string", "const": "CUI-FND-V2.1" },
     "MInstanceID":                   {    "type": "string" },

@@ -14,7 +14,7 @@ namespace Mpai.Ua;
 public sealed record CompanyInput(string DataType, string Part, string Name, bool Required);
 
 // THE COMPANY OF COMPANY PERFORMANCE PREDICTION (MPAI-CUI CPP V2.1), a device of the User Agent. A company is described by several Data Types, each an input of its own at a Port of the Module:
-// Financial Descriptors (CUI-FND), Governance Descriptors (CUI-GVS) and, where there are any, Climate Risk Descriptors (CUI-LRD), Cyber Risk Descriptors (CUI-CRD) and Secondary Risk Statements
+// Financial Descriptors (CUI-FND), Governance Descriptors (CUI-GVD) and, where there are any, Climate Risk Descriptors (CUI-LRD), Cyber Risk Descriptors (CUI-YRD) and Secondary Risk Statements
 // (CUI-SRS). Each is the JSON instance of its published schema and is checked against it; there is no file format of the App. The Prediction Horizon (number, months) is chosen apart from the data.
 // WHAT-IF: the figures the device holds moved, and the Descriptors given again. The workflow binds the device to the Ports ("stream ... from device "Company""); the Module computes again on what changes.
 public sealed class CompanyDevice : IDevice
@@ -28,8 +28,8 @@ public sealed class CompanyDevice : IDevice
     // Part is the name of the schema of the Data Type (CUI1/V2.1/data/<Part>.json).
     public static readonly CompanyInput[] Parts =
     [
-        new("CUI-FND-V2.1", "FinancialDescriptors", "Financial Descriptors", true), new("CUI-GVS-V2.1", "GovernanceDescriptors", "Governance Descriptors", true),
-        new("CUI-LRD-V2.1", "ClimateRiskDescriptors", "Climate Risk Descriptors", false), new("CUI-CRD-V2.1", "CyberRiskDescriptors", "Cyber Risk Descriptors", false),
+        new("CUI-FND-V2.1", "FinancialDescriptors", "Financial Descriptors", true), new("CUI-GVD-V2.1", "GovernanceDescriptors", "Governance Descriptors", true),
+        new("CUI-LRD-V2.1", "ClimateRiskDescriptors", "Climate Risk Descriptors", false), new("CUI-YRD-V2.1", "CyberRiskDescriptors", "Cyber Risk Descriptors", false),
         new("CUI-SRS-V2.1", "SecondaryRiskStatements", "Secondary Risk Statements", false)
     ];
 
@@ -91,7 +91,7 @@ public sealed class CompanyDevice : IDevice
             }
             // The Module keeps the latest datum of each Port: the climate and cyber risks of the company before are replaced by Descriptors that describe no risk. Secondary Risk
             // Statements without a risk are nothing the Module computes from: the Report leaves the Secondary Discontinuity Probability out instead (GivesSecondaryRisks).
-            else if (part.DataType is "CUI-LRD-V2.1" or "CUI-CRD-V2.1" && risksGiven.Remove(part.DataType))
+            else if (part.DataType is "CUI-LRD-V2.1" or "CUI-YRD-V2.1" && risksGiven.Remove(part.DataType))
                 given.Writer.TryWrite((part.DataType, new JsonObject { ["Header"] = part.DataType }.ToJsonString()));
     }
 
@@ -118,7 +118,7 @@ public sealed class CompanyDevice : IDevice
     public void Apply()
     {
         if (Company is null) return;
-        foreach (var (type, part) in new[] { ("CUI-FND-V2.1", "FinancialDescriptors"), ("CUI-GVS-V2.1", "GovernanceDescriptors") })
+        foreach (var (type, part) in new[] { ("CUI-FND-V2.1", "FinancialDescriptors"), ("CUI-GVD-V2.1", "GovernanceDescriptors") })
         {
             var copy = (JsonObject)Company[part]!.DeepClone();
             foreach (var e in Elements.Where(x => x.Part == part && x.Kind != ElementKind.Text && Math.Abs(x.Value - x.Selected) > 1e-9))
@@ -301,9 +301,9 @@ public sealed record CompanyReport(double? Default, IReadOnlyList<(string What, 
     {
         static double? Num(JsonNode? n) => n is JsonValue v && v.TryGetValue<double>(out var d) ? d : null;
         static JsonNode? Parse(IReadOnlyDictionary<string, string> d, string t) => d.TryGetValue(t, out var j) ? JsonNode.Parse(j) : null;
-        var pdd = Parse(byDataType, "CUI-PDD-V2.1")?["PrimaryDefaultDescriptors"]?[0];
+        var pdd = Parse(byDataType, "CUI-DFD-V2.1")?["PrimaryDefaultDescriptors"]?[0];
         var ord = Parse(byDataType, "CUI-ORD-V2.1")?["OrganisationDescriptors"]?[0];
-        var psd = Parse(byDataType, "CUI-PSD-V2.1")?["PrimaryDiscontinuityDescriptors"] as JsonArray;
+        var psd = Parse(byDataType, "CUI-DSD-V2.1")?["PrimaryDiscontinuityDescriptors"] as JsonArray;
         return new CompanyReport(
             Num(pdd?["PrimaryDefaultProbability"]),
             ((pdd?["PrimaryDefaultDescriptorImpacts"] as JsonArray) ?? []).Select(i => ((string?)i?["PrimaryDefaultDescriptorID"] ?? "?", Num(i?["PrimaryDefaultDescriptorImpact"]) ?? 0)).OrderByDescending(x => x.Item2).ToList(),

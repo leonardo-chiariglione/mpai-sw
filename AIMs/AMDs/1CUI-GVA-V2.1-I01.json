@@ -6,7 +6,7 @@
   "InternalTypes":    [],
   "ExternalPorts":    [{"Name": "GovernanceStatements", "Direction": "Input", "DataType": "CUI-GVS-V2.1", "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "FinancialStatements", "Direction": "Input", "DataType": "CUI-FNS-V2.1", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                       {"Name": "GovernanceDescriptors", "Direction": "Output", "DataType": "CUI-GVS-V2.1", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                       {"Name": "GovernanceDescriptors", "Direction": "Output", "DataType": "CUI-GVD-V2.1", "Technology": "Software", "Protocol": "", "IsRemote": false}],
   "SubAIMs":          [],
   "Topology":         [],
   "Implementations":  [{"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1CUI-GVA-V2.1-I01.json", "BinaryName": "Mpai.Cui", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "1.0", "Source": "AIMStorage"}],

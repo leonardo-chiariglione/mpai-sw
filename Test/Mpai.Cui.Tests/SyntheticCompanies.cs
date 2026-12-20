@@ -49,7 +49,7 @@ internal static class Synthetic
         items.Add(("ANAGRDATAINIZIO", started));
         return new()
         {
-            ["Header"] = "CUI-GVS-V2.1", ["MInstanceID"] = "M1", ["GovernanceDescriptorsID"] = id,
+            ["Header"] = "CUI-GVD-V2.1", ["MInstanceID"] = "M1", ["GovernanceDescriptorsID"] = id,
             ["GovernanceDescriptors"] = new JsonObject
             {
                 ["EFQ"] = new JsonObject
@@ -81,7 +81,7 @@ internal static class Synthetic
         var risk = new JsonObject();
         foreach (var attack in attacks)
             risk[attack] = new JsonObject { ["AttackDetectionTime"] = Time("a-" + attack), ["VectorProviderOrSource"] = "firewall", ["Type"] = 1 };
-        return new() { ["Header"] = "CUI-CRD-V2.1", ["MInstanceID"] = "M1", ["CyberRiskDescriptorsID"] = "CRD1", ["CyberRiskDescriptorsTime"] = Time("CRD1-T"), ["CyberRisk"] = risk };
+        return new() { ["Header"] = "CUI-YRD-V2.1", ["MInstanceID"] = "M1", ["CyberRiskDescriptorsID"] = "CRD1", ["CyberRiskDescriptorsTime"] = Time("CRD1-T"), ["CyberRisk"] = risk };
     }
 
     private static JsonObject SecondaryRisks() => JsonNode.Parse("""

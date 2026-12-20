@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://json-schema.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json",
+  "$id":                          "https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json",
   "title":                        "SecondaryRiskStatements V2.1",
   "type":                         "object",
   "additionalProperties":         false,

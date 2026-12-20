@@ -2,6 +2,7 @@
   "$id":                                    "https://services.mpai.community/schemas/CUI1/V2.1/data/ClimateRiskDescriptors.json",
   "title":                                  "Climate Risk Descriptors V2.1",
   "type":                                   "object",
+  "required":                               [ "Header" ],
   "properties":                             {
 
     "Header":                               { "type": "string", "const": "CUI-LRD-V2.1" },

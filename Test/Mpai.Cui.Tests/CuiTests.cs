@@ -75,7 +75,7 @@ internal static class Companies
 
     public static JsonObject Governance(bool healthy) => new()
     {
-        ["Header"] = "CUI-GVS-V2.1", ["MInstanceID"] = "M1", ["GovernanceDescriptorsID"] = healthy ? "A" : "B",
+        ["Header"] = "CUI-GVD-V2.1", ["MInstanceID"] = "M1", ["GovernanceDescriptorsID"] = healthy ? "A" : "B",
         ["GovernanceDescriptors"] = new JsonObject
         {
             ["EFQ"] = new JsonObject
@@ -105,7 +105,7 @@ internal static class Companies
 
     public static JsonObject Cyber() => new()
     {
-        ["Header"] = "CUI-CRD-V2.1", ["MInstanceID"] = "M1", ["CyberRiskDescriptorsID"] = "CRD1", ["CyberRiskDescriptorsTime"] = Time("CRD1-T"),
+        ["Header"] = "CUI-YRD-V2.1", ["MInstanceID"] = "M1", ["CyberRiskDescriptorsID"] = "CRD1", ["CyberRiskDescriptorsTime"] = Time("CRD1-T"),
         ["CyberRisk"] = new JsonObject
         {
             ["AttackerSourceIP"] = new JsonObject { ["AttackDetectionTime"] = Time("a"), ["VectorProviderOrSource"] = "firewall", ["Type"] = "IP address", ["AttackSourceIPAddress"] = "203.0.113.9" },
@@ -256,13 +256,13 @@ public class DataTypeTests
             ["FinancialDescriptors"] = Repo.Validate("FinancialDescriptors", fnd),
             ["FinancialStatements"] = Repo.Validate("FinancialStatements", Companies.Financial(true, "CUI-FNS-V2.1")),
             ["GovernanceDescriptors"] = Repo.Validate("GovernanceDescriptors", gvs),
-            ["GovernanceStatements"] = Repo.Validate("GovernanceStatements", gvs),
+            ["GovernanceStatements"] = Repo.Validate("GovernanceStatements", AimTests.Stamped(gvs, "GVS")),
             ["ClimateRiskDescriptors"] = Repo.Validate("ClimateRiskDescriptors", Companies.Climate()),
             ["CyberRiskDescriptors"] = Repo.Validate("CyberRiskDescriptors", Companies.CyberConforming()),
             ["SecondaryRiskStatements"] = Repo.Validate("SecondaryRiskStatements", Companies.SecondaryRisks()),
-            ["PrimaryDefaultDescriptors"] = Repo.Validate("PrimaryDefaultDescriptors", WithTime(AimTests.Stamped(pdd, "PDD"), "PrimaryDefaultDescriptorsTime")),
+            ["PrimaryDefaultDescriptors"] = Repo.Validate("PrimaryDefaultDescriptors", WithTime(AimTests.Stamped(pdd, "DFD"), "PrimaryDefaultDescriptorsTime")),
             ["OrganisationDescriptors"] = Repo.Validate("OrganisationDescriptors", WithTime(AimTests.Stamped(ord, "ORD"), "OrganisationDescriptorsTime")),
-            ["PrimaryDiscontinuityDescriptors"] = Repo.Validate("PrimaryDiscontinuityDescriptors", WithTime(AimTests.Stamped(psd, "PSD"), "PrimaryDiscontinuityDescriptorsTime")),
+            ["PrimaryDiscontinuityDescriptors"] = Repo.Validate("PrimaryDiscontinuityDescriptors", WithTime(AimTests.Stamped(psd, "DSD"), "PrimaryDiscontinuityDescriptorsTime")),
             ["SecondaryRiskMatrix"] = Repo.Validate("SecondaryRiskMatrix", WithTime(AimTests.Stamped(srm, "SRM"), "SecondaryRiskMatrixTime")),
         };
         Assert.All(result, kv => Assert.True(kv.Value == "valid", $"{kv.Key}: {kv.Value}"));
@@ -301,7 +301,7 @@ public class ModuleTests
             var discontinuity = Read(api, id, CuiTypes.PrimaryDiscontinuity);
             var secondary = Read(api, id, CuiTypes.SecondaryProbability);
             Assert.True(organisation is not null, "ORD"); Assert.True(primaryDefault is not null, "PDD"); Assert.True(discontinuity is not null, "PSD"); Assert.True(secondary is not null, "the Secondary Discontinuity Probability");
-            Assert.Equal("CUI-PDD-V2.1", (string?)primaryDefault!["Header"]);
+            Assert.Equal("CUI-DFD-V2.1", (string?)primaryDefault!["Header"]);
             var pd = (double)primaryDefault["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
             var pc = (double)discontinuity!["PrimaryDiscontinuityDescriptors"]![0]!["PrimaryDiscontinuityProbability"]!;
             var sd = (double)secondary!;

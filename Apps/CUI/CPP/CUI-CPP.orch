@@ -9,16 +9,16 @@
 #
 #    what is given -
 #      Financial (CUI-FND)               the Financial Descriptors of the company
-#      Governance (CUI-GVS)              its Governance Descriptors
+#      Governance (CUI-GVD)              its Governance Descriptors
 #      Climate (CUI-LRD)                 its Climate Risk Descriptors                       (optional)
-#      Cyber (CUI-CRD)                   its Cyber Risk Descriptors                         (optional)
+#      Cyber (CUI-YRD)                   its Cyber Risk Descriptors                         (optional)
 #      SecondaryRisks (CUI-SRS)          its Secondary Risk Statements                      (optional)
 #      Horizon (number)                  the Prediction Horizon, in months
 #
 #    what the Module gives -
 #      Organisation (CUI-ORD)            what the organisation does to the probability of default
-#      PrimaryDefault (CUI-PDD)          the probability of default within the Horizon, and the weight of each figure
-#      PrimaryDiscontinuity (CUI-PSD)    the probability that operations are interrupted, by risk
+#      PrimaryDefault (CUI-DFD)          the probability of default within the Horizon, and the weight of each figure
+#      PrimaryDiscontinuity (CUI-DSD)    the probability that operations are interrupted, by risk
 #      SecondaryProbability (number)     the Secondary Discontinuity Probability            (only with SecondaryRisks)
 #
 #  THE COMPANY. A device "Company" gives the Module what the person chooses, as they choose it: a company - ready-made, or of
@@ -39,14 +39,14 @@ on Start:
 
     stream  Horizon               (number)        from device "Company"
     stream  Financial             (CUI-FND-V2.1)  from device "Company"
-    stream  Governance            (CUI-GVS-V2.1)  from device "Company"
+    stream  Governance            (CUI-GVD-V2.1)  from device "Company"
     stream  Climate               (CUI-LRD-V2.1)  from device "Company"
-    stream  Cyber                 (CUI-CRD-V2.1)  from device "Company"
+    stream  Cyber                 (CUI-YRD-V2.1)  from device "Company"
     stream  SecondaryRisks        (CUI-SRS-V2.1)  from device "Company"
 
     deliver Organisation          (CUI-ORD-V2.1)  to device "Report"
-    deliver PrimaryDefault        (CUI-PDD-V2.1)  to device "Report"
-    deliver PrimaryDiscontinuity  (CUI-PSD-V2.1)  to device "Report"
+    deliver PrimaryDefault        (CUI-DFD-V2.1)  to device "Report"
+    deliver PrimaryDiscontinuity  (CUI-DSD-V2.1)  to device "Report"
     deliver SecondaryProbability  (number)        to device "Report"
 
     prompt "Company Performance Prediction tells how likely a company is to default, or to stop operating, within a horizon of 12, 24 or 36 months, and why: which of its figures weigh most. The model is a demonstration, trained on Polish companies: it is not for real decisions. Choose a company, ready-made or of your own, and the horizon; then move a figure and see what changes."

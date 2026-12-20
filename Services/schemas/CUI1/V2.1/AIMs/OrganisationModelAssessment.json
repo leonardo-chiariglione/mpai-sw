@@ -13,7 +13,7 @@
 
   "ExternalPorts":  [
     { "Name": "PredictionHorizon"      , "Direction": "Input"  , "DataType": "number"            , "Technology": "Software", "Protocol": "", "IsRemote": false },
-    { "Name": "GovernanceDescriptors"  , "Direction": "Input"  , "DataType": "CUI-GVS-V2.1"      , "Technology": "Software", "Protocol": "", "IsRemote": false },
+    { "Name": "GovernanceDescriptors"  , "Direction": "Input"  , "DataType": "CUI-GVD-V2.1"      , "Technology": "Software", "Protocol": "", "IsRemote": false },
     { "Name": "FinancialDescriptors"   , "Direction": "Input"  , "DataType": "CUI-FND-V2.1"      , "Technology": "Software", "Protocol": "", "IsRemote": false },
     { "Name": "OrganisationDescriptors", "Direction": "Output" , "DataType": "CUI-ORD-V2.1"      , "Technology": "Software", "Protocol": "", "IsRemote": false }
   ],

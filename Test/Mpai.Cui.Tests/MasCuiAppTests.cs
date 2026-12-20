@@ -48,7 +48,7 @@ public class MasCuiAppTests
         var last = given.TakeLast(2).ToDictionary(g => g.DataType, g => JsonNode.Parse(g.Json)!.AsObject());
         Assert.Equal(CompanyDevice.Figure(company["FinancialDescriptors"]!.AsObject(), "SPPDTOT")!.Value * 2, CompanyDevice.Figure(last["CUI-FND-V2.1"], "SPPDTOT")!.Value, 2);
         var original = company["GovernanceDescriptors"]!["GovernanceDescriptors"]!["EFQ"]!["input"]!.AsArray();
-        var now = last["CUI-GVS-V2.1"]["GovernanceDescriptors"]!["EFQ"]!["input"]!.AsArray();
+        var now = last["CUI-GVD-V2.1"]["GovernanceDescriptors"]!["EFQ"]!["input"]!.AsArray();
         Assert.Equal(original.Count, now.Count);
         Assert.NotEqual((string?)original[flag.Index]!["value"], (string?)now[flag.Index]!["value"]);
         Assert.Equal(original.Select(i => (string?)i!["value"]).Where((_, i) => i != flag.Index), now.Select(i => (string?)i!["value"]).Where((_, i) => i != flag.Index));
@@ -63,9 +63,9 @@ public class MasCuiAppTests
     {
         var workflow = new Mpai.Wdl.WorkflowReader().Read(File.ReadAllText(Path.Combine(App, "CUI-CPP.orch")));
         var steps = workflow.OnStart.ToList();
-        Assert.Equal(["number", "CUI-FND-V2.1", "CUI-GVS-V2.1", "CUI-LRD-V2.1", "CUI-CRD-V2.1", "CUI-SRS-V2.1"],
+        Assert.Equal(["number", "CUI-FND-V2.1", "CUI-GVD-V2.1", "CUI-LRD-V2.1", "CUI-YRD-V2.1", "CUI-SRS-V2.1"],
                      steps.Where(s => s.Kind == Mpai.Wdl.StepKind.Stream && s.Text == "Company").Select(s => s.Port!.DataType));
-        Assert.Equal(["CUI-ORD-V2.1", "CUI-PDD-V2.1", "CUI-PSD-V2.1", "number"],
+        Assert.Equal(["CUI-ORD-V2.1", "CUI-DFD-V2.1", "CUI-DSD-V2.1", "number"],
                      steps.Where(s => s.Kind == Mpai.Wdl.StepKind.Deliver && s.Text == "Report").Select(s => s.Port!.DataType));
     }
 
@@ -139,7 +139,7 @@ public class MasCuiAppTests
             Dictionary<string, string> Latest()
             {
                 var latest = new Dictionary<string, string>();
-                foreach (var type in new[] { "CUI-ORD-V2.1", "CUI-PDD-V2.1", "CUI-PSD-V2.1" })
+                foreach (var type in new[] { "CUI-ORD-V2.1", "CUI-DFD-V2.1", "CUI-DSD-V2.1" })
                     for (var r = api.OutputRead(id, type, 1, 4000); r is { Ok: true, Json: { } j }; r = api.OutputRead(id, type, 1, 800)) latest[type] = j;
                 return latest;
             }
@@ -148,7 +148,7 @@ public class MasCuiAppTests
             var first = Latest();
             Assert.Equal(3, first.Count);
             var report = CompanyReport.Of(first);
-            var pdd = (double)JsonNode.Parse(first["CUI-PDD-V2.1"])!["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
+            var pdd = (double)JsonNode.Parse(first["CUI-DFD-V2.1"])!["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
             Assert.Equal(pdd, report.Default!.Value, 9);                                                 // the Report says what the descriptors say
             Assert.NotEmpty(report.DefaultWeights);
             Assert.NotEmpty(report.Discontinuity);

@@ -88,13 +88,14 @@ public sealed class PortDataCodecs
             .Register(new JsonObjectCodec("OSD-MEV-V1.5"))
             // Company Performance Prediction (MPAI-CUI CPP V2.1): the descriptors and statements are written and read as the JSON instance of their schema, inside and on the wire.
             .Register(new JsonObjectCodec("CUI-FND-V2.1"))
+            .Register(new JsonObjectCodec("CUI-GVD-V2.1"))
             .Register(new JsonObjectCodec("CUI-GVS-V2.1"))
             .Register(new JsonObjectCodec("CUI-LRD-V2.1"))
-            .Register(new JsonObjectCodec("CUI-CRD-V2.1"))
+            .Register(new JsonObjectCodec("CUI-YRD-V2.1"))
             .Register(new JsonObjectCodec("CUI-SRS-V2.1"))
             .Register(new JsonObjectCodec("CUI-ORD-V2.1"))
-            .Register(new JsonObjectCodec("CUI-PDD-V2.1"))
-            .Register(new JsonObjectCodec("CUI-PSD-V2.1"))
+            .Register(new JsonObjectCodec("CUI-DFD-V2.1"))
+            .Register(new JsonObjectCodec("CUI-DSD-V2.1"))
             .Register(new JsonObjectCodec("CUI-SRM-V2.1"))
             // Health Data (MPAI-AIH HSP V1.1): the Audit and the AIH Data and the Licence Confirm of the Auditing AIM, the JSON instance of their schema, inside and on the wire (N-45).
             .Register(new JsonObjectCodec("AIH-ADT-V1.1"))

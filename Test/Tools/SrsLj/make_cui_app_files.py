@@ -22,8 +22,8 @@ NAMES = [
     ("cyber-attacked", "A company hit by a cyber attack"),
     ("all-risks", "A company with every risk"),
 ]
-PARTS = [("CUI-FND-V2.1", "FinancialDescriptors"), ("CUI-GVS-V2.1", "GovernanceDescriptors"), ("CUI-LRD-V2.1", "ClimateRiskDescriptors"),
-         ("CUI-CRD-V2.1", "CyberRiskDescriptors"), ("CUI-SRS-V2.1", "SecondaryRiskStatements")]
+PARTS = [("CUI-FND-V2.1", "FinancialDescriptors"), ("CUI-GVD-V2.1", "GovernanceDescriptors"), ("CUI-LRD-V2.1", "ClimateRiskDescriptors"),
+         ("CUI-YRD-V2.1", "CyberRiskDescriptors"), ("CUI-SRS-V2.1", "SecondaryRiskStatements")]
 OUT.mkdir(parents=True, exist_ok=True)
 index = []
 for file, name in NAMES:

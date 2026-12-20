@@ -4,7 +4,7 @@
   "type":                                 "object",
   "properties":                           {
 
-    "Header":                             { "type": "string", "const": "CUI-PDD-V2.1" },
+    "Header":                             { "type": "string", "const": "CUI-DFD-V2.1" },
     "MInstanceID":                        { "type": "string" },
     "UEnvironmentID":                     { "type": "string" },
     "PrimaryDefaultDescriptorsID":        { "type": "string" },

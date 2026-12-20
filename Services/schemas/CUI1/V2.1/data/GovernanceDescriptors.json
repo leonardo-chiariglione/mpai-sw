@@ -2,10 +2,10 @@
   "$id":                            "https://services.mpai.community/schemas/CUI1/V2.1/data/GovernanceDescriptors.json",
   "title":                          "GovernanceDescriptors",
   "type":                           "object",
-  "required":                       [ "oType" ],
+  "required":                       [ "Header", "oType" ],
   "properties":                     {
 
-    "Header":                       { "type": "string", "const": "CUI-GVS-V2.1" },
+    "Header":                       { "type": "string", "const": "CUI-GVD-V2.1" },
     "MInstanceID":                  { "type": "string" },
     "UEnvironmentID":               { "type": "string" },
 

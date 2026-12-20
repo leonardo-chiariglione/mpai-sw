@@ -12,9 +12,9 @@ Module (`1CUI-CPP-V2.1-I01`) and its AIMs as the L3 says.
 | Data Type | Header | Option | Schema | Needed |
 |---|---|---|---|---|
 | Financial Descriptors | CUI-FND-V2.1 | `--financial` | [FinancialDescriptors.json](https://services.mpai.community/schemas/CUI1/V2.1/data/FinancialDescriptors.json) | yes |
-| Governance Descriptors | CUI-GVS-V2.1 | `--governance` | [GovernanceDescriptors.json](https://services.mpai.community/schemas/CUI1/V2.1/data/GovernanceDescriptors.json) | yes |
+| Governance Descriptors | CUI-GVD-V2.1 | `--governance` | [GovernanceDescriptors.json](https://services.mpai.community/schemas/CUI1/V2.1/data/GovernanceDescriptors.json) | yes |
 | Climate Risk Descriptors | CUI-LRD-V2.1 | `--climate` | [ClimateRiskDescriptors.json](https://services.mpai.community/schemas/CUI1/V2.1/data/ClimateRiskDescriptors.json) | no |
-| Cyber Risk Descriptors | CUI-CRD-V2.1 | `--cyber` | [CyberRiskDescriptors.json](https://services.mpai.community/schemas/CUI1/V2.1/data/CyberRiskDescriptors.json) | no |
+| Cyber Risk Descriptors | CUI-YRD-V2.1 | `--cyber` | [CyberRiskDescriptors.json](https://services.mpai.community/schemas/CUI1/V2.1/data/CyberRiskDescriptors.json) | no |
 | Secondary Risk Statements | CUI-SRS-V2.1 | `--secondary` | [SecondaryRiskStatements.json](https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json) | no |
 
 The Prediction Horizon is a number of months the person chooses (`--horizon`, 12 if not said); it is in none of the files. The Ports, and which are optional, are those of [CompanyPerformancePrediction.json](https://services.mpai.community/schemas/CUI1/V2.1/AIMs/CompanyPerformancePrediction.json).

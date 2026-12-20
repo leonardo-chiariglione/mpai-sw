@@ -4,7 +4,7 @@
   "APIProfile":       "Basic",
   "Description":      "This AIM computes the Secondary Discontinuity Probability of CUI-CPP.",
   "InternalTypes":    [],
-  "ExternalPorts":    [{"Name": "PrimaryDefaultDescriptors", "Direction": "Input", "DataType": "CUI-PDD-V2.1", "Technology": "Software", "Protocol": "", "IsRemote": false},
+  "ExternalPorts":    [{"Name": "PrimaryDefaultDescriptors", "Direction": "Input", "DataType": "CUI-DFD-V2.1", "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "SecondaryRiskMatrix", "Direction": "Input", "DataType": "CUI-SRM-V2.1", "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "PredictionHorizon", "Direction": "Input", "DataType": "number", "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "SecondaryDiscontinuityProbability", "Direction": "Output", "DataType": "number", "Technology": "Software", "Protocol": "", "IsRemote": false}],
