@@ -1,0 +1,50 @@
+{ "$schema":                "https://json-schema.org/draft/2020-12/schema",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V3.0/data/GuideCommand.json",
+  "title":                  "Guide Command V3.0",
+  "description":            "What a human says to the guide of a Persona (Pete) and the steps the guide takes. A request (GuideCommandRQ) carries the words and what the M-Instance offers to resolve them; the response (GuideCommandRS), under the same GuideCommandID, carries the steps in the order asked. Exactly one of the two is present.",
+  "type":                   "object",
+  "additionalProperties":   false,
+  "required":               [ "Header", "GuideCommandID", "GuideCommandTime" ],
+  "oneOf":                  [ { "required": [ "GuideCommandRQ" ], "not": { "required": [ "GuideCommandRS" ] } },
+                              { "required": [ "GuideCommandRS" ], "not": { "required": [ "GuideCommandRQ" ] } } ],
+  "properties":             {
+
+    "Header":               { "type": "string", "const": "MMM-GCM-V3.0", "description": "Identifier and version (e.g., MMM-GCM-V3.0)." },
+    "MInstanceID":          { "type": "string" },
+    "UEnvironmentID":       { "type": "string" },
+    "GuideCommandID":       { "type": "string" },
+    "GuideCommandTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+
+    "GuideCommandRQ":       { "type": "object", "additionalProperties": false, "required": [ "Said" ], "properties": {
+      "Said":               { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicTextObject.json" },
+      "Places":             { "type": "array", "items": { "$ref": "#/$defs/Named" }, "description": "Places of the M-Instance the guide may be sent to, as they are called now." },
+      "Persons":            { "type": "array", "items": { "$ref": "#/$defs/Named" }, "description": "Persons the guide may be sent to." },
+      "Home":               { "$ref": "#/$defs/Named", "description": "The human's own home." } } },
+
+    "GuideCommandRS":       { "type": "object", "additionalProperties": false, "required": [ "Steps" ], "properties": {
+      "Steps":              { "type": "array", "maxItems": 5, "items": { "$ref": "#/$defs/Step" }, "description": "One step for each thing asked, in the order asked; none that was not asked." } } },
+
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":        { "type": "string", "maxLength": 2048 } },
+
+  "$defs":                  {
+
+    "Named":                { "type": "object", "additionalProperties": false, "required": [ "Name" ], "properties": {
+      "Name":               { "type": "string", "description": "As a person says it." },
+      "ItemID":             { "type": "string", "description": "The Item (an M-Location, a Persona) when it is known." } } },
+
+    "Step":                 { "oneOf": [
+      { "type": "object", "additionalProperties": false, "required": [ "Do", "Place" ], "properties": {
+        "Do":               { "const": "GoToPlace" },
+        "Place":            { "type": "object", "additionalProperties": false, "required": [ "Name" ], "properties": {
+          "Name":           { "type": "string", "description": "The place, in the human's words, without the relation." },
+          "Relation":       { "type": "string", "enum": [ "At", "InFrontOf", "Outside" ], "default": "At" },
+          "ItemID":         { "type": "string" } } } } },
+      { "type": "object", "additionalProperties": false, "required": [ "Do", "Person" ], "properties": {
+        "Do":               { "const": "GoToPerson", "description": "Go to, reach, join or find a person, or go where a person is." },
+        "Person":           { "$ref": "#/$defs/Named" } } },
+      { "type": "object", "additionalProperties": false, "required": [ "Do" ], "properties": {
+        "Do":               { "enum": [ "GoOutside", "Sit", "StandUp", "CreateMeeting", "CallCAV", "LeaveBody", "ReturnBody" ] } } },
+      { "type": "object", "additionalProperties": false, "required": [ "Do", "Asked" ], "properties": {
+        "Do":               { "const": "Cannot" },
+        "Asked":            { "type": "string", "description": "What was asked and the guide cannot do." } } } ] } } }
