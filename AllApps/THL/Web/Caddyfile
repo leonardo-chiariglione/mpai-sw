@@ -21,6 +21,20 @@ thalia.mpai.community:443, thalia.mpai.community:4443 {
 			header_up -Tailscale-User-Profile-Pic
 		}
 	}
+	# THE AVATAR CONFERENCE (2026-12-20): the page and the sockets of the conference server of this machine, for a person signed in only (THL Web says so at /api/abv/check)
+	@abv path /abv /abv/*
+	handle @abv {
+		redir /abv /abv/ 308
+		forward_auth 127.0.0.1:{$THL_PORT} {
+			uri /api/abv/check
+		}
+		uri strip_prefix /abv
+		reverse_proxy 127.0.0.1:5180 {
+			header_up -Tailscale-User-Login
+			header_up -Tailscale-User-Name
+			header_up -Tailscale-User-Profile-Pic
+		}
+	}
 	# what is for a person at this machine only
 	handle /api/service/* {
 		respond 404

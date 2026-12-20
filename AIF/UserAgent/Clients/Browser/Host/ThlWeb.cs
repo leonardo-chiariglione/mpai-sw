@@ -16,7 +16,9 @@ static class ThlWeb
     // THE APPS OF MPAI AS A SERVICE THAT A BROWSER DOES NOT RUN YET: their client is a window or a program of their own (AllApps\THL\Core\OwnClients.cs). They are in the table, as in
     // every Thalia, and their card says so. CAO is the CAV taxi: its client is the MMM world, which a browser opens.
     private static readonly string[] NotYet = ["CAS", "CPS", "LTP", "AUA"];
-    private static readonly string[] AlsoListed = [.. NotYet, "CAO"];
+    // THE AVATAR APPS (2026-12-20): the Avatar Conference Server and the Avatar Conference App run in a browser through the conference server this host starts (AbvConference.cs)
+    private static readonly string[] AbvApps = ["AVS", "VCA"];
+    private static readonly string[] AlsoListed = [.. NotYet, "CAO", .. AbvApps];
 
     private static readonly string[] PrefKeys = ["season", "side", "welcomeHidden", "micLabel", "camLabel", "screenLabel"];
 
@@ -148,7 +150,17 @@ static class ThlWeb
         {
             var runs = new JsonArray();
             foreach (var (id, failed) in person.Runs)
-                if (id != "TEC") runs.Add((JsonNode)RunJson(id, failed ?? "running", failed is null ? "/app/" + Uri.EscapeDataString(id) : null));
+            {
+                if (AbvApps.Contains(id))
+                {
+                    if (failed is null && !AbvConference.Running) { person.Runs.TryRemove(id, out _); continue; }      // the conference has been closed: the App is not running any more
+                    var pr = ProfileOf(ctx); var who = $"{(string?)pr["first"]} {(string?)pr["last"]}".Trim();
+                    var run = RunJson(id, failed ?? "running", failed is null ? AbvConference.Page(who, id == "AVS") : null);
+                    if (id == "AVS") run["mine"] = person.Email is not null && person.Email == AbvConference.OrganiserEmail;
+                    runs.Add((JsonNode)run);
+                }
+                else if (id != "TEC") runs.Add((JsonNode)RunJson(id, failed ?? "running", failed is null ? "/app/" + Uri.EscapeDataString(id) : null));
+            }
             if (!conference) return runs;
             var (status, now) = await Conference(ctx, token, person);
             var state = status == 200 ? (string?)now["State"] : null;
@@ -257,6 +269,9 @@ static class ThlWeb
                 ["manual"] = (d["WebManual"] ?? d["Manual"])?.DeepClone(), ["warning"] = (string?)d["Warning"]
             });
         });
+
+        // THE FRONT ASKS before it passes a request for the conference (/abv/) on: only a person signed in (Caddyfile, forward_auth)
+        app.MapGet("/api/abv/check", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Ok());
 
         app.MapGet("/api/runs", async Task<IResult> (HttpContext ctx) =>
             Results.Json(await SignedIn(ctx) is { } w ? await Runs(ctx, w.Token, w.Person, true) : new JsonArray()));
@@ -626,6 +641,19 @@ static class ThlWeb
         {
             if (await SignedIn(ctx) is not { } w) return Results.Json(new { error = "Sign in with your email and password first." }, statusCode: 401);
             if (NotYet.Contains(id) || id == "CAO") return Results.BadRequest(new { error = "This App is not working yet in a browser." });
+            if (AbvApps.Contains(id))
+            {
+                var pr = ProfileOf(ctx); var who = $"{(string?)pr["first"]} {(string?)pr["last"]}".Trim();
+                if (who.Length == 0) return Results.Json(new { error = "Register your name with Thalia first: the conference shows it." }, statusCode: 400);
+                if (id == "AVS")
+                {
+                    var (ok, text) = await AbvConference.Organise(root, who, w.Person.Email);
+                    if (!ok) return Results.Json(new { error = text, busy = AbvConference.Running }, statusCode: AbvConference.Running ? 409 : 400);
+                }
+                else if (!(await AbvConference.State()).Open) return Results.Json(new { error = "No conference is open now: its organiser runs the Avatar Conference Server first." }, statusCode: 409);
+                w.Person.Runs[id] = null;
+                return Results.Json(RunJson(id, "running", AbvConference.Page(who, id == "AVS")));
+            }
             if (id != "TEC")
             {
                 if (!id.All(char.IsLetterOrDigit)) return Results.BadRequest(new { error = "No such App." });
@@ -648,6 +676,11 @@ static class ThlWeb
         app.MapPost("/api/stop/mas/{id}", async (string id, HttpContext ctx) =>
         {
             if (await SignedIn(ctx) is not { } w) return Results.Json(new { error = "Sign in with your email and password first." }, statusCode: 401);
+            if (id == "AVS")
+            {
+                if (AbvConference.Running && w.Person.Email != AbvConference.OrganiserEmail) return Results.Json(new { error = "Only the organiser closes the conference." }, statusCode: 403);
+                AbvConference.Stop();
+            }
             if (id == "TEC" && !(w.Person.Runs.TryGetValue("TEC", out var failed) && failed is not null))
             {
                 var r = await Ask(ctx, HttpMethod.Delete, "Conference", session: w.Token);

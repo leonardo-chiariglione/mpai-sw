@@ -1608,6 +1608,13 @@ function row(id, where, entry) {
     if (id === 'SHOW') { toLife('show'); return; }      // MMM SHOW (2026-12-16): the same world, entered at the Theatre
     if (id === 'SDR') { toLife('selfdrive'); return; }      // MMM SELF-DRIVE (2026-12-18): the same world, entered outside the apartment, with the person's own CAV called
     // THE AVATAR VIDEOCONFERENCE APP (VCA, 2026-11-30: one App that includes VCT and VCR): its client is the page of the organiser's Avatar Videoconference Server, opened with the name registered with Thalia
+    // THL WEB (2026-12-20): both Avatar Apps run through the conference server of Thalia: the page opens on the stage, with the name registered with Thalia; one conference at a time
+    if (catalogue.web && (id === 'AVS' || id === 'VCA')) {
+      go.disabled = true; const r = await fetch(`/api/run/${where}/${id}`, { method: 'POST' });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); alert(j.error || 'The conference was not started.'); }
+      else if (!otherScreen()) stage(id, where);
+      shown = ''; load(); return;
+    }
     if (id === 'VCA') { joinConference(); return; }
     // THE METAVERSE CONFERENCE (TEC, 2026-11-30): before Run, the organiser says who is invited, how long and spoken or written; the chair is the organiser
     // THE AVATAR VIDEOCONFERENCE SERVER (AVS): the organiser says how the guests reach it, as for MMM-TEC

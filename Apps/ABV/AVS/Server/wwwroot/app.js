@@ -6,6 +6,8 @@ import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+// THE PAGE MAY BE UNDER A PATH (Thalia-web passes /abv/ to this server): every address the page asks for is relative to where the page is, never to the root of the site
+const BASE = location.pathname.replace(/[^/]*$/, ''), at = p => BASE + String(p).replace(/^\//, '');
 const BOT = params.get('bot'), AUTO = params.get('autojoin');
 // IN THALIA (2026-11-30): the name is the person's Thalia registration (?name=), not typed; the organiser's page carries the chair key (?chair=).
 const GIVEN_NAME = params.get('name'), CHAIR_KEY = params.get('chair') || '';
@@ -187,13 +189,13 @@ function renderPreview(a, tile) {          // fallback: render it, then give the
         prevCam = new THREE.PerspectiveCamera(24, 300 / 380, 0.1, 20);
         prevCam.position.set(0, 1.5, 1.7); prevCam.lookAt(0, 1.38, 0);
       }
-      const av = await makeAvatar(a.file);
+      const av = await makeAvatar(at(a.file));
       prevSc.add(av.group); prevR.render(prevSc, prevCam);
       const url = prevR.domElement.toDataURL('image/png');
       prevSc.remove(av.group);
       const img = document.createElement('img'); img.src = url;
       tile.querySelector('.ph, img').replaceWith(img);
-      prevR.domElement.toBlob(blob => { if (blob) fetch('/api/thumb/' + encodeURIComponent(a.id), { method: 'POST', body: blob }).catch(() => {}); }, 'image/png');
+      prevR.domElement.toBlob(blob => { if (blob) fetch(at('api/thumb/') + encodeURIComponent(a.id), { method: 'POST', body: blob }).catch(() => {}); }, 'image/png');
     } catch (e) { console.warn('preview failed', a.id, e); }
   });
 }
@@ -202,13 +204,13 @@ function previews(list) {
     const tile = document.querySelector(`.tile[data-id="${a.id}"]`);
     const img = document.createElement('img');
     img.onerror = () => renderPreview(a, tile);     // no thumbnail yet (404)
-    img.src = '/thumbs/' + encodeURIComponent(a.id) + '.png';
+    img.src = at('thumbs/') + encodeURIComponent(a.id) + '.png';
     tile.querySelector('.ph').replaceWith(img);
   }
 }
 async function showJoin() {
-  avatarList = await (await fetch('/api/avatars')).json();
-  try { if ((await (await fetch('/api/info')).json()).codeRequired && $('code')) $('code').style.display = ''; } catch {}
+  avatarList = await (await fetch(at('api/avatars'))).json();
+  try { if ((await (await fetch(at('api/info'))).json()).codeRequired && $('code')) $('code').style.display = ''; } catch {}
   const tiles = $('tiles');
   for (const a of avatarList) {
     const t = document.createElement('div'); t.className = 'tile'; t.dataset.id = a.id;
@@ -219,7 +221,7 @@ async function showJoin() {
   chosen.avatar = null;                                  // nobody is chosen for you: the avatar is picked by a click
   previews(avatarList);
   if (GIVEN_NAME) { $('name').value = GIVEN_NAME; $('name').readOnly = true; $('name').title = 'your name, as you registered with Thalia'; }
-  try { const i = await (await fetch('/api/info', { cache: 'no-store' })).json(); if (i.ended) { $('err').textContent = 'This conference has ended.'; $('joinBtn').disabled = true; } else if (i.title) document.title = i.title; } catch {}
+  try { const i = await (await fetch(at('api/info'), { cache: 'no-store' })).json(); if (i.ended) { $('err').textContent = 'This conference has ended.'; $('joinBtn').disabled = true; } else if (i.title) document.title = i.title; } catch {}
 }
 $('joinBtn').onclick = () => {
   const n = $('name').value.trim();
@@ -300,7 +302,7 @@ async function addPerson(s) {
   if (s.id === you) { placePerson(p); return; }      // the own avatar is never drawn: only its chair
   try {
     const typist = s.id === 'Secretary';
-    const av = await makeAvatar((avatarList.find(a => a.id === s.avatar) || {}).file || `/avatars/${s.avatar}.glb`, true, typist);
+    const av = await makeAvatar(at((avatarList.find(a => a.id === s.avatar) || {}).file || `/avatars/${s.avatar}.glb`), true, typist);
     if (people.get(s.id) !== p) return;
     p.group = av.group; p.jaws = av.jaws; p.typing = av.group.userData.typing; p.typeAmp = 0;
     if (typist) av.group.add(makeLaptop());
@@ -428,7 +430,7 @@ let joined = false;
 function start(name, avatar, withMic) {
   myName = name; myAvatar = avatar;
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  ws = new WebSocket(`${proto}//${location.host}/ws`); ws.binaryType = 'arraybuffer';
+  ws = new WebSocket(`${proto}//${location.host}${at('ws')}`); ws.binaryType = 'arraybuffer';
   ws.onopen = () => ws.send(JSON.stringify({ t: 'join', name, avatar, code: params.get('code') || ($('code') ? $('code').value.trim() : ''), lang: params.get('lang') || ($('lang') ? $('lang').value : 'auto'), chair: CHAIR_KEY }));
   ws.onclose = () => { if (conferenceOver) return; status('disconnected'); if (!joined) $('err').textContent = $('err').textContent || 'Could not connect.'; };
   ws.onmessage = async ev => {
@@ -485,7 +487,7 @@ function ended(text, m) {
   $('overText').textContent = text;
   if (m) {
     $('overMinutes').textContent = m.minutes || '(no minutes were taken)';
-    const a = $('overFile'); a.href = m.file || '/api/minutes'; a.style.display = '';
+    const a = $('overFile'); a.href = at(m.file || '/api/minutes'); a.style.display = '';
     $('overNote').textContent = iAmChair ? 'The minutes are also kept in your Downloads folder (MPAI ABV).' : '';
   } else { $('overMinutes').textContent = ''; $('overFile').style.display = 'none'; $('overNote').textContent = ''; }
 }
