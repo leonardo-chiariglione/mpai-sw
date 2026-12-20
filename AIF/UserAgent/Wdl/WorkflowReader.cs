@@ -26,7 +26,7 @@ public sealed class WorkflowReader
         new(@"^workflow\s+(?<name>\S+)\s+over\s+(?<modules>\S+)\s*$", RegexOptions.Compiled);
 
     private static readonly Regex Ask =
-        new(@"^ask\s+Controller\s+to\s+(?<verb>start|stop|pause|resume|take|give)\b\s*(?<rest>.*)$",
+        new(@"^ask\s+Controller\s+to\s+(?<verb>start|stop|pause|resume)\b\s*(?<rest>.*)$",
             RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     // M3213 3.5: what the User Agent asks of the Controller about its Module's AIMs.
@@ -469,6 +469,8 @@ public sealed class WorkflowReader
     }
     private Step ReadRequest(int n, string verb, string rest)
     {
+        // start, stop, pause and resume take nothing after them: text left on the line is an error, not dropped
+        if (rest.Length > 0) throw new WorkflowSyntaxError(n, "'ask Controller to " + verb + "' takes nothing after it, and '" + rest + "' follows.");
         switch (verb)
         {
             // start, stop, pause, resume take no argument: one Controller, one Module.
@@ -477,29 +479,6 @@ public sealed class WorkflowReader
             case "pause":  return new Step { Kind = StepKind.PauseModule,  Line = n };
             case "resume": return new Step { Kind = StepKind.ResumeModule, Line = n };
 
-            // OFFER AND ASK. The User Agent offers the Controller data identified
-            // by Data Type and Port Number, and asks for data identified the same
-            // way. One Module under a Controller, so nothing names it.
-            case "take":
-            {
-                // <datum>. There is one Module under a Controller, so there is
-                // nothing to name: the User Agent gives data identified by Data Type
-                // and the Controller routes it.
-                var d = ReadDatum(n, rest);
-                return new Step { Kind = StepKind.Take, Port = d.Port, Literal = d.Literal, Line = n };
-            }
-
-            case "give":
-            {
-                // : <datum>, <datum>, ... The Module is not named.
-                int colon = rest.IndexOf(':');
-                if (colon < 0) throw new WorkflowSyntaxError(n, "'give' expects ': <datum>[, <datum>...]'.");
-
-                var ports  = SplitData(rest.Substring(colon + 1))
-                             .Select(d => ReadDatum(n, d).Port).ToList();
-                if (ports.Count == 0) throw new WorkflowSyntaxError(n, "'give' names no datum.");
-                return new Step { Kind = StepKind.Give, Ports = ports, Line = n };
-            }
             default:
                 throw new WorkflowSyntaxError(n, "the Controller is not asked to '" + verb + "'.");
         }
