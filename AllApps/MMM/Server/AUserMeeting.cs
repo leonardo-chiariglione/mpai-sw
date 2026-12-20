@@ -36,12 +36,21 @@ public sealed partial class AUserAgent
         return null;
     }
 
+    // Whether the place is one of the building's world (the square, a building, a room, or a seat of one): the places of the world file.
+    private bool InTheBuilding(string place)
+    {
+        var known = (buildingPlaces ??= AUserAgents.PlacesOf(repo).Values.ToHashSet(StringComparer.OrdinalIgnoreCase));
+        return known.Contains(place) || known.Any(k => place.StartsWith(k + "-", StringComparison.OrdinalIgnoreCase));
+    }
+    private HashSet<string>? buildingPlaces;
+
     // The State of a meeting room, in the terms of the home's: where the A-User is, whom it serves, what the door leads into and out to, and where each place is. From outside the room it
     // says where the A-User's seat and the door are, so that "return to your seat" is a walk to it.
     private JsonObject? MeetingState()
     {
         var inside = MeetingRoomOf();
-        if (inside is null && Where() is { } now && HomeOf(now) is not null) return null;      // in a home the State is the home's
+        // in a home the State is the home's; in a world that is not the building's (the door's M-Instance: Room, Doorway, Hall) there is no meeting room to know
+        if (inside is null && Where() is { } now && (HomeOf(now) is not null || !InTheBuilding(now))) return null;
         var outside = inside is null ? SeatOfTheAUser() : null;
         if ((inside ?? outside?.Room) is not { } room || (string?)room["id"] is not { } roomId || room["door"] is not JsonObject door || (string?)door["id"] is not { } doorId || (string?)door["from"] is not { } corridor) return null;
         var me_ = User.Split('-')[0];

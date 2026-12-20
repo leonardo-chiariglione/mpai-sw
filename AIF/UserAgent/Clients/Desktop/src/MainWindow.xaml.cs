@@ -1007,11 +1007,11 @@ public partial class MainWindow : Window
             if ((wanted ?? "").Contains(DamagedSections.WordsMarker, StringComparison.Ordinal) && _sectionWords is { Count: > 0 } sectionWords)
                 return DamagedSections.TextList(sectionWords);
 
-            // HOW MANY ARE HERE. Asked for a Text whose role is Concurrency, the client
+            // HOW MANY ARE HERE. Asked for a Text whose role is State (the only State this client reports is how many are here), the client
             // asks the Service how many clients are using it now. With others present
             // it answers a sentence saying so; alone, or when the Service does not
             // say, it answers nothing, and the workflow says nothing.
-            if ((wanted ?? "").Contains("Concurrency", StringComparison.OrdinalIgnoreCase))
+            if ((wanted ?? "").Contains("\"State\"", StringComparison.OrdinalIgnoreCase))
             {
                 using var status = new AppDirectory(ServiceUrl, ServiceToken, MasClientIdentity.Id, Collection);
                 var count = await status.ActiveClientsAsync();

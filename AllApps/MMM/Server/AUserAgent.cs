@@ -51,14 +51,15 @@ public sealed partial class AUserAgent
     // EVERY REPLY OF AN A-USER CAN BE HEARD (2026-12-07: "I did not hear anything from Leo"): one that A-User Formation gave no speech for is given its words to be spoken.
     private readonly ConcurrentDictionary<string, string> toSpeak = new();
     private int said;
-    private volatile bool asking;
+    private volatile bool asking, reaccepting;
 
     private void Say(string who, string text, string? speech = null)
     {
         if (who == "A-User" && speech is null) toSpeak[speech = $"say-{Interlocked.Increment(ref said)}"] = text;
         lock (log) { log.Add(new Entry(log.Count + 1, Interlocked.Increment(ref spoken_), DateTime.Now.ToString("HH:mm:ss"), who, text, speech)); if (log.Count > 400) log.RemoveRange(0, 100); }
         Console.WriteLine($"A-User {User} - {who}: {text}");
-        if (who == "A-User" && text.TrimEnd().EndsWith('?')) asking = true;      // what was said back ends in a question: the human's yes or no answers it; other lines (e.g. "this one comes next") do not cancel it, the answer does
+        if (who == "A-User" && text.TrimEnd().EndsWith('?') && reaccepting) { reaccepting = false; asking = true; _ = Task.Run(() => GiveAsync("yes")); }      // an order the human accepted before and the A-User remembers is read back again, and the human's earlier yes is its answer
+        else if (who == "A-User" && text.TrimEnd().EndsWith('?')) asking = true;      // what was said back ends in a question: the human's yes or no answers it; other lines (e.g. "this one comes next") do not cancel it, the answer does
         if (who != "Heard") Record(who == "You", text);
         else
         {
@@ -216,7 +217,7 @@ public sealed partial class AUserAgent
     {
         lock (orders) orders.Clear();
         StopWorkflows();
-        if (OrderFile is not null && File.Exists(OrderFile)) File.Delete(OrderFile);
+        if (OrderFile is not null && File.Exists(OrderFile)) { File.Delete(OrderFile); File.Delete(OrderFile + Accepted); }
         // NOTHING OF THE OLD ORDER SURVIVES (2026-12-08: told to stop, the Module still opened a door and rang, and then did nothing with the next order): a fresh Module.
         acceptedOf = commands; Interlocked.Exchange(ref active, 0);
         lastCommand = ""; m.WithdrawRequested(User);
@@ -325,6 +326,7 @@ public sealed partial class AUserAgent
         // A yes or a no to a question the A-User asked is the answer to it and no sentence of the conversation: it is not said to the others (2026-12-17: it was answered "Yes, I am here.").
         var answers = asking && OrderGoal.Answer(text) is not null;
         if (answers) asking = false;
+        if (answers && OrderGoal.Answer(text) == true && OrderFile is not null && File.Exists(OrderFile)) File.WriteAllText(OrderFile + Accepted, "");      // the human accepted what is kept: after a restart it is not asked again
         if (!answers) { await WriteAsync("PGM-HCM-V1.0", hc); await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text)); }
         // THE SENTENCE FOR THE AUTONOMOUS USER (2026-12-17): the yes or no to what it said goes to Text Descriptors Object 2 (Read-back & Acceptance), any other words to Object 1 with
         // the name of whom they come from (Translation).
@@ -347,6 +349,7 @@ public sealed partial class AUserAgent
     // A WAITING ORDER SURVIVES A RESTART OF THE WORLD (2026-12-07: "MMM is an intermittently persistent world"). An order for later ("when the bell rings, ...") is kept in a file
     // with the world; the A-User that starts again is given it again; once it has acted on what it waited for, the file goes - unless the order is for every time.
     public string? OrderFile { get; set; }
+    private const string Accepted = ".accepted";
     private volatile bool heardSinceOrder;
     private static bool ForLater(string text) => System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(when|whenever|if|once|as soon|every time)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
@@ -355,6 +358,7 @@ public sealed partial class AUserAgent
         if (OrderFile is null) return;
         Directory.CreateDirectory(Path.GetDirectoryName(OrderFile)!);
         File.WriteAllText(OrderFile, text);
+        File.Delete(OrderFile + Accepted);
         heardSinceOrder = false;
     }
 
@@ -362,7 +366,7 @@ public sealed partial class AUserAgent
     {
         if (!heardSinceOrder || OrderFile is null || !File.Exists(OrderFile)) return;
         var order = File.ReadAllText(OrderFile);
-        if (!System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(whenever|every time)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) File.Delete(OrderFile);
+        if (!System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(whenever|every time)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { File.Delete(OrderFile); File.Delete(OrderFile + Accepted); }
         heardSinceOrder = false;
     }
 
@@ -373,7 +377,8 @@ public sealed partial class AUserAgent
         if (order.Length == 0) return;
         // ONLY AN ORDER FOR ANOTHER TIME IS TAKEN UP AGAIN (2026-12-10, the user: "Leo has nothing to do"): "when ...", "whenever ...", "every time ...". What was to be done at once
         // - "ring the bell, and if you are asked, tell your identity" - is not done again at a later entry; it is forgotten.
-        if (!System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(when|whenever|every time|as soon as)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { File.Delete(OrderFile); return; }
+        if (!System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(when|whenever|every time|as soon as)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { File.Delete(OrderFile); File.Delete(OrderFile + Accepted); return; }
+        reaccepting = File.Exists(OrderFile + Accepted);
         Say("A-User", $"I still remember what you told me: {order}");
         await ObeyAsync(order);      // what the human says meanwhile waits for it, as for any order
     }
@@ -572,6 +577,8 @@ public sealed partial class AUserAgent
     {
         if (!System.Text.RegularExpressions.Regex.IsMatch(BknAim.WithoutWaiting(lastCommand), @"\b(open|answer|see who)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return;
         if (Where() is { } at && HomeOf(RoomOf(at)) is not null && BehindNearestFrontDoor() is { } room && (string?)FrontDoorOf(room)?["id"] is { } door) await ApproachAsync(door);
+        // IN THE DOOR M-INSTANCE the door is by the Doorway
+        else if (Where() is { } here && !InTheBuilding(here) && m.Get(DoorUseCase.Door) is not null && here != DoorUseCase.Doorway) await WalkAsync(DoorUseCase.Doorway, 0, 0, 0);
     }
 
     // WHAT THE PERSONA SEES AT THE DOOR when a sound is heard (2026-12-07): the Personae on the doorstep of the nearest front door, as MM-Capture gives them, by name - a Visual Object
@@ -698,6 +705,12 @@ public sealed partial class AUserAgent
                 foreach (var w in with.OfType<JsonObject>().Where(w => (string?)w["Header"] == "MMM-IPR-V3.0")) w["ItemID"] = item;
                 if (item is not null) { await ApproachAsync(item); await MayChangeAsync(item); }
                 r = await me.PerformAsync("Property Change", Uc2.C(item, with: with));
+                // IN THE DOOR M-INSTANCE the door out of reach: the Persona walks to the Doorway and asks again
+                if (r.Http == 409 && r.Response.PaStatus.Code == "LocOOR" && Where() is { } now && !InTheBuilding(now) && m.Get(DoorUseCase.Door) is not null)
+                {
+                    await WalkAsync(DoorUseCase.Doorway, 0, 0, 0);
+                    r = await me.PerformAsync("Property Change", Uc2.C(item, with: with));
+                }
                 Say("A-User", r.Http is >= 200 and < 300 ? $"{NameOfDoor(item ?? "")}: {StateIn(with)}" : $"I could not change {NameOfDoor(item ?? "")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // A SOUND THE A-USER MAKES (2026-12-01): "ring the bell" - an MM-Add of the bell's sound; a doorbell sounds inside, in the room behind the front door nearest to the A-User

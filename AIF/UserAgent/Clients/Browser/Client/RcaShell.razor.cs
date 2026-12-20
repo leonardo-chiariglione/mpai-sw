@@ -584,7 +584,7 @@ public partial class RcaShell : ComponentBase
                 return DamagedSections.TextList(tableWords);
 
             // HOW MANY ARE HERE: a sentence when others use the Service now; else nothing.
-            if ((wanted ?? "").Contains("Concurrency", StringComparison.OrdinalIgnoreCase))
+            if ((wanted ?? "").Contains("\"State\"", StringComparison.OrdinalIgnoreCase))
             {
                 var count = await Directory().ActiveClientsAsync();
                 return count is int n && n > 1

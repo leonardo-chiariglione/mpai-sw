@@ -281,7 +281,10 @@ public sealed class DoorUseCase
 
     // THE STATE OF THE DOOR M-INSTANCE, as Domain Access gives it to Planning: where the Host's Persona is, whom it serves, whether the door is open, and where the door leads - into the
     // Room (the hall: the place behind it, as for the MMM A-User) and out to the Porch (the doorstep).
-    private JsonObject? DomainState()
+    private JsonObject? DomainState() => DomainStateOf(m);
+
+    // The same State for any A-User whose Persona is in the door M-Instance and in no place of the building's world (its Items are the Door, the Room, the Porch).
+    public static JsonObject? DomainStateOf(MInstance m)
     {
         if (m.Get(HostPersona)?.Location is not { } at) return null;
         var relations = new JsonArray();
@@ -291,7 +294,7 @@ public sealed class DoorUseCase
         });
         Is(HostPersona, PlnAim.At, at is Porch or Street ? Porch : Room);
         Is(HostPersona, PlnAim.Serves, Host);
-        Is(Door, PlnAim.OpenState, IsOpen(Door) ? "Open" : "Closed");
+        Is(Door, PlnAim.OpenState, (string?)m.Get(Door)?.Properties.GetValueOrDefault("OpenState") == "Open" ? "Open" : "Closed");
         Is(Door, PlnAim.LeadsInto, Room);
         Is(Door, PlnAim.LeadsOutTo, Porch);
         // ALL THE M-LOCATIONS, EACH IN ITS CONTEXT: a place within the place that contains it, the outermost within the M-Instance; and the Items that stand in a place.

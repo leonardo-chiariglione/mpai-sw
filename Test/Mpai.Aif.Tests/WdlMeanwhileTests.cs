@@ -125,7 +125,10 @@ public class WdlMeanwhileTests(ITestOutputHelper output)
         var orch = File.ReadAllText(Path.Combine(Repository.Root, "Apps", "MMC", "NPR", "MMC-NPR.orch"));
         var sayLine = "say (OSD-BTO-V1.5:2) \"" + words + "\" give (PAF-PAV-V1.6)";
         Assert.Contains(sayLine, orch);
-        var now = orch.Replace(sayLine, "meanwhile prompt \"" + words + "\"");
+        // `meanwhile` lets only the NEXT step run beside it: the words are put right before the Module's work (the ask), as the step that is long, and not before the three quick offers.
+        const string askLine = "        ask   MachinePortableAvatar (PAF-PAV-V1.6)";
+        Assert.Contains(askLine, orch);
+        var now = orch.Replace(sayLine, "").Replace(askLine, "        meanwhile prompt \"" + words + "\"\n" + askLine);
         var was = orch.Replace(sayLine, "prompt \"" + words + "\"");
         var page = MpaiJson.ToJson(BasicVisualObject.FromFile("npr-page.png", File.ReadAllBytes(Path.Combine(folder, "npr-page.png")), "Visual Object"));
 
@@ -150,7 +153,9 @@ public class WdlMeanwhileTests(ITestOutputHelper output)
             return seconds;
         }
 
-        await Measure(now);                                           // once to warm the models up, not counted
+        // A model that is not in the Access store is not downloaded by a test (MPAI_ACCESS_OFFLINE): the test is skipped, saying which.
+        try { await Measure(now); }                                   // once to warm the models up, not counted
+        catch (InvalidOperationException e) when (e.Message.Contains("downloads are not allowed")) { Skip.If(true, e.Message); }
         var before = await Measure(was); var after = await Measure(now);
         var line = $"Read newspapers, click to Portable Avatar: before {before:0.00} s (prompt, then the Module), after {after:0.00} s (meanwhile prompt); the words take {speaking.TotalSeconds:0.00} s";
         output.WriteLine(line);

@@ -36804,9 +36804,10 @@
          "Prose",
          "AppName",
          "Identifier",
-         "Command"
+         "Command",
+         "State"
         ],
-        "description": "The part the text plays, where Formats says how it is written and Language in what tongue. Prose is ordinary text. AppName is the name of an MPAI Application. Identifier names something other than an Application. Command is text to be acted upon rather than read. Absent means unconstrained."
+        "description": "The part the text plays, where Formats says how it is written and Language in what tongue. Prose is ordinary text. AppName is the name of an MPAI Application. Identifier names something other than an Application. Command is text to be acted upon rather than read. State is text that says a state, such as how many people use a Service now, made from what the User Agent knows and not given by a person. Absent means unconstrained."
        },
        "Language": {
         "type": "object",

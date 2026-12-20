@@ -268,6 +268,9 @@ public sealed class AccessFetcher(AccessStore store, HttpClient? http = null)
     {
         var temp = Path.Combine(Path.GetTempPath(), "mpai-access-" + Guid.NewGuid().ToString("N"));
         var u = new Uri(location);
+        // NO DOWNLOAD UNLESS IT IS ALLOWED: where MPAI_ACCESS_OFFLINE is 1 the Controller reads files of this machine and of its own loopback only, and never reaches another host.
+        if (Environment.GetEnvironmentVariable("MPAI_ACCESS_OFFLINE") == "1" && !u.IsFile && !u.IsLoopback)
+            throw new InvalidOperationException($"downloads are not allowed in this run (MPAI_ACCESS_OFFLINE=1): {u.Host} is not reached");
         try
         {
             using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);

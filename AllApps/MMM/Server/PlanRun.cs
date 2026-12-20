@@ -38,6 +38,8 @@ public sealed partial class AUserAgent
     // THE STATE OF THE HOME, as Domain Access gives it to Planning: where the A-User is, whether the front door is open, whom it serves, and where the front door leads.
     private JsonObject? DomainState()
     {
+        // IN THE DOOR M-INSTANCE (a Persona in no place of the building's world) the State is that of its Door, Room and Porch
+        if (Where() is { } here && !InTheBuilding(here) && m.Get(DoorUseCase.Door) is not null) return DoorUseCase.DomainStateOf(m);
         if (BehindNearestFrontDoor() is not { } hall || (string?)FrontDoorOf(hall)?["id"] is not { } door || Where() is not { } at) return null;
         var (me_, doorstep) = (User.Split('-')[0], hall + "-Doorstep");
         var relations = new JsonArray();

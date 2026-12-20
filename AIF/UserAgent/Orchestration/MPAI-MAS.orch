@@ -31,7 +31,7 @@ on Start:
     present WelcomePortableAvatar
 
     # With others using the Service now, she says so; alone, she says nothing.
-    acquire Company (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "Concurrency" } } }
+    acquire Company (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "State" } } }
     branch on Company {
         offer Company (OSD-BTO-V1.5:1)
         offer AvatarModel (OSD-B3O-V1.5:1)
