@@ -211,6 +211,72 @@ public class DomainAccessOntologyTests
         Assert.Contains("it needs that", meaning);
     }
 
+    // THE ACTIONS EVERY DOMAIN SHARES ARE IN THE MMM ONTOLOGY (N-88, 2026-12-19): going to a place or a Thing is written there once, and in no ontology of a domain.
+    [Fact]
+    public void GoToAThing_is_in_the_MMM_ontology_and_in_no_other()
+    {
+        var index = Index();
+        var go = Assert.Single(index.Terms, t => t.Id == "GoToAThing");
+        Assert.Equal("https://ontologies.mpai.community/MMM4/V3.0/mmm#GoToAThing", go.Iri);
+        Assert.Single(index.Askable, a => a.Term.Id == "GoToAThing");
+        Assert.Contains("the place of to is place", index.ActionOf(go)!.Needs);
+        Assert.Empty(index.Unreadable);
+    }
+
+    // What a saying of the ontologies names is offered alone; a sentence that names no Action is offered all that can be asked for.
+    [Fact]
+    public void A_saying_of_an_Action_is_offered_that_Action_only()
+    {
+        var index = Index();
+        Assert.Equal(["LetThePassengerOut"], index.AskableFor("I want to get out").Select(a => a.Term.Id));
+        Assert.Equal(index.Askable.Select(a => a.Term.Id), index.AskableFor("go to the coffee machine").Select(a => a.Term.Id));
+        Assert.Contains(index.AskableFor("send an MMM meeting notice to leonardo@cedeo.net"), a => a.Term.Id == "SendAMeetingNotice");
+    }
+
+    // The automobile ontology has no Action for going to a Thing; an A-User of that domain (the HCI A-User of a CAV reads AUTO and MMM) finds the shared one, and Planning, with what it reads for
+    // that domain, plans the walk to the taxi from where the State says the taxi is.
+    [Fact]
+    public async Task A_domain_with_no_such_Action_of_its_own_finds_it_in_the_MMM_ontology_and_the_taxi_is_walked_to()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "n88-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            void Give(string domain, string version, string file)
+            {
+                var into = Directory.CreateDirectory(Path.Combine(folder, domain, version)).FullName;
+                File.Copy(Path.Combine(Repository.Root, "Services", "ontologies", domain, version, file), Path.Combine(into, file));
+            }
+            Give("AUTO", "V0.1", "automobile.vocabulary.json");
+            Assert.DoesNotContain(OntologyIndex.Load(folder).Terms, t => t.Id == "GoToAThing");      // AUTO has none of its own
+            Give("MMM4", "V3.0", "mmm.vocabulary.json");
+            // Domain Access gives it, as an Action that can be asked for, to a Query about the taxi
+            var rig = new PgmRig(new ScriptedModel(), null, new Dictionary<string, string> { [DacAim.OntologiesSetting] = folder });
+            var dac = (DacAim)rig.Aims["1PGM-DAC-V1.0-I01"];
+            var rq = new JsonObject
+            {
+                ["Header"] = "MMC-ONQ-V2.5", ["Mode"] = "RQ", ["MInstance"] = "m", ["UEnvironment"] = "u", ["SessionID"] = "s", ["OntologyQueryID"] = "q3", ["OntologyQueryTime"] = PgmAim.Time(),
+                ["Part"] = "ActionsAndProcessActions", ["Query"] = "go to the taxi"
+            };
+            var answer = await dac.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [dac.InputKey("MMC-ONQ-V2.5", 1)] = rq.ToJsonString() } });
+            var rs = (JsonObject)JsonNode.Parse(answer.Ports[dac.OutputKey("MMC-ONQ-V2.5", 1)])!;
+            Assert.Equal("valid", PgmRig.Check(rs));
+            var entry = Assert.Single(rs["Entries"]!.AsArray().OfType<JsonObject>(), e => ((string)e["Term"]!).EndsWith("#GoToAThing"));
+            Assert.Contains("MMM4", (string)entry["Term"]!);
+            Assert.Contains(OntologyIndex.AskedForBy + "to (", (string)entry["Meaning"]!);
+        }
+        finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+
+        JsonObject Rel(string s, string r, string o) => new() { ["Relation"] = new JsonObject { ["Subject"] = s, ["Relation"] = r, ["Object"] = o } };
+        var (facts, me, human) = PlnAim.Facts(new JsonObject { ["Relations"] = new JsonArray(Rel("Anna", PlnAim.At, "Square"), Rel("Anna", PlnAim.Serves, "Pete"), Rel("taxi", PlnAim.PlaceOf, "TaxiRank-Bay1")) });
+        JsonObject Goal(string to) => new() { ["Objectives"] = new JsonArray(new JsonObject { ["ObjectiveID"] = "O1", ["Description"] = "go to the " + to, ["ActionType"] = "act",
+            ["IntentPayload"] = new JsonObject { ["Action"] = "GoToAThing", ["Parameters"] = new JsonObject { ["to"] = to } }.ToJsonString() }) };
+        var planner = new Planning(Path.Combine(Repository.Root, "Services", "ontologies", "AUTO", "V0.1", "planning"));
+        var plan = planner.Plan(Goal("taxi"), facts, me!, human!);
+        Assert.Equal(["perform (MMM-PAT-V2.2) MM-Animate At \"TaxiRank-Bay1\""], plan.Lines.Select(l => l.Trim()));
+        // where a thing is comes from the State only: a thing it does not place is not walked to
+        Assert.Null(planner.Plan(Goal("coffee machine"), facts, me!, human!).Workflow);
+    }
+
     // "Anna, send an MMM meeting notice to ..., start time at 22 UTC for one hour, you will serve as secretary" (2026-12-17): Translation matches it to the Action the ontology says may be asked for,
     // Planning plans it, the A-User reads it back, and on the yes Execution sends the Process CreateMeeting what to create.
     [Fact]

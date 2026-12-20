@@ -323,7 +323,7 @@ public sealed class DacAim : PgmAim
         r["Found"] = entries.Count > 0;
         // WHAT THE A-USER MAY BE ASKED FOR (2026-12-17): about its Actions, the ontologies also give the Actions that can be asked for, with what each needs to be told
         if ((string?)rq["Part"] == "ActionsAndProcessActions")
-            entries.AddRange(Ontologies.Askable.Where(a => hits.All(h => h.Term.Iri != a.Term.Iri)).Select(a => (JsonNode)new JsonObject { ["Term"] = a.Term.Iri, ["Meaning"] = Ontologies.Meaning(a.Term) }));
+            entries.AddRange(Ontologies.AskableFor((string?)rq["Query"] ?? "").Where(a => hits.All(h => h.Term.Iri != a.Term.Iri)).Select(a => (JsonNode)new JsonObject { ["Term"] = a.Term.Iri, ["Meaning"] = Ontologies.Meaning(a.Term) }));
         r["Entries"] = new JsonArray(entries.ToArray());
         if (Ontologies.Terms.Count == 0) r["DescrMetadata"] = "No ontology could be read" + (Ontologies.Unreadable.Count > 0 ? ": " + string.Join("; ", Ontologies.Unreadable) : ".");
         else if (Ontologies.Unreadable.Count > 0) r["DescrMetadata"] = "Not read: " + string.Join("; ", Ontologies.Unreadable);

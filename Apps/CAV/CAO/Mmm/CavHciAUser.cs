@@ -46,9 +46,12 @@ public sealed class CavHciAUser
         // THE GEOMETRY OF THE WORLD, which Domain Access holds for the A-User and answers from as its Location Service (2026-12-18): the one the A-Users of the MMM are given, built from the same data
         geometry = Space.OfWorld(JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject(), "MI1", (_, _) => [], _ => false);
         var folder = Path.Combine(Path.GetTempPath(), "cav-hci-a-user", $"{vehicle}-{Environment.ProcessId}");
-        // THE ONTOLOGY IT READS: AUTO only - the apartment's and the meeting's Actions are not those of a CAV
-        var ontologies = Path.Combine(folder, "ontologies", "AUTO", "V0.1"); Directory.CreateDirectory(ontologies);
-        File.Copy(Path.Combine(repo, "Services", "ontologies", "AUTO", "V0.1", "automobile.vocabulary.json"), Path.Combine(ontologies, "automobile.vocabulary.json"), overwrite: true);
+        // THE ONTOLOGIES IT READS: AUTO and, for the Actions every domain shares, MMM - the apartment's and the meeting's Actions are not those of a CAV
+        foreach (var (domain, version, file) in new[] { ("AUTO", "V0.1", "automobile.vocabulary.json"), ("MMM4", "V3.0", "mmm.vocabulary.json") })
+        {
+            var into = Directory.CreateDirectory(Path.Combine(folder, "ontologies", domain, version)).FullName;
+            File.Copy(Path.Combine(repo, "Services", "ontologies", domain, version, file), Path.Combine(into, file), overwrite: true);
+        }
         ontology = OntologyIndex.Load(Path.Combine(folder, "ontologies"));
         var knowledge = new JsonObject
         {

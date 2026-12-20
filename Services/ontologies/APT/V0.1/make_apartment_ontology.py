@@ -12,9 +12,10 @@ import json, os, sys
 import rdflib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared')]
+sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared'), os.path.join(HERE, '..', '..', 'MMM4', 'V3.0')]
 import action_knowledge as AK
 import apartment_actions as AA
+import mmm_actions as MMA   # the Actions every domain shares, of the MMM ontology: read from where they are written, not copied
 import importlib.util
 # The Actions of other ontologies that Planning may put in a plan beside the door's (_Planned): read from where they are written, not copied
 _spec = importlib.util.spec_from_file_location('meeting_actions', os.path.join(HERE, '..', '..', 'MTG', 'V0.1', 'meeting_actions.py'))
@@ -97,6 +98,7 @@ def write():
         assert s in parents and o in parents, (s, r, o)
         if r != 'partOf': assert (kind(s), kind(o)) == known[r], (s, r, o)
 
+    assert not {a['Name'] for a in AA.ACTIONS} & {a['Name'] for a in MMA.ACTIONS}, 'an Action of every domain is in the MMM ontology, not here'
     AK.check(AA.ACTIONS, AA.FACTS, [i for i in parents if kind(i) == 'Activity'])
     graph = rdflib.Graph().parse(data=text, format='turtle')
     put = lambda name, what: open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n').write(what)
@@ -109,7 +111,7 @@ def write():
         'Statements': [list(s) for s in STATEMENTS],
         **AK.vocabulary(AA.ACTIONS, AA.FACTS, AA.PLAN_KIND)}, indent=1) + '\n')
     planner = os.path.join(HERE, '..', '..', '..', '..', 'AIMs', 'PGM', 'V1.0', 'Planning', 'actions.json')
-    put2 = open(planner, 'w', encoding='utf-8', newline='\n'); put2.write(AK.planner_file(AA.ACTIONS + PLANNED)); put2.close()
+    put2 = open(planner, 'w', encoding='utf-8', newline='\n'); put2.write(AK.planner_file(AA.ACTIONS + MMA.ACTIONS + PLANNED)); put2.close()
     print(len(TERMS), 'terms,', len(RELATIONS), 'relations,', len(STATEMENTS), 'statements,', len(graph), 'triples')
 
 

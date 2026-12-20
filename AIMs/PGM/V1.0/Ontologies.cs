@@ -37,8 +37,15 @@ public sealed class OntologyIndex
     public const string AskedForBy = "It can be asked for by giving: ", ReadBackAs = "It is read back as: ";
     public IEnumerable<(Term Term, ActionInfo Action)> Askable => Terms.Where(t => actions.TryGetValue(t.Iri, out var a) && a.Ask is not null).Select(t => (t, actions[t.Iri]));
     // WHETHER WHAT WAS SAID IS ASKING FOR SOMETHING THE A-USER MAY BE ASKED FOR (2026-12-18): its words name an Action that has an Ask, or an Activity such an Action carries out (a saying of the Activity).
-    public bool AsksForAnAction(string text) => Find(text).Any(h => actions.TryGetValue(h.Term.Iri, out var a) && a.Ask is not null
-        || realisedBy.TryGetValue(h.Term.Iri, out var by) && by.Any(x => actions.TryGetValue(x, out var b) && b.Ask is not null));
+    public bool AsksForAnAction(string text) => NamedAskable(text).Count > 0;
+    private List<(Term Term, ActionInfo Action)> NamedAskable(string text)
+    {
+        var named = Find(text).SelectMany(h => realisedBy.GetValueOrDefault(h.Term.Iri, []).Append(h.Term.Iri)).ToHashSet(StringComparer.Ordinal);
+        return Askable.Where(a => named.Contains(a.Term.Iri)).ToList();
+    }
+    // What to offer for a sentence (N-88, 2026-12-19): the Actions its words name, when they name any - "I want to get out" is a saying of the ontology, for one Action, and is not to be guessed among the
+    // others (the language model took it for going to a seat once the Actions every domain shares were offered beside it); otherwise all that can be asked for.
+    public IEnumerable<(Term Term, ActionInfo Action)> AskableFor(string text) => NamedAskable(text) is { Count: > 0 } named ? named : Askable;
 
     private readonly Dictionary<string, List<string>> statements;   // term IRI -> what is known of it, each as a sentence
 

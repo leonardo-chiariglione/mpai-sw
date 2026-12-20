@@ -119,9 +119,4 @@ ACTIONS.append({
     'WDL': ['perform (MMM-PAT-V2.2) MM-Send Nil "create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message" To "CreateMeeting"'],
 })
 
-# ---- going to a place or to a Thing is the one Action of every domain (_shared/common_actions.py)
-import importlib.util as _u, os as _o
-_spec = _u.spec_from_file_location('common_actions', _o.path.join(_o.path.dirname(__file__), '..', '..', '_shared', 'common_actions.py'))
-CA = _u.module_from_spec(_spec); _spec.loader.exec_module(CA)
-FACTS.update(CA.FACTS)
-ACTIONS.extend(CA.ACTIONS)
+# Going to a place or to a Thing, and any other Action that does not depend on a domain, is in the MMM ontology (MMM4/V3.0/mmm_actions.py), not here.

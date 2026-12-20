@@ -12,9 +12,10 @@ import json, os, sys
 import rdflib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared')]
+sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared'), os.path.join(HERE, '..', '..', 'MMM4', 'V3.0')]
 import action_knowledge as AK
 import meeting_actions as MA
+import mmm_actions as MMA   # the Actions every domain shares, of the MMM ontology: read from where they are written, not copied
 
 BASE = 'https://ontologies.mpai.community/MTG/V0.1/meeting#'
 
@@ -142,6 +143,7 @@ def write():
         if r == 'partOf': assert kind(s) == kind(o) == 'Place', (s, r, o)
         else: assert (kind(s), kind(o)) == known[r], (s, r, o)
     for i in SAYINGS: assert kind(i) == 'Activity', i
+    assert not {a['Name'] for a in MA.ACTIONS} & {a['Name'] for a in MMA.ACTIONS}, 'an Action of every domain is in the MMM ontology, not here'
     AK.check(MA.ACTIONS, MA.FACTS, [i for i in parents if kind(i) == 'Activity'])
     assert all(a.get('_PerformedBy', a['Performer']) in parents and a['AskedBy'] in parents for a in MA.ACTIONS)
     for i in SYNONYMS: assert kind(i) in ('Place', 'Thing'), i

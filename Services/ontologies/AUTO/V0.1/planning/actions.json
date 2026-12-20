@@ -740,6 +740,39 @@
       "Fails": [],
       "Basis": "The taxi is free again at a bay.",
       "Right": "MM-Move \"?cav\""
+    },
+    {
+      "Name": "GoToAThing",
+      "Action": "MM-Animate",
+      "Performer": "?a",
+      "AskedBy": "User",
+      "Parameters": [
+        "?to",
+        "?place"
+      ],
+      "Needs": [
+        [
+          "placeOf",
+          "?to",
+          "?place"
+        ]
+      ],
+      "Adds": [
+        [
+          "arrived",
+          "?a"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "the State does not say where the thing is",
+        "the place is closed to the A-User"
+      ],
+      "Basis": "The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side.",
+      "Right": "MM-Animate",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) MM-Animate At \"?place\""
+      ]
     }
   ]
 }

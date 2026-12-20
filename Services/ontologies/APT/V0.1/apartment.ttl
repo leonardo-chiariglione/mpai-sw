@@ -51,7 +51,6 @@ apt:GreetAVisitor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action 
 apt:SayWhoIAm a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "say who one is"@en .
 apt:InterpretTheAnswer a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "understand what was answered"@en .
 apt:TellTheResident a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "tell the resident who is at the door"@en .
-apt:GoToAThing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "go to a place or to a thing: a seat, my seat, the door, the coffee machine"@en .
 
 apt:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
 apt:isAt a owl:ObjectProperty ; rdfs:domain apt:Thing ; rdfs:range apt:Place ; rdfs:label "X is Y"@en .
@@ -148,8 +147,6 @@ apt:fact_greeted a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} greeted {1}"@
 apt:fact_knows a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} knows that {1} is {2}"@en ; apt:arity 3 .
 apt:fact_hasAnswerOf a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} has an answer of {1}"@en ; apt:arity 2 .
 apt:fact_serves a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} serves {1}"@en ; apt:arity 2 .
-apt:fact_placeOf a owl:NamedIndividual, apt:Fact ; rdfs:label "the place of {0} is {1}"@en ; apt:arity 2 .
-apt:fact_arrived a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} has gone where it was asked to go"@en ; apt:arity 1 .
 apt:arity a owl:AnnotationProperty ; rdfs:label "number of words"@en .
 apt:WalkTo apt:processAction "MM-Animate" ; apt:performer "?a" .
 apt:WalkTo apt:parameters "[\"?from\", \"?to\"]" .
@@ -247,13 +244,3 @@ apt:TellTheResident apt:fails "the receiving Process does not exist" .
 apt:TellTheResident apt:right "MM-Send \"?h\"" .
 apt:TellTheResident apt:basis "MMM V3.0 definition" .
 apt:TellTheResident apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\"" .
-apt:GoToAThing apt:processAction "MM-Animate" ; apt:performer "?a" .
-apt:GoToAThing apt:askedBy "Participant" .
-apt:GoToAThing apt:parameters "[\"?to\", \"?place\"]" .
-apt:GoToAThing apt:needs "[\"placeOf\", \"?to\", \"?place\"]" .
-apt:GoToAThing apt:adds "[\"arrived\", \"?a\"]" .
-apt:GoToAThing apt:fails "the State does not say where the thing is" .
-apt:GoToAThing apt:fails "the place is closed to the A-User" .
-apt:GoToAThing apt:right "MM-Animate" .
-apt:GoToAThing apt:basis "The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side." .
-apt:GoToAThing apt:wdl "perform (MMM-PAT-V2.2) MM-Animate At \"?place\"" .

@@ -1238,3 +1238,38 @@ mmm:ItemPropertyNameLockState msr:quantity "whether an Item is locked"@en ;
     msr:comparisons "=, !="@en ;
     msr:carriedBy "MMM-IPR Item Property: Name LockState, Value Locked or Unlocked"@en ;
     msr:producedBy "the M-Instance, which performs the Property Change a Process requests; perceived by an MM-Capture of the M-Location"@en .
+
+# The Actions every domain shares. A draft: not part of Technical Specification MMM-TEC V3.0.
+mmm:GoToAThing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mmm:Action ; rdfs:label "go to a place or to a thing: a seat, my seat, the door, the coffee machine"@en ; rdfs:comment "A draft: not part of Technical Specification MMM-TEC V3.0."@en .
+mmm:performedBy a owl:ObjectProperty ; rdfs:domain mmm:Action ; rdfs:range mmm:Process ; rdfs:label "X is done by Y"@en ; rdfs:comment "A draft: not part of Technical Specification MMM-TEC V3.0."@en .
+mmm:GoToAThing mmm:performedBy mmm:User .
+
+mmm:Fact a owl:Class ; rdfs:label "Fact"@en ; rdfs:comment "A relation of the facts Planning reasons over: an Action needs, adds and removes facts of these relations."@en .
+mmm:processAction a owl:AnnotationProperty ; rdfs:label "processAction"@en .
+mmm:performer a owl:AnnotationProperty ; rdfs:label "performer"@en .
+mmm:askedBy a owl:AnnotationProperty ; rdfs:label "askedBy"@en .
+mmm:parameters a owl:AnnotationProperty ; rdfs:label "parameters"@en .
+mmm:needs a owl:AnnotationProperty ; rdfs:label "needs"@en .
+mmm:adds a owl:AnnotationProperty ; rdfs:label "adds"@en .
+mmm:removes a owl:AnnotationProperty ; rdfs:label "removes"@en .
+mmm:fails a owl:AnnotationProperty ; rdfs:label "fails"@en .
+mmm:basis a owl:AnnotationProperty ; rdfs:label "basis"@en .
+mmm:right a owl:AnnotationProperty ; rdfs:label "right"@en .
+mmm:wdl a owl:AnnotationProperty ; rdfs:label "wdl"@en .
+mmm:answer a owl:AnnotationProperty ; rdfs:label "answer"@en .
+mmm:also a owl:AnnotationProperty ; rdfs:label "also"@en .
+mmm:planKind a owl:AnnotationProperty ; rdfs:label "plan kind"@en .
+<https://ontologies.mpai.community/MMM4/V3.0/mmm> mmm:planKind "shared: an Action of every domain, planned with those of the domain the A-User is in"@en .
+mmm:fact_placeOf a owl:NamedIndividual, mmm:Fact ; rdfs:label "the place of {0} is {1}"@en ; mmm:arity 2 .
+mmm:fact_arrived a owl:NamedIndividual, mmm:Fact ; rdfs:label "{0} has gone where it was asked to go"@en ; mmm:arity 1 .
+mmm:arity a owl:AnnotationProperty ; rdfs:label "number of words"@en .
+mmm:GoToAThing mmm:processAction "MM-Animate" ; mmm:performer "?a" .
+mmm:GoToAThing mmm:askedBy "User" .
+mmm:GoToAThing mmm:parameters "[\"?to\", \"?place\"]" .
+mmm:GoToAThing mmm:needs "[\"placeOf\", \"?to\", \"?place\"]" .
+mmm:GoToAThing mmm:adds "[\"arrived\", \"?a\"]" .
+mmm:GoToAThing mmm:fails "the State does not say where the thing is" .
+mmm:GoToAThing mmm:fails "the place is closed to the A-User" .
+mmm:GoToAThing mmm:right "MM-Animate" .
+mmm:GoToAThing mmm:basis "The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side." .
+mmm:GoToAThing mmm:wdl "perform (MMM-PAT-V2.2) MM-Animate At \"?place\"" .

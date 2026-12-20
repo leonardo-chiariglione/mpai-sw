@@ -399,7 +399,7 @@
       "Name": "GoToAThing",
       "Action": "MM-Animate",
       "Performer": "?a",
-      "AskedBy": "Participant",
+      "AskedBy": "User",
       "Parameters": [
         "?to",
         "?place"

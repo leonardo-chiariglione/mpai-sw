@@ -13,9 +13,10 @@ import json, os, sys
 import rdflib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared')]
+sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared'), os.path.join(HERE, '..', '..', 'MMM4', 'V3.0')]
 import action_knowledge as AK
 import taxi_actions as TA
+import mmm_actions as MMA   # the Actions every domain shares, of the MMM ontology: read from where they are written, not copied
 BASE = 'https://ontologies.mpai.community/AUTO/V0.1/automobile#'
 
 # ---- the kinds of terms
@@ -347,6 +348,7 @@ def write():
     for i in SAYINGS: assert parents[i] == 'Activity', i
     assert len(set(STATEMENTS)) == len(STATEMENTS), 'a statement is listed twice'
 
+    assert not {a['Name'] for a in TA.ACTIONS} & {a['Name'] for a in MMA.ACTIONS}, 'an Action of every domain is in the MMM ontology, not here'
     AK.check(TA.ACTIONS, TA.FACTS, [i for i, k in parents.items() if k == 'Activity'])
     graph = rdflib.Graph().parse(data=text, format='turtle')
     put = lambda name, what: open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n').write(what)
@@ -358,11 +360,11 @@ def write():
         'Relations': [{'Id': r, 'Subject': d, 'Object': g, 'Said': t} for r, d, g, t in RELATIONS],
         'Statements': [[ident(s), r, ident(o)] for s, r, o in STATEMENTS],
         **AK.vocabulary(TA.ACTIONS, TA.FACTS, TA.PLAN_KIND)}, indent=1) + '\n')
-    # WHAT PLANNING READS FOR A CAV (2026-12-18): the Actions of this ontology, and no space, no events, no expectations, no rules of an apartment. A Module of the HCI A-User of a CAV is given this folder
+    # WHAT PLANNING READS FOR A CAV (2026-12-18): the Actions of this ontology and those every domain shares (the MMM ontology: going to the taxi is going to a Thing), and no space, no events, no expectations, no rules of an apartment. A Module of the HCI A-User of a CAV is given this folder
     # (Planning.Knowledge); the State it plans from (aboard, stopped, moving...) comes from the CAV.
     plan = os.path.join(HERE, 'planning'); os.makedirs(plan, exist_ok=True)
     putp = lambda name, what: open(os.path.join(plan, name), 'w', encoding='utf-8', newline='\n').write(json.dumps(what, indent=2, ensure_ascii=False) + '\n')
-    open(os.path.join(plan, 'actions.json'), 'w', encoding='utf-8', newline='\n').write(AK.planner_file(TA.ACTIONS))
+    open(os.path.join(plan, 'actions.json'), 'w', encoding='utf-8', newline='\n').write(AK.planner_file(TA.ACTIONS + MMA.ACTIONS))
     putp('events.json', {'Draft': True, 'Note': 'No Basic Event of a Goal is met here yet.', 'Events': []})
     putp('others.json', {'Draft': True, 'Note': 'No expectation yet.', 'Expectations': []})
     putp('rules.json', {'Draft': True, 'Rules': [{'Deontic': 'May Not', 'Text': 'An A-User performs no Action that its Workflow does not need.'}],

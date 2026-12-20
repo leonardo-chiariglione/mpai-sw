@@ -18,11 +18,17 @@ Where a concept of another ontology is close, it is given by its identifier (sko
   OGC GeoSPARQL                                                          http://www.opengis.net/ont/geosparql#
   schema.org                                                             https://schema.org/
 
-    python ontologies/MMM4/V3.0/make_mmm_ontology.py      -> beside it: mmm.ttl, mmm.owl and mmm-ontology.html (the chapter's content)
+    python ontologies/MMM4/V3.0/make_mmm_ontology.py      -> beside it: mmm.ttl, mmm.owl, mmm-ontology.html (the chapter's content) and mmm.vocabulary.json
+
+The Actions every domain shares (mmm_actions.py: going to a place or to a Thing) are in mmm.ttl, mmm.owl and mmm.vocabulary.json, marked as draft; they are not in the chapter, which says what
+MMM-TEC V3.0 specifies. mmm.vocabulary.json is what Domain Access and Planning of an A-User read; it has these Actions only, not the classes of MMM-TEC.
 """
 import html, json, os, re, sys
 import rdflib
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '_shared')]
+import action_knowledge as AK
+import mmm_actions as MMA   # the Actions every domain shares (N-88): draft, not part of MMM-TEC V3.0
 import measurement as msr   # the measurement annotation, shared by the MPAI ontologies (N-57)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -472,7 +478,29 @@ def ttl():
         if i.get('match'): L.append(f'skos:closeMatch {t(i["match"])}')
         out.append(' ;\n    '.join(L) + ' .')
     out += ['', msr.declarations(), *MEASURES]
+    out += shared_actions(q)
     return '\n'.join(out) + '\n'
+
+
+# ---- the Actions every domain shares (N-88)
+DRAFT = 'A draft: not part of Technical Specification MMM-TEC V3.0.'
+PERFORMED = ('performedBy', 'Action', 'Process', '{s} is done by {o}')
+STATEMENTS = [(a['_Id'], 'performedBy', a['_PerformedBy']) for a in MMA.ACTIONS]
+VOCABULARY = AK.terms(MMA.ACTIONS) + [('User', 'Process', 'a User')]
+
+def shared_actions(q):
+    r, d, g, said = PERFORMED
+    out = ['', '# The Actions every domain shares. ' + DRAFT]
+    out += [f'mmm:{i} a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mmm:Action ; rdfs:label {q(w)} ; rdfs:comment {q(DRAFT)} .' for i, _, w in AK.terms(MMA.ACTIONS)]
+    out += [f'mmm:{r} a owl:ObjectProperty ; rdfs:domain mmm:{d} ; rdfs:range mmm:{g} ; rdfs:label {q(said.format(s="X", o="Y"))} ; rdfs:comment {q(DRAFT)} .']
+    out += [f'mmm:{s} mmm:{p} mmm:{o} .' for s, p, o in STATEMENTS]
+    return out + AK.turtle('mmm', BASE, MMA.ACTIONS, MMA.FACTS, MMA.PLAN_KIND, q)
+
+def vocabulary():
+    r, d, g, said = PERFORMED
+    return json.dumps({'Ontology': BASE, 'Terms': [{'Id': i, 'Kind': k, 'Words': w} for i, k, w in VOCABULARY],
+                       'Relations': [{'Id': r, 'Subject': d, 'Object': g, 'Said': said}], 'Statements': [list(s) for s in STATEMENTS],
+                       **AK.vocabulary(MMA.ACTIONS, MMA.FACTS, MMA.PLAN_KIND)}, indent=1) + '\n'
 
 
 def chapter():
@@ -547,10 +575,16 @@ if __name__ == '__main__':
     assert not bad, bad
     empty = [c['id'] for c in CLASSES.values() if not c['dfn']]
     assert not empty, empty
+    AK.check(MMA.ACTIONS, MMA.FACTS)
+    assert all(a['_PerformedBy'] in CLASSES and a['AskedBy'] in CLASSES for a in MMA.ACTIONS)
+    # what the shared Actions bring must not be a name MMM-TEC already has
+    new = {re.match(r'mmm:(\w+) a ', l).group(1) for l in shared_actions(lambda s: '""') if re.match(r'mmm:(\w+) a ', l)}
+    assert not new & set(ids), sorted(new & set(ids))
     text = ttl()
     g = rdflib.Graph().parse(data=text, format='turtle')
     open(os.path.join(HERE, 'mmm.ttl'), 'w', encoding='utf-8', newline='\n').write(text)
     open(os.path.join(HERE, 'mmm.owl'), 'w', encoding='utf-8', newline='\n').write(g.serialize(format='pretty-xml'))
     open(os.path.join(HERE, 'mmm-ontology.html'), 'w', encoding='utf-8', newline='\n').write(chapter())
+    open(os.path.join(HERE, 'mmm.vocabulary.json'), 'w', encoding='utf-8', newline='\n').write(vocabulary())
     from collections import Counter
     print(len(CLASSES), 'classes', dict(Counter(c['group'] for c in CLASSES.values())), len(RELATIONS), 'relations,', len(INDIVIDUALS), 'values;', len(g), 'triples')
