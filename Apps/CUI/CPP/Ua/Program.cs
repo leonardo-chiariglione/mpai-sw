@@ -20,40 +20,46 @@ namespace Mpai.Cui.Ua;
 
 // CuiUa - THE USER AGENT of Company Performance Prediction, a console program.
 //
-//   CuiUa --company <company.json> [--horizon <months>] [--controller http://127.0.0.1:5061] [--wait <seconds>] [--json <out.json>] [--workflow <CUI-CPP.orch>]
+//   CuiUa --financial <file> --governance <file> [--climate <file>] [--cyber <file>] [--secondary <file>] [--horizon <months>] [--controller http://127.0.0.1:5061] [--wait <seconds>]
+//         [--json <out.json>] [--workflow <CUI-CPP.orch>]
 //
-// A company file is one JSON object with the data a company gives: PredictionHorizon (months), FinancialDescriptors (CUI-FND), GovernanceDescriptors (CUI-GVS) and, optionally, ClimateRiskDescriptors
-// (CUI-LRD), CyberRiskDescriptors (CUI-CRD) and SecondaryRiskStatements (CUI-SRS). Each is given to the Module by a device the workflow binds to its Port - by Data Type and Port Number - and what the
-// Module gives is delivered to the Report device, which prints it: the descriptors and the explanation each carries. The User Agent starts and stops the Module through the Controller API of a Controller that
-// is a program of its own (CuiController); it names no AIM and reads no storage.
+// Each file is the JSON instance of one Data Type of MPAI-CUI V2.1: Financial Descriptors (CUI-FND), Governance Descriptors (CUI-GVS) and, optionally, Climate Risk Descriptors (CUI-LRD), Cyber Risk
+// Descriptors (CUI-CRD) and Secondary Risk Statements (CUI-SRS). It is checked against its published schema. The Prediction Horizon (12 months if not said) is a parameter, not a part of the data. Each is
+// given to the Module by a device the workflow binds to its Port - by Data Type and Port Number - and what the Module gives is delivered to the Report device, which prints it: the descriptors and the
+// explanation each carries. The User Agent starts and stops the Module through the Controller API of a Controller that is a program of its own (CuiController); it names no AIM and reads no storage.
 internal static class Program
 {
     private static string? Value(string[] args, string name) { var i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
 
+    // The option that gives the file of each Data Type.
+    private static readonly (string Option, string DataType)[] Options =
+        [("--financial", "CUI-FND-V2.1"), ("--governance", "CUI-GVS-V2.1"), ("--climate", "CUI-LRD-V2.1"), ("--cyber", "CUI-CRD-V2.1"), ("--secondary", "CUI-SRS-V2.1")];
+
     private static async Task<int> Main(string[] args)
     {
-        var companyFile = Value(args, "--company");
-        if (companyFile is null || !File.Exists(companyFile))
+        var data = new Dictionary<string, string>();
+        foreach (var (option, type) in Options)
+            if (Value(args, option) is { } file)
+            {
+                if (!File.Exists(file)) { Console.Error.WriteLine($"{option}: there is no file {file}"); return 2; }
+                data[type] = File.ReadAllText(file);
+            }
+        if (data.Count == 0)
         {
-            Console.Error.WriteLine("usage: CuiUa --company <company.json> [--horizon <months>] [--controller <url>] [--wait <seconds>] [--json <out.json>] [--workflow <CUI-CPP.orch>]");
+            Console.Error.WriteLine("usage: CuiUa --financial <file> --governance <file> [--climate <file>] [--cyber <file>] [--secondary <file>] [--horizon <months>] [--controller <url>] [--wait <seconds>] [--json <out.json>] [--workflow <CUI-CPP.orch>]");
             return 2;
         }
-        JsonObject company;
-        try { company = JsonNode.Parse(File.ReadAllText(companyFile)) as JsonObject ?? throw new JsonException("not an object"); }
-        catch (JsonException e) { Console.Error.WriteLine($"{companyFile}: not a company file: {e.Message}"); return 2; }
-        var horizon = Value(args, "--horizon") ?? company["PredictionHorizon"]?.ToString();
-        if (!double.TryParse(horizon, NumberStyles.Float, CultureInfo.InvariantCulture, out var months) || months <= 0) { Console.Error.WriteLine("The Prediction Horizon is a number of months above zero (--horizon or PredictionHorizon)."); return 2; }
-        if (company["FinancialDescriptors"] is null && company["Header"]?.ToString() != "CUI-FND-V2.1") { }
+        if (!double.TryParse(Value(args, "--horizon") ?? "12", NumberStyles.Float, CultureInfo.InvariantCulture, out var months) || months <= 0) { Console.Error.WriteLine("The Prediction Horizon is a number of months above zero (--horizon)."); return 2; }
         var wait = TimeSpan.FromSeconds(double.TryParse(Value(args, "--wait"), NumberStyles.Float, CultureInfo.InvariantCulture, out var w) ? w : 30);
         var workflowFile = Value(args, "--workflow") ?? Path.Combine(MpaiPaths.Root, "Apps", "CUI", "CPP", "CUI-CPP.orch");
         var controller = Value(args, "--controller") ?? "http://127.0.0.1:5061";
 
-        // THE DEVICES (2026-11-18: the same workflow as the MAS App): the device "Company" gives the company of the file, part by part, and the horizon; the Report
-        // keeps what the Module gives. A company with no Financial or no Governance Descriptors is refused before the Module is asked.
+        // THE DEVICES (the same workflow as the MAS App): the device "Company" gives the Data Types of the company and the horizon; the Report keeps what the Module gives.
+        // A datum that does not follow its schema, or a company without Financial or Governance Descriptors, is refused before the Module is asked.
         var companyDevice = new CompanyDevice();
-        if (companyDevice.Give(company, Path.GetFileNameWithoutExtension(companyFile), months) is { } why) { Console.Error.WriteLine(why); return 2; }
+        if (companyDevice.Give(data, "company", months) is { } why) { Console.Error.WriteLine(why); return 2; }
         var devices = new DeviceRegistry().RegisterDevice("Company", companyDevice);
-        var report = new ReportDevice(company["SecondaryRiskStatements"] is not null);
+        var report = new ReportDevice(companyDevice.GivesSecondaryRisks);
         devices.RegisterDevice("Report", report);
 
         using var api = new Mpai.Mas.Client.RemoteControllerApi(controller);

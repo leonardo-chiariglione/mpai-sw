@@ -2,47 +2,166 @@
  "companies": [
   {
    "name": "A small healthy company",
-   "file": "Apps/CPP/Files/companies/healthy-small.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/healthy-small/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/healthy-small/GovernanceDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A large blue-chip company",
-   "file": "Apps/CPP/Files/companies/blue-chip.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/blue-chip/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/blue-chip/GovernanceDescriptors.json"
+    }
+   ]
   },
   {
    "name": "An average company",
-   "file": "Apps/CPP/Files/companies/average.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/average/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/average/GovernanceDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A family-owned company",
-   "file": "Apps/CPP/Files/companies/family-owned.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/family-owned/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/family-owned/GovernanceDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A company with heavy debts",
-   "file": "Apps/CPP/Files/companies/leveraged.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/leveraged/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/leveraged/GovernanceDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A loss-making company",
-   "file": "Apps/CPP/Files/companies/loss-making.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/loss-making/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/loss-making/GovernanceDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A company in distress",
-   "file": "Apps/CPP/Files/companies/distressed.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/distressed/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/distressed/GovernanceDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A young start-up",
-   "file": "Apps/CPP/Files/companies/startup.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/startup/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/startup/GovernanceDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A company exposed to climate risks",
-   "file": "Apps/CPP/Files/companies/climate-exposed.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/climate-exposed/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/climate-exposed/GovernanceDescriptors.json"
+    },
+    {
+     "DataType": "CUI-LRD-V2.1",
+     "file": "Apps/CPP/Files/companies/climate-exposed/ClimateRiskDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A company hit by a cyber attack",
-   "file": "Apps/CPP/Files/companies/cyber-attacked.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/cyber-attacked/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/cyber-attacked/GovernanceDescriptors.json"
+    },
+    {
+     "DataType": "CUI-CRD-V2.1",
+     "file": "Apps/CPP/Files/companies/cyber-attacked/CyberRiskDescriptors.json"
+    }
+   ]
   },
   {
    "name": "A company with every risk",
-   "file": "Apps/CPP/Files/companies/all-risks.json"
+   "data": [
+    {
+     "DataType": "CUI-FND-V2.1",
+     "file": "Apps/CPP/Files/companies/all-risks/FinancialDescriptors.json"
+    },
+    {
+     "DataType": "CUI-GVS-V2.1",
+     "file": "Apps/CPP/Files/companies/all-risks/GovernanceDescriptors.json"
+    },
+    {
+     "DataType": "CUI-LRD-V2.1",
+     "file": "Apps/CPP/Files/companies/all-risks/ClimateRiskDescriptors.json"
+    },
+    {
+     "DataType": "CUI-CRD-V2.1",
+     "file": "Apps/CPP/Files/companies/all-risks/CyberRiskDescriptors.json"
+    },
+    {
+     "DataType": "CUI-SRS-V2.1",
+     "file": "Apps/CPP/Files/companies/all-risks/SecondaryRiskStatements.json"
+    }
+   ]
   }
  ]
 }

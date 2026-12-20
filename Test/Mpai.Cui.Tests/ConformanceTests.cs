@@ -76,12 +76,20 @@ public class ConformanceTests
         Directory.CreateDirectory(Corpus);
         foreach (var e in Synthetic.All())
         {
-            var path = Path.Combine(Corpus, e.Name + ".json");
-            var text = e.Company.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n";
-            if (!File.Exists(path) || Updating) File.WriteAllText(path, text);
-            Assert.True(JsonNode.DeepEquals(JsonNode.Parse(text), JsonNode.Parse(File.ReadAllText(path))), $"{e.Name}.json is not the company the generator makes");
+            // a folder for the company, a file for each of its Data Types (N-89, 2026-12-20): the Prediction Horizon is a parameter, in no file
+            var data = e.Company.Where(p => p.Key != "PredictionHorizon").ToList();
+            Directory.CreateDirectory(Path.Combine(Corpus, e.Name));
+            foreach (var (part, datum) in data)
+            {
+                var path = Path.Combine(Corpus, e.Name, part + ".json");
+                var text = datum!.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n";
+                if (!File.Exists(path) || Updating) File.WriteAllText(path, text);
+                Assert.True(JsonNode.DeepEquals(JsonNode.Parse(text), JsonNode.Parse(File.ReadAllText(path))), $"{e.Name}/{part}.json is not the datum the generator makes");
+            }
+            Assert.Equal(data.Count, Directory.GetFiles(Path.Combine(Corpus, e.Name)).Length);
         }
-        Assert.Equal(Synthetic.All().Count, Directory.GetFiles(Corpus, "*.json").Length);                  // and nothing else is in the corpus
+        Assert.Equal(Synthetic.All().Count, Directory.GetDirectories(Corpus).Length);                  // and nothing else is in the corpus
+        Assert.Empty(Directory.GetFiles(Corpus));
         Assert.Equal(Synthetic.All().Count, Synthetic.All().Select(e => e.Name).Distinct().Count());
     }
 

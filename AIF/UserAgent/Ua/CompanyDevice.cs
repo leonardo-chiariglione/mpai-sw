@@ -10,10 +10,13 @@ using System.Threading.Tasks;
 
 namespace Mpai.Ua;
 
-// THE COMPANY OF COMPANY PERFORMANCE PREDICTION (MPAI-CUI CPP V2.1), a device of the User Agent: what the person chooses, given as it is chosen - a company file
-// (PredictionHorizon, FinancialDescriptors CUI-FND, GovernanceDescriptors CUI-GVS and, where it has them, ClimateRiskDescriptors CUI-LRD, CyberRiskDescriptors CUI-CRD,
-// SecondaryRiskStatements CUI-SRS) part by part, the Prediction Horizon (number, months), and WHAT-IF: five figures of the Financial Descriptors it holds moved by a
-// fraction, the Financial Descriptors given again. The workflow binds it to the Module's Ports ("stream ... from device "Company""); the Module computes again on what changes.
+// ONE INPUT of the Module that describes a company: a Data Type of MPAI-CUI V2.1, its name in the standard, and whether the Module needs it.
+public sealed record CompanyInput(string DataType, string Part, string Name, bool Required);
+
+// THE COMPANY OF COMPANY PERFORMANCE PREDICTION (MPAI-CUI CPP V2.1), a device of the User Agent. A company is described by several Data Types, each an input of its own at a Port of the Module:
+// Financial Descriptors (CUI-FND), Governance Descriptors (CUI-GVS) and, where there are any, Climate Risk Descriptors (CUI-LRD), Cyber Risk Descriptors (CUI-CRD) and Secondary Risk Statements
+// (CUI-SRS). Each is the JSON instance of its published schema and is checked against it; there is no file format of the App. The Prediction Horizon (number, months) is chosen apart from the data.
+// WHAT-IF: the figures the device holds moved, and the Descriptors given again. The workflow binds the device to the Ports ("stream ... from device "Company""); the Module computes again on what changes.
 public sealed class CompanyDevice : IDevice
 {
     // The five figures a person may move, by their code in the Financial Descriptors, and what they are in plain words.
@@ -22,31 +25,87 @@ public sealed class CompanyDevice : IDevice
         ("CEA1", "Revenues"), ("CEBDIFFVAL", "Operating result (EBIT)"), ("SPPDTOT", "Total debts"), ("SPPATOT", "Equity"), ("CEC3", "Interest and other financial expenses")
     ];
 
-    public static readonly (string DataType, string Part)[] Parts =
+    // Part is the name of the schema of the Data Type (CUI1/V2.1/data/<Part>.json).
+    public static readonly CompanyInput[] Parts =
     [
-        ("CUI-FND-V2.1", "FinancialDescriptors"), ("CUI-GVS-V2.1", "GovernanceDescriptors"), ("CUI-LRD-V2.1", "ClimateRiskDescriptors"),
-        ("CUI-CRD-V2.1", "CyberRiskDescriptors"), ("CUI-SRS-V2.1", "SecondaryRiskStatements")
+        new("CUI-FND-V2.1", "FinancialDescriptors", "Financial Descriptors", true), new("CUI-GVS-V2.1", "GovernanceDescriptors", "Governance Descriptors", true),
+        new("CUI-LRD-V2.1", "ClimateRiskDescriptors", "Climate Risk Descriptors", false), new("CUI-CRD-V2.1", "CyberRiskDescriptors", "Cyber Risk Descriptors", false),
+        new("CUI-SRS-V2.1", "SecondaryRiskStatements", "Secondary Risk Statements", false)
     ];
 
     private readonly Channel<(string DataType, string Json)> given = Channel.CreateUnbounded<(string, string)>();
     private JsonObject? financial;
+    private readonly Dictionary<string, JsonObject> own = new(StringComparer.Ordinal);       // the data of the person's own company given so far, by Data Type
+    private readonly HashSet<string> risksGiven = new(StringComparer.Ordinal);                // the risk Data Types the Module has had in this run
 
     public string? Name { get; private set; }
+    // The data of the company the Module was given, by the name of their schema (kept in memory only; never a file).
     public JsonObject? Company { get; private set; }
     public double Months { get; private set; } = 12;
 
-    // A company chosen: each part it has, and the horizon (the file's, unless one was chosen). Returns what is wrong with it, or null.
-    public string? Give(JsonObject company, string name, double? months = null)
+    // A whole company: the JSON instance of each of its Data Types, by Data Type. Takes the place of the company before. Returns what is wrong with it, or null.
+    public string? Give(IReadOnlyDictionary<string, string> data, string name, double? months = null)
     {
-        if (Problem(company) is { } why) return why;
-        Company = (JsonObject)company.DeepClone(); Name = name;
-        financial = (JsonObject)company["FinancialDescriptors"]!.DeepClone();
-        BuildElements();
-        Months = months ?? (company["PredictionHorizon"] is JsonValue h && h.TryGetValue<double>(out var m) && m > 0 ? m : Months);
-        given.Writer.TryWrite(("number", Months.ToString("R", CultureInfo.InvariantCulture)));
-        foreach (var (type, part) in Parts)
-            if (Company[part] is JsonObject datum) given.Writer.TryWrite((type, datum.ToJsonString()));
+        var parsed = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
+        foreach (var (type, json) in data)
+        {
+            if (Check(type, json, out var datum) is { } why) return why;
+            parsed[type] = datum!;
+        }
+        if (StillNeeded(parsed.Keys) is { Count: > 0 } missing) return $"The company has no {string.Join(" and no ", missing)}.";
+        own.Clear();
+        Set(parsed, name, months);
         return null;
+    }
+
+    // ONE DATUM of a company of the person's own, as they choose it. The company goes to the Module when it has the Data Types the Module needs, and again with each datum that follows.
+    // Returns what is wrong with the datum (what was given before stays), or null.
+    public string? GiveOwn(string dataType, string json, double? months = null)
+    {
+        if (Check(dataType, json, out var datum) is { } why) return why;
+        own[dataType] = datum!;
+        if (OwnMissing.Count == 0) Set(own, OwnName, months);
+        return null;
+    }
+
+    public const string OwnName = "Your company";
+    public bool OwnGives(string dataType) => own.ContainsKey(dataType);
+    public IReadOnlyList<string> OwnMissing => StillNeeded(own.Keys);
+    public bool GivesSecondaryRisks => Company?["SecondaryRiskStatements"] is not null;
+
+    private static List<string> StillNeeded(IEnumerable<string> given) => Parts.Where(p => p.Required && !given.Contains(p.DataType)).Select(p => p.Name).ToList();
+
+    private void Set(IReadOnlyDictionary<string, JsonObject> data, string name, double? months)
+    {
+        Company = new JsonObject(Parts.Where(p => data.ContainsKey(p.DataType)).Select(p => KeyValuePair.Create<string, JsonNode?>(p.Part, data[p.DataType].DeepClone())));
+        Name = name;
+        financial = (JsonObject)Company["FinancialDescriptors"]!.DeepClone();
+        BuildElements();
+        Months = months ?? Months;
+        given.Writer.TryWrite(("number", Months.ToString("R", CultureInfo.InvariantCulture)));
+        foreach (var part in Parts)
+            if (Company[part.Part] is JsonObject datum)
+            {
+                given.Writer.TryWrite((part.DataType, datum.ToJsonString()));
+                if (!part.Required) risksGiven.Add(part.DataType);
+            }
+            // The Module keeps the latest datum of each Port: the climate and cyber risks of the company before are replaced by Descriptors that describe no risk. Secondary Risk
+            // Statements without a risk are nothing the Module computes from: the Report leaves the Secondary Discontinuity Probability out instead (GivesSecondaryRisks).
+            else if (part.DataType is "CUI-LRD-V2.1" or "CUI-CRD-V2.1" && risksGiven.Remove(part.DataType))
+                given.Writer.TryWrite((part.DataType, new JsonObject { ["Header"] = part.DataType }.ToJsonString()));
+    }
+
+    // Is the text an instance of the Data Type? What is wrong, in words, or null and the datum.
+    public static string? Check(string dataType, string json, out JsonObject? datum)
+    {
+        datum = null;
+        if (Parts.FirstOrDefault(p => p.DataType == dataType) is not { } part) return $"{dataType} is not a Data Type that describes a company.";
+        try { datum = JsonNode.Parse(json) as JsonObject; } catch (System.Text.Json.JsonException) { }
+        if (datum is null) return $"This is not {part.Name}: it is not a JSON object.";
+        var header = datum["Header"] is JsonValue h && h.TryGetValue<string>(out var s) ? s : null;
+        if (header != dataType) return $"This is not {part.Name}: its Header is {(header is null ? "missing" : header)}, not {dataType}.";
+        var wrong = CompanySchemas.Violations(part.Part, json);
+        return wrong.Count == 0 ? null : $"These {part.Name} do not follow the MPAI-CUI V2.1 schema: {string.Join("; ", wrong.Take(3))}.";
     }
 
     // THE ELEMENTS OF THE TWO DESCRIPTORS (2026-12-19): each figure of the Financial Descriptors and each item of the Governance Descriptors the company holds, with a slider range,
@@ -152,14 +211,6 @@ public sealed class CompanyDevice : IDevice
         given.Writer.TryWrite(("CUI-FND-V2.1", financial.ToJsonString()));
     }
 
-    // What is wrong with a company file for the Module, or null.
-    public static string? Problem(JsonObject company)
-    {
-        if (company["FinancialDescriptors"] is not JsonObject f || (string?)f["Header"] != "CUI-FND-V2.1") return "The company file gives no FinancialDescriptors (CUI-FND-V2.1).";
-        if (company["GovernanceDescriptors"] is not JsonObject g || (string?)g["Header"] != "CUI-GVS-V2.1") return "The company file gives no GovernanceDescriptors (CUI-GVS-V2.1).";
-        return null;
-    }
-
     // The value of a figure in the Financial Descriptors (the first period that gives it), or null.
     public static double? Figure(JsonObject financialDescriptors, string code) =>
         Inputs(financialDescriptors).Where(i => (string?)i["code"] == code).Select(i => Number(i["value"])).FirstOrDefault(v => v is not null);
@@ -245,7 +296,8 @@ public sealed record CompanyReport(double? Default, IReadOnlyList<(string What, 
                                    IReadOnlyList<(string Risk, double? Probability, IReadOnlyList<(string What, double Weight)> Weights)> Discontinuity,
                                    double? Secondary)
 {
-    public static CompanyReport Of(IReadOnlyDictionary<string, string> byDataType)
+    // secondary: whether the company gives Secondary Risk Statements; without them a probability computed for the company before is not this company's.
+    public static CompanyReport Of(IReadOnlyDictionary<string, string> byDataType, bool secondary = true)
     {
         static double? Num(JsonNode? n) => n is JsonValue v && v.TryGetValue<double>(out var d) ? d : null;
         static JsonNode? Parse(IReadOnlyDictionary<string, string> d, string t) => d.TryGetValue(t, out var j) ? JsonNode.Parse(j) : null;
@@ -259,7 +311,7 @@ public sealed record CompanyReport(double? Default, IReadOnlyList<(string What, 
             ((ord?["GovernanceDescriptorsImpact"] as JsonArray) ?? []).Select(i => ((string?)i?["GovernaceDescriptorID"] ?? "?", Num(i?["GovernanceDescriptorImpact"]) ?? 0)).OrderByDescending(x => x.Item2).ToList(),
             (psd ?? []).Select(e => ((string?)e?["PrimaryRiskID"] ?? "?", Num(e?["PrimaryDiscontinuityProbability"]),
                 (IReadOnlyList<(string, double)>)((e?["PrimaryDiscontinuityDescriptorImpacts"] as JsonArray) ?? []).Select(i => ((string?)i?["PrimaryRiskID"] ?? "?", Num(i?["PrimaryRiskDescriptorImpact"]) ?? 0)).OrderByDescending(x => x.Item2).ToList())).ToList(),
-            byDataType.TryGetValue("number", out var s) ? Num(JsonNode.Parse(s)) : null);
+            secondary && byDataType.TryGetValue("number", out var s) ? Num(JsonNode.Parse(s)) : null);
     }
 }
 
@@ -284,4 +336,22 @@ public sealed class CompanyReportDevice(Action<IReadOnlyDictionary<string, strin
     }
 
     public Task SafeStopAsync() => Task.CompletedTask;
+}
+
+// THE READY-MADE COMPANIES OF THE APP: its index names each in plain words and says which file holds each of its Data Types.
+public sealed record ReadyMadeCompany(string Name, IReadOnlyList<(string DataType, string File)> Data)
+{
+    public static List<ReadyMadeCompany> Index(string json)
+    {
+        using var doc = System.Text.Json.JsonDocument.Parse(json);
+        return doc.RootElement.GetProperty("companies").EnumerateArray().Select(c => new ReadyMadeCompany(c.GetProperty("name").GetString() ?? "",
+            c.GetProperty("data").EnumerateArray().Select(d => (d.GetProperty("DataType").GetString() ?? "", d.GetProperty("file").GetString() ?? "")).ToList())).ToList();
+    }
+
+    public async Task<Dictionary<string, string>> ReadAsync(Func<string, Task<string>> read)
+    {
+        var data = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (type, file) in Data) data[type] = await read(file);
+        return data;
+    }
 }

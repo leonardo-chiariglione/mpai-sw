@@ -192,7 +192,7 @@ else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA
     {
       <div class="own step">
         <h2>Choose a company</h2>
-        <p class="note">Press a ready-made company, or give the data of a company of your own: its Financial Descriptors, its Governance Descriptors and, where available, its risk descriptors, as MPAI-CUI specifies them, and choose the horizon: 12, 24 or 36 months. The report appears below; move the sliders to ask what if.</p>
+        <p class="note">Press a ready-made company, or give the data of a company of your own, one file for each MPAI-CUI V2.1 Data Type: its Financial Descriptors, its Governance Descriptors and, where available, its Climate Risk Descriptors, Cyber Risk Descriptors and Secondary Risk Statements. Choose the horizon: 12, 24 or 36 months. The report appears below; move the sliders to ask what if.</p>
         @CppBody
         <p class="cppwarn">This is a demonstration implementation of Company Performance Prediction. No financial or investment decision should be made using this CPP implementation. The model was trained on companies of Poland and is not for real companies.</p>
       </div>
@@ -453,13 +453,28 @@ else
     <div class="company">
      <div class="cppmain">
       <div class="languages types">
-        @foreach (var c in companies) { <button @onclick="() => PickCompany(c.Name, c.File)">@c.Name</button> }
+        @foreach (var c in companies) { <button @onclick="() => PickCompany(c)">@c.Name</button> }
       </div>
       <p class="note">Choose a company type, then use the sliders to change its values and press Run again.</p>
       <div class="languages">
-        <label>Or a file of your own: <InputFile OnChange="CompanyFileChosen" accept=".json,application/json" /></label>
         <label>Within <select @onchange="HorizonChosen"><option value="12" selected>12</option><option value="24">24</option><option value="36">36</option></select> months</label>
       </div>
+      <details class="own-company elements">
+        <summary>Or a company of your own</summary>
+        <p class="note">Give one JSON file for each Data Type, as its MPAI-CUI V2.1 schema specifies. The report starts when the Financial Descriptors and the Governance Descriptors are given.</p>
+        @foreach (var input in Mpai.Ua.CompanyDevice.Parts)
+        {
+          <div class="el">
+            <span class="elname">@input.Name@(input.Required ? "" : " (if any)")</span>
+            <InputFile aria-label="@input.Name" OnChange="e => OwnDatumChosen(input, e)" accept=".json,application/json" />
+            <span class="elval">@(company?.OwnGives(input.DataType) == true ? "given" : "")</span>
+          </div>
+        }
+        @if (company is not null && Mpai.Ua.CompanyDevice.Parts.Any(p => company.OwnGives(p.DataType)) && company.OwnMissing.Count > 0)
+        {
+          <p class="note">Still needed: @string.Join(" and ", company.OwnMissing).</p>
+        }
+      </details>
       @if (companyProblem is not null) { <span class="problem">@companyProblem</span> }
       @if (company?.Company is not null)
       {
@@ -528,7 +543,7 @@ else
     private RenderFragment CppAbout => @<text>
      <div class="cppabout">
       <h4>About Company Performance Prediction</h4>
-      <p>Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its climate, cyber and secondary risks), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most.</p>
+      <p>Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its Climate Risk Descriptors, Cyber Risk Descriptors and Secondary Risk Statements), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most.</p>
       <h4>The data the model was trained on</h4>
       <p>The financial model was trained on the Polish Companies Bankruptcy dataset (UCI Machine Learning Repository, the 5year file; Tomczak, 2016; licence CC BY 4.0): 5,910 companies, 410 of which went bankrupt, described by ten financial ratios. It is a regularised logistic regression. On 1,773 companies held out from the training its AUC was 0.76 (0.74 for the reference model). It is calibrated to that sample, where bankruptcies are over-represented, and not to any population of companies.</p>
      </div>

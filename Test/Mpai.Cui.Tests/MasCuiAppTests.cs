@@ -9,20 +9,27 @@ using Mpai.Ua;
 namespace Mpai.Cui.Tests;
 
 // COMPANY PERFORMANCE PREDICTION AS AN APP OF THE MAS APP (N-36, night 2026-11-18): one workflow for the console and the MAS App; the company the person chooses given by
-// the device "Company" (ready-made companies of the App, or a file of one's own; the horizon; what-if), what the Module gives delivered to the device "Report".
+// the device "Company" (ready-made companies of the App, or one's own, each Data Type by itself; the horizon; what-if), what the Module gives delivered to the device "Report".
 [Collection("cui")]
 public class MasCuiAppTests
 {
     private static readonly string App = Path.Combine(Repo.Root, "Apps", "CUI", "CPP");
+
+    // A ready-made company of the App: the text of each of its Data Types, as a client reads it through the index.
+    internal static Dictionary<string, string> Data(string folder) =>
+        ReadyMadeCompany.Index(File.ReadAllText(Path.Combine(App, "Files", "companies", "index.json")))
+            .Single(c => c.Data.All(d => d.File.StartsWith($"Apps/CPP/Files/companies/{folder}/")))
+            .ReadAsync(f => Task.FromResult(File.ReadAllText(Path.Combine(App, f["Apps/CPP/".Length..])))).Result;
+    private static JsonObject Company(string folder) => new(Data(folder).Select(d => KeyValuePair.Create<string, JsonNode?>(CompanyDevice.Parts.Single(p => p.DataType == d.Key).Part, JsonNode.Parse(d.Value))));
 
     // THE SLIDERS OF EACH ELEMENT (2026-12-19): every figure of the Financial Descriptors and every item of the Governance Descriptors a company holds has an element, placed at the
     // value the company has; Apply gives both Data Types again with the moved value, the rest as the file has it; BackToCompany puts every element back.
     [Fact]
     public async Task EachElementStartsAtTheValueOfTheCompanyAndApplyGivesBothDescriptorsAgain()
     {
-        var company = (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(App, "Files", "companies", "healthy-small.json")))!;
+        var company = Company("healthy-small");
         var device = new CompanyDevice();
-        Assert.Null(device.Give(company, "healthy", 12));
+        Assert.Null(device.Give(Data("healthy-small"), "healthy", 12));
         Assert.Contains(device.Elements, e => e.Code == "SPPDTOT" && e.Part == "FinancialDescriptors");
         Assert.Contains(device.Elements, e => e.Code == "QUOTE" && e.Part == "GovernanceDescriptors");
         Assert.Contains(device.Elements, e => e.Code == "ANAGRDATAINIZIO" && e.Kind == ElementKind.Year);
@@ -70,12 +77,12 @@ public class MasCuiAppTests
         Assert.Equal(11, index.Count);
         foreach (var c in index)
         {
-            var file = (string)c!["file"]!;
-            Assert.StartsWith("Apps/CPP/Files/companies/", file);
-            var company = JsonNode.Parse(File.ReadAllText(Path.Combine(App, "Files", "companies", Path.GetFileName(file))))!.AsObject();
-            Assert.Null(CompanyDevice.Problem(company));
-            foreach (var (type, part) in CompanyDevice.Parts)
-                if (company[part] is JsonObject datum) Assert.Empty(PortDataSchema.Violations(type, datum.ToJsonString()) ?? []);
+            var data = c!["data"]!.AsArray();
+            foreach (var d in data) Assert.StartsWith("Apps/CPP/Files/companies/", (string)d!["file"]!);
+            var folder = ((string)data[0]!["file"]!).Split('/')[4];
+            Assert.Equal(data.Count, Directory.GetFiles(Path.Combine(App, "Files", "companies", folder)).Length);
+            Assert.Null(new CompanyDevice().Give(Data(folder), (string)c["name"]!));
+            foreach (var (type, json) in Data(folder)) Assert.Empty(PortDataSchema.Violations(type, json) ?? []);
         }
     }
 
@@ -83,7 +90,7 @@ public class MasCuiAppTests
     [Fact]
     public async Task AWhatIfMovesOnlyTheFiguresAsked()
     {
-        var company = JsonNode.Parse(File.ReadAllText(Path.Combine(App, "Files", "companies", "average.json")))!.AsObject();
+        var company = Company("average");
         var fnd = company["FinancialDescriptors"]!.AsObject();
         var debts = CompanyDevice.Figure(fnd, "SPPDTOT")!.Value; var revenues = CompanyDevice.Figure(fnd, "CEA1")!.Value;
         var changed = CompanyDevice.Changed(fnd, new Dictionary<string, double> { ["SPPDTOT"] = 0.5 });
@@ -92,7 +99,7 @@ public class MasCuiAppTests
         Assert.Empty(PortDataSchema.Violations("CUI-FND-V2.1", changed.ToJsonString()) ?? []);
 
         var device = new CompanyDevice();
-        Assert.Null(device.Give(company, "average", 24));
+        Assert.Null(device.Give(Data("average"), "average", 24));
         device.WhatIf(new Dictionary<string, double> { ["SPPDTOT"] = 1.0 });
         using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(2));
         var given = new List<(string Type, string Json)>();
@@ -136,8 +143,7 @@ public class MasCuiAppTests
                     for (var r = api.OutputRead(id, type, 1, 4000); r is { Ok: true, Json: { } j }; r = api.OutputRead(id, type, 1, 800)) latest[type] = j;
                 return latest;
             }
-            var company = JsonNode.Parse(File.ReadAllText(Path.Combine(App, "Files", "companies", "leveraged.json")))!.AsObject();
-            Assert.Null(device.Give(company, "leveraged", 12));
+            Assert.Null(device.Give(Data("leveraged"), "leveraged", 12));
             await Pass();
             var first = Latest();
             Assert.Equal(3, first.Count);

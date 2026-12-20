@@ -991,7 +991,7 @@ public partial class MainWindow : Window
         _company = new CompanyDevice();
         _company.Opened += () => Dispatcher.InvokeAsync(ShowCompanyWindowAsync);
         devices.RegisterDevice("Company", _company);
-        devices.RegisterDevice("Report", new CompanyReportDevice(latest => Dispatcher.InvokeAsync(() => ShowReport(CompanyReport.Of(latest)))));
+        devices.RegisterDevice("Report", new CompanyReportDevice(latest => Dispatcher.InvokeAsync(() => ShowReport(CompanyReport.Of(latest, _company.GivesSecondaryRisks)))));
 
         // THE TABLE OF DAMAGED SECTIONS (Speech Restoration System): the Damaged List, and the words for later.
         devices.RegisterAcquire("CAE-DLS-V2.5", async (_, _, abandon) =>
@@ -1407,12 +1407,11 @@ public partial class MainWindow : Window
     private async Task ShowCompanyWindowAsync()
     {
         if (_companyWindow is not null || _company is null) return;
-        var companies = new List<(string Name, string File)>();
+        var companies = new List<ReadyMadeCompany>();
         try
         {
             using var files = new AppDirectory(ServiceUrl, ServiceToken, MasClientIdentity.Id, Collection);
-            using var doc = System.Text.Json.JsonDocument.Parse(await files.FileTextAsync($"Apps/{_runningApp}/Files/companies/index.json"));
-            companies = doc.RootElement.GetProperty("companies").EnumerateArray().Select(c => (c.GetProperty("name").GetString() ?? "", c.GetProperty("file").GetString() ?? "")).ToList();
+            companies = ReadyMadeCompany.Index(await files.FileTextAsync($"Apps/{_runningApp}/Files/companies/index.json"));
         }
         catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or System.Text.Json.JsonException or KeyNotFoundException) { }
 
@@ -1465,37 +1464,59 @@ public partial class MainWindow : Window
         var list = new System.Windows.Controls.ComboBox { Width = 300, ItemsSource = companies.Select(c => c.Name).ToList(), Margin = new Thickness(0, 0, 8, 0) };
         var horizon = new System.Windows.Controls.ComboBox { Width = 70, ItemsSource = new[] { "12", "24", "36" }, SelectedIndex = 0 };
         double Months() => double.Parse((string)horizon.SelectedItem, System.Globalization.CultureInfo.InvariantCulture);
-        void Give(System.Text.Json.Nodes.JsonObject? json, string name)
+        void Given()                                        // the Module has a company: its report takes the place of the one before, which is shown beside it
         {
-            problem.Text = json is null ? "That is not a company file." : _company!.Give(json, name, Months()) ?? "";
-            if (problem.Text.Length > 0) return;
             if (_lastReport is not null) { ShowReportIn(_reportBefore!, _lastReport, _lastName); }
-            _lastReport = null; _lastName = name; _reportNow!.Children.Clear();
+            _lastReport = null; _lastName = _company!.Name; _reportNow!.Children.Clear();
             Rebuild();
         }
+        var ownButtons = new List<(CompanyInput Input, System.Windows.Controls.Button Button)>();
+        var ownState = new System.Windows.Controls.TextBlock { Foreground = System.Windows.Media.Brushes.Gray, TextWrapping = TextWrapping.Wrap };
         var choose = new System.Windows.Controls.Button { Content = "Choose", Width = 80 };
         choose.Click += async (_, _) =>
         {
             if (list.SelectedIndex < 0) return;
-            var (name, file) = companies[list.SelectedIndex];
-            try { using var files = new AppDirectory(ServiceUrl, ServiceToken, MasClientIdentity.Id, Collection); Give(System.Text.Json.Nodes.JsonNode.Parse(await files.FileTextAsync(file)) as System.Text.Json.Nodes.JsonObject, name); }
-            catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or System.Text.Json.JsonException) { problem.Text = $"I could not read {name}."; }
+            var chosen = companies[list.SelectedIndex];
+            try
+            {
+                using var files = new AppDirectory(ServiceUrl, ServiceToken, MasClientIdentity.Id, Collection);
+                problem.Text = _company!.Give(await chosen.ReadAsync(files.FileTextAsync), chosen.Name, Months()) ?? "";
+            }
+            catch (System.Net.Http.HttpRequestException) { problem.Text = $"I could not read {chosen.Name}."; }
+            if (problem.Text.Length == 0) { ShowOwn(); Given(); }
         };
-        var own = new System.Windows.Controls.Button { Content = "A file of your own...", Width = 150, Margin = new Thickness(8, 0, 0, 0) };
-        own.Click += (_, _) =>
+        // A COMPANY OF THE PERSON'S OWN: one file for each Data Type of MPAI-CUI V2.1, checked against its schema; the Module is given the company when it has the two it needs.
+        var own = new System.Windows.Controls.WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
+        void ShowOwn()
         {
-            var dialog = new OpenFileDialog { Filter = "Company file (*.json)|*.json" };
-            if (dialog.ShowDialog(this) != true) return;
-            try { Give(System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(dialog.FileName)) as System.Text.Json.Nodes.JsonObject, Path.GetFileNameWithoutExtension(dialog.FileName)); }
-            catch (Exception ex) when (ex is IOException or System.Text.Json.JsonException) { problem.Text = "That is not a company file (see the README of the App)."; }
-        };
+            foreach (var (input, button) in ownButtons) button.Content = input.Name + (_company!.OwnGives(input.DataType) ? ": given" : input.Required ? "..." : " (if any)...");
+            ownState.Text = ownButtons.Any(b => _company!.OwnGives(b.Input.DataType)) && _company!.OwnMissing.Count > 0 ? $"Still needed: {string.Join(" and ", _company.OwnMissing)}." : "";
+        }
+        foreach (var input in CompanyDevice.Parts)
+        {
+            var button = new System.Windows.Controls.Button { Padding = new Thickness(8, 2, 8, 2), Margin = new Thickness(0, 0, 8, 4) };
+            button.Click += (_, _) =>
+            {
+                var dialog = new OpenFileDialog { Title = input.Name, Filter = $"{input.Name} (*.json)|*.json" };
+                if (dialog.ShowDialog(this) != true) return;
+                try { problem.Text = _company!.GiveOwn(input.DataType, File.ReadAllText(dialog.FileName), Months()) ?? ""; }
+                catch (IOException) { problem.Text = $"I could not read {dialog.FileName}."; }
+                ShowOwn();
+                if (problem.Text.Length == 0 && _company!.OwnMissing.Count == 0) Given();
+            };
+            ownButtons.Add((input, button)); own.Children.Add(button);
+        }
+        ShowOwn();
         horizon.SelectionChanged += (_, _) => _company?.GiveHorizon(Months());
         var row1 = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
-        row1.Children.Add(list); row1.Children.Add(choose); row1.Children.Add(own);
+        row1.Children.Add(list); row1.Children.Add(choose);
         row1.Children.Add(new System.Windows.Controls.TextBlock { Text = "  within ", VerticalAlignment = VerticalAlignment.Center }); row1.Children.Add(horizon);
         row1.Children.Add(new System.Windows.Controls.TextBlock { Text = " months", VerticalAlignment = VerticalAlignment.Center });
         left.Children.Add(new System.Windows.Controls.TextBlock { Text = "A company", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
         left.Children.Add(row1);
+        left.Children.Add(new System.Windows.Controls.TextBlock { Text = "Or a company of your own: one JSON file for each MPAI-CUI V2.1 Data Type", Margin = new Thickness(0, 10, 0, 0) });
+        left.Children.Add(own);
+        left.Children.Add(ownState);
         left.Children.Add(problem);
 
         var run = new System.Windows.Controls.Button { Content = "Run again with these values", FontWeight = FontWeights.Bold, Padding = new Thickness(12, 4, 12, 4) };
@@ -1526,7 +1547,7 @@ public partial class MainWindow : Window
         System.Windows.Controls.TextBlock Para(string t) => new() { Text = t, TextWrapping = TextWrapping.Wrap, FontSize = 16, Margin = new Thickness(0, 0, 0, 16) };
         var about = new System.Windows.Controls.StackPanel { Margin = new Thickness(14) };
         about.Children.Add(Head("About Company Performance Prediction"));
-        about.Children.Add(Para("Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its climate, cyber and secondary risks), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most."));
+        about.Children.Add(Para("Company Performance Prediction (MPAI-CUI V2.1) estimates, for a company described by its Financial Descriptors and Governance Descriptors (and, where given, its Climate Risk Descriptors, Cyber Risk Descriptors and Secondary Risk Statements), how likely it is to default, or to stop operating, within 12, 24 or 36 months, and which of its elements weigh most."));
         about.Children.Add(Head("The data the model was trained on"));
         about.Children.Add(Para("The financial model was trained on the Polish Companies Bankruptcy dataset (UCI Machine Learning Repository, the 5year file; Tomczak, 2016; licence CC BY 4.0): 5,910 companies, 410 of which went bankrupt, described by ten financial ratios. It is a regularised logistic regression. On 1,773 companies held out from the training its AUC was 0.76 (0.74 for the reference model). It is calibrated to that sample, where bankruptcies are over-represented, and not to any population of companies."));
         about.Children.Add(Head("Warning"));

@@ -6,40 +6,50 @@ using Mpai.Cui;
 
 namespace Mpai.Cui.Tests;
 
-// THE APP OF COMPANY PERFORMANCE PREDICTION (Apps/CUI/CPP): a User Agent that is a console program (CuiUa) and a Controller that is a program of its own (CuiController). The User Agent reads the file of a
-// company, gives each datum to the Module through a device the workflow binds to a Port (by Data Type and Port Number), and prints what the Module gives; it holds no Controller, no Module and no AIM.
+// THE APP OF COMPANY PERFORMANCE PREDICTION (Apps/CUI/CPP): a User Agent that is a console program (CuiUa) and a Controller that is a program of its own (CuiController). The User Agent reads the files of a
+// company, one for each Data Type, gives each datum to the Module through a device the workflow binds to a Port (by Data Type and Port Number), and prints what the Module gives; it holds no Controller, no Module and no AIM.
 [Collection("cui")]
 public class CompanyAppTests
 {
     private static string Samples => Path.Combine(Repo.Root, "Apps", "CUI", "CPP", "Samples");
     private static string Bin(string project, string dll) => Path.Combine(Repo.Root, "Apps", "CUI", "CPP", project, "bin", "Debug", "net10.0", dll);
 
-    // The data of a company, as a file: the Prediction Horizon and each Data Type the Module takes at a Port.
+    // The data of a company: each Data Type the Module takes at a Port, a file of its own.
     private static JsonObject Company(bool healthy) => new()
     {
-        ["PredictionHorizon"] = 12,
         ["FinancialDescriptors"] = Companies.Financial(healthy),
         ["GovernanceDescriptors"] = Companies.Governance(healthy),
         ["ClimateRiskDescriptors"] = Companies.Climate(),
-        ["CyberRiskDescriptors"] = Companies.Cyber(),
+        ["CyberRiskDescriptors"] = Companies.CyberConforming(),
         ["SecondaryRiskStatements"] = Companies.SecondaryRisks()
     };
 
     // The sample companies of the App are what the tests use: a file that differs is rewritten with MPAI_UPDATE_EXPECTED=1.
     [Theory]
-    [InlineData("healthy.json", true)]
-    [InlineData("distressed.json", false)]
-    public void TheSampleCompaniesAreTheOnesTheTestsUse(string file, bool healthy)
+    [InlineData("healthy", true)]
+    [InlineData("distressed", false)]
+    public void TheSampleCompaniesAreTheOnesTheTestsUse(string folder, bool healthy)
     {
-        var path = Path.Combine(Samples, file);
-        var text = Company(healthy).ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n";
-        if (!File.Exists(path) || Environment.GetEnvironmentVariable("MPAI_UPDATE_EXPECTED") == "1") { Directory.CreateDirectory(Samples); File.WriteAllText(path, text); }
-        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(text), JsonNode.Parse(File.ReadAllText(path))), $"{file} is not the company the tests use");
+        foreach (var (part, datum) in Company(healthy))
+        {
+            var path = Path.Combine(Samples, folder, part + ".json");
+            var text = datum!.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n";
+            if (!File.Exists(path) || Environment.GetEnvironmentVariable("MPAI_UPDATE_EXPECTED") == "1") { Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllText(path, text); }
+            Assert.True(JsonNode.DeepEquals(JsonNode.Parse(text), JsonNode.Parse(File.ReadAllText(path))), $"{folder}/{part}.json is not the datum the tests use");
+        }
+        Assert.Equal(Company(healthy).Count, Directory.GetFiles(Path.Combine(Samples, folder)).Length);
     }
 
-    private static (int Exit, string Output, string Error) RunUa(string url, string company, string? jsonOut = null)
+    private static readonly (string Option, string Part)[] Options =
+        [("--financial", "FinancialDescriptors"), ("--governance", "GovernanceDescriptors"), ("--climate", "ClimateRiskDescriptors"), ("--cyber", "CyberRiskDescriptors"), ("--secondary", "SecondaryRiskStatements")];
+
+    // The options for the files a folder has.
+    private static string FilesOf(string folder) =>
+        string.Join(" ", Options.Select(o => (o.Option, File: Path.Combine(folder, o.Part + ".json"))).Where(o => File.Exists(o.File)).Select(o => $"{o.Option} \"{o.File}\""));
+
+    private static (int Exit, string Output, string Error) RunUa(string url, string data, string? jsonOut = null)
     {
-        var info = new ProcessStartInfo("dotnet", $"\"{Bin("Ua", "CuiUa.dll")}\" --company \"{company}\" --controller {url}" + (jsonOut is null ? "" : $" --json \"{jsonOut}\"") + " --wait 60")
+        var info = new ProcessStartInfo("dotnet", $"\"{Bin("Ua", "CuiUa.dll")}\" {data} --controller {url}" + (jsonOut is null ? "" : $" --json \"{jsonOut}\"") + " --wait 60")
         { WorkingDirectory = Repo.Root, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
         using var ua = Process.Start(info)!;
         var output = ua.StandardOutput.ReadToEndAsync();
@@ -69,7 +79,7 @@ public class CompanyAppTests
             Directory.CreateDirectory(work);
             try
             {
-                var distressed = RunUa(url, Path.Combine(Samples, "distressed.json"), Path.Combine(work, "distressed-out.json"));
+                var distressed = RunUa(url, FilesOf(Path.Combine(Samples, "distressed")), Path.Combine(work, "distressed-out.json"));
                 Assert.True(distressed.Exit == 0, $"exit {distressed.Exit}: {distressed.Error}\n{distressed.Output}");
                 Assert.Contains("Primary Default probability", distressed.Output);
                 Assert.Contains("Primary Discontinuity probability", distressed.Output);
@@ -84,7 +94,7 @@ public class CompanyAppTests
                 }).Single().Item2["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
                 Assert.Equal(expected, p1, 4);
 
-                var healthy = RunUa(url, Path.Combine(Samples, "healthy.json"), Path.Combine(work, "healthy-out.json"));
+                var healthy = RunUa(url, FilesOf(Path.Combine(Samples, "healthy")), Path.Combine(work, "healthy-out.json"));
                 Assert.True(healthy.Exit == 0, $"exit {healthy.Exit}: {healthy.Error}\n{healthy.Output}");
                 var p2 = (double)JsonNode.Parse(File.ReadAllText(Path.Combine(work, "healthy-out.json")))!["CUI-PDD-V2.1"]!["PrimaryDefaultDescriptors"]![0]!["PrimaryDefaultProbability"]!;
                 Assert.True(p2 < p1, $"the healthy company {p2:F3} is less likely to default than the distressed one {p1:F3}");
@@ -94,20 +104,17 @@ public class CompanyAppTests
         finally { try { controller.Kill(entireProcessTree: true); } catch { } }
     }
 
+    // What the Module needs and a datum that is not of its Data Type are found before the Module is asked (no Controller is there).
     [Fact]
-    public void ACompanyThatGivesNoFinancialDescriptorsIsRefusedBeforeTheModuleIsAsked()
+    public void ACompanyThatLacksADataTypeOrHasAWrongOneIsRefusedBeforeTheModuleIsAsked()
     {
         Assert.True(File.Exists(Bin("Ua", "CuiUa.dll")), "the App is not built (Apps/CUI/CPP)");
-        var work = Path.Combine(Path.GetTempPath(), "cui-app-" + Guid.NewGuid().ToString("N")[..8]);
-        Directory.CreateDirectory(work);
-        try
-        {
-            var file = Path.Combine(work, "incomplete.json");
-            File.WriteAllText(file, """{ "PredictionHorizon": 12 }""");
-            var (exit, _, error) = RunUa("http://127.0.0.1:1", file);
-            Assert.Equal(2, exit);
-            Assert.Contains("FinancialDescriptors", error);
-        }
-        finally { Directory.Delete(work, true); }
+        string Of(string part) => Path.Combine(Samples, "healthy", part + ".json");
+        var (exit, _, error) = RunUa("http://127.0.0.1:1", $"--governance \"{Of("GovernanceDescriptors")}\"");
+        Assert.Equal(2, exit);
+        Assert.Contains("no Financial Descriptors", error);
+        (exit, _, error) = RunUa("http://127.0.0.1:1", $"--financial \"{Of("GovernanceDescriptors")}\" --governance \"{Of("GovernanceDescriptors")}\"");
+        Assert.Equal(2, exit);
+        Assert.Contains("This is not Financial Descriptors", error);
     }
 }

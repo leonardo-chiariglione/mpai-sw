@@ -572,7 +572,7 @@ public partial class RcaShell : ComponentBase
         company = new CompanyDevice();
         company.Opened += () => { choosingCompany = true; _ = LoadCompaniesAsync(); Refresh(); };
         devices.RegisterDevice("Company", company);
-        devices.RegisterDevice("Report", new CompanyReportDevice(latest => { report = CompanyReport.Of(latest); Refresh(); }));
+        devices.RegisterDevice("Report", new CompanyReportDevice(latest => { report = CompanyReport.Of(latest, company.GivesSecondaryRisks); Refresh(); }));
 
         // TEXT: typed by the person, or the name of an App chosen from the list.
         devices.RegisterAcquire("OSD-BTO-V1.5", async (viaVad, wanted, abandon) =>
@@ -919,7 +919,7 @@ public partial class RcaShell : ComponentBase
     private string? runningApp;
     private CompanyDevice? company;
     private bool choosingCompany;
-    private List<(string Name, string File)> companies = new();
+    private List<ReadyMadeCompany> companies = new();
     private string? companyProblem;
     private double horizon = 12;
     private CompanyReport? report, previousReport;
@@ -929,37 +929,37 @@ public partial class RcaShell : ComponentBase
     {
         try
         {
-            using var doc = System.Text.Json.JsonDocument.Parse(await Http.GetStringAsync(Directory().FileUrl($"Apps/{runningApp}/Files/companies/index.json")));
-            companies = doc.RootElement.GetProperty("companies").EnumerateArray().Select(c => (c.GetProperty("name").GetString() ?? "", c.GetProperty("file").GetString() ?? "")).ToList();
+            companies = ReadyMadeCompany.Index(await Http.GetStringAsync(Directory().FileUrl($"Apps/{runningApp}/Files/companies/index.json")));
         }
         catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException or KeyNotFoundException) { companies = new(); }
         Refresh();
     }
 
-    private async Task PickCompany(string name, string file)
+    private async Task PickCompany(ReadyMadeCompany chosen)
     {
-        try { GiveCompany(System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync(Directory().FileUrl(file))) as System.Text.Json.Nodes.JsonObject, name); }
-        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException) { companyProblem = $"I could not read {name}."; }
+        try { var data = await chosen.ReadAsync(f => Http.GetStringAsync(Directory().FileUrl(f))); companyProblem = company?.Give(data, chosen.Name, horizon); }
+        catch (HttpRequestException) { companyProblem = $"I could not read {chosen.Name}."; }
+        if (companyProblem is null) CompanyGiven();
     }
 
-    private async Task CompanyFileChosen(InputFileChangeEventArgs e)
+    // One datum of the person's own company: a file of the Data Type of the row it was chosen in, checked against its schema.
+    private async Task OwnDatumChosen(CompanyInput input, InputFileChangeEventArgs e)
     {
+        if (company is null) return;
         try
         {
             using var stream = e.File.OpenReadStream(5_000_000);
             using var reader = new System.IO.StreamReader(stream);
-            GiveCompany(System.Text.Json.Nodes.JsonNode.Parse(await reader.ReadToEndAsync()) as System.Text.Json.Nodes.JsonObject, System.IO.Path.GetFileNameWithoutExtension(e.File.Name));
+            companyProblem = company.GiveOwn(input.DataType, await reader.ReadToEndAsync(), horizon);
         }
-        catch (Exception ex) when (ex is System.IO.IOException or System.Text.Json.JsonException) { companyProblem = "That is not a company file (see the README of the App)."; }
+        catch (System.IO.IOException) { companyProblem = $"I could not read {e.File.Name}."; }
+        if (companyProblem is null && company.OwnMissing.Count == 0) CompanyGiven();
     }
 
-    private void GiveCompany(System.Text.Json.Nodes.JsonObject? json, string name)
+    private void CompanyGiven()
     {
-        if (json is null || company is null) { companyProblem = "That is not a company file."; return; }
-        companyProblem = company.Give(json, name, horizon);
-        if (companyProblem is not null) return;
         if (report is not null) { previousReport = report; previousName = reportName; }        // the company before, beside the new one
-        report = null; reportName = name;
+        report = null; reportName = company?.Name;
         Refresh();
     }
 

@@ -16,4 +16,79 @@
     <ProjectReference Include="..\Wdl\Mpai.Wdl.csproj" />
   </ItemGroup>
 
+  <!-- THE SCHEMAS OF THE INPUTS OF COMPANY PERFORMANCE PREDICTION (MPAI-CUI V2.1) and those they refer to, built into the User Agent from Services/schemas at build time: what a person gives
+       is checked against the published schema also in a browser, which has no folder of schemas (CompanySchemas.cs; CompanyInputTests checks that the list is complete). -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\Services\schemas\AIF\V3.0\data\AIMInstance.json" LogicalName="company-schemas/AIF/V3.0/data/AIMInstance.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\AIF\V3.0\data\Trace.json" LogicalName="company-schemas/AIF/V3.0/data/Trace.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\AIP\V1.0\data\MLModelManifest.json" LogicalName="company-schemas/AIP/V1.0/data/MLModelManifest.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\CAE1\V2.5\data\MicrophoneArrayGeometry.json" LogicalName="company-schemas/CAE1/V2.5/data/MicrophoneArrayGeometry.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\CAE3\V1.0\data\AcousticProfile.json" LogicalName="company-schemas/CAE3/V1.0/data/AcousticProfile.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\CUI1\V2.1\data\ClimateRiskDescriptors.json" LogicalName="company-schemas/CUI1/V2.1/data/ClimateRiskDescriptors.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\CUI1\V2.1\data\CyberRiskDescriptors.json" LogicalName="company-schemas/CUI1/V2.1/data/CyberRiskDescriptors.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\CUI1\V2.1\data\FinancialDescriptors.json" LogicalName="company-schemas/CUI1/V2.1/data/FinancialDescriptors.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\CUI1\V2.1\data\GovernanceDescriptors.json" LogicalName="company-schemas/CUI1/V2.1/data/GovernanceDescriptors.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\CUI1\V2.1\data\SecondaryRiskStatements.json" LogicalName="company-schemas/CUI1/V2.1/data/SecondaryRiskStatements.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V2.2\data\CurrencyObject.json" LogicalName="company-schemas/MMM4/V2.2/data/CurrencyObject.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V2.2\data\ProcessAction.json" LogicalName="company-schemas/MMM4/V2.2/data/ProcessAction.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V2.2\data\Rights.json" LogicalName="company-schemas/MMM4/V2.2/data/Rights.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V2.2\data\Value.json" LogicalName="company-schemas/MMM4/V2.2/data/Value.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\3DModelEventDescriptors.json" LogicalName="company-schemas/OSD/V1.5/data/3DModelEventDescriptors.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\3DModelObject.json" LogicalName="company-schemas/OSD/V1.5/data/3DModelObject.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\3DModelSceneDescriptors.json" LogicalName="company-schemas/OSD/V1.5/data/3DModelSceneDescriptors.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Annotation.json" LogicalName="company-schemas/OSD/V1.5/data/Annotation.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Basic3DModelObject.json" LogicalName="company-schemas/OSD/V1.5/data/Basic3DModelObject.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Basic3DModelSceneDescriptors.json" LogicalName="company-schemas/OSD/V1.5/data/Basic3DModelSceneDescriptors.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Depth.json" LogicalName="company-schemas/OSD/V1.5/data/Depth.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\DeviceSceneGeometry.json" LogicalName="company-schemas/OSD/V1.5/data/DeviceSceneGeometry.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\InstanceIdentifier.json" LogicalName="company-schemas/OSD/V1.5/data/InstanceIdentifier.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\InteractionPotential.json" LogicalName="company-schemas/OSD/V1.5/data/InteractionPotential.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Material.json" LogicalName="company-schemas/OSD/V1.5/data/Material.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\OcclusionFlag.json" LogicalName="company-schemas/OSD/V1.5/data/OcclusionFlag.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Orientation.json" LogicalName="company-schemas/OSD/V1.5/data/Orientation.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Plot.json" LogicalName="company-schemas/OSD/V1.5/data/Plot.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\PointOfView.json" LogicalName="company-schemas/OSD/V1.5/data/PointOfView.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Position.json" LogicalName="company-schemas/OSD/V1.5/data/Position.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\RightParallelepiped.json" LogicalName="company-schemas/OSD/V1.5/data/RightParallelepiped.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\SalienceScore.json" LogicalName="company-schemas/OSD/V1.5/data/SalienceScore.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\SimpleTime.json" LogicalName="company-schemas/OSD/V1.5/data/SimpleTime.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\SpaceTime.json" LogicalName="company-schemas/OSD/V1.5/data/SpaceTime.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\SpatialAttitude.json" LogicalName="company-schemas/OSD/V1.5/data/SpatialAttitude.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\Time.json" LogicalName="company-schemas/OSD/V1.5/data/Time.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\PAF\V1.6\data\TextureMap.json" LogicalName="company-schemas/PAF/V1.6/data/TextureMap.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\PTF\V1.0\data\DataExchangeMetadata.json" LogicalName="company-schemas/PTF/V1.0/data/DataExchangeMetadata.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\PTF\V1.0\data\ProcessInstance.json" LogicalName="company-schemas/PTF/V1.0/data/ProcessInstance.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\PTF\V1.0\data\Security.json" LogicalName="company-schemas/PTF/V1.0/data/Security.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\PTF\V1.0\data\SecurityAlgorithmTaxonomy.json" LogicalName="company-schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\PTF\V1.0\data\SecurityTechnologyTaxonomy.json" LogicalName="company-schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\PTF\V1.0\data\TrustOperation.json" LogicalName="company-schemas/PTF/V1.0/data/TrustOperation.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\PTF\V1.0\data\TrustOperationTaxonomy.json" LogicalName="company-schemas/PTF/V1.0/data/TrustOperationTaxonomy.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\data\3DModelQualifier.json" LogicalName="company-schemas/TFA/V1.5/data/3DModelQualifier.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\data\CurrencyQualifier.json" LogicalName="company-schemas/TFA/V1.5/data/CurrencyQualifier.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\data\MLModelQualifier.json" LogicalName="company-schemas/TFA/V1.5/data/MLModelQualifier.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\data\SpatialQualifier.json" LogicalName="company-schemas/TFA/V1.5/data/SpatialQualifier.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\data\TimeQualifier.json" LogicalName="company-schemas/TFA/V1.5/data/TimeQualifier.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\3DModelContentFormats.json" LogicalName="company-schemas/TFA/V1.5/formats/3DModelContentFormats.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\3DModelTransportFormats.json" LogicalName="company-schemas/TFA/V1.5/formats/3DModelTransportFormats.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\MLModelFileFormats.json" LogicalName="company-schemas/TFA/V1.5/formats/MLModelFileFormats.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\MLModelStreamFormats.json" LogicalName="company-schemas/TFA/V1.5/formats/MLModelStreamFormats.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\MicrophoneDirectivityFormats.json" LogicalName="company-schemas/TFA/V1.5/formats/MicrophoneDirectivityFormats.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\PCM.json" LogicalName="company-schemas/TFA/V1.5/formats/PCM.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\RealCurrencies.json" LogicalName="company-schemas/TFA/V1.5/formats/RealCurrencies.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\TimeFormats.json" LogicalName="company-schemas/TFA/V1.5/formats/TimeFormats.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\formats\VirtualCurrencies.json" LogicalName="company-schemas/TFA/V1.5/formats/VirtualCurrencies.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\CertificationTypes.json" LogicalName="company-schemas/TFA/V1.5/types/CertificationTypes.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\CoordinateTypes.json" LogicalName="company-schemas/TFA/V1.5/types/CoordinateTypes.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\MLModelAssetTypes.json" LogicalName="company-schemas/TFA/V1.5/types/MLModelAssetTypes.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\MLModelTypes.json" LogicalName="company-schemas/TFA/V1.5/types/MLModelTypes.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\MediaTypes.json" LogicalName="company-schemas/TFA/V1.5/types/MediaTypes.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\MicrophoneArrayTypes.json" LogicalName="company-schemas/TFA/V1.5/types/MicrophoneArrayTypes.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\NNModelExchange.json" LogicalName="company-schemas/TFA/V1.5/types/NNModelExchange.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\NNModelExtensions.json" LogicalName="company-schemas/TFA/V1.5/types/NNModelExtensions.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\NNModelFrameworks.json" LogicalName="company-schemas/TFA/V1.5/types/NNModelFrameworks.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\NNModelTypes.json" LogicalName="company-schemas/TFA/V1.5/types/NNModelTypes.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\ObjectTypes.json" LogicalName="company-schemas/TFA/V1.5/types/ObjectTypes.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\TFA\V1.5\types\RegulationTypes.json" LogicalName="company-schemas/TFA/V1.5/types/RegulationTypes.json" />
+  </ItemGroup>
+
 </Project>

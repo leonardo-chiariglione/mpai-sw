@@ -21,12 +21,12 @@
 #      PrimaryDiscontinuity (CUI-PSD)    the probability that operations are interrupted, by risk
 #      SecondaryProbability (number)     the Secondary Discontinuity Probability            (only with SecondaryRisks)
 #
-#  THE COMPANY. A device "Company" gives the Module what the person chooses, as they choose it: a company -
-#  ready-made (the App's files: companies/index.json names them in plain words) or a file of their own in the
-#  format of the App's README - part by part (a part the company does not have is not given), the Prediction
-#  Horizon, and, after a result, the WHAT-IF: five figures of the same company moved (revenues, operating
-#  result, total debts, equity, financial expenses) - the device changes the Financial Descriptors it holds
-#  and gives them again; the Module computes again on the new input. No AIM is touched.
+#  THE COMPANY. A device "Company" gives the Module what the person chooses, as they choose it: a company - ready-made, or of
+#  their own - each of its Data Types at its own Port, as its MPAI-CUI V2.1 schema specifies (a Data Type the company does not
+#  have is not given; the climate or cyber risks of a company given before are replaced by Descriptors without a risk), the
+#  Prediction Horizon, chosen apart from the data, and, after a result, the WHAT-IF: elements of the Financial and Governance
+#  Descriptors of the same company moved - the device changes the Descriptors it holds and gives them again; the Module
+#  computes again on the new input. No AIM is touched.
 #  THE RESULTS are delivered to a device "Report" as the Module gives them: its AIMs compute again whenever
 #  an input changes, so the Report keeps the latest of each and shows them as they come.
 # =============================================================================
@@ -49,7 +49,7 @@ on Start:
     deliver PrimaryDiscontinuity  (CUI-PSD-V2.1)  to device "Report"
     deliver SecondaryProbability  (number)        to device "Report"
 
-    prompt "Company Performance Prediction tells how likely a company is to default, or to stop operating, within a horizon of 12, 24 or 36 months, and why: which of its figures weigh most. The model is a demonstration, trained on Polish companies: it is not for real decisions. Choose a company, ready-made or a file of your own, and the horizon; then move a figure and see what changes."
+    prompt "Company Performance Prediction tells how likely a company is to default, or to stop operating, within a horizon of 12, 24 or 36 months, and why: which of its figures weigh most. The model is a demonstration, trained on Polish companies: it is not for real decisions. Choose a company, ready-made or of your own, and the horizon; then move a figure and see what changes."
 
     loop until Stop:
         wait 1s

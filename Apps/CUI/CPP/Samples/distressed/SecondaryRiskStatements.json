@@ -1,0 +1,28 @@
+{
+  "Header": "CUI-SRS-V2.1",
+  "MInstanceID": "M1",
+  "SecondaryRiskStatementsData": {
+    "Level-1Risk1": {
+      "Level-2RiskID#1": {
+        "Impact": "High",
+        "Probability": "Medium",
+        "Severity": "High",
+        "Retention": 20
+      },
+      "Level-2RiskID#2": {
+        "Impact": "Medium",
+        "Probability": "Low",
+        "Severity": "Medium",
+        "Retention": 50
+      }
+    },
+    "Level-1Risk2": {
+      "Level-2RiskID#1": {
+        "Impact": "High",
+        "Probability": "Low",
+        "Severity": "High",
+        "Retention": 0
+      }
+    }
+  }
+}

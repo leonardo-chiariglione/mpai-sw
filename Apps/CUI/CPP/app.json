@@ -1,11 +1,11 @@
 {
     "Name": "Company Performance Prediction",
-    "Description": "Company Performance Prediction estimates how **likely** a company is to **default**, or to stop operating, within 12, 24 or 36 months, and shows which of its figures **weigh** most. You choose a ready-made company or give a file of your own, then move its figures to see what changes. The model is a **demonstration** trained on Polish companies: it is not for real decisions.",
-    "WhatItDoes": "Company Performance Prediction estimates how **likely** a company is to **default**, or to stop operating, within 12, 24 or 36 months, and shows which of its figures **weigh** most. You choose a ready-made company or give a file of your own, then move its figures to see what changes. The model is a **demonstration** trained on Polish companies: it is not for real decisions.",
+    "Description": "Company Performance Prediction estimates how **likely** a company is to **default**, or to stop operating, within 12, 24 or 36 months, and shows which of its figures **weigh** most. You choose a ready-made company or give the **Financial Descriptors** and **Governance Descriptors** of your own, then move its figures to see what changes. The model is a **demonstration** trained on Polish companies: it is not for real decisions.",
+    "WhatItDoes": "Company Performance Prediction estimates how **likely** a company is to **default**, or to stop operating, within 12, 24 or 36 months, and shows which of its figures **weigh** most. You choose a ready-made company or give the **Financial Descriptors** and **Governance Descriptors** of your own, then move its figures to see what changes. The model is a **demonstration** trained on Polish companies: it is not for real decisions.",
     "Manual": [
         "Press **Run** and wait until the App shows its Start button (starting may take a minute or two).",
         "Press **Start**: the avatar says what the App does.",
-        "**Choose** a company: press one of the ready-made ones, or give the data of a company of your own: its Financial Descriptors, its Governance Descriptors and, where available, its risk descriptors, as MPAI-CUI specifies them.",
+        "**Choose** a company: press one of the ready-made ones, or open **Or a company of your own** and give one JSON file for each MPAI-CUI V2.1 Data Type: its Financial Descriptors, its Governance Descriptors and, where available, its Climate Risk Descriptors, Cyber Risk Descriptors and Secondary Risk Statements.",
         "**Choose** the horizon: 12, 24 or 36 months.",
         "The report shows the **probability of default**, the probability of discontinuity and the figures that weigh most.",
         "**Choose** another company: its report appears beside the one before.",
@@ -33,9 +33,9 @@
         "en"
     ],
     "Asks": [
-        "a company (ready-made, or the Financial Descriptors, Governance Descriptors and risk descriptors of your own)",
+        "a company (ready-made, or the Financial Descriptors, Governance Descriptors and, where available, Climate Risk Descriptors, Cyber Risk Descriptors and Secondary Risk Statements of your own)",
         "the prediction horizon",
-        "what-if changes of five figures"
+        "what-if changes of the Financial and Governance Descriptors"
     ],
     "Keeps": "Nothing."
 }

@@ -131,7 +131,7 @@ try {
                 $code = RunWithFiles $exe @('--controller', $c, '--capture', "$out-room\room.wav", '--array', "$out-room\array.json", '--out', $out) $app
                 Check 'EAE finds the two speakers of the demo room' ($code -eq 0 -and (Test-Path "$out\scene.json") -and ((Get-Content "$out\scene.json" -Raw) -match '"AudioObjectCount":\s*2'))
             }
-            'CPP' { Check 'CPP gives the report' ((RunWithFiles 'dotnet' @((Join-Path $root 'Apps\CUI\CPP\Ua\bin\Debug\net10.0\CuiUa.dll'), '--company', (Join-Path $root 'Apps\CUI\CPP\Samples\distressed.json'), '--controller', $c, '--json', "$out.json") $app) -eq 0 -and (Test-Path "$out.json")) }
+            'CPP' { Check 'CPP gives the report' ((RunWithFiles 'dotnet' @((Join-Path $root 'Apps\CUI\CPP\Ua\bin\Debug\net10.0\CuiUa.dll'), '--financial', (Join-Path $root 'Apps\CUI\CPP\Samples\distressed\FinancialDescriptors.json'), '--governance', (Join-Path $root 'Apps\CUI\CPP\Samples\distressed\GovernanceDescriptors.json'), '--controller', $c, '--json', "$out.json") $app) -eq 0 -and (Test-Path "$out.json")) }
             'ASM' {
                 $w = $null
                 for ($i = 0; $i -lt 120 -and -not $w; $i++) { $w = Get-Content $asmLog | Select-Object -Skip $mark | Where-Object { $_ -match 'answer shown' } | Select-Object -First 1; if (-not $w) { Start-Sleep 1 } }
