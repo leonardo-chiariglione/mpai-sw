@@ -84,7 +84,7 @@ public class MqaAppTests
             .RegisterAcquire("OSD-BSO-V1.5", (_, _, abandon) => AppWorkflow.NothingUntil(abandon, stop.Token))
             .RegisterAcquire("OSD-BTO-V1.5", (_, wanted, _) =>
             {
-                if ((wanted ?? "").Contains("YesNo")) { var n = Interlocked.Increment(ref yes); lock (log) log.Add("yes/no " + n); return Task.FromResult<string?>(MpaiJson.ToJson(BasicTextObject.FromText(n == 1 ? "yes" : "no"))); }
+                if ((wanted ?? "").Contains("\"Command\"")) { var n = Interlocked.Increment(ref yes); lock (log) log.Add("yes/no " + n); return Task.FromResult<string?>(MpaiJson.ToJson(BasicTextObject.FromText(n == 1 ? "yes" : "no"))); }
                 lock (log) log.Add("question");
                 return Task.FromResult<string?>(MpaiJson.ToJson(BasicTextObject.FromText("What is it?")));
             })

@@ -80,11 +80,13 @@ public sealed class WorkflowReader
         var m = Header.Match(lines[0].Text.Trim());
         if (!m.Success)
             throw new WorkflowSyntaxError(lines[0].Line,
-                "a workflow begins 'workflow <name> over <Module>[, <Module>...]'.");
+                "a workflow begins 'workflow <name> over <Module>'.");
 
         var name    = m.Groups["name"].Value;
         var modules = m.Groups["modules"].Value.Split(',')
                        .Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
+        if (modules.Count != 1)
+            throw new WorkflowSyntaxError(lines[0].Line, "a workflow is over one Module: the workflow drives that Module and no other. Write 'workflow <name> over <Module>'.");
 
         var onStart    = new List<Step>();
         var onStop     = new List<Step>();

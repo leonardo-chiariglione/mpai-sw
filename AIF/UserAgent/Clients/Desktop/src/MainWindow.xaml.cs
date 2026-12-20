@@ -917,8 +917,8 @@ public partial class MainWindow : Window
                 catch (System.Net.Http.HttpRequestException) { Instruct($"I could not fetch the example {example.Label}."); return null; }
             }
 
-            // SPEECH FROM A WAV FILE, where the workflow asks for one (its Speech Qualifier: FileFormat WAV): a small window offers the choice; speaking first closes it.
-            if ((wanted ?? "").Contains("\"WAV\"", StringComparison.Ordinal))
+            // SPEECH FROM A FILE, where the workflow asks for speech as raw 16-bit PCM (its Speech Qualifier: ContentFormats RawData) and gives no address: a small window offers the choice of a WAV file, given as that PCM; speaking first closes it.
+            if ((wanted ?? "").Contains("\"RawData\"", StringComparison.Ordinal))
             {
                 var stopFile = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
                 var file = await ChooseSpeechFileAsync(CancellationTokenSource.CreateLinkedTokenSource(stopFile, abandon).Token);
@@ -1020,10 +1020,10 @@ public partial class MainWindow : Window
                     : null;
             }
 
-            // A YES OR A NO, SPOKEN OR TYPED. Asked for a Text whose role is YesNo, the client listens and opens the text box, and gives
+            // A YES OR A NO, SPOKEN OR TYPED. Asked for a Text whose role is Command (a yes or a no), the client listens and opens the text box, and gives
             // whichever comes first. What is spoken is turned into words by the Module that gives this client its ears (the launcher's);
             // an App that has no recogniser of its own asks its question this way.
-            if ((wanted ?? "").Contains("YesNo", StringComparison.OrdinalIgnoreCase))
+            if ((wanted ?? "").Contains("\"Command\"", StringComparison.OrdinalIgnoreCase))
             {
                 var stop  = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
                 using var either = CancellationTokenSource.CreateLinkedTokenSource(stop, abandon);

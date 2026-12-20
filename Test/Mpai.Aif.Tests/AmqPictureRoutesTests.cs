@@ -25,7 +25,7 @@ public class AmqPictureRoutesTests
             .RegisterAcquire("OSD-BVO-V1.5", (_, _) => Task.FromResult<string?>(Mpai.Core.MpaiJson.ToJson(picture)))
             .RegisterAcquire("OSD-BSO-V1.5", (_, _, abandon) => AppWorkflow.NothingUntil(abandon, stop.Token))
             .RegisterAcquire("OSD-BTO-V1.5", (_, wanted, _) =>
-                Task.FromResult<string?>(Mpai.Core.MpaiJson.ToJson(Mpai.Core.BasicTextObject.FromText((wanted ?? "").Contains("YesNo") ? yesNo.Dequeue() : question))))
+                Task.FromResult<string?>(Mpai.Core.MpaiJson.ToJson(Mpai.Core.BasicTextObject.FromText((wanted ?? "").Contains("\"Command\"") ? yesNo.Dequeue() : question))))
             .RegisterPresent("stage", _ => Task.CompletedTask)
             .RegisterPresent("screen", _ => Task.CompletedTask)
             .RegisterPresent("avatar", _ => Task.CompletedTask);

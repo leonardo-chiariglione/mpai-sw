@@ -29,7 +29,7 @@ public class AmqWorkflowTests
             .RegisterAcquire("OSD-BSO-V1.5", (_, _, abandon) => AppWorkflow.NothingUntil(abandon, stop.Token))
             .RegisterAcquire("OSD-BTO-V1.5", (_, wanted, _) =>
             {
-                if ((wanted ?? "").Contains("YesNo"))
+                if ((wanted ?? "").Contains("\"Command\""))
                 {
                     var answer = yesNo.Dequeue();
                     lock (log) log.Add("typed " + answer);

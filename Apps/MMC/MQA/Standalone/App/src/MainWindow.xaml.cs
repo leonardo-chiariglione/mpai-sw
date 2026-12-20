@@ -132,10 +132,10 @@ public partial class MainWindow : Window
             return await _ears!.ListenAsync(stop, abandon) is { } speech ? MpaiJson.ToJson(speech) : null;
         });
 
-        // TEXT TYPED: the question, or the yes or no the workflow asks for (a Text whose role is YesNo).
+        // TEXT TYPED: the question, or the yes or no the workflow asks for (a Text whose role is Command (a yes or a no)).
         devices.RegisterAcquire(BTO, async (_, wanted, abandon) =>
         {
-            if ((wanted ?? "").Contains("YesNo", StringComparison.OrdinalIgnoreCase))
+            if ((wanted ?? "").Contains("\"Command\"", StringComparison.OrdinalIgnoreCase))
                 await TellAsync("Type yes or no, and press Enter.");
             var words = await _typed.AskAsync(stop, abandon);
             return words is null ? null : MpaiJson.ToJson(BasicTextObject.FromText(words));

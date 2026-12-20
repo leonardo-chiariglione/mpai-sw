@@ -32,7 +32,7 @@ on Start:
 
         # --- the damaged recording: one of the ready-made ones, or a WAV file of the same speaker ---
         prompt "Choose a damaged recording, or a WAV file of the same speaker."
-        acquire Damaged (OSD-BSO-V1.5) = { "BasicSpeechDataQualifier": { "Formats": { "TransportFormats": { "FileFormat": "WAV" } } } }
+        acquire Damaged (OSD-BSO-V1.5) = { "BasicSpeechDataQualifier": { "Formats": { "ContentFormats": { "RawData": { "PCM": { "SamplingFrequency": 16000, "Precision": 16 } } } } } }
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ016-0277", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ016-0277.wav" } ] }
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ031-0059", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ031-0059.wav" } ] }
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ043-0017", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ043-0017.wav" } ] }
@@ -67,7 +67,7 @@ on Start:
 
         # --- a new turn is the person's decision: yes goes round again (another network to compare), no ends the App (as SME; N-81, 2026-12-07) ---
         prompt "Do you want to go round once more and choose another network to compare?"
-        acquire Another (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "YesNo" } } }
+        acquire Another (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "Command" } } }
 
         branch on Another contains "yes" {
             wait 1s

@@ -43,7 +43,7 @@ public class MasSrsAppTests
         }
         Assert.Contains(acquired, s => s.Port!.DataType == "CAE-DLS-V2.5");
         Assert.Contains(acquired, s => s.Port!.DataType == "OSD-BTO-V1.5" && (s.Qualifier ?? "").Contains(DamagedSections.WordsMarker));
-        Assert.Contains(acquired, s => (s.Qualifier ?? "").Contains("\"WAV\""));
+        Assert.Contains(acquired, s => (s.Qualifier ?? "").Contains("\"RawData\""));
     }
 
     // The table gives a Damaged List valid against its schema, which the Speech Restoration Assembly reads back as the same sections, and a Text List of the words in

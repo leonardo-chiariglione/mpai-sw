@@ -69,7 +69,7 @@ internal static class Program
             var devices = new DeviceRegistry()
                 .RegisterAcquire("OSD-BSO-V1.5", async (viaVad, wanted, abandon) =>
                 {
-                    if (wanted?.Contains("\"WAV\"", StringComparison.Ordinal) == true && !wanted.Contains("DataURI", StringComparison.Ordinal)) return damagedObject;
+                    if (wanted?.Contains("\"RawData\"", StringComparison.Ordinal) == true && !wanted.Contains("DataURI", StringComparison.Ordinal)) return damagedObject;
                     if (SpeechWav.Example(wanted) is { } example && example.Label == answerVoiceTo) return voiceObject;
                     try { await Task.Delay(System.Threading.Timeout.Infinite, abandon); } catch (OperationCanceledException) { }
                     return null;

@@ -14,7 +14,7 @@ public sealed class SpeechFiles(params string[] speechObjects)
 
     public async Task<string?> AcquireAsync(bool viaVad, string? wanted, CancellationToken abandon)
     {
-        if (wanted?.Contains("\"WAV\"", StringComparison.Ordinal) == true)
+        if (wanted?.Contains("\"RawData\"", StringComparison.Ordinal) == true)
             lock (left) return left.Count > 0 ? left.Dequeue() : null;
         try { await Task.Delay(Timeout.Infinite, abandon); } catch (OperationCanceledException) { }
         return null;

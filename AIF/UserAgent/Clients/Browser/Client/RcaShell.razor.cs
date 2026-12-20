@@ -507,8 +507,8 @@ public partial class RcaShell : ComponentBase
                 catch (HttpRequestException) { Instruct($"I could not fetch the example {example.Label}."); return null; }
             }
 
-            // SPEECH FROM A WAV FILE, where the workflow asks for one (its Speech Qualifier: FileFormat WAV): the person chooses the file; speaking first abandons it.
-            if ((wanted ?? "").Contains("\"WAV\"", StringComparison.Ordinal))
+            // SPEECH FROM A FILE, where the workflow asks for speech as raw 16-bit PCM (its Speech Qualifier: ContentFormats RawData) and gives no address: the person chooses a WAV file, which is given as that PCM; speaking first abandons it.
+            if ((wanted ?? "").Contains("\"RawData\"", StringComparison.Ordinal))
             {
                 var tcs = new TaskCompletionSource<(string Name, byte[] Data)?>(TaskCreationOptions.RunContinuationsAsynchronously);
                 speechFile = tcs; choosingSpeechFile = true;
@@ -594,7 +594,7 @@ public partial class RcaShell : ComponentBase
 
             // A YES OR A NO, SPOKEN OR TYPED (as in the desktop client): the person is listened to and the text box opens; whichever comes first is
             // given. What is spoken is turned into words by the launcher's Module, which is this client's ears.
-            if ((wanted ?? "").Contains("YesNo", StringComparison.OrdinalIgnoreCase))
+            if ((wanted ?? "").Contains("\"Command\"", StringComparison.OrdinalIgnoreCase))
             {
                 var typedYesNo = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
                 typed = typedYesNo; typedText = ""; typing = true;

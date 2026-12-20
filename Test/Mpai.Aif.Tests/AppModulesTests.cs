@@ -112,7 +112,7 @@ public class AppModulesTests
 
         var devices = new Mpai.Ua.DeviceRegistry()
             .RegisterAcquire("OSD-BVO-V1.5", (_, _) => Task.FromResult<string?>(Picture("red.jpg").Json))
-            .RegisterAcquire("OSD-BTO-V1.5", (_, wanted) => Task.FromResult<string?>(Text(1, (wanted ?? "").Contains("YesNo") ? (yesNo++ == 0 ? "yes, please" : "no, thank you") : "What color is the picture?").Json))
+            .RegisterAcquire("OSD-BTO-V1.5", (_, wanted) => Task.FromResult<string?>(Text(1, (wanted ?? "").Contains("\"Command\"") ? (yesNo++ == 0 ? "yes, please" : "no, thank you") : "What color is the picture?").Json))
             .RegisterAcquire("OSD-BSO-V1.5", async (_, _, abandon) => { try { await Task.Delay(Timeout.Infinite, abandon); } catch (OperationCanceledException) { } return null; })
             .RegisterPresent("stage", data => { if (data.TryGetValue("OSD-BVO-V1.5", out var v)) staged = v; return Task.CompletedTask; })
             .RegisterPresent("screen", data =>
