@@ -30,7 +30,7 @@
 
   "Topology":             [{"Output": {"AIMCode": "", "DataType": "PAF-PAV-V1.6", "PortNumber": 2}, "Input": {"AIMCode": "PAF-PDX-V1.6", "DataType": "PAF-PAV-V1.6"}},
                            {"Output": {"AIMCode": "", "DataType": "PAF-PAV-V1.6", "PortNumber": 1}, "Input": {"AIMCode": "PAF-PMX-V1.6", "DataType": "PAF-PAV-V1.6"}},
-                           {"Output": {"AIMCode": "PAF-PDX-V1.6", "DataType": "OSD-BTO-V1.5"}, "Input": {"AIMCode": "MMC-TST-V2.5", "DataType": "OSD-BTO-V1.5"}},
+                           {"Output": {"AIMCode": "PAF-PDX-V1.6", "DataType": "OSD-BTO-V1.5"}, "Input": {"AIMCode": "MMC-TST-V2.5", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}},
                            {"Output": {"AIMCode": "PAF-PDX-V1.6", "DataType": "OSD-BSO-V1.5"}, "Input": {"AIMCode": "MMC-TST-V2.5", "DataType": "OSD-BSO-V1.5"}},
                            {"Output": {"AIMCode": "PAF-PDX-V1.6", "DataType": "OSD-SEL-V1.5"}, "Input": {"AIMCode": "MMC-TST-V2.5", "DataType": "OSD-SEL-V1.5", "PortNumber": 1}},
                            {"Output": {"AIMCode": "PAF-PDX-V1.6", "DataType": "string"}, "Input": {"AIMCode": "PAF-SPA-V1.6", "DataType": "string"}},
