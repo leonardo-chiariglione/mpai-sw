@@ -1,5 +1,5 @@
 {
-    "Name": "Avatar Videoconference App",
+    "Name": "Avatar Conference App",
     "Description": "Take part in an Avatar-Based Videoconference: one App that includes the Videoconference Client Transmitter (VCT) and the Videoconference Client Receiver (VCR). Sit at the table as an avatar, hear the others from their seats, read the minutes.",
     "WhatItDoes": "You join the videoconference an organiser has opened, as an avatar at a round table, with the name you registered with Thalia. You hear each participant from where they sit and see the minutes the Secretary writes. At the end you can download the minutes.",
     "Manual": [
@@ -27,7 +27,7 @@
         "join"
     ],
     "Categories": [
-        "Conference"
+        "Avatar"
     ],
     "Languages": [
         "en",
