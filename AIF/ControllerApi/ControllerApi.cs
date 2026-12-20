@@ -682,6 +682,35 @@ public sealed partial class ControllerApi : IControllerApi, IDisposable
                 : (AifError.NotStarted, null);
     }
 
+    // MPAI_AIFU_Payload_Get and _Release (M3215 3.6): a payload a boundary Output Port's Object refers to, fetched and released by the User Agent.
+    public (AifError Error, byte[]? Data) PayloadGet(int moduleId, string reference)
+    {
+        var moduleName = NameOf(moduleId);
+        lock (_tables) return _running.TryGetValue(moduleName, out var started) ? _ua.PayloadGet(started.Id, reference) : (AifError.NotStarted, null);
+    }
+
+    public AifError PayloadRelease(int moduleId, string reference)
+    {
+        var moduleName = NameOf(moduleId);
+        lock (_tables) return _running.TryGetValue(moduleName, out var started) ? _ua.PayloadRelease(started.Id, reference) : AifError.NotStarted;
+    }
+
+    // MPAI_AIFU_Resource_GetGlobal, _SetGlobal, _GetMODULE, _SetMODULE (Basic API 3.8): see ResourceTable.
+    public (AifError Error, double Value) ResourceGetGlobal(string key) => _ua.ResourceGetGlobal(key);
+    public (AifError Error, double Value) ResourceSetGlobal(string key, double min, double max, double requested) => _ua.ResourceSetGlobal(key, min, max, requested);
+
+    public (AifError Error, double Value) ResourceGetModule(int moduleId, string key)
+    {
+        var moduleName = NameOf(moduleId);
+        lock (_tables) return _running.TryGetValue(moduleName, out var started) ? _ua.ResourceGetModule(started.Id, key) : (AifError.NotStarted, 0);
+    }
+
+    public (AifError Error, double Value) ResourceSetModule(int moduleId, string key, double min, double max, double requested)
+    {
+        var moduleName = NameOf(moduleId);
+        lock (_tables) return _running.TryGetValue(moduleName, out var started) ? _ua.ResourceSetModule(started.Id, key, min, max, requested) : (AifError.NotStarted, 0);
+    }
+
     public int PayloadsHeld(int moduleId)
     {
         var moduleName = NameOf(moduleId);

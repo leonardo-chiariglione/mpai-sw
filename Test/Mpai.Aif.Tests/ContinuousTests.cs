@@ -323,6 +323,40 @@ public class ContinuousTests
         Expected.Match("continuous-payloads.json", result);
     }
 
+    // The Basic API functions that were absent: Payload_Get and _Release on the User Agent's face (the User Agent is the far end of a boundary Output Port only), the Resource functions, and
+    // the Message functions.
+    [Fact]
+    public void ThePayloadResourceAndMessageFunctions()
+    {
+        using var api = Api();
+        Assert.Equal(AifError.NotStarted, api.PayloadGet(9999, "aif:payload/x/1").Error);
+        Assert.Equal(AifError.NotStarted, api.PayloadRelease(9999, "aif:payload/x/1"));
+        api.StartFlow("1TST-PAY-V1.0-I01", out var module);
+        var (_, reference) = api.PayloadPut(module, Text, 1, System.Text.Encoding.UTF8.GetBytes("for the AIM"));
+        Assert.Equal(AifError.NotAuthorised, api.PayloadGet(module, reference!).Error);          // placed for the AIM at the far end: not the User Agent's to fetch
+        Assert.Equal(AifError.NotAuthorised, api.PayloadRelease(module, reference!));
+        Assert.Equal(AifError.NotAuthorised, api.PayloadGet(module, "aif:payload/none/1").Error);
+
+        // Resources: a key never declared is NOT_FOUND; a Set is granted within the minimum and maximum and what the Controller can give; below the minimum it fails and changes nothing.
+        Assert.Equal(AifError.NotFound, api.ResourceGetGlobal("memory").Error);
+        api.Controller.Resources.Declare("memory", 8);
+        Assert.Equal((AifError.OK, 8.0), api.ResourceGetGlobal("memory"));
+        Assert.Equal((AifError.OK, 6.0), api.ResourceSetGlobal("memory", 2, 6, 7));              // asked 7, at most 6
+        Assert.Equal((AifError.OK, 3.0), api.ResourceSetModule(module, "memory", 3, 6, 1));      // asked 1, at least 3
+        Assert.Equal((AifError.OK, 3.0), api.ResourceGetModule(module, "memory"));
+        Assert.Equal((AifError.Failed, 3.0), api.ResourceSetModule(module, "memory", 9, 12, 10)); // more than it can give: unchanged
+        Assert.Equal(AifError.NotStarted, api.ResourceGetModule(9999, "memory").Error);
+        api.StopFlow(module);
+
+        // Messages: Copy, GetBuffer and GetBufferLength (bits).
+        var message = new AIF.Channels.PortMessage { DataType = Text, Json = "{\"a\":1}" };
+        var copy = message.Copy();
+        Assert.NotSame(message, copy);
+        Assert.Equal(message.Json, copy.Json);
+        Assert.Equal(7 * 8, message.GetBufferLength());
+        Assert.Equal(System.Text.Encoding.UTF8.GetBytes(message.Json), message.GetBuffer());
+    }
+
     // PRIVATE STORAGE (M3215 3.7): each AIM its own, below its Module's scope.
     [Fact]
     public async Task PrivateStorage()

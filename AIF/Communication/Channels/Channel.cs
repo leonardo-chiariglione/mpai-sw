@@ -53,6 +53,17 @@ public sealed class PortMessage
     public string? From { get; init; }
     public DateTimeOffset? FromStamp { get; init; }
 
+    // MPAI_AIFM_Message_GetBuffer and _GetBufferLength (Basic API 4.9): the Message's data as bytes (UTF-8 of its JSON), and its size in bits.
+    public byte[] GetBuffer() => System.Text.Encoding.UTF8.GetBytes(Json);
+    public long GetBufferLength() => System.Text.Encoding.UTF8.GetByteCount(Json) * 8L;
+
+    // MPAI_AIFM_Message_Copy: a Message of its own, with the stamp and the sequence of this one. MPAI_AIFM_Message_Delete has nothing to do in a managed Message: it is released when nothing holds it.
+    public PortMessage Copy() => new()
+    {
+        DataType = DataType, PortNumber = PortNumber, Json = Json, Payloads = Payloads, RecordAsInput = RecordAsInput, From = From, FromStamp = FromStamp,
+        Stamp = Stamp, Written = Written, Sequence = Sequence
+    };
+
     // Set by the writer's end.
     public DateTimeOffset Stamp { get; internal set; }
     public long Written { get; internal set; }          // monotonic, Stopwatch ticks

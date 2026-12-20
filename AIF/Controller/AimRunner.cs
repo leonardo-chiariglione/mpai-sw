@@ -42,6 +42,18 @@ public interface IAimPorts
     int  Pending(string dataType, int portNumber = 1);
     long Dropped(string dataType, int portNumber = 1);
 
+    // MPAI_AIFM_Port_Reset: the Messages pending on an Input Port are discarded; how many were.
+    int Reset(string dataType, int portNumber = 1);
+
+    // MPAI_AIFM_Port_Probe: true when a Message is pending on an Input Port, waiting for one up to timeoutMs (0: do not wait; negative: without limit); the Message is not read.
+    ValueTask<bool> ProbeAsync(string dataType, int portNumber = 1, int timeoutMs = -1);
+
+    // MPAI_AIFM_Resource_GetGlobal, _SetGlobal, _GetMODULE, _SetMODULE (Basic API 4.2): where the Controller keeps no resources, NOT_FOUND.
+    (AifError Error, double Value) ResourceGetGlobal(string key) => (AifError.NotFound, 0);
+    (AifError Error, double Value) ResourceSetGlobal(string key, double min, double max, double requested) => (AifError.NotFound, 0);
+    (AifError Error, double Value) ResourceGetModule(string key) => (AifError.NotFound, 0);
+    (AifError Error, double Value) ResourceSetModule(string key, double min, double max, double requested) => (AifError.NotFound, 0);
+
     // The Controller's time, on the time base of the clock plugged in (M3215 3.5).
     DateTimeOffset Now { get; }
 

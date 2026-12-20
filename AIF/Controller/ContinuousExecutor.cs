@@ -500,6 +500,20 @@ public sealed partial class ContinuousExecutor
         return spec is null ? (AifError.NoSuchPort, null) : (AifError.OK, Payloads.Put(spec, data));
     }
 
+    // MPAI_AIFU_Payload_Get and _Release (M3215 3.6): the User Agent is the far end of a boundary Output Port's Channel, so a reference placed for one is its to fetch and release; NOT_AUTHORISED for a
+    // reference placed for another Channel, NOT_FOUND where it is not held (released, past its MaxAge, or not issued here).
+    public (AifError, byte[]?) GetBoundaryPayload(string reference) =>
+        !PayloadStore.IsAtFarEnd(reference, "", channels) ? (AifError.NotAuthorised, null)
+        : Payloads.TryGet(reference, out var data) ? (AifError.OK, data.ToArray()) : (AifError.NotFound, null);
+
+    public AifError ReleaseBoundaryPayload(string reference)
+    {
+        if (!PayloadStore.IsAtFarEnd(reference, "", channels)) return AifError.NotAuthorised;
+        if (!Payloads.TryGet(reference, out _)) return AifError.NotFound;
+        Payloads.Release(reference, "");
+        return AifError.OK;
+    }
+
     // What every Channel carried: written, and at each reader taken, dropped,
     // discarded, pending. An end on another machine is accounted for there.
     public IReadOnlyList<string> Accounts() =>
@@ -517,6 +531,9 @@ public sealed partial class ContinuousExecutor
             });
             return $"{spec.Writer} ({spec.Transport}) wrote {written}; " + string.Join("; ", ends);
         }).ToList();
+
+    // The resources of the Controller that runs this Module (Basic API 4.2); null where it keeps none.
+    public ResourceTable? Resources { get; set; }
 
     // ---- one AIM -------------------------------------------------------------
 
@@ -847,6 +864,39 @@ public sealed partial class ContinuousExecutor
         public int Pending(string dataType, int portNumber = 1) => Readers(dataType, portNumber).Sum(r => r.Pending);
 
         public long Dropped(string dataType, int portNumber = 1) => Readers(dataType, portNumber).Sum(r => r.Dropped + r.Discarded);
+
+        public int Reset(string dataType, int portNumber = 1)
+        {
+            var discarded = 0;
+            foreach (var end in Readers(dataType, portNumber))
+                while (end.TryRead(out var message) && message is not null) discarded++;
+            return discarded;
+        }
+
+        public async ValueTask<bool> ProbeAsync(string dataType, int portNumber = 1, int timeoutMs = -1)
+        {
+            var ends = Readers(dataType, portNumber);
+            if (ends.Count == 0) return false;
+            if (ends.Any(e => e.Pending > 0)) return true;
+            using var limit = CancellationTokenSource.CreateLinkedTokenSource(executor.host.Stopping);
+            if (timeoutMs == 0) return false;
+            if (timeoutMs > 0) limit.CancelAfter(timeoutMs);
+            try
+            {
+                while (true)
+                {
+                    await Task.WhenAny(ends.Select(e => e.WaitAsync(limit.Token)).Append(Task.Delay(Timeout.Infinite, limit.Token)));
+                    limit.Token.ThrowIfCancellationRequested();
+                    if (ends.Any(e => e.Pending > 0)) return true;
+                }
+            }
+            catch (OperationCanceledException) when (!executor.host.IsStopped) { return false; }
+        }
+
+        public (AifError Error, double Value) ResourceGetGlobal(string key) => executor.Resources?.GetGlobal(key) ?? (AifError.NotFound, 0);
+        public (AifError Error, double Value) ResourceSetGlobal(string key, double min, double max, double requested) => executor.Resources?.SetGlobal(key, min, max, requested) ?? (AifError.NotFound, 0);
+        public (AifError Error, double Value) ResourceGetModule(string key) => executor.Resources?.GetModule(executor.module, key) ?? (AifError.NotFound, 0);
+        public (AifError Error, double Value) ResourceSetModule(string key, double min, double max, double requested) => executor.Resources?.SetModule(executor.module, key, min, max, requested) ?? (AifError.NotFound, 0);
 
         public DateTimeOffset Now => executor.clock.Now;
 

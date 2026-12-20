@@ -799,6 +799,8 @@ public sealed class UserAgent
                 ? new ContinuousExecutor(graph, host, Transports, hostModule, DefaultTransport, Clock, aim => !placement.ContainsKey(aim))
                 : new ContinuousExecutor(graph, host, Transports, $"{name}#{moduleId}", DefaultTransport, Clock);
 
+            channels.Resources = Resources;
+
             // THE CHANNELS PLANNED, AGAINST THE POLICIES (M3223 3.3): every end an AIM is
             // given is one its policy allows. The Controller binds nothing else.
             if (Trust is { } bound) CheckChannels(bound, channels, hostModule, name);
@@ -925,6 +927,7 @@ public sealed class UserAgent
         OnHosts(module, "Release");
         hostModules.TryRemove(module.HostModule, out _);
         RemoteTransport.ForgetGrantKey(module.HostModule);
+        Resources.Forget(module.HostModule);
         module.Host.Dispose();
         AIF.SharedStorage.RuledStore.Ended(module.HostModule);
         AIF.SharedStorage.RuledStore.SweepAll();   // what was kept as long as the Module ran goes with it (Storage 3)
@@ -1203,6 +1206,33 @@ public sealed class UserAgent
         if (module.Continuous is null) return (AifError.Failed, null);   // an exchange carries its payloads inline
         return module.Continuous.PutBoundaryPayload(dataType, portNumber, data);
     }
+
+    // MPAI_AIFU_Payload_Get and _Release (M3215 3.6).
+    public (AifError, byte[]?) PayloadGet(int moduleId, string reference)
+    {
+        if (!_running.TryGetValue(moduleId, out var module)) return (AifError.NotStarted, null);
+        if (module.Continuous is null) return (AifError.Failed, null);   // an exchange carries its payloads inline
+        return module.Continuous.GetBoundaryPayload(reference);
+    }
+
+    public AifError PayloadRelease(int moduleId, string reference)
+    {
+        if (!_running.TryGetValue(moduleId, out var module)) return AifError.NotStarted;
+        if (module.Continuous is null) return AifError.Failed;
+        return module.Continuous.ReleaseBoundaryPayload(reference);
+    }
+
+    // THE RESOURCES (Basic API 3.8, 4.2): what this Controller can give is declared on Resources; every Module it runs is given the table.
+    public ResourceTable Resources { get; } = new();
+
+    public (AifError Error, double Value) ResourceGetGlobal(string key) => Resources.GetGlobal(key);
+    public (AifError Error, double Value) ResourceSetGlobal(string key, double min, double max, double requested) => Resources.SetGlobal(key, min, max, requested);
+
+    public (AifError Error, double Value) ResourceGetModule(int moduleId, string key) =>
+        _running.TryGetValue(moduleId, out var module) ? Resources.GetModule(module.HostModule, key) : (AifError.NotStarted, 0);
+
+    public (AifError Error, double Value) ResourceSetModule(int moduleId, string key, double min, double max, double requested) =>
+        _running.TryGetValue(moduleId, out var module) ? Resources.SetModule(module.HostModule, key, min, max, requested) : (AifError.NotStarted, 0);
 
     // The data of a reference this Controller issued, in whichever of its Modules.
     public byte[]? ResolvePayload(string reference)

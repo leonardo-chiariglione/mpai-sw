@@ -27,6 +27,16 @@ public sealed class DrivePorts(IEnumerable<(TimeSpan At, string DataType, int Po
         return ValueTask.FromResult<PortMessage?>(new PortMessage { DataType = m.DataType, PortNumber = m.PortNumber, Json = m.Json });
     }
 
+    public int Reset(string dataType, int portNumber = 1)
+    {
+        var n = 0;
+        while (queue.Count > 0 && queue.Peek().DataType == dataType && queue.Peek().PortNumber == portNumber) { queue.Dequeue(); n++; }
+        return n;
+    }
+
+    public ValueTask<bool> ProbeAsync(string dataType, int portNumber = 1, int timeoutMs = -1) =>
+        ValueTask.FromResult(queue.Count > 0 && queue.Peek().DataType == dataType && queue.Peek().PortNumber == portNumber);
+
     public ValueTask<bool> WriteAsync(string dataType, int portNumber, string json, int timeoutMs = -1)
     {
         Written.Add((now, dataType, portNumber, json));
