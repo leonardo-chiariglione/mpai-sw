@@ -35,6 +35,9 @@ public partial class EaeShell : ComponentBase
     private List<Mix> mixes = [];
     private string said = "Listen to a recording, then press Separate the audio objects.";
     private bool busy;
+    private string selected = "", name = "Enhanced Audioconference Experience", what = "";
+    private List<string> manual = [];
+    private Mix? Current => mixes.FirstOrDefault(m => m.Name == selected) ?? mixes.FirstOrDefault();
 
     // THALIA'S PANE (2026-12-07): what the App says is The Response; My Command is answered, though this App is worked with its buttons
     private DotNetObjectReference<EaeShell>? pane;
@@ -49,6 +52,12 @@ public partial class EaeShell : ComponentBase
 
     protected override async Task OnInitializedAsync()
     {
+        try
+        {
+            var info = JsonNode.Parse(await Http.GetStringAsync("api/appinfo/EAE"))!;
+            manual = [.. info["manual"]!.AsArray().Select(x => (string)x!)]; what = (string?)info["whatItDoes"] ?? ""; name = (string?)info["name"] ?? name;
+        }
+        catch { }
         try
         {
             var names = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/eae/recordings")) ?? [];
@@ -99,7 +108,8 @@ public partial class EaeShell : ComponentBase
         {
             if (await Take(await Http.PostAsync("api/eae/own", new StringContent(JsonSerializer.Serialize(new { file = Convert.ToBase64String(ownFile), array = ownArray }), System.Text.Encoding.UTF8, "application/json"))) is not { } got) return;
             mixes.Add(new Mix { Name = Own, Listen = got.Listen, Capture = got.Capture });
-            said = "Your recording is beside the others.";
+            selected = Own;
+            said = "Your recording is chosen. Press Separate the voices.";
         }
         catch (Exception e) { said = "Your recording could not be read: " + e.Message; }
     }

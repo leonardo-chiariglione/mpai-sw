@@ -66,7 +66,7 @@
   <aside class="how">
     <h2>How to use it</h2>
     @if (manual.Count == 0) { <p>Not written yet.</p> }
-    else { <ol>@foreach (var line in manual) { <li>@line</li> }</ol> }
+    else { <ol>@foreach (var line in manual) { <li>@BoldText.Of(line)</li> }</ol> }
     <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
   </aside>
   </div>

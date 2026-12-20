@@ -1,62 +1,82 @@
 @namespace Mpai.RcaWeb.Arp
 @using Microsoft.AspNetCore.Components.Forms
 
-@* AUDIO RECORDING PRESERVATION IN A BROWSER: the tapes side by side, each to be heard as digitised; for any of them the person asks to preserve it, sees what was found, hears the Access
-   Copy and can take the files of the Preservation Master. See ArpShell.razor.cs. *@
+@* AUDIO RECORDING PRESERVATION IN A BROWSER (page of the usual format, 2026-12-20): the title and the description of the App on top, numbered boxes on the left (choose a tape, preserve it,
+   listen to the Access Copy and take the files), How to use it on the right. The tape stays on the server. See ArpShell.razor.cs. *@
 
-<div class="asm eae arp">
+<div class="asm hfe arp">
   <header>
-    <h1>Demo implementation of Audio Recording Preservation (CAE-ARP)</h1>
-    <p>See what the ARP Reference Software finds on a digitised open-reel tape, and hear the restored Access Copy. Try ARP on your own digitised tape.</p>
+    <h1>@name</h1>
+    @foreach (var line in what.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <p>@BoldText.Of(line)</p> }
   </header>
   <div class="said"><div class="answer">@said</div></div>
 
-  <div class="eaebody">
-    <div class="mixes">
-      @foreach (var tape in tapes)
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own">
+      <h2>1. Choose a tape</h2>
+      <div class="picks">
+        <select value="@selected" disabled="@busy" @onchange="e => selected = e.Value?.ToString() ?? string.Empty">
+          @foreach (var t in tapes) { <option value="@t.Name">@t.Name</option> }
+        </select>
+        <label class="act">Your tape (WAV)...<InputFile OnChange="OwnChosen" accept=".wav" disabled="@busy" /></label>
+      </div>
+      @if (Current is { } cur)
       {
-        <div class="mix">
-          <h2>@tape.Name</h2>
-          <div class="note">The tape as digitised</div>
-          <audio controls preload="none" src="@tape.Listen"></audio>
-          <button class="act go" disabled="@busy" @onclick="() => PreserveAsync(tape)">@(tape.Working ? "Preserving..." : "Preserve the tape")</button>
-
-          @if (tape.Result is { } r)
-          {
-            <div class="voice">
-              <b>Found on the tape</b>
-              @if (r.Found.Count == 0) { <div>No irregularity.</div> }
-              else
-              {
-                <table>
-                  <tr><th>At (s)</th><th>Irregularity</th><th>Access Copy</th></tr>
-                  @foreach (var f in r.Found) { <tr><td>@f.When</td><td>@f.What</td><td>@f.Done</td></tr> }
-                </table>
-              }
-            </div>
-            @foreach (var a in r.Access)
-            {
-              <div class="voice">
-                <b>Access Copy</b> <span>@(r.Restorations == 0 ? "no restoration: the same audio as the tape" : "restored")</span>
-                <audio controls preload="none" src="@a.Url"></audio>
-                <a href="@a.Url" download="@a.Name">@a.Name</a>
-              </div>
-            }
-            <div class="voice">
-              <b>Preservation Master</b>
-              @foreach (var m in r.Master) { <div><a href="@m.Url" download="@m.Name">@m.Name</a></div> }
-            </div>
-          }
-        </div>
+        <p class="note">The tape as digitised:</p>
+        <audio controls preload="none" src="@cur.Listen" @key="@cur.Listen"></audio>
       }
+      <p class="note">Your own tape: a 16-bit WAV file of at most 10 MB, audio alone. This page does not take a film of the playback head.</p>
     </div>
 
     <div class="own">
-      <h2>Try your own digitised tape</h2>
-      <p>A WAV file, 16 bit, at most 10 MB. This page works on the audio of the tape alone, without a film of the playback head.</p>
+      <h2>2. Preserve the tape</h2>
       <div class="picks">
-        <label class="act">Your tape (WAV)...<InputFile OnChange="OwnChosen" accept=".wav" /></label>
+        <button class="act go" disabled="@(busy || Current is null)" @onclick="() => PreserveAsync(Current!)">@(Current is { Working: true } ? "Preserving..." : "Preserve the tape")</button>
       </div>
+      <p class="note">It takes about half a minute.</p>
+      @if (Current?.Result is { } r)
+      {
+        <p><b>Found on the tape</b></p>
+        @if (r.Found.Count == 0) { <p>No irregularity.</p> }
+        else
+        {
+          <table class="timeline">
+            <thead><tr><th>At (s)</th><th>Irregularity</th><th>Access Copy</th></tr></thead>
+            <tbody>
+            @foreach (var f in r.Found) { <tr><td class="t">@f.When</td><td>@f.What</td><td>@f.Done</td></tr> }
+            </tbody>
+          </table>
+        }
+      }
     </div>
+
+    @if (Current?.Result is { } done)
+    {
+      <div class="own">
+        <h2>3. The Access Copy and the Preservation Master</h2>
+        @foreach (var a in done.Access)
+        {
+          <div class="voice">
+            <b>Access Copy</b> <span>@(done.Restorations == 0 ? "no restoration: the same audio as the tape" : "restored")</span>
+            <audio controls preload="none" src="@a.Url"></audio>
+            <a href="@a.Url" download="@a.Name">@a.Name</a>
+          </div>
+        }
+        <div class="voice">
+          <b>Preservation Master</b>
+          @foreach (var m in done.Master) { <div><a href="@m.Url" download="@m.Name">@m.Name</a></div> }
+        </div>
+      </div>
+    }
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in manual) { <li>@BoldText.Of(line)</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
   </div>
 </div>

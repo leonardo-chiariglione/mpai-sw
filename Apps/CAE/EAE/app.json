@@ -3,12 +3,12 @@
     "Description": "Enhanced Audioconference Experience works on a recording made by a microphone array in a meeting room: it finds the people speaking, separates their voices and reduces noise. The result is a description of the audio scene, providing information on which direction each speaker is pointing and when each speaks, and a clean recording of each speaker.",
     "WhatItDoes": "Enhanced Audioconference Experience works on a recording made by a microphone array in a meeting room: it finds the people speaking, separates their voices and reduces noise. The result is a description of the audio scene, providing information on which direction each speaker is pointing and when each speaks, and a clean recording of each speaker.",
     "WebManual": [
-        "**Press** Run: the App opens on Thalia's stage.",
-        "**Choose** one of the available recordings (two with two voices, one with three), or give your own: a WAV made by a microphone array, one channel for each microphone, and the **Microphone Array Geometry**.",
+        "**Choose** one of the available recordings (two with two voices, one with three), or give your own: an Audio Object or an audio file (WAV, FLAC, OGG, M4A, AIFF) made by a microphone array, one channel for each microphone, of at most 10 MB, with the **Microphone Array Geometry**.",
         "**Listen** to the recording as one microphone heard it.",
-        "**Press** Separate the voices: each voice found is given with the direction it comes from, and you can play it.",
-        "**Limitation**: It works on a recording of at most one minute, not on a live conference.",
-        "**Demonstration**: The recordings offered are made for demonstration from real speech placed around an array in a simulated noisy room."
+        "Press **Separate the voices**: each voice found is given with the direction it comes from, and you can play it. It takes about half a minute.",
+        "**The method**: there is no neural network and no language model. The voices are told apart by the **direction** they come from at the microphone array, and the noise is measured where nobody speaks and taken away. The software does not understand what is said and cannot tell a voice from another sound that comes from a direction of its own.",
+        "**Limits**: a recording of at most one minute, not a live conference; a small array (the demonstration array is 12 mm in radius); voices from the same direction are not separated. Compressed audio, such as AAC or Opus, may spoil the separation.",
+        "**Demonstration**: the recordings offered are made from real speech placed around an array in a simulated noisy room."
     ],
     "Manual": [
         "Press Run: the App asks its questions in dialog windows of its own, in front of Thalia, and Thalia's stage shows what it is doing.",

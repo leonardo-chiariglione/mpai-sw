@@ -2,43 +2,67 @@
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.Web
 
-@* ENHANCED AUDIOCONFERENCE EXPERIENCE IN A BROWSER: the mixed recordings side by side, each to be heard; for any of them the person asks to separate the audio objects, and hears each.
-   See EaeShell.razor.cs. *@
+@* ENHANCED AUDIOCONFERENCE EXPERIENCE IN A BROWSER (page of the usual format, 2026-12-20): the title and the description of the App on top, numbered boxes on the left (choose a recording,
+   separate the voices, hear each voice), How to use it on the right. The recording stays on the server. See EaeShell.razor.cs. *@
 
-<div class="asm eae">
+<div class="asm hfe eaepage">
   <header>
-    <h1>Demo implementation of the Enhanced Audioconference Experience (CAE-EAE)</h1>
-    <p>See the result of the EAE Reference Software on multi-speaker Audio Objects. Try EAE on your own multi-speaker Audio Objects.</p>
+    <h1>@name</h1>
+    @foreach (var line in what.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <p>@BoldText.Of(line)</p> }
   </header>
   <div class="said"><div class="answer">@said</div></div>
 
-  <div class="eaebody">
-    <div class="mixes">
-      @foreach (var mix in mixes)
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own">
+      <h2>1. Choose a recording</h2>
+      <div class="picks">
+        <select value="@selected" disabled="@busy" @onchange="e => selected = e.Value?.ToString() ?? string.Empty">
+          @foreach (var m in mixes) { <option value="@m.Name">@m.Name</option> }
+        </select>
+      </div>
+      @if (Current is { } cur)
       {
-        <div class="mix">
-          <h2>@mix.Name</h2>
-          <audio controls preload="none" src="@mix.Listen"></audio>
-          <button class="act go" disabled="@busy" @onclick="() => SeparateAsync(mix)">@(mix.Working ? "Separating..." : "Separate the audio objects")</button>
-          @foreach (var s in mix.Voices)
-          {
-            <div class="voice">
-              <b>Voice @s.Number</b> <span>@s.From</span>
-              <audio controls preload="none" src="@s.Audio"></audio>
-            </div>
-          }
-        </div>
+        <p class="note">The recording as one microphone heard it:</p>
+        <audio controls preload="none" src="@cur.Listen" @key="@cur.Listen"></audio>
       }
+      <p class="note">Your own recording: made with a microphone array, one channel for each microphone, of at most 10 MB. Give an Audio Object, whose Audio Qualifier states its format, or an audio file (WAV, FLAC, OGG, M4A, AIFF), whose format is read and stated for you.
+         Where the microphones are is said by a Microphone Array Geometry (CAE-MAG-V2.5, JSON), with the Point of View of each microphone. An Audio Object may carry it; if it does not, or with an audio file, give it too. Compressed audio may spoil the separation of the voices.</p>
+      <div class="picks">
+        <label class="act">Your Audio Object or audio file...<InputFile OnChange="OwnFileChosen" accept=".wav,.flac,.ogg,.opus,.m4a,.mp4,.mp3,.aif,.aiff,.json" disabled="@busy" /></label> <span>@ownFileName</span>
+        <label class="act">Your Microphone Array Geometry (JSON)...<InputFile OnChange="OwnArrayChosen" accept=".json" disabled="@busy" /></label> <span>@ownArrayName</span>
+      </div>
     </div>
 
     <div class="own">
-      <h2>Try your own multi-speaker Audio Object</h2>
-      <p>Made with a microphone array, one channel for each microphone: an Audio Object, whose Audio Qualifier states its format, or an audio file (WAV, FLAC, OGG, M4A, AIFF), whose format is read and stated for you.
-         Where the microphones are is said by a Microphone Array Geometry (CAE-MAG-V2.5, JSON), with the Point of View of each microphone. An Audio Object may carry it; if it does not, or with an audio file, give it too. Use of compressed audio may negatively affect the voice separation capability of this reference software.</p>
+      <h2>2. Separate the voices</h2>
       <div class="picks">
-        <label class="act">Your Audio Object or audio file...<InputFile OnChange="OwnFileChosen" accept=".wav,.flac,.ogg,.opus,.m4a,.mp4,.mp3,.aif,.aiff,.json" /></label> <span>@ownFileName</span>
-        <label class="act">Your Microphone Array Geometry (JSON)...<InputFile OnChange="OwnArrayChosen" accept=".json" /></label> <span>@ownArrayName</span>
+        <button class="act go" disabled="@(busy || Current is null)" @onclick="() => SeparateAsync(Current!)">@(Current is { Working: true } ? "Separating..." : "Separate the voices")</button>
       </div>
+      <p class="note">It works on a recording of at most one minute and takes about half a minute.</p>
     </div>
+
+    @if (Current is { Voices.Count: > 0 } voiced)
+    {
+      <div class="own">
+        <h2>3. The voices</h2>
+        @foreach (var s in voiced.Voices)
+        {
+          <div class="voice">
+            <b>Voice @s.Number</b> <span>@s.From</span>
+            <audio controls preload="none" src="@s.Audio"></audio>
+          </div>
+        }
+      </div>
+    }
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in manual) { <li>@BoldText.Of(line)</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
   </div>
 </div>

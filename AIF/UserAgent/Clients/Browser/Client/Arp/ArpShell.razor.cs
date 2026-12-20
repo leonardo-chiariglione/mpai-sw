@@ -40,6 +40,9 @@ public partial class ArpShell : ComponentBase
     private List<Tape> tapes = [];
     private string said = "Listen to a tape, then press Preserve the tape. It takes about half a minute.";
     private bool busy;
+    private string selected = "", name = "Audio Recording Preservation", what = "";
+    private List<string> manual = [];
+    private Tape? Current => tapes.FirstOrDefault(t => t.Name == selected) ?? tapes.FirstOrDefault();
 
     // THALIA'S PANE (2026-12-07): what the App says is The Response; My Command is answered, though this App is worked with its buttons
     private DotNetObjectReference<ArpShell>? pane;
@@ -52,6 +55,12 @@ public partial class ArpShell : ComponentBase
 
     protected override async Task OnInitializedAsync()
     {
+        try
+        {
+            var info = JsonNode.Parse(await Http.GetStringAsync("api/appinfo/ARP"))!;
+            manual = [.. info["manual"]!.AsArray().Select(x => (string)x!)]; what = (string?)info["whatItDoes"] ?? ""; name = (string?)info["name"] ?? name;
+        }
+        catch { }
         try
         {
             var names = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/arp/tapes")) ?? [];
@@ -88,7 +97,8 @@ public partial class ArpShell : ComponentBase
             said = "Reading your tape..."; StateHasChanged();
             if (await Take(await Http.PostAsync("api/arp/own", new StringContent(JsonSerializer.Serialize(new { file = Convert.ToBase64String(all.ToArray()) }), Encoding.UTF8, "application/json"))) is not { } got) return;
             tapes.Add(new Tape { Name = Own, Listen = got.Listen, Object = got.Object });
-            said = "Your tape is beside the others.";
+            selected = Own;
+            said = "Your tape is chosen. Press Preserve the tape.";
         }
         catch (IOException) { said = "That recording is too large: at most 10 MB."; }
         catch (Exception x) { said = "Your tape could not be read: " + x.Message; }
