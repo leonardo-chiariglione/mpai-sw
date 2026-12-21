@@ -1,0 +1,248 @@
+{
+ "AVS": {
+  "aim": "PAF-AVS-V1.6",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3APAF-AVS-V1.6",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/Avatar-Videoconference-Server-PAF-AVS-V1.6.png"
+ },
+ "VCA": {
+  "aim": "PAF-VCR-V1.6",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3APAF-VCR-V1.6",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/Videoconference-Client-Receiver-PAF-VCR-V1.6.png"
+ },
+ "VMS": {
+  "aim": "PAF-VMS-V1.6",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3APAF-VMS-V1.6",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/Virtual-Meeting-Secretary-PAF-VMS-Composite-V1.6.png"
+ },
+ "ADT": {
+  "aim": "AIH-ADT-V1.1",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AAIH-ADT-V1.1",
+  "fig": "https://mpai.community/wp-content/uploads/2025/09/Auditing-AIH-ADT-V1.0.png"
+ },
+ "HBE": {
+  "aim": "AIH-HSP",
+  "kind": "Part",
+  "link": "https://schemas.mpai.community/mkg/#PART%3AAIH1",
+  "fig": ""
+ },
+ "HFE": {
+  "aim": "AIH-HSP",
+  "kind": "Part",
+  "link": "https://schemas.mpai.community/mkg/#PART%3AAIH1",
+  "fig": ""
+ },
+ "AES": {
+  "aim": "CAE-AES-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACAE-AES-V2.5",
+  "fig": "https://schemas.mpai.community/mkg/figures/CAE-AES-V2.5-composite.png"
+ },
+ "ARP": {
+  "aim": "CAE-ARP-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACAE-ARP-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2024/02/Audio-Recording-Preservation-CAE-ARP-2.png"
+ },
+ "ASM": {
+  "aim": "CAE-ASM-V1.0",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACAE-ASM-V1.0",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/Audio-Scene-Management-Composite-CAE-ASM-V1.0-v4.png"
+ },
+ "EAE": {
+  "aim": "CAE-EAE-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACAE-EAE-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/02/Enhanced-Audioconference-Experience-CAE-EAE-V2.4.png"
+ },
+ "SME": {
+  "aim": "CAE-SME-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACAE-SME-V2.5",
+  "fig": "https://schemas.mpai.community/mkg/figures/CAE-SME-V2.5-composite.png"
+ },
+ "SRS": {
+  "aim": "CAE-SRS-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACAE-SRS-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2025/06/Speech-Restoration-System-CAE-SRS-V2.4.png"
+ },
+ "CAO": {
+  "aim": "CAV-CAO-V2.0",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACAV-CAO-V2.0",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/connected-autonomous-operation-figure-1.png"
+ },
+ "HCI": {
+  "aim": "CAV-HCI-V2.0",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACAV-HCI-V2.0",
+  "fig": ""
+ },
+ "SDR": {
+  "aim": "CAV-TEC",
+  "kind": "Part",
+  "link": "https://schemas.mpai.community/mkg/#PART%3ACAV2",
+  "fig": ""
+ },
+ "CPP": {
+  "aim": "CUI-CPP-V2.1",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ACUI-CPP-V2.1",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Company-Performance-Prediction-CUI-CPP-V2.1.png"
+ },
+ "CEC": {
+  "aim": "HMC-CEC-V2.2",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AHMC-CEC-V2.2",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Communicating-Entities-in-Context-HMC-CEC-V2.2.png"
+ },
+ "AboutMPAI": {
+  "aim": "MAS-APP-V1.1",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMAS-APP-V1.1",
+  "fig": ""
+ },
+ "ACR": {
+  "aim": "OSD-ACR-V1.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AOSD-ACR-V1.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/Access-Control-Registration-Composite-MMC-ACR-V2.5-v3.png"
+ },
+ "AMC": {
+  "aim": "MMC-AMC-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-AMC-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/Affective-Multimodal-Conversation-Composite-MMC-AMC-V2.5-v5-scaled.png"
+ },
+ "AMQ": {
+  "aim": "MMC-AMQ-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-AMQ-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Answer-to-Multimodal-Question-Composite-MMC-AMQ-V2.5-v3.png"
+ },
+ "CAS": {
+  "aim": "MMC-CAS-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-CAS-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Conversation-About-a-Scene-MMC-CAS-V2.5-v3.png"
+ },
+ "CPS": {
+  "aim": "MMC-CPS-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-CPS-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Conversation-with-Personal-Status-MMC-CPS-V2.5-v4-1.png"
+ },
+ "MAC": {
+  "aim": "OSD-MAC-V1.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AOSD-MAC-V1.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/Multimodal-Access-Control-Composite-MMC-MAC-V2.5-v3-scaled.png"
+ },
+ "MCA": {
+  "aim": "MMC-MCA-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-MCA-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/10/Multimodal-Conversation-Avatar-Composite-MMC-MCA-V2.5-v5-scaled.png"
+ },
+ "MQA": {
+  "aim": "MMC-MQA-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-MQA-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Multimodal-Question-Answering-Composite-MMC-MQA-V2.5-v2.png"
+ },
+ "MTS": {
+  "aim": "MMC-MTS-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-MTS-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Multimodal-Translation-Service-Composite-MMC-MTS-V2.5-v4-scaled.png"
+ },
+ "NPR": {
+  "aim": "MMC-NPR-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-NPR-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Newspaper-Reader-Composite-MMC-NPR-V2.5-v4-scaled.png"
+ },
+ "TST": {
+  "aim": "MMC-TST-V2.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AMMC-TST-V2.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Text-And-Speech-Translation-Composite-MMC-TST-V2.5-sdo.png"
+ },
+ "LIFE": {
+  "aim": "MMM-TEC",
+  "kind": "Part",
+  "link": "https://schemas.mpai.community/mkg/#PART%3AMMM4",
+  "fig": ""
+ },
+ "MEET": {
+  "aim": "MMM-TEC",
+  "kind": "Part",
+  "link": "https://schemas.mpai.community/mkg/#PART%3AMMM4",
+  "fig": ""
+ },
+ "SHOW": {
+  "aim": "MMM-TEC",
+  "kind": "Part",
+  "link": "https://schemas.mpai.community/mkg/#PART%3AMMM4",
+  "fig": ""
+ },
+ "TEC": {
+  "aim": "MMM-TEC",
+  "kind": "Part",
+  "link": "https://schemas.mpai.community/mkg/#PART%3AMMM4",
+  "fig": ""
+ },
+ "NIR": {
+  "aim": "NNW-NIR-V1.2",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ANNW-NIR-V1.2",
+  "fig": "https://schemas.mpai.community/mkg/figures/NNW-NIR-V1.2.png"
+ },
+ "NNT": {
+  "aim": "NNW-NNT",
+  "kind": "Part",
+  "link": "https://schemas.mpai.community/mkg/#PART%3ANNW1",
+  "fig": ""
+ },
+ "NTI": {
+  "aim": "NNW-NTI-V1.2",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ANNW-NTI-V1.2",
+  "fig": "https://schemas.mpai.community/mkg/figures/NNW-NTI-V1.2.png"
+ },
+ "PWI": {
+  "aim": "NNW-PWI-V1.2",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ANNW-PWI-V1.2",
+  "fig": "https://schemas.mpai.community/mkg/figures/NNW-PWI-V1.2.png"
+ },
+ "WTI": {
+  "aim": "NNW-WTI-V1.2",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3ANNW-WTI-V1.2",
+  "fig": "https://schemas.mpai.community/mkg/figures/NNW-WTI-V1.2.png"
+ },
+ "TMA": {
+  "aim": "OSD-TMA-V1.5",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AOSD-TMA-V1.5",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Television-Media-Analysis-Composite-OSD-TMA-V1.5.png"
+ },
+ "AUA": {
+  "aim": "PGM-ATU-V1.0",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3APGM-ATU-V1.0",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Autonomous-User-Composite-PGM-ATU-V1.0-AUC2.png"
+ },
+ "LTP": {
+  "aim": "XRV-LTP-V1.0",
+  "kind": "AIM",
+  "link": "https://schemas.mpai.community/mkg/#AIM%3AXRV-LTP-V1.0",
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Live-Theatrical-Performance-composite1-XRV-LTP-V1.0.png"
+ }
+}

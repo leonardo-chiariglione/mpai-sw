@@ -1,0 +1,42 @@
+@namespace Mpai.RcaWeb
+@inject HttpClient Http
+
+@* WHERE THE APP IS IN THE MKG (2026-12-21, the user): in the left column of the page of every App, a link to the MKG page of the AIM the App runs (or of its Part,
+   for an App with no AIM of its own) and, under the link, the Reference Model of that AIM. The addresses are in mkg-apps.json (Apps/make_app_mkg.py reads the App
+   descriptors and the MKG); an App that has no Reference Model (the Metaverse Apps) shows the link only. One component for every page: no page has its own copy. *@
+@if (entry is { } e)
+{
+  <div class="own step mkgref">
+    <h2>In the MKG</h2>
+    <p class="note"><a href="@e.Link" target="_blank" rel="noopener">@e.Aim in the MPAI Knowledge Graph</a></p>
+    @if (e.Fig.Length > 0)
+    {
+      <a href="@e.Link" target="_blank" rel="noopener" title="Open the MKG page"><img src="@e.Fig" alt="Reference Model of @e.Aim" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:6px;background:#fff;padding:4px" /></a>
+      <p class="note">Reference Model of @e.Aim</p>
+    }
+  </div>
+}
+
+@code {
+    [Parameter] public string App { get; set; } = "";
+    private sealed record Item(string Aim, string Link, string Fig);
+    private static Dictionary<string, Item>? all;
+    private Item? entry;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            if (all is null)
+            {
+                var d = new Dictionary<string, Item>(StringComparer.OrdinalIgnoreCase);
+                using var doc = System.Text.Json.JsonDocument.Parse(await Http.GetStringAsync("mkg-apps.json"));
+                foreach (var p in doc.RootElement.EnumerateObject())
+                    d[p.Name] = new Item(p.Value.GetProperty("aim").GetString() ?? "", p.Value.GetProperty("link").GetString() ?? "", p.Value.GetProperty("fig").GetString() ?? "");
+                all = d;
+            }
+            if (all.TryGetValue(App, out var i)) entry = i;
+        }
+        catch { }
+    }
+}
