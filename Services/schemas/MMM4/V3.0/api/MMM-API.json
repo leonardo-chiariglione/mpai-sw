@@ -7825,7 +7825,7 @@
           "const": "With"
          },
          "PerceptibilityState": {
-          "type": "integer", "description": "0=Imperceptible, 1=Perceptible. If no Perceptibility State is set, the Item is perceptible.",
+          "type": "integer",
           "enum": [
            0,
            1
@@ -15512,7 +15512,11 @@
    },
    "MMM4_V30_BasicEvent": {
     "title": "Basic Event V3.0",
+    "description": "What happens in an M-Instance: one or two Action-Process Actions (APA) combined by a Logic Operator, possibly within a time window; or a Comparison of an Attribute of an Item or a State with a Value. PA1 and PA2 name Process Actions only; APA1 and APA2 name APAs.",
     "type": "object",
+    "required": [
+     "Header"
+    ],
     "properties": {
      "Header": {
       "type": "string",
@@ -15539,6 +15543,39 @@
      "PA2": {
       "$ref": "#/components/schemas/MMM4_V30_ProcessAction"
      },
+     "APA1": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__APA"
+     },
+     "APA2": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__APA"
+     },
+     "Within": {
+      "description": "A time window: APA2 is looked for within this duration after APA1; with APA2 Negated, the Basic Event holds when no such APA2 happens within it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Quantity",
+       "Unit"
+      ],
+      "properties": {
+       "Quantity": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "Unit": {
+        "type": "string",
+        "enum": [
+         "seconds",
+         "minutes",
+         "hours",
+         "days"
+        ]
+       }
+      }
+     },
+     "Comparison": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Comparison"
+     },
      "DataXMData": {
       "$ref": "#/components/schemas/PTF_V10_DataExchangeMetadata"
      },
@@ -15547,6 +15584,173 @@
       "maxLength": 2048
      }
     }
+   },
+   "MMM4_V30_BasicEvent__APA": {
+    "description": "An Action-Process Action: an Action, done by a Process on its own, or a Process Action, done because another Process requested it - the same happening.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "Kind": {
+      "type": "string",
+      "enum": [
+       "Action",
+       "Process Action",
+       "Either"
+      ],
+      "default": "Either"
+     },
+     "Action": {
+      "description": "The Action (the keyword of the Process Action). Absent: any Action.",
+      "type": "string",
+      "enum": [
+       "Authenticate",
+       "Author",
+       "Convert",
+       "Discover",
+       "Execute",
+       "Hide",
+       "Identify",
+       "Interpret",
+       "License",
+       "MM-Add",
+       "MM-Animate",
+       "MM-Capture",
+       "MM-Move",
+       "MM-Send",
+       "Modify",
+       "MU-Actuate",
+       "MU-Add",
+       "MU-Animate",
+       "MU-Move",
+       "MU-Send",
+       "Post",
+       "Property Change",
+       "Register",
+       "Resolve",
+       "Rights Change",
+       "Transact",
+       "UM-Actuate",
+       "UM-Capture",
+       "UM-Send",
+       "Validate"
+      ]
+     },
+     "Actor": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Field",
+      "description": "The Process that performs the Action."
+     },
+     "Item": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Field",
+      "description": "The Item acted on."
+     },
+     "MLocation": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Field",
+      "description": "The M-Location where it happens."
+     },
+     "ItemAttribute": {
+      "description": "The Item Attribute the APA changes and the value it takes; without Name or Value, open.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "Name": {
+        "type": "string"
+       },
+       "Value": {
+        "type": [
+         "string",
+         "number",
+         "boolean"
+        ]
+       },
+       "Label": {
+        "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Label"
+       }
+      }
+     },
+     "ProcessAction": {
+      "$ref": "#/components/schemas/MMM4_V30_ProcessAction",
+      "description": "The one Process Action that the APA is, when it is one."
+     },
+     "Negated": {
+      "type": "boolean",
+      "default": false,
+      "description": "The APA does not happen (within the time window, when there is one)."
+     }
+    }
+   },
+   "MMM4_V30_BasicEvent__Comparison": {
+    "description": "Attribute Operator Value Unit on an Item or a State: holds while the value of the Attribute compares so with Value.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "Target",
+     "Attribute",
+     "Operator",
+     "Value"
+    ],
+    "properties": {
+     "Target": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Field",
+      "description": "The Item or the State whose Attribute is compared."
+     },
+     "Attribute": {
+      "type": "string",
+      "description": "The IRI of the Attribute in an MPAI ontology."
+     },
+     "Operator": {
+      "type": "string",
+      "enum": [
+       ">",
+       ">=",
+       "<",
+       "<=",
+       "=",
+       "!="
+      ]
+     },
+     "Value": {
+      "type": [
+       "number",
+       "string",
+       "boolean"
+      ]
+     },
+     "Unit": {
+      "type": "string",
+      "description": "The unit of Value (for instance LUFS)."
+     },
+     "MLocation": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Field",
+      "description": "The M-Location where the Attribute is assessed."
+     },
+     "Label": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Label",
+      "description": "Names the value found when the Comparison holds."
+     }
+    }
+   },
+   "MMM4_V30_BasicEvent__Field": {
+    "description": "A field of an APA or of a Comparison. With ID it matches that Process, Item or M-Location only; without ID it is open and matches any (an instance of Type, when Type is given).",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "ID": {
+      "type": "string"
+     },
+     "Type": {
+      "type": "string",
+      "format": "uri",
+      "description": "The class, in an MPAI ontology, of which the value of an open field is an instance (any User: https://ontologies.mpai.community/MMM4/V3.0/mmm#User)."
+     },
+     "Label": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Label"
+     }
+    }
+   },
+   "MMM4_V30_BasicEvent__Label": {
+    "description": "A name for the value that fills an open field; the value is given with the Event when the Event is met.",
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
    },
    "MMM4_V30_BasicInterpretation": {
     "title": "Basic Interpretation V3.0",
@@ -16640,6 +16844,9 @@
    "MMM4_V30_Event": {
     "title": "Event V3.0",
     "type": "object",
+    "required": [
+     "Header"
+    ],
     "properties": {
      "Header": {
       "type": "string",
@@ -16678,6 +16885,67 @@
        },
        "Time": {
         "$ref": "#/components/schemas/OSD_V15_SimpleTime"
+       },
+       "TimeExpression": {
+        "$ref": "#/components/schemas/OSD_V15_TimeExpression",
+        "description": "When the Event can hold, with a recurrence rule (every day at 18:00), besides the Simple Time."
+       },
+       "Persistence": {
+        "description": "Once: the Event holds the first time it is met. Every time: at every occurrence. Until: at every occurrence until Expiry.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "Kind"
+        ],
+        "properties": {
+         "Kind": {
+          "type": "string",
+          "enum": [
+           "Once",
+           "Every time",
+           "Until"
+          ]
+         },
+         "Expiry": {
+          "$ref": "#/components/schemas/OSD_V15_Time"
+         }
+        }
+       }
+      }
+     },
+     "Met": {
+      "description": "The Event met: when, and the values that filled the labelled fields of its Basic Events.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "Time": {
+        "$ref": "#/components/schemas/OSD_V15_SimpleTime"
+       },
+       "Bindings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "Label",
+          "Value"
+         ],
+         "properties": {
+          "Label": {
+           "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Label"
+          },
+          "Value": {
+           "type": [
+            "string",
+            "number",
+            "boolean"
+           ]
+          },
+          "Unit": {
+           "type": "string"
+          }
+         }
+        }
        }
       }
      },
@@ -17360,6 +17628,225 @@
       "maxLength": 2048
      }
     }
+   },
+   "MMM4_V30_GuideCommand": {
+    "title": "Guide Command V3.0",
+    "description": "What a human says to the guide of a Persona (Pete) and the steps the guide takes. A request (GuideCommandRQ) carries the words and what the M-Instance offers to resolve them; the response (GuideCommandRS), under the same GuideCommandID, carries the steps in the order asked. Exactly one of the two is present.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "Header",
+     "GuideCommandID",
+     "GuideCommandTime"
+    ],
+    "oneOf": [
+     {
+      "required": [
+       "GuideCommandRQ"
+      ],
+      "not": {
+       "required": [
+        "GuideCommandRS"
+       ]
+      }
+     },
+     {
+      "required": [
+       "GuideCommandRS"
+      ],
+      "not": {
+       "required": [
+        "GuideCommandRQ"
+       ]
+      }
+     }
+    ],
+    "properties": {
+     "Header": {
+      "type": "string",
+      "const": "MMM-GCM-V3.0",
+      "description": "Identifier and version (e.g., MMM-GCM-V3.0)."
+     },
+     "MInstanceID": {
+      "type": "string"
+     },
+     "UEnvironmentID": {
+      "type": "string"
+     },
+     "GuideCommandID": {
+      "type": "string"
+     },
+     "GuideCommandTime": {
+      "$ref": "#/components/schemas/OSD_V15_SimpleTime"
+     },
+     "GuideCommandRQ": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Said"
+      ],
+      "properties": {
+       "Said": {
+        "$ref": "#/components/schemas/OSD_V15_BasicTextObject"
+       },
+       "Places": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/MMM4_V30_GuideCommand__Named"
+        },
+        "description": "Places of the M-Instance the guide may be sent to, as they are called now."
+       },
+       "Persons": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/MMM4_V30_GuideCommand__Named"
+        },
+        "description": "Persons the guide may be sent to."
+       },
+       "Home": {
+        "$ref": "#/components/schemas/MMM4_V30_GuideCommand__Named",
+        "description": "The human's own home."
+       }
+      }
+     },
+     "GuideCommandRS": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Steps"
+      ],
+      "properties": {
+       "Steps": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+         "$ref": "#/components/schemas/MMM4_V30_GuideCommand__Step"
+        },
+        "description": "One step for each thing asked, in the order asked; none that was not asked."
+       }
+      }
+     },
+     "DataXMData": {
+      "$ref": "#/components/schemas/PTF_V10_DataExchangeMetadata"
+     },
+     "DescrMetadata": {
+      "type": "string",
+      "maxLength": 2048
+     }
+    }
+   },
+   "MMM4_V30_GuideCommand__Named": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "Name"
+    ],
+    "properties": {
+     "Name": {
+      "type": "string",
+      "description": "As a person says it."
+     },
+     "ItemID": {
+      "type": "string",
+      "description": "The Item (an M-Location, a Persona) when it is known."
+     }
+    }
+   },
+   "MMM4_V30_GuideCommand__Step": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Do",
+       "Place"
+      ],
+      "properties": {
+       "Do": {
+        "const": "GoToPlace"
+       },
+       "Place": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "Name"
+        ],
+        "properties": {
+         "Name": {
+          "type": "string",
+          "description": "The place, in the human's words, without the relation."
+         },
+         "Relation": {
+          "type": "string",
+          "enum": [
+           "At",
+           "InFrontOf",
+           "Outside"
+          ],
+          "default": "At"
+         },
+         "ItemID": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Do",
+       "Person"
+      ],
+      "properties": {
+       "Do": {
+        "const": "GoToPerson",
+        "description": "Go to, reach, join or find a person, or go where a person is."
+       },
+       "Person": {
+        "$ref": "#/components/schemas/MMM4_V30_GuideCommand__Named"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Do"
+      ],
+      "properties": {
+       "Do": {
+        "enum": [
+         "GoOutside",
+         "Sit",
+         "StandUp",
+         "CreateMeeting",
+         "CallCAV",
+         "LeaveBody",
+         "ReturnBody"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Do",
+       "Asked"
+      ],
+      "properties": {
+       "Do": {
+        "const": "Cannot"
+       },
+       "Asked": {
+        "type": "string",
+        "description": "What was asked and the guide cannot do."
+       }
+      }
+     }
+    ]
    },
    "MMM4_V30_HidePA": {
     "title": "HidePA",
@@ -19124,7 +19611,8 @@
           "const": "With"
          },
          "PerceptibilityState": {
-          "type": "integer", "description": "0=Imperceptible, 1=Perceptible. If no Perceptibility State is set, the Item is perceptible.",
+          "type": "integer",
+          "description": "0=Imperceptible, 1=Perceptible. If no Perceptibility State is set, the Item is perceptible.",
           "enum": [
            0,
            1
@@ -27035,12 +27523,16 @@
       "type": "string",
       "description": "Unique identifier of this 3D Model Object."
      },
+     "LocationName": {
+      "type": "string",
+      "description": "Name, as a person says it, of the Location where this 3D Model Object is (e.g., living room)."
+     },
      "3DModelObjectTime": {
       "$ref": "#/components/schemas/OSD_V15_SimpleTime",
       "description": "Time this 3D Model Object schema was produced."
      },
      "3DModelObjectSpaceTime": {
-      "$ref": "#/components/schemas/OSD_V15_SimpleTime",
+      "$ref": "#/components/schemas/OSD_V15_SpaceTime",
       "description": "Space and Time of this 3D Model Object."
      },
      "UserPoV": {
@@ -27275,6 +27767,10 @@
      "Basic3DModelObjectID": {
       "type": "string"
      },
+     "LocationName": {
+      "type": "string",
+      "description": "Name, as a person says it, of the Location where this Basic 3D Model Object is (e.g., living room)."
+     },
      "Basic3DModelObjectTime": {
       "$ref": "#/components/schemas/OSD_V15_SimpleTime"
      },
@@ -27445,6 +27941,10 @@
      },
      "BasicLocationObjectID": {
       "type": "string"
+     },
+     "LocationName": {
+      "type": "string",
+      "description": "Name of this Location as a person says it (e.g., living room)."
      },
      "BasicLocationObjectTime": {
       "$ref": "#/components/schemas/OSD_V15_SimpleTime"
@@ -27749,6 +28249,10 @@
      "BasicTextObjectID": {
       "type": "string"
      },
+     "LocationName": {
+      "type": "string",
+      "description": "Name, as a person says it, of the Location where this Basic Text Object is (e.g., living room)."
+     },
      "BasicTextObjectSpaceTime": {
       "$ref": "#/components/schemas/OSD_V15_SimpleTime"
      },
@@ -27830,6 +28334,10 @@
      },
      "BasicVisualObjectID": {
       "type": "string"
+     },
+     "LocationName": {
+      "type": "string",
+      "description": "Name, as a person says it, of the Location where this Basic Visual Object is (e.g., living room)."
      },
      "BasicVisualObjectTime": {
       "$ref": "#/components/schemas/OSD_V15_SpaceTime"
@@ -27969,6 +28477,36 @@
          },
          "gamma": {
           "type": "number"
+         }
+        }
+       },
+       "Attributes": {
+        "type": "array",
+        "description": "Attributes of the Object that no other field carries, each defined once in an MPAI ontology (its quantity, unit, comparisons and how it is measured or computed).",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "Attribute",
+          "Value"
+         ],
+         "properties": {
+          "Attribute": {
+           "type": "string",
+           "format": "uri",
+           "description": "The IRI of the Attribute in an MPAI ontology."
+          },
+          "Value": {
+           "type": [
+            "number",
+            "string",
+            "boolean"
+           ]
+          },
+          "Unit": {
+           "type": "string",
+           "description": "The unit of Value, as the ontology gives it for the Attribute."
+          }
          }
         }
        }
@@ -28431,13 +28969,17 @@
       "type": "string",
       "description": "Unique identifier of this Location Object."
      },
+     "LocationName": {
+      "type": "string",
+      "description": "Name of this Location as a person says it (e.g., living room)."
+     },
      "LocationObjectTime": {
       "$ref": "#/components/schemas/OSD_V15_SimpleTime",
       "description": "Time this Location Object was produced."
      },
      "LocationObjectSpaceTime": {
-      "$ref": "#/components/schemas/OSD_V15_SimpleTime",
-      "description": "Space/Time where/when this Location Object is located."
+      "$ref": "#/components/schemas/OSD_V15_SpaceTime",
+      "description": "Space-Time where/when this Location Object is located."
      },
      "BasicLocationCount": {
       "type": "integer",
@@ -28453,8 +28995,8 @@
        "additionalProperties": false,
        "properties": {
         "BasicLocationSpaceTime": {
-         "$ref": "#/components/schemas/OSD_V15_SimpleTime",
-         "description": "Space/Time where/when this Basic Location is located within the containing Location Object. If absent, the Space/Time of the containing object applies."
+         "$ref": "#/components/schemas/OSD_V15_SpaceTime",
+         "description": "Space-Time where/when this Basic Location is located within the containing Location Object. If absent, the Space-Time of the containing object applies."
         },
         "BasicLocIDOrBasicLoc": {
          "$ref": "#/components/schemas/OSD_V15_LocationObject__BasicLocIDOrBasicLoc",
@@ -28477,8 +29019,8 @@
        "additionalProperties": false,
        "properties": {
         "SubLocationSpaceTime": {
-         "$ref": "#/components/schemas/OSD_V15_SimpleTime",
-         "description": "Space/Time where/when this child Location is located within the containing Location Object. If absent, the Space/Time of the containing object applies."
+         "$ref": "#/components/schemas/OSD_V15_SpaceTime",
+         "description": "Space-Time where/when this child Location is located within the containing Location Object. If absent, the Space-Time of the containing object applies."
         },
         "SubLocIDOrSubLoc": {
          "$ref": "#/components/schemas/OSD_V15_LocationObject__SubLocIDOrSubLoc",
@@ -28692,6 +29234,198 @@
      "OrientationID",
      "Orientation"
     ],
+    "allOf": [
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "SpatialQualifier": {
+         "required": [
+          "Formats"
+         ],
+         "properties": {
+          "Formats": {
+           "required": [
+            "OrientationFormat"
+           ],
+           "properties": {
+            "OrientationFormat": {
+             "const": "Quaternion"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "minItems": 4,
+         "maxItems": 4
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "SpatialQualifier": {
+         "required": [
+          "Formats"
+         ],
+         "properties": {
+          "Formats": {
+           "required": [
+            "OrientationFormat"
+           ],
+           "properties": {
+            "OrientationFormat": {
+             "const": "EulerAngles"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "minItems": 3,
+         "maxItems": 3
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "SpatialQualifier": {
+         "required": [
+          "Attributes"
+         ],
+         "properties": {
+          "Attributes": {
+           "required": [
+            "Euler"
+           ],
+           "properties": {
+            "Euler": {
+             "required": [
+              "Order"
+             ],
+             "properties": {
+              "Order": {
+               "enum": [
+                "XYX",
+                "XZX",
+                "YXY",
+                "YZY",
+                "ZXZ",
+                "ZYZ"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "if": {
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "then": {
+          "prefixItems": [
+           true,
+           {
+            "minimum": 0,
+            "maximum": 180
+           },
+           true
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "SpatialQualifier": {
+         "not": {
+          "required": [
+           "Attributes"
+          ],
+          "properties": {
+           "Attributes": {
+            "required": [
+             "Euler"
+            ],
+            "properties": {
+             "Euler": {
+              "required": [
+               "Order"
+              ],
+              "properties": {
+               "Order": {
+                "enum": [
+                 "XYX",
+                 "XZX",
+                 "YXY",
+                 "YZY",
+                 "ZXZ",
+                 "ZYZ"
+                ]
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "if": {
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "then": {
+          "prefixItems": [
+           true,
+           {
+            "minimum": -90,
+            "maximum": 90
+           },
+           true
+          ]
+         }
+        }
+       }
+      }
+     }
+    ],
     "properties": {
      "Header": {
       "type": "string",
@@ -28749,8 +29483,8 @@
          {
           "type": "number",
           "minimum": -90,
-          "maximum": 90,
-          "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees."
+          "maximum": 180,
+          "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees, in [−90, 90]. For an order with the same axis first and last (XYX, XZX, YXY, YZY, ZXZ, ZYZ) the Qualifier states, the middle angle is in [0, 180]."
          },
          {
           "type": "number",
@@ -28770,7 +29504,7 @@
         }
        }
       ],
-      "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, α and γ in (−180, 180], β in [−90, 90]; a quaternion is (w, x, y, z) with w ≥ 0. The Spatial Qualifier of the data that carry it states another representation, order or convention."
+      "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, α and γ in (−180, 180], β in [−90, 90]; a quaternion has unit length and w ≥ 0, and an Orientation of four numbers requires a Spatial Qualifier that states the Order and the Convention of the quaternion: there is no default for them. The Spatial Qualifier of the data that carry it states another representation, order or convention. The number of the values agrees with the OrientationFormat of a Qualifier carried by this Orientation (three: EulerAngles; four: Quaternion). The range of β is checked here when the Qualifier is in this Orientation; when it is in the Spatial Attitude that carries it, it is checked there."
      },
      "OrientAccuracy": {
       "type": "array",
@@ -28841,6 +29575,198 @@
      "OrientationID",
      "Orientation"
     ],
+    "allOf": [
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "SpatialQualifier": {
+         "required": [
+          "Formats"
+         ],
+         "properties": {
+          "Formats": {
+           "required": [
+            "OrientationFormat"
+           ],
+           "properties": {
+            "OrientationFormat": {
+             "const": "Quaternion"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "minItems": 4,
+         "maxItems": 4
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "SpatialQualifier": {
+         "required": [
+          "Formats"
+         ],
+         "properties": {
+          "Formats": {
+           "required": [
+            "OrientationFormat"
+           ],
+           "properties": {
+            "OrientationFormat": {
+             "const": "EulerAngles"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "minItems": 3,
+         "maxItems": 3
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "SpatialQualifier": {
+         "required": [
+          "Attributes"
+         ],
+         "properties": {
+          "Attributes": {
+           "required": [
+            "Euler"
+           ],
+           "properties": {
+            "Euler": {
+             "required": [
+              "Order"
+             ],
+             "properties": {
+              "Order": {
+               "enum": [
+                "XYX",
+                "XZX",
+                "YXY",
+                "YZY",
+                "ZXZ",
+                "ZYZ"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "if": {
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "then": {
+          "prefixItems": [
+           true,
+           {
+            "minimum": 0,
+            "maximum": 180
+           },
+           true
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "SpatialQualifier": {
+         "not": {
+          "required": [
+           "Attributes"
+          ],
+          "properties": {
+           "Attributes": {
+            "required": [
+             "Euler"
+            ],
+            "properties": {
+             "Euler": {
+              "required": [
+               "Order"
+              ],
+              "properties": {
+               "Order": {
+                "enum": [
+                 "XYX",
+                 "XZX",
+                 "YXY",
+                 "YZY",
+                 "ZXZ",
+                 "ZYZ"
+                ]
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "if": {
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "then": {
+          "prefixItems": [
+           true,
+           {
+            "minimum": -90,
+            "maximum": 90
+           },
+           true
+          ]
+         }
+        }
+       }
+      }
+     }
+    ],
     "properties": {
      "Header": {
       "type": "string",
@@ -28898,8 +29824,8 @@
          {
           "type": "number",
           "minimum": -90,
-          "maximum": 90,
-          "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees."
+          "maximum": 180,
+          "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees, in [−90, 90]. For an order with the same axis first and last (XYX, XZX, YXY, YZY, ZXZ, ZYZ) the Qualifier states, the middle angle is in [0, 180]."
          },
          {
           "type": "number",
@@ -28919,7 +29845,7 @@
         }
        }
       ],
-      "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, α and γ in (−180, 180], β in [−90, 90]; a quaternion is (w, x, y, z) with w ≥ 0. The Spatial Qualifier of the data that carry it states another representation, order or convention."
+      "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, α and γ in (−180, 180], β in [−90, 90]; a quaternion has unit length and w ≥ 0, and an Orientation of four numbers requires a Spatial Qualifier that states the Order and the Convention of the quaternion: there is no default for them. The Spatial Qualifier of the data that carry it states another representation, order or convention. The number of the values agrees with the OrientationFormat of a Qualifier carried by this Orientation (three: EulerAngles; four: Quaternion). The range of β is checked here when the Qualifier is in this Orientation; when it is in the Spatial Attitude that carries it, it is checked there."
      },
      "OrientAccuracy": {
       "type": "array",
@@ -30267,6 +31193,316 @@
      "Position",
      "Orientation"
     ],
+    "allOf": [
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "Orientation": {
+         "not": {
+          "required": [
+           "SpatialQualifier"
+          ]
+         }
+        },
+        "SpatialQualifier": {
+         "required": [
+          "Formats"
+         ],
+         "properties": {
+          "Formats": {
+           "required": [
+            "OrientationFormat"
+           ],
+           "properties": {
+            "OrientationFormat": {
+             "const": "Quaternion"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "minItems": 4,
+           "maxItems": 4
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "Orientation": {
+         "not": {
+          "required": [
+           "SpatialQualifier"
+          ]
+         }
+        },
+        "SpatialQualifier": {
+         "required": [
+          "Formats"
+         ],
+         "properties": {
+          "Formats": {
+           "required": [
+            "OrientationFormat"
+           ],
+           "properties": {
+            "OrientationFormat": {
+             "const": "EulerAngles"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "minItems": 3,
+           "maxItems": 3
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "Orientation": {
+         "not": {
+          "required": [
+           "SpatialQualifier"
+          ]
+         }
+        },
+        "SpatialQualifier": {
+         "required": [
+          "Attributes"
+         ],
+         "properties": {
+          "Attributes": {
+           "required": [
+            "Euler"
+           ],
+           "properties": {
+            "Euler": {
+             "required": [
+              "Order"
+             ],
+             "properties": {
+              "Order": {
+               "enum": [
+                "XYX",
+                "XZX",
+                "YXY",
+                "YZY",
+                "ZXZ",
+                "ZYZ"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "if": {
+            "minItems": 3,
+            "maxItems": 3
+           },
+           "then": {
+            "prefixItems": [
+             true,
+             {
+              "minimum": 0,
+              "maximum": 180
+             },
+             true
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "Orientation": {
+         "not": {
+          "required": [
+           "SpatialQualifier"
+          ]
+         }
+        }
+       },
+       "not": {
+        "required": [
+         "SpatialQualifier"
+        ],
+        "properties": {
+         "SpatialQualifier": {
+          "required": [
+           "Attributes"
+          ],
+          "properties": {
+           "Attributes": {
+            "required": [
+             "Euler"
+            ],
+            "properties": {
+             "Euler": {
+              "required": [
+               "Order"
+              ],
+              "properties": {
+               "Order": {
+                "enum": [
+                 "XYX",
+                 "XZX",
+                 "YXY",
+                 "YZY",
+                 "ZXZ",
+                 "ZYZ"
+                ]
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "if": {
+            "minItems": 3,
+            "maxItems": 3
+           },
+           "then": {
+            "prefixItems": [
+             true,
+             {
+              "minimum": -90,
+              "maximum": 90
+             },
+             true
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "minItems": 4,
+           "maxItems": 4
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "anyOf": [
+        {
+         "required": [
+          "SpatialQualifier"
+         ],
+         "properties": {
+          "SpatialQualifier": {
+           "required": [
+            "Formats",
+            "Attributes"
+           ],
+           "properties": {
+            "Formats": {
+             "required": [
+              "OrientationFormat"
+             ],
+             "properties": {
+              "OrientationFormat": {
+               "const": "Quaternion"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        {
+         "properties": {
+          "Orientation": {
+           "required": [
+            "SpatialQualifier"
+           ],
+           "properties": {
+            "SpatialQualifier": {
+             "required": [
+              "Formats",
+              "Attributes"
+             ],
+             "properties": {
+              "Formats": {
+               "required": [
+                "OrientationFormat"
+               ],
+               "properties": {
+                "OrientationFormat": {
+                 "const": "Quaternion"
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
     "properties": {
      "Header": {
       "type": "string",
@@ -30325,7 +31561,7 @@
      },
      "SpatialQualifier": {
       "$ref": "#/components/schemas/TFA_V15_SpatialQualifier",
-      "description": "Spatial Qualifier stating the conventions by which the Position and the Orientation of this Spatial Attitude are to be read."
+      "description": "Spatial Qualifier stating the conventions by which the Position and the Orientation of this Spatial Attitude are to be read. An Orientation of four numbers requires one (here or in the Orientation) with the OrientationFormat Quaternion and the Order and the Convention of the Quaternion. A Qualifier of the Orientation overrides this one."
      },
      "DataXMData": {
       "$ref": "#/components/schemas/PTF_V10_DataExchangeMetadata",
@@ -30347,6 +31583,316 @@
      "ObjectSpatialAttitudeID",
      "Position",
      "Orientation"
+    ],
+    "allOf": [
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "Orientation": {
+         "not": {
+          "required": [
+           "SpatialQualifier"
+          ]
+         }
+        },
+        "SpatialQualifier": {
+         "required": [
+          "Formats"
+         ],
+         "properties": {
+          "Formats": {
+           "required": [
+            "OrientationFormat"
+           ],
+           "properties": {
+            "OrientationFormat": {
+             "const": "Quaternion"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "minItems": 4,
+           "maxItems": 4
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "Orientation": {
+         "not": {
+          "required": [
+           "SpatialQualifier"
+          ]
+         }
+        },
+        "SpatialQualifier": {
+         "required": [
+          "Formats"
+         ],
+         "properties": {
+          "Formats": {
+           "required": [
+            "OrientationFormat"
+           ],
+           "properties": {
+            "OrientationFormat": {
+             "const": "EulerAngles"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "minItems": 3,
+           "maxItems": 3
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "required": [
+        "SpatialQualifier"
+       ],
+       "properties": {
+        "Orientation": {
+         "not": {
+          "required": [
+           "SpatialQualifier"
+          ]
+         }
+        },
+        "SpatialQualifier": {
+         "required": [
+          "Attributes"
+         ],
+         "properties": {
+          "Attributes": {
+           "required": [
+            "Euler"
+           ],
+           "properties": {
+            "Euler": {
+             "required": [
+              "Order"
+             ],
+             "properties": {
+              "Order": {
+               "enum": [
+                "XYX",
+                "XZX",
+                "YXY",
+                "YZY",
+                "ZXZ",
+                "ZYZ"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "if": {
+            "minItems": 3,
+            "maxItems": 3
+           },
+           "then": {
+            "prefixItems": [
+             true,
+             {
+              "minimum": 0,
+              "maximum": 180
+             },
+             true
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "Orientation": {
+         "not": {
+          "required": [
+           "SpatialQualifier"
+          ]
+         }
+        }
+       },
+       "not": {
+        "required": [
+         "SpatialQualifier"
+        ],
+        "properties": {
+         "SpatialQualifier": {
+          "required": [
+           "Attributes"
+          ],
+          "properties": {
+           "Attributes": {
+            "required": [
+             "Euler"
+            ],
+            "properties": {
+             "Euler": {
+              "required": [
+               "Order"
+              ],
+              "properties": {
+               "Order": {
+                "enum": [
+                 "XYX",
+                 "XZX",
+                 "YXY",
+                 "YZY",
+                 "ZXZ",
+                 "ZYZ"
+                ]
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "if": {
+            "minItems": 3,
+            "maxItems": 3
+           },
+           "then": {
+            "prefixItems": [
+             true,
+             {
+              "minimum": -90,
+              "maximum": 90
+             },
+             true
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "Orientation": {
+         "properties": {
+          "Orientation": {
+           "minItems": 4,
+           "maxItems": 4
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "anyOf": [
+        {
+         "required": [
+          "SpatialQualifier"
+         ],
+         "properties": {
+          "SpatialQualifier": {
+           "required": [
+            "Formats",
+            "Attributes"
+           ],
+           "properties": {
+            "Formats": {
+             "required": [
+              "OrientationFormat"
+             ],
+             "properties": {
+              "OrientationFormat": {
+               "const": "Quaternion"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        {
+         "properties": {
+          "Orientation": {
+           "required": [
+            "SpatialQualifier"
+           ],
+           "properties": {
+            "SpatialQualifier": {
+             "required": [
+              "Formats",
+              "Attributes"
+             ],
+             "properties": {
+              "Formats": {
+               "required": [
+                "OrientationFormat"
+               ],
+               "properties": {
+                "OrientationFormat": {
+                 "const": "Quaternion"
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
     ],
     "properties": {
      "Header": {
@@ -30406,7 +31952,7 @@
      },
      "SpatialQualifier": {
       "$ref": "#/components/schemas/TFA_V15_SpatialQualifier_InDEM",
-      "description": "Spatial Qualifier stating the conventions by which the Position and the Orientation of this Spatial Attitude are to be read."
+      "description": "Spatial Qualifier stating the conventions by which the Position and the Orientation of this Spatial Attitude are to be read. An Orientation of four numbers requires one (here or in the Orientation) with the OrientationFormat Quaternion and the Order and the Convention of the Quaternion. A Qualifier of the Orientation overrides this one."
      },
      "DescrMetadata": {
       "type": "string",
@@ -30441,6 +31987,10 @@
      "TextObjectID": {
       "type": "string",
       "description": "Identifier of the Text Object."
+     },
+     "LocationName": {
+      "type": "string",
+      "description": "Name, as a person says it, of the Location where this Text Object is (e.g., living room)."
      },
      "TextObjectTime": {
       "$ref": "#/components/schemas/OSD_V15_SimpleTime",
@@ -30673,6 +32223,400 @@
       "description": "Human-readable descriptive metadata of the Time instance (plain text, max 2048 characters)."
      }
     }
+   },
+   "OSD_V15_TimeExpression": {
+    "title": "Time Expression V1.5",
+    "description": "How an event or time interval is expressed: an absolute time, an interval, a relative time, a coded time or a schedule (RFC 5545).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "Header",
+     "Kind"
+    ],
+    "properties": {
+     "Header": {
+      "type": "string",
+      "const": "OSD-TEX-V1.5"
+     },
+     "InstanceID": {
+      "type": "string",
+      "description": "Identifier of the TimeExpression instance (unique within its context)."
+     },
+     "TimeExpressionID": {
+      "type": "string",
+      "description": "Globally unique identifier for this TimeExpression definition."
+     },
+     "Kind": {
+      "type": "string",
+      "enum": [
+       "absolute",
+       "interval",
+       "relative",
+       "coded",
+       "schedule"
+      ],
+      "description": "Expression type selector."
+     },
+     "Absolute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Value"
+      ],
+      "description": "Absolute Time. Required when Kind = absolute.",
+      "properties": {
+       "Value": {
+        "$ref": "#/components/schemas/OSD_V15_Time",
+        "description": "Time instant."
+       },
+       "Label": {
+        "type": "string",
+        "description": "Human-friendly label for the absolute time."
+       }
+      }
+     },
+     "Interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Start",
+       "End"
+      ],
+      "description": "Time Interval. Required when Kind = interval.",
+      "properties": {
+       "Start": {
+        "$ref": "#/components/schemas/OSD_V15_Time",
+        "description": "Start time."
+       },
+       "End": {
+        "$ref": "#/components/schemas/OSD_V15_Time",
+        "description": "End time."
+       },
+       "Closed": {
+        "type": "string",
+        "enum": [
+         "both",
+         "left",
+         "right",
+         "none"
+        ],
+        "default": "both",
+        "description": "Endpoint inclusion semantics."
+       },
+       "Approximate": {
+        "type": "boolean",
+        "default": false,
+        "description": "Boundary times may be approximate."
+       }
+      }
+     },
+     "Relative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Anchor",
+       "Quantity",
+       "Unit"
+      ],
+      "description": "Relative Time. Required when Kind = relative.",
+      "properties": {
+       "Anchor": {
+        "$ref": "#/components/schemas/OSD_V15_Time",
+        "description": "Anchor time."
+       },
+       "Quantity": {
+        "type": "number",
+        "description": "Numeric offset magnitude."
+       },
+       "Unit": {
+        "type": "string",
+        "enum": [
+         "seconds",
+         "minutes",
+         "hours",
+         "days",
+         "weeks",
+         "months",
+         "quarters",
+         "years"
+        ],
+        "description": "Offset unit."
+       },
+       "Approximate": {
+        "type": "boolean",
+        "default": false,
+        "description": "Computed target may be approximate."
+       }
+      }
+     },
+     "Coded": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Pattern"
+      ],
+      "description": "Coded Time. Required when Kind = coded.",
+      "properties": {
+       "Pattern": {
+        "type": "string",
+        "enum": [
+         "season_year",
+         "weekday_next_week",
+         "weekday_this_week",
+         "named_period"
+        ],
+        "description": "Coded pattern selector."
+       },
+       "Season": {
+        "type": "string",
+        "enum": [
+         "spring",
+         "summer",
+         "autumn",
+         "winter"
+        ],
+        "description": "Season for season_year."
+       },
+       "Year": {
+        "type": "integer",
+        "description": "Year for season_year."
+       },
+       "Weekday": {
+        "type": "string",
+        "enum": [
+         "MO",
+         "TU",
+         "WE",
+         "TH",
+         "FR",
+         "SA",
+         "SU"
+        ],
+        "description": "Weekday code."
+       },
+       "WeekOffset": {
+        "type": "integer",
+        "description": "Integer offset for next/this week patterns."
+       },
+       "Anchor": {
+        "$ref": "#/components/schemas/OSD_V15_Time",
+        "description": "Reference time used by certain coded computations."
+       },
+       "Named": {
+        "type": "string",
+        "enum": [
+         "end_of_month",
+         "start_of_quarter",
+         "end_of_quarter",
+         "start_of_year",
+         "end_of_year"
+        ],
+        "description": "Named period."
+       },
+       "Approximate": {
+        "type": "boolean",
+        "default": false,
+        "description": "Result may be approximate."
+       }
+      }
+     },
+     "Schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Dtstart"
+      ],
+      "description": "Time Schedule. Required when Kind = schedule.",
+      "properties": {
+       "Dtstart": {
+        "$ref": "#/components/schemas/OSD_V15_Time",
+        "description": "Start date/time of the schedule."
+       },
+       "RruleObject": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "Freq"
+        ],
+        "description": "RRULE Object.",
+        "properties": {
+         "Freq": {
+          "type": "string",
+          "enum": [
+           "DAILY",
+           "WEEKLY",
+           "MONTHLY",
+           "YEARLY"
+          ],
+          "description": "Frequency."
+         },
+         "Interval": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "Interval between recurrences."
+         },
+         "Count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of occurrences."
+         },
+         "Until": {
+          "$ref": "#/components/schemas/OSD_V15_Time",
+          "description": "End date/time for recurrence."
+         },
+         "ByDay": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "MO",
+            "TU",
+            "WE",
+            "TH",
+            "FR",
+            "SA",
+            "SU"
+           ]
+          },
+          "description": "Array of weekdays."
+         },
+         "ByMonth": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 12
+          },
+          "description": "Array of months."
+         },
+         "ByMonthDay": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": -31,
+           "maximum": 31
+          },
+          "description": "Array of month days."
+         }
+        }
+       },
+       "RruleString": {
+        "type": "string",
+        "description": "RRULE per RFC 5545."
+       },
+       "Rdate": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/OSD_V15_Time"
+        },
+        "description": "Array of explicitly included dates."
+       },
+       "Exdate": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/OSD_V15_Time"
+        },
+        "description": "Array of explicitly excluded dates."
+       }
+      }
+     },
+     "DataXMData": {
+      "$ref": "#/components/schemas/PTF_V10_DataExchangeMetadata",
+      "description": "Metadata optionally supporting regulated or controlled exchange of this Time Expression instance, as defined by AIF V3.0."
+     },
+     "DescrMetadata": {
+      "type": "string",
+      "maxLength": 2048
+     }
+    },
+    "allOf": [
+     {
+      "then": {
+       "required": [
+        "Absolute"
+       ]
+      },
+      "if": {
+       "required": [
+        "Kind"
+       ],
+       "properties": {
+        "Kind": {
+         "const": "absolute"
+        }
+       }
+      }
+     },
+     {
+      "then": {
+       "required": [
+        "Interval"
+       ]
+      },
+      "if": {
+       "required": [
+        "Kind"
+       ],
+       "properties": {
+        "Kind": {
+         "const": "interval"
+        }
+       }
+      }
+     },
+     {
+      "then": {
+       "required": [
+        "Relative"
+       ]
+      },
+      "if": {
+       "required": [
+        "Kind"
+       ],
+       "properties": {
+        "Kind": {
+         "const": "relative"
+        }
+       }
+      }
+     },
+     {
+      "then": {
+       "required": [
+        "Coded"
+       ]
+      },
+      "if": {
+       "required": [
+        "Kind"
+       ],
+       "properties": {
+        "Kind": {
+         "const": "coded"
+        }
+       }
+      }
+     },
+     {
+      "then": {
+       "required": [
+        "Schedule"
+       ]
+      },
+      "if": {
+       "required": [
+        "Kind"
+       ],
+       "properties": {
+        "Kind": {
+         "const": "schedule"
+        }
+       }
+      }
+     }
+    ]
    },
    "OSD_V15_Time_InDEM": {
     "title": "Time V1.5",
@@ -31103,6 +33047,10 @@
      "VisualObjectID": {
       "type": "string",
       "description": "Identifier of the Visual Object."
+     },
+     "LocationName": {
+      "type": "string",
+      "description": "Name, as a person says it, of the Location where this Visual Object is (e.g., living room)."
      },
      "VisualObjectSpaceTime": {
       "$ref": "#/components/schemas/OSD_V15_SpaceTime",
@@ -34603,7 +36551,7 @@
     ]
    },
    "TFA_V15_LocationQualifier": {
-    "title": "LocationQualifier V1.5",
+    "title": "Location Qualifier V1.5",
     "description": "Location categories, formats, and implementation-defined attributes.",
     "type": "object",
     "required": [
@@ -34928,7 +36876,7 @@
     ]
    },
    "TFA_V15_NNModelExtensions_InDEM": {
-    "title": "NN Mode lExtensions V1.5",
+    "title": "NN Model Extensions V1.5",
     "type": "string",
     "enum": [
      "engine",
@@ -34971,7 +36919,7 @@
     ]
    },
    "TFA_V15_NonBlCProgramFormats": {
-    "title": "NonBlCProgramFormats",
+    "title": "Non-BlC Program Formats V1.5",
     "type": "string",
     "enum": [
      "C",
@@ -35028,7 +36976,7 @@
     ]
    },
    "TFA_V15_OfflineMapContentFormats": {
-    "title": "OfflineMapContentFormats",
+    "title": "Offline Map Content Formats V1.5",
     "type": "string",
     "oneOf": [
      {
@@ -35128,7 +37076,7 @@
     }
    },
    "TFA_V15_PCM": {
-    "title": "PCM",
+    "title": "PCM V1.5",
     "type": "object",
     "properties": {
      "Header": {
@@ -35158,7 +37106,7 @@
     }
    },
    "TFA_V15_ProgramFormats": {
-    "title": "ProgramFormats",
+    "title": "Program Formats V1.5",
     "type": "string",
     "enum": [
      "ProgramFormat1"
@@ -35343,7 +37291,7 @@
     }
    },
    "TFA_V15_RealCurrencies": {
-    "title": "RealCurrencies",
+    "title": "Real Currencies V1.5",
     "type": "string",
     "enum": [
      "AED",
@@ -35527,7 +37475,7 @@
     ]
    },
    "TFA_V15_RealCurrencies_InDEM": {
-    "title": "RealCurrencies",
+    "title": "Real Currencies V1.5",
     "type": "string",
     "enum": [
      "AED",
@@ -35711,7 +37659,7 @@
     ]
    },
    "TFA_V15_RegulationTypes_InDEM": {
-    "title": "Regulation Types v1.5",
+    "title": "Regulation Types V1.5",
     "type": "string",
     "enum": [
      "AI Act",
@@ -35724,7 +37672,7 @@
    },
    "TFA_V15_SpatialQualifier": {
     "title": "Spatial Qualifier V1.5",
-    "description": "Qualifier stating the conventions by which the numbers of a Spatial Attitude, of Spatial Data and of Pointing Data are to be read: the representation, the reference frame, the axes and their handedness, the units and the order of the rotations. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; a quaternion (w, x, y, z). A Data Type with no stated default does not state its conventions. A Qualifier carried by a Data Type that contains another (a Path of Points of View, a Spatial Attitude with its Position and Orientation) applies to what it contains, unless the contained Data Type carries its own.",
+    "description": "Qualifier stating the conventions by which the numbers of a Spatial Attitude, of Spatial Data and of Pointing Data are to be read: the representation, the reference frame, the axes and their handedness, the units and the order of the rotations. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; there is no default for a quaternion. A Data Type with no stated default does not state its conventions. A Qualifier carried by a Data Type that contains another (a Path of Points of View, a Spatial Attitude with its Position and Orientation) applies to what it contains, unless the contained Data Type carries its own. When the OrientationFormat is Quaternion, Quaternion.Order and Quaternion.Convention shall be stated: there is no default for them. Unless RotationDirection states otherwise, an orientation is the rotation that takes a vector from the body axes to the frame axes.",
     "type": "object",
     "required": [
      "Header",
@@ -35732,6 +37680,47 @@
      "SubTypes",
      "Formats",
      "Attributes"
+    ],
+    "allOf": [
+     {
+      "if": {
+       "required": [
+        "Formats"
+       ],
+       "properties": {
+        "Formats": {
+         "required": [
+          "OrientationFormat"
+         ],
+         "properties": {
+          "OrientationFormat": {
+           "const": "Quaternion"
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "Attributes"
+       ],
+       "properties": {
+        "Attributes": {
+         "required": [
+          "Quaternion"
+         ],
+         "properties": {
+          "Quaternion": {
+           "required": [
+            "Order",
+            "Convention"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
     ],
     "additionalProperties": false,
     "properties": {
@@ -35782,7 +37771,7 @@
          "EulerAngles",
          "Quaternion"
         ],
-        "description": "How an orientation is expressed: three Euler angles, or a quaternion (four numbers, which has no gimbal lock)."
+        "description": "How an orientation is expressed: three Euler angles (three numbers), or a quaternion (four numbers, which has no gimbal lock). The number of the values of the orientation shall agree with it. If Quaternion, Attributes.Quaternion.Order and Attributes.Quaternion.Convention are required."
        }
       }
      },
@@ -35828,6 +37817,10 @@
            }
           ],
           "description": "The origin as a geodetic point, in the Datum of Geodetic (WGS84 when absent)."
+         },
+         "NorthAxis": {
+          "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__Axis",
+          "description": "The axis of this frame that points to geographic north. If absent, it is +Y for an East-North-Up frame (the default of ISO 8855); a frame whose axes are not those of the default and that does not state it does not state where north is."
          },
          "OriginObjectID": {
           "type": "string",
@@ -35905,6 +37898,14 @@
          "Clockwise"
         ],
         "description": "Sense of a positive rotation about an axis, seen looking against the axis."
+       },
+       "RotationDirection": {
+        "type": "string",
+        "enum": [
+         "BodyToFrame",
+         "FrameToBody"
+        ],
+        "description": "What the orientation maps. BodyToFrame: the rotation takes a vector expressed in the body axes to the same vector in the axes of the reference frame. FrameToBody: the inverse rotation. If absent, BodyToFrame."
        },
        "Euler": {
         "type": "object",
@@ -36026,7 +38027,7 @@
    },
    "TFA_V15_SpatialQualifier_InDEM": {
     "title": "Spatial Qualifier V1.5",
-    "description": "Qualifier stating the conventions by which the numbers of a Spatial Attitude, of Spatial Data and of Pointing Data are to be read: the representation, the reference frame, the axes and their handedness, the units and the order of the rotations. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; a quaternion (w, x, y, z). A Data Type with no stated default does not state its conventions. A Qualifier carried by a Data Type that contains another (a Path of Points of View, a Spatial Attitude with its Position and Orientation) applies to what it contains, unless the contained Data Type carries its own.",
+    "description": "Qualifier stating the conventions by which the numbers of a Spatial Attitude, of Spatial Data and of Pointing Data are to be read: the representation, the reference frame, the axes and their handedness, the units and the order of the rotations. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; there is no default for a quaternion. A Data Type with no stated default does not state its conventions. A Qualifier carried by a Data Type that contains another (a Path of Points of View, a Spatial Attitude with its Position and Orientation) applies to what it contains, unless the contained Data Type carries its own. When the OrientationFormat is Quaternion, Quaternion.Order and Quaternion.Convention shall be stated: there is no default for them. Unless RotationDirection states otherwise, an orientation is the rotation that takes a vector from the body axes to the frame axes.",
     "type": "object",
     "required": [
      "Header",
@@ -36034,6 +38035,47 @@
      "SubTypes",
      "Formats",
      "Attributes"
+    ],
+    "allOf": [
+     {
+      "if": {
+       "required": [
+        "Formats"
+       ],
+       "properties": {
+        "Formats": {
+         "required": [
+          "OrientationFormat"
+         ],
+         "properties": {
+          "OrientationFormat": {
+           "const": "Quaternion"
+          }
+         }
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "Attributes"
+       ],
+       "properties": {
+        "Attributes": {
+         "required": [
+          "Quaternion"
+         ],
+         "properties": {
+          "Quaternion": {
+           "required": [
+            "Order",
+            "Convention"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
     ],
     "additionalProperties": false,
     "properties": {
@@ -36084,7 +38126,7 @@
          "EulerAngles",
          "Quaternion"
         ],
-        "description": "How an orientation is expressed: three Euler angles, or a quaternion (four numbers, which has no gimbal lock)."
+        "description": "How an orientation is expressed: three Euler angles (three numbers), or a quaternion (four numbers, which has no gimbal lock). The number of the values of the orientation shall agree with it. If Quaternion, Attributes.Quaternion.Order and Attributes.Quaternion.Convention are required."
        }
       }
      },
@@ -36130,6 +38172,10 @@
            }
           ],
           "description": "The origin as a geodetic point, in the Datum of Geodetic (WGS84 when absent)."
+         },
+         "NorthAxis": {
+          "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__Axis_InDEM",
+          "description": "The axis of this frame that points to geographic north. If absent, it is +Y for an East-North-Up frame (the default of ISO 8855); a frame whose axes are not those of the default and that does not state it does not state where north is."
          },
          "OriginObjectID": {
           "type": "string",
@@ -36207,6 +38253,14 @@
          "Clockwise"
         ],
         "description": "Sense of a positive rotation about an axis, seen looking against the axis."
+       },
+       "RotationDirection": {
+        "type": "string",
+        "enum": [
+         "BodyToFrame",
+         "FrameToBody"
+        ],
+        "description": "What the orientation maps. BodyToFrame: the rotation takes a vector expressed in the body axes to the same vector in the axes of the reference frame. FrameToBody: the inverse rotation. If absent, BodyToFrame."
        },
        "Euler": {
         "type": "object",
@@ -36346,7 +38400,7 @@
     ]
    },
    "TFA_V15_SpeechContentFormats": {
-    "title": "SpeechContentFormats",
+    "title": "Speech Content Formats V1.5",
     "type": "string",
     "oneOf": [
      {
@@ -36892,7 +38946,7 @@
     }
    },
    "TFA_V15_TextStaticFormats": {
-    "title": "Text Static Formats V1.6",
+    "title": "Text Static Formats V1.5",
     "type": "string",
     "enum": [
      "ASCII",
@@ -37520,7 +39574,7 @@
     ]
    },
    "TFA_V15_Visual2DStaticFormats": {
-    "title": "Visual2DStaticFormats",
+    "title": "Visual 2D Static Formats V1.5",
     "type": "string",
     "oneOf": [
      {
@@ -37562,7 +39616,7 @@
     ]
    },
    "TFA_V15_Visual3DDynamicFormats": {
-    "title": "Visual 3 DDynamic Formats V1.5",
+    "title": "Visual 3D Dynamic Formats V1.5",
     "type": "string",
     "oneOf": [
      {

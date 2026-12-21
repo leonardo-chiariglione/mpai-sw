@@ -80,7 +80,9 @@ public static class XrvShow
     }
 
     public static string ShowControlStatus(bool re, string id, string command) =>
-        Status(re ? StatusKind.REOperator : StatusKind.VEOperator, id, new JsonObject { ["ShowControl"] = command });
+        Status(re ? StatusKind.REOperator : StatusKind.VEOperator, id, new JsonObject { ["ShowConsole"] = new JsonObject {
+            ["Header"] = "XRV-SHC-V1.0", ["ShowConsoleID"] = id + "-sc", ["UEnvironmentID"] = Environment, ["ShowConsoleTime"] = Time(id + "-sc-t"),
+            ["ShowConsoleData"] = new JsonArray(new JsonObject { ["ShowControl"] = command }) } });
 
     // The text of an ID Port message.
     public static string IdOf(string json) => TextId.Read(json).Text;

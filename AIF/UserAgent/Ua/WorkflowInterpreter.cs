@@ -190,7 +190,7 @@ public sealed class WorkflowInterpreter
         var streams = bound.ToList();
         bound.Clear();
         var withDevices = streams.Where(s => s.FromDevice || s.Kind == StepKind.Deliver).ToList();
-        if (withDevices.Count > 0) BindDevices(withDevices, stop);
+        if (withDevices.Count > 0) await BindDevicesAsync(withDevices, stop);
         streams = streams.Except(withDevices).ToList();
         foreach (var group in streams.GroupBy(s => s.Text!))
         {
@@ -262,31 +262,63 @@ public sealed class WorkflowInterpreter
     // boundary Ports streamed from it, as it comes; what a boundary Port gives
     // delivered to the device it is delivered to, as it comes. A device unknown to
     // this User Agent stops the workflow before anything is bound.
-    private void BindDevices(IReadOnlyList<Step> steps, CancellationToken stop)
+    //
+    // WHAT THE DEVICES HOLD WHEN THEY ARE BOUND IS GIVEN BEFORE ANYTHING IS ASKED (N-90): a datum a device has at once - a file chosen on
+    // the page, data given ready-made - is written before any Port of the binding is read. A Module run by exchange runs on what was
+    // written when it is first read: a read that came between the writes ran it on part of its inputs and used them up, and the rest
+    // started a second run on the rest, so neither gave its outputs. A device with nothing yet - a microphone, a keyboard - is not waited for.
+    private async Task BindDevicesAsync(IReadOnlyList<Step> steps, CancellationToken stop)
     {
         var token = CancellationTokenSource.CreateLinkedTokenSource(stop, endOfWorkflow.Token).Token;
-        foreach (var group in steps.GroupBy(s => s.Text!))
+        var groups = steps.GroupBy(s => s.Text!).ToList();
+        var held = new List<(string DataType, int PortNumber, string Json)>();
+        foreach (var group in groups)
         {
             var device = devices.Device(group.Key)
                 ?? throw new InvalidOperationException($"line {group.First().Line}: no device \"{group.Key}\" is known to this User Agent.");
             boundDevices.Add((group.Key, device));
 
             var into = group.Where(s => s.FromDevice).ToDictionary(s => s.Port!.DataType, s => s.Port!, StringComparer.Ordinal);
-            if (into.Count > 0)
-                playing.Add(Task.Run(async () =>
+            if (into.Count == 0) continue;
+            var items = device.ReadAsync(token).GetAsyncEnumerator(token);
+            ValueTask<bool>? first = items.MoveNextAsync();
+            if (first.Value.IsCompletedSuccessfully)
+            {
+                if (!first.Value.Result) { await items.DisposeAsync(); continue; }
+                var (dataType, json) = items.Current;
+                if (into.TryGetValue(dataType, out var port)) held.Add((dataType, port.PortNumber, json));
+                first = null;
+            }
+            var pending = first;
+            playing.Add(Task.Run(async () =>
+            {
+                try
                 {
-                    try
+                    await using (items)
                     {
-                        await foreach (var (dataType, json) in device.ReadAsync(token))
-                            if (into.TryGetValue(dataType, out var port))
-                            {
-                                WriteOutcome(await north.InputWriteAsync(ModuleId, dataType, port.PortNumber, json, -1), token);
-                                Answered(dataType, json);
-                            }
+                        if (pending is { } p) { if (!await p) return; await IntoAsync(items.Current); }
+                        while (await items.MoveNextAsync()) await IntoAsync(items.Current);
                     }
-                    catch (OperationCanceledException) { }
-                }));
+                }
+                catch (OperationCanceledException) { }
+            }));
 
+            async Task IntoAsync((string DataType, string Json) datum)
+            {
+                if (!into.TryGetValue(datum.DataType, out var port)) return;
+                WriteOutcome(await north.InputWriteAsync(ModuleId, datum.DataType, port.PortNumber, datum.Json, -1), token);
+                Answered(datum.DataType, datum.Json);
+            }
+        }
+        foreach (var (dataType, portNumber, json) in held)
+        {
+            WriteOutcome(await north.InputWriteAsync(ModuleId, dataType, portNumber, json, -1), token);
+            Answered(dataType, json);
+        }
+
+        foreach (var group in groups)
+        {
+            var device = devices.Device(group.Key)!;
             foreach (var d in group.Where(s => s.Kind == StepKind.Deliver))
             {
                 var port = d.Port!;
@@ -418,7 +450,7 @@ public sealed class WorkflowInterpreter
     {
         var (err, moduleId) = await north.StartFlowAsync(module);
         if (err != AifError.OK)
-            throw new InvalidOperationException($"the Controller would not start {module}: {err}.");
+            throw new InvalidOperationException($"the Controller would not start {module}: {err}" + (north.StartRefusal is { Length: > 0 } why ? $" - {why}" : "") + ".");
         running[module] = moduleId;
         say($"[C] started {module}");
     }

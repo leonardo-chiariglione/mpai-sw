@@ -834,19 +834,27 @@ public sealed partial class ControllerApi : IControllerApi, IDisposable
             return _running.TryGetValue(moduleName, out var started) ? _ua.SharedStorage(started.Id) : null;
     }
 
-    // Write every input, read every output: one exchange, built on the data path.
-    // It is lenient where InputWrite is not - a datum for a Port the Module does
-    // not declare is passed on, and meets no connection - because every client
-    // and workflow was written against it. On a Module started (it is addressed by its MODULE_ID): one that is not answers NOT_STARTED.
+    // Write every input, read every output: one exchange, built on the data path. On a Module started (it is addressed by its MODULE_ID): one that is
+    // not answers NOT_STARTED. A datum for an Input Port the Module does not declare answers NO_SUCH_PORT, and one whose Header names a Data Type
+    // its Port does not accept TYPE_NOT_ACCEPTED; then nothing is written, as InputWrite answers (N-92, 2026-12-21: they were passed on).
     public Result Advance(int moduleId, IEnumerable<Datum> inputs)
     {
         var moduleName = NameOf(moduleId);
+        inputs = inputs.ToList();
 
         // A Continuous Module: the inputs written, and what is pending at its
         // boundary outputs now, one Message of each; nothing waits for more.
         int? continuousId = null;
         lock (_tables)
-            if (_running.TryGetValue(moduleName, out var s) && _ua.IsContinuous(s.Id)) continuousId = s.Id;
+            if (_running.TryGetValue(moduleName, out var s) && !s.Stopped)
+            {
+                foreach (var d in inputs)
+                {
+                    if (PortOf(s, "Input", d.DataType, d.PortNumber) is not { } port) return new Result(AifError.NoSuchPort, Array.Empty<Datum>());
+                    if (HeaderOf(d.Json) is { } header && !port.Accepts(header)) return new Result(AifError.TypeNotAccepted, Array.Empty<Datum>());
+                }
+                if (_ua.IsContinuous(s.Id)) continuousId = s.Id;
+            }
         if (continuousId is int cid)
         {
             foreach (var d in inputs)

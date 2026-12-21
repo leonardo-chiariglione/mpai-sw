@@ -179,7 +179,7 @@ public sealed class CueEngine
                 var match = (have?["IndividualStatuses"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(s => idKey is not null && JsonNode.DeepEquals(s[idKey], wanted[idKey]));
                 words.Add(Mpai.Xrv.Behaviour.Words(match ?? wanted, wanted));
             }
-            if (words.Count == 0 && have?["ShowControl"] is JsonValue control) words.Add($"ShowControl {control}");
+            if (words.Count == 0 && StatusObject.ShowControlOf(have) is { } control) words.Add($"ShowControl {control}");
             parts.Add($"{info.StatusKey} ({info.StatusHeader}): {(words.Count == 0 ? "met" : string.Join("; ", words))}");
         }
         return string.Join(" + ", parts);

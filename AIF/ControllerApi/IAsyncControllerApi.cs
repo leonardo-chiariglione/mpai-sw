@@ -13,6 +13,9 @@ namespace Mpai.Aif.Api;
 public interface IAsyncControllerApi
 {
     Task<(AifError Error, int ModuleId)> StartFlowAsync(string moduleName);
+
+    // Why the Controller refused the last Module it was asked to start (MODULE_Start answers FAILED or NOT_TRUSTED, and the reason; CTR-6): null where it is not known.
+    string? StartRefusal => null;
     Task<ControllerApi.Result> AdvanceAsync(int moduleId, IEnumerable<ControllerApi.Datum> inputs);
 
     // THE SAME EXCHANGE, SAYING WHAT IS WANTED: the Output Ports the caller will
@@ -55,6 +58,8 @@ public static class ControllerApiAsync
     {
         private readonly IControllerApi api;
         public OnThePool(IControllerApi api) => this.api = api;
+
+        public string? StartRefusal => (api as ControllerApi)?.StartRefusal;
 
         public Task<(AifError Error, int ModuleId)> StartFlowAsync(string moduleName) =>
             Task.Run(() => (api.StartFlow(moduleName, out var id), id));

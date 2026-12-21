@@ -207,9 +207,9 @@ public class StorageTests
         result["the central control lists"] = Rule("list");
         api.StopFlow(mpc);
 
-        // A StorageControl that names an AIM not of the Module.
-        try { api.StartFlow("1TST-MPX-V1.0-I01", out var mpx); result["TST-MPX"] = "started"; api.StopFlow(mpx); }
-        catch (InvalidOperationException refused) { result["TST-MPX"] = "refused: " + refused.Message; }
+        // A StorageControl that names an AIM not of the Module. MODULE_Start answers FAILED and the reason (CTR-6, 2026-12-20), never an exception.
+        if (api.StartFlow("1TST-MPX-V1.0-I01", out var mpx) == AifError.OK) { result["TST-MPX"] = "started"; api.StopFlow(mpx); }
+        else result["TST-MPX"] = "refused: " + api.StartRefusal;
 
         Expected.Match("storage-central.json", result);
     }

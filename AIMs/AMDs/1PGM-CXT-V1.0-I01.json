@@ -113,7 +113,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-CDD-V1.0-I01",
         "AIMInstID": "1PGM-CDD-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -121,7 +121,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-ASE-V1.0-I01",
         "AIMInstID": "1PGM-ASE-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -129,7 +129,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-VSE-V1.0-I01",
         "AIMInstID": "1PGM-VSE-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -137,7 +137,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-AVA-V1.0-I01",
         "AIMInstID": "1PGM-AVA-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -145,7 +145,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-USD-V1.0-I01",
         "AIMInstID": "1PGM-USD-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -153,7 +153,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-CDM-V1.0-I01",
         "AIMInstID": "1PGM-CDM-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     }
   ],

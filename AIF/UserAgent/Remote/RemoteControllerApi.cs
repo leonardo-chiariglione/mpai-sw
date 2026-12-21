@@ -168,6 +168,44 @@ public sealed class RemoteControllerApi : IControllerApi, IDisposable
         foreach (var name in started.Where(s => s.Value == moduleId).Select(s => s.Key).ToList()) started.Remove(name);
     }
 
+    // WHERE THE AIM METADATA OF THE MODULES IS: a folder of L3s, one file <AIMInstID>.json each. By default the AIMs/AMDs of the repository the client
+    // runs in, where there is one; null where there is none, and the client then probes the outputs (see Advance).
+    public string? MetadataFolder { get; set; } = DefaultMetadataFolder();
+
+    private static string? DefaultMetadataFolder()
+    {
+        try { var folder = System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, "AIMs", "AMDs"); return System.IO.Directory.Exists(folder) ? folder : null; }
+        catch (Exception) { return null; }
+    }
+
+    // THE OUTPUT PORTS AN L3 DECLARES, by Data Type and Port Number. A Port that states no number is the n-th Output Port of its Data Type, as the
+    // Controller numbers it at import; a Port of a list of Data Types counts once for each of them. Null where the L3 is not there or cannot be read.
+    public static List<(string DataType, int PortNumber)>? DeclaredOutputs(string? folder, string module)
+    {
+        if (folder is null) return null;
+        var file = System.IO.Path.Combine(folder, module + ".json");
+        if (!System.IO.File.Exists(file)) return null;
+        try
+        {
+            if (JsonNode.Parse(System.IO.File.ReadAllText(file)) is not JsonObject l3 || l3["ExternalPorts"] is not JsonArray ports) return null;
+            var seen = new Dictionary<string, int>(StringComparer.Ordinal);
+            var result = new List<(string DataType, int PortNumber)>();
+            foreach (var port in ports.OfType<JsonObject>().Where(p => (string?)p["Direction"] == "Output"))
+            {
+                var types = port["DataType"] is JsonArray set ? set.Select(t => (string?)t).OfType<string>().ToList()
+                          : (string?)port["DataType"] is { } one ? new List<string> { one } : new List<string>();
+                foreach (var type in types)
+                {
+                    var nth = seen[type] = seen.GetValueOrDefault(type) + 1;
+                    var number = port["PortNumber"] is JsonValue v && v.TryGetValue<int>(out var declared) ? declared : nth;
+                    if (!result.Contains((type, number))) result.Add((type, number));
+                }
+            }
+            return result;
+        }
+        catch (System.Text.Json.JsonException) { return null; }
+    }
+
     public ControllerApi.Result Advance(
         int moduleId,
         IEnumerable<ControllerApi.Datum> inputs)
@@ -196,41 +234,26 @@ public sealed class RemoteControllerApi : IControllerApi, IDisposable
                 return new ControllerApi.Result(AifError.Failed, Array.Empty<ControllerApi.Datum>());
         }
 
-        // WHICH OUTPUTS TO ASK FOR. MAS delivers one Port at a time, so the RCA
-        // asks for the Data Types it can read - every type it has a codec for.
-        // A Port that produced nothing answers 404, which is not an error here:
-        // it simply did not fire this run.
+        // WHICH OUTPUTS TO ASK FOR. MAS delivers one Port at a time and has no route that lists the Ports of a Module, so the client reads them from the
+        // Module's AIM Metadata where it has it (MetadataFolder: the L3s of the repository it runs in) and asks for each Output Port the L3 declares
+        // (N-92, 2026-12-21). Where it has no L3 of the Module it probes, as before: every Data Type it has a codec for, at Ports 1 to 4 - a Module
+        // may declare two outputs of one Data Type (CAV-HCI emits OSD-BTO at #1 and #2), and a 404 means that Port did not fire, not that there are no more.
+        // A Port that produced nothing this run answers 404, which is not an error here: it simply did not fire.
         var outputs = new List<ControllerApi.Datum>();
-
-        foreach (var dataType in Codecs.KnownDataTypes)
+        var name = started.FirstOrDefault(s => s.Value == moduleId).Key;
+        var asked = (name is null ? null : DeclaredOutputs(MetadataFolder, name))?.Where(p => codecsKnow(p.DataType)).ToList()
+                    ?? Codecs.KnownDataTypes.SelectMany(t => Enumerable.Range(1, 4).Select(n => (DataType: t, PortNumber: n))).ToList();
+        foreach (var (dataType, portNumber) in asked)
         {
-            // AND AT WHICH PORT NUMBER. A Module may declare two outputs of one
-            // Data Type - CAV-HCI emits OSD-BTO at #1 and #2, the machine's
-            // response and the user's recognised text - and asking only at #1
-            // would deliver the first and lose the second, silently. That is the
-            // defect this client was written to avoid on the input side, and had
-            // on the output side.
-            //
-            // MAS offers no way to ask which Ports a Module declares, so the
-            // client probes: #1, then upwards while each answers. A Port that
-            // produced nothing this run answers 404, which is not an error - it
-            // simply did not fire - and ends the probe for that type.
-            // A 404 MEANS THAT PORT DID NOT FIRE, NOT THAT THERE ARE NO MORE.
-            // Stopping at the first one lost every later Port whenever an earlier
-            // one produced nothing: a reply recognised at Port 2 was never asked
-            // for because the answer at Port 1 was absent, and the App saw silence.
-            for (int portNumber = 1; portNumber <= 4; portNumber++)
-            {
-                var response = http.GetAsync(
-                    $"{Root}/{mid}/Output/{Segment(dataType, portNumber)}")
-                    .GetAwaiter().GetResult();
+            var response = http.GetAsync(
+                $"{Root}/{mid}/Output/{Segment(dataType, portNumber)}")
+                .GetAwaiter().GetResult();
 
-                if (!response.IsSuccessStatusCode) continue;
+            if (!response.IsSuccessStatusCode) continue;
 
-                if (OutputBytes(response, mid, dataType, portNumber) is not { } wire) continue;
-                outputs.Add(new ControllerApi.Datum(
-                    dataType, portNumber, Codecs.ToInternal(dataType, wire)));
-            }
+            if (OutputBytes(response, mid, dataType, portNumber) is not { } wire) continue;
+            outputs.Add(new ControllerApi.Datum(
+                dataType, portNumber, Codecs.ToInternal(dataType, wire)));
         }
 
         return new ControllerApi.Result(AifError.OK, outputs);

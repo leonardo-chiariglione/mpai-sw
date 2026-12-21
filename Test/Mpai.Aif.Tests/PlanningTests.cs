@@ -23,9 +23,10 @@ public class PlanningTests(ITestOutputHelper output)
         return state;
     }
 
-    private Planning.Result Plan(int n, string me, string at, bool doorOpen)
+    // human: the H-User the A-User serves. Order 2 names it: "Leo knows who the visitor is" (order2.json, 2026-12-17).
+    private Planning.Result Plan(int n, string me, string at, bool doorOpen, string human = "Pete")
     {
-        var r = new Planning(Knowledge).Plan(Goal(n), State(me, at, doorOpen), me, "Pete");
+        var r = new Planning(Knowledge).Plan(Goal(n), State(me, at, doorOpen), me, human);
         output.WriteLine($"=== order {n}, {me} at {at}, door {(doorOpen ? "open" : "closed")}");
         output.WriteLine(r.Workflow ?? r.Reason);
         // what Planning composes is a Workflow the interpreter reads, its 'needs' covering its 'perform' steps
@@ -260,7 +261,7 @@ public class PlanningTests(ITestOutputHelper output)
         Is(Plan(1, "Leo", Step, false), "prompt \"It is already so.\"");
         // order 2: when the bell rings - whatever the door is when the order is given
         foreach (var open in new[] { false, true })
-            Is(Plan(2, "Anna", Hall, open), Bell, Open, Send("Who are you?", Hall), Answer, Send("The visitor says: {Answer}", "Pete"));
+            Is(Plan(2, "Anna", Hall, open, "Leo"), Bell, Open, Send("Who are you?", Hall), Answer, Send("The visitor says: {Answer}", "Leo"));
         // order 3: ring, wait for the door, say who you are if asked
         Is(Plan(3, "Leo", Step, false), [Ring, Opened, .. IfAsked]);
         Is(Plan(3, "Leo", Hall, false), [Open, Out, Close, Ring, Opened, .. IfAsked]);

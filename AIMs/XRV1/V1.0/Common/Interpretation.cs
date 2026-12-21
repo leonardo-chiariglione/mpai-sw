@@ -47,7 +47,7 @@ public static class Interpretation
             if (descriptors.Data is JsonObject d)
                 foreach (var (key, value) in d)
                     if (allowed.Contains(key)) inner[key] = value?.DeepClone();
-            if (ShowControlIn(descriptors) is { } command) inner["ShowControl"] = command;
+            if (ShowControlIn(descriptors) is { } command && inner["ShowConsole"]?["ShowConsoleData"] is JsonArray items) items.Add(new JsonObject { ["ShowControl"] = command });
             status[info.StatusDataKey] = inner;
         }
         else

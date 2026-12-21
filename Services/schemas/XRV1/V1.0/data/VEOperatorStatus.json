@@ -17,8 +17,7 @@
         "AudioConsole":         { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/AudioConsole.json" },
         "VideoConsole":         { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/VideoConsole.json" },
         "ShowConsole":          { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/ShowConsole.json" },
-        "LightingConsole":      { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/LightingConsole.json" },
-        "ShowControl":          { "type": "string", "enum": [ "Go", "Hold", "Skip", "Back" ] } } },
+        "LightingConsole":      { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/LightingConsole.json" } } },
 
     "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } } }

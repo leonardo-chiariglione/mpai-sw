@@ -134,7 +134,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-AOG-V1.0-I01",
         "AIMInstID": "1PGM-AOG-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -142,7 +142,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-PSD-V1.0-I01",
         "AIMInstID": "1PGM-PSD-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -150,7 +150,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-FRD-V1.0-I01",
         "AIMInstID": "1PGM-FRD-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -158,7 +158,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-BPL-V1.0-I01",
         "AIMInstID": "1PGM-BPL-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -166,7 +166,7 @@
         "ImplementerID": "1",
         "ImplementationID": "MMC-TTS-V2.5-I01",
         "AIMInstID": "1MMC-TTS-V2.5-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -174,7 +174,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-EFD-V1.0-I01",
         "AIMInstID": "1PGM-EFD-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -182,7 +182,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-EBD-V1.0-I01",
         "AIMInstID": "1PGM-EBD-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -190,7 +190,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PAF-PMX-V1.6-I01",
         "AIMInstID": "1PAF-PMX-V1.6-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     },
     {
@@ -198,7 +198,7 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-FSM-V1.0-I01",
         "AIMInstID": "1PGM-FSM-V1.0-I01",
-        "Relation": "Internal"
+        "Relation": "Packaged"
       }
     }
   ],

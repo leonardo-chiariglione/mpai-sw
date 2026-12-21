@@ -140,7 +140,8 @@ public class SrsAppNetworkTests
                      .Concat(["--damaged", damaged, "--sections", "0.52-1.21,4.8-5.92", "--say", "proved by", "--say", "realistic article", "--out", output])) info.ArgumentList.Add(a);
         using var p = System.Diagnostics.Process.Start(info)!;
         var o = p.StandardOutput.ReadToEndAsync(); var e = p.StandardError.ReadToEndAsync();
-        Assert.True(p.WaitForExit(TimeSpan.FromMinutes(3)), "the App did not finish");
+        // An App that does not finish is stopped with what it started (its AIM host): left running, it held the AimHost folder (N-91, 2026-12-21).
+        if (!p.WaitForExit(TimeSpan.FromMinutes(3))) { p.Kill(entireProcessTree: true); Assert.Fail("the App did not finish: " + o.Result); }
         Assert.True(p.ExitCode == 0, o.Result + e.Result);
         try
         {

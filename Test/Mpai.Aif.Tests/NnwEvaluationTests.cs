@@ -134,13 +134,15 @@ public class NnwEvaluationTests(ITestOutputHelper output)
         public Task SafeStopAsync() => Task.CompletedTask;
     }
 
-    private static async Task Run(ControllerApi api, string orch, Dictionary<string, IDevice> given, Func<bool> done)
+    private async Task Run(ControllerApi api, string orch, Dictionary<string, IDevice> given, Func<bool> done)
     {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        void Say(string s) { try { output.WriteLine($"{clock.Elapsed.TotalSeconds,7:0.00} {orch}: {s}"); } catch (InvalidOperationException) { } }
         var workflow = new WorkflowReader().Read(File.ReadAllText(Path.Combine(Repository.Root, "Apps", "NNW", orch, orch + ".orch")));
         var devices = new DeviceRegistry();
         foreach (var (n, d) in given) devices.RegisterDevice(n, d);
         using var stop = new CancellationTokenSource(TimeSpan.FromMinutes(3));
-        var run = new WorkflowInterpreter(api.Async(), devices, _ => { }).RunAsync(workflow, stop.Token);
+        var run = new WorkflowInterpreter(api.Async(), devices, Say).RunAsync(workflow, stop.Token);
         while (!run.IsCompleted && !done() && !stop.IsCancellationRequested) await Task.WhenAny(run, Task.Delay(300));
         stop.Cancel();
         try { await run; } catch (OperationCanceledException) { }

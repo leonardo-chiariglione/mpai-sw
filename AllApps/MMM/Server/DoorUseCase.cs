@@ -326,7 +326,7 @@ public sealed class DoorUseCase
     // the Responses of the M-Instance to Room. The interpreter writes them to the Module's Ports, in the order each device produced them.
     private Task WriteAsync(string dataType, JsonNode data)
     {
-        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" or "MMC-STT-V2.5" => room, _ => hearing };
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V3.0" or "MMC-STT-V2.5" => room, _ => hearing };
         device.Produce(dataType, data.ToJsonString());
         return Task.CompletedTask;
     }
@@ -447,10 +447,10 @@ public sealed class DoorUseCase
                 // the first acceptance of a command makes it pending (A-User Control answers again as it goes on: those leave it as it is)
                 if ((string?)data["ExecutionResult"] == "accepted" && acceptedOf != commands) { acceptedOf = commands; pending = lastCommand; }
                 break;
-            case "MMM-ACT-V2.2":
+            case "MMM-ACT-V3.0":
                 Say("A-User Control", $"Action: {data["Action"]}");
                 break;
-            case "MMM-PAC-V2.2":
+            case "MMM-PAC-V3.0":
                 await PerformAsync(data);
                 break;
             case "MMC-WKF-V2.5":
@@ -531,11 +531,11 @@ public sealed class DoorUseCase
         if (sceneOf != scene) return;
         var rs = new JsonObject
         {
-            ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = MI, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
+            ["Header"] = "MMM-PAC-V3.0", ["MInstanceID"] = MI, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
             ["RQ-Complements"] = rq.DeepClone(),
             ["PAStatus"] = new JsonArray(ok ? new JsonObject { ["Ack"] = "Ack" } : new JsonObject { ["Error"] = r is null ? "IncID" : ErrorOf(r.Response.PaStatus.Code) })
         };
-        await WriteAsync("MMM-PAC-V2.2", rs);
+        await WriteAsync("MMM-PAC-V3.0", rs);
         Say("User Agent", $"the Response of {kind} ({(ok ? "Ack" : "Error")}) goes to the A-User Module");
     }
 

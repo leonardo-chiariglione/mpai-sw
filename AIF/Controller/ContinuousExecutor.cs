@@ -655,8 +655,11 @@ public sealed partial class ContinuousExecutor
         }
     }
 
-    // EXE-6 FOR AN AIM THAT READS ITS OWN PORTS, still off (tried on 2026-12-20): the test AIMs now declare their unsupplied inputs optional, but the CAV AIMs wait for each other in a chain and for the vehicle's feedback inputs
-    // (CAV-INT, CAV-TRJ, CAV-FED), and the Highway test reads the indicator too late (night request N-93). To be switched on once their Metadata says truthfully which inputs are optional.
+    // EXE-6 FOR AN AIM THAT READS ITS OWN PORTS (AIF V3.0 Execution: in continuous execution an AIM runs once its required inputs are supplied), still
+    // off. Tried on 2026-12-21 (N-93): the L3s of the CAV AIMs agree with their L2s (CAV2 V2.0), which make the feedback inputs optional and require
+    // the others; with the gate on, Path and Motion Selection Planning wait for CAV-INT #1 (an Intention the CAO drives never give), Traffic Obstacle
+    // Avoidance for their Trajectory, AMI and MRA for CAV-AMM, and 6 CAV tests get no decision of the AMS. To be switched on once the L2s, or the
+    // drives, say otherwise. With MPAI_DIAG=1 the gate writes what each AIM waits for (TurnTrace).
     private const bool GateRequiredInputs = false;
 
     // Until a Message is pending on every required input Port connected in the Module (EXE-6): what an AIM that reads its own Ports waits for before it runs.
@@ -667,7 +670,8 @@ public sealed partial class ContinuousExecutor
         {
             host.Stopping.ThrowIfCancellationRequested();
             var empty = required.Where(ends => ends.All(e => e.Pending == 0)).ToList();
-            if (empty.Count == 0) return;
+            if (empty.Count == 0) { if (TurnTrace.Enabled) TurnTrace.Line($"EXE-6 {leaf.Instance} has its required inputs"); return; }
+            if (TurnTrace.Enabled) TurnTrace.Line($"EXE-6 {leaf.Instance} waits for {string.Join(", ", leaf.Ports.Where(p => p.Direction == "Input" && !p.IsOptional && ports.ReadersOf(p) is { Count: > 0 } r && r.All(e => e.Pending == 0)).Select(p => p.DataType + "#" + NumberOf(leaf, p)))}");
             await Task.WhenAny(empty.SelectMany(ends => ends).Select(e => e.WaitAsync(host.Stopping)));
         }
     }

@@ -511,9 +511,10 @@ public sealed class WorkflowReader
 
     private readonly record struct SourceLine(int Line, string Text, int Indent);
 
-    // Strips comments and blank lines, and joins a continuation onto the line it
-    // continues - a line that does not begin with a step keyword. That is what
-    // lets a long 'take' carry its text over several lines.
+    // Strips comments and blank lines, and joins a continuation onto the line it continues. A line that does not begin with a step keyword continues
+    // the line before only where that line is not finished: a value = { ... } still open, a quoted text still open (a prompt, an offer's text over
+    // several lines), or an 'or' that gives an acquisition its next alternative. Anywhere else it is a syntax error (N-92, 2026-12-21; the audit, WDL):
+    // a word mistyped at the start of a step was joined to the step above and changed it without a word.
     private static List<SourceLine> Normalise(string text)
     {
         var raw = text.Replace("\r\n", "\n").Split('\n');
@@ -532,6 +533,8 @@ public sealed class WorkflowReader
             if (joined.Count > 0 && (IsContinuation(t) || OpenValue(joined[joined.Count - 1].Text)))
             {
                 var last = joined[joined.Count - 1];
+                if (!OpenValue(last.Text) && !OpenQuote(last.Text) && !(t.StartsWith("or ", StringComparison.Ordinal) && last.Text.StartsWith("acquire ", StringComparison.OrdinalIgnoreCase)))
+                    throw new WorkflowSyntaxError(i + 1, $"'{(t.Length > 40 ? t[..40] + "..." : t)}' begins no step, and the line before is finished: a line continues the one before only inside an open value or text, or as the 'or' of an acquisition.");
                 joined[joined.Count - 1] = new SourceLine(last.Line, last.Text + " " + t, last.Indent);
             }
             else joined.Add(new SourceLine(i + 1, t, indent));
@@ -555,6 +558,18 @@ public sealed class WorkflowReader
             else if (!quoted && c == '}') depth--;
         }
         return depth > 0;
+    }
+
+    // A QUOTED TEXT STILL OPEN at the end of the line: an odd number of quotes, a quote escaped inside the text not counted.
+    private static bool OpenQuote(string line)
+    {
+        bool quoted = false;
+        for (int i = 0; i < line.Length; i++)
+        {
+            if (line[i] == '\\' && quoted) { i++; continue; }
+            if (line[i] == '"') quoted = !quoted;
+        }
+        return quoted;
     }
 
     // One acquisition: its datum, whether it waits for the speaker to stop, and

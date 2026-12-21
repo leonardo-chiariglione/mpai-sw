@@ -106,7 +106,10 @@ public sealed class StatusObject(JsonObject json, StatusKind kind) : XrvData(jso
     public override string Header => Info.StatusHeader;
     public override string SchemaFile => Info.StatusFile;
     public JsonNode? Data => Json[Info.StatusDataKey];
-    public string? ShowControl => Kind is StatusKind.REOperator or StatusKind.VEOperator ? Data?["ShowControl"]?.GetValue<string>() : null;
+    // The ShowControl is an element of the Show Console of the Operator Status (XRV1 V1.0 ShowConsole: ShowConsoleData).
+    public string? ShowControl => Kind is StatusKind.REOperator or StatusKind.VEOperator ? ShowControlOf(Data) : null;
+    public static string? ShowControlOf(JsonNode? data) =>
+        (data?["ShowConsole"]?["ShowConsoleData"] as JsonArray)?.OfType<JsonObject>().Select(i => i["ShowControl"]?.GetValue<string>()).FirstOrDefault(c => c is not null);
     public static StatusObject Read(StatusKind kind, string json) => Read(json, j => new StatusObject(j, kind));
     public static StatusObject Read(string json)
     {
