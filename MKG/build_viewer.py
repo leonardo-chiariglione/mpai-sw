@@ -81,6 +81,12 @@ for rel in ('partOf', 'specifies', 'produces', 'receives', 'holdsIDFrom', 'commu
 # the Reference Model figure of the web page of an AIM or a Part (scrape_figures.py): the Finder shows it under the map
 _figs = json.load(open(os.path.join(here, 'figures.json'), encoding='utf8')) if os.path.exists(os.path.join(here, 'figures.json')) else {}
 _figs = {k.rstrip('/'): v for k, v in _figs.items()}
+# the AIMs whose web page has no figure: the slide of the Reference Models deck (figures-decks.json; the pictures are in Services/mkg/figures)
+_dp = os.path.join(here, 'figures-decks.json')
+if os.path.exists(_dp):
+    _pre = '' if public else '../Services/mkg/'
+    for k, v in json.load(open(_dp, encoding='utf8')).items():
+        _figs.setdefault(k.rstrip('/'), {k2: _pre + v2 for k2, v2 in v.items()})
 for _n in nodes.values():
     _f = _figs.get((_n.get('page') or '').rstrip('/')) or _figs.get((_n.get('web') or '').rstrip('/'))
     if _f and _n['kind'] in ('AIM', 'Part'): _n['fig'] = _f.get('comp') or _f.get('ref')   # a composite AIM: the figure of its Sub-AIMs, else the AIM's own

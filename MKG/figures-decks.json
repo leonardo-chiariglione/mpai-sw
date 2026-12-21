@@ -1,0 +1,126 @@
+{
+ "https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/acoustic-environment-analysis/": {
+  "ref": "figures/CAE-AEA-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/": {
+  "ref": "figures/CAE-AES-V2.5.png",
+  "comp": "figures/CAE-AES-V2.5-composite.png"
+ },
+ "https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/audio-rendering-module/": {
+  "ref": "figures/CAE-ARM-V1.0.png",
+  "comp": "figures/CAE-ARM-V1.0-composite.png"
+ },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-scene-object-identification/": {
+  "ref": "figures/CAE-ASI-V2.5.png"
+ },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-feature-production/": {
+  "ref": "figures/CAE-EFP-V2.5.png"
+ },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/neural-emotion-insertion/": {
+  "ref": "figures/CAE-NEI-V2.5.png"
+ },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/prosodic-emotion-insertion/": {
+  "ref": "figures/CAE-PEI-V2.5.png"
+ },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-1/": {
+  "ref": "figures/CAE-SFA-V2.5.png"
+ },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-2/": {
+  "ref": "figures/CAE-SFB-V2.5.png"
+ },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speak-model-with-emotion/": {
+  "ref": "figures/CAE-SME-V2.5.png",
+  "comp": "figures/CAE-SME-V2.5-composite.png"
+ },
+ "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/hci-memory/": {
+  "ref": "figures/CAV-HMM-V2.0.png"
+ },
+ "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification-by-body/": {
+  "ref": "figures/CVE-VOB-V1.0.png",
+  "comp": "figures/CVE-VOB-V1.0-composite.png"
+ },
+ "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification/": {
+  "ref": "figures/CVE-VOI-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/domain-knowledge-retrieval/": {
+  "ref": "figures/MMC-DKR-V2.5.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/comparator/": {
+  "ref": "figures/NNW-CMP-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/during-training-watermark-insertion/": {
+  "ref": "figures/NNW-DWI-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modified-module/": {
+  "ref": "figures/NNW-module-trainer-group.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modification-module/": {
+  "ref": "figures/NNW-MFM-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/module-trainer/": {
+  "ref": "figures/NNW-module-trainer-group.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-inference-robustness/": {
+  "ref": "figures/NNW-NIR-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-training-imperceptibility/": {
+  "ref": "figures/NNW-NTI-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nir-watermark-decoder/": {
+  "ref": "figures/NNW-NWD-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nti-watermark-embedder/": {
+  "ref": "figures/NNW-NWE-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/post-training-watermark-insertion/": {
+  "ref": "figures/NNW-PWI-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/unwatermarked-module/": {
+  "ref": "figures/NNW-module-trainer-group.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermark-extraction/": {
+  "ref": "figures/NNW-WEX-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-inference-robustness/": {
+  "ref": "figures/NNW-WIR-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermarked-module/": {
+  "ref": "figures/NNW-module-trainer-group.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-training-imperceptibility/": {
+  "ref": "figures/NNW-WTI-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wir-watermark-decoder/": {
+  "ref": "figures/NNW-WWD-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wti-watermark-embedder/": {
+  "ref": "figures/NNW-WWE-V1.2.png"
+ },
+ "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/full-to-basic-object/": {
+  "ref": "figures/OSD-FBO-V1.5.png"
+ },
+ "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-multiplexing/": {
+  "ref": "figures/OSD-MSM-V1.5.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-description-demultiplexing/": {
+  "ref": "figures/PGM-CDD-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-description-multiplexing/": {
+  "ref": "figures/PGM-CDM-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/enhanced-audio-multiplexing/": {
+  "ref": "figures/PGM-EAM-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/input-prompt-demultiplexing/": {
+  "ref": "figures/PGM-IPD-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/planning/": {
+  "ref": "figures/PGM-PLN-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/6df-drmultiplexing/": {
+  "ref": "figures/6df-drmultiplexing.png"
+ },
+ "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-demultiplexing-2/": {
+  "ref": "figures/multimodal-scene-demultiplexing-2.png"
+ }
+}
