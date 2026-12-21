@@ -92,7 +92,7 @@ renderer.shadowMap.enabled = true;
 renderer.domElement.id = 'stage';
 document.body.appendChild(renderer.domElement);
 const labels = new CSS2DRenderer(); labels.setSize(innerWidth, innerHeight);
-Object.assign(labels.domElement.style, { position: 'absolute', top: '0', pointerEvents: 'none' });
+Object.assign(labels.domElement.style, { position: 'absolute', top: '0', pointerEvents: 'none', zIndex: '1' });      // a layer of its own: the z-index of each label (by distance) stays inside it, under every window and panel
 labels.domElement.id = 'labels';
 document.body.appendChild(labels.domElement);
 
@@ -774,6 +774,7 @@ async function choosePersona(kind = 'H', title = null) {
     try { g = await cache.get(name); } catch (e) { cache.delete(name); clearInterval(tick); if (current === name) label.textContent = `Your Persona: ${name.replaceAll('_', ' ')} - the picture could not be loaded (${e?.message ?? e}); you may still choose it with Register.`; return; }
     clearInterval(tick); if (current === name) label.textContent = 'Your Persona: ' + name.replaceAll('_', ' ');
     if (current !== name) return;
+    if (shown) { ps.remove(shown); shown = null; }      // two loads of the same Persona (a quick second click) must not both add it: the one not turning would stand beside the other
     shown = cloneSkinned(g.scene);
     shown.traverse(o => {
       if (o.isMesh) for (const m of [].concat(o.material)) if (/opacity/i.test(m.name)) { m.transparent = true; m.alphaTest = 0.35; m.side = THREE.DoubleSide; }
