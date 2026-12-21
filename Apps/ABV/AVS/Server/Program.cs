@@ -128,7 +128,7 @@ app.MapPost("/api/invite", async (HttpRequest r) =>
     string Body(string name) =>
         $"Dear {name},\r\n\r\n{(organiser.Length > 0 ? organiser : "The organiser")} invites you to {heading}, held now at a round table where you sit as an avatar and hear the others from where they sit; a Secretary writes the minutes.\r\n\r\n"
         + (note.Length > 0 ? note + "\r\n\r\n" : "")
-        + "To take part:\r\n  1. Go to Thalia (https://thalia.mpai.community) and sign in.\r\n  2. Click Apps, then Avatar, then the Avatar Conference App, and press Run.\r\n"
+        + "To take part:\r\n  1. Go to Thalia (https://thalia.mpai.community:4443) and sign in.\r\n  2. Click Apps, then Avatar, then the Avatar Conference App, and press Run.\r\n"
         + "  3. Choose your avatar and your language and press Join. Allow the microphone when the browser asks.\r\n\r\nThe conference is open only while the organiser holds it.\r\n";
     var mails = to.Select(x => (To: x.Email, Subject: (meeting.Title.Length > 0 ? meeting.Title + " - " : "") + "Invitation to an avatar conference", Body: Body(x.Name == x.Email ? "colleague" : x.Name.Split(' ')[0]))).ToArray();
     // THROUGH THE MAILBOX OF THE SERVICE (mail.json of the Windows user who runs it, as MPAI as a Service sends its codes); the replies come to the organiser.
