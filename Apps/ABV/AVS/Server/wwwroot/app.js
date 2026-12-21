@@ -486,7 +486,7 @@ let inviteReady = false;
 async function inviteForm() {
   if (inviteReady) return; inviteReady = true;
   try {
-    const r = await (await fetch('/api/people?chair=' + encodeURIComponent(CHAIR_KEY))).json();
+    const r = await (await fetch(at('api/people?chair=' + encodeURIComponent(CHAIR_KEY)))).json();
     const box = $('invPeople'); box.textContent = '';
     for (const p of r.people || []) { const l = document.createElement('label'); l.style.display = 'block'; const c = document.createElement('input'); c.type = 'checkbox'; c.value = p.name; l.append(c, ' ' + p.name); box.appendChild(l); }
     if (!(r.people || []).length) box.textContent = 'No list of people here: give emails below.';
@@ -495,7 +495,7 @@ async function inviteForm() {
     const guests = [...$('invPeople').querySelectorAll('input:checked')].map(c => c.value);
     $('invBtn').disabled = true; $('invOut').textContent = 'Working...';
     try {
-      const res = await (await fetch('/api/invite', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chair: CHAIR_KEY, title: $('invTitle').value, others: $('invOthers').value, message: $('invMsg').value, guests }) })).json();
+      const res = await (await fetch(at('api/invite'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chair: CHAIR_KEY, title: $('invTitle').value, others: $('invOthers').value, message: $('invMsg').value, guests }) })).json();
       $('invOut').textContent = res.ok ? (res.sent ? 'Sent to ' : 'Saved as drafts in Outlook for ') + res.invited.join(', ') : (res.problem || 'Not done.');
     } catch { $('invOut').textContent = 'The server did not answer.'; }
     $('invBtn').disabled = false;
