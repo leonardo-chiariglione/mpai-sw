@@ -3,7 +3,7 @@
 Usage: python Apps/make_app_mkg.py   (after MKG/build_viewer.py --public: it reads Services/mkg/index.html)"""
 import re, json, glob, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://schemas.mpai.community/mkg/'
+SITE = 'https://services.mpai.community/mkg/'
 s = open(os.path.join(ROOT, 'Services/mkg/index.html'), encoding='utf-8').read()
 i = re.search(r'DATA\s*=\s*(\{)', s).start(1)
 nodes = {n['id']: n for n in json.JSONDecoder().raw_decode(s[i:])[0]['nodes']}
