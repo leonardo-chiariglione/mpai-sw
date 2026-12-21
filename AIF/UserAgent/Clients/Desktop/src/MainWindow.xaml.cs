@@ -950,7 +950,8 @@ public partial class MainWindow : Window
             if (speech is null || speech.Data.Length == 0) return null;
             KeepHeard(speech.Data);
             if (_sourceLanguage is { } language) speech = WithLanguage(speech, language);
-            return MpaiJson.ToJson(speech);
+            // A Qualifier asked for is the Qualifier given: speech asked for as a WAV file is given as one (UA-7)
+            return SpeechWav.AsksForWav(wanted) ? SpeechWav.AsWav(MpaiJson.ToJson(speech)) : MpaiJson.ToJson(speech);
         });
 
         // THE LANGUAGES, CHOSEN BY THE PERSON. A Language Selector names two: the

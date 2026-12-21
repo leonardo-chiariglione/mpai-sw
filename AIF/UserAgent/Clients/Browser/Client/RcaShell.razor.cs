@@ -543,7 +543,10 @@ public partial class RcaShell : ComponentBase
             var pcm = Convert.FromBase64String(b64);
             // Access takes the voice, not the words: showing what was said would load speech recognition for nothing (2026-12-10, the user: 40 s to the goodbye)
             if (pcm.Length > 0 && runningApp is not ("ACR" or "MAC")) _ = ShowHeardAsync(pcm);
-            return pcm.Length == 0 ? null : MpaiJson.ToJson(SpeechPackaging.FromPcm16k(pcm, _sourceLanguage));
+            if (pcm.Length == 0) return null;
+            // A Qualifier asked for is the Qualifier given: speech asked for as a WAV file is given as one (UA-7)
+            var heardSpeech = MpaiJson.ToJson(SpeechPackaging.FromPcm16k(pcm, _sourceLanguage));
+            return SpeechWav.AsksForWav(wanted) ? SpeechWav.AsWav(heardSpeech) : heardSpeech;
         });
 
         // THE TABLE OF DAMAGED SECTIONS (Speech Restoration System): from, to and the words said there, filled in from the sections a ready-made recording comes

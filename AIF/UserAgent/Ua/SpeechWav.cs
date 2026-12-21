@@ -45,6 +45,29 @@ public static class SpeechWav
         return samples.Count == 0 ? null : Encode(samples.ToArray(), rate);
     }
 
+    // Does the workflow ask for the speech as a WAV file (its Speech Qualifier: Formats.TransportFormats.FileFormat "WAV")? A Qualifier asked for is the Qualifier given (UA-7).
+    public static bool AsksForWav(string? wanted)
+    {
+        if (string.IsNullOrEmpty(wanted)) return false;
+        try { return JsonNode.Parse(wanted)?["BasicSpeechDataQualifier"]?["Formats"]?["TransportFormats"]?["FileFormat"]?.GetValue<string>() is "WAV"; }
+        catch (System.Text.Json.JsonException) { return false; }
+    }
+
+    // A Speech Object of raw 16-bit PCM (the form of Mpai.Core: one Data, SpeechQualifier.Format.ContentFormats.RawData) given as the WAV file the workflow asked for: the data is the
+    // WAV file, and the Qualifier says so (TransportFormats FileFormat "WAV", no ContentFormats). What is not raw PCM in that form is returned as it is.
+    public static string AsWav(string speechObject)
+    {
+        if (JsonNode.Parse(speechObject) is not JsonObject o || o["Data"] is not JsonValue flat || o["SpeechQualifier"]?["Format"] is not JsonObject format) return speechObject;
+        if (format["ContentFormats"]?["RawData"] is not JsonObject pcm || format["TransportFormats"]?["FileFormat"] is not null) return speechObject;
+        var bytes = Convert.FromBase64String(flat.GetValue<string>());
+        var samples = new short[bytes.Length / 2];
+        Buffer.BlockCopy(bytes, 0, samples, 0, samples.Length * 2);
+        o["Data"] = Convert.ToBase64String(Encode(samples, pcm["SamplingFrequency"]?.GetValue<int>() ?? 16000));
+        format.Remove("ContentFormats");
+        format["TransportFormats"] = new JsonObject { ["FileFormat"] = "WAV" };
+        return o.ToJsonString();
+    }
+
     // The samples of a WAV file, mono, 16-bit, at 16 kHz (the channels averaged, the rate changed by linear interpolation); null if it is not a PCM WAV file.
     public static byte[]? Pcm16kMono(byte[] wavFile)
     {
