@@ -28,7 +28,7 @@ public sealed class CavHciAUser
     private readonly OntologyIndex ontology;
     private readonly AUserModule module;
     private readonly CancellationTokenSource stopping = new();
-    private readonly HostDevice command = new(), hearing = new(), seeing = new(), room = new(), answering = new();
+    private readonly HostDevice command = new(), hearing = new(), seeing = new(), room = new();
     private int commands;
     private volatile string? passenger;
     private DateTime waitingSince = DateTime.MinValue;
@@ -79,7 +79,7 @@ public sealed class CavHciAUser
         Task Delivered(string type, string json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject());
         room.OnDeliver = Delivered;
         var devices = new DeviceRegistry()
-            .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room).RegisterDevice("Answering", answering)
+            .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room)
             .RegisterDevice("Response", new HostDevice { OnDeliver = Delivered }).RegisterDevice("Doing", new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Avatar", new HostDevice { OnDeliver = Delivered }).RegisterDevice("Plan", new HostDevice { OnDeliver = Delivered })
             .RegisterPresent("screen", _ => { Ready = true; return Task.CompletedTask; });
@@ -110,7 +110,14 @@ public sealed class CavHciAUser
         };
         room.Produce("MMC-STT-V2.5", StateOf(from).ToJsonString());
         room.Produce("OSD-LOC-V1.5", geometry.ToJsonString());      // the geometry, to Domain Access, with the State
-        if (answers) { waitingSince = DateTime.MinValue; answering.Produce("MMC-TDO-V2.5", tdo.ToJsonString()); return true; }
+        if (answers)
+        {
+            // every sentence goes to Translation; it knows that a read-back is waiting and gives the yes or no to Read-back & Acceptance
+            waitingSince = DateTime.MinValue;
+            command.Produce("string", JsonValue.Create(from)!.ToJsonString());
+            command.Produce("MMC-TDO-V2.5", tdo.ToJsonString());
+            return true;
+        }
         var hc = new JsonObject
         {
             ["Header"] = "PGM-HCM-V1.0", ["Mode"] = "RQ", ["MInstance"] = "MI1", ["UEnvironment"] = "ULocHuman", ["SessionID"] = "cav-session",

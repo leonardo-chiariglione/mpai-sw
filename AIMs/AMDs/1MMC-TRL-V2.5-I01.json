@@ -67,6 +67,26 @@
       "Name": "NotAnOrder",
       "Direction": "Output",
       "DataType": "MMC-TDO-V2.5",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Answer",
+      "Direction": "Output",
+      "DataType": "MMC-TDO-V2.5",
+      "PortNumber": 2,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ReadbackWords",
+      "Direction": "Input",
+      "DataType": "PGM-FRS-V1.0",
+      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false

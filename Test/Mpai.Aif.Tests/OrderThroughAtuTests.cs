@@ -70,7 +70,7 @@ public class OrderThroughAtuTests
     {
         var rig = await SaidBack("step outside");
         rig.AnswerProcessActions = true;
-        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 2);
+        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 1);
         await rig.RunAsync();
         Assert.Contains(rig.Seen, s => s.Aim == "1MMC-RBA-V2.5-I01" && s.Direction == "Output" && s.DataType == "MMC-WKF-V2.5");
         // the door opens, the Persona goes out, the door closes behind it: each step is taken when the M-Instance has answered the one before
@@ -83,13 +83,40 @@ public class OrderThroughAtuTests
         Assert.DoesNotContain(rig.Seen, s => s.Verdict != "valid" && s.Direction != "");
     }
 
+    // EVERY SENTENCE GOES TO TRANSLATION (2026-12-21): the yes to a read-back is given to Translation like any sentence; it knows that a read-back is waiting and gives the yes to Read-back & Acceptance
+    // as the Answer. With nothing waiting a yes is no Answer: Read-back & Acceptance does not see it.
+    [Fact]
+    public async Task TranslationGivesTheYesToReadbackOnlyWhileAReadbackWaits()
+    {
+        var rig = new PgmRig(new Labeller());
+        ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = Home();
+        rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());
+        await rig.RunAsync();
+        var trl = (Mpai.Mmc.Trl.TranslationAim)rig.Aims["1MMC-TRL-V2.5-I01"];
+        var rba = (Mpai.Mmc.Rba.ReadbackAim)rig.Aims["1MMC-RBA-V2.5-I01"];
+        Assert.False(trl.ReadbackWaiting);
+        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 1);                // nothing was said back: no Answer
+        await rig.RunAsync();
+        Assert.True(!rig.Seen.Any(s => s.Aim == "1MMC-RBA-V2.5-I01" && s.Direction == "Input" && s.DataType == "MMC-TDO-V2.5"), string.Join(" ; ", rig.Seen.Where(s => s.Aim == "1MMC-RBA-V2.5-I01" || s.DataType == "MMC-TDO-V2.5").Select(s => $"{s.Aim} {s.Direction} {s.DataType} {s.Verdict}")));
+
+        var said = await SaidBack();
+        trl = (Mpai.Mmc.Trl.TranslationAim)said.Aims["1MMC-TRL-V2.5-I01"];
+        rba = (Mpai.Mmc.Rba.ReadbackAim)said.Aims["1MMC-RBA-V2.5-I01"];
+        Assert.True(trl.ReadbackWaiting);                        // the words of Read-back & Acceptance reached Translation
+        Assert.True(rba.Waiting);
+        said.Write("MMC-TDO-V2.5", Tdo("yes"), 1);
+        await said.RunAsync();
+        Assert.False(rba.Waiting);                               // Translation gave the yes to Read-back & Acceptance
+        Assert.False(trl.ReadbackWaiting);
+    }
+
     // "When the bell rings, open the door": Execution waits for the Event of the bell, and only then opens the door.
     [Fact]
     public async Task AnOrderWithAConditionWaitsForItsEvent()
     {
         var rig = await SaidBack("when the bell rings, open the door");
         rig.AnswerProcessActions = true;
-        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 2);
+        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 1);
         await rig.RunAsync();
         Assert.Empty(rig.At("MMM-PAC-V3.0"));
         rig.Write("MMM-EVT-V3.0", new JsonObject { ["Header"] = "MMM-EVT-V3.0", ["MInstanceID"] = "mi", ["EventID"] = "e1", ["DescrMetadata"] = "The Doorbell rang" });
@@ -103,7 +130,7 @@ public class OrderThroughAtuTests
     {
         var rig = await SaidBack("when the bell rings, open the door");
         rig.AnswerProcessActions = true;
-        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 2);
+        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 1);
         await rig.RunAsync();
         Assert.Empty(rig.At("MMM-PAC-V3.0"));
         rig.Write("OSD-BAO-V1.5", new JsonObject { ["Header"] = "OSD-BAO-V1.5", ["BasicAudioObjectID"] = "bell-1",
@@ -113,7 +140,7 @@ public class OrderThroughAtuTests
         // a knock is not the bell: another order, the same wait, the knock heard
         var other = await SaidBack("when the bell rings, open the door");
         other.AnswerProcessActions = true;
-        other.Write("MMC-TDO-V2.5", Tdo("yes"), 2);
+        other.Write("MMC-TDO-V2.5", Tdo("yes"), 1);
         await other.RunAsync();
         other.Write("OSD-BAO-V1.5", new JsonObject { ["Header"] = "OSD-BAO-V1.5", ["BasicAudioObjectID"] = "knock-1",
             ["BasicAudioObjectData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(Mpai.Mmm.Server.DoorUseCase.Knock()) }) });

@@ -33,7 +33,7 @@ public sealed partial class AUserAgent
     private readonly string repo;
     private ControllerApi api = null!;
     private int commands, acceptedOf;
-    private HostDevice command = new(), hearing = new(), seeing = new(), room = new(), answering = new();      // new ones with each Module (StartModule)
+    private HostDevice command = new(), hearing = new(), seeing = new(), room = new();      // new ones with each Module (StartModule)
     private CancellationTokenSource? moduleStop;
     private volatile int generation;                                                       // of the Module: what an earlier one still gives is dropped
     private readonly ConcurrentDictionary<string, JsonObject> avatars = new(StringComparer.Ordinal);
@@ -97,7 +97,7 @@ public sealed partial class AUserAgent
         moduleStop?.Cancel();
         var mine = ++generation;
         var token = (moduleStop = CancellationTokenSource.CreateLinkedTokenSource(stop.Token)).Token;
-        command = new(); hearing = new(); seeing = new(); room = new(); answering = new();
+        command = new(); hearing = new(); seeing = new(); room = new();
         Interlocked.Exchange(ref thinking, 0);
         var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", mine == 1 ? $"{User}-{Environment.ProcessId}" : $"{User}-{Environment.ProcessId}-{mine}");
         // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "My MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
@@ -113,7 +113,7 @@ public sealed partial class AUserAgent
         Task DeliveredNow(string type, string json) => mine == generation ? OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) : Task.CompletedTask;
         room.OnDeliver = Delivered;   // a Process Action Request, performed on the M-Instance
         var devices = new DeviceRegistry()
-            .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room).RegisterDevice("Answering", answering)
+            .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room)
             .RegisterDevice("Response", new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Doing",    new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Avatar",   new HostDevice { OnDeliver = Delivered })
@@ -328,15 +328,15 @@ public sealed partial class AUserAgent
         if (answers) asking = false;
         if (answers && OrderGoal.Answer(text) == true && OrderFile is not null && File.Exists(OrderFile)) File.WriteAllText(OrderFile + Accepted, "");      // the human accepted what is kept: after a restart it is not asked again
         if (!answers) { await WriteAsync("PGM-HCM-V1.0", hc); await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text)); }
-        // THE SENTENCE FOR THE AUTONOMOUS USER (2026-12-17): the yes or no to what it said goes to Text Descriptors Object 2 (Read-back & Acceptance), any other words to Object 1 with
-        // the name of whom they come from (Translation).
+        // THE SENTENCE FOR THE AUTONOMOUS USER (2026-12-21): every sentence goes to Text Descriptors Object 1 with the name of whom it comes from (Translation). The User Agent does not tell a yes
+        // or a no from other words: Translation, which knows that a read-back is waiting, gives a yes or a no to Read-back & Acceptance as the Answer.
         var tdo = new JsonObject
         {
             ["Header"] = "MMC-TDO-V2.5", ["TextDescriptorsObjectID"] = $"t-{User}-{commands}", ["MInstanceID"] = m.ID, ["UEnvironmentID"] = "ULocHuman",
             ["TextDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = text })
         };
-        if (OrderGoal.Answer(text) is not null) { answering.Produce("MMC-TDO-V2.5", tdo.ToJsonString()); acceptedOf = commands; }      // a yes or a no is the answer to what was said back: nothing else is waited for; the steps of an accepted order keep the A-User at work (performing)
-        else { command.Produce("string", JsonValue.Create(HUserName())!.ToJsonString()); command.Produce("MMC-TDO-V2.5", tdo.ToJsonString()); }
+        if (OrderGoal.Answer(text) is not null) acceptedOf = commands;      // a yes or a no to what was said back: nothing else is waited for; the steps of an accepted order keep the A-User at work (performing)
+        command.Produce("string", JsonValue.Create(HUserName())!.ToJsonString()); command.Produce("MMC-TDO-V2.5", tdo.ToJsonString());
     }
 
     // THE GEOMETRY OF THE WORLD as a Location Object (Space): each building, its rooms, their doors and, outside each front door of a home, the place to stand in front of it.

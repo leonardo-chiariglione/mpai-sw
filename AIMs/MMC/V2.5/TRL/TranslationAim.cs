@@ -14,15 +14,22 @@ namespace Mpai.Mmc.Trl;
 // Not Understood, with the reason. The language model is the one the A-User is given; the sentence is the Text Descriptors Object.
 public sealed class TranslationAim : PgmAim
 {
-    private readonly string _tdo, _sdo, _source, _cxd, _onqIn, _auc, _goal, _nun, _notOrder, _onqOut, _aucOut;
+    private readonly string _tdo, _sdo, _source, _cxd, _onqIn, _auc, _wordsIn, _goal, _nun, _notOrder, _answer, _onqOut, _aucOut;
     private readonly ILanguageModel _model;
 
     public TranslationAim(string instanceId, AimPortReader ports, ILanguageModel model) : base(instanceId, ports)
     {
         _model = model;
-        _tdo = In("MMC-TDO-V2.5"); _sdo = In("MMC-SDO-V2.5"); _source = In("string"); _cxd = In("PGM-CXD-V1.0"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Trl);
-        _goal = Out("MMC-GOA-V2.5"); _nun = Out("MMC-NUN-V2.5"); _notOrder = Out("MMC-TDO-V2.5"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Trl);
+        _tdo = In("MMC-TDO-V2.5"); _sdo = In("MMC-SDO-V2.5"); _source = In("string"); _cxd = In("PGM-CXD-V1.0"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Trl); _wordsIn = In("PGM-FRS-V1.0");
+        _goal = Out("MMC-GOA-V2.5"); _nun = Out("MMC-NUN-V2.5"); _notOrder = Out("MMC-TDO-V2.5", 1); _answer = Out("MMC-TDO-V2.5", 2); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Trl);
     }
+
+    // EVERY SENTENCE COMES HERE (2026-12-21). The User Agent does not tell a yes or a no from other words: its speech goes to Context Description and its sentence to Translation, like any other. Translation
+    // knows from the words Read-back & Acceptance said (Readback Words) that a read-back is waiting; a yes or a no to it is the Answer (Text Descriptors Object, port 2) for Read-back & Acceptance, and
+    // nothing else is made of it. Any other words are what they were: an order, or not an order. The words Read-back & Acceptance says after the Answer (accepted, refused) are not a new read-back.
+    private bool _readbackWaiting;
+    private int _echoes;
+    public bool ReadbackWaiting => _readbackWaiting;
 
     // The words of a Text Descriptors Object (its inline data).
     public static string TextOf(JsonObject tdo) => string.Concat((tdo["TextDescriptorsData"] as JsonArray ?? []).OfType<JsonObject>().Select(d => (string?)d["Data"]));
@@ -154,10 +161,17 @@ public sealed class TranslationAim : PgmAim
             }
         }
         if (Read(message, _auc) is { } rq && Auc.IsRequest(rq)) outputs.Add((_aucOut, Auc.Status(rq)));
+        if (Read(message, _wordsIn) is not null) { if (_echoes > 0) _echoes--; else _readbackWaiting = true; }
         var from = message.Ports.TryGetValue(_source, out var raw) && !string.IsNullOrWhiteSpace(raw) ? (JsonNode.Parse(raw) is JsonValue v && v.TryGetValue<string>(out var s) ? s : raw) : null;
         if (Read(message, _tdo) is { } tdo && TextOf(tdo) is { Length: > 0 } sentence)
         {
             var session = Session.Of(tdo);
+            if (_readbackWaiting && OrderGoal.Answer(sentence) is not null)
+            {
+                _readbackWaiting = false; _echoes = 1;
+                outputs.Add((_answer, tdo));
+                return Give(message, outputs);
+            }
             var order = FixedOrders ? await OrderGoal.Of(_model, sentence, session) : null;
             if (TurnTrace.Enabled) Console.WriteLine($"DIAGTRL sentence=[{sentence}] from=[{from}] order={(order is null ? "null" : "goal")}");
             if (order is null && AsksDomainAccess)

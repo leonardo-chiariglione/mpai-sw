@@ -8,6 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>Mpai.Abv.Server</RootNamespace>
+    <DefineConstants>$(DefineConstants);MPAI_MAIL_INTERNAL</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

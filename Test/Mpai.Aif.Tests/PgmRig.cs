@@ -141,7 +141,8 @@ internal sealed class PgmRig
                 var type = TypeOf(outKey);
                 var node = JsonNode.Parse(outJson)!;
                 Seen.Add((aim, "Output", type, node is JsonObject ? Check(node) : "valid"));
-                var destinations = _topology.Where(t => t.OutAim == aim && t.DataType == type).ToList();
+                var outPort = int.TryParse(outKey[(outKey.IndexOf('#') + 1)..], out var n) ? n : 1;      // the Port of the AIM that gave it: Translation has two Text Descriptors Object outputs (Not an Order 1, Answer 2)
+                var destinations = _topology.Where(t => t.OutAim == aim && t.DataType == type && (t.OutPort ?? 1) == outPort).ToList();
                 if (destinations.Count == 0) { Unconnected.Add((aim, type)); continue; }
                 foreach (var d in destinations)
                 {

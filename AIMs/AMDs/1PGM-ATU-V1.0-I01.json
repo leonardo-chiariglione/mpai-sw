@@ -31,16 +31,6 @@
       "IsRemote": false
     },
     {
-      "Name": "Answer",
-      "Direction": "Input",
-      "DataType": "MMC-TDO-V2.5",
-      "PortNumber": 2,
-      "IsOptional": true,
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "SourceID",
       "Direction": "Input",
       "DataType": "string",
@@ -439,10 +429,22 @@
     {
       "Output": {
         "AIMInstID": "1MMC-TRL-V2.5-I01",
-        "DataType": "MMC-TDO-V2.5"
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "1PGM-PRC-V1.0-I01",
+        "DataType": "MMC-TDO-V2.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
         "DataType": "MMC-TDO-V2.5"
       }
     },
@@ -454,17 +456,6 @@
       },
       "Input": {
         "AIMInstID": "1MMC-TRL-V2.5-I01",
-        "DataType": "MMC-TDO-V2.5"
-      }
-    },
-    {
-      "Output": {
-        "AIMInstID": "",
-        "DataType": "MMC-TDO-V2.5",
-        "PortNumber": 2
-      },
-      "Input": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
         "DataType": "MMC-TDO-V2.5"
       }
     },
@@ -495,6 +486,16 @@
       },
       "Input": {
         "AIMInstID": "1PGM-AUF-V1.0-I01",
+        "DataType": "PGM-FRS-V1.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "PGM-FRS-V1.0"
+      },
+      "Input": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
         "DataType": "PGM-FRS-V1.0"
       }
     },

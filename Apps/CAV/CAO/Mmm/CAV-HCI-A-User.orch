@@ -9,7 +9,6 @@
 #  inside the program of the CAV - not in the world's. The devices are those of the A-Users of the
 #  MMM (Apps\MMM\LIFE\A-User\MMM-LIFE-A-User.orch): the words differ, the binding is the same.
 #    Command   - the passenger's order, written, and who gave it; also the Domain Knowledge
-#    Answering - its yes or no to what the A-User said back
 #    Room      - the M-Instance and the CAV as the State, and the Responses of the Process Actions
 #    Response / Doing / Avatar / Plan - what the Module gives: the Response, the Actions, the speech
 #  It names no AIM.
@@ -25,7 +24,6 @@ on Start:
     stream  Text            (OSD-BTO-V1.5)  from device "Command"
     stream  Sentence        (MMC-TDO-V2.5:1) from device "Command"
     stream  Who             (string)        from device "Command"
-    stream  Answer          (MMC-TDO-V2.5:2) from device "Answering"
     stream  Speech          (OSD-BSO-V1.5)  from device "Hearing"
     stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
     stream  Event           (MMM-EVT-V3.0)  from device "Hearing"

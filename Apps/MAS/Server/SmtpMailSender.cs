@@ -12,7 +12,11 @@ namespace Mpai.Mas.Server;
 // machine is used, so the same works on a server that has none. The settings are in mail.json of the Service, written by Apps\MAS\Service\Set-Mail.ps1, which the person who runs the
 // Service starts and where that person types the mailbox's password. The password is kept encrypted for that Windows user (DPAPI), never in clear.
 //   { "Host": "pro1.mail.ovh.net", "Port": 587, "User": "...", "From": "...", "Password": "<DPAPI, hexadecimal>" }
+#if MPAI_MAIL_INTERNAL
+internal sealed class SmtpMailSender : IMailSender
+#else
 public sealed class SmtpMailSender : IMailSender
+#endif
 {
     public string Host { get; }
     public int Port { get; }

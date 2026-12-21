@@ -35,7 +35,6 @@ on Start:
     stream  Text            (OSD-BTO-V1.5)  from device "Command"
     stream  Sentence        (MMC-TDO-V2.5:1) from device "Command"
     stream  Who             (string)        from device "Command"
-    stream  Answer          (MMC-TDO-V2.5:2) from device "Answering"
     stream  Speech          (OSD-BSO-V1.5)  from device "Hearing"
     stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
     stream  Event           (MMM-EVT-V3.0)  from device "Hearing"

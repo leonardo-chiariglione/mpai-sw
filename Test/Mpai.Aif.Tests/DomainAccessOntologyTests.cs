@@ -314,7 +314,7 @@ public class DomainAccessOntologyTests
         Assert.Contains("MM-Send \"CreateMeeting\"", wkf);
         // the yes: Execution asks the M-Instance (the Process Action MM-Send, to CreateMeeting)
         rig.AnswerProcessActions = true;
-        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 2);
+        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 1);
         await rig.RunAsync();
         var acts = rig.At("MMM-ACT-V3.0").Concat(rig.At("MMM-PAC-V3.0")).OfType<JsonObject>().Select(p => p.ToJsonString()).ToList();
         Assert.Contains(acts, a => a.Contains("\"Action\":\"MM-Send\""));      // Execution asks the User Agent for it; what it carries is the line of the Workflow checked above
