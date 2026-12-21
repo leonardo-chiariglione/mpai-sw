@@ -66,7 +66,14 @@
 <div id="app">
   <div id="view"><div id="status"></div></div>
   <div id="side">
-    <div id="chair" style="display:none"><h2>Organiser</h2><div id="chairPeople"></div><div class="cbar"><button id="secBtn">Secretary: on</button><button id="endBtn">End the conference</button></div></div>
+    <div id="chair" style="display:none"><h2>Organiser</h2>
+      <div id="invite" style="border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px"><b>Invite participants</b>
+        <input id="invTitle" placeholder="Title of the conference" maxlength="100" style="width:100%;margin:6px 0">
+        <div id="invPeople" style="max-height:130px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:4px 8px"><span>Reading the list...</span></div>
+        <input id="invOthers" placeholder="Others: their emails, separated by commas" style="width:100%;margin:6px 0">
+        <textarea id="invMsg" rows="3" maxlength="2000" placeholder="A message to the guests (in the invitation)" style="width:100%"></textarea>
+        <button id="invBtn">Send the invitations</button> <span id="invOut"></span></div>
+      <div id="chairPeople"></div><div class="cbar"><button id="secBtn">Secretary: on</button><button id="endBtn">End the conference</button></div></div>
     <h2>Participants</h2><div id="roster"></div>
     <h2>Minutes</h2><pre id="minutes"></pre>
     <h2>Chat</h2><div id="chatlog"></div>

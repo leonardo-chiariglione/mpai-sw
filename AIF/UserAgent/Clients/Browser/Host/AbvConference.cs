@@ -46,6 +46,7 @@ static class AbvConference
         start.Environment["ABV_PORT"] = Port.ToString();          // this machine only: ABV_LAN is not set
         start.Environment["ABV_CHAIR_KEY"] = key;
         start.Environment["ABV_ORGANISER"] = name;
+        start.Environment["ABV_ORGANISER_EMAIL"] = email ?? "";      // the replies to the invitations come to the organiser
         foreach (var inherited in new[] { "ASPNETCORE_URLS", "ASPNETCORE_HTTPS_PORT", "ASPNETCORE_HTTPS_PORTS", "ASPNETCORE_HTTP_PORTS", "DOTNET_URLS" }) start.Environment.Remove(inherited);
         Process p;
         try { p = Process.Start(start)!; } catch (Exception e) { return (false, "The Avatar Conference Server did not start: " + e.Message); }

@@ -31,7 +31,7 @@ if (avatars.Count == 0) { Console.WriteLine($"[ABV] no avatars (*.glb) in {avata
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = args, ContentRootPath = siteRoot, WebRootPath = Path.Combine(siteRoot, "wwwroot") });
 var httpPort = int.TryParse(Environment.GetEnvironmentVariable("ABV_PORT"), out var hp) ? hp : 5180;
-var httpsPort = httpPort + 1;
+var httpsPort = int.TryParse(Environment.GetEnvironmentVariable("ABV_HTTPS_PORT"), out var hsp) ? hsp : httpPort + 1;   // Thalia: 8444, the port the guests' Thalia looks at
 var cert = Certificate(Path.Combine(siteRoot, "abv-cert.pfx"));
 builder.WebHost.ConfigureKestrel(k =>
 {
@@ -91,6 +91,78 @@ app.MapGet("/api/minutes", () => meeting.Ended
     : Results.NotFound());
 
 app.MapGet("/api/avatars", () => Results.Json(avatars.Select(a => new { id = a.Id, file = a.File, label = a.Label })));
+
+// THE INVITATION (2026-12-21, the user): the organiser, after joining, invites the participants from the Organiser panel: the people of the MPAI list (their names; the emails stay here),
+// others by their emails, a message. The email says to go to Thalia and run the Avatar Conference App. It is composed through Outlook, the account of this PC: sent only if the
+// organiser ticked "Send now", otherwise saved as drafts in Outlook. Only the chair (the key Thalia gave the organiser's page) may ask.
+bool IsChair(string? key) => chairKey.Length > 0 && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(key ?? ""), Encoding.UTF8.GetBytes(chairKey));
+List<(string Name, string Email)> People()
+{
+    var list = new List<(string, string)>();
+    try
+    {
+        var file = Path.Combine(root, "AllApps", "MMM", "Registry", "people.json");
+        if (File.Exists(file) && System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file)) is System.Text.Json.Nodes.JsonArray all)
+            foreach (var o in all.OfType<System.Text.Json.Nodes.JsonObject>())
+                if ((string?)o["Name"] is { Length: > 0 } n && (string?)o["Email"] is { Length: > 0 } e) list.Add((n, e));
+    }
+    catch (Exception) { }
+    return list.OrderBy(x => x.Item1, StringComparer.CurrentCultureIgnoreCase).ToList();
+}
+app.MapGet("/api/people", (HttpRequest r) => !IsChair(r.Query["chair"]) ? Results.StatusCode(403) : Results.Json(new { people = People().Select(x => new { name = x.Name }) }));
+app.MapPost("/api/invite", async (HttpRequest r) =>
+{
+    var j = await System.Text.Json.Nodes.JsonNode.ParseAsync(r.Body) as System.Text.Json.Nodes.JsonObject;
+    if (j is null || !IsChair((string?)j["chair"])) return Results.StatusCode(403);
+    var title = ((string?)j["title"] ?? "").Trim(); if (title.Length > 0) meeting.Title = title.Length > 100 ? title[..100] : title;
+    var note = ((string?)j["message"] ?? "").Trim(); if (note.Length > 2000) note = note[..2000];
+    var people = People();
+    var to = new List<(string Name, string Email)>();
+    foreach (var n in (j["guests"] as System.Text.Json.Nodes.JsonArray ?? new()).Select(x => (string?)x ?? ""))
+        if (people.FirstOrDefault(p => p.Name == n) is { Email.Length: > 0 } hit) to.Add(hit);
+    foreach (var e in ((string?)j["others"] ?? "").Split(new[] { ',', ';', ' ', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+        if (System.Text.RegularExpressions.Regex.IsMatch(e, @"^[\w.+-]+@[\w.-]+\.\w+$")) to.Add((e, e));
+    to = to.GroupBy(x => x.Email, StringComparer.OrdinalIgnoreCase).Select(g => g.First()).ToList();
+    if (to.Count == 0) return Results.Json(new { ok = false, problem = "Nobody to invite: tick a person or give an email." });
+    var heading = meeting.Title.Length > 0 ? $"the avatar conference \"{meeting.Title}\"" : "an avatar conference";
+    string Body(string name) =>
+        $"Dear {name},\r\n\r\n{(organiser.Length > 0 ? organiser : "The organiser")} invites you to {heading}, held now at a round table where you sit as an avatar and hear the others from where they sit; a Secretary writes the minutes.\r\n\r\n"
+        + (note.Length > 0 ? note + "\r\n\r\n" : "")
+        + "To take part:\r\n  1. Go to Thalia (https://thalia.mpai.community) and sign in.\r\n  2. Click Apps, then Avatar, then the Avatar Conference App, and press Run.\r\n"
+        + "  3. Choose your avatar and your language and press Join. Allow the microphone when the browser asks.\r\n\r\nThe conference is open only while the organiser holds it.\r\n";
+    var mails = to.Select(x => (To: x.Email, Subject: (meeting.Title.Length > 0 ? meeting.Title + " - " : "") + "Invitation to an avatar conference", Body: Body(x.Name == x.Email ? "colleague" : x.Name.Split(' ')[0]))).ToArray();
+    // THROUGH THE MAILBOX OF THE SERVICE (mail.json of the Windows user who runs it, as MPAI as a Service sends its codes); the replies come to the organiser.
+    // A PC with no such mailbox (Thalia of a desktop): the emails are saved as drafts in Outlook, never sent without the organiser reading them.
+    var mailFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MAS", "mail.json");
+    var replyTo = Environment.GetEnvironmentVariable("ABV_ORGANISER_EMAIL");
+    var sent = false;
+    try
+    {
+        var mailbox = Mpai.Mas.Server.SmtpMailSender.Load(mailFile);
+        if (mailbox is not null)
+        {
+            await Task.Run(() => { foreach (var m in mails) mailbox.Send(m.To, m.Subject, m.Body, replyTo); });
+            sent = true;
+        }
+        else
+        {
+            var tmp = Path.Combine(Path.GetTempPath(), "abv-invite-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tmp);
+            try
+            {
+                File.WriteAllText(Path.Combine(tmp, "mails.json"), System.Text.Json.JsonSerializer.Serialize(mails.Select(m => new { to = m.To, subject = m.Subject, body = m.Body })), new UTF8Encoding(true));
+                File.WriteAllText(Path.Combine(tmp, "send.ps1"), "param([string]$Dir)\r\n$ErrorActionPreference='Stop'\r\n$m=Get-Content (Join-Path $Dir 'mails.json') -Raw -Encoding UTF8 | ConvertFrom-Json\r\n$ol=New-Object -ComObject Outlook.Application\r\nforeach($x in @($m)){ $i=$ol.CreateItem(0); $i.To=$x.to; $i.Subject=$x.subject; $i.Body=$x.body; $i.Save() }\r\n", new UTF8Encoding(true));
+                using var ps = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("powershell", $"-NoProfile -ExecutionPolicy Bypass -File \"{Path.Combine(tmp, "send.ps1")}\" -Dir \"{tmp}\"") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true })!;
+                var err = await ps.StandardError.ReadToEndAsync(); await ps.WaitForExitAsync();
+                if (ps.ExitCode != 0) return Results.Json(new { ok = false, problem = "This machine has no mailbox for the invitations (mail.json) and Outlook could not make the drafts: " + err.Trim().Split('\n')[0] });
+            }
+            finally { try { Directory.Delete(tmp, true); } catch { } }
+        }
+    }
+    catch (Exception e) { return Results.Json(new { ok = false, problem = "The invitations were not sent: " + e.GetBaseException().Message }); }
+    Console.WriteLine($"[ABV] {to.Count} invitation(s) {(sent ? "sent" : "saved as drafts")}");
+    return Results.Json(new { ok = true, sent, invited = to.Select(x => x.Name).ToArray() });
+});
 
 app.Map("/ws", async context =>
 {

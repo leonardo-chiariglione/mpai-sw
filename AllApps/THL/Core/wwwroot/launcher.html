@@ -618,19 +618,6 @@ const REMOTE_FUNCTIONS = [
 ];
 // THE CONFERENCE (ABV): Thalia says where it is and whether it is open; the page opens in a window of its own, with the person's registered name. The window is opened by the
 // click itself (a window opened later is blocked as a pop-up) and closed again when there is no conference.
-// How the guests reach a conference (AVS): Tailscale or Cloudflare.
-function viaForm(title) {
-  return new Promise(done => {
-    const d = document.createElement('dialog'); d.className = 'card'; d.style.cssText = 'max-width:520px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px';
-    d.innerHTML = `<h3 style="margin:0 0 8px"></h3><p class="desc" style="margin:0 0 10px">You chair it, with the name you registered with Thalia.</p>
-      <label style="display:block;margin:6px 0">How the guests reach it <select name="v"><option value="tailscale">Tailscale: the people with Tailscale and this PC shared with them (port 8444)</option><option value="cloudflare">Cloudflare: a public https address; anybody with the link</option></select></label>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="act secondary" value="no">Cancel</button><button class="act" value="yes">Start the conference</button></div>`;
-    d.querySelector('h3').textContent = title;
-    document.body.appendChild(d);
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const v = d.querySelector('[name=v]').value; d.close(); d.remove(); done(b.value === 'yes' ? v : null); });
-    d.showModal();
-  });
-}
 // The meeting of the MMM Conference: what Run-Meeting.ps1 would ask at its console. Empty fields: as at the last meeting.
 // N-72 (2026-12-04): asked from the distributed Thalia (where 'mas'), the conference is created by the Thalia of the desktop of MPAI as a Service and the invitations are sent by the Service's mailbox.
 function meetingForm(where, aUsers = []) {
@@ -1617,8 +1604,8 @@ function row(id, where, entry) {
     }
     if (id === 'VCA') { joinConference(); return; }
     // THE METAVERSE CONFERENCE (TEC, 2026-11-30): before Run, the organiser says who is invited, how long and spoken or written; the chair is the organiser
-    // THE AVATAR VIDEOCONFERENCE SERVER (AVS): the organiser says how the guests reach it, as for MMM-TEC
-    if (id === 'AVS') { const via = await viaForm('Avatar Conference Server'); if (!via) return; go.disabled = true; await fetch(`/api/run/${where}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ Via: via }) }); if (!otherScreen()) stage(id, where); shown = ''; load(); return; }
+    // THE AVATAR VIDEOCONFERENCE SERVER (AVS): Run opens the conference page; the organiser chooses an avatar, joins and then invites the guests from the Organiser panel (2026-12-21)
+    if (id === 'AVS') { go.disabled = true; await fetch(`/api/run/${where}/${id}`, { method: 'POST' }); if (!otherScreen()) stage(id, where); shown = ''; load(); return; }
     // ONE CONFERENCE AT A TIME (N-73): a second Run is told who convened the running one and until when
     if (id === 'TEC') { const given = await meetingForm(where); if (!given) return; go.disabled = true; const r = await fetch(`/api/run/${where}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(given) }); if (r.status === 409) { const j = await r.json().catch(() => ({})); alert(j.error || 'A conference is already running.'); go.disabled = false; shown = ''; load(); return; } if (!otherScreen() && where !== 'mas') stage(id, where); shown = ''; load(); return; }
     go.disabled = true;

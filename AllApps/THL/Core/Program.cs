@@ -723,19 +723,6 @@ async Task StartOwnAsync(Run run, OwnClients.Own own, string? serviceUrl = null)
             await Task.Delay(500);
         }
         run.Url = Fill(page);
-        // ON THE TAILSCALE NETWORK (the AVS): `tailscale serve` in the foreground, a process of this run - the address goes when the App is stopped
-        if (own.Tailnet is { } tailPort)
-        {
-            // HOW THE GUESTS REACH IT (2026-11-30, as for MMM-TEC): the Tailscale network (the default) or a public https address of a Cloudflare quick tunnel, a process of this run
-            if (run.Given.TryGetValue("Via", out var via) && via == "cloudflare")
-            {
-                var cf = new[] { Path.Combine(root, "Apps", "ABV", "AVS", "tools", "cloudflared.exe"), Path.Combine(root, "AllApps", "MMM", "tools", "cloudflared.exe") }.FirstOrDefault(File.Exists);
-                if (cf is not null) run.Spawn("tunnel", cf, $"tunnel --no-autoupdate --url http://127.0.0.1:{clientPort}", root, null);
-                else run.Lines.Enqueue(@"[tunnel] cloudflared.exe is not found (Apps\ABV\AVS\tools): the conference is on this PC only");
-            }
-            else if (@"C:\Program Files\Tailscale\tailscale.exe" is var ts && File.Exists(ts)) { run.Spawn("tailnet", ts, $"serve --https={tailPort} http://127.0.0.1:{clientPort}", root, null); run.Lines.Enqueue($"[tailnet] offered on the Tailscale network at port {tailPort}"); }
-            else run.Lines.Enqueue("[tailnet] Tailscale is not installed: the conference is on this PC only");
-        }
     }
     run.Phase = "running";
     // An App whose processes are not Thalia's is stopped by its own stop command (TEC: _stop-mmm.ps1)

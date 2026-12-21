@@ -479,6 +479,27 @@ function chairPanel(secretaryOn) {
   $('secBtn').textContent = secretaryOn ? 'Secretary: on' : 'Secretary: off';
   $('secBtn').onclick = () => ws?.send(JSON.stringify({ t: 'secretary', on: $('secBtn').textContent.endsWith('off') }));
   $('endBtn').onclick = () => { if (confirm('End the conference for everybody? The minutes are kept in your Downloads folder.')) ws?.send(JSON.stringify({ t: 'end' })); };
+  inviteForm();
+}
+// THE INVITATION (2026-12-21): after joining, the organiser invites from the panel; the email tells the guests to go to Thalia and run the Avatar Conference App.
+let inviteReady = false;
+async function inviteForm() {
+  if (inviteReady) return; inviteReady = true;
+  try {
+    const r = await (await fetch('/api/people?chair=' + encodeURIComponent(CHAIR_KEY))).json();
+    const box = $('invPeople'); box.textContent = '';
+    for (const p of r.people || []) { const l = document.createElement('label'); l.style.display = 'block'; const c = document.createElement('input'); c.type = 'checkbox'; c.value = p.name; l.append(c, ' ' + p.name); box.appendChild(l); }
+    if (!(r.people || []).length) box.textContent = 'No list of people here: give emails below.';
+  } catch { $('invPeople').textContent = 'The list could not be read: give emails below.'; }
+  $('invBtn').onclick = async () => {
+    const guests = [...$('invPeople').querySelectorAll('input:checked')].map(c => c.value);
+    $('invBtn').disabled = true; $('invOut').textContent = 'Working...';
+    try {
+      const res = await (await fetch('/api/invite', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chair: CHAIR_KEY, title: $('invTitle').value, others: $('invOthers').value, message: $('invMsg').value, guests }) })).json();
+      $('invOut').textContent = res.ok ? (res.sent ? 'Sent to ' : 'Saved as drafts in Outlook for ') + res.invited.join(', ') : (res.problem || 'Not done.');
+    } catch { $('invOut').textContent = 'The server did not answer.'; }
+    $('invBtn').disabled = false;
+  };
 }
 function chairRoster(list) {
   const box = $('chairPeople'); if (!box || !iAmChair) return;

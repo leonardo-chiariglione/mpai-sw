@@ -56,9 +56,9 @@ static class OwnClients
             "VMS" => new(null, null, "dotnet", $"run -c Release --project \"{P(@"Apps\ABV\AVS\Server")}\"", false, Page: "https://localhost:{page}/",
                          Env: new() { ["ABV_PORT"] = "{port}" }),
             // Organise a videoconference (ABV, 2026-11-30): the Avatar Videoconference Server of this PC and its page, the organiser's - named as registered with Thalia, with the key
-            // that makes the page the chair's; offered on the Tailscale network at port 8444 while it runs; the minutes kept in Downloads\MPAI ABV at the end
+            // that makes the page the chair's; on this PC only (2026-12-21: no Tailscale, no Cloudflare: the guests come in through Thalia web, AbvConference.cs); the minutes kept in Downloads\MPAI ABV at the end
             "AVS" => new(null, null, "dotnet", $"run -c Release --project \"{P(@"Apps\ABV\AVS\Server")}\"", false, Page: "http://localhost:{port}/?name={nameq}&chair={key}",
-                         Env: new() { ["ABV_PORT"] = "{port}", ["ABV_CHAIR_KEY"] = "{key}", ["ABV_ORGANISER"] = "{name}", ["ABV_MINUTES_DIR"] = @"{downloads}\MPAI ABV" }, Tailnet: 8444),
+                         Env: new() { ["ABV_PORT"] = "{port}", ["ABV_CHAIR_KEY"] = "{key}", ["ABV_ORGANISER"] = "{name}", ["ABV_MINUTES_DIR"] = @"{downloads}\MPAI ABV" }),
             // MMM Conference (TEC): not here - the conference component (Mpai.Mmm.Conference) creates and stops it; Program.cs shows its card
             _ => null
         };
