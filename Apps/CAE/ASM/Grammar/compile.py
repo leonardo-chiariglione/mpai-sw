@@ -179,6 +179,11 @@ def rooms_loose():
 # --- the scenes: a new one, one kept, a name for the open one (the name is kept as the person writes it)
 def scenes():
     NEW = '(?:new|fresh|empty|blank)'
+    # A SCENE IS RENAMED BY ITS TWO NAMES (2026-12-22: "rename the scene voice-coir to voice-choir" gave the open scene the name "voice-coir to voice-choir"): the scene of the old name is opened
+    # and given the new one. Before the rules that take everything after "scene" as the name.
+    RENAME = '(?:please )?(?:rename|change the name of) (?:the |my |a )?(?:scene|room)(?: called| named)?'
+    emit({'Pattern': RENAME + ' (?!(?:to|as|into) )(?<oldname>.+?) (?:to|as|into) (?<newname>.+)', 'Raw': ['oldname', 'newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{oldname}', 'NamedScene': '{newname}'}}})
+    emit({'Pattern': RENAME + ' (?:to|as|into) (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'NamedScene': '{newname}'}}})
     emit({'Pattern': '(?:(?:' + V['NewScene'] + ')(?: a| another)? )?' + NEW + ' (?:scene|room)(?: called| named| as| with the name)? (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'NewScene': '{newname}'}}})
     emit({'Pattern': '(?:' + V['OpenScene'] + ')(?: me)?(?: the| my)? (?:scene|room)(?: called| named)? (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{newname}'}}})
     emit({'Pattern': '(?:' + V['OpenScene'] + ')(?: me)?(?: the| my)? (?<newname>.+?) (?:scene|room)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{newname}'}}})
@@ -396,7 +401,7 @@ def material(name, bands=None, fraction=None):
 
 def value_forms(kind, unit, row):
     """the ways a value of a kind is said: (pattern, substitutions, extra) for each"""
-    u = '(?: ' + unit + ')?' if unit else ''
+    u = '(?: ?' + unit + r'(?![a-z]))?' if unit else ''
     if kind == 'number': return [('<NUM:v>' + u, {}, None)]
     if kind == 'degrees': return [('<NUM:a>(?: degrees?)?', {}, None)]
     if kind == 'xyz': return [(XYZ_LABELLED, {}, None), (XYZ_PLAIN, {}, None)]
@@ -467,13 +472,33 @@ def property_table():
     groups['walls'] = ['Left', 'Right', 'Front', 'Back']
     for f in ('Left', 'Right', 'Front', 'Back'): groups['wall ' + f.lower()] = [f]            # the way the acoustic panel names a wall: "Wall Left (west)"
     for gname, names in groups.items():
-        g = '(?:the )?' + re.escape(gname) + "(?:'s)?" + r'(?: \(?(?:west|east|north|south)\)?)?'
+        g = '(?:the )?' + re.escape(gname).replace('wall\\ ', r'wall:? ') + "(?:'s)?" + r'(?: \(?(?:west|east|north|south)\)?)?'
         for m, bands in mats.items():
             emit({'Pattern': '(?:remove|take off|strip|clear) (?:the )?' + m + '(?: surface| material)? (?:from|off|on) ' + g, 'Command': walls(names, None)})
             emit({'Pattern': '(?:take|strip|clear) (?:the )?' + m + '(?: surface| material)? off ' + g, 'Command': walls(names, None)})
             emit({'Pattern': SETV_OPT + g + '(?: material| surface)?' + TO + '(?:made of |of |in )?(?:the )?' + m + '(?: surface| material)?', 'Command': walls(names, material(m, bands))})
             emit({'Pattern': '(?:cover|line) ' + g + ' (?:with|in) (?:the )?' + m, 'Command': walls(names, material(m, bands))})
         emit({'Pattern': SETV_OPT + g + '(?: surface)? absorption' + TO + '<NUM:v>', 'Command': walls(names, material(gname + ' absorbing', fraction='{v}'))})
+
+    # THE REST OF THE ACOUSTIC PANEL (2026-12-22, the user: "as a minimum ASM should know the entries in the room acoustics"): the Default material, and the Profile's name by its label
+    for m, bands in mats.items():
+        emit({'Pattern': SETV_OPT + '(?:the )?(?:room(?:\'s)? )?default material' + TO + '(?:the )?' + m,
+              'Command': {'UserCommandRQ': {'ModifiedScene': {'AcousticProfile': {'AcousticProfileID': G.get('ProfileId', 'walls'), 'DefaultMaterial': [material(m, bands)]}}}}})
+    # the two reflection times by their labels, together (the Acoustic Profile states both or none)
+    s_ = r'(?: ?(?:seconds?|secs?|s)(?![a-z]))?'
+    emit({'Pattern': SETV_OPT + '(?:the )?early reflections? time' + TO + '<NUM:a>' + s_ + ',? (?:and )?(?:the )?late reflections? time' + TO + '<NUM:b>' + s_,
+          'Command': {'UserCommandRQ': {'ModifiedScene': {'AcousticProfile': {'AcousticProfileID': G.get('ProfileId', 'walls'), 'Reflectivity': [{'EarlyReflectionTime': '{a}', 'LateReflectionTime': '{b}'}]}}}}})
+    # ONE OF THE TWO SAID ALONE (2026-12-22, the user: "if only one datum is provided, ASM should request the value of the second"): the one said is kept and the other asked for; the answer - the
+    # number alone, or said with its label - completes the command. pe / pl are the early / late value kept while the question is open.
+    both = {'UserCommandRQ': {'ModifiedScene': {'AcousticProfile': {'AcousticProfileID': G.get('ProfileId', 'walls'), 'Reflectivity': [{'EarlyReflectionTime': '{a}', 'LateReflectionTime': '{b}'}]}}}}
+    said = {k: '(?:the )?' + w + ' reflections? time' for k, w in (('a', 'early'), ('b', 'late'))}
+    for had, kept, wanted in (('a', 'pe', 'b'), ('b', 'pl', 'a')):
+        RULES.insert(0, {'Pattern': '(?:(?:' + SETV_OPT + said[wanted] + TO + ')|(?:it is |it\'s ))?<NUM:' + wanted + '>' + s_, 'Let': {had: kept}, 'Command': both})
+    for had, kept, other, wanted, example in (('a', 'pe', 'pl', 'late', '0.3'), ('b', 'pl', 'pe', 'early', '0.02')):
+        emit({'Pattern': SETV_OPT + said[had] + TO + '<NUM:' + had + '>' + s_, 'Let': {kept: had}, 'Keep': [kept],
+              'Command': {'Ask': 'What is the ' + wanted + ' reflection time? For example: ' + example + ' seconds.', 'Forget': other}})
+    emit({'Pattern': SETV + ' (?:the )?(?:room )?(?:acoustic )?profile(?: name)? (?:to|as) (?<pname>.+)', 'Raw': ['pname'],
+          'Command': {'UserCommandRQ': {'ModifiedScene': {'AcousticProfile': {'AcousticProfileID': '{pname}'}}}}})
 
 
 def translate():

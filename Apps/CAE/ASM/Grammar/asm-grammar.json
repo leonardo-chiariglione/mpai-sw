@@ -1106,6 +1106,7 @@
       "Id": "profile.rt60",
       "Entity": "Profile",
       "Words": [
+        "reverberation(?: time)? \\(?rt ?60\\)?",
         "reverberation",
         "reverb",
         "rt ?60"
@@ -1114,7 +1115,7 @@
         "time"
       ],
       "Value": "number",
-      "Unit": "seconds?",
+      "Unit": "(?:seconds?|secs?|s)",
       "Command": {
         "Reverberation": [
           {
@@ -1137,10 +1138,10 @@
       "Id": "profile.rt30",
       "Entity": "Profile",
       "Words": [
-        "rt ?30"
+        "(?:reverberation(?: time)? )?\\(?rt ?30\\)?"
       ],
       "Value": "number",
-      "Unit": "seconds?",
+      "Unit": "(?:seconds?|secs?|s)",
       "Command": {
         "Reverberation": [
           {
@@ -1163,10 +1164,10 @@
       "Id": "profile.rt20",
       "Entity": "Profile",
       "Words": [
-        "rt ?20"
+        "(?:reverberation(?: time)? )?\\(?rt ?20\\)?"
       ],
       "Value": "number",
-      "Unit": "seconds?",
+      "Unit": "(?:seconds?|secs?|s)",
       "Command": {
         "Reverberation": [
           {
@@ -1189,11 +1190,11 @@
       "Id": "profile.edt",
       "Entity": "Profile",
       "Words": [
-        "early decay time",
+        "early decay time(?: \\(?edt\\)?)?",
         "edt"
       ],
       "Value": "number",
-      "Unit": "seconds?",
+      "Unit": "(?:seconds?|secs?|s)",
       "Command": {
         "Reverberation": [
           {
@@ -1213,7 +1214,7 @@
         "early",
         "late"
       ],
-      "Unit": "seconds?",
+      "Unit": "(?:seconds?|secs?|s)",
       "Command": {
         "Reflectivity": [
           {
@@ -1229,7 +1230,8 @@
       "Words": [
         "doppler direct sound factor",
         "direct sound doppler",
-        "doppler of the direct sound"
+        "doppler of the direct sound",
+        "doppler,? (?:of )?direct sound"
       ],
       "Value": "number",
       "Command": {
@@ -1246,7 +1248,8 @@
       "Words": [
         "doppler indirect sound",
         "indirect sound doppler",
-        "doppler of the reflected sound"
+        "doppler of the reflected sound",
+        "doppler,? (?:of )?reflected sound"
       ],
       "Value": "number",
       "Command": {

@@ -52,6 +52,10 @@ public class AsmGrammarTests
         "create a room 5 by 4 at the centre of the scene", "make the room 7 by 5", "give me a square room 4 by 4", "make a room",
         // the acoustics: a property, a kept profile
         "set the absorption of the walls to 0.4", "absorption 0.1", "set the diffusion to 0.6", "set the reverberation time to 1.2 seconds", "rt60 0.8", "set the reflection times to 0.05 and 0.3", "reflection times early 0.01 late 0.03",
+        // every entry of the Room acoustics panel, by its label
+        "set the room Reverberation time (RT60) to 2s", "set the reverberation time (RT30) to 1.5 s", "set Reverberation time (RT20) to 1 s", "set the Early decay time (EDT) to 0.5s",
+        "set the Early reflection time to 0.02 s and the Late reflection time to 0.3 s", "set Doppler, direct sound to 0.8", "set the doppler, reflected sound to 0.4",
+        "set the default material to carpet", "set the Diffusion to 0.6", "set the Absorption to 0.1", "set the profile to Hall", "set the walls to wood", "set wall: left (west) to glass",
         "apply warm to the scene", "use the concert hall acoustics", "save the acoustics as warm", "delete the profile hall",
         // the full property table (M3281): set/change/modify PROPERTY of TARGET to VALUE
         "set the position of the violin to x 1, y 2, z 0", "change the cello's position to 2 3 0", "modify the orientation of the drums to 90 degrees", "set the time of the violin to 2 and 5",
@@ -59,7 +63,7 @@ public class AsmGrammarTests
         "set the point of view of the cello to x 1, y 1, z 0", "set the parent of the drums to stage", "set the frequency range of the violin from 50 to 12000 hz", "set the profile loudness of the violin to -23 lufs",
         "set my position to x 1, y 2", "change the listener's position to x 0, y 3", "set my orientation to 90 degrees", "modify the listener's heading to 180",
         "set the name of the scene to party", "change the scene's name to studio",
-        "rename the drums as harp", "rename violin as piano", "rename the cello to violin",
+        "rename the drums as harp", "rename violin as piano", "rename the cello to violin", "rename the scene to concert", "rename the scene rehearsal to concert", "rename scene rehearsal as concert", "rename a scene called rehearsal to concert", "change the name of the scene to concert", "change the name of the scene rehearsal to concert",
         "set the west wall to carpet", "cover the north wall with foam", "the east wall is glass", "set the south wall absorption to 0.5", "set the walls to wood",
         "play on headphones", "hear it on stereo speakers", "set the output to 5.1", "play on mono", "render for quad", "set the sound output to binaural", "listen through the headset",
         "set the size of the room to 6 by 4 by 3", "change the room size to 8 by 5", "set the room height to 3.5 metres", "modify the ceiling height to 2.8",

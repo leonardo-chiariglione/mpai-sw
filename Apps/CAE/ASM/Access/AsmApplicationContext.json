@@ -1309,6 +1309,48 @@
   },
   "Rules": [
     {
+      "Pattern": "(?:(?:(?:set|change|modify|make|give)? ?(?:the )?early reflections? time(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?)|(?:it is |it's ))?<NUM:a>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
+      "Let": {
+        "b": "pl"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "Reflectivity": [
+                {
+                  "EarlyReflectionTime": "{a}",
+                  "LateReflectionTime": "{b}"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:(?:(?:set|change|modify|make|give)? ?(?:the )?late reflections? time(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?)|(?:it is |it's ))?<NUM:b>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
+      "Let": {
+        "a": "pe"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "Reflectivity": [
+                {
+                  "EarlyReflectionTime": "{a}",
+                  "LateReflectionTime": "{b}"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
       "Pattern": "(?:(?:move|put|place|take|bring|let)) (?:me|the listener|myself) (?:at |to )?x ?(?:=|is|equals?|equal to)? ?<NUM:x>(?: metres?)?,? ?(?:and )?y ?(?:=|is|equals?|equal to)? ?<NUM:y>(?: metres?)?,? ?(?:and )?(?:facing|looking|oriented|turned|with orientation)(?: at| to)? ?<NUM:g>(?: degrees?)?",
       "Let": {
         "lx": "x",
@@ -2267,6 +2309,36 @@
           "ModifiedScene": {
             "AcousticProfile": "{pname}"
           }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:rename|change the name of) (?:the |my |a )?(?:scene|room)(?: called| named)? (?!(?:to|as|into) )(?<oldname>.+?) (?:to|as|into) (?<newname>.+)",
+      "Raw": [
+        "oldname",
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "OpenedScene": "{oldname}",
+          "NamedScene": "{newname}"
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:rename|change the name of) (?:the |my |a )?(?:scene|room)(?: called| named)? (?:to|as|into) (?<newname>.+)",
+      "Raw": [
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "NamedScene": "{newname}"
         }
       }
     },
@@ -7195,7 +7267,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give) (?:the )?(?:level|loudness|volume) (?:of|for) (?:the )?(?<name>.+?)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: (?:lufs|db))?",
+      "Pattern": "(?:set|change|modify|make|give) (?:the )?(?:level|loudness|volume) (?:of|for) (?:the )?(?<name>.+?)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: ?(?:lufs|db)(?![a-z]))?",
       "Names": {
         "name": "Kept"
       },
@@ -7213,7 +7285,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?<name>.+?)'s (?:level|loudness|volume)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: (?:lufs|db))?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?<name>.+?)'s (?:level|loudness|volume)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: ?(?:lufs|db)(?![a-z]))?",
       "Names": {
         "name": "Kept"
       },
@@ -7663,7 +7735,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give) (?:the )?(?:frequency range|frequencies) (?:of|for) (?:the )?(?<name>.+?)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:from )?<NUM:a>(?: (?:hz|hertz))?(?: seconds?)?(?: and| then| to| until|,)? ?<NUM:b>(?: (?:hz|hertz))?",
+      "Pattern": "(?:set|change|modify|make|give) (?:the )?(?:frequency range|frequencies) (?:of|for) (?:the )?(?<name>.+?)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:from )?<NUM:a>(?: ?(?:hz|hertz)(?![a-z]))?(?: seconds?)?(?: and| then| to| until|,)? ?<NUM:b>(?: ?(?:hz|hertz)(?![a-z]))?",
       "Names": {
         "name": "Kept"
       },
@@ -7687,7 +7759,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?<name>.+?)'s (?:frequency range|frequencies)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:from )?<NUM:a>(?: (?:hz|hertz))?(?: seconds?)?(?: and| then| to| until|,)? ?<NUM:b>(?: (?:hz|hertz))?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?<name>.+?)'s (?:frequency range|frequencies)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:from )?<NUM:a>(?: ?(?:hz|hertz)(?![a-z]))?(?: seconds?)?(?: and| then| to| until|,)? ?<NUM:b>(?: ?(?:hz|hertz)(?![a-z]))?",
       "Names": {
         "name": "Kept"
       },
@@ -7711,7 +7783,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give) (?:the )?(?:profile loudness|acoustic loudness) (?:of|for) (?:the )?(?<name>.+?)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: (?:lufs|db))?",
+      "Pattern": "(?:set|change|modify|make|give) (?:the )?(?:profile loudness|acoustic loudness) (?:of|for) (?:the )?(?<name>.+?)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: ?(?:lufs|db)(?![a-z]))?",
       "Names": {
         "name": "Kept"
       },
@@ -7732,7 +7804,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?<name>.+?)'s (?:profile loudness|acoustic loudness)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: (?:lufs|db))?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?<name>.+?)'s (?:profile loudness|acoustic loudness)(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: ?(?:lufs|db)(?![a-z]))?",
       "Names": {
         "name": "Kept"
       },
@@ -8056,7 +8128,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:reverberation|reverb|rt ?60)(?: (?:time))?(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: seconds?)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:reverberation(?: time)? \\(?rt ?60\\)?|reverberation|reverb|rt ?60)(?: (?:time))?(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -8083,7 +8155,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:rt ?30)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: seconds?)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:(?:reverberation(?: time)? )?\\(?rt ?30\\)?)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -8110,7 +8182,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:rt ?20)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: seconds?)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:(?:reverberation(?: time)? )?\\(?rt ?20\\)?)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -8137,7 +8209,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:early decay time|edt)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: seconds?)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:early decay time(?: \\(?edt\\)?)?|edt)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -8154,7 +8226,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:reflection times?)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:early )?<NUM:a>(?: seconds?)? ?(?: and| then| to| until|,)? ?(?:late )?<NUM:b>(?: seconds?)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:reflection times?)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:early )?<NUM:a>(?: ?(?:seconds?|secs?|s)(?![a-z]))? ?(?: and| then| to| until|,)? ?(?:late )?<NUM:b>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -8172,7 +8244,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:doppler direct sound factor|direct sound doppler|doppler of the direct sound)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:doppler direct sound factor|direct sound doppler|doppler of the direct sound|doppler,? (?:of )?direct sound)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -8189,7 +8261,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:doppler indirect sound|indirect sound doppler|doppler of the reflected sound)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:(?:walls?|room)(?:'s)? )?(?:doppler indirect sound|indirect sound doppler|doppler of the reflected sound|doppler,? (?:of )?reflected sound)(?: (?:of|for) the (?:walls?|room|scene))?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -22948,7 +23020,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?concrete(?: surface| material)? (?:from|off|on) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?concrete(?: surface| material)? (?:from|off|on) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -22966,7 +23038,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?concrete(?: surface| material)? off (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?concrete(?: surface| material)? off (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -22984,7 +23056,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?concrete(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?concrete(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23036,7 +23108,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?concrete",
+      "Pattern": "(?:cover|line) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?concrete",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23088,7 +23160,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?brick(?: surface| material)? (?:from|off|on) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?brick(?: surface| material)? (?:from|off|on) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23106,7 +23178,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?brick(?: surface| material)? off (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?brick(?: surface| material)? off (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23124,7 +23196,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?brick(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?brick(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23176,7 +23248,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?brick",
+      "Pattern": "(?:cover|line) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?brick",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23228,7 +23300,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?plaster(?: surface| material)? (?:from|off|on) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?plaster(?: surface| material)? (?:from|off|on) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23246,7 +23318,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?plaster(?: surface| material)? off (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?plaster(?: surface| material)? off (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23264,7 +23336,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?plaster(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?plaster(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23316,7 +23388,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?plaster",
+      "Pattern": "(?:cover|line) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?plaster",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23368,7 +23440,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?glass(?: surface| material)? (?:from|off|on) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?glass(?: surface| material)? (?:from|off|on) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23386,7 +23458,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?glass(?: surface| material)? off (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?glass(?: surface| material)? off (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23404,7 +23476,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?glass(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?glass(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23456,7 +23528,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?glass",
+      "Pattern": "(?:cover|line) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?glass",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23508,7 +23580,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?wood(?: surface| material)? (?:from|off|on) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?wood(?: surface| material)? (?:from|off|on) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23526,7 +23598,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?wood(?: surface| material)? off (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?wood(?: surface| material)? off (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23544,7 +23616,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?wood(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?wood(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23596,7 +23668,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?wood",
+      "Pattern": "(?:cover|line) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?wood",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23648,7 +23720,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?carpet(?: surface| material)? (?:from|off|on) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?carpet(?: surface| material)? (?:from|off|on) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23666,7 +23738,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?carpet(?: surface| material)? off (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?carpet(?: surface| material)? off (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23684,7 +23756,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?carpet(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?carpet(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23736,7 +23808,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?carpet",
+      "Pattern": "(?:cover|line) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?carpet",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23788,7 +23860,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?curtain(?: surface| material)? (?:from|off|on) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?curtain(?: surface| material)? (?:from|off|on) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23806,7 +23878,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?curtain(?: surface| material)? off (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?curtain(?: surface| material)? off (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23824,7 +23896,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?curtain(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?curtain(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23876,7 +23948,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?curtain",
+      "Pattern": "(?:cover|line) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?curtain",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23928,7 +24000,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?foam(?: surface| material)? (?:from|off|on) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?foam(?: surface| material)? (?:from|off|on) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23946,7 +24018,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?foam(?: surface| material)? off (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?foam(?: surface| material)? off (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -23964,7 +24036,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?foam(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?foam(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24016,7 +24088,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?foam",
+      "Pattern": "(?:cover|line) (?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?foam",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24068,7 +24140,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: surface)? absorption(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? left(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: surface)? absorption(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24100,7 +24172,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?concrete(?: surface| material)? (?:from|off|on) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?concrete(?: surface| material)? (?:from|off|on) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24118,7 +24190,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?concrete(?: surface| material)? off (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?concrete(?: surface| material)? off (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24136,7 +24208,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?concrete(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?concrete(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24188,7 +24260,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?concrete",
+      "Pattern": "(?:cover|line) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?concrete",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24240,7 +24312,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?brick(?: surface| material)? (?:from|off|on) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?brick(?: surface| material)? (?:from|off|on) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24258,7 +24330,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?brick(?: surface| material)? off (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?brick(?: surface| material)? off (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24276,7 +24348,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?brick(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?brick(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24328,7 +24400,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?brick",
+      "Pattern": "(?:cover|line) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?brick",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24380,7 +24452,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?plaster(?: surface| material)? (?:from|off|on) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?plaster(?: surface| material)? (?:from|off|on) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24398,7 +24470,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?plaster(?: surface| material)? off (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?plaster(?: surface| material)? off (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24416,7 +24488,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?plaster(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?plaster(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24468,7 +24540,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?plaster",
+      "Pattern": "(?:cover|line) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?plaster",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24520,7 +24592,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?glass(?: surface| material)? (?:from|off|on) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?glass(?: surface| material)? (?:from|off|on) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24538,7 +24610,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?glass(?: surface| material)? off (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?glass(?: surface| material)? off (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24556,7 +24628,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?glass(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?glass(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24608,7 +24680,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?glass",
+      "Pattern": "(?:cover|line) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?glass",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24660,7 +24732,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?wood(?: surface| material)? (?:from|off|on) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?wood(?: surface| material)? (?:from|off|on) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24678,7 +24750,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?wood(?: surface| material)? off (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?wood(?: surface| material)? off (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24696,7 +24768,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?wood(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?wood(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24748,7 +24820,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?wood",
+      "Pattern": "(?:cover|line) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?wood",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24800,7 +24872,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?carpet(?: surface| material)? (?:from|off|on) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?carpet(?: surface| material)? (?:from|off|on) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24818,7 +24890,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?carpet(?: surface| material)? off (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?carpet(?: surface| material)? off (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24836,7 +24908,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?carpet(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?carpet(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24888,7 +24960,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?carpet",
+      "Pattern": "(?:cover|line) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?carpet",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24940,7 +25012,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?curtain(?: surface| material)? (?:from|off|on) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?curtain(?: surface| material)? (?:from|off|on) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24958,7 +25030,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?curtain(?: surface| material)? off (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?curtain(?: surface| material)? off (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -24976,7 +25048,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?curtain(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?curtain(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25028,7 +25100,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?curtain",
+      "Pattern": "(?:cover|line) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?curtain",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25080,7 +25152,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?foam(?: surface| material)? (?:from|off|on) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?foam(?: surface| material)? (?:from|off|on) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25098,7 +25170,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?foam(?: surface| material)? off (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?foam(?: surface| material)? off (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25116,7 +25188,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?foam(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?foam(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25168,7 +25240,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?foam",
+      "Pattern": "(?:cover|line) (?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?foam",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25220,7 +25292,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: surface)? absorption(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? right(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: surface)? absorption(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25252,7 +25324,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?concrete(?: surface| material)? (?:from|off|on) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?concrete(?: surface| material)? (?:from|off|on) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25270,7 +25342,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?concrete(?: surface| material)? off (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?concrete(?: surface| material)? off (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25288,7 +25360,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?concrete(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?concrete(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25340,7 +25412,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?concrete",
+      "Pattern": "(?:cover|line) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?concrete",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25392,7 +25464,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?brick(?: surface| material)? (?:from|off|on) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?brick(?: surface| material)? (?:from|off|on) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25410,7 +25482,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?brick(?: surface| material)? off (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?brick(?: surface| material)? off (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25428,7 +25500,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?brick(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?brick(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25480,7 +25552,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?brick",
+      "Pattern": "(?:cover|line) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?brick",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25532,7 +25604,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?plaster(?: surface| material)? (?:from|off|on) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?plaster(?: surface| material)? (?:from|off|on) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25550,7 +25622,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?plaster(?: surface| material)? off (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?plaster(?: surface| material)? off (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25568,7 +25640,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?plaster(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?plaster(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25620,7 +25692,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?plaster",
+      "Pattern": "(?:cover|line) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?plaster",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25672,7 +25744,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?glass(?: surface| material)? (?:from|off|on) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?glass(?: surface| material)? (?:from|off|on) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25690,7 +25762,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?glass(?: surface| material)? off (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?glass(?: surface| material)? off (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25708,7 +25780,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?glass(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?glass(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25760,7 +25832,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?glass",
+      "Pattern": "(?:cover|line) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?glass",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25812,7 +25884,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?wood(?: surface| material)? (?:from|off|on) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?wood(?: surface| material)? (?:from|off|on) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25830,7 +25902,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?wood(?: surface| material)? off (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?wood(?: surface| material)? off (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25848,7 +25920,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?wood(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?wood(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25900,7 +25972,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?wood",
+      "Pattern": "(?:cover|line) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?wood",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25952,7 +26024,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?carpet(?: surface| material)? (?:from|off|on) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?carpet(?: surface| material)? (?:from|off|on) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25970,7 +26042,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?carpet(?: surface| material)? off (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?carpet(?: surface| material)? off (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -25988,7 +26060,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?carpet(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?carpet(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26040,7 +26112,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?carpet",
+      "Pattern": "(?:cover|line) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?carpet",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26092,7 +26164,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?curtain(?: surface| material)? (?:from|off|on) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?curtain(?: surface| material)? (?:from|off|on) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26110,7 +26182,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?curtain(?: surface| material)? off (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?curtain(?: surface| material)? off (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26128,7 +26200,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?curtain(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?curtain(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26180,7 +26252,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?curtain",
+      "Pattern": "(?:cover|line) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?curtain",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26232,7 +26304,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?foam(?: surface| material)? (?:from|off|on) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?foam(?: surface| material)? (?:from|off|on) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26250,7 +26322,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?foam(?: surface| material)? off (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?foam(?: surface| material)? off (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26268,7 +26340,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?foam(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?foam(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26320,7 +26392,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?foam",
+      "Pattern": "(?:cover|line) (?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?foam",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26372,7 +26444,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: surface)? absorption(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? front(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: surface)? absorption(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26404,7 +26476,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?concrete(?: surface| material)? (?:from|off|on) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?concrete(?: surface| material)? (?:from|off|on) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26422,7 +26494,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?concrete(?: surface| material)? off (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?concrete(?: surface| material)? off (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26440,7 +26512,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?concrete(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?concrete(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26492,7 +26564,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?concrete",
+      "Pattern": "(?:cover|line) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?concrete",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26544,7 +26616,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?brick(?: surface| material)? (?:from|off|on) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?brick(?: surface| material)? (?:from|off|on) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26562,7 +26634,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?brick(?: surface| material)? off (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?brick(?: surface| material)? off (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26580,7 +26652,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?brick(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?brick(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26632,7 +26704,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?brick",
+      "Pattern": "(?:cover|line) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?brick",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26684,7 +26756,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?plaster(?: surface| material)? (?:from|off|on) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?plaster(?: surface| material)? (?:from|off|on) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26702,7 +26774,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?plaster(?: surface| material)? off (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?plaster(?: surface| material)? off (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26720,7 +26792,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?plaster(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?plaster(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26772,7 +26844,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?plaster",
+      "Pattern": "(?:cover|line) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?plaster",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26824,7 +26896,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?glass(?: surface| material)? (?:from|off|on) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?glass(?: surface| material)? (?:from|off|on) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26842,7 +26914,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?glass(?: surface| material)? off (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?glass(?: surface| material)? off (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26860,7 +26932,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?glass(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?glass(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26912,7 +26984,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?glass",
+      "Pattern": "(?:cover|line) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?glass",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26964,7 +27036,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?wood(?: surface| material)? (?:from|off|on) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?wood(?: surface| material)? (?:from|off|on) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -26982,7 +27054,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?wood(?: surface| material)? off (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?wood(?: surface| material)? off (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27000,7 +27072,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?wood(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?wood(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27052,7 +27124,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?wood",
+      "Pattern": "(?:cover|line) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?wood",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27104,7 +27176,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?carpet(?: surface| material)? (?:from|off|on) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?carpet(?: surface| material)? (?:from|off|on) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27122,7 +27194,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?carpet(?: surface| material)? off (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?carpet(?: surface| material)? off (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27140,7 +27212,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?carpet(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?carpet(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27192,7 +27264,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?carpet",
+      "Pattern": "(?:cover|line) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?carpet",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27244,7 +27316,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?curtain(?: surface| material)? (?:from|off|on) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?curtain(?: surface| material)? (?:from|off|on) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27262,7 +27334,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?curtain(?: surface| material)? off (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?curtain(?: surface| material)? off (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27280,7 +27352,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?curtain(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?curtain(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27332,7 +27404,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?curtain",
+      "Pattern": "(?:cover|line) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?curtain",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27384,7 +27456,7 @@
       }
     },
     {
-      "Pattern": "(?:remove|take off|strip|clear) (?:the )?foam(?: surface| material)? (?:from|off|on) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:remove|take off|strip|clear) (?:the )?foam(?: surface| material)? (?:from|off|on) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27402,7 +27474,7 @@
       }
     },
     {
-      "Pattern": "(?:take|strip|clear) (?:the )?foam(?: surface| material)? off (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
+      "Pattern": "(?:take|strip|clear) (?:the )?foam(?: surface| material)? off (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27420,7 +27492,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?foam(?: surface| material)?",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: material| surface)?(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:made of |of |in )?(?:the )?foam(?: surface| material)?",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27472,7 +27544,7 @@
       }
     },
     {
-      "Pattern": "(?:cover|line) (?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?foam",
+      "Pattern": "(?:cover|line) (?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)? (?:with|in) (?:the )?foam",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27524,7 +27596,7 @@
       }
     },
     {
-      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall\\ back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: surface)? absorption(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?wall:? back(?:'s)?(?: \\(?(?:west|east|north|south)\\)?)?(?: surface)? absorption(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:v>",
       "Command": {
         "UserCommandRQ": {
           "ModifiedScene": {
@@ -27550,6 +27622,433 @@
                   ]
                 }
               ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:room(?:'s)? )?default material(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:the )?concrete",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "DefaultMaterial": [
+                {
+                  "Header": "OSD-MTR-V1.5",
+                  "MaterialID": "concrete",
+                  "Acoustic": {
+                    "Absorption": [
+                      {
+                        "FrequencyHz": 125,
+                        "Fraction": 0.01
+                      },
+                      {
+                        "FrequencyHz": 250,
+                        "Fraction": 0.01
+                      },
+                      {
+                        "FrequencyHz": 500,
+                        "Fraction": 0.02
+                      },
+                      {
+                        "FrequencyHz": 1000,
+                        "Fraction": 0.02
+                      },
+                      {
+                        "FrequencyHz": 2000,
+                        "Fraction": 0.02
+                      },
+                      {
+                        "FrequencyHz": 4000,
+                        "Fraction": 0.02
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:room(?:'s)? )?default material(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:the )?brick",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "DefaultMaterial": [
+                {
+                  "Header": "OSD-MTR-V1.5",
+                  "MaterialID": "brick",
+                  "Acoustic": {
+                    "Absorption": [
+                      {
+                        "FrequencyHz": 125,
+                        "Fraction": 0.03
+                      },
+                      {
+                        "FrequencyHz": 250,
+                        "Fraction": 0.03
+                      },
+                      {
+                        "FrequencyHz": 500,
+                        "Fraction": 0.03
+                      },
+                      {
+                        "FrequencyHz": 1000,
+                        "Fraction": 0.04
+                      },
+                      {
+                        "FrequencyHz": 2000,
+                        "Fraction": 0.05
+                      },
+                      {
+                        "FrequencyHz": 4000,
+                        "Fraction": 0.07
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:room(?:'s)? )?default material(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:the )?plaster",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "DefaultMaterial": [
+                {
+                  "Header": "OSD-MTR-V1.5",
+                  "MaterialID": "plaster",
+                  "Acoustic": {
+                    "Absorption": [
+                      {
+                        "FrequencyHz": 125,
+                        "Fraction": 0.29
+                      },
+                      {
+                        "FrequencyHz": 250,
+                        "Fraction": 0.1
+                      },
+                      {
+                        "FrequencyHz": 500,
+                        "Fraction": 0.05
+                      },
+                      {
+                        "FrequencyHz": 1000,
+                        "Fraction": 0.04
+                      },
+                      {
+                        "FrequencyHz": 2000,
+                        "Fraction": 0.07
+                      },
+                      {
+                        "FrequencyHz": 4000,
+                        "Fraction": 0.09
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:room(?:'s)? )?default material(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:the )?glass",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "DefaultMaterial": [
+                {
+                  "Header": "OSD-MTR-V1.5",
+                  "MaterialID": "glass",
+                  "Acoustic": {
+                    "Absorption": [
+                      {
+                        "FrequencyHz": 125,
+                        "Fraction": 0.35
+                      },
+                      {
+                        "FrequencyHz": 250,
+                        "Fraction": 0.25
+                      },
+                      {
+                        "FrequencyHz": 500,
+                        "Fraction": 0.18
+                      },
+                      {
+                        "FrequencyHz": 1000,
+                        "Fraction": 0.12
+                      },
+                      {
+                        "FrequencyHz": 2000,
+                        "Fraction": 0.07
+                      },
+                      {
+                        "FrequencyHz": 4000,
+                        "Fraction": 0.04
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:room(?:'s)? )?default material(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:the )?wood",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "DefaultMaterial": [
+                {
+                  "Header": "OSD-MTR-V1.5",
+                  "MaterialID": "wood",
+                  "Acoustic": {
+                    "Absorption": [
+                      {
+                        "FrequencyHz": 125,
+                        "Fraction": 0.15
+                      },
+                      {
+                        "FrequencyHz": 250,
+                        "Fraction": 0.11
+                      },
+                      {
+                        "FrequencyHz": 500,
+                        "Fraction": 0.1
+                      },
+                      {
+                        "FrequencyHz": 1000,
+                        "Fraction": 0.07
+                      },
+                      {
+                        "FrequencyHz": 2000,
+                        "Fraction": 0.06
+                      },
+                      {
+                        "FrequencyHz": 4000,
+                        "Fraction": 0.07
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:room(?:'s)? )?default material(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:the )?carpet",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "DefaultMaterial": [
+                {
+                  "Header": "OSD-MTR-V1.5",
+                  "MaterialID": "carpet",
+                  "Acoustic": {
+                    "Absorption": [
+                      {
+                        "FrequencyHz": 125,
+                        "Fraction": 0.02
+                      },
+                      {
+                        "FrequencyHz": 250,
+                        "Fraction": 0.06
+                      },
+                      {
+                        "FrequencyHz": 500,
+                        "Fraction": 0.14
+                      },
+                      {
+                        "FrequencyHz": 1000,
+                        "Fraction": 0.37
+                      },
+                      {
+                        "FrequencyHz": 2000,
+                        "Fraction": 0.6
+                      },
+                      {
+                        "FrequencyHz": 4000,
+                        "Fraction": 0.65
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:room(?:'s)? )?default material(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:the )?curtain",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "DefaultMaterial": [
+                {
+                  "Header": "OSD-MTR-V1.5",
+                  "MaterialID": "curtain",
+                  "Acoustic": {
+                    "Absorption": [
+                      {
+                        "FrequencyHz": 125,
+                        "Fraction": 0.07
+                      },
+                      {
+                        "FrequencyHz": 250,
+                        "Fraction": 0.31
+                      },
+                      {
+                        "FrequencyHz": 500,
+                        "Fraction": 0.49
+                      },
+                      {
+                        "FrequencyHz": 1000,
+                        "Fraction": 0.75
+                      },
+                      {
+                        "FrequencyHz": 2000,
+                        "Fraction": 0.7
+                      },
+                      {
+                        "FrequencyHz": 4000,
+                        "Fraction": 0.6
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?(?:room(?:'s)? )?default material(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?(?:the )?foam",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "DefaultMaterial": [
+                {
+                  "Header": "OSD-MTR-V1.5",
+                  "MaterialID": "foam",
+                  "Acoustic": {
+                    "Absorption": [
+                      {
+                        "FrequencyHz": 125,
+                        "Fraction": 0.2
+                      },
+                      {
+                        "FrequencyHz": 250,
+                        "Fraction": 0.65
+                      },
+                      {
+                        "FrequencyHz": 500,
+                        "Fraction": 0.95
+                      },
+                      {
+                        "FrequencyHz": 1000,
+                        "Fraction": 0.9
+                      },
+                      {
+                        "FrequencyHz": 2000,
+                        "Fraction": 0.85
+                      },
+                      {
+                        "FrequencyHz": 4000,
+                        "Fraction": 0.8
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?early reflections? time(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:a>(?: ?(?:seconds?|secs?|s)(?![a-z]))?,? (?:and )?(?:the )?late reflections? time(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:b>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "Room",
+              "Reflectivity": [
+                {
+                  "EarlyReflectionTime": "{a}",
+                  "LateReflectionTime": "{b}"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?early reflections? time(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:a>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
+      "Let": {
+        "pe": "a"
+      },
+      "Keep": [
+        "pe"
+      ],
+      "Command": {
+        "Ask": "What is the late reflection time? For example: 0.3 seconds.",
+        "Forget": "pl"
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give)? ?(?:the )?late reflections? time(?: (?:to|at|is|are|should be|equals?|equal to|=|as))? ?<NUM:b>(?: ?(?:seconds?|secs?|s)(?![a-z]))?",
+      "Let": {
+        "pl": "b"
+      },
+      "Keep": [
+        "pl"
+      ],
+      "Command": {
+        "Ask": "What is the early reflection time? For example: 0.02 seconds.",
+        "Forget": "pe"
+      }
+    },
+    {
+      "Pattern": "(?:set|change|modify|make|give) (?:the )?(?:room )?(?:acoustic )?profile(?: name)? (?:to|as) (?<pname>.+)",
+      "Raw": [
+        "pname"
+      ],
+      "Command": {
+        "UserCommandRQ": {
+          "ModifiedScene": {
+            "AcousticProfile": {
+              "AcousticProfileID": "{pname}"
             }
           }
         }

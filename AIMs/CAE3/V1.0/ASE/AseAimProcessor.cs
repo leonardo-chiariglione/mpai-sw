@@ -236,14 +236,18 @@ public sealed class AseAimProcessor : IAimProcessor
                 try { _open = _ase.CreateEmptyBasicScene(listener ?? Origin(), fresh).AssetId; report.Done("NewScene", fresh, N(_open)); }
                 catch (Exception failure) { report.Failed("NewScene", fresh, failure.Message); }
         }
+        var notFound = false;
         if (NameBook.Clean(data.OpenedScene) is { } wanted)
         {
+            notFound = _ase.KeptScene(wanted) is null;
             if (_ase.KeptScene(wanted) is not { } held) report.Failed("OpenedScene", wanted, "the Module has no saved Audio Scene of that name");
             else { _open = held; report.Done("OpenedScene", wanted, N(_open)); }
         }
         if (NameBook.Clean(data.NamedScene) is { } given)
         {
-            if (_open is null) report.Failed("NamedScene", given, "no Basic Audio Scene is open");
+            // "rename the scene A to B" with no scene A: the scene that is open is not given the name B (2026-12-22)
+            if (notFound) report.Failed("NamedScene", given, "the scene to rename was not found");
+            else if (_open is null) report.Failed("NamedScene", given, "no Basic Audio Scene is open");
             else if (_ase.RenameScene(_open, given) is { } problem) report.Failed("NamedScene", given, problem);
             else { _open = given; report.Done("NamedScene", given, N(_open)); }
         }

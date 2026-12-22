@@ -246,6 +246,29 @@ public class AsmNamesTests
         Assert.True(HasHello(back));                                       // hello is there again
     }
 
+    // "rename the scene A to B" (2026-12-22): one command opens A and names it B; with no scene A, the scene that is open keeps its name.
+    [Fact]
+    public async Task ASceneIsRenamedByItsOldAndNewNames()
+    {
+        using var module = new Module();
+        await module.Give(module.Soe, (module.SoeIn, Forms.Acquire(MpaiJson.ToJson(Speech("hello", 1)))));
+        var sse = module.NewSse();
+        await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { AddedObjects = new ObjectPlacements { ObjectID = "stage", Objects = [Put("hello", 3)] } }))));
+        await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { NamedScene = "Rehearsal" }))));
+        await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { OpenedScene = "Other" }))));
+        await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { NewScene = "Second" }))));
+
+        var missing = Report(await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { OpenedScene = "Rehersal", NamedScene = "Concert" })))), module.SseReport);
+        Assert.NotEqual("Done", missing.Outcome);
+        Assert.NotEqual("Done", Report(await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { OpenedScene = "Concert" })))), module.SseReport).Outcome);   // nothing got the name
+
+        var renamed = Report(await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { OpenedScene = "Rehearsal", NamedScene = "Concert" })))), module.SseReport);
+        Assert.Equal("Done", renamed.Outcome);
+        await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { NewScene = "Third" }))));
+        Assert.Equal("Done", Report(await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { OpenedScene = "Concert" })))), module.SseReport).Outcome);
+        Assert.NotEqual("Done", Report(await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { OpenedScene = "Rehearsal" })))), module.SseReport).Outcome);
+    }
+
     // ---- a speech segment renamed keeps its place in the Speech Scene (2026-12-01, the grammar test) -------------------------------------------------------------
 
     [Fact]

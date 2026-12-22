@@ -264,8 +264,8 @@ public sealed class AseAim
             AcousticProfileTime = acousticProfile.AcousticProfileTime ?? before.AcousticProfileTime,
             FrequencyRange = acousticProfile.FrequencyRange ?? before.FrequencyRange, Spectrogram = acousticProfile.Spectrogram ?? before.Spectrogram,
             Loudness = acousticProfile.Loudness ?? before.Loudness, DirectionalPatterns = acousticProfile.DirectionalPatterns ?? before.DirectionalPatterns,
-            Reflectivity = acousticProfile.Reflectivity ?? before.Reflectivity, Reverberation = acousticProfile.Reverberation ?? before.Reverberation,
-            Diffusion = acousticProfile.Diffusion ?? before.Diffusion, Absorption = acousticProfile.Absorption ?? before.Absorption, Doppler = acousticProfile.Doppler ?? before.Doppler,
+            Reflectivity = acousticProfile.Reflectivity ?? before.Reflectivity, Reverberation = Merged(before.Reverberation, acousticProfile.Reverberation),
+            Diffusion = acousticProfile.Diffusion ?? before.Diffusion, Absorption = acousticProfile.Absorption ?? before.Absorption, Doppler = Merged(before.Doppler, acousticProfile.Doppler),
             Walls = MergedWalls(before.Walls, acousticProfile.Walls), DefaultMaterial = acousticProfile.DefaultMaterial ?? before.DefaultMaterial,
             DataXMData = acousticProfile.DataXMData ?? before.DataXMData, DescrMetadata = acousticProfile.DescrMetadata ?? before.DescrMetadata
         };
@@ -309,6 +309,16 @@ public sealed class AseAim
         walls.AddRange(given.Where(g => g is not null && g["MaterialIDOrMaterial"] is not null).Select(g => g!.DeepClone()));
         return new System.Text.Json.Nodes.JsonArray(walls.ToArray());
     }
+
+    // ONE VALUE SAID LEAVES THE OTHERS (2026-12-22): Reverberation (RT60, RT30, RT20, EDT) and Doppler (direct, reflected) are each one entry of several values; the values given replace those of
+    // the same name and the others stay - "the reverberation time is 2 s" then "the early decay time is 0.5 s" keeps both.
+    private static List<Reverberation>? Merged(List<Reverberation>? had, List<Reverberation>? given) =>
+        had is not [var old, ..] || given is not [var said, ..] ? given ?? had
+        : [new Reverberation { RT60 = said.RT60 ?? old.RT60, RT30 = said.RT30 ?? old.RT30, RT20 = said.RT20 ?? old.RT20, EDT = said.EDT ?? old.EDT }, .. given.Skip(1)];
+
+    private static List<Doppler>? Merged(List<Doppler>? had, List<Doppler>? given) =>
+        had is not [var old, ..] || given is not [var said, ..] ? given ?? had
+        : [new Doppler { DirectSoundFactor = said.DirectSoundFactor ?? old.DirectSoundFactor, IndirectSound = said.IndirectSound ?? old.IndirectSound }, .. given.Skip(1)];
 
     // Sets the space a Basic scene is in - a room built round its members: a NEW version, as every edit.
     public RepositoryAsset SetBasicSceneClosedSpace(string sceneKey, System.Text.Json.Nodes.JsonArray closedSpace)

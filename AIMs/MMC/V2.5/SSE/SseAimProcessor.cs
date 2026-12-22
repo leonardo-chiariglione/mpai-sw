@@ -246,15 +246,19 @@ public sealed class SseAimProcessor : IAimProcessor
         // THE SCENE THE PERSON NAMES OR OPENS IS ONE SCENE, of sounds and speech alike (2026-11-30: "save scene as Music-Speech" named the Audio Scene only; the Speech Scene kept its old
         // name, was not saved, and its speech was deleted at the next start). The Speech Scene open is given the same name; a scene opened by name opens the Speech Scene of that name,
         // and where there is none, no Speech Scene is open (an empty one is given, so what was shown goes).
-        if (NameBook.Clean(data.NamedScene) is { } given && KeptScene(_open) is { } current && current != given)
-        {
-            if (KeptScene(given) is not null) report.Failed("NamedScene", given, "a Speech Scene of that name is kept");
-            else if (Load(current) is { } held) { _open = Save(held.BasicSpeechSceneItems, held.UserPoV, held, null, given); Delete(current); report.Done("NamedScene", given, N(_open)); }
-        }
+        // Opened first: "rename the scene A to B" (2026-12-22) gives A the name B, not whatever scene was open. A scene to rename that is not there names nothing and closes nothing.
+        var renaming = NameBook.Clean(data.NamedScene) is not null;
+        var missing = false;
         if (NameBook.Clean(data.OpenedScene) is { } wanted)
         {
             if (KeptScene(wanted) is { } held) { _open = held; report.Done("OpenedScene", wanted, N(_open)); }
+            else if (renaming) missing = true;
             else { _open = null; _noSpeechIn = wanted; }
+        }
+        if (NameBook.Clean(data.NamedScene) is { } given && !missing && KeptScene(_open) is { } current && current != given)
+        {
+            if (KeptScene(given) is not null) report.Failed("NamedScene", given, "a Speech Scene of that name is kept");
+            else if (Load(current) is { } held) { _open = Save(held.BasicSpeechSceneItems, held.UserPoV, held, null, given); Delete(current); report.Done("NamedScene", given, N(_open)); }
         }
         if (data.ModifiedObjects is { Objects.Count: > 0 })
             report.NotSupported("ModifiedObjects", N(_open), "what an Object is like is Speech Object Editing's");

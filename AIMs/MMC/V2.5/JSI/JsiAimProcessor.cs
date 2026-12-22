@@ -200,7 +200,7 @@ public sealed class JsiAimProcessor : IAimProcessor
                 string text;
                 try { text = MpaiJson.FromJson<BasicTextObject>(request)?.GetText() ?? ""; }
                 catch (JsonException) { return Message.Error(message.MessageId, InstanceId, "the request is not a Text Object"); }
-                if (IsNoise(text)) text = "";           // what a recogniser writes for a noise: nothing is said, nothing is answered
+                if (IsNoise(text) && !((_memory.ContainsKey("pe") || _memory.ContainsKey("pl")) && text.Any(char.IsDigit))) text = "";           // what a recogniser writes for a noise: nothing is said, nothing is answered
                 if (_guide is not null) text = _guide.Unaddressed(text);
                 if (!string.IsNullOrWhiteSpace(text))
                 {
@@ -417,6 +417,12 @@ public sealed class JsiAimProcessor : IAimProcessor
         JsonObject? MatchOne(string words) => RuleGrammar.Match(words, guide.Rules, Sets(), _state, string.IsNullOrEmpty(last) ? null : last, _memory, n => { _focus = n; _focusAt = SoundsSeen(_state.NameSets).Count; }, _vars, (k, v) => _matchSets[k] = v);
         if (_configuration.UsesGrammar && guide.Rules.Count > 0 && (MatchOne(text) ?? Compound(text, MatchOne)) is { } ruled)
         {
+            // A RULE THAT ASKS (2026-12-22): a value of a pair said alone - the rule has kept it, and the question for the other is what is said; no command yet
+            if (ruled["Ask"] is JsonValue asking && asking.TryGetValue<string>(out var question))
+            {
+                if ((string?)ruled["Forget"] is { } stale) _memory.Remove(stale);
+                return (null, Said(question));
+            }
             var completed = whole.Complete(ruled);
             SceneNameOnlyForANewScene(completed);
             var violated = _commandCheck.Violations(completed.ToJsonString());
@@ -425,6 +431,7 @@ public sealed class JsiAimProcessor : IAimProcessor
             {
                 AimLog.Write(InstanceId, $"[timing] understood by the grammar: {watch.ElapsedMilliseconds} ms");
                 Remember(completed, text);
+                _memory.Remove("pe"); _memory.Remove("pl");      // a command made: no question of the two reflection times is open any more
                 if (_matchSets.Count > 0 && IdOf(completed) is { Length: > 0 } sceneCommand) _awaiting[sceneCommand] = new Dictionary<string, string>(_matchSets);
                 return (completed, null);
             }
