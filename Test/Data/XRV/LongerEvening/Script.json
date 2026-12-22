@@ -567,7 +567,12 @@
                               ]
                             },
                             "Behaviour": {
-                              "StandSit": false
+                              "Gestures": [
+                                {
+                                  "Gesture": "StandSit",
+                                  "Intensity": 0
+                                }
+                              ]
                             }
                           }
                         }

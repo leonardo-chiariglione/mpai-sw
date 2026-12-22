@@ -10,6 +10,7 @@ namespace Mpai.Xrv;
 // DataXMData and the DescrMetadata) is not a Status element and is not compared.
 // AN INTENSITY (N-26, 2026-11-15): an element whose name ends in "Intensity" is on a scale of 0 to 100 (Clapping, Booing, Speaking, a Gesture...); a target names how strong it must at
 // least be, so it is met by a value at least as high. The Status schemas name the scale, not a way to name a threshold: this is the simplest reading.
+// The Gesture "StandSit" is the exception: its Intensity says the posture (100 standing, 0 sitting), so it is met by the same value only.
 // A LIST OF NUMBERS (N-26) is a tuple - a CartPosition, an Orientation - and is met element by element, in order; other lists as above.
 public static class JsonMatch
 {
@@ -23,10 +24,11 @@ public static class JsonMatch
             case JsonObject t:
                 if (current is not JsonObject c) return false;
                 var headered = t.ContainsKey("Header");
+                var posture = t["Gesture"] is JsonValue g && g.TryGetValue<string>(out var gesture) && gesture == "StandSit";
                 foreach (var (name, value) in t)
                 {
                     if (Ignored(name, headered)) continue;
-                    if (!c.TryGetPropertyValue(name, out var there) || !Meets(name, value, there)) return false;
+                    if (!c.TryGetPropertyValue(name, out var there) || !Meets(posture && name == "Intensity" ? null : name, value, there)) return false;
                 }
                 return true;
             case JsonArray ta:

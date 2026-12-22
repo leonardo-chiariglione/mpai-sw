@@ -56,6 +56,27 @@ window.rca = (() => {
   // SPEECH TO HEAR, by itself (not the avatar's): a WAV played to its end (Loudspeaker Unit); the promise is kept when it has ended.
   function playWav(wavBase64) { stamp('playWav: speech to hear'); return U.loudspeaker.playWav(wavBase64); }
 
+  // THE SCENE RENDERED AT THE HOST stays in the browser: it can be many minutes of sound, and passed through the page's own memory it ran out of it and stopped the App (2026-12-22).
+  // renderScene asks for it ('' when there is something to play or it was stopped, else why not); playScene plays it; stopScene ends either.
+  let rendering = null, sceneUrl = null;
+  async function renderScene(url, scene) {
+    stopScene();
+    const mine = rendering = new AbortController();
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: scene, signal: mine.signal });
+      if (!r.ok) return await r.text() || ('the host answered ' + r.status);
+      const sound = await r.blob();
+      if (!mine.signal.aborted) sceneUrl = URL.createObjectURL(sound);
+      return '';
+    } catch (e) { return mine.signal.aborted ? '' : e.message; }
+  }
+  function playScene() { stamp('playScene: the scene to hear'); return sceneUrl ? U.loudspeaker.playSound(sceneUrl) : null; }
+  function stopScene() {
+    if (rendering) { rendering.abort(); rendering = null; }
+    U.loudspeaker.stopWav();
+    if (sceneUrl) { URL.revokeObjectURL(sceneUrl); sceneUrl = null; }
+  }
+
   function focus(id, all) { const e = document.getElementById(id); if (e) { e.focus(); if (all && e.select) e.select(); } }
 
   // THE PIXEL OF A PICTURE UNDER A CLICK: the picture's own pixels (X to the right, Y down), whatever size it is shown at; null outside it.
@@ -129,5 +150,5 @@ window.rca = (() => {
   function localTime(iso) { return new Date(iso).toLocaleString([], { dateStyle: 'full', timeStyle: 'short' }); }
   function localInput(iso) { const d = new Date(iso), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function toUtc(local) { const t = Date.parse(local); return isNaN(t) ? '' : new Date(t).toISOString(); }
-  return { mmmStart, localTime, localInput, toUtc, paneWords, paneListen, stopWav, svgPoint, unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
+  return { mmmStart, localTime, localInput, toUtc, paneWords, paneListen, stopWav, renderScene, playScene, stopScene, svgPoint, unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
 })();

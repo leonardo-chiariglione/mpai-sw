@@ -36,10 +36,16 @@ public class XrvTwoMetaversesTests
         var up = Behaviour.JointsOf(Body(170, 165))!;
         var visual = Behaviour.Visual("v1", up, 0, "UE1");
         Assert.Empty(XrvSchemas.Violations("XRV1/V1.0/data/VisualBehaviour.json", visual));
-        Assert.Equal("Raising arms", visual["Behaviour"]!["Gestures"]![0]!["Gesture"]!.GetValue<string>());
-        Assert.True(visual["Behaviour"]!["StandSit"]!.GetValue<bool>());                                  // standing
-        Assert.Null(Behaviour.Visual("v2", Behaviour.JointsOf(Body(170, 40))!, 0, null)["Behaviour"]!["Gestures"]);   // one arm up is not 'Raising arms'
-        Assert.False(Behaviour.Visual("v3", Behaviour.JointsOf(Body(0, 0, 90, 90))!, 0, null)["Behaviour"]!["StandSit"]!.GetValue<bool>());   // sitting
+        static double? Of(JsonObject v, string gesture) => v["Behaviour"]!["Gestures"]!.AsArray().FirstOrDefault(g => g!["Gesture"]!.GetValue<string>() == gesture)?["Intensity"]!.GetValue<double>();
+        Assert.NotNull(Of(visual, "Raising arms"));
+        Assert.Equal(100, Of(visual, "StandSit"));                                                          // standing
+        Assert.Null(Of(Behaviour.Visual("v2", Behaviour.JointsOf(Body(170, 40))!, 0, null), "Raising arms"));   // one arm up is not 'Raising arms'
+        var sitting = Behaviour.Visual("v3", Behaviour.JointsOf(Body(0, 0, 90, 90))!, 0, null);
+        Assert.Empty(XrvSchemas.Violations("XRV1/V1.0/data/VisualBehaviour.json", sitting));
+        Assert.Equal(0, Of(sitting, "StandSit"));
+        // the posture is met by the same posture only, though other intensities are thresholds
+        Assert.True(JsonMatch.Meets(sitting["Behaviour"], sitting["Behaviour"]));
+        Assert.False(JsonMatch.Meets(sitting["Behaviour"], visual["Behaviour"]));
         Assert.Null(Behaviour.JointsOf(new JsonObject { ["Header"] = "PAF-BDO-V1.6", ["BodyDescriptorsObjectID"] = "x", ["BodyDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = "BVH ..." }) }));
     }
 

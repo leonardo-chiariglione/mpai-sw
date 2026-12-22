@@ -14,7 +14,7 @@ namespace Mpai.Xrv;
 //    "HipFlexion", "KneeFlexion"}} - the elevation of an upper arm from hanging down (0) to straight up (180), the flexion of the hip and of the knee (0 standing straight). The format is
 //    this implementation's (named in the Qualifier where there is one); the Body Descriptors Data leaves the format to its Qualifier.
 //    Both upper arms above 135 degrees: the Gesture "Raising arms" (XRV-GSA-V1.0), its Intensity the mean elevation over 180 on the 0-100 scale.
-//    StandSit: true when the person stands, false when it sits (hip and knee both flexed more than 60 degrees). The schema says only "boolean": true = standing is a choice.
+//    The Gesture "StandSit" is always given: its Intensity is 100 when the person stands, 0 when it sits (hip and knee both flexed more than 60 degrees).
 //  - THE VOICE OF A CROWD is an Audio Object (OSD-AUO-V1.5) whose Basic Audio Object carries 16 kHz mono 16-bit PCM in base64 (Data). The applause of a crowd is loud and noise-like
 //    (ClappingIntensity below says how it is measured); speech, music and silence give little or nothing.
 //  - WHERE ONE FACES: the Spatial Attitude of the Descriptors with its Position to the nearest metre and its yaw to the nearest 45 degrees (pitch and roll 0): a Cue Condition names
@@ -61,9 +61,11 @@ public static class Behaviour
     // The Visual Behaviour (XRV-VBH-V1.0) of a body.
     public static JsonObject Visual(string id, Joints joints, double nowMs, string? environment)
     {
-        var behaviour = new JsonObject { ["StandSit"] = !joints.Sitting };
+        var gestures = new JsonArray();
         if (joints.ArmsRaised)
-            behaviour["Gestures"] = new JsonArray(new JsonObject { ["Gesture"] = "Raising arms", ["Intensity"] = Math.Round(Math.Clamp((joints.LeftArm + joints.RightArm) / 2 / 180 * 100, 0, 100)) });
+            gestures.Add(new JsonObject { ["Gesture"] = "Raising arms", ["Intensity"] = Math.Round(Math.Clamp((joints.LeftArm + joints.RightArm) / 2 / 180 * 100, 0, 100)) });
+        gestures.Add(new JsonObject { ["Gesture"] = "StandSit", ["Intensity"] = joints.Sitting ? 0.0 : 100.0 });
+        var behaviour = new JsonObject { ["Gestures"] = gestures };
         return new JsonObject
         {
             ["Header"] = "XRV-VBH-V1.0", ["VisualBehaviourID"] = id, ["UEnvironmentID"] = environment ?? "", ["VisualBehaviourTime"] = XrvTime.Simple(id + "-t", nowMs), ["Behaviour"] = behaviour
@@ -159,8 +161,8 @@ public static class Behaviour
         }
         if (individual["VisualBehaviour"]?["Behaviour"] is JsonObject vb)
         {
-            if ((vb["Gestures"] as JsonArray)?.Select(g => g?["Gesture"]?.GetValue<string>()).OfType<string>().ToList() is { Count: > 0 } gestures) parts.Add(string.Join(", ", gestures).ToLowerInvariant());
-            if (vb["StandSit"] is JsonValue ss && ss.TryGetValue<bool>(out var standing) && !standing) parts.Add("sitting");
+            if ((vb["Gestures"] as JsonArray)?.Select(g => g?["Gesture"]?.GetValue<string>()).OfType<string>().Where(g => g != "StandSit").ToList() is { Count: > 0 } gestures) parts.Add(string.Join(", ", gestures).ToLowerInvariant());
+            if ((vb["Gestures"] as JsonArray)?.Any(g => g?["Gesture"]?.GetValue<string>() == "StandSit" && g["Intensity"] is JsonValue i && i.GetValue<double>() == 0) == true) parts.Add("sitting");
         }
         if (individual["AudioBehaviour"]?["BehaviourData"]?["ClappingIntensity"] is JsonValue ci)
             parts.Add($"clapping {ci.GetValue<double>().ToString("0", CultureInfo.InvariantCulture)}/100");

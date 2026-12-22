@@ -472,11 +472,13 @@ registerProcessor('mpai-p16',P);`;
 
   // SPEECH TO HEAR, by itself: a WAV played to its end; the promise is kept when it has ended. A WAV playing is stopped by the next one.
   let wavNow = null;
-  function playWav(wavBase64) {
+  function playWav(wavBase64) { return playSound('data:audio/wav;base64,' + wavBase64); }
+  // The same for a sound given by its address (one too long to be held as text).
+  function playSound(source) {
     return new Promise(resolve => {
       try {
         if (wavNow) { wavNow.pause(); wavNow = null; }
-        const audio = new Audio('data:audio/wav;base64,' + wavBase64);
+        const audio = new Audio(source);
         wavNow = audio; audio.onended = () => resolve(); audio.onerror = () => resolve();
         audio.play().catch(() => resolve());
       } catch (e) { console.error(e); resolve(); }
@@ -582,6 +584,6 @@ registerProcessor('mpai-p16',P);`;
     video: { play: playVideo },
     camera: { preview: previewCamera, captureFrame, abandon: () => { if (frameWait) frameWait(); } },
     screen: { available: screenAvailable, share: shareScreen, player: screenPlayer },
-    loudspeaker: { speech, sound, unlockSound, state: () => ctx ? ctx.state : 'none', peek: () => ctx, master, context, playWav, stopWav: () => { if (wavNow) { wavNow.pause(); wavNow = null; } }, decode, playBuffer, voice, voices, placeVoice, placeListener, playPcm16, level }
+    loudspeaker: { speech, sound, unlockSound, state: () => ctx ? ctx.state : 'none', peek: () => ctx, master, context, playWav, playSound, stopWav: () => { if (wavNow) { wavNow.pause(); wavNow = null; } }, decode, playBuffer, voice, voices, placeVoice, placeListener, playPcm16, level }
   };
 })();

@@ -12,7 +12,7 @@ Seven Cues (one ending played, group 1 of C5):
   C3 Virtual  the guests raise their arms (VE Participant Status, Gesture "Raising arms") -> fireflies around the virtual lamp (and on the scrim)
   C4 Virtual  Bot walks onto the Square stage -> real lamps off; virtual lamp full
   C5 Real     group 1: Anna raises her arms (Gesture) -> the scrim brightens, the portal of the Square brightens (Bot turns to it) -> C6a
-              group 2: Anna sits down (StandSit false) -> slow fade to black, the virtual lamp fades -> END (in the Script, not played)
+              group 2: Anna sits down (StandSit Intensity 0) -> slow fade to black, the virtual lamp fades -> END (in the Script, not played)
   C6a Real    Anna turns to face Bot on the scrim (Spatial Attitude) -> all lamps full, confetti; fireworks over the Square -> END
   END         a Cue with no group: reaching it, the show has ended.
 Run: python -I make_longer_evening.py
@@ -58,7 +58,7 @@ guests_up = status("VEParticipantStatus", "XRV-VTS-V1.0", "C3-ve", {"IndividualS
     {"VEParticipantID": g, "VisualBehaviour": arms_up(f"C3-{g}")} for g in ("Guest1", "Guest2", "Guest3")]})
 bot_on = status("VEPerformanceStatus", "XRV-VFS-V1.0", "C4-ve", {"IndividualStatuses": [{"VEPerformerID": "Bot"}]})
 anna_up = status("REPerformanceStatus", "XRV-RFS-V1.0", "C5a-re", {"IndividualStatuses": [{"REPerformerID": "Anna", "VisualBehaviour": arms_up("C5a-vb")}]})
-anna_sits = status("REPerformanceStatus", "XRV-RFS-V1.0", "C5b-re", {"IndividualStatuses": [{"REPerformerID": "Anna", "VisualBehaviour": vb("C5b-vb", {"StandSit": False})}]})
+anna_sits = status("REPerformanceStatus", "XRV-RFS-V1.0", "C5b-re", {"IndividualStatuses": [{"REPerformerID": "Anna", "VisualBehaviour": vb("C5b-vb", {"Gestures": [{"Gesture": "StandSit", "Intensity": 0}]})}]})
 anna_turns = status("REPerformanceStatus", "XRV-RFS-V1.0", "C6a-re", {"IndividualStatuses": [{"REPerformerID": "Anna", "SpatialAttitude": attitude("C6a-sa", 0, 1, 0)}]})
 
 cue_list = [

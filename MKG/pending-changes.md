@@ -3072,3 +3072,8 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 - OntologyQuery.json (MMC V2.5): new optional property State (State V2.5), Response only: the State of the domain as it is now.
 - PGM-AUA V1.0: State Generation and Order have no Domain State input (the reference model gives Domain State to Domain Access only). State Generation asks Domain Access with an Ontology Query and receives the State in the Response. Software changed to match.
 - To do on the web: add State to the Ontology Query page of MMC V2.5.
+
+## 2026-12-22 XRV-LTP V1.0: five Data Type web pages aligned with the local schemas
+- Updated on mpai.community: visual-behaviour (34062: no Gazing/StadiumWave/StandSit under Behaviour; Gesture values listed; Gazing inside a Gesture), show-console (44629: ShowControl added; effect Types listed), re-operator-status (25208) and ve-operator-status (25210: ShowControl row removed, text points to Show Console), re-participant-status (18503: limits stated).
+- The server copies of the schemas are older than the local ones: upload still needed.
+- DECIDED: StandSit Intensity 100 = standing, 0 = sitting (exact match in a Cue, not a threshold). Behaviour.cs, JsonMatch.cs, Script.json, make_longer_evening.py, the test and the web page follow. make_longer_evening.py is behind its own data (would drop 900 lines): not run.

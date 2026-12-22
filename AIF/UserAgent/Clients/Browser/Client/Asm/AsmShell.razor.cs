@@ -121,7 +121,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         stopping?.Cancel();
-        try { await Js.InvokeVoidAsync("rca.silence"); await Js.InvokeVoidAsync("rca.stopWav"); } catch { }
+        try { await Js.InvokeVoidAsync("rca.silence"); await Js.InvokeVoidAsync("rca.stopScene"); } catch { }
     }
 
     // ---- the devices ----------------------------------------------------------------------------------------------------------------------------
@@ -638,17 +638,17 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
         playing = true;
         try
         {
-            await Js.InvokeVoidAsync("rca.stopWav");
+            await Js.InvokeVoidAsync("rca.stopScene");
             if (scene is not null)
             {
                 if (only is not null) scene = AsmScene.OnlyMember(scene, only);
                 scene = AsmScene.WithSpeech(scene, speechHeard);
                 status = only is null ? "Rendering the scene..." : $"Rendering {only}..."; StateHasChanged();
-                using var rendered = await Http.PostAsync("api/asm/render", new StringContent(scene, System.Text.Encoding.UTF8, "application/json"), mine.Token);
-                if (!rendered.IsSuccessStatusCode) { status = "The scene could not be heard."; Tell("The scene could not be heard: " + await rendered.Content.ReadAsStringAsync()); return; }
-                var wav = await rendered.Content.ReadAsByteArrayAsync();
+                var refused = await Js.InvokeAsync<string>("rca.renderScene", "api/asm/render", scene);
+                if (mine.IsCancellationRequested) return;
+                if (refused.Length > 0) { status = "The scene could not be heard."; Tell("The scene could not be heard: " + refused); return; }
                 status = only is null ? "Playing the scene." : $"Playing {only}."; StateHasChanged();
-                await Js.InvokeVoidAsync("rca.playWav", Convert.ToBase64String(wav));
+                await Js.InvokeVoidAsync("rca.playScene");
             }
             foreach (var name in speeches)
             {
@@ -667,7 +667,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
     {
         hearing?.Cancel(); speakingStop?.Cancel(); playing = false;
         await Js.InvokeVoidAsync("rca.silence");
-        await Js.InvokeVoidAsync("rca.stopWav");
+        await Js.InvokeVoidAsync("rca.stopScene");
         status = "Ready.";
     }
 
