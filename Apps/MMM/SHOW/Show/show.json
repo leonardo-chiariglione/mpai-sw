@@ -342,6 +342,51 @@
    "who": "Guest1",
    "wav": "Guest1Voice2.wav",
    "text": "Wonderful! Both places at once!"
+  },
+  {
+   "t": 104.5,
+   "kind": "move",
+   "who": "Anna",
+   "x": 0.0,
+   "y": 2,
+   "yaw": 90,
+   "place": "theatre"
+  },
+  {
+   "t": 105.5,
+   "kind": "move",
+   "who": "Anna",
+   "x": -2.7,
+   "y": 2,
+   "yaw": 90,
+   "place": "theatre"
+  },
+  {
+   "t": 106.5,
+   "kind": "move",
+   "who": "Anna",
+   "x": -5.4,
+   "y": 2,
+   "yaw": 90,
+   "place": "theatre"
+  },
+  {
+   "t": 107.5,
+   "kind": "move",
+   "who": "Anna",
+   "x": -8.1,
+   "y": 2,
+   "yaw": 90,
+   "place": "theatre"
+  },
+  {
+   "t": 108.5,
+   "kind": "move",
+   "who": "Anna",
+   "x": -9.0,
+   "y": 2,
+   "yaw": 90,
+   "place": "theatre"
   }
  ],
  "screens": "the Theatre stage shows the Square, the Square shows the Theatre"

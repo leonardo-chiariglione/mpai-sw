@@ -331,6 +331,9 @@ var meetingDemo = Array.IndexOf(args, "--meeting-demo");
 var meetingPause = meetingDemo >= 0 && meetingDemo + 1 < args.Length && double.TryParse(args[meetingDemo + 1], out var mp) ? mp : 5.0;
 var inside = new HttpClient { BaseAddress = new Uri(url) }; inside.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
 if (worldMode) theatreShow = new Mpai.Mmm.Client.TheatreShow(m, inside, Path.Combine(repo, "Apps", "MMM", "SHOW", "Show"));
+// TWO ANNAS ON THE STAGE (2026-12-22): a world kept from before the show had its own names (Anna-Show) has the Anna-Persona of the first slice still standing on the stage. Only the show's is taken away:
+// a person who registered as Anna holds its own Anna-Persona.
+if (m.Get("Anna-Persona") is { Holder: "TheatreShow" }) { m.Remove("Anna-Persona"); Console.WriteLine("The Anna of an earlier show, kept from an earlier run, is taken off the stage."); }
 var meeting = new MeetingServices(inside, m, meetingDemo >= 0 ? MeetingUseCase.ScriptedRecognizer() : !noAsr && whisper.Available ? whisper.RecognizeAsync : null) { TranscribeAlways = meetingDemo >= 0 };
 seatsGiver = meeting;
 // --llm llama3.1: the language model of the Secretary and of the summary (default llama3.2:3b, which fits on a 4 GB card and leaves the processor to Whisper).
