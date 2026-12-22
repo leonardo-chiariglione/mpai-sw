@@ -13,7 +13,7 @@ public sealed class PgmProvider : IAimProvider
     public static readonly string[] Aims =
     [
         "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01",
-        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01"
+        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-WHR-V1.0-I01"
     ];
 
     private readonly AmdStore _store;
@@ -72,6 +72,7 @@ public sealed class PgmProvider : IAimProvider
             "1PGM-PLN-V1.0-I01" => new PlnAim(aimName, Ports(aimName), System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root,
                 settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))),
             "1PGM-HRM-V1.0-I01" => new HrmAim(aimName, Ports(aimName)),
+            "1PGM-WHR-V1.0-I01" => new WhrAim(aimName, Ports(aimName)),
             "1PGM-STG-V1.0-I01" => new StgAim(aimName, Ports(aimName)),
             "1PGM-EXE-V1.0-I01" => new ExeAim(aimName, Ports(aimName)) { Processes = List(ExeAim.ProcessesSetting) ?? [] },
             "1PGM-USR-V1.0-I01" => new UsrAim(aimName, Ports(aimName)),

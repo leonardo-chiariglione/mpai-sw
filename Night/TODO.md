@@ -1801,3 +1801,5 @@ Rules: the microphone and the camera are NOT tested (media only through Units; s
 Done looks like: C:\Users\Thor\Downloads\thalia-web-apps-<date>.md with one row per App (works / works with a note / fails / not tested) and the evidence, and every fix listed with its file and its test.
 Note 2026-12-22: after the deploy of 2026-12-21 the user saw Audio Scene Management on the server say "It is not running: it was stopped" - the deploy restarted the Service and cut the open App; check on the server only by reading (Apps page opens, App starts again), do not restart it.
 Needs: nothing.
+
+- [ ] (2026-12-22) ATU now nested in four composites, with W-Harmoniser and the Portable Avatar in Process Actions: run the Ollama PGM tests (not run by day), and find why CaoWorkflowTests.Step4TheDriveThroughTheWorkflow hangs.

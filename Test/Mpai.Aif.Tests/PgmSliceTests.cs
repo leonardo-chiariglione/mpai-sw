@@ -89,11 +89,11 @@ public class PgmSliceTests
 
     // Basic Knowledge gives its Final Response to A-User Formation only.
     [Fact]
-    public async Task TheFinalResponseGoesOnlyToAUserFormation()
+    public async Task TheFinalResponseGoesOnlyThroughTheWHarmoniserToAUserFormation()
     {
         var rig = await RunTextAsync(new ScriptedModel(), "go and open the doors");
         var receivers = rig.Seen.Where(s => s.DataType == "PGM-FRS-V1.0" && s.Direction == "Input").Select(s => s.Aim).Distinct().ToList();
-        Assert.Equal(["1PGM-AUF-V1.0-I01"], receivers);
+        Assert.Equal(["1PGM-AUF-V1.0-I01", "1PGM-WHR-V1.0-I01"], receivers.OrderBy(r => r, StringComparer.Ordinal).ToList());
     }
 
     // A command that is not understood is rejected, and nothing else happens.

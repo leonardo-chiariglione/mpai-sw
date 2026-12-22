@@ -106,14 +106,6 @@
       "IsOptional": true
     },
     {
-      "Name": "PortableAvatar",
-      "Direction": "Output",
-      "DataType": "PAF-PAV-V1.6",
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "AUCAUFResponse",
       "Direction": "Output",
       "DataType": "PGM-UCF-V1.0",
@@ -211,7 +203,7 @@
         "DataType": "PAF-PAV-V1.6"
       },
       "Input": {
-        "AIMInstID": "",
+        "AIMInstID": "1PGM-FSM-V1.0-I01",
         "DataType": "PAF-PAV-V1.6"
       }
     },
@@ -533,6 +525,16 @@
     {
       "Output": {
         "AIMInstID": "1PGM-FRD-V1.0-I01",
+        "DataType": "MMM-PAT-V3.0"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FSM-V1.0-I01",
+        "DataType": "MMM-PAT-V3.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FSM-V1.0-I01",
         "DataType": "MMM-PAT-V3.0"
       },
       "Input": {

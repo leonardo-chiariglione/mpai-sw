@@ -142,6 +142,12 @@ public sealed class CavHciAUser
     // What the Module gives: the words to say (the read-back, the answers), a Process Action Request to perform, the Response of a refusal.
     private async Task OnOutputAsync(string type, JsonObject data)
     {
+        // the Portable Avatar comes in the Process Actions (M3367): it is taken from there; Process Actions that carry none are nothing to do here (A-User Control requests them)
+        if (type == "MMM-PAT-V3.0")
+        {
+            if (AufAim.PortableAvatarIn(data) is not { } carried) return;
+            (type, data) = ("PAF-PAV-V1.6", (JsonObject)carried.DeepClone());
+        }
         try
         {
             switch (type)

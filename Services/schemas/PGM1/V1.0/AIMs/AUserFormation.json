@@ -3,7 +3,7 @@
   "AIMType":          "PGM-AUF-V1.0",
 
   "APIProfile":       "Basic",
-  "Description":      "The A-User Formation (PGM-AUF) AIM forms the Portable Avatar that utters the A-User's response. It combines the deliberated communicative content (the Final Response produced by Basic Knowledge: the text, the Actions and the Process Actions) with the A-User State produced by Personality Alignment. The Portable Avatar expresses the A-User's Personal Status across speech, face, and body. A-User Formation is driven by the AUC-AUF Request of A-User Control. Its function is that of Response and Scene Rendering (PAF-RSR) of MPAI-PAF, to which it adds the Request and the Response of the A-User Control AIM and the taking apart of the Final Response: the Process Actions are given to A-User Control unchanged, the Communicative Functions are given a Behaviour and times on the Machine Speech by Behaviour Planning, and they and the Actions become the Animation Objects of the face and the body. The response reports, for each Communicative Function, whether it was realised.",
+  "Description":      "The A-User Formation (PGM-AUF) AIM forms the Portable Avatar that utters the A-User's response and gives it in the Process Actions that use it: the Portable Avatar is the Stream of the MM-Animate of the Persona. It combines the deliberated communicative content (the Final Response produced by Basic Knowledge: the text, the Actions and the Process Actions) with the A-User State produced by Personality Alignment. The Portable Avatar expresses the A-User's Personal Status across speech, face, and body. A-User Formation is driven by the AUC-AUF Request of A-User Control. Its function is that of Response and Scene Rendering (PAF-RSR) of MPAI-PAF, to which it adds the Request and the Response of the A-User Control AIM and the taking apart of the Final Response: the Process Actions are given to A-User Control unchanged, the Communicative Functions are given a Behaviour and times on the Machine Speech by Behaviour Planning, and they and the Actions become the Animation Objects of the face and the body. The response reports, for each Communicative Function, whether it was realised.",
 
   "InternalTypes":   [ ],
 
@@ -17,7 +17,6 @@
                       {"Name": "ExecutedAction", "Direction": "Input",  "DataType": "MMM-ACT-V3.0", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "NotUnderstood", "Direction": "Input",  "DataType": "MMC-NUN-V2.5", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "NotUnderstoodByPlanning", "Direction": "Input",  "DataType": "MMC-NUN-V2.5", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCAUFResponse", "Direction": "Output", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "ProcessActions", "Direction": "Output", "DataType": "MMM-PAT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
@@ -31,7 +30,7 @@
                       {"AIMType": "PAF-PMX-V1.6", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
                       {"AIMType": "PGM-FSM-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}}],
 
-  "Topology":        [{"Output": {"AIMCode": "PAF-PMX-V1.6", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMCode": "", "DataType": "PAF-PAV-V1.6"}},
+  "Topology":        [{"Output": {"AIMCode": "PAF-PMX-V1.6", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMCode": "PGM-FSM-V1.0", "DataType": "PAF-PAV-V1.6"}},
                       {"Output": {"AIMCode": "PGM-PSD-V1.0", "DataType": "PGM-UCF-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-UCF-V1.0"}},
                       {"Output": {"AIMCode": "PGM-EFD-V1.0", "DataType": "PGM-UCF-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-UCF-V1.0"}},
                       {"Output": {"AIMCode": "PGM-EBD-V1.0", "DataType": "PGM-UCF-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-UCF-V1.0"}},
@@ -63,7 +62,8 @@
                       {"Output": {"AIMCode": "", "DataType": "PGM-FRS-V1.0"}, "Input": {"AIMCode": "PGM-FRD-V1.0", "DataType": "PGM-FRS-V1.0"}},
                       {"Output": {"AIMCode": "PGM-AOG-V1.0", "DataType": "PAF-AMO-V1.6", "PortNumber": 1}, "Input": {"AIMCode": "PGM-EFD-V1.0", "DataType": "PAF-AMO-V1.6"}},
                       {"Output": {"AIMCode": "PGM-AOG-V1.0", "DataType": "PAF-AMO-V1.6", "PortNumber": 2}, "Input": {"AIMCode": "PGM-EBD-V1.0", "DataType": "PAF-AMO-V1.6"}},
-                      {"Output": {"AIMCode": "PGM-FRD-V1.0", "DataType": "MMM-PAT-V3.0"}, "Input": {"AIMCode": "", "DataType": "MMM-PAT-V3.0"}},
+                      {"Output": {"AIMCode": "PGM-FRD-V1.0", "DataType": "MMM-PAT-V3.0"}, "Input": {"AIMCode": "PGM-FSM-V1.0", "DataType": "MMM-PAT-V3.0"}},
+                      {"Output": {"AIMCode": "PGM-FSM-V1.0", "DataType": "MMM-PAT-V3.0"}, "Input": {"AIMCode": "", "DataType": "MMM-PAT-V3.0"}},
                       {"Output": {"AIMCode": "PGM-AOG-V1.0", "DataType": "PGM-UCF-V1.0"}, "Input": {"AIMCode": "PGM-FSM-V1.0", "DataType": "PGM-UCF-V1.0"}},
                       {"Output": {"AIMCode": "PGM-FRD-V1.0", "DataType": "OSD-BTO-V1.5"}, "Input": {"AIMCode": "MMC-TTS-V2.5", "DataType": "OSD-BTO-V1.5"}},
                       {"Output": {"AIMCode": "PGM-FRD-V1.0", "DataType": "OSD-BTO-V1.5"}, "Input": {"AIMCode": "PAF-PMX-V1.6", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}},

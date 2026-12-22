@@ -203,7 +203,7 @@ public static class AufResponse
 // Final Response Demultiplexing, Animation Object Generation, Text-To-Speech (the synthesiser given), Entity Face Description, Entity Body Description, and the multiplexing of the Portable Avatar.
 public sealed class AufAim : PgmAim
 {
-    private readonly string _request, _model, _speechModel, _final, _state, _avatar, _response, _actions, _avatarIdPort, _actionIn, _actionIn3, _nun1, _nun2;
+    private readonly string _request, _model, _speechModel, _final, _state, _response, _actions, _avatarIdPort, _actionIn, _actionIn3, _nun1, _nun2;
     private readonly Dictionary<string, JsonObject> _plannedActions = [];   // the Actions given by Planning, by keyword: formed when A-User Control directs it to proceed
     private readonly PsdAim _psd; private readonly FrdAim _frd; private readonly BplAim _bpl; private readonly AogAim _aog; private readonly EfdAim _efd; private readonly EbdAim _ebd;
     private readonly ISpeechSynthesiser _voice;
@@ -225,10 +225,37 @@ public sealed class AufAim : PgmAim
         (_psd, _frd, _bpl, _aog, _efd, _ebd, _voice, _avatarId) = (psd, frd, bpl, aog, efd, ebd, voice, avatarId);
         _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V3.0", 1); _actionIn3 = In("MMM-ACT-V3.0", 2);
         _nun1 = In("MMC-NUN-V2.5", 1); _nun2 = In("MMC-NUN-V2.5", 2);   // what Translation and Planning did not understand: the H-User is told its Reason in the Portable Avatar
-        _avatar = Out("PAF-PAV-V1.6"); _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V3.0");
+        _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V3.0");
     }
 
     private JsonObject? _lastRequest;
+
+    // THE PORTABLE AVATAR TRAVELS IN THE PROCESS ACTIONS (M3367): it is the Stream of the MM-Animate of the Persona among them - the one the Final Response asks for (the walk), else
+    // one added to carry it. The User Agent takes the Portable Avatar from there; A-User Control takes it out before it reads the Process Actions.
+    private static JsonObject Carrying(JsonObject? others, JsonObject pav, string mInstance)
+    {
+        var pat = (JsonObject?)others?.DeepClone() ?? new JsonObject { ["Header"] = "MMM-PAT-V3.0", ["MInstanceID"] = mInstance };
+        if (pat["ProcessActions"] is not JsonObject actions) pat["ProcessActions"] = actions = new JsonObject();
+        if (actions["MM-Animate"] is not JsonObject animate) actions["MM-Animate"] = animate = new JsonObject { ["Header"] = "MMM-2AP-V3.0", ["Time"] = Time() };
+        if (animate["MMAnimatePARQ"] is not JsonObject request) animate["MMAnimatePARQ"] = request = new JsonObject();
+        request["RQ4"] = new JsonObject { ["Complement"] = "With", ["Stream"] = pav.DeepClone() };
+        return pat;
+    }
+
+    // The Portable Avatar that Process Actions carry, or none.
+    public static JsonObject? PortableAvatarIn(JsonNode? processActions) => processActions?["ProcessActions"]?["MM-Animate"]?["MMAnimatePARQ"]?["RQ4"]?["Stream"] as JsonObject;
+
+    // The Process Actions without the Portable Avatar: those left to be requested. An MM-Animate that only carried it is left out.
+    public static JsonObject WithoutPortableAvatar(JsonObject processActions)
+    {
+        if (PortableAvatarIn(processActions) is null) return processActions;
+        var pat = (JsonObject)processActions.DeepClone();
+        var actions = (JsonObject)pat["ProcessActions"]!;
+        var request = (JsonObject)actions["MM-Animate"]!["MMAnimatePARQ"]!;
+        request.Remove("RQ4");
+        if (request.Count == 0) actions.Remove("MM-Animate");
+        return pat;
+    }
     private (JsonObject? Pending, JsonObject? Last)? _walkHeld;
 
     public override async Task<Message> ProcessAsync(Message message)
@@ -365,6 +392,6 @@ public sealed class AufAim : PgmAim
             if ((string?)planned["Outcome"] == "achieved_differently") { response["Outcome"] = "achieved_differently"; response["Reason"] = planned["Reason"]?.DeepClone(); }
         }
 
-        return Give(message, [(_avatar, pav), (_response, response), (_actions, others)]);
+        return Give(message, [(_response, response), (_actions, Carrying(others, pav, session.MInstance))]);
     }
 }

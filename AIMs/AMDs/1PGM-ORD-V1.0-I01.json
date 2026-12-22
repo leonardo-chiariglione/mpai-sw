@@ -1,0 +1,772 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "PGM-ORD-V1.0-I01",
+    "AIMInstID": "1PGM-ORD-V1.0-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "PGM-ORD-V1.0",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Execution": "Continuous",
+  "Description": "Order: carries out what the A-User is told to do. State Generation gives the state of the domain; Planning makes a Workflow from the Goal within Rules and Rights; Read-back and Acceptance says it back and receives the answer; Execution performs the accepted Workflow.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "ExecReport",
+      "Direction": "Input",
+      "DataType": "MMC-EXR-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Answer",
+      "Direction": "Input",
+      "DataType": "MMC-TDO-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ContextDescriptors",
+      "Direction": "Input",
+      "DataType": "PGM-CXD-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ProcessActionResponse",
+      "Direction": "Input",
+      "DataType": "MMM-PAC-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Event",
+      "Direction": "Input",
+      "DataType": "MMM-EVT-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Rules",
+      "Direction": "Input",
+      "DataType": "MMM-RUL-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Rights",
+      "Direction": "Input",
+      "DataType": "MMM-RGT-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Goal",
+      "Direction": "Input",
+      "DataType": "MMC-GOA-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponseForPLN",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "PortNumber": 1,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponseForSTG",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "PortNumber": 2,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponseForRBA",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "PortNumber": 3,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponseForEXE",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "PortNumber": 4,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCPLNRequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCN-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCSTGRequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCG-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCRBARequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCA-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCEXERequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCE-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "WordsOfRBA",
+      "Direction": "Output",
+      "DataType": "PGM-FRS-V1.0",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "WordsOfEXE",
+      "Direction": "Output",
+      "DataType": "PGM-FRS-V1.0",
+      "PortNumber": 2,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Action",
+      "Direction": "Output",
+      "DataType": "MMM-ACT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ProcessActionRequest",
+      "Direction": "Output",
+      "DataType": "MMM-PAC-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AcceptedWorkflow",
+      "Direction": "Output",
+      "DataType": "MMC-WKF-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "NotUnderstood",
+      "Direction": "Output",
+      "DataType": "MMC-NUN-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequestOfPLN",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequestOfSTG",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "PortNumber": 2,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequestOfRBA",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "PortNumber": 3,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequestOfEXE",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "PortNumber": 4,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCPLNResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCN-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCSTGResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCG-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCRBAResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCA-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCEXEResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCE-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-STG-V1.0-I01",
+        "AIMInstID": "1PGM-STG-V1.0-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "MMC-PLN-V2.5-I01",
+        "AIMInstID": "1MMC-PLN-V2.5-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "MMC-RBA-V2.5-I01",
+        "AIMInstID": "1MMC-RBA-V2.5-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-EXE-V1.0-I01",
+        "AIMInstID": "1PGM-EXE-V1.0-I01"
+      }
+    }
+  ],
+  "Topology": [
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-EXR-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-STG-V1.0-I01",
+        "DataType": "MMC-EXR-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-EXR-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMC-EXR-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "PGM-FRS-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-FRS-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "PGM-FRS-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-FRS-V1.0",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-EVT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "MMM-EVT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-RUL-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMM-RUL-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-RGT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMM-RGT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-STG-V1.0-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-GOA-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMC-GOA-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-STG-V1.0-I01",
+        "DataType": "MMC-STT-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMC-STT-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-STG-V1.0-I01",
+        "DataType": "MMC-OBS-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMC-OBS-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMC-NUN-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-NUN-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-STG-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PGM-STG-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 3
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 3
+      },
+      "Input": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 4
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 4
+      },
+      "Input": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCN-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "PGM-UCN-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "DataType": "PGM-UCN-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCN-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCG-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-STG-V1.0-I01",
+        "DataType": "PGM-UCG-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-STG-V1.0-I01",
+        "DataType": "PGM-UCG-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCG-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCA-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "PGM-UCA-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "DataType": "PGM-UCA-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCA-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCE-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "PGM-UCE-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-EXE-V1.0-I01",
+        "DataType": "PGM-UCE-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCE-V1.0",
+        "PortNumber": 1
+      }
+    }
+  ],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-ORD-V1.0-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Pgm.Ord",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.5 GB",
+      "Request": "1 GB",
+      "Maximum": "2 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Medium",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {}
+}

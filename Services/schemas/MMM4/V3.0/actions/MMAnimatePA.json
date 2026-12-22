@@ -17,7 +17,7 @@
       "RQ1":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "Nil" },  "ItemID":      { "type": "string" } } },
       "RQ2":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "At" },   "PointOfView": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json" } } },
       "RQ3":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "At" },   "MLocationID": { "type": "string" } } },
-      "RQ4":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "Stream":      { "type": "string" } } },
+      "RQ4":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "Stream":      { "description": "The ID of the Stream, or the Portable Avatar itself", "oneOf": [ { "type": "string" }, { "$ref": "https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json" } ] } } },
       "RQ5":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "Rights":      { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" } } },
       "RQ6":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "SPM":         { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json" } } } } },
 

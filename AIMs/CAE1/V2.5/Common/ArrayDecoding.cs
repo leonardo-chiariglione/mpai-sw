@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Threading.Tasks;
 
 namespace Mpai.Cae.Usc;
 
@@ -26,22 +27,39 @@ public static class ArrayDecoding
         if (!Demuxers.TryGetValue(format ?? "WAV", out var demuxer)) throw new FormatException($"The Audio Object is an audio file of format {format}: there is no decoder of it here.");
         var ffmpeg = Ffmpeg() ?? throw new FormatException($"The Audio Object is an audio file of format {format} and FFmpeg, which decodes it, is not on this machine.");
 
-        var folder = Directory.CreateTempSubdirectory("mpai-array-");
-        try
+        // The audio goes to FFmpeg and comes back through pipes: no file is written or read (AIM-5). "cache:" lets FFmpeg go back in what it was given, which some formats (MP4) need.
+        var start = new ProcessStartInfo(ffmpeg) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true };
+        // only the pipe: what an object holds cannot make FFmpeg open a file or an address
+        foreach (var a in new[] { "-v", "error", "-protocol_whitelist", "pipe,cache", "-f", demuxer, "-i", "cache:pipe:0", "-vn", "-t", LongestSeconds.ToString(), "-c:a", "pcm_s16le", "-f", "wav", "pipe:1" })
+            start.ArgumentList.Add(a);
+        using var p = Process.Start(start)!;
+        var said = p.StandardError.ReadToEndAsync();
+        var decoded = new MemoryStream();
+        var taken = p.StandardOutput.BaseStream.CopyToAsync(decoded);
+        var given = Task.Run(() =>
         {
-            var given = Path.Combine(folder.FullName, "given"); var decoded = Path.Combine(folder.FullName, "decoded.wav");
-            File.WriteAllBytes(given, file);
-            var start = new ProcessStartInfo(ffmpeg) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true };
-            // only files: what an object holds cannot make FFmpeg open an address
-            foreach (var a in new[] { "-v", "error", "-protocol_whitelist", "file", "-f", demuxer, "-i", given, "-vn", "-t", LongestSeconds.ToString(), "-c:a", "pcm_s16le", "-f", "wav", decoded })
-                start.ArgumentList.Add(a);
-            using var p = Process.Start(start)!;
-            var said = p.StandardError.ReadToEndAsync();
-            if (!p.WaitForExit(60_000)) { p.Kill(); throw new FormatException($"The audio of format {format} was not decoded in time."); }
-            if (p.ExitCode != 0 || !File.Exists(decoded)) throw new FormatException($"The audio was not decoded as {format}: {said.Result.Replace(folder.FullName, "").Trim()}");
-            return MultiAudio.FromWav(File.ReadAllBytes(decoded));
+            try { p.StandardInput.BaseStream.Write(file); p.StandardInput.Close(); }
+            catch (IOException) { }                                   // FFmpeg stopped reading: its exit code and what it said tell why
+        });
+        if (!p.WaitForExit(60_000)) { p.Kill(); throw new FormatException($"The audio of format {format} was not decoded in time."); }
+        Task.WaitAll(given, taken);
+        if (p.ExitCode != 0 || decoded.Length == 0) throw new FormatException($"The audio was not decoded as {format}: {said.Result.Trim()}");
+        return MultiAudio.FromWav(Sized(decoded.ToArray()));
+    }
+
+    // A WAV written to a pipe does not say how long it is (FFmpeg cannot go back to its header): the sizes are set to what was received.
+    private static byte[] Sized(byte[] wav)
+    {
+        if (wav.Length < 12) return wav;
+        BitConverter.TryWriteBytes(wav.AsSpan(4), wav.Length - 8);
+        for (var at = 12; at + 8 <= wav.Length;)
+        {
+            var size = BitConverter.ToInt32(wav, at + 4);
+            if (wav.AsSpan(at, 4).SequenceEqual("data"u8)) { BitConverter.TryWriteBytes(wav.AsSpan(at + 4), wav.Length - at - 8); break; }
+            if (size < 0) break;
+            at += 8 + size + (size & 1);
         }
-        finally { try { folder.Delete(true); } catch (IOException) { } }
+        return wav;
     }
 
     private static string? Ffmpeg()

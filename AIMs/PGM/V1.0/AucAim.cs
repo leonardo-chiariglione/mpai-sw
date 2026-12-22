@@ -329,9 +329,9 @@ public sealed class AucAim : PgmAim
             }
         }
 
-        // The Process Actions of A-User Formation: A-User Control requests them. (The Portable Avatar is not here: it leaves the Module at its output for the User Agent; below,
-        // the Response of A-User Formation says that it is formed and gives its ID.)
-        if (Read(message, _paIn) is { } actions && actions["ProcessActions"] is JsonObject pas && _authorised
+        // The Process Actions of A-User Formation: A-User Control requests them. (The Portable Avatar they carry is for the User Agent: it is taken out here; below, the Response of
+        // A-User Formation says that it is formed and gives its ID.)
+        if (Read(message, _paIn) is { } carried && AufAim.WithoutPortableAvatar(carried) is var actions && actions["ProcessActions"] is JsonObject { Count: > 0 } pas && _authorised
             && Fresh("pat:" + string.Join(",", pas.Select(p => (string?)p.Value?[p.Key.Replace("-", "").Replace(" ", "") + "PAID"]))))
         {
             foreach (var (kind, pa) in pas) if (pa is JsonObject o) _toRequest.Enqueue((kind, (JsonObject)o.DeepClone(), null));

@@ -17,7 +17,7 @@ internal sealed class PgmRig
 
     public static readonly string[] SliceAims =
     [
-        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1MMC-TRL-V2.5-I01", "1MMC-PLN-V2.5-I01", "1PGM-STG-V1.0-I01", "1MMC-RBA-V2.5-I01", "1PGM-EXE-V1.0-I01", "1PGM-HRM-V1.0-I01", Pdx
+        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1MMC-TRL-V2.5-I01", "1MMC-PLN-V2.5-I01", "1PGM-STG-V1.0-I01", "1MMC-RBA-V2.5-I01", "1PGM-EXE-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-WHR-V1.0-I01", Pdx
     ];
 
     // ---- the schemas, by Header -----------------------------------------------------------------------------------------------------------------
@@ -86,10 +86,30 @@ internal sealed class PgmRig
             Aims[aim] = aim == Pdx ? new Mpai.Paf.Pdx.PdxAimProcessor(aim, Readers[aim])
                 : uda.CanCreate(aim) ? uda.Create(aim, settings, null) : provider.Make(aim, settings);
         }
-        var amd = JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Amds, Module + ".json")))!;
-        foreach (var t in amd["Topology"]!.AsArray())
-            _topology.Add(((string)t!["Output"]!["AIMInstID"]!, (string)t["Output"]!["DataType"]!, (string)t["Input"]!["AIMInstID"]!, (int?)t["Output"]!["PortNumber"], (int?)t["Input"]!["PortNumber"]));
+        _topology.AddRange(Connections(Module).Select(c => (c.From.Aim, c.From.DataType, c.To.Aim, (int?)c.From.Port, (int?)c.To.Port)));
     }
+
+    private readonly record struct End(string Aim, string DataType, int Port);
+
+    // The connections of a composite, those of the composites it holds followed to the AIMs at their ends: "" is the composite's own boundary.
+    private static List<(End From, End To)> Connections(string composite)
+    {
+        var amd = JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Amds, composite + ".json")))!;
+        static End Read(JsonNode e) => new((string)e["AIMInstID"]!, (string)e["DataType"]!, (int?)e["PortNumber"] ?? 1);
+        var here = amd["Topology"]!.AsArray().Select(t => (From: Read(t!["Output"]!), To: Read(t["Input"]!))).ToList();
+        var nested = here.SelectMany(c => new[] { c.From.Aim, c.To.Aim }).Distinct().Where(a => a.Length > 0 && Nested.Contains(a)).ToDictionary(a => a, Connections);
+
+        List<End> Sinks(End to) => !nested.TryGetValue(to.Aim, out var inside) ? [to]
+            : inside.Where(c => c.From == new End("", to.DataType, to.Port)).Select(c => c.To).ToList();
+        var result = new List<(End, End)>();
+        foreach (var (from, to) in here)
+            foreach (var source in !nested.TryGetValue(from.Aim, out var inner) ? [from] : inner.Where(c => c.To == new End("", from.DataType, from.Port)).Select(c => c.From).ToList())
+                foreach (var sink in Sinks(to)) result.Add((source, sink));
+        foreach (var inside in nested.Values) result.AddRange(inside.Where(c => c.From.Aim.Length > 0 && c.To.Aim.Length > 0));
+        return result;
+    }
+
+    private static readonly string[] Nested = ["1PGM-FEN-V1.0-I01", "1PGM-CNV-V1.0-I01", "1PGM-ORD-V1.0-I01", "1PGM-APG-V1.0-I01"];
 
     // ---- the router -----------------------------------------------------------------------------------------------------------------------------
 
@@ -153,7 +173,9 @@ internal sealed class PgmRig
         }
     }
 
-    public IEnumerable<JsonNode> At(string dataType) => Boundary.Where(b => b.DataType == dataType).Select(b => b.Data);
+    public IEnumerable<JsonNode> At(string dataType) => dataType == "PAF-PAV-V1.6"
+        ? Boundary.Where(b => b.DataType == "MMM-PAT-V3.0").Select(b => (JsonNode?)Mpai.Pgm.AufAim.PortableAvatarIn(b.Data)).OfType<JsonNode>()
+        : Boundary.Where(b => b.DataType == dataType).Select(b => b.Data);
 
     // ---- what the User Agent writes ------------------------------------------------------------------------------------------------------------
 

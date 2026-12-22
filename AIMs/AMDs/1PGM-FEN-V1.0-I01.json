@@ -1,0 +1,545 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "PGM-FEN-V1.0-I01",
+    "AIMInstID": "1PGM-FEN-V1.0-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "PGM-FEN-V1.0",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Execution": "Continuous",
+  "Description": "Front End: acquires what reaches the A-User and understands it once. Context Description describes the scene and the User in it; Translation interprets each sentence (Meaning, Intent, referents) and tells an order, an answer and any other sentence apart.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "ReadbackWords",
+      "Direction": "Input",
+      "DataType": "PGM-FRS-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "TextDescriptors",
+      "Direction": "Input",
+      "DataType": "MMC-TDO-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "SourceID",
+      "Direction": "Input",
+      "DataType": "string",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioObject",
+      "Direction": "Input",
+      "DataType": "OSD-BAO-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "VisualObject",
+      "Direction": "Input",
+      "DataType": "OSD-BVO-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCCXTRequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCC-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "DomainResponse",
+      "Direction": "Input",
+      "DataType": "PGM-DOM-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "TextObject",
+      "Direction": "Input",
+      "DataType": "OSD-BTO-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "SpeechObject",
+      "Direction": "Input",
+      "DataType": "OSD-BSO-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "CXTInteractionHistoryResponse",
+      "Direction": "Input",
+      "DataType": "PGM-IHI-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponse",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCTRLRequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCT-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "NotAnOrder",
+      "Direction": "Output",
+      "DataType": "MMC-TDO-V2.5",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Answer",
+      "Direction": "Output",
+      "DataType": "MMC-TDO-V2.5",
+      "PortNumber": 2,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Intent",
+      "Direction": "Output",
+      "DataType": "MMC-EIT-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Proposition",
+      "Direction": "Output",
+      "DataType": "PGM-PRP-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ContextDescriptors",
+      "Direction": "Output",
+      "DataType": "PGM-CXD-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCCXTResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCC-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "DomainRequest",
+      "Direction": "Output",
+      "DataType": "PGM-DOM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "CXTInteractionHistoryRequest",
+      "Direction": "Output",
+      "DataType": "PGM-IHI-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Goal",
+      "Direction": "Output",
+      "DataType": "MMC-GOA-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "NotUnderstood",
+      "Direction": "Output",
+      "DataType": "MMC-NUN-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequest",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCTRLResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCT-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-CXT-V1.0-I01",
+        "AIMInstID": "1PGM-CXT-V1.0-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "MMC-TRL-V2.5-I01",
+        "AIMInstID": "1MMC-TRL-V2.5-I01"
+      }
+    }
+  ],
+  "Topology": [
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "string",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "string",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-FRS-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "PGM-FRS-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "PGM-UCC-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCC-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BAO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "OSD-BAO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BVO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "OSD-BVO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCC-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "PGM-UCC-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-DOM-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-DOM-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CXT-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "MMC-GOA-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-GOA-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "MMC-NUN-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-NUN-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCT-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "PGM-UCT-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "DataType": "PGM-UCT-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCT-V1.0",
+        "PortNumber": 1
+      }
+    }
+  ],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-FEN-V1.0-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Pgm.Fen",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.5 GB",
+      "Request": "1 GB",
+      "Maximum": "2 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Medium",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {}
+}

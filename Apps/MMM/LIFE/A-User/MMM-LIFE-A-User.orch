@@ -49,7 +49,7 @@ on Start:
     deliver Response        (PGM-HCM-V1.0)  to device "Response"
     deliver Action          (MMM-ACT-V3.0)  to device "Doing"
     deliver RoomRequest     (MMM-PAC-V3.0)  to device "Room"
-    deliver Avatar          (PAF-PAV-V1.6)  to device "Avatar"
+    deliver Avatar          (MMM-PAT-V3.0)  to device "Avatar"
     deliver Plan            (MMC-WKF-V2.5)  to device "Plan"
 
     prompt "I am ready: tell me what to do."

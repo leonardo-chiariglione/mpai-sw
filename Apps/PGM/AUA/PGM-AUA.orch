@@ -14,8 +14,8 @@
 #    Response        - the Human Command Response (Accepted, Rejected, Refused ...), shown to the person
 #    Doing           - the Actions of the Module in the room (walk to the door, open it) and its Process
 #                      Action Requests to the M-Instance
-#    Avatar          - the A-User's Portable Avatar: its speech, its face and its body, played on the
-#                      avatar of the Host User
+#    Avatar          - the Process Actions that carry the A-User's Portable Avatar: its speech, its face
+#                      and its body, played on the avatar of the Host User
 #  It names no AIM.
 #
 #  2026-12-07 (N-80): the door demo's User Agent (AllApps\MMM\Server\DoorUseCase.cs) runs this
@@ -41,7 +41,7 @@ on Start:
     deliver Response        (PGM-HCM-V1.0)  to device "Response"
     deliver Action          (MMM-ACT-V3.0)  to device "Doing"
     deliver RoomRequest     (MMM-PAC-V3.0)  to device "Room"
-    deliver Avatar          (PAF-PAV-V1.6)  to device "Avatar"
+    deliver Avatar          (MMM-PAT-V3.0)  to device "Avatar"
     deliver Plan            (MMC-WKF-V2.5)  to device "Plan"
 
     prompt "The A-User is ready. Tell it what to do when the bell rings, then let the Visitor ring."

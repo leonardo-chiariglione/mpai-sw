@@ -3,12 +3,15 @@
   "AIMType":          "PGM-FSM-V1.0",
 
   "APIProfile":       "Basic",
-  "Description":      "AUF Status Multiplexing",
+  "Description":      "AUF Status Multiplexing gives the status of A-User Formation to A-User Control and puts the Portable Avatar formed into the Process Actions that use it, as the Stream of the MM-Animate of the Persona.",
 
   "InternalTypes":   [ ],
 
   "ExternalPorts":   [{"Name": "AUCAUFResponse", "Direction": "Input",  "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "AUCAUFResponse", "Direction": "Output", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                      {"Name": "PortableAvatar", "Direction": "Input",  "DataType": "PAF-PAV-V1.6", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "ProcessActions", "Direction": "Input",  "DataType": "MMM-PAT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "AUCAUFResponse", "Direction": "Output", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "ProcessActions", "Direction": "Output", "DataType": "MMM-PAT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [ ],
 

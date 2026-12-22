@@ -1,0 +1,93 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "PGM-WHR-V1.0-I01",
+    "AIMInstID": "1PGM-WHR-V1.0-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "PGM-WHR-V1.0",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Description": "W-Harmoniser: decides which sentence the A-User utters. It receives the Action and the Process Action Request that the A-Harmoniser has decided the A-User performs, and the sentences of Basic Knowledge, of Read-back and Acceptance, and of Execution. When an Action or a Process Action is performed, the sentence that goes with it is uttered; when none is, the W-Harmoniser decides which sentence is uttered.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "BasicKnowledgeResponse",
+      "Direction": "Input",
+      "DataType": "PGM-FRS-V1.0",
+      "PortNumber": 1,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ReadbackWords",
+      "Direction": "Input",
+      "DataType": "PGM-FRS-V1.0",
+      "PortNumber": 2,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ExecutionWords",
+      "Direction": "Input",
+      "DataType": "PGM-FRS-V1.0",
+      "PortNumber": 3,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "HarmonisedAction",
+      "Direction": "Input",
+      "DataType": "MMM-ACT-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "HarmonisedProcessActionRequest",
+      "Direction": "Input",
+      "DataType": "MMM-PAC-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "FinalResponse",
+      "Direction": "Output",
+      "DataType": "PGM-FRS-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-WHR-V1.0-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Pgm.Hrm",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "1 GB",
+      "Request": "2 GB",
+      "Maximum": "4 GB"
+    }
+  ],
+  "DataXMData": {}
+}

@@ -20,9 +20,33 @@
       "IsRemote": false
     },
     {
+      "Name": "PortableAvatar",
+      "Direction": "Input",
+      "DataType": "PAF-PAV-V1.6",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ProcessActions",
+      "Direction": "Input",
+      "DataType": "MMM-PAT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
       "Name": "AUCAUFResponse",
       "Direction": "Output",
       "DataType": "PGM-UCF-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ProcessActions",
+      "Direction": "Output",
+      "DataType": "MMM-PAT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false

@@ -12,15 +12,6 @@
   "InternalTypes": [],
   "ExternalPorts": [
     {
-      "Name": "DomainState",
-      "Direction": "Input",
-      "IsOptional": true,
-      "DataType": "MMC-STT-V2.5",
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "ContextDescriptors",
       "Direction": "Input",
       "IsOptional": true,

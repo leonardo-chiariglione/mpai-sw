@@ -644,6 +644,12 @@ public sealed partial class AUserAgent
 
     private async Task OnOutputCoreAsync(string type, JsonObject data)
     {
+        // the Portable Avatar comes in the Process Actions (M3367): it is taken from there; Process Actions that carry none are nothing to do here (A-User Control requests them)
+        if (type == "MMM-PAT-V3.0")
+        {
+            if (AufAim.PortableAvatarIn(data) is not { } carried) return;
+            (type, data) = ("PAF-PAV-V1.6", (JsonObject)carried.DeepClone());
+        }
         switch (type)
         {
             case "PGM-HCM-V1.0":

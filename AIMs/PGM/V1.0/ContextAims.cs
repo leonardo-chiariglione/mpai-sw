@@ -362,7 +362,13 @@ public sealed class DacAim : PgmAim
         }
         // the dialogue AIMs (Translation 1, Planning 2, State Generation 3, Read-back & Acceptance 4, Execution 5) ask what the ontologies hold; each is answered on its own Port
         for (var n = 1; n <= 5; n++)
-            if (Read(message, _onqIn[n]) is { } oq && (string?)oq["Mode"] == "RQ") outputs.Add((_onqOut[n], OntologyResponse(oq)));
+            if (Read(message, _onqIn[n]) is { } oq && (string?)oq["Mode"] == "RQ")
+            {
+                var rs = OntologyResponse(oq);
+                // State Generation (3) is given with the Response the State of the domain as it is now.
+                if (n == 3 && State?.DeepClone() is JsonObject now) { Session.Of(oq).Stamp(now); rs["State"] = now; }
+                outputs.Add((_onqOut[n], rs));
+            }
         return Done(Give(message, outputs));
     }
 

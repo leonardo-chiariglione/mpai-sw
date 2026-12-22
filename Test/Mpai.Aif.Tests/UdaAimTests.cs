@@ -133,11 +133,16 @@ public class UdaAimTests
     // ---- State Generation
 
     [Fact]
-    public async Task StateGenerationGivesTheStateTheDomainGaveWhenTheContextComes()
+    public async Task StateGenerationAsksDomainAccessAndGivesTheStateItAnswersWith()
     {
         var aim = StateGeneration();
+        aim.Initial = null;
         var r = await Run(aim, (aim.InputKey("PGM-CXD-V1.0"), new JsonObject { ["Header"] = "PGM-CXD-V1.0", ["MInstance"] = "mi", ["UEnvironment"] = "ue", ["SessionID"] = "s1" }));
-        var state = Out(aim, r, "MMC-STT-V2.5")!;
+        var query = Out(aim, r, "MMC-ONQ-V2.5")!;
+        Assert.Equal("RQ", (string?)query["Mode"]);
+        Assert.Null(Out(aim, r, "MMC-STT-V2.5"));
+        var answered = await Run(aim, (aim.InputKey("MMC-ONQ-V2.5"), new JsonObject { ["Header"] = "MMC-ONQ-V2.5", ["Mode"] = "RS", ["RequestID"] = (string?)query["OntologyQueryID"], ["State"] = Home() }));
+        var state = Out(aim, answered, "MMC-STT-V2.5")!;
         Assert.Equal(4, ((JsonArray)state["Relations"]!).Count);
         Assert.NotEqual("state0", (string?)state["StateID"]);
     }
@@ -273,7 +278,9 @@ public class UdaAimTests
         var cxd = new JsonObject { ["Header"] = "PGM-CXD-V1.0", ["MInstance"] = "mi", ["UEnvironment"] = "ue", ["SessionID"] = "s1" };
         // the sentence becomes a Goal; the Context gives the State; Planning composes
         var goal = Out(trl, await Run(trl, (trl.InputKey("MMC-TDO-V2.5"), Tdo("step outside and ring the bell"))), "MMC-GOA-V2.5")!;
-        var state = Out(stg, await Run(stg, (stg.InputKey("PGM-CXD-V1.0"), cxd)), "MMC-STT-V2.5")!;
+        var asked = Out(stg, await Run(stg, (stg.InputKey("PGM-CXD-V1.0"), cxd)), "MMC-ONQ-V2.5")!;
+        var answer = new JsonObject { ["Header"] = "MMC-ONQ-V2.5", ["Mode"] = "RS", ["RequestID"] = (string?)asked["OntologyQueryID"], ["State"] = Home() };
+        var state = Out(stg, await Run(stg, (stg.InputKey("MMC-ONQ-V2.5"), answer)), "MMC-STT-V2.5")!;
         var workflow = Out(pln, await Run(pln, (pln.InputKey("MMC-GOA-V2.5"), goal), (pln.InputKey("MMC-STT-V2.5"), state)), "MMC-WKF-V2.5")!;
         // it is said back and accepted
         var said = Out(rba, await Run(rba, (rba.InputKey("MMC-WKF-V2.5"), workflow)), "MMM-ACT-V3.0")!;

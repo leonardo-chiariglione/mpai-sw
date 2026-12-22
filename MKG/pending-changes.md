@@ -3053,3 +3053,22 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 - The Source ID of a sentence is the ID of the User who gave the order (an H-User, or possibly another A-User); today only the H-User's orders reach an A-User as orders.
 - The A-User's Persona Spatial Attitude is given to its Module whenever the Persona moves or turns (MMM-LIFE-A-User.orch has the new stream).
 - Folder MMM4/V2.2 (97 schemas) removed at the user's request (2026-12-22). On the server it is still there.
+
+## 2026-12-22 PGM-ATU V1.0: four major Sub-AIMs (M3367)
+
+- NEW SCHEMAS, PGM1 V1.0 AIMs: FrontEnd (PGM-FEN), Conversation (PGM-CNV), Order (PGM-ORD), APAGeneration (PGM-APG), WHarmoniser (PGM-WHR).
+- CHANGED: AutonomousUser (six Sub-AIMs: AUC, FEN, CNV, ORD, APG, DAC); Harmoniser (description: A-Harmoniser).
+- Web pages of the five new AIMs and the new figures of PGM-ATU are not made. Figures: M3367 and "PGM-ATU reference models (M3367).pptx" (Downloads); added to the PGM Reference Models deck as slides 21-25; the old flat figure was removed.
+- The reference software (L3s and code) is still on one level; W-Harmoniser not implemented.
+
+## 2026-12-22 (later) The Portable Avatar goes inside the Process Actions (PGM-ATU V1.0)
+
+- CHANGED SCHEMA, MMM4 V3.0 actions/MMAnimatePA: RQ4 Stream is the ID of the Stream or the Portable Avatar itself (PAF V1.6). api/MMM-API.json rebuilt.
+- CHANGED SCHEMAS, PGM1 V1.0 AIMs: AutonomousUser, APAGeneration, AUserFormation (no PortableAvatar Output Port; Process Actions carry it), AUFStatusMultiplexing (receives the Portable Avatar and the Process Actions).
+- The reference software follows this: the Portable Avatar travels in the Process Actions.
+
+## 2026-12-22 MMC V2.5: Ontology Query can carry the Domain State (schema change)
+
+- OntologyQuery.json (MMC V2.5): new optional property State (State V2.5), Response only: the State of the domain as it is now.
+- PGM-AUA V1.0: State Generation and Order have no Domain State input (the reference model gives Domain State to Domain Access only). State Generation asks Domain Access with an Ontology Query and receives the State in the Response. Software changed to match.
+- To do on the web: add State to the Ontology Query page of MMC V2.5.

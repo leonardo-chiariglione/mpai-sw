@@ -3,7 +3,7 @@
   "AIMType":          "PGM-HRM-V1.0",
 
   "APIProfile":       "Basic",
-  "Description":      "Harmoniser",
+  "Description":      "A-Harmoniser: receives Actions and Process Actions from Basic Knowledge, from Execution and from A-User Formation and decides which the A-User performs, according to its Rules and Rights.",
 
   "InternalTypes":   [ ],
 
