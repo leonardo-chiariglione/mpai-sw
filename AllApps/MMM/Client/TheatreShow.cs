@@ -14,14 +14,15 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
 {
     public const string Stage = "Theatre-Stage", Backstage = "Theatre-Backstage", TheatreMic = "Theatre-Mic", SquareMic = "MVS-Mic", Building = "Theatre", Square = "MVS";
 
-    // who -> (Process, Persona, model, the M-Location its Persona is at)
+    // who -> (Process, Persona, model, the M-Location its Persona is at). A performer's Persona is named after its Process: a person's name is one word of letters, so a person who
+    // registers as Anna or Bot has Anna-Persona or Bot-Persona and takes nothing of the show's.
     private static readonly Dictionary<string, (string Service, string Persona, string Model, string Place)> Cast = new(StringComparer.Ordinal)
     {
-        ["Anna"] = ("Anna-Show", "Anna-Persona", "catalogue/Female_Adult_09.glb", Stage),
-        ["Bot"] = ("Bot-Show", "Bot-Persona", "catalogue/Male_Adult_20.glb", Square),
-        ["Guest1"] = ("Guest1-Show", "Guest1-Persona", "catalogue/Female_Adult_10.glb", Square),
-        ["Guest2"] = ("Guest2-Show", "Guest2-Persona", "catalogue/Male_Adult_19.glb", Square),
-        ["Guest3"] = ("Guest3-Show", "Guest3-Persona", "catalogue/Female_Adult_11.glb", Square),
+        ["Anna"] = ("Anna-Show", "Anna-Show-Persona", "catalogue/Female_Adult_09.glb", Stage),
+        ["Bot"] = ("Bot-Show", "Bot-Show-Persona", "catalogue/Male_Adult_20.glb", Square),
+        ["Guest1"] = ("Guest1-Show", "Guest1-Show-Persona", "catalogue/Female_Adult_10.glb", Square),
+        ["Guest2"] = ("Guest2-Show", "Guest2-Show-Persona", "catalogue/Male_Adult_19.glb", Square),
+        ["Guest3"] = ("Guest3-Show", "Guest3-Show-Persona", "catalogue/Female_Adult_11.glb", Square),
     };
 
     // In the world: each performer's Process with its Persona, the Rights to the stage and the backstage (they are not public) for Anna, and the microphones of the two places.

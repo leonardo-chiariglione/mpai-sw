@@ -522,7 +522,7 @@ function armsUp(g, up) {
     u.quaternion.copy(rest); swing(u, z, best.a); g.updateMatrixWorld(true);
   }
 }
-const SHOW_ARMS = { 'Guest1-Persona': [42, 48], 'Guest2-Persona': [42.5, 48.5], 'Guest3-Persona': [43, 49], 'Anna-Persona': [77, 84.5] };      // when each one has the arms up, from the Process Actions of the demonstration
+const SHOW_ARMS = { 'Guest1-Show-Persona': [42, 48], 'Guest2-Show-Persona': [42.5, 48.5], 'Guest3-Show-Persona': [43, 49], 'Anna-Show-Persona': [77, 84.5] };      // when each one has the arms up, from the Process Actions of the demonstration
 function showArms(t) {
   for (const [id, [a, b]] of Object.entries(SHOW_ARMS)) { const d = drawn.get(id); if (d?.object) { try { armsUp(d.object, t >= a && t < b); } catch (e) { console.warn('arms up', e); } } }
 }
@@ -3680,7 +3680,7 @@ function showFrame(dt) {
   const t = showTime(), L = showLevels(t), fx = showFx, now = performance.now() / 1000;
   showCaptions(t);
   // lamps and beams
-  const anna = drawn.get('Anna-Persona')?.object.position, aim = anna ? new THREE.Vector3(anna.x, 1.0, anna.z) : new THREE.Vector3(-40, 1.0, 50.5);
+  const anna = drawn.get('Anna-Show-Persona')?.object.position, aim = anna ? new THREE.Vector3(anna.x, 1.0, anna.z) : new THREE.Vector3(-40, 1.0, 50.5);
   for (const [k, level] of [['white', L.lamps], ['amber', L.lamps * L.amber], ['spot', L.lamps * L.follow]]) {
     const o = fx[k]; o.l.intensity = o.power * level; o.tg.position.copy(aim);
     const to = aim.clone(), dir = o.from.clone().sub(to), len = dir.length(); o.b.position.copy(o.from).addScaledVector(dir.normalize(), -len / 2); o.b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); o.b.scale.set(1, len / 12, 1);
@@ -3690,7 +3690,7 @@ function showFrame(dt) {
   fx.bulb.material.opacity = L.lamp; fx.lampLight.intensity = 90 * L.lamp; fx.strings.material.opacity = L.dusk;
   fx.flies.material.opacity = L.flies; { const p = fx.flies.geometry.attributes.position; fx.fly.seed.forEach((s, i) => p.setXYZ(i, fx.lampPos.x + Math.cos(now * 0.4 * s[3] + s[0]) * s[2], 0.6 + Math.abs(Math.sin(now * 0.5 * s[3] + s[1])) * 2.4, fx.lampPos.z + Math.sin(now * 0.35 * s[3] + s[0]) * s[2])); p.needsUpdate = true; }
   fx.rings.forEach((r, i) => { const ph = L.applause ? ((now * 0.7 + i / 3) % 1) : 1; r.visible = L.applause; r.scale.setScalar(1 + ph * 5); r.material.opacity = (1 - ph) * 0.8; });
-  const bot = drawn.get('Bot-Persona')?.object; fx.botGlow.visible = L.bot && !!bot; if (bot) { fx.botGlow.position.set(bot.position.x, 1.0, bot.position.z); fx.botGlow.material.opacity = 0.22 + 0.08 * Math.sin(now * 3); }
+  const bot = drawn.get('Bot-Show-Persona')?.object; fx.botGlow.visible = L.bot && !!bot; if (bot) { fx.botGlow.position.set(bot.position.x, 1.0, bot.position.z); fx.botGlow.material.opacity = 0.22 + 0.08 * Math.sin(now * 3); }
   // confetti and fireworks at the end
   fx.confetti.visible = L.confetti; if (L.confetti) { const p = fx.confetti.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = p.getY(i) - dt * (1.2 + (i % 5) * 0.25); if (y < 0) y += 9; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(now + i) * dt * 0.4); } p.needsUpdate = true; }
   if (L.fireworks && now - fx.nextBurst > 1.1) {

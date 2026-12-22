@@ -38,6 +38,21 @@ public class MmmKeptStateTests
     }
 
     [Fact]
+    public async Task NobodyRegistersWithThePersonaOfAShowPerformer()
+    {
+        var (m, app, http) = await WorldAsync();
+        try
+        {
+            var profile = Profile("Zoe");
+            profile["PersonalProfile"]!["Processes"]![0]!["PersonaIDOrPersona"]![0]!["PersonaID"] = "Anna-Show-Persona";
+            var refused = await new MmmClient(http, "Zoe-human").PerformAsync("Register", new Complements { With = [profile] });
+            Assert.Equal(409, refused.Http);
+            Assert.Equal("Anna-Show", m.Get("Anna-Show-Persona")?.Holder);
+        }
+        finally { http.Dispose(); await app.DisposeAsync(); Meeting.Reset(); }
+    }
+
+    [Fact]
     public async Task AUserThatRegisteredIsThereAfterARestartWhereItsPersonaWas()
     {
         JsonObject saved;
@@ -92,7 +107,10 @@ public class MmmKeptStateTests
             var m3 = new MInstance(Repository.Schemas);
             World.Setup(m3, Repository.Root);
             Assert.Contains("as the first time", new KeptState(m3, folder).Restore(fresh: true));
+            // nothing of hers is there; the Theatre show's performer of the same name has a Persona of its own, which she did not take
+            Assert.Null(m3.TokenOf("Anna"));
             Assert.Null(m3.Get("Anna-Persona"));
+            Assert.Equal("Anna-Show", m3.Get("Anna-Show-Persona")?.Holder);
             Assert.Single(Directory.GetFiles(folder, "state-*.json"));
             Meeting.Reset();
         }

@@ -798,6 +798,12 @@ public sealed class MInstance
             && Shared.Find(email) is { } known && !Mpai.Accounts.AccountList.Verifies(secret, known.Hash))
             return Fail(403, service, "InsRights", "this email has an account already: give its password");
 
+        // A Persona a Service manifests itself with (a performer, the meeting's Secretary) is not to be had by registering.
+        foreach (var p in profile["PersonalProfile"]?["Processes"]?.AsArray() ?? [])
+            foreach (var pid in Ids(p?["PersonaIDOrPersona"], "PersonaID"))
+                if (items.TryGetValue(pid, out var taken) && processes.GetValueOrDefault(taken.Holder ?? "")?.Kind == "Service")
+                    return Fail(409, service, "Clash", $"{pid} is in use: choose another name");
+
         processes[human] = new Process { ID = human, Kind = "Human" };
         var account = $"Account-{human}";
         var users = new List<string>();
@@ -1961,6 +1967,8 @@ public sealed class MInstance
             foreach (var it in state["Items"]?.Deserialize<List<Item>>(StateJson) ?? [])
             {
                 if (Momentary.Contains(it.DataType) || it.Streaming || it.Qualifier is not null) continue;
+                // the show's performers had Anna-Persona and so on until 2026-12-22: those are not put back beside the ones the world now has
+                if (it.Holder is { } show && show.EndsWith("-Show", StringComparison.Ordinal) && it.ID == show[..^"-Show".Length] + "-Persona") continue;
                 if (items.TryGetValue(it.ID, out var now) && now.DataType is "MMM-LOC" or "MMM-ULC") continue;   // the world's Locations as the world now is
                 it.Animation = null; it.WalkFrom = null; it.WalkTo = null; it.WalkPath = null; it.WalkStart = 0; it.WalkEnd = 0; it.AnimatedUntil = 0;
                 // a door is where the world has it, whatever was kept (2026-12-08: a door taken for a Persona had been walked about)
