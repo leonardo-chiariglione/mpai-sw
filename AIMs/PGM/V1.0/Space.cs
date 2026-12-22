@@ -116,6 +116,26 @@ public static class Space
         return found;
     }
 
+    // THE PLACES ONE CAN BE ASKED TO GO TO, added to a State from the geometry (2026-12-22: "return to the studio" was answered "I do not know how to", the State naming only the door and the
+    // doorstep). The home is the one whose front door leads where the State says: its rooms first - another home has a studio too - then the public buildings and their rooms; the rooms of
+    // other homes are not given. Each is a placeOf relation under its name; a name the State has already keeps its place. A State that says of no front door is left as it is.
+    public static void AddPlaces(JsonObject state, JsonObject geometry)
+    {
+        if (state["Relations"] is not JsonArray relations) return;
+        var said = relations.OfType<JsonObject>().Select(r => r["Relation"]).OfType<JsonObject>().ToList();
+        if (said.FirstOrDefault(r => (string?)r["Relation"] == PlnAim.LeadsInto)?["Object"] is not { } into) return;
+        var hall = (string)into!;
+        var buildings = (geometry["SubLocations"] as JsonArray ?? []).Select(e => e?["SubLocIDOrSubLoc"]?[0] as JsonObject).OfType<JsonObject>()
+            .Select(b => (Id: (string?)b["LocationObjectID"] ?? "", Name: (string?)b["LocationName"] ?? "", Home: (string?)b["DescrMetadata"] == "home",
+                          Rooms: BoxesOf(b).Where(q => q.What == "room").ToList())).ToList();
+        var own = buildings.Where(b => b.Rooms.Any(q => q.Id == hall)).SelectMany(b => b.Rooms).Select(q => (q.Name, q.Id));
+        var open = buildings.Where(b => !b.Home).SelectMany(b => b.Rooms.Select(q => (q.Name, q.Id)).Prepend((b.Name, b.Id)));
+        var named = new HashSet<string>(said.Where(r => (string?)r["Relation"] == PlnAim.PlaceOf).Select(r => (string?)r["Subject"] ?? ""), StringComparer.OrdinalIgnoreCase);
+        foreach (var (name, id) in own.Concat(open))
+            if (name.Length > 0 && named.Add(name))
+                relations.Add(new JsonObject { ["Relation"] = new JsonObject { ["Subject"] = name.ToLowerInvariant(), ["Relation"] = PlnAim.PlaceOf, ["Object"] = id }, ["Source"] = "captured" });
+    }
+
     private static List<Box> BoxesOf(JsonObject location) =>
         (location["BasicLocations"] as JsonArray ?? []).Select(e => e?["BasicLocIDOrBasicLoc"]?[0] as JsonObject).OfType<JsonObject>().Select(b =>
         {

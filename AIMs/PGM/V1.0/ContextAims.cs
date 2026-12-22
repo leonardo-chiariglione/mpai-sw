@@ -331,6 +331,14 @@ public sealed class DacAim : PgmAim
         return r;
     }
 
+    // The State of the domain as Domain Access gives it: the State it was given, with the places of the geometry one can be asked to go to (2026-12-22).
+    private JsonObject? StateNow()
+    {
+        if (State?.DeepClone() is not JsonObject state) return null;
+        if (Geometry is not null) Space.AddPlaces(state, Geometry);
+        return state;
+    }
+
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
@@ -357,7 +365,7 @@ public sealed class DacAim : PgmAim
             r["SourceAIM"] = "PGM-DAC-V1.0"; r["Subject"] = (string?)d["Subject"] ?? "context";
             r["QueryID"] = NewId("dom"); r["QueryTime"] = Time(); r["RequestID"] = (string?)d["QueryID"] ?? "";
             if (Geometry is not null) r["LocationObject"] = Geometry.DeepClone();
-            if (State?.DeepClone() is JsonObject state) { Session.Of(d).Stamp(state); r["State"] = state; }
+            if (StateNow() is { } state) { Session.Of(d).Stamp(state); r["State"] = state; }
             outputs.Add((_domainOut, r));
         }
         // the dialogue AIMs (Translation 1, Planning 2, State Generation 3, Read-back & Acceptance 4, Execution 5) ask what the ontologies hold; each is answered on its own Port
@@ -366,7 +374,7 @@ public sealed class DacAim : PgmAim
             {
                 var rs = OntologyResponse(oq);
                 // State Generation (3) is given with the Response the State of the domain as it is now.
-                if (n == 3 && State?.DeepClone() is JsonObject now) { Session.Of(oq).Stamp(now); rs["State"] = now; }
+                if (n == 3 && StateNow() is { } now) { Session.Of(oq).Stamp(now); rs["State"] = now; }
                 outputs.Add((_onqOut[n], rs));
             }
         return Done(Give(message, outputs));

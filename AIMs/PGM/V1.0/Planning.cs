@@ -45,6 +45,11 @@ public sealed class Planning
         var asking = (goal["Objectives"] as JsonArray ?? []).OfType<JsonObject>().Select(Asked).Where(a => a is not null).Select(a => a!.Value).ToList();
         if (asking.Count > 0)
         {
+            state = state as IReadOnlyList<string[]> ?? state.ToList();
+            var named = state.Where(f => f.Length == 3 && f[0] == "placeOf").Select(f => f[1]).ToList();
+            for (var i = 0; i < asking.Count; i++)
+                if (asking[i] is { Action: "GoToAThing" } go && go.Parameters.TryGetValue("to", out var to))
+                    asking[i] = (go.Action, new Dictionary<string, string>(go.Parameters) { ["to"] = Named(to, named) });
             var made = new JsonArray();
             foreach (var a in actions.OfType<JsonObject>())
             {
@@ -188,6 +193,15 @@ public sealed class Planning
             done.Add(next); left.Remove(next);
         }
         return done;
+    }
+
+    // THE PLACE OR THING MEANT, among those the State names: what was asked may say more than the name ("the studio in the apartment"). The name that comes first in the words,
+    // and of those the longest; the words as asked when they hold none.
+    private static string Named(string asked, IReadOnlyList<string> named)
+    {
+        var words = " " + Regex.Replace(asked.ToLowerInvariant(), @"[^\p{L}\p{N}]+", " ").Trim() + " ";
+        return named.Select(n => (Name: n, At: words.IndexOf(" " + n.ToLowerInvariant() + " ", StringComparison.Ordinal)))
+                    .Where(x => x.At >= 0).OrderBy(x => x.At).ThenByDescending(x => x.Name.Length).Select(x => x.Name).FirstOrDefault() ?? asked;
     }
 
     // What an objective asks to be true: a test of the facts.

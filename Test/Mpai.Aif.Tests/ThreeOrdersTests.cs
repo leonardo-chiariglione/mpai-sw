@@ -194,6 +194,25 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         Assert.Equal(0, wrong);
     }
 
+    // "PETE, RETURN TO THE STUDIO IN THE APARTMENT" (2026-12-22: answered "I do not know how to"): from the doorstep, with the real model and the whole world, to the walk itself.
+    [Fact]
+    public async Task FromTheDoorstepTheAUserReturnsToTheStudio()
+    {
+        using var probe = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
+        try { await probe.GetStringAsync("http://127.0.0.1:11434/api/tags"); } catch { output.WriteLine("Ollama is not running: nothing measured."); return; }
+        foreach (var order in new[] { "Pete, return to the studio in the apartment", "Pete, return to the studio" })
+        {
+            await using var home = await Home.OpenAsync(new OllamaModel(Environment.GetEnvironmentVariable("ORDER_MODEL") ?? "llama3.2:3b"), doorOpen: false, leoOutside: true, annaInHall: false);
+            await home.PeteAgent.CommandAsync(order);
+            Assert.True(await Until(home.PeteAgent, 0, t => t.EndsWith("?", StringComparison.Ordinal), 120), "no read-back: " + Lines(home.PeteAgent, "Pete"));
+            await home.PeteAgent.CommandAsync("yes");
+            for (var i = 0; i < 240 && home.Where(Pete) != "Apt-Studio"; i++) await Task.Delay(250);
+            output.WriteLine($"{order}: Pete ends at {home.Where(Pete)}");
+            output.WriteLine(Lines(home.PeteAgent, "Pete"));
+            Assert.Equal("Apt-Studio", home.Where(Pete));
+        }
+    }
+
     // The same with the real model turning the sentences into steps (llama3.2:3b with Ollama).
     [Fact]
     public async Task TheRealModelTurnsSentencesIntoSteps()
