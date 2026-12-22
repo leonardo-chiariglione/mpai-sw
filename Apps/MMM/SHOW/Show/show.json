@@ -292,7 +292,7 @@
    "who": "Anna",
    "x": 0.0,
    "y": 2,
-   "yaw": 135,
+   "yaw": 45,
    "place": "theatre"
   },
   {
@@ -310,7 +310,7 @@
    "who": "Anna",
    "x": 0.0,
    "y": 2,
-   "yaw": 45,
+   "yaw": 135,
    "place": "theatre"
   },
   {
