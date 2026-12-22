@@ -182,8 +182,26 @@ def scenes():
     # A SCENE IS RENAMED BY ITS TWO NAMES (2026-12-22: "rename the scene voice-coir to voice-choir" gave the open scene the name "voice-coir to voice-choir"): the scene of the old name is opened
     # and given the new one. Before the rules that take everything after "scene" as the name.
     RENAME = '(?:please )?(?:rename|change the name of) (?:the |my |a )?(?:scene|room)(?: called| named)?'
+    # THE NAME IS SAID BEFORE "SCENE", as English says it (2026-12-22, the user: "in english A is the attribute of scene and comes before it"): for every command about a scene. These go first, so
+    # that "the jazz scene" is never taken as a name.
+    OWN = r'(?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\b)'        # no name: the scene that is meant
+    AFTER = ' (?:audio |speech )?scene'
+    def named(pattern, command, **raw):
+        emit({'Pattern': '(?:please )?' + pattern, 'Raw': list(raw.values()), 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': command}})
+    REN = '(?:rename|change the name of) '
+    TOX = ' (?:to|as|into) (?:the |a )?' + OWN + '(?<newname>.+?)' + AFTER
+    WHICH = '(?:(?:the |my |a )?' + OWN + '(?<oldname>.+?)' + AFTER + '|(?:the |my )?scene (?!(?:to|as|into) )(?<oldname>.+?))'
+    named(REN + '(?:the |my |a )?' + OWN + '(?<oldname>.+?)' + AFTER + TOX, {'OpenedScene': '{oldname}', 'NamedScene': '{newname}'}, a='oldname', b='newname')
+    named(REN + '(?:the |my )?scene (?!(?:to|as|into) )(?<oldname>.+?)' + TOX, {'OpenedScene': '{oldname}', 'NamedScene': '{newname}'}, a='oldname', b='newname')
+    named(REN + '(?:the |this |my )?scene' + TOX, {'NamedScene': '{newname}'}, b='newname')
+    named('(?:' + V['SaveScene'] + '|name|call|rename)(?: it| this| that)?(?: (?:the |this |my )?scene)?(?: as| to)? (?:the |a )' + OWN + '(?<newname>.+?)' + AFTER, {'NamedScene': '{newname}'}, b='newname')
+    named('(?:' + V['SaveScene'] + '|name|call|rename) (?:(?:it|this|that) )?(?:(?:the |this |my )?scene )?(?:as|to) ' + OWN + '(?<newname>.+?)' + AFTER, {'NamedScene': '{newname}'}, b='newname')
+    named('(?:' + V['SaveScene'] + ') (?:the |my )?' + OWN + '(?<newname>.+?)' + AFTER, {'NamedScene': '{newname}'}, b='newname')
+    named('(?:(?:' + V['NewScene'] + ')(?: a| an| another)? )?' + NEW + ' ' + OWN + '(?<newname>.+?)' + AFTER, {'NewScene': '{newname}'}, b='newname')
     emit({'Pattern': RENAME + ' (?!(?:to|as|into) )(?<oldname>.+?) (?:to|as|into) (?<newname>.+)', 'Raw': ['oldname', 'newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{oldname}', 'NamedScene': '{newname}'}}})
     emit({'Pattern': RENAME + ' (?:to|as|into) (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'NamedScene': '{newname}'}}})
+    # THE NAME BEFORE THE WORD (2026-12-22, the user: "rename the voice-coir scene as voice-choir" was not understood)
+    emit({'Pattern': '(?:please )?(?:rename|change the name of) (?:the |my |a )?(?!(?:the|this|that|my|current|open|a) )(?<oldname>.+?) (?:audio |speech )?(?:scene|room) (?:to|as|into) (?<newname>.+)', 'Raw': ['oldname', 'newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{oldname}', 'NamedScene': '{newname}'}}})
     emit({'Pattern': '(?:(?:' + V['NewScene'] + ')(?: a| another)? )?' + NEW + ' (?:scene|room)(?: called| named| as| with the name)? (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'NewScene': '{newname}'}}})
     emit({'Pattern': '(?:' + V['OpenScene'] + ')(?: me)?(?: the| my)? (?:scene|room)(?: called| named)? (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{newname}'}}})
     emit({'Pattern': '(?:' + V['OpenScene'] + ')(?: me)?(?: the| my)? (?<newname>.+?) (?:scene|room)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{newname}'}}})

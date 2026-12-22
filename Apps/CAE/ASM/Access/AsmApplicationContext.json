@@ -2313,6 +2313,108 @@
       }
     },
     {
+      "Pattern": "(?:please )?(?:rename|change the name of) (?:the |my |a )?(?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\\b)(?<oldname>.+?) (?:audio |speech )?scene (?:to|as|into) (?:the |a )?(?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\\b)(?<newname>.+?) (?:audio |speech )?scene",
+      "Raw": [
+        "oldname",
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "OpenedScene": "{oldname}",
+          "NamedScene": "{newname}"
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:rename|change the name of) (?:the |my )?scene (?!(?:to|as|into) )(?<oldname>.+?) (?:to|as|into) (?:the |a )?(?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\\b)(?<newname>.+?) (?:audio |speech )?scene",
+      "Raw": [
+        "oldname",
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "OpenedScene": "{oldname}",
+          "NamedScene": "{newname}"
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:rename|change the name of) (?:the |this |my )?scene (?:to|as|into) (?:the |a )?(?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\\b)(?<newname>.+?) (?:audio |speech )?scene",
+      "Raw": [
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "NamedScene": "{newname}"
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:(?:save|name|call|rename|store|keep)|name|call|rename)(?: it| this| that)?(?: (?:the |this |my )?scene)?(?: as| to)? (?:the |a )(?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\\b)(?<newname>.+?) (?:audio |speech )?scene",
+      "Raw": [
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "NamedScene": "{newname}"
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:(?:save|name|call|rename|store|keep)|name|call|rename) (?:(?:it|this|that) )?(?:(?:the |this |my )?scene )?(?:as|to) (?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\\b)(?<newname>.+?) (?:audio |speech )?scene",
+      "Raw": [
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "NamedScene": "{newname}"
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:(?:save|name|call|rename|store|keep)) (?:the |my )?(?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\\b)(?<newname>.+?) (?:audio |speech )?scene",
+      "Raw": [
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "NamedScene": "{newname}"
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:(?:(?:start|create|make|begin|open|set up|give me))(?: a| an| another)? )?(?:new|fresh|empty|blank) (?!(?:the|this|that|these|my|our|a|an|it|current|open|same|new|fresh|empty|blank|another|other)\\b)(?<newname>.+?) (?:audio |speech )?scene",
+      "Raw": [
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "NewScene": "{newname}"
+        }
+      }
+    },
+    {
       "Pattern": "(?:please )?(?:rename|change the name of) (?:the |my |a )?(?:scene|room)(?: called| named)? (?!(?:to|as|into) )(?<oldname>.+?) (?:to|as|into) (?<newname>.+)",
       "Raw": [
         "oldname",
@@ -2338,6 +2440,22 @@
       },
       "Command": {
         "UserCommandRQ": {
+          "NamedScene": "{newname}"
+        }
+      }
+    },
+    {
+      "Pattern": "(?:please )?(?:rename|change the name of) (?:the |my |a )?(?!(?:the|this|that|my|current|open|a) )(?<oldname>.+?) (?:audio |speech )?(?:scene|room) (?:to|as|into) (?<newname>.+)",
+      "Raw": [
+        "oldname",
+        "newname"
+      ],
+      "Sets": {
+        "scene": "newname"
+      },
+      "Command": {
+        "UserCommandRQ": {
+          "OpenedScene": "{oldname}",
           "NamedScene": "{newname}"
         }
       }

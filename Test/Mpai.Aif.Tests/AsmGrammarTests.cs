@@ -56,6 +56,10 @@ public class AsmGrammarTests
         "set the room Reverberation time (RT60) to 2s", "set the reverberation time (RT30) to 1.5 s", "set Reverberation time (RT20) to 1 s", "set the Early decay time (EDT) to 0.5s",
         "set the Early reflection time to 0.02 s and the Late reflection time to 0.3 s", "set Doppler, direct sound to 0.8", "set the doppler, reflected sound to 0.4",
         "set the default material to carpet", "set the Diffusion to 0.6", "set the Absorption to 0.1", "set the profile to Hall", "set the walls to wood", "set wall: left (west) to glass",
+        // the name before the word "scene"
+        "rename the voice-coir scene as voice-choir", "change the name of the voice-coir audio scene to voice-choir", "rename my rehearsal scene to concert",
+        "create a new jazz scene", "new jazz scene", "open the jazz scene", "delete the jazz scene", "save the jazz scene", "save the scene as the jazz scene", "save this as the jazz scene",
+        "save it as jazz scene", "call this the jazz scene", "rename the scene to the jazz scene", "rename the voice scene as the jazz scene", "rename the scene voice to the jazz scene",
         "apply warm to the scene", "use the concert hall acoustics", "save the acoustics as warm", "delete the profile hall",
         // the full property table (M3281): set/change/modify PROPERTY of TARGET to VALUE
         "set the position of the violin to x 1, y 2, z 0", "change the cello's position to 2 3 0", "modify the orientation of the drums to 90 degrees", "set the time of the violin to 2 and 5",
