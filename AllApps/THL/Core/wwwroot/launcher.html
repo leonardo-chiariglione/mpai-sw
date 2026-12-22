@@ -38,13 +38,9 @@
   .stagebar .tabs { display:flex; gap:6px; } .stagebar .tabs button { all:unset; cursor:pointer; font-size:12px; padding:3px 9px; border-radius:20px; border:1px solid var(--line); color:var(--muted); }
   .stagebar .tabs button:hover { border-color:var(--accent); color:var(--ink); }
   .stbody { position:relative; flex:1; min-height:0; }
-  /* FULL SCREEN, ASKED OF THE APP (2026-12-22): the App has the whole window; My Command and The Response stay, small, at the bottom left */
-  body.appfull:has(.body.playing) .stage { position:fixed; inset:0; margin:0; border:0; border-radius:0; z-index:40; }
-  body.appfull:has(.body.playing) .stagebar { display:none; }
-  body.appfull:has(.body.playing) .rail { backdrop-filter:none; }
-  body.appfull:has(.body.playing) .talk { position:fixed; left:12px; width:300px; margin:0; z-index:50; padding:4px 8px; border-radius:8px; background:var(--panel); opacity:.85; }
-  body.appfull:has(.body.playing) .talk:has(#myCommand) { bottom:96px; } body.appfull:has(.body.playing) .talk:has(#answered) { bottom:12px; }
-  body.appfull:has(.body.playing) .talk #myCommand { height:44px; min-height:0; } body.appfull:has(.body.playing) .talk #answered { height:54px; min-height:0; overflow:auto; }
+  /* FULL SCREEN, ASKED OF THE APP (2026-12-22, the user: "in full screen you should keep the left pane"): the top bar and the bar of the App go, the App has all the rest; the left pane stays */
+  body.appfull:has(.body.playing) .top, body.appfull:has(.body.playing) .stagebar { display:none; }
+  body.appfull:has(.body.playing) .stage { margin:0; border:0; border-radius:0; }
   .stbody iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#10141c; }
   .stmsg { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:24px; text-align:center; color:var(--muted); }
   .stmsg[hidden] { display:none; } .stmsg h3 { margin:0; color:var(--ink); font-size:19px; font-weight:600; } .stmsg .bad { color:var(--bad); }

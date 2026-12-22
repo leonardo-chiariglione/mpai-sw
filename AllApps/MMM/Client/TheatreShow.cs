@@ -63,6 +63,7 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
         var script = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(folder, "show.json")))!.AsObject();
         var clients = Cast.ToDictionary(c => c.Key, c => new MmmClient(http, c.Value.Service, m.TokenOf(c.Value.Service)), StringComparer.Ordinal);
         var run = Interlocked.Increment(ref runs);
+        Console.WriteLine($"show: run {run} started.");
         var clock = Stopwatch.StartNew(); show = clock;
         var lines = new List<Task>();
         var n = 0;
