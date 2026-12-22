@@ -33,6 +33,12 @@ public class PeteUnderstandsRealModelTests(ITestOutputHelper log)
             ("make your way to the living room, then take a seat", "go_to_place living room, sit"),
             ("I want you out of the apartment", "go_outside"),
             ("head to the Proving Ground", "go_to_place Proving Ground"),
+            // RETURNING TO A PLACE IS NOT RETURNING TO THE BODY (2026-12-22: "Leo, return to my desk" was answered "I am in my body")
+            ("return to my desk", "go_to_place desk"),
+            ("go back to my desk", "go_to_place desk"),
+            ("return to the studio", "go_to_place studio"),
+            ("come back to your body", "return_body"),
+            ("get back into your body", "return_body"),
         ];
         var right = 0;
         foreach (var (said, wanted) in cases)
