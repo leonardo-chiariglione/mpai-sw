@@ -1933,21 +1933,24 @@ async function askSeat() {
     await tell(join, 'join;persona=' + client.persona);   // the Persona it brings to this meeting: one of its own
     told = null;
     for (let i = 0; i < 50 && !told; i++) { await pause(200); told = await read(`Seat-${join}`); }   // MPAI answers within a moment
-    invitationNote(told === 'not invited');
+    // A MEETING'S NOTICES ARE FOR WHOEVER CAME FOR A MEETING (2026-12-22, the user: "it is wrong that there is a meeting related post in the studio"): in MMM meeting, or when the seat was asked for, and never at home
+    const forMeeting = (q.get('go') === 'meet' || q.has('meet') || client.meetingWanted) && !atHome();
+    invitationNote(forMeeting && told === 'not invited');
     if (told === 'not invited') attempt--;      // it waits as long as it takes: the convener may admit it at any time
     // EARLY (2026-12-16): the meeting has a start time; an invited guest is told when, and asks again every 15 s until it is seated
-    if ((told ?? '').startsWith('not yet;')) { startNote(new Date((told ?? '').split('starts=')[1] ?? '')); client.status = `${client.name}: the meeting has not started`; attempt--; await pause(15000); continue; }
+    if ((told ?? '').startsWith('not yet;')) { startNote(forMeeting ? new Date((told ?? '').split('starts=')[1] ?? '') : null); if (forMeeting) client.status = `${client.name}: the meeting has not started`; attempt--; await pause(15000); continue; }
     startNote(null);
     if (told === 'the meeting is over') break;
     if (told === 'officer') { client.status = `${client.name}: MPAI Officer`; client.say['MMM'] = 'MPAI Officer: the Rights to every place of the building are yours.'; return null; }
     if (told === 'visitor account') { client.status = `${client.name}: a Visitor Account`; client.say['MMM'] = 'Your Account is a Visitor Account: you can visit the atrium. For the meeting, register again as a Participant.'; return null; }
-    if (told === 'not invited') { client.status = `${client.name}: waiting for an invitation`; for (let i = 0; i < 20 && !(await read(`Invitation-${client.name}`)); i++) await pause(500); }
+    if (told === 'not invited') { if (forMeeting) client.status = `${client.name}: waiting for an invitation`; for (let i = 0; i < 20 && !(await read(`Invitation-${client.name}`)); i++) await pause(500); }
   }
   const seat = Object.fromEntries((told ?? '').split(';').map(p => p.split('=')));
   if (!seat.seat) { client.status = `${client.name}: no seat (${told ?? 'no answer'})`; if (told === 'the meeting is over') client.say['Meeting'] = 'The meeting is over.'; return null; }
   return seat;
 }
 async function sit() { const seat = await askSeat(); if (seat) await takeSeat(seat); }
+const atHome = () => !!(W && client) && String(client.at ?? '').startsWith(LIFE.prefix);
 // NOT INVITED (2026-12-03): said large on the page, with what to do - a status line was not seen, and the doors stayed shut with no reason given.
 function invitationNote(show) {
   let p = document.getElementById('notInvited');
@@ -2072,6 +2075,7 @@ async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from wh
 // A meeting link, opened by itself, asks at once as before.
 let asking = false;
 function prepareSeat(wanted) {
+  if (wanted) client.meetingWanted = true;
   watchLockedDoors(); if (!runWatched) { runWatched = true; watchRun(); }
   if (inThalia && !wanted && client.at !== 'MeetingRoom') return;
   if (asking) return; asking = true;
@@ -2624,7 +2628,9 @@ async function microphone() {
 async function capture() {   // MM-Capture: the Things of the M-Location that this Point of View sees
   const pov = { Header: 'OSD-OPV-V1.5', PointOfViewID: 'POV-' + client.name, CartPosition: [client.x, client.y, client.eye ?? 1.6], Orientation: [yaw180(client.yaw), 0, 0] };
   // IN THE THEATRE (2026-12-16, MMM show): the room, the stage and the stage microphone are one hall: whoever is in the building sees the stage and hears the performers (the show's Speech Objects)
-  const r = await act('locate/mm-capture', client.name, { At: String(client.at ?? '').startsWith('Theatre-') ? 'Theatre' : client.at, With: [pov] });
+  if (atHome()) { invitationNote(false); startNote(null); delete client.say['Meeting']; }      // nothing of a meeting at home
+  const asked = client.at;      // where the view is asked for: the person may have gone elsewhere when the answer comes
+  const r = await act('locate/mm-capture', client.name, { At: String(asked ?? '').startsWith('Theatre-') ? 'Theatre' : asked, With: [pov] });
   // THE SCREENS OF THE SHOW (2026-12-16): the Theatre and the Square see one another - whoever is in one of them is also given what MM-Capture returns of the other, to draw it on the screen
   if (W && String(client.at ?? '').startsWith('Theatre-')) {
     const other = 'MVS';
@@ -2647,7 +2653,9 @@ async function capture() {   // MM-Capture: the Things of the M-Location that th
     fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => { if (!x.ok) client.say['MMM show'] = `MMM show: the show could not be started (${x.status}).`; }).catch(() => { });
   }
   if (r.http === 200 && scene) { client.things = scene.Things; if (W) { doorsAsSeen(scene.Things); conditionsAsSeen(scene.Things); } for (const t of scene.Things) if (t.Kind === 'Speech') hear(t); { const sc = scene.Things.find(t => t.Kind === 'Screen' && (t.Holder !== client.name || sharing?.own) && t.Streaming); watchScreen(sc?.ID ?? null, sc?.Holder === client.name); } }
-  else if (W && r.http === 403 && client.loc !== 'MVS') meetingOver();   // the rights of the meeting are gone
+  // THE MEETING IS OVER ONLY IN ITS BUILDING (2026-12-22, the user: "this is wrong" - Leo went from the Theatre to the studio and was put out in the Square): a view of the Theatre, refused because
+  // Leo had left it while it was asked, was taken for the rights of a meeting. It is so only when the view refused is of where the person still is, and that is a place of the meeting's building.
+  else if (W && r.http === 403 && client.loc !== 'MVS' && client.at === asked && roomOf(asked) && roomOf(asked).b === roomOf('MeetingRoom')?.b) meetingOver();   // the rights of the meeting are gone
 }
 
 // THE BAR, THE HAND AND THE SUMMARY (M3283: MC-3, MC-4, MC-5).
