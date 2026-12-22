@@ -1556,7 +1556,7 @@ async function takeMe(wanted) {
 // to the Theatre when they press the button.
 function showNow(info) {
   if (client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) { client.say['MMM show'] = 'You are in your seat in the auditorium.'; return; }
-  const b = document.createElement('button'); b.textContent = 'Go to the Theatre';
+  const b = document.createElement('button'); b.textContent = 'Go to the Theatre'; b.id = 'goTheatre';
   Object.assign(b.style, { position: 'fixed', bottom: '80px', left: '50%', transform: 'translateX(-50%)', zIndex: 30, fontSize: '17px', padding: '8px 18px', borderRadius: '8px', cursor: 'pointer' });
   b.onclick = async () => { b.disabled = true; await toTheShow(info); if (String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) b.remove(); else b.disabled = false; };
   document.body.appendChild(b);
@@ -1574,6 +1574,7 @@ async function toTheShow(info) {
   if (!r.ok) { client.say['MMM show'] = `MMM show: ${r.text}`; return; }
   const s = free[0];
   await takeSeat({ seat: s.id, x: th.x + aud.x + s.x, y: th.y + aud.y + s.y, yaw: s.yaw, room: aud.id });
+  if (client.loc === s.id) document.getElementById('goTheatre')?.remove();      // seated by the button or by a command: the button has nothing left to do
   client.say['MMM show'] = client.loc === s.id ? 'You are in your seat in the auditorium, facing the stage.' : `MMM show: you could not be seated. ${client.status ?? ''}`;
   // the person in the auditorium starts the show if none is going on (one at a time)
   if (client.loc === s.id) fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => { });
@@ -1768,6 +1769,8 @@ async function peteStep(step) {
     case 'sit': if (client.seated) return { ok: true, text: 'I am sitting.' };
       if (client.at === lifeSeat(LIFE.desk)?.room) return takeMe('desk');
       if (client.at === 'MeetingRoom') return toMeeting();
+      // THE SEATS OF THE THEATRE ARE IN THE AUDITORIUM (2026-12-22: told "go to the Theatre and sit there", Leo stayed standing in the foyer): from the foyer or the auditorium one goes on to a free seat
+      if (/^Theatre-(Foyer|Auditorium)$/.test(client.at)) { await toTheShow(); return { ok: client.seated, text: client.seated ? 'I am sitting in the auditorium.' : client.say['MMM show']?.replace(/^MMM show: /, '') ?? 'I could not sit.' }; }
       return sitNearby();
     default: return { ok: false, text: `I cannot do that yet${target ? ': ' + target : ''}.` };
   }
