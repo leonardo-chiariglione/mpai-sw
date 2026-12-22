@@ -1552,15 +1552,11 @@ async function takeMe(wanted) {
 }
 // MMM SHOW (2026-12-16, the user: "make that the MMM Show App"): the person is taken to the auditorium of the Theatre and seated, facing the stage; the first free seat nearest the middle of the
 // third row. The first slice seats the H-User only: its A-Users stay where they are. The foyer and the auditorium are public, the stage is the performers'.
-// NOBODY IS MOVED BY AN ENTRY (2026-12-07; 2026-12-22: Leo was sitting in the studio and, starting MMM show, was in the Theatre): the person stays where they were, and goes
-// to the Theatre when they press the button.
+// NOBODY IS MOVED BY AN ENTRY (2026-12-07; 2026-12-22: Leo was sitting in the studio and, starting MMM show, was in the Theatre): the person stays where they were, and goes to the Theatre
+// when they ask, spoken or written. NO BUTTON (2026-12-22, the user: "there should not be go to the theatre before the MPAI door").
 function showNow(info) {
-  if (client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) { client.say['MMM show'] = 'You are in your seat in the auditorium.'; return; }
-  const b = document.createElement('button'); b.textContent = 'Go to the Theatre'; b.id = 'goTheatre';
-  Object.assign(b.style, { position: 'fixed', bottom: '80px', left: '50%', transform: 'translateX(-50%)', zIndex: 30, fontSize: '17px', padding: '8px 18px', borderRadius: '8px', cursor: 'pointer' });
-  b.onclick = async () => { b.disabled = true; await toTheShow(info); if (String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) b.remove(); else b.disabled = false; };
-  document.body.appendChild(b);
-  client.say['MMM show'] = 'You are where you were. Press "Go to the Theatre" to take your seat.';
+  client.say['MMM show'] = client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S') ? 'You are in your seat in the auditorium.'
+    : `You are where you were. Say or write "${client.hName || 'Leo'}, go to the Theatre and sit there" to take your seat.`;
 }
 async function toTheShow(info) {
   const th = W?.buildings?.find(b => b.id === 'Theatre'), aud = th?.rooms?.find(r => r.kind === 'auditorium');
@@ -1574,7 +1570,6 @@ async function toTheShow(info) {
   if (!r.ok) { client.say['MMM show'] = `MMM show: ${r.text}`; return; }
   const s = free[0];
   await takeSeat({ seat: s.id, x: th.x + aud.x + s.x, y: th.y + aud.y + s.y, yaw: s.yaw, room: aud.id });
-  if (client.loc === s.id) document.getElementById('goTheatre')?.remove();      // seated by the button or by a command: the button has nothing left to do
   client.say['MMM show'] = client.loc === s.id ? 'You are in your seat in the auditorium, facing the stage.' : `MMM show: you could not be seated. ${client.status ?? ''}`;
   // the person in the auditorium starts the show if none is going on (one at a time)
   if (client.loc === s.id) fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => { });
