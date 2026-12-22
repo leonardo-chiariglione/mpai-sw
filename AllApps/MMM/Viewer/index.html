@@ -1031,7 +1031,7 @@ async function enterWithAccount() {
   const q = new URLSearchParams(location.search);
   if (q.get('go') === 'life') await myMmmLife(info);      // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
   else if (q.get('go') === 'meet') meetNow(info);         // BUSINESS MEETING (2026-12-16): the MMM Chair is asked for the meeting to create, then everybody is taken to the meeting room
-  else if (q.get('go') === 'show') showNow(info);         // MMM SHOW (2026-12-16): everybody is taken to the auditorium of the Theatre and seated
+  else if (q.get('go') === 'show') showNow(info);         // MMM SHOW (2026-12-16): the Theatre; nobody is moved until they ask
   else if (q.get('go') === 'selfdrive') selfDriveNow(info);   // MMM SELF-DRIVE (2026-12-18): out of the apartment, and the person's own CAV is called
   if (q.get('link') || q.has('devices')) linkPanel(q.get('link'));
 }
@@ -1552,10 +1552,19 @@ async function takeMe(wanted) {
 }
 // MMM SHOW (2026-12-16, the user: "make that the MMM Show App"): the person is taken to the auditorium of the Theatre and seated, facing the stage; the first free seat nearest the middle of the
 // third row. The first slice seats the H-User only: its A-Users stay where they are. The foyer and the auditorium are public, the stage is the performers'.
-async function showNow(info) {
+// NOBODY IS MOVED BY AN ENTRY (2026-12-07; 2026-12-22: Leo was sitting in the studio and, starting MMM show, was in the Theatre): the person stays where they were, and goes
+// to the Theatre when they press the button.
+function showNow(info) {
+  if (client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) { client.say['MMM show'] = 'You are in your seat in the auditorium.'; return; }
+  const b = document.createElement('button'); b.textContent = 'Go to the Theatre';
+  Object.assign(b.style, { position: 'fixed', bottom: '80px', left: '50%', transform: 'translateX(-50%)', zIndex: 30, fontSize: '17px', padding: '8px 18px', borderRadius: '8px', cursor: 'pointer' });
+  b.onclick = async () => { b.disabled = true; await toTheShow(info); if (String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) b.remove(); else b.disabled = false; };
+  document.body.appendChild(b);
+  client.say['MMM show'] = 'You are where you were. Press "Go to the Theatre" to take your seat.';
+}
+async function toTheShow(info) {
   const th = W?.buildings?.find(b => b.id === 'Theatre'), aud = th?.rooms?.find(r => r.kind === 'auditorium');
   if (!aud?.seats?.length) { client.say['MMM show'] = 'MMM show: there is no theatre in this world.'; return; }
-  await pause(1500);
   if (client.aboard) { client.say['MMM show'] = 'MMM show: you are in a taxi.'; return; }
   if (client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) { client.say['MMM show'] = 'You are in your seat in the auditorium.'; return; }
   const taken = new Set((client.things ?? []).map(t => t.At));
