@@ -32,7 +32,7 @@
       "SpatialOutput":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" } } },
 
     "ActionControl":             { "type": "array", "description": "Request only. For an Action that A-User Formation is turning into Animation Objects: proceed with the animation or stop it.", "items": { "type": "object", "additionalProperties": false, "required": [ "Action", "Control" ], "properties": {
-      "Action":          { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Actions.json#/properties/Action" },
+      "Action":          { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Actions.json#/properties/Action" },
       "Control":                 { "type": "string", "enum": [ "proceed", "stop" ] } } } },
 
     "Storage":                   { "type": "object", "additionalProperties": false, "description": "Request only. What A-User Formation may read from and write to the Private Storage of the Module, under the rules set by AUC. The Avatar Model and the Speech Model are read from there.", "properties": {
@@ -74,7 +74,7 @@
         "Reason":                { "type": "string", "enum": [ "none", "model_unavailable", "asset_missing", "synthesis_error", "unsupported_qualifier", "input_invalid" ] } } } } },
 
     "ActionStatus":              { "type": "array", "description": "Response only. Progress of the animations generated from the Actions.", "items": { "type": "object", "additionalProperties": false, "required": [ "Action", "Status" ], "properties": {
-      "Action":          { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Actions.json#/properties/Action" },
+      "Action":          { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Actions.json#/properties/Action" },
       "Status":                  { "type": "string", "description": "For instance proceeding, completed, stopped, failed." } } } },
 
     "FunctionStatus":            { "type": "array", "description": "Response only. For each Communicative Function of the Final Response, whether A-User Formation realised it.", "items": { "type": "object", "additionalProperties": false, "required": [ "FunctionID", "Status" ], "properties": {

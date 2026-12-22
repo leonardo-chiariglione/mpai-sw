@@ -15,7 +15,7 @@
     <ProjectReference Include="..\..\..\..\AIF\Metadata\AIF.Metadata.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <SchemaFolder Include="XRV1/V1.0/data;AIF/V3.0/data;AIH1/V1.1/data;AIP/V1.0/data;CAE1/V2.5/data;CAE3/V1.0/data;CVE/V1.0/data;MMC/V2.5/data;MMM4/V2.2/data;MMM4/V3.0/data;OSD/V1.5/data;PAF/V1.6/data;PTF/V1.0/data;TFA/V1.5/data;TFA/V1.5/formats;TFA/V1.5/types" />
+    <SchemaFolder Include="XRV1/V1.0/data;AIF/V3.0/data;AIH1/V1.1/data;AIP/V1.0/data;CAE1/V2.5/data;CAE3/V1.0/data;CVE/V1.0/data;MMC/V2.5/data;MMM4/V3.0/data;OSD/V1.5/data;PAF/V1.6/data;PTF/V1.0/data;TFA/V1.5/data;TFA/V1.5/formats;TFA/V1.5/types" />
   </ItemGroup>
   <Target Name="EmbedXrvSchemas" BeforeTargets="PrepareForBuild">
     <ItemGroup>

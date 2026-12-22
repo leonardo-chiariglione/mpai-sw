@@ -31,7 +31,10 @@ public sealed class AucAim : PgmAim
     // Process Action.
     public static readonly string[] Dialogue = [Auc.Trl, Auc.Pln, Auc.Stg, Auc.Rba, Auc.Exe, Auc.Hrm];
     private readonly Dictionary<string, (string In, string Out)> _dialogue = new(StringComparer.Ordinal);
-    private readonly string _rulesOut, _rightsOut, _reportIn, _execOut, _personaOut;
+    private readonly string _rulesOut, _rightsOut, _reportIn, _execOut, _personaOut, _attitudeIn;
+    // The Spatial Attitude of the A-User's own Persona, as the User Agent acquires it from the M-Instance and offers it at the boundary (2026-12-21): the Point of View of the Context and the
+    // Spatial Output of what A-User Formation forms.
+    private JsonNode? _attitude;
     public List<JsonObject> Statuses { get; } = new();         // the Responses of the dialogue AIMs taken, in order
     public JsonObject? HarmonisationReport { get; private set; }
 
@@ -91,21 +94,30 @@ public sealed class AucAim : PgmAim
 
     public AucAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _humanIn = In("PGM-HCM-V1.0"); _paResponse = In("MMM-PAC-V3.0"); _paIn = In("MMM-PAT-V2.2");
+        _humanIn = In("PGM-HCM-V1.0"); _paResponse = In("MMM-PAC-V3.0"); _paIn = In("MMM-PAT-V3.0");
         _cxtIn = In(Auc.Cxt); _prcIn = In(Auc.Prc); _bknIn = In(Auc.Bkn); _dacIn = In(Auc.Dac); _usrIn = In(Auc.Usr); _palIn = In(Auc.Pal); _aufIn = In(Auc.Auf); _ausIn = In(Auc.Aus);
-        _action = Out("MMM-ACT-V2.2"); _paRequest = Out("MMM-PAC-V2.2");
+        _action = Out("MMM-ACT-V3.0"); _paRequest = Out("MMM-PAC-V3.0");
         _cxtOut = Out(Auc.Cxt); _prcOut = Out(Auc.Prc); _bknOut = Out(Auc.Bkn); _dacOut = Out(Auc.Dac); _usrOut = Out(Auc.Usr); _palOut = Out(Auc.Pal); _aufOut = Out(Auc.Auf);
         _humanOut = Out("PGM-HCM-V1.0"); _ausOut = Out(Auc.Aus);
-        _plnIn = In("PGM-UCN-V1.0"); _eventIn = In("MMM-EVT-V3.0"); _asked = In("MMM-PAT-V2.2", 2);
+        _plnIn = In("PGM-UCN-V1.0"); _eventIn = In("MMM-EVT-V3.0"); _asked = In("MMM-PAT-V3.0", 2);
         _plnOut = Out("PGM-UCN-V1.0"); _workflowOut = Out("MMC-WKF-V2.5");
-        _rulesOut = Out("MMM-RUL-V3.0"); _rightsOut = Out("MMM-RGT-V3.0"); _reportIn = In("PGM-HRP-V1.0"); _execOut = Out("MMC-EXR-V2.5"); _personaOut = Out("MMM-PAC-V3.0");
+        _rulesOut = Out("MMM-RUL-V3.0"); _rightsOut = Out("MMM-RGT-V3.0"); _reportIn = In("PGM-HRP-V1.0"); _execOut = Out("MMC-EXR-V2.5"); _personaOut = Out("MMM-PAC-V3.0", 2); _attitudeIn = In("OSD-OSA-V1.5");
         // the directives to and the statuses of the dialogue AIMs (Translation, Planning, State Generation, Read-back & Acceptance, Execution) and of the Harmoniser
         foreach (var code in Dialogue) _dialogue[code] = (In(code), Out(code));
+    }
+
+    // What A-User Formation forms, with the Spatial Output taken from the Persona's own Spatial Attitude when the User Agent has given it.
+    private JsonObject Formation(JsonObject control)
+    {
+        if (_attitude is not null) control["SpatialOutput"] = _attitude.DeepClone();
+        return control;
     }
 
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
+
+        if (Read(message, _attitudeIn) is { } attitude) _attitude = attitude.DeepClone();
 
         if (Read(message, _humanIn) is { } hc && (string?)hc["Mode"] == "RQ")
         {
@@ -129,6 +141,7 @@ public sealed class AucAim : PgmAim
             }
             _proposed = null;
             var rq = Auc.Make(Auc.Cxt, Auc.Request, session);
+            if (_attitude is not null) rq["Visual"] = new JsonObject { ["Capture"] = new JsonObject { ["Requirement"] = "optional", ["PointOfView"] = _attitude.DeepClone() } };
             outputs.Add((_cxtOut, rq));
         }
 
@@ -176,7 +189,7 @@ public sealed class AucAim : PgmAim
                     _walk = (id, session, complements);
                     Requested.Add(kind);
                     var form = Auc.Make(Auc.Auf, Auc.Request, session);
-                    form["FormationControl"] = new JsonObject { ["Speech"] = "not_requested", ["Face"] = "optional", ["Body"] = "required", ["Avatar"] = "required" };
+                    form["FormationControl"] = Formation(new JsonObject { ["Speech"] = "not_requested", ["Face"] = "optional", ["Body"] = "required", ["Avatar"] = "required" });
                     form["ActionControl"] = new JsonArray(new JsonObject { ["Action"] = "MM-Animate", ["Control"] = "proceed" });
                     outputs.Add((_aufOut, form));
                     continue;
@@ -283,7 +296,7 @@ public sealed class AucAim : PgmAim
                 _bknResponseId = Auc.IdOf(bkn);
                 outputs.Add((_humanOut, HumanResponse("accepted")));
                 var say = Auc.Make(Auc.Auf, Auc.Request, Session.Of(bkn));
-                say["FormationControl"] = new JsonObject { ["Speech"] = "required", ["Face"] = "required", ["Body"] = "optional", ["Avatar"] = "required" };
+                say["FormationControl"] = Formation(new JsonObject { ["Speech"] = "required", ["Face"] = "required", ["Body"] = "optional", ["Avatar"] = "required" });
                 outputs.Add((_aufOut, say));
                 var watch = Auc.Make(Auc.Cxt, Auc.Request, Session.Of(bkn), objective: "Report when: " + condition[BknAim.ConditionPrefix.Length..]);
                 watch["Goal"] = new JsonObject
@@ -397,7 +410,7 @@ public sealed class AucAim : PgmAim
         ["Allowed"] = new JsonArray(AllowedActions.Select(a => (JsonNode)a).ToArray()),
         ["MaxSteps"] = MaxSteps,
         ["RightsRefs"] = new JsonArray(RightsRefs.Select(a => (JsonNode)a).ToArray()),
-        ["Syntax"] = "MMM-TEC-V2.2",
+        ["Syntax"] = "MMM-TEC-V3.0",
         // The Level of Communicative Functions: the one wanted, never above the Level Basic Knowledge declared in its last Response.
         ["FunctionLevel"] = LevelRequested = Math.Min(FunctionLevel, BknLevelDeclared ?? FunctionLevel),
         ["Functions"] = new JsonArray(FunctionsAllowed.Select(f => (JsonNode)f).ToArray())
@@ -428,7 +441,7 @@ public sealed class AucAim : PgmAim
     private JsonObject FormationRequest(Session session, bool speech)
     {
         var rq = Auc.Make(Auc.Auf, Auc.Request, session);
-        rq["FormationControl"] = new JsonObject { ["Speech"] = speech ? "required" : "not_requested", ["Face"] = "required", ["Body"] = "required", ["Avatar"] = "required" };
+        rq["FormationControl"] = Formation(new JsonObject { ["Speech"] = speech ? "required" : "not_requested", ["Face"] = "required", ["Body"] = "required", ["Avatar"] = "required" });
         return rq;
     }
 
@@ -469,7 +482,7 @@ public sealed class AucAim : PgmAim
             ["RQ4"] = new JsonObject { ["Complement"] = "With", ["Stream"] = (string?)avatar["PortableAvatarID"] ?? "" }
         };
         if (at is not null) rq["RQ3"] = new JsonObject { ["Complement"] = "At", ["MLocationID"] = at };
-        return new JsonObject { ["Header"] = "MMM-2AP-V2.2", ["MMAnimatePAID"] = NewId("pa"), ["Time"] = Time(), ["MMAnimatePARQ"] = rq };
+        return new JsonObject { ["Header"] = "MMM-2AP-V3.0", ["MMAnimatePAID"] = NewId("pa"), ["Time"] = Time(), ["MMAnimatePARQ"] = rq };
     }
 
     // The next Process Action, as an Action and a Process Action Request (MMM-PAC) whose Request Complements are those of the Process Action: Nil, To, From, At the Items
@@ -499,7 +512,7 @@ public sealed class AucAim : PgmAim
         _awaiting = kind;
         Requested.Add(kind);
         var session = Session.Of(_command);
-        outputs.Add((_action, new JsonObject { ["Header"] = "MMM-ACT-V2.2", ["Action"] = kind }));
+        outputs.Add((_action, new JsonObject { ["Header"] = "MMM-ACT-V3.0", ["Action"] = kind }));
         _awaitingId = NewId("pac");
         outputs.Add((_paRequest, ProcessActionRequest(session, _awaitingId, kind, Complements(session, kind, pa))));
     }
@@ -559,7 +572,7 @@ public sealed class AucAim : PgmAim
 
     private static JsonObject ProcessActionRequest(Session session, string id, string kind, JsonArray complements) => new()
     {
-        ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = session.MInstance, ["UEnvironmentID"] = session.UEnvironment,
+        ["Header"] = "MMM-PAC-V3.0", ["MInstanceID"] = session.MInstance, ["UEnvironmentID"] = session.UEnvironment,
         ["ProcessActionID"] = id, ["ProcessActionTime"] = Time(),
         ["RQ-Complements"] = complements, ["PAStatus"] = new JsonArray(), ["DescrMetadata"] = kind
     };

@@ -7,7 +7,7 @@
 
   "InternalTypes":   [ ],
 
-  "ExternalPorts":   [{"Name": "AcceptedWorkflow", "Direction": "Input", "DataType": "MMC-WKF-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+  "ExternalPorts":   [{"Name": "AcceptedWorkflow", "Direction": "Input", "DataType": "MMC-WKF-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
   {"Name": "ProcessActionResponse", "Direction": "Input", "DataType": "MMM-PAC-V3.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
   {"Name": "Event", "Direction": "Input", "DataType": "MMM-EVT-V3.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
   {"Name": "ContextDescriptors", "Direction": "Input", "DataType": "PGM-CXD-V1.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},

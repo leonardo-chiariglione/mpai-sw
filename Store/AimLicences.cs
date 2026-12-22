@@ -64,7 +64,7 @@ public static class AimLicences
                 ["TargetID"] = aimName,
                 ["Transaction"] = new JsonObject
                 {
-                    ["Header"] = "MMM-TRA-V2.2", ["MInstanceID"] = "mpai-store", ["MEnvironmentID"] = "mpai-store", ["TransactionID"] = transaction,
+                    ["Header"] = "MMM-TRA-V3.0", ["MInstanceID"] = "mpai-store", ["MEnvironmentID"] = "mpai-store", ["TransactionID"] = transaction,
                     ["SenderData"] = new JsonObject { ["SenderID"] = trustAnchorId, ["SenderWalletID"] = "wallet:" + trustAnchorId },
                     ["ReceiverData"] = new JsonObject { ["ReceiverID"] = issuer.StoreId, ["ReceiverWalletID"] = "wallet:" + issuer.StoreId },
                     ["TransactionStatus"] = "Final"

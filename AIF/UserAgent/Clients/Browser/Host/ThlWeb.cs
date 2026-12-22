@@ -202,7 +202,7 @@ static class ThlWeb
                 {
                     foreach (var a in list.OfType<JsonObject>())
                     {
-                        if ((string?)a["id"] is not { } id || id is "TEC" or "CAO") continue;      // ONE ENTRY (2026-12-09, the user): My MMM Life; the taxi rank and the meeting are reached by command inside it
+                        if ((string?)a["id"] is not { } id || id is "TEC" or "CAO") continue;      // ONE ENTRY (2026-12-09, the user): MMM Life; the taxi rank and the meeting are reached by command inside it
                         var d = Described(id);
                         items.Add((JsonNode)new JsonObject
                         {
@@ -826,8 +826,8 @@ const ask = async d => (await fetch('/api/account/decide', { method: 'POST', hea
         {
             if (await SignedIn(ctx) is not { } w) return Results.Json(new { ok = false, text = "Sign in with your email and password first." });
             var p = ProfileOf(ctx);
-            if (go == "life" && !IsMmmManager(ctx)) go = null;      // ONE ENTRY (2026-12-09): everybody enters by My MMM Life; the apartment's desk is the Manager's, the others enter the world as it is
-            // every App of the MMM (My MMM Life, CAV - take a taxi, MMM Conference "Enter the MMM"): if the world is not up, the press starts it (2026-12-09, the user)
+            if (go == "life" && !IsMmmManager(ctx)) go = null;      // ONE ENTRY (2026-12-09): everybody enters by MMM Life; the apartment's desk is the Manager's, the others enter the world as it is
+            // every App of the MMM (MMM Life, CAV - take a taxi, MMM Conference "Enter the MMM"): if the world is not up, the press starts it (2026-12-09, the user)
             // always the whole world: the taxi rank, the studio and the meeting are all reached from it
             if (await StartMmmWorld(root, null) is { } why) return Results.Json(new { ok = false, text = why });
             var r = await Ask(ctx, HttpMethod.Post, "Mmm", new JsonObject { ["FirstName"] = (string?)p["first"], ["LastName"] = (string?)p["last"], ["Organisation"] = (string?)p["organisation"] }, w.Token);

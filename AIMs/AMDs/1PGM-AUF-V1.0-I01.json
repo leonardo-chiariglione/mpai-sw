@@ -68,11 +68,12 @@
     {
       "Name": "Action",
       "Direction": "Input",
-      "DataType": "MMM-ACT-V2.2",
+      "DataType": "MMM-ACT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
-      "IsOptional": true
+      "IsOptional": true,
+      "PortNumber": 1
     },
     {
       "Name": "ExecutedAction",
@@ -81,7 +82,8 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
-      "IsOptional": true
+      "IsOptional": true,
+      "PortNumber": 2
     },
     {
       "Name": "NotUnderstood",
@@ -122,7 +124,7 @@
     {
       "Name": "ProcessActions",
       "Direction": "Output",
-      "DataType": "MMM-PAT-V2.2",
+      "DataType": "MMM-PAT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -466,22 +468,23 @@
     {
       "Output": {
         "AIMInstID": "1PGM-FRD-V1.0-I01",
-        "DataType": "MMM-ACT-V2.2"
+        "DataType": "MMM-ACT-V3.0"
       },
       "Input": {
         "AIMInstID": "1PGM-AOG-V1.0-I01",
-        "DataType": "MMM-ACT-V2.2",
+        "DataType": "MMM-ACT-V3.0",
         "PortNumber": 1
       }
     },
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "MMM-ACT-V2.2"
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 2
       },
       "Input": {
         "AIMInstID": "1PGM-AOG-V1.0-I01",
-        "DataType": "MMM-ACT-V2.2",
+        "DataType": "MMM-ACT-V3.0",
         "PortNumber": 2
       }
     },
@@ -530,11 +533,11 @@
     {
       "Output": {
         "AIMInstID": "1PGM-FRD-V1.0-I01",
-        "DataType": "MMM-PAT-V2.2"
+        "DataType": "MMM-PAT-V3.0"
       },
       "Input": {
         "AIMInstID": "",
-        "DataType": "MMM-PAT-V2.2"
+        "DataType": "MMM-PAT-V3.0"
       }
     },
     {

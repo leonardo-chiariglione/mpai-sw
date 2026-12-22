@@ -5140,7 +5140,7 @@
   },
   {
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Move Nil \"?cav\" With \"Speed=0\""
+    "perform (MMM-PAT-V3.0) MM-Move Nil \"?cav\" With \"Speed=0\""
    ],
    "Name": "StopTheCav",
    "Action": "MM-Move",
@@ -5178,7 +5178,7 @@
   },
   {
    "WDL": [
-    "perform (MMM-PAT-V2.2) Property Change Nil \"?cav\" With \"OpenState=Open\""
+    "perform (MMM-PAT-V3.0) Property Change Nil \"?cav\" With \"OpenState=Open\""
    ],
    "Name": "LetThePassengerOut",
    "Action": "Property Change",

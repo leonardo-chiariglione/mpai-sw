@@ -73,7 +73,7 @@ public sealed class MInstance
     // humans' H-Users take neither the Visitors' Personae nor the A-Users'.
     public Func<string, bool> ForVisitors { get; set; } = name => name.StartsWith("Sports_", StringComparison.Ordinal);
     public const int HUsersPerHuman = 1, AUsersPerHuman = 2;      // two A-Users for a Participant or an Officer (2026-12-05; one before)
-    // THE MANAGER MAY HAVE ANY NUMBER OF A-USERS (2026-12-01, "My MMM Life": Anna, Leo, ...), each registered with its own name and Persona; the other humans one, as before.
+    // THE MANAGER MAY HAVE ANY NUMBER OF A-USERS (2026-12-01, "MMM Life": Anna, Leo, ...), each registered with its own name and Persona; the other humans one, as before.
     public static int AUsersAllowed(string? level) => level == Manager ? int.MaxValue : AUsersPerHuman;
 
     // The A-User of a human, if it has deployed one (the first, for a human with several).
@@ -320,6 +320,7 @@ public sealed class MInstance
                 info["Persona"] = persona.ID; info["Model"] = persona.Model; info["Location"] = persona.Location;
                 if (persona.SpatialAttitude?["Position"]?["CartPosition"] is JsonArray a && a.Count >= 2) { info["X"] = a[0]?.GetValue<double>(); info["Y"] = a[1]?.GetValue<double>(); }
                 info["Yaw"] = YawOf(persona);
+                if (persona.SpatialAttitude is { } attitude) info["SpatialAttitude"] = attitude.DeepClone();     // the Persona's own Spatial Attitude, for the A-User of that User (2026-12-21)
             }
             return (p.Token!, info);
         }
@@ -511,7 +512,7 @@ public sealed class MInstance
                          .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => t.Target is not null && InRoom(t.Target));
     }
 
-    // AN AUDIO OBJECT IS HEARD WHERE IT SOUNDS (2026-12-01, "My MMM Life": Leo rings the bell in the hall, Anna hears it in the studio): by whoever has an Item in the place it
+    // AN AUDIO OBJECT IS HEARD WHERE IT SOUNDS (2026-12-01, "MMM Life": Leo rings the bell in the hall, Anna hears it in the studio): by whoever has an Item in the place it
     // was added at - and, in a building that is not public (an apartment), anywhere in that building: a doorbell is heard from every room. A Right that bars a Process from the
     // place (May Not) bars it from hearing there.
     private bool SoundHeardBy(string process, Item sound)
@@ -1562,14 +1563,7 @@ public sealed class MInstance
     }
 
     // ---------------------------------------------------------------- helpers
-    // The Header of an Item, read as MMM-TEC V3.0 (2026-11-28, the author: "all web specs/schemas are 3.0, even though a web spec or a schema is the same as the
-    // previous one"): an Item made with a V2.2 Header (the PGM-AUA V1.0 AIMs, whose published schemas refer to MMM-TEC V2.2) is the same Data Type.
-    private static string? Header(JsonObject i) => i["Header"]?.GetValue<string>() is { } h ? AsV30(h) : null;
-
-    // MMM-XXX-V2.2 -> MMM-XXX-V3.0; the User Command (MMM-UCM-V2.2) is not in V3.0 (an application Data Type) and stays as it is.
-    public static string AsV30(string header) =>
-        header.Length == 12 && header.StartsWith("MMM-", StringComparison.Ordinal) && header.EndsWith("-V2.2", StringComparison.Ordinal) && header != "MMM-UCM-V2.2"
-            ? header[..7] + "V3.0" : header;
+    private static string? Header(JsonObject i) => i["Header"]?.GetValue<string>();
 
     private static readonly HashSet<string> NotTheId = ["MInstanceID", "UEnvironmentID", "MEnvironmentID", "humanID", "HumanID", "AssetID"];
     private static string? IdOf(JsonObject i) =>
@@ -1878,6 +1872,7 @@ public sealed class MInstance
                 info["Persona"] = persona.ID; info["Model"] = persona.Model; info["Location"] = persona.Location;
                 if (persona.SpatialAttitude?["Position"]?["CartPosition"] is JsonArray a && a.Count >= 2) { info["X"] = a[0]?.GetValue<double>(); info["Y"] = a[1]?.GetValue<double>(); }
                 info["Yaw"] = YawOf(persona);
+                if (persona.SpatialAttitude is { } attitude) info["SpatialAttitude"] = attitude.DeepClone();     // the Persona's own Spatial Attitude, for the A-User of that User (2026-12-21)
             }
             // THE OTHER USER OF THE SAME HUMAN (2026-11-27): the client of the H-User is told of the A-User (and the other way round), with its Persona and where it stands.
             if (p.Autonomous) info["Autonomous"] = true;

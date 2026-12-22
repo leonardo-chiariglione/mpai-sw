@@ -104,8 +104,8 @@ public sealed class PortDataCodecs
             // A-User of PGM-AUA (2026-11-26): the Human Command, the Action and the Process Action of the A-User Module, so that the door App can run it on a Controller reached
             // through the Controller API (the MAS instance)
             .Register(new JsonObjectCodec("PGM-HCM-V1.0"))
-            .Register(new JsonObjectCodec("MMM-ACT-V2.2"))
-            .Register(new JsonObjectCodec("MMM-PAC-V2.2"))
+            .Register(new JsonObjectCodec("MMM-ACT-V3.0"))
+            .Register(new JsonObjectCodec("MMM-PAC-V3.0"))
             // Live Theatrical Performance (XRV-LTP, 2026-11-26): the show's documents and the data of the two venues, so that the LTP App can run its Module on the MAS instance
             // Neural Network Performance (MPAI-NNW NNT V1.2, 2026-12-19): the datasets, Payload, Parameters, Inferences and error count of the evaluation Modules, and the ML Model Object the
             // watermarking AIMs take and give, the JSON instance of their schema, inside and on the wire.

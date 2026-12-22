@@ -653,7 +653,7 @@
    "Basis": "MMM V3.0 definition; Rights and doors as the reference software enforces them",
    "Right": "MM-Animate \"?to\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Animate At \"?to\""
+    "perform (MMM-PAT-V3.0) MM-Animate At \"?to\""
    ],
    "Id": "WalkTo",
    "Words": "walk to a place",
@@ -705,7 +705,7 @@
    "Basis": "Item Property OpenState; reference software",
    "Right": "Property Change \"?d\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Open\""
+    "perform (MMM-PAT-V3.0) Property Change Nil \"?d\" With \"OpenState=Open\""
    ],
    "Id": "OpenADoor",
    "Words": "open a door",
@@ -754,7 +754,7 @@
    "Basis": "as open",
    "Right": "Property Change \"?d\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Closed\""
+    "perform (MMM-PAT-V3.0) Property Change Nil \"?d\" With \"OpenState=Closed\""
    ],
    "Id": "CloseADoor",
    "Words": "close a door",
@@ -799,7 +799,7 @@
    "Basis": "reference software: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
    "Right": "MM-Add \"?home\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\" At \"?home\""
+    "perform (MMM-PAT-V3.0) MM-Add Nil \"Bell\" At \"?home\""
    ],
    "Id": "RingTheBell",
    "Words": "ring the bell of a home",
@@ -845,7 +845,7 @@
    "Basis": "speech as the reference software does it: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
    "Right": "MM-Send \"?l\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Send Nil \"Who are you?\" To \"?l\""
+    "perform (MMM-PAT-V3.0) MM-Send Nil \"Who are you?\" To \"?l\""
    ],
    "Id": "AskWhoItIs",
    "Words": "ask who is at the door"
@@ -890,7 +890,7 @@
    "Basis": "a greeting said to somebody who hears it (speech as for ask-identity); the words are those the order gave (?words)",
    "Right": "MM-Send \"?l\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Send Nil \"?words\" To \"?l\""
+    "perform (MMM-PAT-V3.0) MM-Send Nil \"?words\" To \"?l\""
    ],
    "Id": "GreetAVisitor",
    "Words": "greet a visitor",
@@ -942,7 +942,7 @@
    "Basis": "as ask-identity",
    "Right": "MM-Send \"?l\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Send Nil \"I am ?name.\" To \"?l\""
+    "perform (MMM-PAT-V3.0) MM-Send Nil \"I am ?name.\" To \"?l\""
    ],
    "Id": "SayWhoIAm",
    "Words": "say who one is"
@@ -1014,7 +1014,7 @@
    "Basis": "MMM V3.0 definition",
    "Right": "MM-Send \"?h\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\""
+    "perform (MMM-PAT-V3.0) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\""
    ],
    "Id": "TellTheResident",
    "Words": "tell the resident who is at the door"

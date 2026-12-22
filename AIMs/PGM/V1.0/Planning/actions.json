@@ -52,7 +52,7 @@
       "Basis": "MMM V3.0 definition; Rights and doors as the reference software enforces them",
       "Right": "MM-Animate \"?to\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) MM-Animate At \"?to\""
+        "perform (MMM-PAT-V3.0) MM-Animate At \"?to\""
       ]
     },
     {
@@ -101,7 +101,7 @@
       "Basis": "Item Property OpenState; reference software",
       "Right": "Property Change \"?d\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Open\""
+        "perform (MMM-PAT-V3.0) Property Change Nil \"?d\" With \"OpenState=Open\""
       ]
     },
     {
@@ -147,7 +147,7 @@
       "Basis": "as open",
       "Right": "Property Change \"?d\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Closed\""
+        "perform (MMM-PAT-V3.0) Property Change Nil \"?d\" With \"OpenState=Closed\""
       ]
     },
     {
@@ -189,7 +189,7 @@
       "Basis": "reference software: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
       "Right": "MM-Add \"?home\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\" At \"?home\""
+        "perform (MMM-PAT-V3.0) MM-Add Nil \"Bell\" At \"?home\""
       ]
     },
     {
@@ -232,7 +232,7 @@
       "Basis": "speech as the reference software does it: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
       "Right": "MM-Send \"?l\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) MM-Send Nil \"Who are you?\" To \"?l\""
+        "perform (MMM-PAT-V3.0) MM-Send Nil \"Who are you?\" To \"?l\""
       ]
     },
     {
@@ -275,7 +275,7 @@
       "Basis": "a greeting said to somebody who hears it (speech as for ask-identity); the words are those the order gave (?words)",
       "Right": "MM-Send \"?l\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) MM-Send Nil \"?words\" To \"?l\""
+        "perform (MMM-PAT-V3.0) MM-Send Nil \"?words\" To \"?l\""
       ]
     },
     {
@@ -324,7 +324,7 @@
       "Basis": "as ask-identity",
       "Right": "MM-Send \"?l\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) MM-Send Nil \"I am ?name.\" To \"?l\""
+        "perform (MMM-PAT-V3.0) MM-Send Nil \"I am ?name.\" To \"?l\""
       ]
     },
     {
@@ -392,7 +392,7 @@
       "Basis": "MMM V3.0 definition",
       "Right": "MM-Send \"?h\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\""
+        "perform (MMM-PAT-V3.0) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\""
       ]
     },
     {
@@ -425,7 +425,7 @@
       "Basis": "The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side.",
       "Right": "MM-Animate",
       "WDL": [
-        "perform (MMM-PAT-V2.2) MM-Animate At \"?place\""
+        "perform (MMM-PAT-V3.0) MM-Animate At \"?place\""
       ]
     },
     {
@@ -462,7 +462,7 @@
       "Basis": "The A-User calls the CreateMeeting Process of the M-Instance in the name of its H-User: the meeting is created with the time it starts and how long it lasts, the guests are invited and the notice is emailed to them in the H-User's name.",
       "Right": "MM-Send \"CreateMeeting\"",
       "WDL": [
-        "perform (MMM-PAT-V2.2) MM-Send Nil \"create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message\" To \"CreateMeeting\""
+        "perform (MMM-PAT-V3.0) MM-Send Nil \"create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message\" To \"CreateMeeting\""
       ]
     }
   ]

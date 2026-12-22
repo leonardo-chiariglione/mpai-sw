@@ -1,8 +1,8 @@
 # =============================================================================
-#  MMM-LIFE-A-User.orch - an A-User of "My MMM Life" (MPAI-MMM V3.0, with the A-User of MPAI-PGM V1.0)
+#  MMM-LIFE-A-User.orch - an A-User of "MMM Life" (MPAI-MMM V3.0, with the A-User of MPAI-PGM V1.0)
 #  Workflow Description Language v0.3, AIF V3.0
 #
-#  My MMM Life itself has no Module: it is the world of the MMM (the MMM server), which
+#  MMM Life itself has no Module: it is the world of the MMM (the MMM server), which
 #  has no Controller per App. Each A-User a person deploys in that world is an A-User App:
 #  its User Agent (AllApps\MMM\Server\AUserAgent.cs) runs this workflow, whose one Module,
 #  the A-User Module (PGM-ATU), runs on an AIF Controller of its own. The User Agent binds
@@ -12,7 +12,8 @@
 #    Seeing          - what it sees (nothing is given today)
 #    Room            - the M-Instance: the Process Action Requests of the Module performed
 #                      as the A-User, and their Responses given back; also the State and the
-#                      geometry (a Location Object) of its domain, as they are when a command is given
+#                      geometry (a Location Object) of its domain, as they are when a command is given,
+#                      and the Spatial Attitude of its Persona each time it moves or turns
 #    Command         - also the Domain Knowledge, given anew when its human teaches or withdraws something
 #    Response        - the Human Command Response, said on the human's panel when refused
 #    Doing           - the Actions of the Module
@@ -42,6 +43,7 @@ on Start:
     stream  RoomAnswer      (MMM-PAC-V3.0)  from device "Room"
     stream  State           (MMC-STT-V2.5)  from device "Room"
     stream  Geometry        (OSD-LOC-V1.5)  from device "Room"
+    stream  Attitude        (OSD-OSA-V1.5)  from device "Room"
     stream  Knowledge       (MMC-DKN-V2.5)  from device "Command"
 
     deliver Response        (PGM-HCM-V1.0)  to device "Response"

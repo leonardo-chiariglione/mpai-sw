@@ -9,7 +9,7 @@ using AIF.Controller;
 
 namespace Mpai.Pgm;
 
-// PGM-EXE-V1.0 - Execution. Runs the Accepted Workflow (MMC-WKF-V2.5) one step at a time: a step that performs a Process Action ("perform (MMM-PAT-V2.2) <kind> ...") gives a Process Action
+// PGM-EXE-V1.0 - Execution. Runs the Accepted Workflow (MMC-WKF-V2.5) one step at a time: a step that performs a Process Action ("perform (MMM-PAT-V3.0) <kind> ...") gives a Process Action
 // Request (MMM-PAC-V3.0, the kind in its DescrMetadata), and the steps that move or animate the Persona or send words also give the Action (MMM-ACT-V3.0, the kind as its keyword: an Action
 // carries no words); a step "offer <Name> ... from device" waits for the Event that is that of the Name. The next step is taken when the M-Instance has answered the Process Action with
 // an Ack (its Response, with the ID of the Request) and, after an offer, when its Event comes; a Process Action refused or not acknowledged ends the run (Failed). The Workflow ends

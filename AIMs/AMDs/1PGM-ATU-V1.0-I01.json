@@ -59,7 +59,7 @@
     {
       "Name": "ProcessActions",
       "Direction": "Input",
-      "DataType": "MMM-PAT-V2.2",
+      "DataType": "MMM-PAT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
@@ -136,6 +136,15 @@
       "Name": "StoredAvatarID",
       "Direction": "Input",
       "DataType": "OSD-IID-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "PersonaAttitude",
+      "Direction": "Input",
+      "DataType": "OSD-OSA-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
@@ -378,7 +387,8 @@
     {
       "Output": {
         "AIMInstID": "1PGM-AUC-V1.0-I01",
-        "DataType": "MMM-PAC-V3.0"
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 2
       },
       "Input": {
         "AIMInstID": "1PGM-HRM-V1.0-I01",
@@ -512,7 +522,8 @@
     {
       "Output": {
         "AIMInstID": "1PGM-AUC-V1.0-I01",
-        "DataType": "MMM-PAC-V3.0"
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 2
       },
       "Input": {
         "AIMInstID": "1PGM-EXE-V1.0-I01",
@@ -546,7 +557,8 @@
       },
       "Input": {
         "AIMInstID": "1PGM-AUF-V1.0-I01",
-        "DataType": "MMM-ACT-V3.0"
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 2
       }
     },
     {
@@ -974,11 +986,11 @@
     {
       "Output": {
         "AIMInstID": "1PGM-AUF-V1.0-I01",
-        "DataType": "MMM-PAT-V2.2"
+        "DataType": "MMM-PAT-V3.0"
       },
       "Input": {
         "AIMInstID": "1PGM-AUC-V1.0-I01",
-        "DataType": "MMM-PAT-V2.2",
+        "DataType": "MMM-PAT-V3.0",
         "PortNumber": 1
       }
     },
@@ -1125,6 +1137,16 @@
     {
       "Output": {
         "AIMInstID": "",
+        "DataType": "OSD-OSA-V1.5"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "OSD-OSA-V1.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
         "DataType": "AIP-MLO-V1.0"
       },
       "Input": {
@@ -1155,11 +1177,11 @@
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "MMM-PAT-V2.2"
+        "DataType": "MMM-PAT-V3.0"
       },
       "Input": {
         "AIMInstID": "1PGM-AUC-V1.0-I01",
-        "DataType": "MMM-PAT-V2.2",
+        "DataType": "MMM-PAT-V3.0",
         "PortNumber": 2
       }
     },

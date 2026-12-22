@@ -9,7 +9,7 @@
 
     "Annotation":             { "type": "object" },
     "AnnotationRights":       { "type": "array", "minItems": 1, "items": { "oneOf": [
-                                { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json" },
+                                { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" },
                                 { "type": "string" } ] } },
 
     "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },

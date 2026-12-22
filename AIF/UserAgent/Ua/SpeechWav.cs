@@ -53,6 +53,37 @@ public static class SpeechWav
         catch (System.Text.Json.JsonException) { return false; }
     }
 
+    // WHAT THE CLIENTS CANNOT GIVE IS NOT SUBSTITUTED (UA-7). The clients give speech as raw 16-bit PCM at 16 kHz, one channel, or as a WAV file of it. Where the Speech Qualifier
+    // asked for names something else - another file format, another sampling frequency or precision, a content format other than raw samples, a stream - the answer is an Object with
+    // no data and the Qualifier of what they have: a WAV file. The workflow interpreter then asks again naming it. Null: what is asked can be given (or nothing is asked).
+    public static string? Offer(string? wanted)
+    {
+        if (string.IsNullOrEmpty(wanted)) return null;
+        JsonNode? formats;
+        try { formats = JsonNode.Parse(wanted)?["BasicSpeechDataQualifier"]?["Formats"]; }
+        catch (System.Text.Json.JsonException) { return null; }
+        if (formats is not JsonObject f) return null;
+        var cannot = false;
+        if (f["TransportFormats"] is JsonObject transport)
+        {
+            if (transport["FileFormat"] is JsonValue file && !string.Equals(file.ToString(), "WAV", StringComparison.OrdinalIgnoreCase)) cannot = true;
+            if (transport["StreamFormat"] is not null) cannot = true;
+        }
+        if (f["ContentFormats"] is JsonObject content)
+        {
+            foreach (var (key, _) in content) if (key != "RawData") cannot = true;
+            var pcm = content["RawData"]?["PCM"] ?? content["RawData"];
+            if (pcm?["SamplingFrequency"] is JsonValue rate && rate.ToString() != "16000") cannot = true;
+            if (pcm?["Precision"] is JsonValue precision && precision.ToString() != "16") cannot = true;
+        }
+        if (!cannot) return null;
+        return Mpai.Core.MpaiJson.ToJson(Mpai.Core.BasicSpeechObject.FromData([], new Mpai.Core.SpeechQualifier
+        {
+            SpeechQualifierID = Guid.NewGuid().ToString(),
+            Format = new Mpai.Core.SpeechFormat { TransportFormats = new Mpai.Core.SpeechTransportFormats { FileFormat = "WAV" } }
+        }));
+    }
+
     // A Speech Object of raw 16-bit PCM (the form of Mpai.Core: one Data, SpeechQualifier.Format.ContentFormats.RawData) given as the WAV file the workflow asked for: the data is the
     // WAV file, and the Qualifier says so (TransportFormats FileFormat "WAV", no ContentFormats). What is not raw PCM in that form is returned as it is.
     public static string AsWav(string speechObject)

@@ -17,7 +17,7 @@
                                   "minItems": 1, "uniqueItems": true } } },
 
     "Formats":                   { "type": "object", "additionalProperties": false, "properties": {
-      "MPAICertificateFormat":  { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/SimpleCertificate.json" },
+      "MPAICertificateFormat":  { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/SimpleCertificate.json" },
       "OtherCertificateFormats":{ "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/CertificateFormats.json" } } },
 
     "Attributes":               { "type": "object", "additionalProperties": true },

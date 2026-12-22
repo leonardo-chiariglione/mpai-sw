@@ -73,7 +73,7 @@
     "Feasibility":             { "type": "object", "additionalProperties": false, "required": [ "ProcessActions" ], "description": "Request only. Validation of the feasibility of Process Actions that are being considered (used under the PRF and PCE Instructions).", "properties": {
       "ProcessActions":        { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": [ "Step", "Statement" ], "properties": {
         "Step":                { "type": "integer", "minimum": 0 },
-        "Statement":           { "type": "string", "description": "A Process Action statement conforming with the grammar of MMM-TEC V2.2." } } } },
+        "Statement":           { "type": "string", "description": "A Process Action statement conforming with the grammar of MMM-TEC V3.0." } } } },
 
       "SceneContext":          { "type": "object", "additionalProperties": false, "properties": {
         "SceneID":             { "type": "string" },
@@ -95,7 +95,7 @@
       "SemanticEnrichment":    { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
       "CrossModalResolution":  { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] } } },
 
-    "FeasibilityResult":       { "type": "object", "additionalProperties": false, "required": [ "Steps", "Result" ], "description": "Response only. Outcome of the feasibility validation, expressed with the PA Status vocabulary of MMM-TEC V2.2.", "properties": {
+    "FeasibilityResult":       { "type": "object", "additionalProperties": false, "required": [ "Steps", "Result" ], "description": "Response only. Outcome of the feasibility validation, expressed with the PA Status vocabulary of MMM-TEC V3.0.", "properties": {
       "Steps":                 { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": [ "Step", "PAStatus" ], "properties": {
         "Step":                { "type": "integer", "minimum": 0 },
         "PAStatus":            { "type": "string", "enum": [ "Ack", "Clash", "FaultyReq", "IncID", "IncDQ", "InsRights", "InsValue", "LocOOR", "PostRef", "QualNS" ],

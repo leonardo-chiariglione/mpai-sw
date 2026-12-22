@@ -22,7 +22,7 @@
     {
       "Name": "ApplicationResponse",
       "Direction": "Input",
-      "DataType": "MMM-UCM-V2.2",
+      "DataType": "MMM-UCM-V3.0",
       "PortNumber": 1,
       "IsOptional": true,
       "Technology": "Software",
@@ -32,7 +32,7 @@
     {
       "Name": "ApplicationCommand",
       "Direction": "Output",
-      "DataType": "MMM-UCM-V2.2",
+      "DataType": "MMM-UCM-V3.0",
       "PortNumber": 1,
       "IsOptional": true,
       "Technology": "Software",
@@ -54,8 +54,8 @@
   "AccessSources": [
     {
       "Name": "CommandSchema",
-      "Uri": "https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json",
-      "Sha256": "47ED47785A08DC9E2CD372C4FB57BF8AA656FCDC892DEF8F5CD6631658F65F59",
+      "Uri": "https://services.mpai.community/schemas/MMM4/V3.0/data/UserCommand.json",
+      "Sha256": "0FCCEA7E49026B8F41E439DBD858009F868878B8560ED04FBF3C2CF22B9D2643",
       "Setting": "CommandSchema",
       "Terms": {
         "Licence": "BSD-3-Clause",
@@ -66,8 +66,8 @@
     },
     {
       "Name": "ResponseSchema",
-      "Uri": "https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json",
-      "Sha256": "47ED47785A08DC9E2CD372C4FB57BF8AA656FCDC892DEF8F5CD6631658F65F59",
+      "Uri": "https://services.mpai.community/schemas/MMM4/V3.0/data/UserCommand.json",
+      "Sha256": "0FCCEA7E49026B8F41E439DBD858009F868878B8560ED04FBF3C2CF22B9D2643",
       "Setting": "ResponseSchema",
       "Terms": {
         "Licence": "BSD-3-Clause",

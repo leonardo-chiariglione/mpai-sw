@@ -1,5 +1,5 @@
 r"""A small ontology of holding an MMM meeting (2026-12-17). A draft: not published, not part of a standard. It is the context ontology of a meeting, the sibling of the one of a visit to an apartment
-(APT V0.1): an A-User that is the Secretary of a meeting is given it as its domain knowledge, as the A-Users of My MMM Life are given the apartment.
+(APT V0.1): an A-User that is the Secretary of a meeting is given it as its domain knowledge, as the A-Users of MMM Life are given the apartment.
 
 One list gives the three files, so that they say the same thing: meeting.ttl (Turtle), meeting.owl (RDF/XML) and meeting.vocabulary.json, which the software reads to know the terms, the relations, the
 statements and the words people say for each Activity. It describes a meeting in general; the particular meeting (its title, its guests, its start) comes from the world.

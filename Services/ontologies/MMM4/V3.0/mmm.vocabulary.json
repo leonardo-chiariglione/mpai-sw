@@ -71,7 +71,7 @@
    "Basis": "The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side.",
    "Right": "MM-Animate",
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Animate At \"?place\""
+    "perform (MMM-PAT-V3.0) MM-Animate At \"?place\""
    ],
    "Id": "GoToAThing",
    "Words": "go to a place or to a thing: a seat, my seat, the door, the coffee machine",

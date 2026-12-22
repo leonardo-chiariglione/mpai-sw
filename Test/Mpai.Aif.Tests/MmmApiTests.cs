@@ -80,7 +80,7 @@ public class MmmApiTests
             ["Process Action paths (POST)"] = paths.Count(p => p.Value!["post"] is not null).ToString(),
             ["Item and Capabilities paths (GET)"] = paths.Count(p => p.Value!["get"] is not null).ToString(),
             ["Baseline Profile paths"] = string.Join(", ", Baseline.Select(b => paths.ContainsKey(b) ? "present" : b + " absent").Distinct()),
-            ["every MMM V2.2 data schema a component"] = Directory.GetFiles(Path.Combine(Repository.Schemas, "MMM4", "V3.0", "data"), "*.json")
+            ["every MMM V3.0 data schema a component"] = Directory.GetFiles(Path.Combine(Repository.Schemas, "MMM4", "V3.0", "data"), "*.json")
                 .Select(f => "MMM4_V30_" + Path.GetFileNameWithoutExtension(f)).Where(n => !schemas.ContainsKey(n))
                 .DefaultIfEmpty("yes").Aggregate((a, b) => a == "yes" ? b : a + ", " + b)
         };

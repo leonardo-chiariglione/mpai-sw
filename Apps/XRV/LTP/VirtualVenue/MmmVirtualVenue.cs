@@ -7,12 +7,12 @@ using Mpai.Ua;
 
 namespace Mpai.Xrv.VirtualVenue;
 
-// THE VIRTUAL VENUE OF XRV-LTP, ON MMM-TEC V2.2. The virtual stage is an M-Location of an M-Instance; the show is a collection of Processes in it - the Users of the performers and of the participants, and whatever animates Items. This device is one of them: the Process that
+// THE VIRTUAL VENUE OF XRV-LTP, ON MMM-TEC V3.0. The virtual stage is an M-Location of an M-Instance; the show is a collection of Processes in it - the Users of the performers and of the participants, and whatever animates Items. This device is one of them: the Process that
 // animates the Items of the virtual venue. It does what it does only by
 // Process Actions over the MMM-API (MmmClient), with the token the M-Instance gave it:
 //   - the Virtual Objects of the VE Venue Specification (OSD-3DO-V1.5) are placed on the stage with MM-Add, once, before anything else;
 //   - VE Data Out (XRV-VDO-V1.0), which the Module delivers: each Metaverse Object carries a command of the Action Table {Object, Property, Value}; a Property that MMM-TEC
-//     Property Change (MMM-PCP-V2.2) can change is changed with it - Intensity, as the Light Source of the object (RQ7, CVE-LTS-V1.0). A command MMM-TEC cannot perform is not
+//     Property Change (MMM-PCP-V3.0) can change is changed with it - Intensity, as the Light Source of the object (RQ7, CVE-LTS-V1.0). A command MMM-TEC cannot perform is not
 //     performed, and said (Unperformed);
 //   - VE Data In (XRV-VDI-V1.0), which the device gives: what MM-Capture of the stage sees - each perceptible Thing on it that is not this Process's own, when it comes onto the
 //     stage, as a Metaverse Object with its ID.

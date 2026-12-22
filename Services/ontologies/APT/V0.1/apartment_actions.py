@@ -66,7 +66,7 @@ ACTIONS = [
   "Basis": "MMM V3.0 definition; Rights and doors as the reference software enforces them",
   "Right": "MM-Animate \"?to\"",
   "WDL": [
-   "perform (MMM-PAT-V2.2) MM-Animate At \"?to\""
+   "perform (MMM-PAT-V3.0) MM-Animate At \"?to\""
   ]
  },
  {
@@ -118,7 +118,7 @@ ACTIONS = [
   "Basis": "Item Property OpenState; reference software",
   "Right": "Property Change \"?d\"",
   "WDL": [
-   "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Open\""
+   "perform (MMM-PAT-V3.0) Property Change Nil \"?d\" With \"OpenState=Open\""
   ]
  },
  {
@@ -167,7 +167,7 @@ ACTIONS = [
   "Basis": "as open",
   "Right": "Property Change \"?d\"",
   "WDL": [
-   "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Closed\""
+   "perform (MMM-PAT-V3.0) Property Change Nil \"?d\" With \"OpenState=Closed\""
   ]
  },
  {
@@ -212,7 +212,7 @@ ACTIONS = [
   "Basis": "reference software: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
   "Right": "MM-Add \"?home\"",
   "WDL": [
-   "perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\" At \"?home\""
+   "perform (MMM-PAT-V3.0) MM-Add Nil \"Bell\" At \"?home\""
   ]
  },
  {
@@ -257,7 +257,7 @@ ACTIONS = [
   "Basis": "speech as the reference software does it: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
   "Right": "MM-Send \"?l\"",
   "WDL": [
-   "perform (MMM-PAT-V2.2) MM-Send Nil \"Who are you?\" To \"?l\""
+   "perform (MMM-PAT-V3.0) MM-Send Nil \"Who are you?\" To \"?l\""
   ]
  },
  {
@@ -303,7 +303,7 @@ ACTIONS = [
   "Basis": "a greeting said to somebody who hears it (speech as for ask-identity); the words are those the order gave (?words)",
   "Right": "MM-Send \"?l\"",
   "WDL": [
-   "perform (MMM-PAT-V2.2) MM-Send Nil \"?words\" To \"?l\""
+   "perform (MMM-PAT-V3.0) MM-Send Nil \"?words\" To \"?l\""
   ]
  },
  {
@@ -354,7 +354,7 @@ ACTIONS = [
   "Basis": "as ask-identity",
   "Right": "MM-Send \"?l\"",
   "WDL": [
-   "perform (MMM-PAT-V2.2) MM-Send Nil \"I am ?name.\" To \"?l\""
+   "perform (MMM-PAT-V3.0) MM-Send Nil \"I am ?name.\" To \"?l\""
   ]
  },
  {
@@ -426,7 +426,7 @@ ACTIONS = [
   "Basis": "MMM V3.0 definition",
   "Right": "MM-Send \"?h\"",
   "WDL": [
-   "perform (MMM-PAT-V2.2) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\""
+   "perform (MMM-PAT-V3.0) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\""
   ]
  }
 ]

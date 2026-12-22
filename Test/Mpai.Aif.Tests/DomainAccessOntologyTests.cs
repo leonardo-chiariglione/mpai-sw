@@ -272,7 +272,7 @@ public class DomainAccessOntologyTests
             ["IntentPayload"] = new JsonObject { ["Action"] = "GoToAThing", ["Parameters"] = new JsonObject { ["to"] = to } }.ToJsonString() }) };
         var planner = new Planning(Path.Combine(Repository.Root, "Services", "ontologies", "AUTO", "V0.1", "planning"));
         var plan = planner.Plan(Goal("taxi"), facts, me!, human!);
-        Assert.Equal(["perform (MMM-PAT-V2.2) MM-Animate At \"TaxiRank-Bay1\""], plan.Lines.Select(l => l.Trim()));
+        Assert.Equal(["perform (MMM-PAT-V3.0) MM-Animate At \"TaxiRank-Bay1\""], plan.Lines.Select(l => l.Trim()));
         // where a thing is comes from the State only: a thing it does not place is not walked to
         Assert.Null(planner.Plan(Goal("coffee machine"), facts, me!, human!).Workflow);
     }

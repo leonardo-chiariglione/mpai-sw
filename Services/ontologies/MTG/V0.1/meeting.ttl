@@ -506,4 +506,4 @@ mtg:SendAMeetingNotice mtg:fails "only an Officer or the MMM Chair may create a 
 mtg:SendAMeetingNotice mtg:fails "no guest is named" .
 mtg:SendAMeetingNotice mtg:right "MM-Send \"CreateMeeting\"" .
 mtg:SendAMeetingNotice mtg:basis "The A-User calls the CreateMeeting Process of the M-Instance in the name of its H-User: the meeting is created with the time it starts and how long it lasts, the guests are invited and the notice is emailed to them in the H-User's name." .
-mtg:SendAMeetingNotice mtg:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message\" To \"CreateMeeting\"" .
+mtg:SendAMeetingNotice mtg:wdl "perform (MMM-PAT-V3.0) MM-Send Nil \"create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message\" To \"CreateMeeting\"" .

@@ -96,7 +96,7 @@
     <mmm:fails>the place is closed to the A-User</mmm:fails>
     <mmm:right>MM-Animate</mmm:right>
     <mmm:basis>The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side.</mmm:basis>
-    <mmm:wdl>perform (MMM-PAT-V2.2) MM-Animate At "?place"</mmm:wdl>
+    <mmm:wdl>perform (MMM-PAT-V3.0) MM-Animate At "?place"</mmm:wdl>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameFriction">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>

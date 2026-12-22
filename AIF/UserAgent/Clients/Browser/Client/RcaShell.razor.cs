@@ -472,6 +472,8 @@ public partial class RcaShell : ComponentBase
         // text typed first, ends the capture at once.
         devices.RegisterAcquire("OSD-BSO-V1.5", async (viaVad, wanted, abandon) =>
         {
+            // WHAT CANNOT BE GIVEN IS NOT SUBSTITUTED (UA-7): speech asked in a format this client has not got is answered with no data and the Qualifier of what it has (a WAV file); the workflow asks again naming it.
+            if (SpeechWav.Offer(wanted) is { } offer) return offer;
             // READY-MADE SPEECH, where the workflow gives its address (BasicSpeechObjectData[].DataURI): a button with its name; pressed, the speech is fetched and given.
             if (SpeechWav.Example(wanted) is { } example)
             {
@@ -502,7 +504,8 @@ public partial class RcaShell : ComponentBase
                     var packaged = SpeechPackaging.FromPcm16k(examplePcm, _sourceLanguage);
                     var named = System.Text.Json.Nodes.JsonNode.Parse(MpaiJson.ToJson(packaged))!.AsObject();
                     named["BasicSpeechObjectID"] = example.Label;
-                    return named.ToJsonString();
+                    // as asked: a WAV file where the workflow asks for one (UA-7)
+                    return SpeechWav.AsksForWav(wanted) ? SpeechWav.AsWav(named.ToJsonString()) : named.ToJsonString();
                 }
                 catch (HttpRequestException) { Instruct($"I could not fetch the example {example.Label}."); return null; }
             }

@@ -10,7 +10,7 @@ namespace Mpai.Aif.Tests;
 
 // TEACHING A-USERS, PART 2 (night request N-83, 2026-12-09; M3349 6): the A-User acts on what it was taught. The test of M3349: the H-User corrects an A-User once, the MMM is closed
 // and opened again, the same order is given and the A-User does it right - with the word rule of 2026-12-07 (AUserAgent.MeansDoorstep) switched off, and removed when this passed. The world is the apartment of
-// My MMM Life (world.json), in process, on a world state of the test's own (never the person's). Its A-User starts in the living room; the order is "go to the front door and ring the bell".
+// MMM Life (world.json), in process, on a world state of the test's own (never the person's). Its A-User starts in the living room; the order is "go to the front door and ring the bell".
 // Right: its Persona ends on the doorstep outside the front door (Apt-Hall-Doorstep) and it rings there.
 public sealed class Apartment : IAsyncDisposable
 {

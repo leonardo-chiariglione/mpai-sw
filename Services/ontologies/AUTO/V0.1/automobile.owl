@@ -396,7 +396,7 @@
     <auto:fails>the CAV cannot stop safely here</auto:fails>
     <auto:right>MM-Move "?cav"</auto:right>
     <auto:basis>The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side.</auto:basis>
-    <auto:wdl>perform (MMM-PAT-V2.2) MM-Move Nil "?cav" With "Speed=0"</auto:wdl>
+    <auto:wdl>perform (MMM-PAT-V3.0) MM-Move Nil "?cav" With "Speed=0"</auto:wdl>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#BookingARide">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -743,7 +743,7 @@
     <auto:fails>the CAV cannot stop safely here</auto:fails>
     <auto:right>Property Change "?cav"</auto:right>
     <auto:basis>The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut).</auto:basis>
-    <auto:wdl>perform (MMM-PAT-V2.2) Property Change Nil "?cav" With "OpenState=Open"</auto:wdl>
+    <auto:wdl>perform (MMM-PAT-V3.0) Property Change Nil "?cav" With "OpenState=Open"</auto:wdl>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#HailingATaxi">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>

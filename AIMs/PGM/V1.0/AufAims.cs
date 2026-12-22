@@ -36,7 +36,7 @@ public sealed class PsdAim : PgmAim
     }
 }
 
-// PGM-FRD-V1.0 - Final Response Demultiplexing. Takes apart the Final Response of Basic Knowledge: the Text (for Text-To-Speech and the Portable Avatar), the Actions of MMM-TEC V2.2 that go
+// PGM-FRD-V1.0 - Final Response Demultiplexing. Takes apart the Final Response of Basic Knowledge: the Text (for Text-To-Speech and the Portable Avatar), the Actions of MMM-TEC V3.0 that go
 // with the text (for Animation Object Generation) and the Process Actions, more remote from the text (they leave A-User Formation unchanged).
 // A Port carries one Message at a time: of the Actions the Port carries the first (in this slice Basic Knowledge gives at most one).
 public sealed class FrdAim : PgmAim
@@ -46,7 +46,7 @@ public sealed class FrdAim : PgmAim
     public FrdAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _request = In(Auc.Auf); _final = In("PGM-FRS-V1.0");
-        _text = Out("OSD-BTO-V1.5"); _functions = Out(Communicative.Header); _action = Out("MMM-ACT-V2.2"); _actions = Out("MMM-PAT-V2.2"); _response = Out(Auc.Auf);
+        _text = Out("OSD-BTO-V1.5"); _functions = Out(Communicative.Header); _action = Out("MMM-ACT-V3.0"); _actions = Out("MMM-PAT-V3.0"); _response = Out(Auc.Auf);
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -76,7 +76,7 @@ public sealed class FrdAim : PgmAim
 }
 
 // PGM-AOG-V1.0 - Animation Object Generation. Generates the animation of the Persona of the A-User from the Communicative Functions planned by Behaviour Planning (each with its Behaviour
-// and its times) and from an Action of MMM-TEC V2.2 that goes with the text (MM-Animate: the Persona moves in the M-Instance): a Face Animation Object (PAF-AMO, Port 1) with the
+// and its times) and from an Action of MMM-TEC V3.0 that goes with the text (MM-Animate: the Persona moves in the M-Instance): a Face Animation Object (PAF-AMO, Port 1) with the
 // Behaviours of the eyes and the face, and a Body Animation Object (PAF-AMO, Port 2) with those of the head, the hands and the torso. A STUB of the movement: the Animation Qualifier
 // names a symbolic format (PoseToken) and each item of the data is one timed Behaviour ("Nod Head 1.20-1.90 peak 1.45 amplitude 0.65 towards User"); the frames of the face (FACS) and
 // of the body (BAP, BVH) are for a realiser to make.
@@ -89,7 +89,7 @@ public sealed class AogAim : PgmAim
 
     public AogAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _request = In(Auc.Auf); _functions = In(Communicative.Header); _action = In("MMM-ACT-V2.2"); _planned = In("MMM-ACT-V2.2", 2);
+        _request = In(Auc.Auf); _functions = In(Communicative.Header); _action = In("MMM-ACT-V3.0"); _planned = In("MMM-ACT-V3.0", 2);
         _face = Out("PAF-AMO-V1.6", 1); _body = Out("PAF-AMO-V1.6", 2); _response = Out(Auc.Auf);
     }
 
@@ -223,9 +223,9 @@ public sealed class AufAim : PgmAim
     public AufAim(string instanceId, AimPortReader ports, PsdAim psd, FrdAim frd, BplAim bpl, AogAim aog, EfdAim efd, EbdAim ebd, ISpeechSynthesiser voice, string avatarId = "a-user-avatar") : base(instanceId, ports)
     {
         (_psd, _frd, _bpl, _aog, _efd, _ebd, _voice, _avatarId) = (psd, frd, bpl, aog, efd, ebd, voice, avatarId);
-        _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V2.2"); _actionIn3 = In("MMM-ACT-V3.0");
+        _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V3.0", 1); _actionIn3 = In("MMM-ACT-V3.0", 2);
         _nun1 = In("MMC-NUN-V2.5", 1); _nun2 = In("MMC-NUN-V2.5", 2);   // what Translation and Planning did not understand: the H-User is told its Reason in the Portable Avatar
-        _avatar = Out("PAF-PAV-V1.6"); _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V2.2");
+        _avatar = Out("PAF-PAV-V1.6"); _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V3.0");
     }
 
     private JsonObject? _lastRequest;
@@ -286,7 +286,7 @@ public sealed class AufAim : PgmAim
         });
         // 2. Final Response Demultiplexing
         var frd = await _frd.ProcessAsync(new Message { Ports = With(_frd, (_frd.InputKey(Auc.Auf), request), (_frd.InputKey("PGM-FRS-V1.0"), final)) });
-        var others = _processActionsGivenFor == finalId ? null : Take(frd, _frd, "MMM-PAT-V2.2");
+        var others = _processActionsGivenFor == finalId ? null : Take(frd, _frd, "MMM-PAT-V3.0");
         if (others is not null) _processActionsGivenFor = finalId;
         // N-56: the words of an MU-Actuate to a human (a Text Object With the Process Action, RQ8) become the Speech Object it renders: Text-To-Speech, the Speech Object's ID
         // the Nil Item of the Process Action.
@@ -318,7 +318,7 @@ public sealed class AufAim : PgmAim
         // 5. Animation Object Generation
         var aog = await _aog.ProcessAsync(new Message
         {
-            Ports = With(_aog, (_aog.InputKey(Auc.Auf), request), (_aog.InputKey("MMM-ACT-V2.2"), formActions ? Take(frd, _frd, "MMM-ACT-V2.2") : null), (_aog.InputKey("MMM-ACT-V2.2", 2), directed is not null ? _plannedActions[directed] : null), (_aog.InputKey(Communicative.Header), plan))
+            Ports = With(_aog, (_aog.InputKey(Auc.Auf), request), (_aog.InputKey("MMM-ACT-V3.0"), formActions ? Take(frd, _frd, "MMM-ACT-V3.0") : null), (_aog.InputKey("MMM-ACT-V3.0", 2), directed is not null ? _plannedActions[directed] : null), (_aog.InputKey(Communicative.Header), plan))
         });
         var faceMotion = Take(aog, _aog, "PAF-AMO-V1.6", 1); var bodyMotion = Take(aog, _aog, "PAF-AMO-V1.6", 2);
         LastFaceAnimation = faceMotion; LastBodyAnimation = bodyMotion;

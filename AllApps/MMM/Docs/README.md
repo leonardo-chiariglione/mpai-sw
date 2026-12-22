@@ -1,4 +1,4 @@
-# MPAI-MMM V2.2 - Technologies (MMM-TEC)
+# MPAI-MMM V3.0 - Technologies (MMM-TEC)
 
 The implementation of MMM-TEC V3.0 on this repository: an M-Instance, its Processes and
 Items, operated through the MMM-API. The first target is the Baseline Profile and a
@@ -59,7 +59,7 @@ Baseline-Profile-only demonstration. It is the author's stripped-down implementa
 the M-Instance (no Marketplace, no other Use Case), and the viewer draws only Locations
 and Personae.
 
-The schemas are those of `schemas/MMM4/V2.2` (`data` and `actions`) and those they refer
+The schemas are those of `schemas/MMM4/V3.0` (`data` and `actions`) and those they refer
 to; they are the published ones, from the AI tree. The API is made non-recursive when it is
 built, not in the schemas:
 

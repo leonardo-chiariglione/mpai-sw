@@ -73,7 +73,7 @@ public class PgmProcessActionsTests
             ["RightsData"] = new JsonArray(new JsonObject { ["DeonticVerb"] = "May Not", ["Level"] = "Granted", ["PAIDOrPA"] = new JsonArray(new JsonObject { ["ProcessActionID"] = "PA-Host-Play" }) })
         });
         Assert.Equal(["MM-Animate", "Property Change", "MU-Actuate"], ProcessActionKinds.Allowed(fewer));
-        Assert.Equal("MU-Actuate", ProcessActionKinds.Of(new JsonObject { ["Header"] = "MMM-3CP-V2.2" }));
+        Assert.Equal("MU-Actuate", ProcessActionKinds.Of(new JsonObject { ["Header"] = "MMM-3CP-V3.0" }));
         Assert.Equal("MM-Add", ProcessActionKinds.Of(new JsonObject { ["Header"] = "MMM-2DP-V3.0" }));
     }
 

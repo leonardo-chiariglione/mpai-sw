@@ -29,7 +29,7 @@ if (-not $NoPublish) {
     if (Get-Process dotnet -ErrorAction SilentlyContinue | Where-Object { try { $_.Modules.FileName -contains (Join-Path $worldDir 'Mpai.Mmm.Server.dll') } catch { $false } }) { Write-Host 'The MMM world is running: not rebuilt.' }
     else {
         dotnet publish (Join-Path $root 'AllApps\MMM\Server\Mpai.Mmm.Server.csproj') -c Release -o $worldDir -nologo -v q -clp:ErrorsOnly
-        if ($LASTEXITCODE -ne 0) { Write-Host 'The MMM world did not publish: My MMM Life will not start.' -ForegroundColor Yellow }
+        if ($LASTEXITCODE -ne 0) { Write-Host 'The MMM world did not publish: MMM Life will not start.' -ForegroundColor Yellow }
     }
 }
 if (-not $env:THL_MMM_MANAGER) {

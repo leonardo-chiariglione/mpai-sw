@@ -32,7 +32,7 @@
     {
       "Name": "ProcessActions",
       "Direction": "Input",
-      "DataType": "MMM-PAT-V2.2",
+      "DataType": "MMM-PAT-V3.0",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
@@ -43,7 +43,7 @@
       "Name": "ProcessActionsAsked",
       "Direction": "Input",
       "IsOptional": true,
-      "DataType": "MMM-PAT-V2.2",
+      "DataType": "MMM-PAT-V3.0",
       "PortNumber": 2,
       "Technology": "Software",
       "Protocol": "",
@@ -124,7 +124,7 @@
     {
       "Name": "Action",
       "Direction": "Output",
-      "DataType": "MMM-ACT-V2.2",
+      "DataType": "MMM-ACT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -132,10 +132,11 @@
     {
       "Name": "ProcessActionRequest",
       "Direction": "Output",
-      "DataType": "MMM-PAC-V2.2",
+      "DataType": "MMM-PAC-V3.0",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 1
     },
     {
       "Name": "AUCCXTRequest",
@@ -269,6 +270,15 @@
       "IsOptional": true
     },
     {
+      "Name": "PersonaAttitude",
+      "Direction": "Input",
+      "DataType": "OSD-OSA-V1.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
       "Name": "ExecReport",
       "Direction": "Output",
       "DataType": "MMC-EXR-V2.5",
@@ -282,7 +292,8 @@
       "DataType": "MMM-PAC-V3.0",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 2
     },
     {
       "Name": "AUCTRLRequest",

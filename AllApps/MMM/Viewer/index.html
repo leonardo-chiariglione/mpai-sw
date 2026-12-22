@@ -656,7 +656,7 @@ const client = userName ? { name: userName, human: userName + '-human', persona:
 // did or what its own client tells it - pressing Q or E to sit or stand is the User's, not MMM's. The same words
 // from the same one within 8 s are said once.
 if (client) { let said = '', at = 0; client.say = new Proxy({}, { set: (_, who, v) => { if (!v) return true; const now = Date.now(), key = who + '|' + v; if (key === said && now - at < 8000) return true; said = key; at = now; deskShows(who === 'User' ? (client.hName || client.name) : String(who), String(v)); return true; } }); }
-const inThalia = window.parent !== window;      // My MMM Life, inside Thalia
+const inThalia = window.parent !== window;      // MMM Life, inside Thalia
 if (!client && new URLSearchParams(location.search).has('world')) {      // a meeting page without a person: it says so, it does not pretend to run
   const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#101820;color:#fff;font:20px sans-serif;text-align:center;padding:24px;z-index:99';
   d.textContent = 'This address does not say who you are, so you cannot take part. Open your own personal link (the one you were sent), or on the PC that runs the meeting the address printed for it, which ends with &user=YourName.'; document.body.appendChild(d);
@@ -993,9 +993,9 @@ async function enterWithAccount() {
   let hasAUser = !!info.AUser;
   // THE MANAGER REGISTERS ITS A-USERS (any number of them: Anna, Leo, ...) in the Chair Console; the others are offered one, as before (2026-12-01)
   const manager = info.AccountLevelName === 'MMM Chair';
-  const life = new URLSearchParams(location.search).get('go') === 'life';      // My MMM Life sets its own two A-Users up (myMmmLife)
+  const life = new URLSearchParams(location.search).get('go') === 'life';      // MMM Life sets its own two A-Users up (myMmmLife)
   // THE FIRST METAVERSE APP, whichever it is (2026-12-16, the user: the registration asks for the avatar of the first A-User and for the second A-User too): a person that Thalia entered
-  // and that is not a Visitor names its two A-Users and chooses their Personae, as My MMM Life does for its own; what is put off with Later is asked again at the next entry.
+  // and that is not a Visitor names its two A-Users and chooses their Personae, as MMM Life does for its own; what is put off with Later is asked again at the next entry.
   if (!life && fromThalia && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') {
     await lifeAUsers(info);
     info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) ?? info;
@@ -1003,7 +1003,7 @@ async function enterWithAccount() {
   }
   else if (!life && !manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
   // THE A-USERS ARE IN THE WORLD, whichever App was started (2026-12-16, the user: "whatever app is started, the first time a person gets one H-User and two A-Users"): one registered
-  // but nowhere yet is seated in the studio of its human's home (My MMM Life does this itself); one already placed stays where it is.
+  // but nowhere yet is seated in the studio of its human's home (MMM Life does this itself); one already placed stays where it is.
   // The first time a person is in the world, whichever App it started (2026-12-16, the user: "when people register, from any Metaverse App, the H-User should sit at the studio desk and the
   // two A-Users sit in front"): its Persona is seated at the desk of the studio of its home, its A-Users on the two chairs in front. After that nobody is moved by an entry.
   if (!life && fromThalia && !info.Autonomous) {
@@ -1128,7 +1128,7 @@ async function deployAUser() {
   }
 }
 // COMMANDING AN A-USER (2026-11-27; 2026-12-01: one panel for each of the human's A-Users - the Manager may have several, Anna, Leo, ...): what the A-User says, and how the human
-// talks to it - in voice (Hold to speak; it answers aloud) or in text (a box; it answers in writing), as the desk of "My MMM Life" sets it ("I talk to Leo in text"); both, by default.
+// talks to it - in voice (Hold to speak; it answers aloud) or in text (a box; it answers in writing), as the desk of "MMM Life" sets it ("I talk to Leo in text"); both, by default.
 // The words are recognised by the M-Instance's server; the A-User's agent runs its A-User Module (PGM-AUA) and acts in the world.
 const aUserPanels = {};
 function aUserPanelsColumn() {
@@ -1201,7 +1201,7 @@ function aUserPanel(a = null) {
 }
 
 // REGISTERING AN A-USER (2026-12-01): a Register of the human, as for its first A-User, with a name of its own - Anna, Leo - and one of the A-Users' Personae. The Manager may
-// register as many as it wants; it is not placed: the Manager puts it in a room of its apartment from the desk of "My MMM Life".
+// register as many as it wants; it is not placed: the Manager puts it in a room of its apartment from the desk of "MMM Life".
 async function registerAUser(name, choice) {
   const id = `${name}-${client.name}`, pid = id + '-Persona';
   const reg = await act('identity/register', client.human, { With: [{ Header: 'MMM-PPR-V3.0', MInstanceID: 'MI1', humanID: client.human, PersonalProfileID: 'Profile-' + client.human,
@@ -1229,7 +1229,7 @@ async function aUsersConsole(el, redraw) {
     const choice = await choosePersona('A');
     if (!choice || choice === '!never') { redraw('No A-User registered.'); return; }
     const problem = await registerAUser(name, choice);
-    redraw(problem ? `${name} was not registered: ${problem}` : `${name} is registered. Put ${name} in a room from your desk (My MMM Life).`);
+    redraw(problem ? `${name} was not registered: ${problem}` : `${name} is registered. Put ${name} in a room from your desk (MMM Life).`);
   };
 }
 
@@ -1345,8 +1345,8 @@ async function sitAtMyChair(desk) {
   else client.say['MMM'] = `You could not sit: ${mv.body?.paStatus?.detail ?? mv.http}`;
 }
 async function myMmmLife(info) {
-  if (info?.AccountLevel === 'Visitor') { client.say['My MMM Life'] = 'My MMM Life needs an Account that may have A-Users: a Visitor has none.'; return; }
-  if (!lifeSeat(LIFE.desk)) { client.say['My MMM Life'] = 'My MMM Life: there is no apartment in this world.'; return; }
+  if (info?.AccountLevel === 'Visitor') { client.say['MMM Life'] = 'MMM Life needs an Account that may have A-Users: a Visitor has none.'; return; }
+  if (!lifeSeat(LIFE.desk)) { client.say['MMM Life'] = 'MMM Life: there is no apartment in this world.'; return; }
   await lifeAUsers(info);
   // THE WORLD COMES BACK AS IT WAS CLOSED (2026-12-07: "MMM is an intermittently persistent world"): nobody is moved by an entry. Only a Persona that is nowhere yet - the first
   // time - is given its seat at the desk.
@@ -1357,7 +1357,7 @@ async function myMmmLife(info) {
     else client.say['MMM'] = `You could not be seated at your desk: ${mv.body?.paStatus?.detail ?? mv.http}`;
   }
   const problems = await seatAUsersAtDesk();                    // only the A-Users that are nowhere yet
-  if (problems.length) client.say['My MMM Life'] = problems.join(' ');
+  if (problems.length) client.say['MMM Life'] = problems.join(' ');
   client.oneWindow = true;
   aUserPanelsColumn().style.display = 'none';              // also those made at the entry
   deskPanel();
@@ -1775,7 +1775,7 @@ async function deskUnderstand(said) {
   const low = t.toLowerCase();
   // A WORLD THAT DOES NOT ANSWER IS SAID TO BE SO (2026-12-08: with the world stopped, the page said that no A-User was registered).
   const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  if (!me) return { ok: false, text: 'The MMM world is not running, or no longer knows you: your command was not given. Press Stop and open My MMM Life again.' };
+  if (!me) return { ok: false, text: 'The MMM world is not running, or no longer knows you: your command was not given. Press Stop and open MMM Life again.' };
   const aUsers = me.AUsers ?? [];
   const plain =n => n.toLowerCase().replace(/(.)\1+/g, '$1');            // speech recognition writes Ana for Anna
   // A NAME HEARD NEARLY RIGHT IS THAT NAME (2026-12-07: "Leo" came as "lear"): the same first letter and at most two letters wrong, and only one A-User so near.
@@ -1789,7 +1789,7 @@ async function deskUnderstand(said) {
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m) return { ok: false, text: heard };
   if (/^(taxi|taxy|cab|cav)$/i.test(m[1])) return toTaxiCav(m[2]);             // the CAV is addressed by itself, as an A-User is
-  // THE SECRETARY IS ADDRESSED BY HER NAME (2026-12-17, the user: the same interaction as My MMM Life, the first word and a comma is who it is for): in a meeting room, "Secretary, raise my hand"; her answer comes in The Response
+  // THE SECRETARY IS ADDRESSED BY HER NAME (2026-12-17, the user: the same interaction as MMM Life, the first word and a comma is who it is for): in a meeting room, "Secretary, raise my hand"; her answer comes in The Response
   if (/^secretar(y|ie|io|ia)$/i.test(m[1])) return toSecretary(m[2]);
   const talk = m[2].toLowerCase().match(/^(?:talk|speak|answer|write|chat)(?: to me)? (?:in|by|with) (text|writing|voice|speech)$/);
   if (/^((th?|d)a+h?l+[iy]+a+h?|italia)$/i.test(m[1])) {
@@ -2051,7 +2051,7 @@ async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from wh
 // THE WORLD, THE CLIENT'S PART. The User asks MPAI for its seat: invited, it is given the right to the seat and to the doors of the Town
 // Hall (MPAI's Rights Change); not invited, it waits, and the doors stay shut to it (403). Walking to a door asks the M-Instance to move the Persona through it (MM-Move);
 // in the meeting room the Persona takes its seat. Q stands up, E sits again.
-// In My MMM Life nobody has come for a meeting (2026-12-07): the seat is asked only when wanted (the MPAI doors, "take me to the meeting") or when already in the meeting room.
+// In MMM Life nobody has come for a meeting (2026-12-07): the seat is asked only when wanted (the MPAI doors, "take me to the meeting") or when already in the meeting room.
 // A meeting link, opened by itself, asks at once as before.
 let asking = false;
 function prepareSeat(wanted) {
@@ -3342,7 +3342,7 @@ const marker = new THREE.Mesh(new THREE.RingGeometry(0.25, 0.4, 24), new THREE.M
 marker.rotation.x = -Math.PI / 2; marker.position.y = 0.06; marker.visible = false; scene.add(marker);
 async function goTo(x, y) {
   if (!client || !W) return;
-  // A CLICK WHILE SEATED stands the Persona up first, then it walks there (2026-12-01: at the desk of "My MMM Life" a click on the door did nothing, silently)
+  // A CLICK WHILE SEATED stands the Persona up first, then it walks there (2026-12-01: at the desk of "MMM Life" a click on the door did nothing, silently)
   if (client.seated) { await standUp(); if (client.seated) return; }
   const path = planPath(client.x, client.y, x, y);
   if (!path) { client.say['User'] = 'There is no way there.'; return; }

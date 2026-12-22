@@ -597,8 +597,8 @@ const FUNCTIONS = [
     [['Apps', () => goView('apps')], ['Running', () => goView('running')], ['Devices', () => goView('devices')]]],
   ['Register an AIM', 'Become an Implementer in the MPAI Store, then offer your AIM (its L3) there, signed with your key, so that Modules and Apps can use it.', 'available',
     [['Open the Store registration page', () => openRegistration()]]],
-  ['My MMM Life', 'Enter the MMM, where you were last. From there, by command: Thalia, take me to my studio - to the taxi rank (press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where to go) - to the meeting.', 'available',
-    [['My MMM Life', () => toLife()]]],
+  ['MMM Life', 'Enter the MMM, where you were last. From there, by command: Thalia, take me to my studio - to the taxi rank (press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where to go) - to the meeting.', 'available',
+    [['MMM Life', () => toLife()]]],
   ['Make your own Module', 'Combine Basic and Composite AIMs into a Composite AIM that does not exist yet, and submit it.', 'coming']
 ];
 function goFind(place) { scope = place; view = 'apps'; storeDrawn = false; devicesDrawn = false; settingsDrawn = false; aboutDrawn = false; save(); $('#q').focus(); }
@@ -611,8 +611,8 @@ async function openRegistration() {          // the Store starts when it is firs
 const REMOTE_FUNCTIONS = [
   ['Use the Apps of MPAI as a Service', 'The Apps run on the machine of MPAI; the microphone, the camera and the screen they use are yours, the ones chosen in Devices. Run an App, stop it when you have finished.', 'available',
     [['Apps', () => goView('apps')], ['Running', () => goView('running')], ['Devices', () => goView('devices')]]],
-  ['My MMM Life', 'Enter the MMM, where you were last. From there, by command: Thalia, take me to my studio - to the taxi rank (press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where to go) - to the meeting.', 'available',
-    [['My MMM Life', () => toLife()]]],
+  ['MMM Life', 'Enter the MMM, where you were last. From there, by command: Thalia, take me to my studio - to the taxi rank (press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where to go) - to the meeting.', 'available',
+    [['MMM Life', () => toLife()]]],
   ['Join the conference', 'Take part in the Avatar-Based Videoconference the organiser has opened: you sit at a round table as an avatar, with the name you registered with Thalia, and see the minutes. At the end you can download them.', 'available',
     [['Join the conference', () => joinConference()]]]
 ];
@@ -1397,8 +1397,8 @@ function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: th
 // ON THL WEB the world opens in a window of the person's browser: opened by the click itself (a window opened later is blocked as a pop-up) and closed again if the MMM does not let in.
 async function enterWeb(go) {
   const w = window.open('about:blank', '_blank');
-  // the world of My MMM Life is started by this press when it is not up: it takes a while, and the window says so
-  if (w) { w.document.title = go === 'life' ? 'My MMM Life' : go === 'taxi' ? 'CAV - take a taxi' : 'MMM'; w.document.body.style.cssText = 'background:#14181d;color:#e8e8e8;font:18px system-ui,Arial;text-align:center;padding-top:30vh'; w.document.body.textContent = 'Starting the MMM... (up to a minute)'; }
+  // the world of MMM Life is started by this press when it is not up: it takes a while, and the window says so
+  if (w) { w.document.title = go === 'life' ? 'MMM Life' : go === 'taxi' ? 'CAV - take a taxi' : 'MMM'; w.document.body.style.cssText = 'background:#14181d;color:#e8e8e8;font:18px system-ui,Arial;text-align:center;padding-top:30vh'; w.document.body.textContent = 'Starting the MMM... (up to a minute)'; }
   const r = await (await fetch('/api/mmm/enter' + (go ? '?go=' + go : ''), { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (r.ok && r.url) { if (w) { w.opener = null; w.location = r.url; } else location.href = r.url; return; }
   try { w?.close(); } catch { }

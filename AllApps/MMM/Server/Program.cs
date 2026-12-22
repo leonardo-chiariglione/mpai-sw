@@ -173,7 +173,7 @@ if (serviceKey is not null)
         File.WriteAllText(Path.Combine(linkFolder, "service-link.json"), new System.Text.Json.Nodes.JsonObject { ["Url"] = url.TrimEnd('/') + "/", ["Key"] = serviceKey }.ToJsonString());
     }
     catch (Exception e) { Console.WriteLine($"service-link.json not written ({e.Message}): MPAI as a Service cannot enter people into this world"); }
-// --register-only <file> (2026-12-05, "My MMM Life" from Thalia-web): a world that stays up behind a public address opens a new Account, for a request that comes from outside this
+// --register-only <file> (2026-12-05, "MMM Life" from Thalia-web): a world that stays up behind a public address opens a new Account, for a request that comes from outside this
 // machine, only to the emails of the file (one per line). Entering an Account that is there is unchanged.
 if (Arg("--register-only") is { Length: > 0 } onlyFile)
     MmmServer.MayRegisterFromOutside = email => File.Exists(onlyFile) && email is { Length: > 0 }
@@ -193,7 +193,7 @@ AUserAgent? AUserOfCaller(HttpContext ctx)
     var aUser = wanted.Length > 0 ? (m.AUsersOf(human).Contains(wanted) ? wanted : null) : m.AUserOf(human);
     return aUser is null ? null : aUsers?.Of(aUser);
 }
-// THE TOKEN OF ONE OF THE CALLER'S OWN A-USERS (2026-12-01, "My MMM Life"): the desk of the human's H-User page puts the A-User's Persona in a room or a seat - an MM-Add or an
+// THE TOKEN OF ONE OF THE CALLER'S OWN A-USERS (2026-12-01, "MMM Life"): the desk of the human's H-User page puts the A-User's Persona in a room or a seat - an MM-Add or an
 // MM-Move of the A-User, done with its own token, as at its registration. Only to the H-User of the same human.
 app.MapGet("/viewer/auser/token", (HttpContext ctx, string a) =>
 {
@@ -201,7 +201,7 @@ app.MapGet("/viewer/auser/token", (HttpContext ctx, string a) =>
           && !m.IsAUser(caller) && m.HumanOf(caller) is { } human && m.AUsersOf(human).Contains(a) && m.TokenOf(a) is { } token)) return Results.NotFound();
     return Results.Json(new { user = a, token });
 });
-// A SEAT OF THE APARTMENT FOR THE MANAGER'S PERSONA OR ONE OF ITS A-USERS' (2026-12-01, "My MMM Life"): MPAI grants the Right to sit there, as it grants a seat of
+// A SEAT OF THE APARTMENT FOR THE MANAGER'S PERSONA OR ONE OF ITS A-USERS' (2026-12-01, "MMM Life"): MPAI grants the Right to sit there, as it grants a seat of
 // the meeting room; the page then moves the Persona there. Only the Manager's H-User asks; only for the seats of the apartment.
 MeetingServices? seatsGiver = null;      // the meeting services, made below: their MPAI grants the seats
 Mpai.Mmm.Client.TheatreShow? theatreShow = null;      // the scripted show of the Theatre (MMM show), made below
@@ -226,7 +226,7 @@ app.MapPost("/viewer/life/seat", async (HttpContext ctx, string persona, string 
     if (holder is null || !(holder == caller || m.AUsersOf(human).Contains(holder))) return Results.StatusCode(403);
     return seatsGiver is not null && await seatsGiver.GrantSeatAsync(holder, persona, seat) ? Results.Ok() : Results.StatusCode(409);
 });
-// THE DESK HEARS (2026-12-01, "My MMM Life"): what the human says at the desk, recognised and given back as text; the page's desk understands it (where the A-Users go, how they are talked to).
+// THE DESK HEARS (2026-12-01, "MMM Life"): what the human says at the desk, recognised and given back as text; the page's desk understands it (where the A-Users go, how they are talked to).
 app.MapPost("/viewer/desk/hear", async (HttpContext ctx) =>
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null)) return Results.Unauthorized();

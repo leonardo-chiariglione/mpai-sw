@@ -46,7 +46,7 @@
     {
       "Name": "Actions",
       "Direction": "Output",
-      "DataType": "MMM-ACT-V2.2",
+      "DataType": "MMM-ACT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -54,7 +54,7 @@
     {
       "Name": "ProcessActions",
       "Direction": "Output",
-      "DataType": "MMM-PAT-V2.2",
+      "DataType": "MMM-PAT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false

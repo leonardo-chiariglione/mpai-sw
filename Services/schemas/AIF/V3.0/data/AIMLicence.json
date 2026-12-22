@@ -74,7 +74,7 @@
       "Included":         { "type": "boolean" },
       "Until":            { "type": "string", "format": "date-time", "description": "Omitted: for as long as the Term lasts." } } },
 
-    "Payment":            { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/ServicePricingModel.json",
+    "Payment":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json",
                             "description": "The price and the payment, as an MPAI-MMM Service Pricing Model (MMM-SPM): in an offer, the pricing model(s) offered (SPMStatus Model: ModelType and what it requires - OneTime, Subscription, PayPerUse, ...); in an issued AIM Licence, the one chosen and the proof of payment (SPMStatus Final, with Chosen and Settlement, whose Transaction is the proof that the AIM was acquired). Omitted for an AIM that costs nothing. It is not a payment mechanism." },
 
     "Obligations":        { "type": "object", "additionalProperties": false,

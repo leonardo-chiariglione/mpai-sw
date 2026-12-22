@@ -106,11 +106,11 @@ public class PgmSliceTests
         await rig.RunAsync();
         AssertAllValid(rig);
         Assert.Equal("rejected", (string?)rig.At("PGM-HCM-V1.0").Single()["ExecutionResult"]);
-        Assert.Empty(rig.At("MMM-PAC-V2.2"));
+        Assert.Empty(rig.At("MMM-PAC-V3.0"));
         Assert.Empty(rig.At("OSD-BSO-V1.5"));
     }
 
-    private static JsonObject Action(string keyword) => new() { ["Header"] = "MMM-ACT-V2.2", ["Action"] = keyword };
+    private static JsonObject Action(string keyword) => new() { ["Header"] = "MMM-ACT-V3.0", ["Action"] = keyword };
 
     // Final Response Demultiplexing takes the Final Response apart: the Text, the Action that goes with it and the Process Actions, which it gives on unchanged.
     [Fact]
@@ -124,20 +124,20 @@ public class PgmSliceTests
             ["Actions"] = new JsonArray(Action("MM-Animate")),
             ["ProcessActions"] = new JsonObject
             {
-                ["Header"] = "MMM-PAT-V2.2",
+                ["Header"] = "MMM-PAT-V3.0",
                 ["ProcessActions"] = new JsonObject
                 {
                     ["MM-Move"] = new JsonObject
                     {
-                        ["Header"] = "MMM-2MP-V2.2", ["Time"] = PgmAim.Time(),
+                        ["Header"] = "MMM-2MP-V3.0", ["Time"] = PgmAim.Time(),
                         ["MMMovePARQ"] = new JsonObject { ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = "doors" } }
                     }
                 }
             }
         };
         var result = await frd.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [frd.InputKey("PGM-FRS-V1.0")] = final.ToJsonString() } });
-        Assert.Equal("MM-Animate", (string?)JsonNode.Parse(result.Ports[frd.OutputKey("MMM-ACT-V2.2")])!["Action"]);
-        Assert.Equal(["MM-Move"], JsonNode.Parse(result.Ports[frd.OutputKey("MMM-PAT-V2.2")])!["ProcessActions"]!.AsObject().Select(kv => kv.Key).ToArray());
+        Assert.Equal("MM-Animate", (string?)JsonNode.Parse(result.Ports[frd.OutputKey("MMM-ACT-V3.0")])!["Action"]);
+        Assert.Equal(["MM-Move"], JsonNode.Parse(result.Ports[frd.OutputKey("MMM-PAT-V3.0")])!["ProcessActions"]!.AsObject().Select(kv => kv.Key).ToArray());
         Assert.True(result.Ports.ContainsKey(frd.OutputKey("OSD-BTO-V1.5")));
         foreach (var (key, json) in result.Ports) Assert.Equal("valid", PgmRig.Check(JsonNode.Parse(json)!));
     }
@@ -148,11 +148,11 @@ public class PgmSliceTests
     public async Task AnimationObjectGenerationAnimatesFromTheAction()
     {
         var aog = (AogAim)Make("1PGM-AOG-V1.0-I01");
-        var animated = await aog.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [aog.InputKey("MMM-ACT-V2.2")] = Action("MM-Animate").ToJsonString() } });
+        var animated = await aog.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [aog.InputKey("MMM-ACT-V3.0")] = Action("MM-Animate").ToJsonString() } });
         Assert.False(animated.Ports.ContainsKey(aog.OutputKey("PAF-AMO-V1.6", 1)));
         Assert.True(animated.Ports.ContainsKey(aog.OutputKey("PAF-AMO-V1.6", 2)));
         foreach (var (key, json) in animated.Ports) Assert.Equal("valid", PgmRig.Check(JsonNode.Parse(json)!));
-        var other = await aog.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [aog.InputKey("MMM-ACT-V2.2")] = Action("MM-Send").ToJsonString() } });
+        var other = await aog.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [aog.InputKey("MMM-ACT-V3.0")] = Action("MM-Send").ToJsonString() } });
         Assert.False(other.Ports.ContainsKey(aog.OutputKey("PAF-AMO-V1.6", 1)));
         Assert.False(other.Ports.ContainsKey(aog.OutputKey("PAF-AMO-V1.6", 2)));
     }
@@ -179,7 +179,8 @@ public class PgmSliceTests
                 said = rig.Latest.TryGetValue("PGM-FRS-V1.0", out var frs) ? $" | said \"{PgmAim.TextOf(JsonNode.Parse(frs)?["Text"] as JsonObject)}\" | actions {string.Join(",", (JsonNode.Parse(frs)?["ProcessActions"]?["ProcessActions"] as JsonObject)?.Select(k => k.Key) ?? [])}" : "";
                 var bad = rig.Seen.Where(s => s.Verdict != "valid").Select(s => s.Verdict).Distinct().ToList();
                 var accepted = rig.At("PGM-HCM-V1.0").Any(x => (string?)x["ExecutionResult"] == "accepted");
-                var acted = rig.At("MMM-ACT-V2.2").Any(x => (string?)x["Action"] == "Property Change");
+                // MMM-TEC V3.0: Property Change is a Process Action; it leaves the Module as a Process Action Request (MMM-PAC-V3.0) whose DescrMetadata names it
+                var acted = rig.At("MMM-PAC-V3.0").Any(x => (string?)x["DescrMetadata"] == "Property Change");
                 verdict = bad.Count > 0 ? "NOT VALID: " + string.Join("; ", bad) : !accepted ? "not accepted" : !acted ? "no Property Change" : "ok";
             }
             catch (Exception e) { verdict = "EXCEPTION: " + e.Message; }

@@ -159,7 +159,7 @@ public class UdaAimTests
 
     // ---- Read-back & Acceptance
 
-    private static JsonObject Workflow() => new() { ["Header"] = "MMC-WKF-V2.5", ["WorkflowID"] = "w1", ["WDL"] = "perform (MMM-PAT-V2.2) MM-Animate At \"x\"", ["DescrMetadata"] = "walk to the door\nopen it" };
+    private static JsonObject Workflow() => new() { ["Header"] = "MMC-WKF-V2.5", ["WorkflowID"] = "w1", ["WDL"] = "perform (MMM-PAT-V3.0) MM-Animate At \"x\"", ["DescrMetadata"] = "walk to the door\nopen it" };
 
     [Fact]
     public async Task ReadbackSaysTheWorkflowAndAYesAcceptsIt()
@@ -196,7 +196,7 @@ public class UdaAimTests
     {
         var aim = Execution();
         var workflow = new JsonObject { ["Header"] = "MMC-WKF-V2.5", ["WorkflowID"] = "w1", ["WDL"] = string.Join('\n',
-            $"perform (MMM-PAT-V2.2) MM-Animate At \"{Step}\"", $"perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\" At \"{Hall}\"", "offer Opened (MMM-EVT-V3.0) from device \"DoorOpened\"", "perform (MMM-PAT-V2.2) MM-Send Nil \"Hello.\" To \"Pete\"") };
+            $"perform (MMM-PAT-V3.0) MM-Animate At \"{Step}\"", $"perform (MMM-PAT-V3.0) MM-Add Nil \"Bell\" At \"{Hall}\"", "offer Opened (MMM-EVT-V3.0) from device \"DoorOpened\"", "perform (MMM-PAT-V3.0) MM-Send Nil \"Hello.\" To \"Pete\"") };
         var one = await Run(aim, (aim.InputKey("MMC-WKF-V2.5"), workflow));
         var first = Out(aim, one, "MMM-PAC-V3.0")!;
         Assert.Equal("MM-Animate", (string?)Out(aim, one, "MMM-ACT-V3.0")!["Action"]);
@@ -221,7 +221,7 @@ public class UdaAimTests
     public async Task APrcessActionThatIsNotAcknowledgedEndsTheRunAsFailed()
     {
         var aim = Execution();
-        var workflow = new JsonObject { ["Header"] = "MMC-WKF-V2.5", ["WDL"] = $"perform (MMM-PAT-V2.2) MM-Animate At \"{Step}\"\nperform (MMM-PAT-V2.2) MM-Animate At \"{Hall}\"" };
+        var workflow = new JsonObject { ["Header"] = "MMC-WKF-V2.5", ["WDL"] = $"perform (MMM-PAT-V3.0) MM-Animate At \"{Step}\"\nperform (MMM-PAT-V3.0) MM-Animate At \"{Hall}\"" };
         var one = await Run(aim, (aim.InputKey("MMC-WKF-V2.5"), workflow));
         var refused = (JsonObject)Out(aim, one, "MMM-PAC-V3.0")!.DeepClone(); refused["PAStatus"] = new JsonArray(new JsonObject { ["Error"] = "InsRights" });
         Assert.Empty(await Run(aim, (aim.InputKey("MMM-PAC-V3.0"), refused)));
@@ -232,7 +232,7 @@ public class UdaAimTests
     public void AWorkflowIsRunOnlyUpToALoopOrABranch()
     {
         var truncated = false;
-        var steps = ExeAim.Steps("perform (MMM-PAT-V2.2) MM-Animate At \"x\"\nloop until Stop:\n  perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\"", () => truncated = true).ToList();
+        var steps = ExeAim.Steps("perform (MMM-PAT-V3.0) MM-Animate At \"x\"\nloop until Stop:\n  perform (MMM-PAT-V3.0) MM-Add Nil \"Bell\"", () => truncated = true).ToList();
         Assert.Single(steps);
         Assert.True(truncated);
     }
@@ -241,7 +241,7 @@ public class UdaAimTests
     public async Task ADirectiveToStopClearsTheSteps()
     {
         var aim = Execution();
-        var workflow = new JsonObject { ["Header"] = "MMC-WKF-V2.5", ["WDL"] = $"perform (MMM-PAT-V2.2) MM-Animate At \"{Step}\"\nperform (MMM-PAT-V2.2) MM-Animate At \"{Hall}\"" };
+        var workflow = new JsonObject { ["Header"] = "MMC-WKF-V2.5", ["WDL"] = $"perform (MMM-PAT-V3.0) MM-Animate At \"{Step}\"\nperform (MMM-PAT-V3.0) MM-Animate At \"{Hall}\"" };
         await Run(aim, (aim.InputKey("MMC-WKF-V2.5"), workflow));
         var stopped = await Run(aim, (aim.InputKey(Auc.Exe), Directive(Auc.Exe, "EXE", "STP")));
         Assert.Equal("achieved", (string?)Out(aim, stopped, Auc.Exe)!["Outcome"]);

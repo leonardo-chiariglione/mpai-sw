@@ -36,7 +36,7 @@ public class HarmoniserTests
         var aim = Make();
         var (act, _, report) = await Run(aim, new()
         {
-            [aim.InputKey("MMC-WKF-V2.5")] = Workflow("perform (MMM-PAT-V2.2) MM-Move Nil \"x\""),
+            [aim.InputKey("MMC-WKF-V2.5")] = Workflow("perform (MMM-PAT-V3.0) MM-Move Nil \"x\""),
             [aim.InputKey("MMM-ACT-V3.0", 1)] = Action("MM-Move"), [aim.InputKey("MMM-ACT-V3.0", 2)] = Action("MM-Animate")
         });
         Assert.Equal("MM-Move", (string?)act!["Action"]);

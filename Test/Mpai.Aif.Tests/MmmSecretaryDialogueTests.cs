@@ -55,7 +55,7 @@ public class MmmSecretaryDialogueTests
         return pcm;
     }
 
-    private static JsonObject Command(JsonObject rq) => new() { ["Header"] = "MMM-UCM-V2.2", ["UserCommandID"] = Guid.NewGuid().ToString(), ["UserCommandRQ"] = rq };
+    private static JsonObject Command(JsonObject rq) => new() { ["Header"] = "MMM-UCM-V3.0", ["UserCommandID"] = Guid.NewGuid().ToString(), ["UserCommandRQ"] = rq };
 
     [Fact]
     public async Task AParticipantSpeaksToTheSecretaryAndNobodyElseHearsIt()

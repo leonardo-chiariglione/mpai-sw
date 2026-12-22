@@ -351,7 +351,7 @@ public sealed class WorkflowReader
             // A PROCESS ACTION IS ASKED OF THE MODULE (PGM-AUA 4.4): the datum is the Process Action of MPAI-MMM, offered at the Input Port of that Data Type; the step ends with the
             // Response of the M-Instance, which the Module has also received. The step does not act on the M-Instance by itself.
             //
-            //     perform (MMM-PAT-V2.2) Property Change Nil "Apt-FrontDoor" With "OpenState=Open"
+            //     perform (MMM-PAT-V3.0) Property Change Nil "Apt-FrontDoor" With "OpenState=Open"
             case "perform":
             {
                 var m = PerformLine.Match(rest.Trim());

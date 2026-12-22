@@ -24,5 +24,5 @@ ACTIONS = [{
     'Fails': ['the State does not say where the thing is', 'the place is closed to the A-User'],
     'Basis': 'The A-User walks to the place where the thing is, as the State says; at a seat it sits, at a door it stands by it on its own side.',
     'Right': 'MM-Animate',
-    'WDL': ['perform (MMM-PAT-V2.2) MM-Animate At "?place"'],
+    'WDL': ['perform (MMM-PAT-V3.0) MM-Animate At "?place"'],
 }]

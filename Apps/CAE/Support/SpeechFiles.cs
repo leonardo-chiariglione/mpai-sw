@@ -14,7 +14,8 @@ public sealed class SpeechFiles(params string[] speechObjects)
 
     public async Task<string?> AcquireAsync(bool viaVad, string? wanted, CancellationToken abandon)
     {
-        if (wanted?.Contains("\"RawData\"", StringComparison.Ordinal) == true)
+        // a WAV file (what AES.orch and SME.orch ask) or raw PCM: the Object made of the file states both (N-99, 2026-12-22: since 2026-12-20 only "RawData" was answered, and the AES and SME Apps waited for ever)
+        if (wanted?.Contains("\"WAV\"", StringComparison.Ordinal) == true || wanted?.Contains("\"RawData\"", StringComparison.Ordinal) == true)
             lock (left) return left.Count > 0 ? left.Dequeue() : null;
         try { await Task.Delay(Timeout.Infinite, abandon); } catch (OperationCanceledException) { }
         return null;

@@ -253,7 +253,7 @@ public sealed class BknAim : PgmAim
             // ...as a Message too (MM-Send to the human, when the Rights allow it), besides the words rendered to the human
             var told = new JsonObject { ["MU-Actuate"] = Tell("pa1", humans[0], report) };
             if (allowed.Contains("MM-Send")) told["MM-Send"] = Send("pa2", humans[0], report);
-            fr["ProcessActions"] = new JsonObject { ["Header"] = "MMM-PAT-V2.2", ["MEnvironmentTime"] = Time(), ["ProcessActions"] = told };
+            fr["ProcessActions"] = new JsonObject { ["Header"] = "MMM-PAT-V3.0", ["MEnvironmentTime"] = Time(), ["ProcessActions"] = told };
             response["ActionsOutcome"] = new JsonObject { ["Outcome"] = "produced", ["StepCount"] = told.Count };
             if (reply.Length > 0) _wordsToCome = new JsonObject { ["Text"] = Text(reply) };
             else fr["Text"] = Text("");
@@ -271,7 +271,7 @@ public sealed class BknAim : PgmAim
     // MM-Send of a Message to the human (MMM-TEC): RQ1 Nil the Message, RQ2 To the human (its U-Location names it; the User Agent finds the human's Process).
     private static JsonObject Send(string id, string to, string words) => new()
     {
-        ["Header"] = "MMM-2SP-V2.2", ["MMSendPAID"] = NewId(id), ["Time"] = Time(),
+        ["Header"] = "MMM-2SP-V3.0", ["MMSendPAID"] = NewId(id), ["Time"] = Time(),
         ["MMSendPARQ"] = new JsonObject
         {
             ["RQ1"] = new JsonObject
@@ -285,7 +285,7 @@ public sealed class BknAim : PgmAim
 
     private static JsonObject Tell(string id, string to, string words) => new()
     {
-        ["Header"] = "MMM-3CP-V2.2", ["MUActuatePAID"] = NewId(id), ["Time"] = Time(),
+        ["Header"] = "MMM-3CP-V3.0", ["MUActuatePAID"] = NewId(id), ["Time"] = Time(),
         ["MUActuatePARQ"] = new JsonObject
         {
             ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = NewId("spk") },
@@ -573,13 +573,13 @@ public sealed class BknAim : PgmAim
 
         var pas = new JsonObject();
         var n = 0;
-        // Going to a place: the Persona walks there, animated by a Stream - MM-Animate (MMM-TEC V2.2), RQ1 the Persona, RQ3 At the M-Location it goes to, RQ4 With the
+        // Going to a place: the Persona walks there, animated by a Stream - MM-Animate (MMM-TEC V3.0), RQ1 the Persona, RQ3 At the M-Location it goes to, RQ4 With the
         // Stream, which is the Portable Avatar that A-User Formation forms (A-User Control names it). A Persona is not moved with MM-Move: a walk would be a very long list of
         // MM-Moves. It comes before the change of an Item, which A-User Control sends when the Persona has reached the place.
         foreach (var place in moves.Where(places.Contains).Take(1))
             pas["MM-Animate"] = new JsonObject
             {
-                ["Header"] = "MMM-2AP-V2.2", ["MMAnimatePAID"] = NewId("pa" + ++n), ["Time"] = Time(),
+                ["Header"] = "MMM-2AP-V3.0", ["MMAnimatePAID"] = NewId("pa" + ++n), ["Time"] = Time(),
                 ["MMAnimatePARQ"] = new JsonObject
                 {
                     ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = _persona },
@@ -587,8 +587,8 @@ public sealed class BknAim : PgmAim
                     ["RQ4"] = new JsonObject { ["Complement"] = "With", ["Stream"] = "" }
                 }
             };
-        // A change of an Item of the M-Instance is an MM action: Property Change (MMM-TEC V2.2), RQ1 the Item. RQ12, the Properties (Item Property, MMM-IPR), is in
-        // MMM-TEC V3.0 (draft); PGM-AUA V1.0 still refers to MMM-TEC V2.2, whose schema of the Process Action does not forbid it.
+        // A change of an Item of the M-Instance is an MM action: Property Change (MMM-TEC V3.0), RQ1 the Item. RQ12, the Properties (Item Property, MMM-IPR), is in
+        // MMM-TEC V3.0 (draft); PGM-AUA V1.0 still refers to MMM-TEC V3.0, whose schema of the Process Action does not forbid it.
         // One Property Change for the first Item changed, with every Property the model changes on it (the last value of a Property given twice).
         var changes = worldActions.Where(w => w.Verb == "Property Change").ToList();
         if (changes.Count > 0)
@@ -598,7 +598,7 @@ public sealed class BknAim : PgmAim
                                                   .Select(g => (JsonNode)new JsonObject { ["Name"] = g.Key, ["Value"] = g.Last().Value }).ToArray());
             pas["Property Change"] = new JsonObject
             {
-                ["Header"] = "MMM-PCP-V2.2", ["PropertyChangePAID"] = NewId("pa" + ++n), ["Time"] = Time(),
+                ["Header"] = "MMM-PCP-V3.0", ["PropertyChangePAID"] = NewId("pa" + ++n), ["Time"] = Time(),
                 ["PropertyChangePARQ"] = new JsonObject
                 {
                     ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = target },
@@ -606,7 +606,7 @@ public sealed class BknAim : PgmAim
                 }
             };
         }
-        // N-56: MM-Add of an Audio Object of the domain At an M-Location (MMM-TEC V2.2, RQ1 Nil the Item, RQ2 At the M-Location); the Audio Object itself is the User's, which its
+        // N-56: MM-Add of an Audio Object of the domain At an M-Location (MMM-TEC V3.0, RQ1 Nil the Item, RQ2 At the M-Location); the Audio Object itself is the User's, which its
         // User Agent gives with the Request. MU-Actuate of the A-User's words to a human (RQ1 Nil the Speech Object, RQ3 At the U-Location): the words go With the Process Action
         // as a Text Object (RQ8, beyond the schema's RQ1-RQ7, which has no Complement for the Item rendered), and A-User Formation turns them into the Speech Object.
         // One of each kind (the Process Actions of a Final Response are keyed by their kind): the first the model gave.
@@ -614,7 +614,7 @@ public sealed class BknAim : PgmAim
             pas[verb] = verb == "MM-Add"
                 ? new JsonObject
                 {
-                    ["Header"] = "MMM-2DP-V2.2", ["MMAddPAID"] = NewId("pa" + ++n), ["Time"] = Time(),
+                    ["Header"] = "MMM-2DP-V3.0", ["MMAddPAID"] = NewId("pa" + ++n), ["Time"] = Time(),
                     ["MMAddPARQ"] = new JsonObject
                     {
                         ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["Item"] = what },
@@ -623,7 +623,7 @@ public sealed class BknAim : PgmAim
                 }
                 : new JsonObject
                 {
-                    ["Header"] = "MMM-3CP-V2.2", ["MUActuatePAID"] = NewId("pa" + ++n), ["Time"] = Time(),
+                    ["Header"] = "MMM-3CP-V3.0", ["MUActuatePAID"] = NewId("pa" + ++n), ["Time"] = Time(),
                     ["MUActuatePARQ"] = new JsonObject
                     {
                         ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = NewId("spk") },
@@ -636,9 +636,9 @@ public sealed class BknAim : PgmAim
             pas["MM-Send"] = Send("pa" + ++n, tellAction.To, tellAction.Words);
         // The Actions of the Final Response move the Persona in the M-Instance (M3308 Q5): MM-Animate. What the body expresses while speaking is in the Communicative Functions.
         if (moves.Count > 0)
-            fr["Actions"] = new JsonArray(new JsonObject { ["Header"] = "MMM-ACT-V2.2", ["Action"] = "MM-Animate" });
+            fr["Actions"] = new JsonArray(new JsonObject { ["Header"] = "MMM-ACT-V3.0", ["Action"] = "MM-Animate" });
         if (pas.Count > 0)
-            fr["ProcessActions"] = new JsonObject { ["Header"] = "MMM-PAT-V2.2", ["MEnvironmentTime"] = Time(), ["ProcessActions"] = pas };
+            fr["ProcessActions"] = new JsonObject { ["Header"] = "MMM-PAT-V3.0", ["MEnvironmentTime"] = Time(), ["ProcessActions"] = pas };
         // A Level 1 or 2 request answered with no function: a Level 0 Final Response.
         var levelProduced = produced.Count == 0 ? 0 : produced.Any(f => f is JsonObject o && o.ContainsKey("Behaviour")) ? 2 : 1;
         if (levelProduced > 0)

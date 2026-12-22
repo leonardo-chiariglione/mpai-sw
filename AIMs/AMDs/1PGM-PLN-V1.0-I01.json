@@ -65,7 +65,7 @@
     {
       "Name": "Action",
       "Direction": "Output",
-      "DataType": "MMM-ACT-V2.2",
+      "DataType": "MMM-ACT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false

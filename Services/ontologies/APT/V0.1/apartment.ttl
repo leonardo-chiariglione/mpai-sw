@@ -160,7 +160,7 @@ apt:WalkTo apt:fails "InsRights: no Right to be at the destination" .
 apt:WalkTo apt:fails "a closed door is on the way" .
 apt:WalkTo apt:right "MM-Animate \"?to\"" .
 apt:WalkTo apt:basis "MMM V3.0 definition; Rights and doors as the reference software enforces them" .
-apt:WalkTo apt:wdl "perform (MMM-PAT-V2.2) MM-Animate At \"?to\"" .
+apt:WalkTo apt:wdl "perform (MMM-PAT-V3.0) MM-Animate At \"?to\"" .
 apt:OpenADoor apt:processAction "Property Change" ; apt:performer "?a" .
 apt:OpenADoor apt:parameters "[\"?d\", \"?l\"]" .
 apt:OpenADoor apt:needs "[\"at\", \"?a\", \"?l\"]" .
@@ -172,7 +172,7 @@ apt:OpenADoor apt:fails "LocOOR: farther than 2.5 m from the door" .
 apt:OpenADoor apt:fails "InsRights" .
 apt:OpenADoor apt:right "Property Change \"?d\"" .
 apt:OpenADoor apt:basis "Item Property OpenState; reference software" .
-apt:OpenADoor apt:wdl "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Open\"" .
+apt:OpenADoor apt:wdl "perform (MMM-PAT-V3.0) Property Change Nil \"?d\" With \"OpenState=Open\"" .
 apt:CloseADoor apt:processAction "Property Change" ; apt:performer "?a" .
 apt:CloseADoor apt:parameters "[\"?d\", \"?l\"]" .
 apt:CloseADoor apt:needs "[\"at\", \"?a\", \"?l\"]" .
@@ -184,7 +184,7 @@ apt:CloseADoor apt:fails "LocOOR" .
 apt:CloseADoor apt:fails "InsRights" .
 apt:CloseADoor apt:right "Property Change \"?d\"" .
 apt:CloseADoor apt:basis "as open" .
-apt:CloseADoor apt:wdl "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Closed\"" .
+apt:CloseADoor apt:wdl "perform (MMM-PAT-V3.0) Property Change Nil \"?d\" With \"OpenState=Closed\"" .
 apt:RingTheBell apt:processAction "MM-Add" ; apt:performer "?a" .
 apt:RingTheBell apt:parameters "[\"?l\", \"?home\"]" .
 apt:RingTheBell apt:needs "[\"at\", \"?a\", \"?l\"]" .
@@ -194,7 +194,7 @@ apt:RingTheBell apt:adds "[\"happened\", \"bell\", \"?a\"]" .
 apt:RingTheBell apt:fails "InsRights" .
 apt:RingTheBell apt:right "MM-Add \"?home\"" .
 apt:RingTheBell apt:basis "reference software: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set" .
-apt:RingTheBell apt:wdl "perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\" At \"?home\"" .
+apt:RingTheBell apt:wdl "perform (MMM-PAT-V3.0) MM-Add Nil \"Bell\" At \"?home\"" .
 apt:AskWhoItIs apt:processAction "MM-Add" ; apt:performer "?a" .
 apt:AskWhoItIs apt:parameters "[\"?l\", \"?o\"]" .
 apt:AskWhoItIs apt:needs "[\"at\", \"?a\", \"?l\"]" .
@@ -205,7 +205,7 @@ apt:AskWhoItIs apt:fails "InsRights" .
 apt:AskWhoItIs apt:fails "nobody hears" .
 apt:AskWhoItIs apt:right "MM-Send \"?l\"" .
 apt:AskWhoItIs apt:basis "speech as the reference software does it: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set" .
-apt:AskWhoItIs apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"Who are you?\" To \"?l\"" .
+apt:AskWhoItIs apt:wdl "perform (MMM-PAT-V3.0) MM-Send Nil \"Who are you?\" To \"?l\"" .
 apt:GreetAVisitor apt:processAction "MM-Add" ; apt:performer "?a" .
 apt:GreetAVisitor apt:parameters "[\"?l\", \"?o\"]" .
 apt:GreetAVisitor apt:needs "[\"at\", \"?a\", \"?l\"]" .
@@ -216,7 +216,7 @@ apt:GreetAVisitor apt:fails "InsRights" .
 apt:GreetAVisitor apt:fails "nobody hears" .
 apt:GreetAVisitor apt:right "MM-Send \"?l\"" .
 apt:GreetAVisitor apt:basis "a greeting said to somebody who hears it (speech as for ask-identity); the words are those the order gave (?words)" .
-apt:GreetAVisitor apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"?words\" To \"?l\"" .
+apt:GreetAVisitor apt:wdl "perform (MMM-PAT-V3.0) MM-Send Nil \"?words\" To \"?l\"" .
 apt:SayWhoIAm apt:processAction "MM-Add" ; apt:performer "?a" .
 apt:SayWhoIAm apt:parameters "[\"?l\", \"?o\"]" .
 apt:SayWhoIAm apt:needs "[\"at\", \"?a\", \"?l\"]" .
@@ -228,7 +228,7 @@ apt:SayWhoIAm apt:fails "InsRights" .
 apt:SayWhoIAm apt:fails "nobody hears" .
 apt:SayWhoIAm apt:right "MM-Send \"?l\"" .
 apt:SayWhoIAm apt:basis "as ask-identity" .
-apt:SayWhoIAm apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"I am ?name.\" To \"?l\"" .
+apt:SayWhoIAm apt:wdl "perform (MMM-PAT-V3.0) MM-Send Nil \"I am ?name.\" To \"?l\"" .
 apt:InterpretTheAnswer apt:processAction "Interpret" ; apt:performer "?a" .
 apt:InterpretTheAnswer apt:parameters "[\"?o\"]" .
 apt:InterpretTheAnswer apt:needs "[\"hasAnswerOf\", \"?a\", \"?o\"]" .
@@ -243,4 +243,4 @@ apt:TellTheResident apt:adds "[\"knows\", \"?h\", \"identity\", \"?o\"]" .
 apt:TellTheResident apt:fails "the receiving Process does not exist" .
 apt:TellTheResident apt:right "MM-Send \"?h\"" .
 apt:TellTheResident apt:basis "MMM V3.0 definition" .
-apt:TellTheResident apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\"" .
+apt:TellTheResident apt:wdl "perform (MMM-PAT-V3.0) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\"" .

@@ -17,8 +17,8 @@
     "AUCBKNRequestID":     { "type": "string", "description": "Identifier of the AUC-BKN Request to which the Final Response answers." },
     "DialogID":            { "type": "string", "description": "Identifier of the dialogue (the Model Context Protocol session) in which the Final Response was deliberated." },
     "Text":                { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicTextObject.json", "description": "The text to be uttered by the A-User." },
-    "Actions":             { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Actions.json" },
-                             "description": "The Actions of MMM-TEC V2.2 that the A-User performs and that go with the text, typically on its own Persona (for instance MM-Animate to move the Persona in the M-Instance)." },
+    "Actions":             { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Actions.json" },
+                             "description": "The Actions of MMM-TEC V3.0 that the A-User performs and that go with the text, typically on its own Persona (for instance MM-Animate to move the Persona in the M-Instance)." },
 
     "FunctionLevel":       { "type": "integer", "enum": [ 0, 1, 2 ],
                              "description": "The Level of the Final Response. 0: no Communicative Functions. 1: Communicative Functions without Behaviour. 2: Communicative Functions, each of which may carry the Behaviour that realises it. It is not higher than the Level that A-User Control requested in the AUC-BKN Request. Absent: Level 0." },
@@ -26,8 +26,8 @@
     "CommunicativeFunctions": { "type": "array", "items": { "allOf": [ { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json#/$defs/Function" }, { "not": { "required": [ "Times" ] } } ] },
                              "description": "What the A-User means to do with its body while it utters the Text: each function from the closed list of Functions, anchored to words of the Text, with its Target (the User, or an Item or an M-Location given in the PC Prompt), its Intensity and its Requirement and, at Level 2, possibly its Behaviour. The times are given by A-User Formation, not here." },
 
-    "ProcessActions":      { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/ProcessActions.json",
-                             "description": "The Process Actions, in the syntax of MMM-TEC V2.2, that carry out the response. Present only if A-User Control asked for them." },
+    "ProcessActions":      { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessActions.json",
+                             "description": "The Process Actions, in the syntax of MMM-TEC V3.0, that carry out the response. Present only if A-User Control asked for them." },
 
     "DataXMData":          { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":       { "type": "string", "maxLength": 2048 } },

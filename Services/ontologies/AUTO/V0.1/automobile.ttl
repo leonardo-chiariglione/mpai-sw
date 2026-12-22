@@ -948,7 +948,7 @@ auto:StopTheCav auto:removes "[\"moving\", \"?cav\"]" .
 auto:StopTheCav auto:fails "the CAV cannot stop safely here" .
 auto:StopTheCav auto:right "MM-Move \"?cav\"" .
 auto:StopTheCav auto:basis "The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side." .
-auto:StopTheCav auto:wdl "perform (MMM-PAT-V2.2) MM-Move Nil \"?cav\" With \"Speed=0\"" .
+auto:StopTheCav auto:wdl "perform (MMM-PAT-V3.0) MM-Move Nil \"?cav\" With \"Speed=0\"" .
 auto:LetThePassengerOut auto:processAction "Property Change" ; auto:performer "HCIAUser" .
 auto:LetThePassengerOut auto:parameters "[\"?p\", \"?cav\"]" .
 auto:LetThePassengerOut auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
@@ -957,7 +957,7 @@ auto:LetThePassengerOut auto:adds "[\"doorOpen\", \"?cav\"]" .
 auto:LetThePassengerOut auto:fails "the CAV cannot stop safely here" .
 auto:LetThePassengerOut auto:right "Property Change \"?cav\"" .
 auto:LetThePassengerOut auto:basis "The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut)." .
-auto:LetThePassengerOut auto:wdl "perform (MMM-PAT-V2.2) Property Change Nil \"?cav\" With \"OpenState=Open\"" .
+auto:LetThePassengerOut auto:wdl "perform (MMM-PAT-V3.0) Property Change Nil \"?cav\" With \"OpenState=Open\"" .
 auto:GetOut auto:processAction "MM-Animate" ; auto:performer "Passenger" .
 auto:GetOut auto:parameters "[\"?p\", \"?cav\", \"?d\"]" .
 auto:GetOut auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .

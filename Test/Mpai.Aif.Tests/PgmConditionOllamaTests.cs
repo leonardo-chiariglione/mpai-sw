@@ -70,7 +70,7 @@ public class PgmConditionOllamaTests
         Assert.Contains("MM-Add", auc.Requested);
         Assert.Contains("MU-Actuate", auc.Requested);
         Assert.DoesNotContain("Property Change", auc.Requested);   // only what the command asks
-        var add = rig.At("MMM-PAC-V2.2").First(p => (string?)p["DescrMetadata"] == "MM-Add");
+        var add = rig.At("MMM-PAC-V3.0").First(p => (string?)p["DescrMetadata"] == "MM-Add");
         Assert.Contains(add["RQ-Complements"]!.AsArray(), c => (string?)c?["NilItem"] == "Music");
     }
 

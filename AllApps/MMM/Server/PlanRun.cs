@@ -25,6 +25,9 @@ public sealed partial class AUserAgent
     };
     private OrderWorkflow? orderWorkflow;
 
+    // THE ID OF THE H-USER in the M-Instance (the User's Process ID, not the name it is called): the Source ID of what it says to this A-User (2026-12-21).
+    private string HUserId() => m.HumanProcessOf(User) ?? "my H-User";
+
     // THE H-USER AS IT IS CALLED in the M-Instance (the name given at registration: "Leo"); with none given, the User's own ID.
     private string HUserName() =>
         m.HumanProcessOf(User) is { } hUser ? (string?)m.InfoOf(hUser)?["HUserName"] ?? hUser : "my H-User";

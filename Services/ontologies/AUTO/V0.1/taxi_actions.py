@@ -59,10 +59,10 @@ ACTIONS = [
     # for by the passenger (the sayings are those of StoppingTheRide), read back, and on the yes the CAV stops - if it is moving - and opens the door. How the CAV is told to stop is settled with the CAV program.
     act('StopTheCav', 'stop the taxi where it is', 'StoppingTheRide', CAV, 'MM-Move', [['moving', '?cav']], [['stopped', '?cav']], [['moving', '?cav']],
         ['the CAV cannot stop safely here'], 'MM-Move "?cav"', 'The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side.', ('?p', '?cav'),
-        WDL=['perform (MMM-PAT-V2.2) MM-Move Nil "?cav" With "Speed=0"']),
+        WDL=['perform (MMM-PAT-V3.0) MM-Move Nil "?cav" With "Speed=0"']),
     act('LetThePassengerOut', 'let the passenger out of the taxi: stop, if it is moving, and open the door', 'StoppingTheRide', HCI, 'Property Change', [['aboard', '?p', '?cav'], ['stopped', '?cav']], [['doorOpen', '?cav']], [],
         ['the CAV cannot stop safely here'], 'Property Change "?cav"', 'The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut).',
-        ('?p', '?cav'), _Ask={}, _Say='I will stop here and open the door. Shall I?', WDL=['perform (MMM-PAT-V2.2) Property Change Nil "?cav" With "OpenState=Open"']),
+        ('?p', '?cav'), _Ask={}, _Say='I will stop here and open the door. Shall I?', WDL=['perform (MMM-PAT-V3.0) Property Change Nil "?cav" With "OpenState=Open"']),
     act('GetOut', 'get out of the taxi', 'GettingOut', PAX, 'MM-Animate', [['aboard', '?p', '?cav'], ['doorOpen', '?cav'], ['at', '?cav', '?d']], [['at', '?p', '?d']], [['aboard', '?p', '?cav']],
         [], 'MM-Animate "?cav"', 'The passenger leaves the taxi.', ('?p', '?cav', '?d')),
     act('TakeTheRightBack', 'take the Right for the ride back', 'TakingTheRightBack', OP, 'MM-Send', [['rightForRide', '?p', '?cav'], ['not', ['aboard', '?p', '?cav']]], [], [['rightForRide', '?p', '?cav']],

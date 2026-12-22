@@ -56,7 +56,8 @@ public class OrderThroughAtuTests
     {
         var rig = await SaidBack();
         var rba = (Mpai.Mmc.Rba.ReadbackAim)rig.Aims["1MMC-RBA-V2.5-I01"];
-        Assert.Contains("Is that right?", rba.Said);
+        // the Goal carries the read-back in the language of the order (2026-12-17): in English it ends with the question of the vocabulary, "Shall I?"
+        Assert.EndsWith("Shall I?", rba.Said.Trim());
         Assert.True(rba.Waiting);
         // the words of the read-back reach A-User Formation, which forms them into a Portable Avatar (speech) at the boundary
         Assert.NotEmpty(rig.At("PAF-PAV-V1.6"));

@@ -24,8 +24,8 @@ public class AimLicenceSchemaTests
     // The price, as an MPAI-MMM Service Pricing Model: a one-time price of 120 euros, updates included.
     private static JsonObject Pricing() => new()
     {
-        ["Header"] = "MMM-SPM-V2.2", ["SPMID"] = "spm-1", ["SPMStatus"] = "Model", ["ModelType"] = "OneTime",
-        ["CurrencyObject"] = new JsonObject { ["Header"] = "MMM-CUO-V2.2", ["CurrencyObjectID"] = "eur", ["CurrencyData"] = "EUR" },
+        ["Header"] = "MMM-SPM-V3.0", ["SPMID"] = "spm-1", ["SPMStatus"] = "Model", ["ModelType"] = "OneTime",
+        ["CurrencyObject"] = new JsonObject { ["Header"] = "MMM-CUO-V3.0", ["CurrencyObjectID"] = "eur", ["CurrencyData"] = "EUR" },
         ["OneTime"] = new JsonObject { ["Price"] = 120.0, ["IncludesUpdates"] = true }
     };
 
@@ -65,7 +65,7 @@ public class AimLicenceSchemaTests
         payment["SPMStatus"] = "Final"; payment["Chosen"] = new JsonObject { ["ModelType"] = "OneTime", ["Parameters"] = new JsonObject() };
         payment["Settlement"] = new JsonObject { ["TargetID"] = "1AIH-NNM-V1.1-I02", ["Transaction"] = new JsonObject
         {
-            ["Header"] = "MMM-TRA-V2.2", ["MInstanceID"] = "mpai-store", ["MEnvironmentID"] = "mpai-store", ["TransactionID"] = "tx-8841",
+            ["Header"] = "MMM-TRA-V3.0", ["MInstanceID"] = "mpai-store", ["MEnvironmentID"] = "mpai-store", ["TransactionID"] = "tx-8841",
             ["SenderData"] = new JsonObject { ["SenderID"] = "org-anchor", ["SenderWalletID"] = "w-1" }, ["ReceiverData"] = new JsonObject { ["ReceiverID"] = "mpai-store", ["ReceiverWalletID"] = "w-2" }
         } };
         licence["Status"] = new JsonObject { ["StatusURI"] = "https://store.example/MPAI/Store/Licence/lic-0001/status", ["MaxAge"] = "P7D" };

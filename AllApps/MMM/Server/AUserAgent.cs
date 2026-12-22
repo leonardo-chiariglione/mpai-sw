@@ -96,11 +96,12 @@ public sealed partial class AUserAgent
     {
         moduleStop?.Cancel();
         var mine = ++generation;
+        lock (attitudeLock) told = null;      // a new Module has not been told where the Persona is
         var token = (moduleStop = CancellationTokenSource.CreateLinkedTokenSource(stop.Token)).Token;
         command = new(); hearing = new(); seeing = new(); room = new();
         Interlocked.Exchange(ref thinking, 0);
         var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", mine == 1 ? $"{User}-{Environment.ProcessId}" : $"{User}-{Environment.ProcessId}-{mine}");
-        // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "My MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
+        // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
         // knock - so that "ring the bell" is a Process Action it can do (an MM-Add of the bell's sound); the Process Actions it may perform: walk its Persona, change a door, add a sound.
         module = new AUserModule(repo, folder, Persona, doors.Keys, places.Keys, places.Values.Concat(places.Values.Select(v => v + "-Doorstep")).Distinct(), KnowledgeOf(), RightsOf(), new Counted(model, this, mine), voice, rules: RulesOf());
         api = module.Api;
@@ -140,7 +141,7 @@ public sealed partial class AUserAgent
     // M-Instance to Room. The interpreter writes them to the Module's Ports in the order each device produced them.
     private Task WriteAsync(string dataType, JsonNode data)
     {
-        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" or "MMC-TDO-V2.5" or "string" => command, "MMM-PAC-V3.0" or "MMC-STT-V2.5" or "OSD-LOC-V1.5" => room, "MMC-DKN-V2.5" => command, "OSD-BVO-V1.5" => seeing, _ => hearing };
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" or "MMC-TDO-V2.5" or "string" => command, "MMM-PAC-V3.0" or "MMC-STT-V2.5" or "OSD-LOC-V1.5" or "OSD-OSA-V1.5" => room, "MMC-DKN-V2.5" => command, "OSD-BVO-V1.5" => seeing, _ => hearing };
         device.Produce(dataType, data.ToJsonString());
         return Task.CompletedTask;
     }
@@ -319,6 +320,7 @@ public sealed partial class AUserAgent
         if (m.InfoOf(User) is { } info && info["X"] is not null)
         {
             await WriteAsync("OSD-LOC-V1.5", GeometryOf());
+            await TellAttitudeAsync(info);      // before the command, should the Persona have just moved
             var at = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"At: {(double)info["X"]!} {(double)info["Y"]!}");
             await WriteAsync("OSD-BVO-V1.5", new JsonObject { ["Header"] = "OSD-BVO-V1.5", ["BasicVisualObjectID"] = $"at-{User}-{++made}", ["DescrMetadata"] = at });
             await Task.Delay(300);
@@ -336,7 +338,41 @@ public sealed partial class AUserAgent
             ["TextDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = text })
         };
         if (OrderGoal.Answer(text) is not null) acceptedOf = commands;      // a yes or a no to what was said back: nothing else is waited for; the steps of an accepted order keep the A-User at work (performing)
-        command.Produce("string", JsonValue.Create(HUserName())!.ToJsonString()); command.Produce("MMC-TDO-V2.5", tdo.ToJsonString());
+        command.Produce("string", JsonValue.Create(HUserId())!.ToJsonString()); command.Produce("MMC-TDO-V2.5", tdo.ToJsonString());
+    }
+
+    // THE PERSONA'S MOVEMENTS ARE TRACKED (2026-12-22, the user: "it moves but its movements are tracked; hence the Persona's spatatt is always known"): its Spatial Attitude is given to the
+    // Module each time its position or orientation changes, not only with a command.
+    private readonly object attitudeLock = new();
+    private string? told;
+    public JsonObject? AttitudeTold { get; private set; }      // the last one given to the Module
+    private Task TellAttitudeAsync(JsonObject? info = null)
+    {
+        lock (attitudeLock)
+        {
+            if ((info ?? m.InfoOf(User)) is not { } now || AttitudeOf(now) is not { } attitude) return Task.CompletedTask;
+            var held = attitude["Position"]!["CartPosition"]!.ToJsonString() + attitude["Orientation"]!["Orientation"]!.ToJsonString();
+            if (held == told) return Task.CompletedTask;
+            told = held; AttitudeTold = attitude;
+            return WriteAsync("OSD-OSA-V1.5", attitude.DeepClone());
+        }
+    }
+
+    // THE SPATIAL ATTITUDE OF ITS OWN PERSONA, acquired from the M-Instance by the User Agent (2026-12-21): the Persona is the manifestation of this User; the A-User Module takes its Point of View
+    // and the Spatial Output of its speech from it. Position and Orientation are the Persona's, as the M-Instance holds them; the Object is the Persona.
+    private JsonObject? AttitudeOf(JsonObject info)
+    {
+        if (info["Persona"] is null || info["X"] is null) return null;
+        var held = info["SpatialAttitude"] as JsonObject;
+        var cart = held?["Position"]?["CartPosition"]?.DeepClone() ?? new JsonArray((double)info["X"]!, (double)info["Y"]!, 0.0);
+        var turn = held?["Orientation"]?["Orientation"]?.DeepClone() ?? new JsonArray((double?)info["Yaw"] ?? 0.0, 0.0, 0.0);
+        var id = $"{User}-{++made}";
+        return new JsonObject
+        {
+            ["Header"] = "OSD-OSA-V1.5", ["MInstanceID"] = m.ID, ["ObjectSpatialAttitudeID"] = $"osa-{id}", ["ObjectID"] = (string)info["Persona"]!,
+            ["Position"] = new JsonObject { ["Header"] = "OSD-OPS-V1.5", ["PositionID"] = $"pos-{id}", ["CartPosition"] = cart },
+            ["Orientation"] = new JsonObject { ["Header"] = "OSD-OOR-V1.5", ["OrientationID"] = $"ori-{id}", ["Orientation"] = turn }
+        };
     }
 
     // THE GEOMETRY OF THE WORLD as a Location Object (Space): each building, its rooms, their doors and, outside each front door of a home, the place to stand in front of it.
@@ -529,6 +565,7 @@ public sealed partial class AUserAgent
             {
                 // the request is done (nothing in hand, nothing waiting): the Rights given for it are withdrawn
                 if (Idle && orders.Count == 0) m.WithdrawRequested(User);
+                await TellAttitudeAsync();
                 if (Where() is { } at)
                 {
                     // IN A HOME, A DOORBELL IS HEARD FROM EVERY ROOM (2026-12-01): in a building that is not public, the A-User hears what sounds anywhere in it - it captures the building

@@ -35,8 +35,8 @@
         "Affiliation":           { "type": "string", "description": "Role affiliation (e.g., team, organisation, group, or platform)." },
         "RoleConfidence":        { "type": "number", "minimum": 0, "maximum": 1, "description": "Confidence associated with the role attribution." } } } },
 
-      "Rights":                  { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json", "description": "Rights relevant to the enhancer context." },
-      "Rule":                    { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rules.json", "description": "Reference to an MMM4 Rule specifying behaviour/policy constraints." },
+      "Rights":                  { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json", "description": "Rights relevant to the enhancer context." },
+      "Rule":                    { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rules.json", "description": "Reference to an MMM4 Rule specifying behaviour/policy constraints." },
       "ComplianceStatus":        { "type": "string", "enum": [ "compliant", "violating", "unknown" ], "description": "Compliance evaluation result: compliant, violating, or unknown." },
       "RequiredDelegation":      { "type": "boolean", "description": "Whether delegation is required for the enhancer to be effective." },
       "Events":                  { "type": "array", "description": "Event descriptors that may trigger or qualify the enhancer.", "items": { "type": "object", "additionalProperties": false, "properties": {

@@ -116,7 +116,7 @@ ACTIONS.append({
     'Fails': ['only an Officer or the MMM Chair may create a meeting', 'no guest is named'],
     'Basis': 'The A-User calls the CreateMeeting Process of the M-Instance in the name of its H-User: the meeting is created with the time it starts and how long it lasts, the guests are invited and the notice is emailed to them in the H-User\'s name.',
     'Right': 'MM-Send "CreateMeeting"',
-    'WDL': ['perform (MMM-PAT-V2.2) MM-Send Nil "create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message" To "CreateMeeting"'],
+    'WDL': ['perform (MMM-PAT-V3.0) MM-Send Nil "create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message" To "CreateMeeting"'],
 })
 
 # Going to a place or to a Thing, and any other Action that does not depend on a domain, is in the MMM ontology (MMM4/V3.0/mmm_actions.py), not here.

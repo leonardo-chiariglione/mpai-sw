@@ -14,7 +14,7 @@
     "SubTypes":                    { "type": "object", "additionalProperties": false },
 
     "Formats":                     { "type": "object", "additionalProperties": false, "properties": {
-      "MPAIFormat":               { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/BasicInterpretation.json" },
+      "MPAIFormat":               { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicInterpretation.json" },
       "OtherFormats":             { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/InterpretationFormats.json" } } },
 
     "Attributes":                 { "type": "object", "additionalProperties": true },

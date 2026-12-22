@@ -1,6 +1,6 @@
 r"""A small ontology of a visit to an apartment (night request N-82, 2026-12-08; M3349 "Teaching A-Users through dialogue", Phase 1). A draft for the trial: not published, not part of a standard.
 
-One list gives the three files, so that they say the same thing: apartment.ttl (Turtle), apartment.owl (RDF/XML) and apartment.vocabulary.json, which the software of My MMM Life reads to
+One list gives the three files, so that they say the same thing: apartment.ttl (Turtle), apartment.owl (RDF/XML) and apartment.vocabulary.json, which the software of MMM Life reads to
 translate a correction into statements, to check them (known terms, known relations, the right kind of term at each end) and to say them back. It describes an apartment in general; the
 particular apartment comes from the world.
 

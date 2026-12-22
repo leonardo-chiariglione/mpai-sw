@@ -1,7 +1,7 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
   "$id":                    "https://services.mpai.community/schemas/MMM4/V3.0/actions/LicensePA.json",
   "title":                  "LicensePA",
-  "description":            "License Process Action (MMM-LCS): the User offering an Asset gives the User interested in the offer a Licence for it, with the Transact Service. MMM-TEC V2.2 listed the License Process Action and its modifiers (Nil, To, With) without the elements of its request and response; MMM-TEC V3.0 specifies them, modelled on those of Post (MMM-PTP) and on the Licence Data Type (MMM-LIC).",
+  "description":            "License Process Action (MMM-LCS): the User offering an Asset gives the User interested in the offer a Licence for it, with the Transact Service. Earlier the License Process Action and its modifiers (Nil, To, With) were listed without the elements of its request and response; MMM-TEC V3.0 specifies them, modelled on those of Post (MMM-PTP) and on the Licence Data Type (MMM-LIC).",
   "type":                   "object",
   "required":               [ "Header", "MInstanceID", "Time" ],
   "properties":             {

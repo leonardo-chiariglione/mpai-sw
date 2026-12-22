@@ -20,7 +20,7 @@
     <apt:fails>InsRights</apt:fails>
     <apt:right>MM-Add "?home"</apt:right>
     <apt:basis>reference software: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set</apt:basis>
-    <apt:wdl>perform (MMM-PAT-V2.2) MM-Add Nil "Bell" At "?home"</apt:wdl>
+    <apt:wdl>perform (MMM-PAT-V3.0) MM-Add Nil "Bell" At "?home"</apt:wdl>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#doneBy">
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
@@ -64,7 +64,7 @@
     <apt:fails>nobody hears</apt:fails>
     <apt:right>MM-Send "?l"</apt:right>
     <apt:basis>as ask-identity</apt:basis>
-    <apt:wdl>perform (MMM-PAT-V2.2) MM-Send Nil "I am ?name." To "?l"</apt:wdl>
+    <apt:wdl>perform (MMM-PAT-V3.0) MM-Send Nil "I am ?name." To "?l"</apt:wdl>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#followedBy">
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
@@ -112,7 +112,7 @@
     <apt:fails>a closed door is on the way</apt:fails>
     <apt:right>MM-Animate "?to"</apt:right>
     <apt:basis>MMM V3.0 definition; Rights and doors as the reference software enforces them</apt:basis>
-    <apt:wdl>perform (MMM-PAT-V2.2) MM-Animate At "?to"</apt:wdl>
+    <apt:wdl>perform (MMM-PAT-V3.0) MM-Animate At "?to"</apt:wdl>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#OpenADoor">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -131,7 +131,7 @@
     <apt:fails>InsRights</apt:fails>
     <apt:right>Property Change "?d"</apt:right>
     <apt:basis>Item Property OpenState; reference software</apt:basis>
-    <apt:wdl>perform (MMM-PAT-V2.2) Property Change Nil "?d" With "OpenState=Open"</apt:wdl>
+    <apt:wdl>perform (MMM-PAT-V3.0) Property Change Nil "?d" With "OpenState=Open"</apt:wdl>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#doneFrom">
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
@@ -158,7 +158,7 @@
     <apt:fails>nobody hears</apt:fails>
     <apt:right>MM-Send "?l"</apt:right>
     <apt:basis>speech as the reference software does it: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set</apt:basis>
-    <apt:wdl>perform (MMM-PAT-V2.2) MM-Send Nil "Who are you?" To "?l"</apt:wdl>
+    <apt:wdl>perform (MMM-PAT-V3.0) MM-Send Nil "Who are you?" To "?l"</apt:wdl>
   </owl:Class>
   <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#wdl">
     <rdfs:label xml:lang="en">wdl</rdfs:label>
@@ -226,7 +226,7 @@
     <apt:fails>InsRights</apt:fails>
     <apt:right>Property Change "?d"</apt:right>
     <apt:basis>as open</apt:basis>
-    <apt:wdl>perform (MMM-PAT-V2.2) Property Change Nil "?d" With "OpenState=Closed"</apt:wdl>
+    <apt:wdl>perform (MMM-PAT-V3.0) Property Change Nil "?d" With "OpenState=Closed"</apt:wdl>
   </owl:Class>
   <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#performer">
     <rdfs:label xml:lang="en">performer</rdfs:label>
@@ -255,7 +255,7 @@
     <apt:fails>nobody hears</apt:fails>
     <apt:right>MM-Send "?l"</apt:right>
     <apt:basis>a greeting said to somebody who hears it (speech as for ask-identity); the words are those the order gave (?words)</apt:basis>
-    <apt:wdl>perform (MMM-PAT-V2.2) MM-Send Nil "?words" To "?l"</apt:wdl>
+    <apt:wdl>perform (MMM-PAT-V3.0) MM-Send Nil "?words" To "?l"</apt:wdl>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#FrontDoor">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -302,7 +302,7 @@
     <apt:fails>the receiving Process does not exist</apt:fails>
     <apt:right>MM-Send "?h"</apt:right>
     <apt:basis>MMM V3.0 definition</apt:basis>
-    <apt:wdl>perform (MMM-PAT-V2.2) MM-Send Nil "The visitor says: {Answer}" To "?h"</apt:wdl>
+    <apt:wdl>perform (MMM-PAT-V3.0) MM-Send Nil "The visitor says: {Answer}" To "?h"</apt:wdl>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#doesNotEnter">
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>

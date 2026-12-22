@@ -7,7 +7,7 @@ using Mpai.Wdl;
 
 namespace Mpai.Ua;
 
-// THE PROCESS ACTION A 'perform' STEP ASKS FOR, as the Data of MPAI-MMM: a Process Actions Data (MMM-PAT-V2.2) holding the one Process Action, its Request Complements at the
+// THE PROCESS ACTION A 'perform' STEP ASKS FOR, as the Data of MPAI-MMM: a Process Actions Data (MMM-PAT-V3.0) holding the one Process Action, its Request Complements at the
 // places (RQ1, RQ2, ...) the schema of that Process Action gives them. The Response is a Process Action (MMM-PAC) with the same identifier.
 public static class ProcessActionData
 {

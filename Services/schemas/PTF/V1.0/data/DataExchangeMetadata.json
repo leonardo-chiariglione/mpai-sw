@@ -28,7 +28,7 @@
       "Annotation":              { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Annotation.json" },
       "AnnotationSpace":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
       "AnnotationTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
-      "AnnotationRights":        { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json" } } } },
+      "AnnotationRights":        { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" } } } },
 
     "DescrMetadata":             { "type": "string", "maxLength": 2048 } },
 

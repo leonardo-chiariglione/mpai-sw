@@ -31,7 +31,7 @@ public sealed class PlnAim : PgmAim
     {
         _planner = new Planning(knowledge);
         _aucIn = In(AucPln); _bknIn = In(BknPln); _domainIn = In(Domain);
-        _aucOut = Out(AucPln); _bknOut = Out(BknPln); _domainOut = Out(Domain); _actionOut = Out("MMM-ACT-V2.2");
+        _aucOut = Out(AucPln); _bknOut = Out(BknPln); _domainOut = Out(Domain); _actionOut = Out("MMM-ACT-V3.0");
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -78,7 +78,7 @@ public sealed class PlnAim : PgmAim
             // THE ACTIONS OF THE WORKFLOW go to A-User Formation, which forms their animation when A-User Control directs it to proceed (the Process Actions are the steps'
             // own, built by the User Agent from the Workflow). In this slice the one Action A-User Formation animates: MM-Animate, a walk.
             if (planned.Workflow?.Contains("MM-Animate", StringComparison.Ordinal) == true)
-                outputs.Add((_actionOut, new JsonObject { ["Header"] = "MMM-ACT-V2.2", ["Action"] = "MM-Animate" }));
+                outputs.Add((_actionOut, new JsonObject { ["Header"] = "MMM-ACT-V3.0", ["Action"] = "MM-Animate" }));
 
             var answer = new JsonObject { ["Header"] = BknPln, ["Mode"] = "RS" };
             session.Stamp(answer);

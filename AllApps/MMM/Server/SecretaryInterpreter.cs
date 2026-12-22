@@ -10,19 +10,19 @@ using Mpai.Mmc.Jsi;
 namespace Mpai.Mmm.Server;
 
 // WHAT THE SECRETARY UNDERSTANDS (DRAFT). The Secretary is a User of the meeting; what a participant says to it is turned into a request by the Voice Command Interface - here its JSON Interface
-// (MMC-JSI), the real AIM, as the L3 1MMC-JSI-V2.5-I03 gives it the Application Context of the Secretary: the schema of the User Command of MMM (MMM-UCM-V2.2) and the guide
+// (MMC-JSI), the real AIM, as the L3 1MMC-JSI-V2.5-I03 gives it the Application Context of the Secretary: the schema of the User Command of MMM (MMM-UCM-V3.0) and the guide
 // (Access/MMM/SecretaryApplicationContext.json). The Secretary carries out the request and says the answer in a few words. One JSON Interface for each participant: it remembers what that
 // participant asked before ("in Greek" after a summary). The language model is Ollama's, loaded when somebody first speaks to the Secretary.
 public sealed class SecretaryInterpreter(string root, string model = "llama3.2:3b") : IDisposable
 {
-    public const string Aim = "1MMC-JSI-V2.5-I03", CommandType = "MMM-UCM-V2.2";
+    public const string Aim = "1MMC-JSI-V2.5-I03", CommandType = "MMM-UCM-V3.0";
     private readonly Lazy<OllamaClient> llm = new(() => new OllamaClient(model, context: 4096));
     // One Module of the JSON Interface for each participant (it remembers what that participant asked before), each started by a Controller of its own (AIF V3.0 CTR-1).
     private readonly Dictionary<string, AimModule> byUser = new();
 
-    public static string CommandSchemaFile(string root) => Path.Combine(root, "Services", "schemas", "MMM4", "V2.2", "data", "UserCommand.json");
+    public static string CommandSchemaFile(string root) => Path.Combine(root, "Services", "schemas", "MMM4", "V3.0", "data", "UserCommand.json");
     public static string ContextFile(string root) => Path.Combine(root, "Access", "MMM", "SecretaryApplicationContext.json");
-    private const string SchemaUri = "https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json";
+    private const string SchemaUri = "https://services.mpai.community/schemas/MMM4/V3.0/data/UserCommand.json";
 
     private AimModule For(string user)
     {

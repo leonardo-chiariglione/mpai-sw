@@ -831,6 +831,13 @@ public sealed class WorkflowInterpreter
                 if (o is not null && o.Data.Length == 0 && o.VisualQualifier is not null)
                     return new System.Text.Json.Nodes.JsonObject { ["VisualQualifier"] = System.Text.Json.Nodes.JsonNode.Parse(Mpai.Core.MpaiJson.ToJson(o.VisualQualifier)) }.ToJsonString();   // what is asked is a part of the instance
             }
+            // SPEECH (N-99, 2026-12-22): the same for a Speech Object; asked again in the form a workflow asks for speech, the Formats of the Speech Data Qualifier.
+            if (dataType.StartsWith("OSD-BSO", StringComparison.OrdinalIgnoreCase))
+            {
+                var o = Mpai.Core.MpaiJson.FromJson<Mpai.Core.BasicSpeechObject>(json);
+                if (o is not null && (o.Data is null || o.Data.Length == 0) && o.SpeechQualifier?.Format is { } format)
+                    return new System.Text.Json.Nodes.JsonObject { ["BasicSpeechDataQualifier"] = new System.Text.Json.Nodes.JsonObject { ["Formats"] = System.Text.Json.Nodes.JsonNode.Parse(Mpai.Core.MpaiJson.ToJson(format)) } }.ToJsonString();
+            }
         }
         catch { /* an Object that will not deserialise is not a counter-offer */ }
         return null;

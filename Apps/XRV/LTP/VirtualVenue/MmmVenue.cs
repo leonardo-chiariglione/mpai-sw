@@ -10,7 +10,7 @@ using Mpai.Ua;
 
 namespace Mpai.Xrv.VirtualVenue;
 
-// A VENUE OF XRV-LTP THAT IS AN M-INSTANCE OF MMM-TEC V2.2 (N-26, 2026-11-15): the Real Environment ("Theatre") or the Virtual Environment ("Square") of the two-metaverse demo. The show is
+// A VENUE OF XRV-LTP THAT IS AN M-INSTANCE OF MMM-TEC V3.0 (N-26, 2026-11-15): the Real Environment ("Theatre") or the Virtual Environment ("Square") of the two-metaverse demo. The show is
 // a collection of Processes in the M-Instance - the performers, the participants, the audience, the operator - each acting by its own Process Actions. This device is one more Process:
 // the one that animates the Items of the venue (its lamps and effects) and watches the venue for the Module. It acts only by Process Actions over the MMM-API (MmmClient) and the
 // Animation Streams of the MMM (WebSocket), with the token the M-Instance gave it.
@@ -22,7 +22,7 @@ namespace Mpai.Xrv.VirtualVenue;
 //     Descriptors Object (PAF-BDO-V1.6) - on the Real side in a MoCap Object (PAF-MCO-V1.6), on the Virtual side as Data of the Metaverse Object;
 //   - each sound of the place (an Audio Object, OSD-AUO-V1.5, read with its data) while it lasts (the duration of its PCM, 16 kHz mono 16-bit);
 //   - the Go of a console (Real side): a console Item of the operator whose light goes on gives a Control Object (XRV-CTO-V1.0) with Control Data "Go".
-// WHAT IT DOES (Data Out: XRV-RDO-V1.0 / XRV-VDO-V1.0): each command is performed with Property Change (MMM-PCP-V2.2) on an Item of the venue, as its Light Source (CVE-LTS-V1.0):
+// WHAT IT DOES (Data Out: XRV-RDO-V1.0 / XRV-VDO-V1.0): each command is performed with Property Change (MMM-PCP-V3.0) on an Item of the venue, as its Light Source (CVE-LTS-V1.0):
 //   - a DMX command (Protocol DMX, Universe, Channel, Value 0-255) on the Real side: the Fixture of that Channel (the ControllerID REG gives) to Intensity Value/255;
 //   - {Object, Property, Value}: Property "Intensity" (0-1) or "Colour" (RRGGBB). Anything else is not performed and said (Unperformed).
 // THE ITEMS OF THE VENUE are placed with MM-Add before anything else, at the stage, with their initial Intensity: on the Real side the Fixtures of the RE Venue Specification and the

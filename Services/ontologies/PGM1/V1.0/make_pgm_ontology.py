@@ -231,7 +231,6 @@ rel('containsScene', 'contains', 'Canvas', 'osd:Scene', 'The Canvas is the geome
 rel('hasSubAIM', 'has Sub-AIM', 'aif:CompositeAIM', 'aif:AIM', 'A Composite AIM is made of AIMs; control is by element or property, never by Sub-AIM.', AIM)
 
 FINDINGS = [
-    ('MMM-TEC version', 'PGM-AUA names MMM-TEC V2.2 (Scope; the grammar of Process Actions in AUC-BKN); this ontology references the ontology of MMM-TEC V3.0, the only one.'),
     ('User', 'PGM-AUA defines User as "the conversational partner of the A-User"; MMM-TEC as "a Process representing a human". Here the User of the A-User is a kind of MMM-TEC User. Action and Process Action are those of MMM-TEC (Table 6), defined by PGM-AUA in other words; Time Expression has no definition and is that of MPAI-OSD.'),
     ('Data Types table', 'The table has an empty row' + ('; the Data Types of the table without a schema of PGM-AUA V1.0: ' + ', '.join(sorted(n for a, n in TAB.items() if a not in HDR)) if any(a not in HDR for a in TAB) else '; every PGM Data Type of the table has its schema and its page') + '.'),
     ('AIMs', 'The AIMs of the AI Modules table without a page: ' + (', '.join(sorted(n for a, n in ACR.items() if a not in AIMPAGE)) or 'none') + '; without a schema: ' + (', '.join(sorted(n for a, n in ACR.items() if a not in AIMBY)) or 'none') + '.'),

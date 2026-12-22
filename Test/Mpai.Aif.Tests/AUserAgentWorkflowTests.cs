@@ -4,7 +4,7 @@ using Mpai.Pgm;
 
 namespace Mpai.Aif.Tests;
 
-// AN A-USER OF THE WORLD RUNS ITS WORKFLOW (night request N-80, 2026-12-07). AllApps/MMM/Server/AUserAgent.cs - the User Agent of each A-User of "My MMM Life" - runs
+// AN A-USER OF THE WORLD RUNS ITS WORKFLOW (night request N-80, 2026-12-07). AllApps/MMM/Server/AUserAgent.cs - the User Agent of each A-User of "MMM Life" - runs
 // Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch with the interpreter of the User Agent: the workflow starts the A-User Module and binds the agent's devices to its boundary;
 // until then the agent started the Module and read its Ports itself. In process: the door M-Instance (DoorUseCase.Setup) and its MMM-API, an agent for the Host with a
 // language model of the test and the silent voice; the human commands "when the bell rings, open the door", the Visitor rings, and the door opens.
@@ -59,6 +59,10 @@ public class AUserAgentWorkflowTests
             for (var i = 0; i < 200 && !agent.Ready; i++) await Task.Delay(100);
             Assert.True(agent.Ready, "not ready: " + Said());
             Assert.Contains(agent.Since(0), e => e.Text == "I am ready: tell me what to do.");   // the prompt of the workflow
+            // where its Persona stands is given to the Module without any command (2026-12-22)
+            for (var i = 0; i < 50 && agent.AttitudeTold is null; i++) await Task.Delay(100);
+            var first = agent.AttitudeTold?.ToJsonString();
+            Assert.NotNull(first);
 
             await agent.CommandAsync("When the bell rings, open the door and say welcome.");
             await Task.Delay(3000);   // the command is taken; the agent has begun to listen where the Persona stands
@@ -88,6 +92,7 @@ public class AUserAgentWorkflowTests
                 if (!open) await Task.Delay(500);
             }
             Assert.True(open, "the door did not open: " + Said());
+            Assert.NotEqual(first, agent.AttitudeTold?.ToJsonString());      // it walked to the Doorway: the Module was given where it is now
             Assert.False(File.Exists(order), "the order was carried out and is still kept");
             // every reply of the A-User can be heard
             foreach (var reply in agent.Since(0).Where(e => e.Who == "A-User").Take(3))

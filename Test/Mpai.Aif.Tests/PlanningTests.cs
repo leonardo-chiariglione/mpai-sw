@@ -36,7 +36,7 @@ public class PlanningTests(ITestOutputHelper output)
 
     private static void Is(Planning.Result r, params string[] lines) => Assert.Equal(lines, r.Lines);
 
-    private const string Perform = "perform (MMM-PAT-V2.2) ";
+    private const string Perform = "perform (MMM-PAT-V3.0) ";
     private static readonly string Open = $"{Perform}Property Change Nil \"{Door}\" With \"OpenState=Open\"", Close = $"{Perform}Property Change Nil \"{Door}\" With \"OpenState=Closed\"";
     private static readonly string Out = $"{Perform}MM-Animate At \"{Step}\"", In = $"{Perform}MM-Animate At \"{Hall}\"";
     private static readonly string Ring = $"{Perform}MM-Add Nil \"Bell\" At \"{Hall}\"";

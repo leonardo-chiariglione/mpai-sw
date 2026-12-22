@@ -1,6 +1,6 @@
 """Writes the longer evening of XRV-LTP V1.0 on two metaverses (N-26) into D:\\AI\\Test\\Data\\XRV\\LongerEvening.
 
-The Real Environment is the M-Instance "Theatre", the Virtual Environment the M-Instance "Square" (MMM-TEC V2.2). Each is driven by its own list of
+The Real Environment is the M-Instance "Theatre", the Virtual Environment the M-Instance "Square" (MMM-TEC V3.0). Each is driven by its own list of
 TIME-STAMPED PROCESS ACTIONS (ProcessActions-Theatre.json, ProcessActions-Square.json), performed live at their times by the demo
 (Apps\\XRV\\LTP\\TwoMetaverses). The actors are Personae: Anna in the Theatre; Guest1-3 and Bot in the Square. The theatre audience is only heard:
 its applause is an Audio Object added in the Hall (applause.wav, 16 kHz mono, synthesised here: many clappers, no recording).

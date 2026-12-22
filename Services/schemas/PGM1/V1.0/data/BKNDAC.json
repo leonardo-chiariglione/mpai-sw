@@ -35,7 +35,7 @@
 
     "ProcessActions":             { "type": "array", "minItems": 1, "description": "Request only. The Process Actions whose feasibility is to be validated, when Kind is feasibility.", "items": { "type": "object", "additionalProperties": false, "required": [ "Step", "Statement" ], "properties": {
       "Step":                     { "type": "integer", "minimum": 0 },
-      "Statement":                { "type": "string", "description": "A Process Action statement conforming with the grammar of MMM-TEC V2.2." } } } },
+      "Statement":                { "type": "string", "description": "A Process Action statement conforming with the grammar of MMM-TEC V3.0." } } } },
 
     "Commitments":                { "type": "array", "description": "Request only. Semantic commitments Domain Access is asked to retain.", "items": { "type": "object", "additionalProperties": false, "required": [ "CommitmentID", "Statement" ], "properties": {
       "CommitmentID":             { "type": "string" },
@@ -71,7 +71,7 @@
       "Steps":                    { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "Step", "PAStatus" ], "properties": {
         "Step":                   { "type": "integer", "minimum": 0 },
         "PAStatus":               { "type": "string", "enum": [ "Ack", "Clash", "FaultyReq", "IncID", "IncDQ", "InsRights", "InsValue", "LocOOR", "PostRef", "QualNS" ],
-                                    "description": "The PA Status of MMM-TEC V2.2 that the Process Action would receive." },
+                                    "description": "The PA Status of MMM-TEC V3.0 that the Process Action would receive." },
 
         "Reason":                 { "type": "string" } } } },
 

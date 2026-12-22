@@ -20,7 +20,7 @@
       "NonExecutable":            { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/NonExContractFormats.json" },
       "NonBlockChainExecutable":  { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/NonBlCProgramFormats.json" },
       "BlockChainExecutable":     { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/BlCProgramFormats.json" },
-      "MPAIContractFormat":       { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/SimpleContract.json" },
+      "MPAIContractFormat":       { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/SimpleContract.json" },
       "OtherContractFormats":     { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/ContractFormats.json" } } },
 
     "Attributes":                 { "type": "object", "additionalProperties": true },

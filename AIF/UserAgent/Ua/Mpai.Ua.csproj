@@ -29,10 +29,10 @@
     <EmbeddedResource Include="..\..\..\Services\schemas\CUI1\V2.1\data\FinancialDescriptors.json" LogicalName="company-schemas/CUI1/V2.1/data/FinancialDescriptors.json" />
     <EmbeddedResource Include="..\..\..\Services\schemas\CUI1\V2.1\data\GovernanceDescriptors.json" LogicalName="company-schemas/CUI1/V2.1/data/GovernanceDescriptors.json" />
     <EmbeddedResource Include="..\..\..\Services\schemas\CUI1\V2.1\data\SecondaryRiskStatements.json" LogicalName="company-schemas/CUI1/V2.1/data/SecondaryRiskStatements.json" />
-    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V2.2\data\CurrencyObject.json" LogicalName="company-schemas/MMM4/V2.2/data/CurrencyObject.json" />
-    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V2.2\data\ProcessAction.json" LogicalName="company-schemas/MMM4/V2.2/data/ProcessAction.json" />
-    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V2.2\data\Rights.json" LogicalName="company-schemas/MMM4/V2.2/data/Rights.json" />
-    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V2.2\data\Value.json" LogicalName="company-schemas/MMM4/V2.2/data/Value.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V3.0\data\CurrencyObject.json" LogicalName="company-schemas/MMM4/V3.0/data/CurrencyObject.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V3.0\data\ProcessAction.json" LogicalName="company-schemas/MMM4/V3.0/data/ProcessAction.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V3.0\data\Rights.json" LogicalName="company-schemas/MMM4/V3.0/data/Rights.json" />
+    <EmbeddedResource Include="..\..\..\Services\schemas\MMM4\V3.0\data\Value.json" LogicalName="company-schemas/MMM4/V3.0/data/Value.json" />
     <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\3DModelEventDescriptors.json" LogicalName="company-schemas/OSD/V1.5/data/3DModelEventDescriptors.json" />
     <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\3DModelObject.json" LogicalName="company-schemas/OSD/V1.5/data/3DModelObject.json" />
     <EmbeddedResource Include="..\..\..\Services\schemas\OSD\V1.5\data\3DModelSceneDescriptors.json" LogicalName="company-schemas/OSD/V1.5/data/3DModelSceneDescriptors.json" />

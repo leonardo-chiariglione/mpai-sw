@@ -15,7 +15,7 @@ public static class World
         Uc2.PA("MMM-2MP-V3.0", "MMMove", DoorID(user, location), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(location)));
 
     // A WALK INTO A PLACE (2026-11-27): MM-Animate of a Persona At the M-Location, the Persona not named (any of the holder's) - the Right an A-User needs to walk there.
-    // THE RIGHT TO PLACE AN ITEM AT A PLACE (2026-12-01, "My MMM Life": an A-User of the Manager rings the bell of the apartment - an MM-Add of the bell's sound in its entrance hall).
+    // THE RIGHT TO PLACE AN ITEM AT A PLACE (2026-12-01, "MMM Life": an A-User of the Manager rings the bell of the apartment - an MM-Add of the bell's sound in its entrance hall).
     public static string AddID(string user, string location) => $"PA-Add-{user}-{location}";
     public static JsonObject AddPA(string user, string location) =>
         Uc2.PA("MMM-2DP-V3.0", "MMAdd", AddID(user, location), ("RQ2", "At", "MLocationID", JsonValue.Create(location)!));
@@ -71,7 +71,7 @@ public static class World
                 var rf = r["footprint"]!.AsArray().Select(v => (double)v!).ToArray();
                 m.AddLocation((string)r["id"]!, holder: Meeting.BuildingService, isPublic: (bool?)r["public"] == true, x: (double)r["x"]!, y: (double)r["y"]!, size: Math.Max(rf[2] - rf[0], rf[3] - rf[1]), at: (string)b["id"]!);
                 m.Get((string)r["id"]!)!.Body = RoomLocationObject(r);
-                // THE SEATS OF ANY ROOM (2026-12-01, the apartment of "My MMM Life": the sofa and the armchair of the living room, the chairs of the studio): each a Location in its room,
+                // THE SEATS OF ANY ROOM (2026-12-01, the apartment of "MMM Life": the sofa and the armchair of the living room, the chairs of the studio): each a Location in its room,
                 // as the meeting room's - a Persona there is seated. The meeting room's are planned below, as before.
                 if ((string)r["id"]! != Meeting.Room)
                 {

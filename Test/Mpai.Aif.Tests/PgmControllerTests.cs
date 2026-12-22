@@ -46,8 +46,9 @@ public class PgmControllerTests : IDisposable
         if (written != AifError.OK) return "write: " + written;
         var answer = api.OutputRead(moduleId, "PGM-HCM-V1.0", 1, seconds * 1000);
         var speech = api.OutputRead(moduleId, "OSD-BSO-V1.5", 1, seconds * 1000);
-        var action = api.OutputRead(moduleId, "MMM-ACT-V2.2", 1, seconds * 1000);
-        return $"answer {answer.Error} {(answer.Json is { } j ? (string?)JsonNode.Parse(j)?["ExecutionResult"] : "-")}; speech {speech.Error}; action {action.Error} {(action.Json is { } a ? (string?)JsonNode.Parse(a)?["Action"] : "-")}";
+        // MMM-TEC V3.0: Property Change is a Process Action; the Module gives it as a Process Action Request (MMM-PAC-V3.0) whose DescrMetadata names it
+        var action = api.OutputRead(moduleId, "MMM-PAC-V3.0", 1, seconds * 1000);
+        return $"answer {answer.Error} {(answer.Json is { } j ? (string?)JsonNode.Parse(j)?["ExecutionResult"] : "-")}; speech {speech.Error}; action {action.Error} {(action.Json is { } a ? (string?)JsonNode.Parse(a)?["DescrMetadata"] : "-")}";
     }
 
     private static string Record(string line)

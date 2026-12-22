@@ -72,7 +72,7 @@
       "Locations":              { "type": "array", "items": { "type": "string" }, "description": "M-Locations in which the Process Actions may be performed." },
       "RightsRefs":             { "type": "array", "items": { "type": "string" }, "description": "Identifiers of the Rights that the A-User holds and may use." },
       "WalletLimit":            { "type": "number", "minimum": 0 },
-      "Syntax":                 { "type": "string", "const": "MMM-TEC-V2.2", "description": "The Process Actions shall conform with the grammar of MMM-TEC V2.2." },
+      "Syntax":                 { "type": "string", "const": "MMM-TEC-V3.0", "description": "The Process Actions shall conform with the grammar of MMM-TEC V3.0." },
       "FunctionLevel":          { "type": "integer", "enum": [ 0, 1, 2 ], "description": "The Level of Communicative Functions requested of the Final Response (0: none; 1: functions; 2: functions that may carry their Behaviour). Never higher than the Level that Basic Knowledge declares." },
       "Functions":              { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json#/$defs/FunctionName" }, "description": "The Communicative Functions that the Final Response may contain." } } },
 

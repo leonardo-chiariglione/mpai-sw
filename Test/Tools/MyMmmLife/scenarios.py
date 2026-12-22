@@ -1,4 +1,4 @@
-"""The scenarios of the My MMM Life demo (2026-12-01). python Test/Tools/MyMmmLife/scenarios.py <life-url file> [names...]"""
+"""The scenarios of the MMM Life demo (2026-12-01). python Test/Tools/MyMmmLife/scenarios.py <life-url file> [names...]"""
 import sys, time, re
 import demo_tests as d
 from demo_tests import ANNA, LEO, step
