@@ -16,7 +16,7 @@ public static class Thalia
             ["type"] = "object",
             ["properties"] = new JsonObject
             {
-                ["action"] = Of("none", "talk_mode", "take_me"),
+                ["action"] = Of("none", "talk_mode", "take_me", "full_screen", "leave_full_screen"),
                 ["aUser"] = Of([.. aUsers, "none"]),
                 ["mode"] = Of("voice", "text", "none"),
                 ["place"] = Of("studio", "living room", "entrance hall", "square", "none"),
@@ -28,6 +28,7 @@ public static class Thalia
             + $"The person has {(aUsers.Count == 0 ? "no A-Users yet" : "A-Users called " + string.Join(" and ", aUsers))}: they are other beings, who the person talks to directly, not through you. "
             + "What you can do: (1) action talk_mode: the person says they will talk or write to an A-User - set aUser and mode (voice or text). "
             + "(2) action take_me: the person asks to be taken or to go somewhere - set place (studio, living room, entrance hall, square). "
+            + "(3) action full_screen: the person asks for the full screen, or for the picture to fill the screen. (4) action leave_full_screen: the person asks to leave the full screen. "
             + "For anything else the action is none: answer the question or the greeting yourself. You cannot yet take the person to the taxi rank or the Proving Ground, nor send invitations: if asked, say you cannot do it yet. Never say you did something when the action is none.";
         var user = (before is { Length: > 0 } ? "Our conversation so far:\n" + before + "\n" : "") + "The person says: " + said;
         var answer = JsonNode.Parse(await model.AnswerAsync(system, user, schema)) as JsonObject ?? new JsonObject { ["action"] = "none", ["reply"] = "I did not understand: please say it again." };

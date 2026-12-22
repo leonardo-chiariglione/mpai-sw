@@ -38,6 +38,13 @@
   .stagebar .tabs { display:flex; gap:6px; } .stagebar .tabs button { all:unset; cursor:pointer; font-size:12px; padding:3px 9px; border-radius:20px; border:1px solid var(--line); color:var(--muted); }
   .stagebar .tabs button:hover { border-color:var(--accent); color:var(--ink); }
   .stbody { position:relative; flex:1; min-height:0; }
+  /* FULL SCREEN, ASKED OF THE APP (2026-12-22): the App has the whole window; My Command and The Response stay, small, at the bottom left */
+  body.appfull:has(.body.playing) .stage { position:fixed; inset:0; margin:0; border:0; border-radius:0; z-index:40; }
+  body.appfull:has(.body.playing) .stagebar { display:none; }
+  body.appfull:has(.body.playing) .rail { backdrop-filter:none; }
+  body.appfull:has(.body.playing) .talk { position:fixed; left:12px; width:300px; margin:0; z-index:50; padding:4px 8px; border-radius:8px; background:var(--panel); opacity:.85; }
+  body.appfull:has(.body.playing) .talk:has(#myCommand) { bottom:96px; } body.appfull:has(.body.playing) .talk:has(#answered) { bottom:12px; }
+  body.appfull:has(.body.playing) .talk #myCommand { height:44px; min-height:0; } body.appfull:has(.body.playing) .talk #answered { height:54px; min-height:0; overflow:auto; }
   .stbody iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#10141c; }
   .stmsg { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:24px; text-align:center; color:var(--muted); }
   .stmsg[hidden] { display:none; } .stmsg h3 { margin:0; color:var(--ink); font-size:19px; font-weight:600; } .stmsg .bad { color:var(--bad); }
@@ -367,6 +374,8 @@ function sendCommand(text) {
   else if (staged && stagedUrl) { frame.contentWindow.postMessage({ Kind: 'thalia-command', Text: text }, new URL(stagedUrl).origin); }
   else $('#answered').textContent = 'I do not take commands here yet: open an App.';
 }
+// Esc leaves the App's full screen also when the keys are in My Command
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('appfull')) { document.body.classList.remove('appfull'); tellLife({ type: 'mmm-command', text: 'leave full screen' }); } });
 $('#myCommand').onkeydown = e => {
   const box = e.target;
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const t = box.value.trim(); if (t) { sendCommand(t); box.select(); } }
@@ -384,6 +393,8 @@ addEventListener('message', e => {
 });
 addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
+  if (e.data?.type === 'mmm-screen') { document.body.classList.toggle('appfull', !!e.data.full); if (e.data.full) fullscreen(); }
+  if (e.data?.type === 'mmm-ready') document.body.classList.remove('appfull');
   if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers);
   if (e.data?.type === 'mmm-answer') $('#answered').textContent = e.data.text;
   if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }

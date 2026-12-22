@@ -1681,6 +1681,7 @@ async function thaliaSays(said, aUsers) {
   const r = await fetch('thalia/ask', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, before: thaliaBefore.join('\n'), aUsers: aUsers.map(a => a.Name) }) }).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!r) return { ok: false, text: 'Thalia does not answer.' };
   thaliaBefore = [...thaliaBefore, `Person: ${said}`, `Thalia: ${r.reply}`].slice(-6);
+  if (r.action === 'full_screen' || r.action === 'leave_full_screen') return setFullScreen(r.action === 'full_screen');
   if (r.wav) playAloud('data:audio/wav;base64,' + r.wav);
   const a = aUsers.find(x => x.Name === r.aUser);
   if (r.action === 'talk_mode' && a && r.mode !== 'none') { try { localStorage.setItem('mmm-talk-' + a.User, r.mode); } catch { } aUserPanel(a).setMode(r.mode); }
@@ -1766,6 +1767,7 @@ async function peteStep(step) {
     case 'leave_body': return window.mmmGhost(true) ? { ok: true, text: 'You are out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. Say: return to your body.' } : { ok: true, text: 'You are out of your body already.' };      // the H-User's own: it is done, nothing is said back
     case 'return_body': return window.mmmGhost(false) ? { ok: true, text: 'You are back in your body.' } : { ok: true, text: 'You are in your body.' };
     case 'stand_up': if (client.seated) await standUp(); return { ok: !client.seated, text: client.seated ? 'I could not stand up.' : 'I am standing.' };
+    case 'full_screen': case 'leave_full_screen': return setFullScreen(step.do === 'full_screen');
     case 'sit': if (client.seated) return { ok: true, text: 'I am sitting.' };
       if (client.at === lifeSeat(LIFE.desk)?.room) return takeMe('desk');
       if (client.at === 'MeetingRoom') return toMeeting();
@@ -1797,6 +1799,9 @@ async function deskUnderstand(said) {
   // EVERY COMMAND HAS A DESTINATION AND AN INSTRUCTION (2026-12-07): "Thalia, ..." for what is asked of the application, "<A-User>, ..." for an A-User; the comma may be left out
   // (speech has none).
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
+  // THE SCREEN NEEDS NO NAME (2026-12-22): "go full screen" is for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
+  const addressed = m && (named(m[1]) || /^(thalia|taxi|taxy|cab|cav)$/i.test(m[1]) || /^secretar/i.test(m[1]) || (client.hName && plain(m[1]) === plain(client.hName)));
+  if (!addressed) { const steps = await peteUnderstands(t, aUsers); if (steps?.length && steps.every(screenStep)) return setFullScreen(steps.at(-1).do === 'full_screen'); }
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m) return { ok: false, text: heard };
@@ -3567,23 +3572,22 @@ const showTime = () => showStatus.running ? showStatus.t + (performance.now() - 
 let showFx = null, showUi = null, showBase = null, showCue = -1, showHidden = null;
 const inSeat = () => !!(W && client && /^Theatre-Auditorium-S\d+$/.test(client.loc ?? ''));
 const showMode = () => inSeat() && !!client.showFull;      // the split view only when the person asked for it: the seat view of the Theatre is the first one
-// The bar's "Full screen" button, in the place of "CAVs", while seated in the auditorium: it takes the page to the split view of the show (and the browser to full screen); pressed again, back to the seat.
-let showBtn = null;
-function showButton() {
-  const bar = document.getElementById('bar'); if (!bar || !client) return;
-  const seat = inSeat();
-  if (!seat) client.showFull = false;
-  if (!showBtn) {
-    showBtn = barAdd(document.createElement('button'), 9);
-    showBtn.onclick = () => { client.showFull = !client.showFull; try { if (client.showFull) document.documentElement.requestFullscreen?.(); else if (document.fullscreenElement) document.exitFullscreen(); } catch { } };
-    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && client?.showFull) client.showFull = false; });
+// FULL SCREEN IS ASKED, SPOKEN OR WRITTEN (2026-12-22, the user: "i dont want a new button, i want it replaced by a vocal command go full screen or similar", "spoken or written"): in MMM show
+// and in MMM meeting. In Thalia the App is given the whole window by Thalia (a browser gives full screen only to a key press or a click, and a command understood later is neither); in the
+// auditorium of the Theatre it is also the split view of the show. "Leave full screen" or Esc comes back.
+async function setFullScreen(on) {
+  client.showFull = on && inSeat();
+  client.full = on;
+  if (inThalia) tellThalia({ type: 'mmm-screen', full: on });
+  else {
+    try { if (on) await document.documentElement.requestFullscreen(); else if (document.fullscreenElement) await document.exitFullscreen(); }
+    catch { if (!client.showFull) return { ok: false, text: 'The browser gives full screen only to a key press: press F11.' }; }
   }
-  const text = client.showFull ? 'Back to the seat' : 'Full screen';
-  if (showBtn.textContent !== text) showBtn.textContent = text;
-  showBtn.title = client.showFull ? 'Back to your seat in the auditorium.' : 'The Theatre and the Square side by side, full screen, with the Cues.';
-  const want = seat ? '' : 'none'; if (showBtn.style.display !== want) showBtn.style.display = want;
-  const cav = seat ? 'none' : ''; for (const b of bar.querySelectorAll('button')) if (b.textContent === 'CAVs' && b.style.display !== cav) b.style.display = cav;
+  return { ok: true, text: on ? 'Full screen. To come back, say or write "leave full screen", or press Esc.' : 'Out of full screen.' };
 }
+addEventListener('keydown', e => { if (e.key === 'Escape' && client?.full) setFullScreen(false); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !inThalia && client?.full) setFullScreen(false); });
+const screenStep = s => s.do === 'full_screen' || s.do === 'leave_full_screen';
 
 function showBuild() {
   const T = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -3680,7 +3684,7 @@ function showPoll() {
   }
 }
 function showFrame(dt) {
-  showButton();
+  if (!inSeat()) client.showFull = false;
   if (inSeat()) { showPoll(); showArms(showTime()); }
   if (!showMode()) {
     if (showBase) { hemi.intensity = showBase.hemi; hemi.color.setHex(0xffffff); hemi.groundColor.copy(showBase.ground); sun.intensity = showBase.sun; showEnv(1); scene.background = showBase.bg; showBase = null; labels.domElement.style.display = ''; if (showUi) showUi.style.display = 'none'; for (const e of showHidden ?? []) e.style.display = ''; showHidden = null; if (showFx) for (const k of ['white', 'amber', 'spot']) { showFx[k].l.intensity = 0; showFx[k].b.visible = false; } }
