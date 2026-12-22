@@ -52,6 +52,7 @@ public sealed class AoeAimProcessor : IAimProcessor
     private readonly string _commandPort;
     private readonly string _povPort;
     private readonly string _objectPort;  // the Audio Object in (OSD-AUO)
+    private string? _given;              // the Audio Object last given
     private readonly string _objectOut;   // the Audio Object out (OSD-AUO)
     private readonly string _reportOut;
 
@@ -187,7 +188,10 @@ public sealed class AoeAimProcessor : IAimProcessor
         if (made is null) made = _composed;
         _composed = null;
         var given = made ?? _open;
-        if (given is not null) outputs[_objectOut] = MpaiJson.ToJson(_aoe.Materialize(given));
+        // A question about what is kept, or a call with no command, gives it again only when it has changed: it holds the sound, and is large.
+        var asks = !message.Ports.TryGetValue(_commandPort, out var asked) || string.IsNullOrWhiteSpace(asked) || CommandReader.Read(asked, out _)?.UserCommandRQ?.ListedObjects is not null;
+        if (given is not null && MpaiJson.ToJson(_aoe.Materialize(given)) is var audio && (objectJson is not null || !asks || audio != _given))
+            outputs[_objectOut] = _given = audio;
         return Task.FromResult(new Message
         {
             MessageId   = Guid.NewGuid().ToString(),

@@ -87,15 +87,20 @@ public sealed class AseAimProcessor : IAimProcessor
         lock (_one) return ProcessOne(message);
     }
 
+    // The Audio Scene last given. A question about what is kept, or a call with no command, gives it again only when it has changed: it holds the sounds, and is large.
+    private string? _given;
+
     private Task<Message> ProcessOne(Message message)
     {
         var outputs = new Dictionary<string, string>();
+        bool arrivedScene = false, edits = false;
 
         // 1. opening, by Port.
         if (message.Ports.TryGetValue(_scenePort, out var sceneJson) && !string.IsNullOrWhiteSpace(sceneJson))
         {
             var arrived = MpaiJson.FromJson<AudioSceneDescriptors>(sceneJson);
             var id = BasicSceneOf(arrived);
+            arrivedScene = true;
             // A Scene the storage does not hold cannot be opened: the one open stays, and nothing is raised - an AIM that threw would stop the Module.
             if (id is not null && _ase.Has(id))
             {
@@ -118,6 +123,7 @@ public sealed class AseAimProcessor : IAimProcessor
             else
             {
                 var report = new CommandReport(command);
+                edits = command.UserCommandRQ?.ListedObjects is null;
                 if (command.UserCommandRQ?.RevokedUserCommandID is { } revoked) _undo.Revoke(revoked, report);
                 else
                 {
@@ -139,7 +145,8 @@ public sealed class AseAimProcessor : IAimProcessor
             _open = _ase.SetBasicSceneListener(_open, pov).AssetId;
 
         // 3. the open Scene, as it now stands.
-        if (_open is not null) outputs[_sceneOut] = MpaiJson.ToJson(Given(_open));
+        if (_open is not null && MpaiJson.ToJson(Given(_open)) is var scene && (arrivedScene || edits || pov is not null || scene != _given))
+            outputs[_sceneOut] = _given = scene;
         return Task.FromResult(new Message
         {
             MessageId   = Guid.NewGuid().ToString(),

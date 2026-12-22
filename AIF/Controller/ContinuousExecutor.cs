@@ -542,6 +542,7 @@ public sealed partial class ContinuousExecutor
         var aim = leaf.Instance;
         var ports = new Ports(this, leaf);
         var supplied = false;
+        var pause = FirstPause;
         while (!host.IsStopped && !host.IsDead(aim))
         {
             try
@@ -574,9 +575,18 @@ public sealed partial class ContinuousExecutor
             catch (Exception failure)
             {
                 if (!Failed(leaf, $"it threw: {failure.Message}")) return;
+                // An AIM that reads its own Ports may fail again the moment it is started: the next start waits, longer each time. With no wait, one AIM that could not
+                // run was started without end, and what was said of it filled the disk.
+                if (host.Processor(aim) is IAimRunner)
+                {
+                    try { await Task.Delay(pause, host.Stopping); } catch (OperationCanceledException) { return; }
+                    pause = TimeSpan.FromTicks(Math.Min(pause.Ticks * 2, LongestPause.Ticks));
+                }
             }
         }
     }
+
+    private static readonly TimeSpan FirstPause = TimeSpan.FromMilliseconds(100), LongestPause = TimeSpan.FromMinutes(5);
 
     // RestartLimit, then the policy (M3215 3.3): an AIM that fails is DEGRADED and
     // started again at most RestartLimit times; beyond them the composite's

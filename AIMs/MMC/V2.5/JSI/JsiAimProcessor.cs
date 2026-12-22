@@ -201,6 +201,7 @@ public sealed class JsiAimProcessor : IAimProcessor
                 try { text = MpaiJson.FromJson<BasicTextObject>(request)?.GetText() ?? ""; }
                 catch (JsonException) { return Message.Error(message.MessageId, InstanceId, "the request is not a Text Object"); }
                 if (IsNoise(text)) text = "";           // what a recogniser writes for a noise: nothing is said, nothing is answered
+                if (_guide is not null) text = _guide.Unaddressed(text);
                 if (!string.IsNullOrWhiteSpace(text))
                 {
                     if (Refreshing && (_stale || _chain >= 0))

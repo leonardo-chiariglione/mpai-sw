@@ -122,6 +122,18 @@ public sealed class ApplicationContext
     // What is said, without the language model, to a request that no rule matched and that says nothing the application knows (Try), and to one that names a thing but gives what is needed
     // for it nowhere (Asks: words and what to say).
     public string Try => Text("Try");
+
+    // A COMMAND MAY NAME WHOM IT IS FOR, IN FRONT OF IT ("Thalia, save the scene as ZC"): the names the application is addressed by (Destinations) are taken off, and the rest is the request.
+    public string Unaddressed(string request)
+    {
+        foreach (var name in Texts("Destinations"))
+        {
+            var rest = System.Text.RegularExpressions.Regex.Replace(request, @"^\s*" + System.Text.RegularExpressions.Regex.Escape(name) + @"\b\s*[,:]?\s*", "",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (rest.Length > 0 && rest != request) return rest;
+        }
+        return request;
+    }
     public IReadOnlyList<(IReadOnlyList<string> Words, string Say)> Asks =>
         (Root["Asks"] as JsonArray)?.OfType<JsonObject>().Select(a => ((IReadOnlyList<string>)Texts(a, "Words"), (string?)a["Say"] ?? "")).ToList() ?? [];
 
