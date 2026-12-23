@@ -14,6 +14,17 @@
         "Say stop to pause the conversation, and press Continue to go on.",
         "Close the window, or press Stop in Thalia, to end the App."
     ],
+    "WebManual": [
+        "**Register** first with the Register for access application: the CAV knows you from that.",
+        "Press **Run** and wait until the App shows its Start button (starting may take some time because Models may need to be loaded).",
+        "Press **Start** and **allow** the microphone and the camera if the browser asks. The **Voice** button must be blue for the CAV to hear you; with **Text**, type your answers and press Enter.",
+        "The avatar welcomes you and asks whether you want a ride: **look** at the camera and **answer** yes or no.",
+        "If you say yes, **look** at the camera and **say** your passphrase when asked.",
+        "If the CAV knows your face and voice, it greets you by name; if not, it says you are not eligible and the ride ends.",
+        "Then **talk**: the avatar answers each thing you say.",
+        "Say **stop** to pause the conversation and press **Continue** to go on.",
+        "Press **Stop** to end the App."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-CAV V2.0",

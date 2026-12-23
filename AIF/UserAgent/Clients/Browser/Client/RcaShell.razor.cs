@@ -51,7 +51,7 @@ public partial class RcaShell : ComponentBase
             try { intro = await Directory().DescriptorAsync(directApp); } catch { }
         if (intro is { Start.Length: > 0 }) Instruction = intro.Start;      // what the App says before Start (app.json: Start)
         // HOW TO USE IT beside the steps of Register for access and Qualify for access (2026-12-19): the lines of the App's own descriptor, as the picker shows them
-        if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA" or "AES" or "SME" or "SRS")
+        if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA" or "AES" or "SME" or "SRS")
             try { accessManual = [.. System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync("api/appinfo/" + directApp))!["manual"]!.AsArray().Select(x => (string)x!)]; } catch { }
     }
 

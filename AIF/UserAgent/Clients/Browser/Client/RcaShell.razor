@@ -37,14 +37,14 @@ else if (directApp == "EAE")
 {
   <Mpai.RcaWeb.Eae.EaeShell />   @* Enhanced Audioconference Experience has a page of its own (Eae\EaeShell.razor) *@
 }
-else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA" or "AES" or "SME" or "SRS")
+else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA" or "AES" or "SME" or "SRS")
 {
 @* REGISTER FOR ACCESS and QUALIFY FOR ACCESS, ARRANGED AS THE HEALTH FRONT END IS (2026-12-19, the user): the title and what it is on top, the steps as numbered boxes on the left, "How to use it" on the right.
    The same engine as every App of this shell (Start, Stop, the words typed, Voice and Text); only the page is laid out so. *@
 <div class="asm hfe acc">
   <header>
     <h1>@(intro?.Name ?? AppTitle)</h1>
-    <p>@BoldText.Of(intro?.Description ?? "")</p>
+    <p>@BoldText.Of(directApp == "HCI" ? (intro?.Description ?? "").Split("\n\n")[0] : intro?.Description ?? "")</p>   @* HCI: its first paragraph; the rest is what How to use it says *@
   </header>
   <div class="said"><div class="answer">@Instruction</div></div>
 
@@ -103,6 +103,15 @@ else if (directApp is "ACR" or "MAC" or "MTS" or "MCA" or "CPP" or "AMQ" or "MQA
     <div class="own step">
       <h2>Say a sentence</h2>
       <p class="note">Make sure that your microphone is active.</p>
+    </div>
+    }
+    @* HUMAN-CAV INTERACTION (2026-12-23, the user: the same rich page as the other Apps): as Audio Scene Management, Start and In the MKG; the box appears when the CAV waits for typed words *@
+    @if (directApp == "HCI" && typing)
+    {
+    <div class="own step">
+      <h2>Type your answer</h2>
+      <textarea id="typed" rows="2" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
+      <div class="picks"><button class="act go" @onclick="SendTyped">Enter</button></div>
     </div>
     }
     @* SAY IT IN A LANGUAGE (2026-12-19, the user): the same page; the languages are chosen here and the sentence is said or typed here *@

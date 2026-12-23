@@ -10,6 +10,8 @@ nodes = {n['id']: n for n in json.JSONDecoder().raw_decode(s[i:])[0]['nodes']}
 def fig(n):
     f = n.get('fig') or ''
     return SITE + f if f and not f.startswith('http') else f
+# A figure the MKG page does not have yet: the Reference Model of the specification's own page
+FIGS = {'CAV-HCI-V2.0': 'https://mpai.community/wp-content/uploads/2026/11/human-cav-interaction-figure-1-v3.png'}
 out, missing = {}, []
 for f in sorted(glob.glob(os.path.join(ROOT, 'Apps/*/*/app.json'))):
     d = json.load(open(f, encoding='utf-8-sig')); app = os.path.basename(os.path.dirname(f))
@@ -20,7 +22,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'Apps/*/*/app.json'))):
         std = d['Standard'].replace('MPAI-', '').split(' ')[0]
         n = next((x for x in nodes.values() if x['kind'] == 'Part' and x['label'] == std + '-' + (d.get('UseCase') or '')), None)
     if not n: missing.append((app, mod, d.get('Standard'))); continue
-    out[app] = {'aim': n['label'], 'kind': n['kind'], 'link': SITE + '#' + n['id'].replace(':', '%3A'), 'fig': fig(n)}
+    out[app] = {'aim': n['label'], 'kind': n['kind'], 'link': SITE + '#' + n['id'].replace(':', '%3A'), 'fig': fig(n) or FIGS.get(n['label'], '')}
 json.dump(out, open(os.path.join(ROOT, 'AIF/UserAgent/Clients/Browser/Client/wwwroot/mkg-apps.json'), 'w', encoding='utf-8'), indent=1)
 print(len(out), 'apps;', len([v for v in out.values() if v['fig']]), 'with a figure; no node:', missing)
 for k, v in out.items(): print(k, v['aim'], v['kind'], bool(v['fig']))
