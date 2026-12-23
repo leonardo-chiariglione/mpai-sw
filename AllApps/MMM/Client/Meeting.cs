@@ -79,14 +79,16 @@ public static class Meeting
 
     // The PA of the MM-Move of a Persona to a seat, and the Rights over it: the same Process Action in both, as in Use Case 2. A Persona is its User's own:
     // the User brings, for this meeting, the one it chooses of its Personae; the right is for that Persona and that seat.
-    public static string SitID(string persona) => $"PA-Sit-{persona}";
+    // THE RIGHT TO SIT, AND TO SPEAK, IS OF A LOCATION, NOT OF A SEAT (2026-12-23): the Meeting Room, the auditorium, the studio - and covers the seats in it. A seat is named <Location>-S<n>.
+    public static string LocationOfSeat(string seat) => System.Text.RegularExpressions.Regex.Replace(seat, @"-S\d+$", "");
+    public static string SitID(string persona, string seat) => $"PA-Sit-{persona}-{LocationOfSeat(seat)}";
     public static JsonObject SitPA(string persona, string seat) =>
-        Uc2.PA("MMM-2MP-V3.0", "MMMove", SitID(persona), ("RQ1", "Nil", "ItemID", persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(seat)));
+        Uc2.PA("MMM-2MP-V3.0", "MMMove", SitID(persona, seat), ("RQ1", "Nil", "ItemID", persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(LocationOfSeat(seat))));
 
     // The right to place what it says - a Speech Object - at its seat: the seat is where it is heard from.
-    public static string SpeakID(string user) => $"PA-Speak-{user}";
+    public static string SpeakID(string user, string seat) => $"PA-Speak-{user}-{LocationOfSeat(seat)}";
     public static JsonObject SpeakPA(string user, string seat) =>
-        Uc2.PA("MMM-2DP-V3.0", "MMAdd", SpeakID(user), ("RQ2", "At", "MLocationID", seat));
+        Uc2.PA("MMM-2DP-V3.0", "MMAdd", SpeakID(user, seat), ("RQ2", "At", "MLocationID", LocationOfSeat(seat)));
 
     // The right to share a screen in the room - to place a Visual Object that is a stream there: the convener's only, for now.
     public static string ShareID(string user) => $"PA-Share-{user}";
@@ -228,7 +230,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             m.GiveHome(owner, m.HomeItemsOf(owner));
             giver = new MmmClient(http, owner, m.TokenOf(owner)); right = $"Req-{user}-Sit";
         }
-        var r = await giver.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights(right, "May", "Granted", Meeting.SitID(persona))]));
+        var r = await giver.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights(right, "May", "Granted", Meeting.SitID(persona, seatId))]));
         return r.Http is >= 200 and < 300;
     }
 
@@ -1024,8 +1026,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         await Doors(user, false);
         if (user == convener) await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SharePA(user), Uc2.Rights($"Share-Revoke-{user}", "May Not", "Granted", Meeting.ShareID(user))]));
         if (personaOf.TryGetValue(user, out var persona) && seatOf.TryGetValue(user, out var seatId))
-            await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights($"Seat-Revoke-{persona}", "May Not", "Granted", Meeting.SitID(persona)),
-                                                                       Meeting.SpeakPA(user, seatId), Uc2.Rights($"Speak-Revoke-{user}", "May Not", "Granted", Meeting.SpeakID(user))]));
+            await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights($"Seat-Revoke-{persona}", "May Not", "Granted", Meeting.SitID(persona, seatId)),
+                                                                       Meeting.SpeakPA(user, seatId), Uc2.Rights($"Speak-Revoke-{user}", "May Not", "Granted", Meeting.SpeakID(user, seatId))]));
         await Say(building, $"Left-{user}-{++sequence}", secId, $"left;user={user}");
     }
 
@@ -1051,8 +1053,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         Note(user, $"seat {seatId}");
         var pa = Meeting.SitPA(persona, seatId);   // the Persona the User brings: the right is for it (a User moves only Personae it owns, whatever it is told)
         // ...and the right to place what it says at that seat.
-        await building.PerformAsync("Rights Change", Uc2.C(user, with: [pa, Meant(Uc2.Rights($"Seat-Right-{persona}", "May", "Granted", Meeting.SitID(persona))),
-                                                                   Meeting.SpeakPA(user, seatId), Meant(Uc2.Rights($"Speak-Right-{user}", "May", "Granted", Meeting.SpeakID(user)))]));
+        await building.PerformAsync("Rights Change", Uc2.C(user, with: [pa, Meant(Uc2.Rights($"Seat-Right-{persona}", "May", "Granted", Meeting.SitID(persona, seatId))),
+                                                                   Meeting.SpeakPA(user, seatId), Meant(Uc2.Rights($"Speak-Right-{user}", "May", "Granted", Meeting.SpeakID(user, seatId)))]));
         if (user == convener)            // the convener's: to share a screen in the room (the others see it)
             await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SharePA(user), Meant(Uc2.Rights($"Share-Right-{user}", "May", "Granted", Meeting.ShareID(user)))]));
         await Doors(user, true);         // in the world of the MMM: and the right to go through the doors of the building to it
@@ -1065,7 +1067,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         var yaw = double.Parse(seat["yaw"], CultureInfo.InvariantCulture);
         var pa = Meeting.SitPA(secPersona, seat["seat"]);
         await secretary.PerformAsync("MM-Move", Uc2.C(secPersona, from: secId == Meeting.Secretary ? "MVS" : (string?)m.InfoOf(secId)?["Location"] ?? "MVS", to: seat["seat"],
-            with: [SeatedAt($"SA-Secretary-Seat", yaw), pa, Uc2.Rights($"Seat-Move-{secPersona}", "May", "Acquired", Meeting.SitID(secPersona))]));
+            with: [SeatedAt($"SA-Secretary-Seat", yaw), pa, Uc2.Rights($"Seat-Move-{secPersona}", "May", "Acquired", Meeting.SitID(secPersona, seat["seat"]))]));
     }
 
     // The Spatial Attitude of a Persona at its seat: at the seat's centre, looking at the table's.

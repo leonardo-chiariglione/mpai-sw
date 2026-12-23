@@ -77,7 +77,7 @@ public static class MeetingUseCase
             var seat = Meeting.ParseSeat(told);
             var move = await who.PerformAsync("MM-Move", Uc2.C(persona, from: "MVS", to: seat["seat"],
                 with: [MeetingServices.SeatedAt($"SA-{persona}-Seat", double.Parse(seat["yaw"], CultureInfo.InvariantCulture)), Meeting.SitPA(persona, seat["seat"]),
-                       Uc2.Rights($"Seat-Move-{persona}", "May", "Acquired", Meeting.SitID(persona))]));
+                       Uc2.Rights($"Seat-Move-{persona}", "May", "Acquired", Meeting.SitID(persona, seat["seat"]))]));
             if (move.Http == 200) seatOfUser[who.ProcessID] = seat["seat"];
             return move.Http == 200 ? $"seated at {seat["seat"]}" : $"move {move.Http}";
         }

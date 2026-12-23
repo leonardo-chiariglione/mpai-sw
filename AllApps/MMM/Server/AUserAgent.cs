@@ -491,7 +491,7 @@ public sealed partial class AUserAgent
         }
         if (GrantSeat is null || !await GrantSeat(User, Persona, id)) { Say("A-User", $"I was not given a seat in the {name}."); return false; }
         var pa = $"PA-Sit-{Persona}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
-        var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(id)));
+        var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(Mpai.Mmm.Client.Meeting.LocationOfSeat(id))));
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw > 180 ? yaw - 360 : yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
         if (r.Http is >= 200 and < 300) Did($"I am sitting in the {name}."); else Say("A-User", $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
         return r.Http is >= 200 and < 300;

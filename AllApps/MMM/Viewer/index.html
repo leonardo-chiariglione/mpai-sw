@@ -1259,7 +1259,7 @@ function lifeSeat(id) {
 async function sitAt(user, persona, from, seat, yaw, token) {
   const pa = `PA-Sit-${persona}-${Date.now()}`;
   const sitPA = { Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
-    MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.seat, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
+    MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.room, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
   const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
   // MPAI grants the Right to sit there (the Manager asks, for its Persona or one of its A-Users')
   const g = await fetch(`life/seat?persona=${encodeURIComponent(persona)}&seat=${encodeURIComponent(seat.seat)}`, { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } });
@@ -2076,9 +2076,9 @@ async function sitNearby() {
 }
 async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from where it is (the Square, or the meeting room) with the right MPAI gave
   if (client.taking) return; client.taking = true;
-  const pa = `PA-Sit-${client.persona}`;
+  const pa = `PA-Sit-${client.persona}-${seat.room}`;      // the right to sit is of the Location (the room), and covers its seats: the same name as the right MPAI gave for it
   const sitPA = { Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
-    MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.seat, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
+    MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.room, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
   const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + client.persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
   const yaw = Number(seat.yaw);
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: seat.seat, With: [spatial('SA-' + client.name + '-Seat', 0, 0, yaw), sitPA, right] });

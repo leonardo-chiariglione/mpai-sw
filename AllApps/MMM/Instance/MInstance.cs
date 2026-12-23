@@ -1443,8 +1443,15 @@ public sealed class MInstance
 
     private bool SamePA(string a, string b) => a == b || (Template(a) is { } x && Template(b) is { } y && x == y);
 
-    private static bool Matches(PA t, string action, string? nil, string? target) =>
-        t.Action == action && (t.Nil is null || t.Nil == nil) && (t.Target is null || t.Target == target);
+    // A RIGHT OF A LOCATION COVERS WHAT IS IN IT (2026-12-23): the right to sit, or to speak, is of the Meeting Room or of an auditorium, and holds at each of its seats - May and May Not alike.
+    private bool Matches(PA t, string action, string? nil, string? target)
+    {
+        if (t.Action != action || !(t.Nil is null || t.Nil == nil)) return false;
+        if (t.Target is null || t.Target == target) return true;
+        for (var (l, d) = (target, 0); l is not null && d < 8 && items.TryGetValue(l, out var it); l = it.Location, d++)
+            if (l == t.Target) return true;
+        return false;
+    }
 
     // A HOME IS ITS OWNER'S (2026-12-08: "I have all rights to my apartment, my A-Users have the right to do what I request them to do"): the Manager's H-User holds the Rights to
     // the home - the building, its rooms, doors and seats - and nobody else has a standing Right there; what the owner gives for a request ("Req-...") stays until it is withdrawn.
@@ -1980,6 +1987,13 @@ public sealed class MInstance
                 if ((string?)p["ID"] is { } id && !processes.ContainsKey(id))
                 { processes[id] = new Process { ID = id, Kind = (string?)p["Kind"] ?? "User", HumanID = (string?)p["HumanID"], Autonomous = (bool?)p["Autonomous"] ?? false, Token = (string?)p["Token"] }; users++; }
             foreach (var (k, v) in state["Holdings"]?.Deserialize<Dictionary<string, List<string>>>() ?? []) holdings[k] = v;
+            // A WITHDRAWAL THAT NO LONGER SAYS OF WHICH SEAT (2026-12-23): until now one name, PA-Sit-<Persona>, was the right to sit at whatever seat was last taken, so a "May Not" left from a
+            // meeting came to mean a seat of the Theatre and took the sight of the Theatre away. Such withdrawals are of meetings long closed and their seat cannot be told: they are not kept.
+            bool Seatless(string right) => items.GetValueOrDefault(right)?.Body is { } b && (string?)b["RightsID"] is { } rid
+                && (rid.StartsWith("Seat-Revoke-", StringComparison.Ordinal) ? "PA-Sit-" + rid["Seat-Revoke-".Length..]
+                    : rid.StartsWith("Speak-Revoke-", StringComparison.Ordinal) ? "PA-Speak-" + rid["Speak-Revoke-".Length..] : null) is { } oldName
+                && Entries(b).Any(e => e.Verb == "May Not" && e.PAs.Contains(oldName));
+            foreach (var held in holdings.Values) held.RemoveAll(Seatless);
             foreach (var (k, v) in state["Inboxes"]?.Deserialize<Dictionary<string, List<string>>>() ?? [])
                 if (processes.GetValueOrDefault(k)?.Kind != "Service") inboxes[k] = v.Where(items.ContainsKey).ToList();
             foreach (var (k, v) in state["Models"]?.Deserialize<Dictionary<string, string>>() ?? []) models[k] = v;
