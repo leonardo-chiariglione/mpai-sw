@@ -22,6 +22,7 @@ var pause = demo >= 0 && !manual && demo + 1 < args.Length && double.TryParse(ar
 const int Steps = 19;
 
 var repo = AppContext.BaseDirectory;
+Mpai.Core.AimLog.ToConsole();   // why an AIM failed is in the log (2026-12-23: a voice failed and the log did not say why)
 while (repo is not null && !Directory.Exists(Path.Combine(repo, "AllApps", "MMM", "Viewer"))) repo = Path.GetDirectoryName(repo.TrimEnd(Path.DirectorySeparatorChar));
 if (repo is null) { Console.Error.WriteLine("The repository (AllApps/MMM/Viewer, schemas) is not above this program."); return 1; }
 

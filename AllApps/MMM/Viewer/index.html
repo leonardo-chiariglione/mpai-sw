@@ -1193,7 +1193,7 @@ function aUserPanel(a = null) {
       // THE WINDOW SHOWS THE RESPONSE TO THE LAST COMMAND (2026-12-07), and nothing before one is given; the commands themselves are brought back with the arrows.
       if (e.who === 'You') { commands.push(e.text); at = commands.length; logEl.textContent = ''; } else if (commands.length) logEl.textContent = e.text;
       if (client.oneWindow && heardBefore && e.who !== 'You') deskShows((a?.Name ?? 'A-User') + (e.who === 'Heard' ? ' hears' : ''), e.text, undefined, e.seq);
-      if (heardBefore && e.speech && aUserMode(a?.User ?? 'A') !== 'text') fetch('auser/speech/' + encodeURIComponent(e.speech) + qs, { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) playAloud(URL.createObjectURL(b)); });
+      if (heardBefore && e.speech) fetch('auser/speech/' + encodeURIComponent(e.speech) + qs, { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) playAloud(URL.createObjectURL(b), true); });
     }
   };
   poll().then(() => heardBefore = true); setInterval(poll, 1500);
@@ -1366,8 +1366,9 @@ async function myMmmLife(info) {
 // ONE COMMAND WINDOW (2026-12-07): a sentence that begins with a name is for that A-User, one that begins with "MMM" is for the M-Instance. The window shows the response to the
 // last command, and nothing before one is given; the up and down arrows bring the commands back.
 let thaliaAloud = false, playing = 0;                      // inside Thalia: Voice is chosen; what is being played now
-function playAloud(url) {
-  if (inThalia && !thaliaAloud) return;                      // Text: the answers are written only
+// A PERSONA IS HEARD (2026-12-23, the user: whether the person types or speaks the orders, the Personae speak aloud): persona=true is never muted by Text
+function playAloud(url, persona = false) {
+  if (!persona && inThalia && !thaliaAloud) return;          // Text: Thalia's own answers are written only
   const a = new Audio(url); playing++;
   let done = false; const end = () => { if (!done) { done = true; playing--; } };
   a.onended = a.onerror = end; document.dispatchEvent(new CustomEvent('mmm-playing'));

@@ -69,9 +69,15 @@ public sealed class SummaryServices(string root, string model = "llama3.1") : ID
             TextQualifierID = Guid.NewGuid().ToString(),
             Attributes = new TextAttributes { Language = new Language { LanguageCode = language, LanguageFormat = LanguageFormat.Iso639_1 } }
         };
-        var given = await speaker.AdvanceAsync(new ControllerApi.Datum("OSD-BTO-V1.5", 1, MpaiJson.ToJson(BasicTextObject.FromText(text, qualifier))));
-        var speech = given.FirstOrDefault(d => d.DataType == "OSD-BSO-V1.5" && d.PortNumber == 1);
-        var wav = speech.Json is null ? Array.Empty<byte>() : PortObjects.ReadSpeech(speech.Json).Data;
+        // TRIED TWICE (2026-12-23: a voice failed on the server and a Persona said nothing at all)
+        var wav = Array.Empty<byte>();
+        for (var attempt = 1; attempt <= 2 && wav.Length < 44; attempt++)
+        {
+            var given = await speaker.AdvanceAsync(new ControllerApi.Datum("OSD-BTO-V1.5", 1, MpaiJson.ToJson(BasicTextObject.FromText(text, qualifier))));
+            var speech = given.FirstOrDefault(d => d.DataType == "OSD-BSO-V1.5" && d.PortNumber == 1);
+            wav = speech.Json is null ? Array.Empty<byte>() : PortObjects.ReadSpeech(speech.Json).Data;
+            if (wav.Length < 44) Console.WriteLine($"Voice: nothing was spoken at attempt {attempt} of \"{text}\"");
+        }
         if (wav.Length < 44) throw new InvalidOperationException($"no voice spoke the summary in '{language}'");
         var rate = BitConverter.ToInt32(wav, 24);
         var pcm = Mpai.Mmm.Client.Speech.PcmOfWav(wav);

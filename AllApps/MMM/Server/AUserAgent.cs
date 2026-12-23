@@ -496,7 +496,7 @@ public sealed partial class AUserAgent
     {
         if (!meeting || Where() is not { } where || words.StartsWith("All right: when ", StringComparison.Ordinal)) return;
         var place = RoomOf(where);      // a voice is heard where the speaker is
-        var spoken = DoorUseCase.AudioObject($"Speech-{User}-{DateTime.UtcNow:yyyyMMddHHmmss}-{++made}", DoorUseCase.PcmOf(avatar) ?? new byte[3200], OthersSpeech.SaidBy + User.Split('-')[0] + ": " + words);
+        var spoken = DoorUseCase.AudioObject($"Speech-{User}-{DateTime.UtcNow:yyyyMMddHHmmss}-{++made}", DoorUseCase.PcmOf(avatar) is { Length: > 0 } pcm ? pcm : new byte[3200], OthersSpeech.SaidBy + User.Split('-')[0] + ": " + words);
         var id = (string)spoken["AudioObjectID"]!;
         await MayAddAsync(place);
         var r = await me.PerformAsync("MM-Add", Uc2.C(id, at: place, with: [spoken, DoorUseCase.Attitude($"SA-{id}", 0, 0, 0)]));
@@ -1062,7 +1062,10 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
     {
         public async Task<JsonObject> SynthesiseAsync(string text)
         {
-            var pcm = male ? await tts.SynthesiseMaleAsync(text) : await tts.SynthesiseAsync(text, "en");
+            // A FAILED VOICE DOES NOT LOSE THE WORDS (2026-12-23: Pete did not answer "Who are you?"): the speech is then silent and carries the words
+            byte[] pcm;
+            try { pcm = male ? await tts.SynthesiseMaleAsync(text) : await tts.SynthesiseAsync(text, "en"); }
+            catch (Exception e) { Console.WriteLine($"Voice: {e.Message} The words go without sound: \"{text}\""); pcm = []; }
             var speech = BasicSpeechObject.FromData(DoorUseCase.Wav(pcm), new SpeechQualifier
             {
                 SpeechQualifierID = PgmAim.NewId("sq"),
@@ -1072,7 +1075,9 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
                     TransportFormats = new SpeechTransportFormats { FileFormat = SpeechFileFormat.Wav }
                 }
             });
-            return (JsonObject)JsonNode.Parse(MpaiJson.ToJson(speech))!;
+            var made = (JsonObject)JsonNode.Parse(MpaiJson.ToJson(speech))!;
+            if (pcm.Length == 0 && text.Length > 0) made["DescrMetadata"] = text.Length <= 2048 ? text : text[..2048];
+            return made;
         }
     }
 }
