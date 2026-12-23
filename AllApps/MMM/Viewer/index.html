@@ -1576,9 +1576,7 @@ async function toTheShow(info) {
   if (!r.ok) { client.say['MMM show'] = `MMM show: ${r.text}`; return; }
   const s = free[0];
   await takeSeat({ seat: s.id, x: th.x + aud.x + s.x, y: th.y + aud.y + s.y, yaw: s.yaw, room: aud.id });
-  client.say['MMM show'] = client.loc === s.id ? 'You are in your seat in the auditorium, facing the stage.' : `MMM show: you could not be seated. ${client.status ?? ''}`;
-  // the person in the auditorium starts the show if none is going on (one at a time)
-  if (client.loc === s.id) fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => { });
+  client.say['MMM show'] = client.loc === s.id ? 'You are in your seat in the auditorium, facing the stage. Say or write "start the show" when you are ready.' : `MMM show: you could not be seated. ${client.status ?? ''}`;
 }
 // MMM SELF-DRIVE (2026-12-18, the user: "the app where an H-user calls its CAV, then visits MMM-city"): its own CAV is called (the same call as Pete's
 // "call my CAV": its Process starts and its vehicle waits in front of the Apartment). The person walks up to it and speaks to it: "CAV, take me out for a ride" (the CAV opens its door to its
@@ -1702,7 +1700,8 @@ async function peteUnderstands(said, aUsers) {
     const i = steps.map(s => s.do).lastIndexOf('go_to_place');
     if (i >= 0) steps.splice(i + 1, 0, { do: 'sit', target: '' });
   }
-  return steps;
+  // the model adds a full screen to "let the show begin": only words that speak of the screen ask for it
+  return steps?.some(s => s.do === 'start_show') && !/screen/i.test(said) ? steps.filter(s => s.do !== 'full_screen') : steps;
 }
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; return null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
@@ -1763,6 +1762,13 @@ async function callMyCav() {
   }
   return { ok: false, text: 'Your CAV did not come.' };
 }
+// THE SHOW STARTS WHEN IT IS ASKED (2026-12-23: it started by itself as one sat down, before one was ready to see it): "start the show", spoken or written, from a seat of the auditorium
+async function startShow() {
+  if (!inSeat()) return { ok: false, text: 'Go to the Theatre and sit there first, then say "start the show".' };
+  const r = await fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.ok ? x.json() : null).catch(() => null);
+  if (!r) return { ok: false, text: 'The show could not be started.' };
+  return { ok: true, text: r.started ? 'The show begins.' : 'The show is going on already.' };
+}
 async function peteStep(step) {
   const target = String(step.target ?? '');
   switch (step.do) {
@@ -1775,6 +1781,7 @@ async function peteStep(step) {
     case 'return_body': return window.mmmGhost(false) ? { ok: true, text: 'You are back in your body.' } : { ok: true, text: 'You are in your body.' };
     case 'stand_up': if (client.seated) await standUp(); return { ok: !client.seated, text: client.seated ? 'I could not stand up.' : 'I am standing.' };
     case 'full_screen': case 'leave_full_screen': return setFullScreen(step.do === 'full_screen');
+    case 'start_show': return startShow();
     case 'sit': if (client.seated) return { ok: true, text: 'I am sitting.' };
       if (client.at === lifeSeat(LIFE.desk)?.room) return takeMe('desk');
       if (client.at === 'MeetingRoom') return toMeeting();
@@ -1812,9 +1819,10 @@ async function deskUnderstand(said) {
   if (heldName && Date.now() < heldName.until && !named(t.split(/[\s,:]/)[0])) t = `${heldName.name}, ${t}`;
   heldName = null;
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
-  // THE SCREEN NEEDS NO NAME (2026-12-22): "go full screen" is for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
+  // THE SCREEN AND THE SHOW NEED NO NAME (2026-12-22, 2026-12-23): "go full screen" and "start the show" are for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
   const addressed = m && (named(m[1]) || /^(thalia|taxi|taxy|cab|cav)$/i.test(m[1]) || /^secretar/i.test(m[1]) || (client.hName && plain(m[1]) === plain(client.hName)));
-  if (!addressed) { const steps = await peteUnderstands(t, aUsers); if (steps?.length && steps.every(screenStep)) return setFullScreen(steps.at(-1).do === 'full_screen'); }
+  if (!addressed) { const steps = await peteUnderstands(t, aUsers); if (steps?.length && steps.every(screenStep)) return setFullScreen(steps.at(-1).do === 'full_screen');
+    if (steps?.length === 1 && steps[0].do === 'start_show') return startShow(); }
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m) return { ok: false, text: heard };
@@ -2657,13 +2665,6 @@ async function capture() {   // MM-Capture: the Things of the M-Location that th
     const me = scene.Things.find(t => t.ID === client.persona);
     if (me) { const o = origin[client.at] ?? [0, 0]; Object.assign(client, { x: me.X, y: me.Y, yaw: ((me.Yaw ?? 0) + 360) % 360, loc: client.at, ox: o[0], oy: o[1] }); }
     else { const places = ['MVS', ...envs.keys()]; client.at = places[(places.indexOf(client.at) + 1) % places.length]; }   // carried into another M-Location: looked for there
-  }
-  // whoever sits in a seat of the auditorium (entering, or after the page was loaded again) asks for the show: it starts if none is going on. ASKED UNTIL IT IS SEEN TO RUN (2026-12-22, the user:
-  // "it is not starting": asked once, and the one request was lost without a word), then not again by this page; what the M-Instance refuses is said.
-  if (showStatus.running) client.showSeen = true;
-  if (r.http === 200 && scene && /^Theatre-Auditorium-S\d+$/.test(client.loc ?? '') && !client.showSeen && Date.now() - (client.showAsked || 0) > 6000) {
-    client.showAsked = Date.now();
-    fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => { if (!x.ok) client.say['MMM show'] = `MMM show: the show could not be started (${x.status}).`; }).catch(() => { });
   }
   if (r.http === 200 && scene) { client.things = scene.Things; if (W) { doorsAsSeen(scene.Things); conditionsAsSeen(scene.Things); } for (const t of scene.Things) if (t.Kind === 'Speech') hear(t); { const sc = scene.Things.find(t => t.Kind === 'Screen' && (t.Holder !== client.name || sharing?.own) && t.Streaming); watchScreen(sc?.ID ?? null, sc?.Holder === client.name); } }
   // THE MEETING IS OVER ONLY IN ITS BUILDING (2026-12-22, the user: "this is wrong" - Leo went from the Theatre to the studio and was put out in the Square): a view of the Theatre, refused because
