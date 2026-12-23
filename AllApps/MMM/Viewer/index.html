@@ -1561,8 +1561,8 @@ async function takeMe(wanted) {
 // NOBODY IS MOVED BY AN ENTRY (2026-12-07; 2026-12-22: Leo was sitting in the studio and, starting MMM show, was in the Theatre): the person stays where they were, and goes to the Theatre
 // when they ask, spoken or written. NO BUTTON (2026-12-22, the user: "there should not be go to the theatre before the MPAI door").
 function showNow(info) {
-  client.say['MMM show'] = client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S') ? 'You are in your seat in the auditorium.'
-    : `You are where you were. Say or write "${client.hName || 'Leo'}, go to the Theatre and sit there" to take your seat.`;
+  client.say['MMM show'] = String(client.at ?? '').startsWith('Theatre-') ? 'You are in the Theatre. Say or write "start the show" when you are ready.'
+    : `You are where you were. Say or write "${client.hName || 'Leo'}, go to the Theatre" first.`;
 }
 async function toTheShow(info) {
   const th = W?.buildings?.find(b => b.id === 'Theatre'), aud = th?.rooms?.find(r => r.kind === 'auditorium');
@@ -1762,9 +1762,9 @@ async function callMyCav() {
   }
   return { ok: false, text: 'Your CAV did not come.' };
 }
-// THE SHOW STARTS WHEN IT IS ASKED (2026-12-23: it started by itself as one sat down, before one was ready to see it): "start the show", spoken or written, from a seat of the auditorium
+// THE SHOW STARTS WHEN IT IS ASKED (2026-12-23: it started by itself as one sat down, before one was ready to see it): "start the show", spoken or written, by anyone in the Theatre
 async function startShow() {
-  if (!inSeat()) return { ok: false, text: 'Go to the Theatre and sit there first, then say "start the show".' };
+  if (!inTheatre()) return { ok: false, text: 'Go to the Theatre first, then say "start the show".' };
   const r = await fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.ok ? x.json() : null).catch(() => null);
   if (!r) return { ok: false, text: 'The show could not be started.' };
   return { ok: true, text: r.started ? 'The show begins.' : 'The show is going on already.' };
@@ -2646,7 +2646,11 @@ async function microphone() {
   });
   client.status += ' - listening';
 }
-async function capture() {   // MM-Capture: the Things of the M-Location that this Point of View sees
+// A VIEW THAT DOES NOT COME IS SAID (2026-12-23: the window showed an empty Theatre and no reason): a refusal, or a fault of the page, is written after the list of what is seen
+async function capture() {
+  try { await captureView(); } catch (e) { client.viewFault = String(e?.stack ?? e).replace(/\s+/g, ' ').slice(0, 220); }
+}
+async function captureView() {   // MM-Capture: the Things of the M-Location that this Point of View sees
   const pov = { Header: 'OSD-OPV-V1.5', PointOfViewID: 'POV-' + client.name, CartPosition: [client.x, client.y, client.eye ?? 1.6], Orientation: [yaw180(client.yaw), 0, 0] };
   // IN THE THEATRE (2026-12-16, MMM show): the room, the stage and the stage microphone are one hall: whoever is in the building sees the stage and hears the performers (the show's Speech Objects)
   if (atHome()) { invitationNote(false); startNote(null); delete client.say['Meeting']; }      // nothing of a meeting at home
@@ -2659,6 +2663,7 @@ async function capture() {   // MM-Capture: the Things of the M-Location that th
     client.otherThings = o.http === 200 ? (o.body?.complements?.With?.[0]?.ItemValueOrRef?.[0]?.Things ?? []) : [];
   } else client.otherThings = [];
   const scene = r.body?.complements?.With?.[0]?.ItemValueOrRef?.[0];
+  client.viewFault = r.http === 200 && scene ? '' : `refused ${r.http}: ${r.body?.paStatus?.detail ?? 'nothing returned'} (at ${asked})`;
   if (r.http === 200 && scene && W?.city?.taxiRank && !client.taxiStarted) startTaxi();
   if (r.http === 200 && scene && envs.has('ProvingGround') && !client.groundStarted) startGround();
   if (r.http === 200 && scene && client.aboard) {
@@ -3496,9 +3501,9 @@ async function refresh() {
   if (client) {
     state = { MInstanceID: 'MI1', Performed: 0, Recent: [], Things: client.otherThings?.length ? [...client.things, ...client.otherThings.filter(o => !client.things.some(t => t.ID === o.ID))] : client.things, Hidden: [] };
     document.getElementById('title').textContent = client.status;
-    renderEars();
+    try { renderEars(); } catch (e) { client.viewFault = String(e?.stack ?? e).slice(0, 220); }
         document.title = client.heard.length ? 'heard: ' + client.heard.slice(-3).join(', ') : 'M-Instance viewer';   // what the tab says: what this User has heard
-    document.getElementById('recent').textContent = (W ? 'W/S walk, A/D turn, Q stand up, E sit. ' : 'W/S walk, A/D turn. ') + 'You see what MM-Capture returns: ' + client.things.filter(t => t.Kind === 'Persona').map(t => t.ID).join(', ') + (client.heard.length ? ' - heard: ' + client.heard.slice(-3).join(', ') : '');   // the last three only: the list grows with every sound heard, and would fill the screen
+    document.getElementById('recent').textContent = (W ? 'W/S walk, A/D turn, Q stand up, E sit. ' : 'W/S walk, A/D turn. ') + 'You see what MM-Capture returns: ' + client.things.filter(t => t.Kind === 'Persona').map(t => t.ID).join(', ') + (client.heard.length ? ' - heard: ' + client.heard.slice(-3).join(', ') : '') + (client.viewFault ? ' - VIEW: ' + client.viewFault : '');   // the last three only: the list grows with every sound heard, and would fill the screen
   } else {
     try { state = await (await fetch('state', { cache: 'no-store' })).json(); } catch { return; }
   }
@@ -3584,8 +3589,8 @@ const showCues = [
 ];
 const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const showLevels = t => ({
-  house: 1 - 0.8 * ramp(t, 5, 8),                                                              // the house lights of the Theatre
-  dusk: ramp(t, 5, 11),                                                                        // the Square at dusk
+  house: 1 - 0.8 * ramp(t, 11, 14),                                                             // the house lights of the Theatre
+  dusk: ramp(t, 11, 14),                                                                       // the Square at dusk
   lamps: Math.min(1, ramp(t, 16, 17.5) * (1 - ramp(t, 57, 58.5)) + ramp(t, 96, 97.5)),        // the stage lamps (C1 on, C4 off, C6a on)
   amber: ramp(t, 26, 27.5),                                                                    // the second lamp, amber (C2)
   follow: ramp(t, 26, 27.5),                                                                   // the follow spot on Anna (C2)
@@ -3597,13 +3602,14 @@ const showLevels = t => ({
 const showStatus = { running: false, t: 0, at: 0, lines: [], end: 112, polled: 0 };
 const showTime = () => showStatus.running ? showStatus.t + (performance.now() - showStatus.at) / 1000 : 0;
 let showFx = null, showUi = null, showBase = null, showCue = -1, showHidden = null;
-const inSeat = () => !!(W && client && /^Theatre-Auditorium-S\d+$/.test(client.loc ?? ''));
-const showMode = () => inSeat() && !!client.showFull;      // the split view only when the person asked for it: the seat view of the Theatre is the first one
+// ANYONE IN THE THEATRE SEES THE SHOW AND MAY START IT (2026-12-23: "why should viewing the Show depend on being seated"), seated or standing
+const inTheatre = () => !!(W && client && String(client.at ?? '').startsWith('Theatre-'));
+const showMode = () => inTheatre() && !!client.showFull;      // the split view only when the person asked for it: the seat view of the Theatre is the first one
 // FULL SCREEN IS ASKED, SPOKEN OR WRITTEN (2026-12-22, the user: "i dont want a new button, i want it replaced by a vocal command go full screen or similar", "spoken or written"): in MMM show
 // and in MMM meeting. In Thalia the App is given the whole window by Thalia (a browser gives full screen only to a key press or a click, and a command understood later is neither); in the
 // auditorium of the Theatre it is also the split view of the show. "Leave full screen" or Esc comes back.
 async function setFullScreen(on) {
-  client.showFull = on && inSeat();
+  client.showFull = on && inTheatre();
   client.full = on;
   if (inThalia) tellThalia({ type: 'mmm-screen', full: on });
   else {
@@ -3711,8 +3717,8 @@ function showPoll() {
   }
 }
 function showFrame(dt) {
-  if (!inSeat()) client.showFull = false;
-  if (inSeat()) { showPoll(); showArms(showTime()); }
+  if (!inTheatre()) client.showFull = false;
+  if (inTheatre()) { showPoll(); showArms(showTime()); }
   if (!showMode()) {
     if (showBase) { hemi.intensity = showBase.hemi; hemi.color.setHex(0xffffff); hemi.groundColor.copy(showBase.ground); sun.intensity = showBase.sun; showEnv(1); scene.background = showBase.bg; showBase = null; labels.domElement.style.display = ''; if (showUi) showUi.style.display = 'none'; for (const e of showHidden ?? []) e.style.display = ''; showHidden = null; if (showFx) for (const k of ['white', 'amber', 'spot']) { showFx[k].l.intensity = 0; showFx[k].b.visible = false; } }
     return false;

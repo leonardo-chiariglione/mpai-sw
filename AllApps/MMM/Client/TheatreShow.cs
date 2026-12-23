@@ -39,11 +39,14 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
     public bool Running => Volatile.Read(ref running) == 1;
     private int runs;
     private volatile Stopwatch? show;      // the show's clock, while it goes on
+    // NO WAITING AT THE START (2026-12-23: "save waiting 12s" - Anna stood in the wing for 12 s after the show was asked for): the clock begins at this second of the script, so she sets off at once.
+    // The script's times stay as they are: the server and the pages both read them on this clock.
+    private const double Lead = 11;
 
     // What the pages need to follow the show: whether it goes on, the seconds since it began, how long it lasts, and the lines (when, who, in which place, what is said) for the captions.
     public JsonObject Status()
     {
-        var t = show is { } c && Running ? c.Elapsed.TotalSeconds : -1.0;
+        var t = show is { } c && Running ? c.Elapsed.TotalSeconds + Lead : -1.0;
         var script = JsonNode.Parse(File.ReadAllText(Path.Combine(folder, "show.json")))!.AsObject();
         var lines = new JsonArray(script["events"]!.AsArray().OfType<JsonObject>().Where(e => (string?)e["kind"] == "say")
             .Select(e => (JsonNode)new JsonObject { ["t"] = (double)e["t"]!, ["who"] = (string)e["who"]!, ["place"] = (string)e["who"]! is "Anna" or "Audience" ? "theatre" : "square", ["text"] = (string?)e["text"] ?? "" }).ToArray());
@@ -69,7 +72,7 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
         var n = 0;
         foreach (var e in script["events"]!.AsArray().OfType<JsonObject>().OrderBy(e => (double)e["t"]!))
         {
-            var wait = TimeSpan.FromSeconds((double)e["t"]!) - clock.Elapsed;
+            var wait = TimeSpan.FromSeconds((double)e["t"]! - Lead) - clock.Elapsed;
             if (wait > TimeSpan.Zero) await Task.Delay(wait);
             var who = (string)e["who"]!;
             double X() => (double?)e["x"] ?? 0;
