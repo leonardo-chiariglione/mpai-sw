@@ -1700,8 +1700,10 @@ async function peteUnderstands(said, aUsers) {
     const i = steps.map(s => s.do).lastIndexOf('go_to_place');
     if (i >= 0) steps.splice(i + 1, 0, { do: 'sit', target: '' });
   }
+  // ONE THING SAID IS ONE STEP FOR THE SHOW (2026-12-23: "stop the show" was understood as that and four more steps nobody asked for, so nothing was done)
+  if (['start_show', 'stop_show'].includes(steps?.[0]?.do) && !/\band\b|\bthen\b|screen|[,;.]\s*\w/i.test(said)) return [steps[0]];
   // the model adds screen steps to "start the show" and "let the show begin" (a full screen, a leaving of it): only words that speak of the screen ask for them
-  return steps?.some(s => s.do === 'start_show') && !/screen/i.test(said) ? steps.filter(s => !screenStep(s)) : steps;
+  return steps?.some(s => s.do === 'start_show' || s.do === 'stop_show') && !/screen/i.test(said) ? steps.filter(s => !screenStep(s)) : steps;
 }
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; return null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
@@ -1769,6 +1771,14 @@ async function startShow() {
   if (!r) return { ok: false, text: 'The show could not be started.' };
   return { ok: true, text: r.started ? 'The show begins.' : 'The show is going on already.' };
 }
+// "STOP THE SHOW" (2026-12-23: only its start was understood): ends a show that is going on and comes back from its split view to the seat's
+async function stopShow() {
+  if (!inTheatre()) return { ok: false, text: 'You are not in the Theatre.' };
+  const r = await fetch('show/stop', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.ok ? x.json() : null).catch(() => null);
+  if (!r) return { ok: false, text: 'The show could not be stopped.' };
+  if (client.full) await setFullScreen(false);
+  return { ok: true, text: r.stopped ? 'The show is stopped.' : 'No show is going on.' };
+}
 async function peteStep(step) {
   const target = String(step.target ?? '');
   switch (step.do) {
@@ -1782,6 +1792,7 @@ async function peteStep(step) {
     case 'stand_up': if (client.seated) await standUp(); return { ok: !client.seated, text: client.seated ? 'I could not stand up.' : 'I am standing.' };
     case 'full_screen': case 'leave_full_screen': return setFullScreen(step.do === 'full_screen');
     case 'start_show': return startShow();
+    case 'stop_show': return stopShow();
     case 'sit': if (client.seated) return { ok: true, text: 'I am sitting.' };
       if (client.at === lifeSeat(LIFE.desk)?.room) return takeMe('desk');
       if (client.at === 'MeetingRoom') return toMeeting();
@@ -1822,7 +1833,8 @@ async function deskUnderstand(said) {
   // THE SCREEN AND THE SHOW NEED NO NAME (2026-12-22, 2026-12-23): "go full screen" and "start the show" are for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
   const addressed = m && (named(m[1]) || /^(thalia|taxi|taxy|cab|cav)$/i.test(m[1]) || /^secretar/i.test(m[1]) || (client.hName && plain(m[1]) === plain(client.hName)));
   if (!addressed) { const steps = await peteUnderstands(t, aUsers); if (steps?.length && steps.every(screenStep)) return setFullScreen(steps.at(-1).do === 'full_screen');
-    if (steps?.length === 1 && steps[0].do === 'start_show') return startShow(); }
+    if (steps?.length === 1 && steps[0].do === 'start_show') return startShow();
+    if (steps?.length === 1 && steps[0].do === 'stop_show') return stopShow(); }
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m) return { ok: false, text: heard };

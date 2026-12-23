@@ -25,7 +25,7 @@ public static class Pete
                         ["type"] = "object",
                         ["properties"] = new JsonObject
                         {
-                            ["do"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray("go_to_place", "go_outside", "go_to_someone", "sit", "stand_up", "create_meeting", "call_cav", "leave_body", "return_body", "full_screen", "leave_full_screen", "start_show", "cannot") },
+                            ["do"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray("go_to_place", "go_outside", "go_to_someone", "sit", "stand_up", "create_meeting", "call_cav", "leave_body", "return_body", "full_screen", "leave_full_screen", "start_show", "stop_show", "cannot") },
                             ["target"] = new JsonObject { ["type"] = "string" }
                         },
                         ["required"] = new JsonArray("do", "target")
@@ -39,6 +39,7 @@ public static class Pete
             + "go_to_someone (go to, reach, join or find a person, or go where a person is; target: the person's name); sit (target empty); stand_up (target empty); create_meeting (target empty); leave_body (the human's Persona leaves its body and the human flies around as a free camera; target empty); return_body (ONLY when the words speak of the body: the human, out of the body, goes back into it; target empty); call_cav (call the human's own CAV, the car that takes the human for a ride, to the front of the Apartment; target empty); "
             + "full_screen (the picture fills the screen or the display; target empty); leave_full_screen (back from the full screen to the normal view; target empty); "
             + "start_show (the show of the Theatre is to start or begin now; target empty): 'start the show', 'let the show begin' or 'we are ready for the performance' is start_show, never go_outside; "
+            + "stop_show (the show of the Theatre is to stop or end now; target empty): 'stop the show' or 'end the performance' is stop_show; "
             + "cannot (anything else; target: what was asked). One step for each thing asked: never add a step that was not asked. "
             + "Examples. 'head outside and then see Maria' is go_outside, go_to_someone Maria. 'get up and walk over to the kitchen' is stand_up, go_to_place kitchen. "
             + "'would you take yourself to the library' is go_to_place library. 'arrange a conference' is create_meeting. 'call my CAV' or 'bring my car round' is call_cav. 'out you go' is go_outside. 'leave your body' or 'let me fly' is leave_body; 'come back into your body' is return_body. "

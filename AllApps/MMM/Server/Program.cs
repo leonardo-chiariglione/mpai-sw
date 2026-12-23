@@ -217,6 +217,11 @@ app.MapPost("/viewer/show/start", (HttpContext ctx) =>
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller && !m.IsAUser(caller))) return Results.StatusCode(403);
     return theatreShow is null ? Results.NotFound() : Results.Json(new { started = theatreShow.Start(), running = theatreShow.Running });
 });
+app.MapPost("/viewer/show/stop", (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller && !m.IsAUser(caller))) return Results.StatusCode(403);
+    return theatreShow is null ? Results.NotFound() : Results.Json(new { stopped = theatreShow.Stop() });
+});
 app.MapPost("/viewer/life/seat", async (HttpContext ctx, string persona, string seat) =>
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller

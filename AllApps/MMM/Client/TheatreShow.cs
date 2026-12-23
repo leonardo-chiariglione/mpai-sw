@@ -38,6 +38,7 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
     private int running;
     public bool Running => Volatile.Read(ref running) == 1;
     private int runs;
+    private CancellationTokenSource? stop;
     private volatile Stopwatch? show;      // the show's clock, while it goes on
     // NO WAITING AT THE START (2026-12-23: "save waiting 12s" - Anna stood in the wing for 12 s after the show was asked for): the clock begins at this second of the script, so she sets off at once.
     // The script's times stay as they are: the server and the pages both read them on this clock.
@@ -57,11 +58,20 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
     public bool Start()
     {
         if (Interlocked.CompareExchange(ref running, 1, 0) != 0) return false;
-        _ = Task.Run(async () => { try { await RunAsync(); } catch (Exception e) { Console.Error.WriteLine("show: " + e); } finally { Volatile.Write(ref running, 0); } });
+        var stopping = stop = new CancellationTokenSource();
+        _ = Task.Run(async () => { try { await RunAsync(stopping.Token); } catch (Exception e) { Console.Error.WriteLine("show: " + e); } finally { Volatile.Write(ref running, 0); } });
         return true;
     }
 
-    private async Task RunAsync()
+    // Stops the show that is going on: what is still to come is not done, and Anna goes back to the side of the stage. Returns false if none is going on.
+    public bool Stop()
+    {
+        if (!Running || stop is not { IsCancellationRequested: false } s) return false;
+        s.Cancel();
+        return true;
+    }
+
+    private async Task RunAsync(CancellationToken stopped)
     {
         var script = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(folder, "show.json")))!.AsObject();
         var clients = Cast.ToDictionary(c => c.Key, c => new MmmClient(http, c.Value.Service, m.TokenOf(c.Value.Service)), StringComparer.Ordinal);
@@ -73,7 +83,8 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
         foreach (var e in script["events"]!.AsArray().OfType<JsonObject>().OrderBy(e => (double)e["t"]!))
         {
             var wait = TimeSpan.FromSeconds((double)e["t"]! - Lead) - clock.Elapsed;
-            if (wait > TimeSpan.Zero) await Task.Delay(wait);
+            if (wait > TimeSpan.Zero) { try { await Task.Delay(wait, stopped); } catch (OperationCanceledException) { } }
+            if (stopped.IsCancellationRequested) break;
             var who = (string)e["who"]!;
             double X() => (double?)e["x"] ?? 0;
             double Y() => (double?)e["y"] ?? 0;
@@ -111,6 +122,14 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
                         break;
                     }
             }
+        }
+        if (stopped.IsCancellationRequested && m.Get(Cast["Anna"].Persona)?.Location is { } from)
+        {
+            // the last move of the script is the one that takes Anna to the side
+            var last = script["events"]!.AsArray().OfType<JsonObject>().Where(e => (string?)e["who"] == "Anna" && (string?)e["kind"] == "move").MaxBy(e => (double)e["t"]!)!;
+            var sa = MeetingServices.SeatedAt($"SA-Anna-{run}-{++n}", (double?)last["yaw"] ?? 0, (double?)last["x"] ?? 0, (double?)last["y"] ?? 0);
+            var r = await clients["Anna"].PerformAsync("MM-Move", Uc2.C(Cast["Anna"].Persona, from: from, to: Cast["Anna"].Place, with: sa));
+            if (r.Http != 200) Console.Error.WriteLine($"show: stop, Anna to the side: {Uc2.Said(r)}");
         }
         await Task.WhenAll(lines);
         Console.WriteLine($"show: run {run} ended after {clock.Elapsed.TotalSeconds:0} s.");
