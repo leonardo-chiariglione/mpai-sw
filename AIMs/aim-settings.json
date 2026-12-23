@@ -1,14 +1,19 @@
 {
     "1MMC-TTT-V2.5-I01":  {
+
                           },
     "1MMC-TIQ-V2.5-I01":  {
+
                           },
     "1MMC-TTS-V2.5-I01":  {
+                              "Tts":  "piper",
+                              "SpeechModel":  "network"
                           },
     "UserAgent:SpatialAudio":  {
-                              "Layout":  "Binaural"
-                          },
+                                   "Layout":  "Binaural"
+                               },
     "1MMC-OCR-V2.5-I01":  {
+
                           },
     "1MMC-ASR-V2.5-I01":  {
                               "LanguageCode":  "en",
@@ -25,12 +30,16 @@
                               "Responders":  "5"
                           },
     "1MMC-SPE-V2.5-I01":  {
+
                           },
     "1PAF-FPE-V1.6-I01":  {
+
                           },
     "1CAE-ASI-V2.5-I01":  {
+
                           },
     "1CAE-AII-V2.5-I01":  {
+
                           },
     "1CAV-SAG-V2.0-I01":  {
                               "GnssWeight":  "0.1"
@@ -50,14 +59,19 @@
                               "DropAfterMisses":  "5"
                           },
     "1PAF-FIR-V1.6-I01":  {
+
                           },
     "1PAF-EFD-V1.6-I01":  {
+
                           },
     "1CAE-AUS-V1.0-I01":  {
+
                           },
     "1MMC-SIR-V2.5-I01":  {
+
                           },
     "1MMC-ESD-V2.5-I01":  {
+
                           },
     "1PGM-DAC-V1.0-I01":  {
                               "Domain.Knowledge":  "Apps/PGM/AUA/Access/DoorDomainKnowledge.json"

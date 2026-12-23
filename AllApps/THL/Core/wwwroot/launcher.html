@@ -181,7 +181,7 @@
     <div class="seasons" id="seasons" role="group" aria-label="Season of the picture"></div>
     <button class="ret" id="flip" title="Put the functions on the other side of the picture">Swap sides</button>
     <button class="ret" id="full" title="Fill the screen">Full screen</button>
-    <button class="ret" id="ret" title="Hide Thalia: it keeps running">Return to Windows</button>
+    <button class="ret" id="ret" hidden title="Hide Thalia: it keeps running">Return to Windows</button>
     <button class="ret" id="quit" title="End Thalia, and the Apps it started">Close</button>
   </div>
   <div class="body">
@@ -348,7 +348,8 @@ async function load() {
   if (text === shown) { drawStage(); return; }
   shown = text; catalogue = JSON.parse(text);
   // THL WEB (2026-12-04): this same page, in a browser on the internet: there is no window of Thalia to hide or close.
-  if (catalogue.web) { $('#ret').hidden = !catalogue.here; $('#quit').textContent = 'Exit'; $('#quit').title = 'Leave Thalia: you are signed out'; }
+  $('#ret').hidden = !!catalogue.web;   // "Return to Windows" is the Thalia app's: never in Thalia-web, on any device (2026-12-23)
+  if (catalogue.web) { $('#quit').textContent = 'Exit'; $('#quit').title = 'Leave Thalia: you are signed out'; }
   if (new URLSearchParams(location.search).has('first')) { catalogue.apps = []; catalogue.running = []; }   // ?first=1 shows Thalia as a User sees it the first time: no Apps yet
   const open = new Set([...document.querySelectorAll('details[open]')].map(d => d.dataset.id));
   render(); drawStage();
