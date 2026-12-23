@@ -96,7 +96,12 @@ public class AUserAgentWorkflowTests
             Assert.False(File.Exists(order), "the order was carried out and is still kept");
             // every reply of the A-User can be heard; the reports of its actions (no sound: Speech "") are written only
             foreach (var reply in agent.Since(0).Where(e => e.Who == "A-User" && e.Speech != "").Take(3))
+            {
                 Assert.True(agent.SpeechOf(reply.Speech ?? "") is { Length: > 44 }, "no speech for: " + reply.Text);
+                // and what is heard is an MU-Actuate to the human
+                for (var i = 0; i < 100 && !agent.Actuated.Contains(reply.Speech!); i++) await Task.Delay(100);
+                Assert.True(agent.Actuated.Contains(reply.Speech!), "not rendered by an MU-Actuate: " + reply.Text);
+            }
 
             // ONE ORDER AT A TIME (2026-12-08): a second order given at once waits for the first, and is then given; "stop" drops what waits.
             await Task.Delay(8000);

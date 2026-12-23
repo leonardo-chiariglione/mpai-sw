@@ -55,15 +55,34 @@ public sealed partial class AUserAgent
 
     // WHAT IS SPOKEN IS WHAT IS SAID (2026-12-23): the report of an action ("walking to the front door") is written only; a sound the A-User makes (the bell) is heard with its report
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte[]> sounds = new();
-    private void Did(string what, byte[]? sound = null)
+    private void Did(string what, byte[]? sound = null, string? item = null)
     {
         var id = "";
         if (sound is not null) sounds[id = $"sound-{Interlocked.Increment(ref said)}"] = sound;
-        Say("A-User", what, id);
+        Say("A-User", what, id, rendered: true);
+        if (sound is not null && item is not null) _ = ActuateAsync(id, item, null);
     }
-    private void Say(string who, string text, string? speech = null)
+
+    // EACH THING HEARD IN THE UNIVERSE IS AN MU-ACTUATE (2026-12-23): what the human hears of the A-User - its words, the bell it rings - is rendered at the human's U-Location
+    public System.Collections.Concurrent.ConcurrentQueue<string> Actuated { get; } = new();   // the sounds of the lines already rendered
+    private async Task ActuateAsync(string heard, string item, JsonObject? speech)
+    {
+        try
+        {
+            var r = await me.PerformAsync("MU-Actuate", Uc2.C(item, at: $"ULoc-{m.HumanOf(User) ?? User}", with: speech is null ? [] : [speech]));
+            if (r.Http is >= 200 and < 300) Actuated.Enqueue(heard);
+            else Console.WriteLine($"A-User {User}: not rendered to its human: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        }
+        catch (Exception e) { Console.WriteLine($"A-User {User}: not rendered to its human: {e.Message}"); }
+    }
+    private void Say(string who, string text, string? speech = null, bool rendered = false)
     {
         if (who == "A-User" && speech is null) toSpeak[speech = $"say-{Interlocked.Increment(ref said)}"] = text;
+        if (who == "A-User" && !rendered && speech is { Length: > 0 })
+        {
+            var item = $"said-{User}-{speech}-{DateTime.UtcNow:yyyyMMddHHmmssfff}";
+            _ = ActuateAsync(speech, item, new JsonObject { ["Header"] = "OSD-BSO-V1.5", ["BasicSpeechObjectID"] = item, ["DescrMetadata"] = text });
+        }
         lock (log) { log.Add(new Entry(log.Count + 1, Interlocked.Increment(ref spoken_), DateTime.Now.ToString("HH:mm:ss"), who, text, speech)); if (log.Count > 400) log.RemoveRange(0, 100); }
         Console.WriteLine($"A-User {User} - {who}: {text}");
         if (who == "A-User" && text.TrimEnd().EndsWith('?') && reaccepting) { reaccepting = false; asking = true; _ = Task.Run(() => GiveAsync("yes")); }      // an order the human accepted before and the A-User remembers is read back again, and the human's earlier yes is its answer
@@ -777,7 +796,7 @@ public sealed partial class AUserAgent
                 await TurnToDoorAsync();
                 if (hall is not null) await MayAddAsync(hall);
                 r =await me.PerformAsync("MM-Add", Uc2.C(placed, at: hall, with: [sound, DoorUseCase.Attitude($"SA-{placed}", 0, 0, 0)]));
-                if (r.Http is >= 200 and < 300) Did(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking", pcm); else Say("A-User", $"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300) Did(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking", pcm, placed); else Say("A-User", $"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // THE A-USER TELLS ITS HUMAN SOMETHING (2026-12-01, as the door App, N-56): MU-Actuate of its Speech Object At the human's U-Location; the words go to the human's panel
             case "MU-Actuate":
@@ -785,7 +804,7 @@ public sealed partial class AUserAgent
                 var uloc = Of("AtItem") ?? $"ULoc-{m.HumanOf(User) ?? User}";
                 r = await me.PerformAsync("MU-Actuate", Uc2.C(Of("NilItem"), at: uloc, with: speech is null ? [] : [speech.DeepClone()]));
                 var told = (string?)speech?["DescrMetadata"];   // the words the Speech Object says, as the Module gives them in it
-                if (r.Http is >= 200 and < 300) { if (told is not null) Say("A-User", told); }
+                if (r.Http is >= 200 and < 300) { if (told is not null) { var heard = $"say-{Interlocked.Increment(ref said)}"; toSpeak[heard] = told; Actuated.Enqueue(heard); Say("A-User", told, heard, rendered: true); } }
                 else Say("A-User", $"I could not tell you{(told is null ? "" : $" \"{told}\"")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // THE A-USER SENDS ITS HUMAN A MESSAGE (2026-12-09, "tell me its identity" = "The Visitor is Leo."): MM-Send To the Process of the human behind it
@@ -827,7 +846,7 @@ public sealed partial class AUserAgent
                 r = await me.PerformAsync("MM-Send", Uc2.C(Of("NilItem"), to: recipient, with: message is null ? [] : [message.DeepClone()]));
                 var sentWords = Taxis.TextOf(message);
                 recipient = HUserName();
-                Say("A-User", r.Http is >= 200 and < 300 ? $"Message to {recipient}: {sentWords}" : $"I could not send {recipient} the message \"{sentWords}\": {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300) Did($"Message to {recipient}: {sentWords}"); else Say("A-User", $"I could not send {recipient} the message \"{sentWords}\": {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             default:
                 await AnswerAsync(pac, rq, false, "FaultyReq");      // not performed by this agent: the Module is told so
