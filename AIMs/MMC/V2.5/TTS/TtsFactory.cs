@@ -111,7 +111,11 @@ public static class TtsFactory
                 continue;
             }
 
-            voices[language] = BuildVoice(runner, modelPath, configPath);
+            var made = BuildVoice(runner, modelPath, configPath);
+            voices[language] = made;
+            // ALSO UNDER ITS OWN REGION (2026-12-23: en-GB is a male voice, en-US a female one; both are "en"): text in en-GB is said by the en-GB voice
+            var region = setting.Key.Substring(VoicePrefix.Length).Trim().ToLowerInvariant().Replace('_', '-');
+            if (region != language) voices[region] = made;
         }
 
         if (voices.Count > 1)

@@ -197,6 +197,9 @@ public sealed class PiperTtsAim : ITtsAim
         var requested = PrimaryLanguage(text.TextQualifier?.Attributes?.Language?.LanguageCode);
         if (requested.Length == 0) return fallback;
 
+        var region = text.TextQualifier!.Attributes!.Language!.LanguageCode!.Trim().ToLowerInvariant().Replace('_', '-');
+        if (_voices.TryGetValue(region, out var regional)) return regional;     // the voice of that region, when there is one
+
         if (_voices.TryGetValue(requested, out var voice)) return voice;
 
         // Speaking Italian text in an English voice is a defect, not a detail.

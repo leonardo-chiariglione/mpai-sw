@@ -50,16 +50,8 @@ public sealed class SummaryServices(string root, string model = "llama3.1") : ID
 
     // The text spoken in the language, as 16 kHz, 16 bit, mono PCM (what the clients play).
     // A MALE ENGLISH VOICE (2026-12-07: "Leo is male"): the Piper voice "alan" of Text-To-Speech, which the settings hold for en-GB.
-    private readonly Lazy<AimModule> male = new(() =>
-    {
-        var s = new Dictionary<string, string>(ModelFiles.SettingsOf(root, TtsAim, new Dictionary<string, string>()));
-        var voice = (s["Voice:en-GB"], s["VoiceConfig:en-GB"]);
-        foreach (var key in s.Keys.Where(k => k.StartsWith("Voice:", StringComparison.OrdinalIgnoreCase) || k.StartsWith("VoiceConfig:", StringComparison.OrdinalIgnoreCase)).ToList()) s.Remove(key);
-        (s["VoiceModel"], s["VoiceConfig"]) = voice;
-        return TtsModule(root, s);
-    });
-
-    public Task<byte[]> SynthesiseMaleAsync(string text) => SpeakAsync(male.Value, text, "en");
+    // Asked for by the language of the text (2026-12-23: a second TTS with other settings spoke as a woman, the Controller giving it back the default voice).
+    public Task<byte[]> SynthesiseMaleAsync(string text) => SpeakAsync(tts.Value, text, "en-GB");
     public Task<byte[]> SynthesiseAsync(string text, string language) => SpeakAsync(tts.Value, text, language);
 
     private static async Task<byte[]> SpeakAsync(AimModule speaker, string text, string language)
@@ -103,6 +95,5 @@ public sealed class SummaryServices(string root, string model = "llama3.1") : ID
     {
         if (llm.IsValueCreated) llm.Value.Dispose();
         if (tts.IsValueCreated) tts.Value.Dispose();
-        if (male.IsValueCreated) male.Value.Dispose();
     }
 }
