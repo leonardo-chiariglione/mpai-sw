@@ -1,7 +1,7 @@
 {
     "Name": "Enhanced Audioconference Experience",
-    "Description": "Enhanced Audioconference Experience works on a recording made by a microphone array in a meeting room: it finds the people speaking, separates their voices and reduces noise. The result is a description of the audio scene, providing information on which direction each speaker is pointing and when each speaks, and a clean recording of each speaker.",
-    "WhatItDoes": "Enhanced Audioconference Experience works on a recording made by a microphone array in a meeting room: it finds the people speaking, separates their voices and reduces noise. The result is a description of the audio scene, providing information on which direction each speaker is pointing and when each speaks, and a clean recording of each speaker.",
+    "Description": "Enhanced Audioconference Experience works on a recording made by a spherical microphone array in a meeting room: it finds the people speaking, separates their voices and reduces noise. The result is a description of the audio scene, providing information on which direction each speaker is pointing and when each speaks, and a clean recording of each speaker.",
+    "WhatItDoes": "Enhanced Audioconference Experience works on a recording made by a spherical microphone array in a meeting room: it finds the people speaking, separates their voices and reduces noise. The result is a description of the audio scene, providing information on which direction each speaker is pointing and when each speaks, and a clean recording of each speaker.",
     "WebManual": [
         "**Choose** one of the available recordings (two with two voices, one with three), or give your own: an Audio Object or an audio file (WAV, FLAC, OGG, M4A, AIFF) made by a microphone array, one channel for each microphone, of at most 10 MB, with the **Microphone Array Geometry**.",
         "**Listen** to the recording as one microphone heard it.",
