@@ -1696,7 +1696,13 @@ async function peteUnderstands(said, aUsers) {
   const own = W?.buildings?.find(b => b.home && b.id === LIFE.building);
   const places = W ? [W.square.name, W.city?.taxiRank?.name, ...(W.environments ?? []).map(e => e.name), ...(W.buildings ?? []).filter(b => !b.home || b.id === LIFE.building).flatMap(b => [b.name, ...(b.rooms ?? []).map(r => r.name)])].filter(Boolean) : [];
   const r = await fetch('pete/understand', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, places, home: own?.name ?? '', others: aUsers.map(a => a.Name) }) }).catch(() => null);
-  return r?.ok ? (await r.json()).steps : null;
+  const steps = r?.ok ? (await r.json()).steps : null;
+  // "SIT IN THE THEATRE" IS TO GO THERE AND SIT (2026-12-23: the going alone was understood and Leo stayed standing in the foyer): when the words ask to sit and no sitting was understood, it is put after the last going
+  if (steps && /\b(sit|take a seat|have a seat)\b/i.test(said) && !/\b(don't|do not|without)\b[^,.;]*\b(sit|seat)/i.test(said) && !steps.some(s => s.do === 'sit')) {
+    const i = steps.map(s => s.do).lastIndexOf('go_to_place');
+    if (i >= 0) steps.splice(i + 1, 0, { do: 'sit', target: '' });
+  }
+  return steps;
 }
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; return null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
