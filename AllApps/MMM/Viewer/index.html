@@ -1700,8 +1700,8 @@ async function peteUnderstands(said, aUsers) {
     const i = steps.map(s => s.do).lastIndexOf('go_to_place');
     if (i >= 0) steps.splice(i + 1, 0, { do: 'sit', target: '' });
   }
-  // the model adds a full screen to "let the show begin": only words that speak of the screen ask for it
-  return steps?.some(s => s.do === 'start_show') && !/screen/i.test(said) ? steps.filter(s => s.do !== 'full_screen') : steps;
+  // the model adds screen steps to "start the show" and "let the show begin" (a full screen, a leaving of it): only words that speak of the screen ask for them
+  return steps?.some(s => s.do === 'start_show') && !/screen/i.test(said) ? steps.filter(s => !screenStep(s)) : steps;
 }
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; return null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
