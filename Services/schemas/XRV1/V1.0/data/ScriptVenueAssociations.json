@@ -48,7 +48,6 @@
       "DataSinkQualifier":    { "type": "string" } } },
 
     "Associations":           { "type": "object", "additionalProperties": false, "properties": {
-
       "PerformanceDesignations": { "type": "object", "additionalProperties": false, "properties": {
         "Characters":         { "type": "array", "items": { "$ref": "#/$defs/Association" } },
         "PerformerAvatars":   { "type": "array", "items": { "$ref": "#/$defs/AvatarAssociation" } },
