@@ -53,6 +53,14 @@ public sealed partial class AUserAgent
     private int said;
     private volatile bool asking, reaccepting;
 
+    // WHAT IS SPOKEN IS WHAT IS SAID (2026-12-23): the report of an action ("walking to the front door") is written only; a sound the A-User makes (the bell) is heard with its report
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte[]> sounds = new();
+    private void Did(string what, byte[]? sound = null)
+    {
+        var id = "";
+        if (sound is not null) sounds[id = $"sound-{Interlocked.Increment(ref said)}"] = sound;
+        Say("A-User", what, id);
+    }
     private void Say(string who, string text, string? speech = null)
     {
         if (who == "A-User" && speech is null) toSpeak[speech = $"say-{Interlocked.Increment(ref said)}"] = text;
@@ -466,7 +474,7 @@ public sealed partial class AUserAgent
         var pa = $"PA-Sit-{Persona}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
         var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(id)));
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw > 180 ? yaw - 360 : yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
-        Say("A-User", r.Http is >= 200 and < 300 ? $"I am sitting in the {name}." : $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        if (r.Http is >= 200 and < 300) Did($"I am sitting in the {name}."); else Say("A-User", $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
         return r.Http is >= 200 and < 300;
     }
 
@@ -553,7 +561,7 @@ public sealed partial class AUserAgent
         await MayWalkAsync(place);
         var stream = new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["MInstanceID"] = m.ID, ["PortableAvatarID"] = $"pav-walk-{User}-{++made}" };
         var r = await me.PerformAsync("MM-Animate", Uc2.C(Persona, at: place, with: [stream, DoorUseCase.Attitude($"SA-walk-{User}-{made}", x, y, yaw)]));
-        if (r.Http is >= 200 and < 300) { if (Since(0).LastOrDefault()?.Text != "going to the door") Say("A-User", "going to the door"); await AnimatedAsync(Persona); }
+        if (r.Http is >= 200 and < 300) { if (Since(0).LastOrDefault()?.Text != "going to the door") Did("going to the door"); await AnimatedAsync(Persona); }
         else Say("A-User", $"I could not go to the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
@@ -686,6 +694,7 @@ public sealed partial class AUserAgent
     // The speech of a Portable Avatar the A-User formed, as a WAV file (for its human's page).
     public byte[]? SpeechOf(string avatarId)
     {
+        if (sounds.TryGetValue(avatarId, out var sound)) return DoorUseCase.Wav(sound);
         if (avatars.TryGetValue(avatarId, out var a) && DoorUseCase.PcmOf(a) is { } pcm) return DoorUseCase.Wav(pcm);
         if (!toSpeak.TryGetValue(avatarId, out var words)) return null;
         try { return DoorUseCase.PcmOf(new JsonObject { ["SPOOrSPOID"] = new JsonArray(voice.SynthesiseAsync(words).GetAwaiter().GetResult()) }) is { } spoken ? DoorUseCase.Wav(spoken) : null; }
@@ -724,7 +733,7 @@ public sealed partial class AUserAgent
                 if (at is not null && at.EndsWith(PlnAim.ByDoor, StringComparison.Ordinal) && FrontDoorOf(at[..^PlnAim.ByDoor.Length]) is { } byDoor && (string?)byDoor["id"] is { } byDoorId)
                 {
                     await ApproachAsync(byDoorId);
-                    Say("A-User", "walking to the door");
+                    Did("walking to the door");
                     await AnswerAsync(pac, rq, true, "");
                     return;
                 }
@@ -735,11 +744,11 @@ public sealed partial class AUserAgent
                         await ApproachAsync(door);
                         await MayChangeAsync(door);
                         var opened = await me.PerformAsync("Property Change", Uc2.C(door, with: [OpenState(door, "Open")]));
-                        Say("A-User", opened.Http is >= 200 and < 300 ? $"opening {NameOfDoor(door)}" : $"{NameOfDoor(door)} is closed and I may not open it");
+                        if (opened.Http is >= 200 and < 300) Did($"opening {NameOfDoor(door)}"); else Say("A-User", $"{NameOfDoor(door)} is closed and I may not open it");
                     }
                 if (at is not null) await MayWalkAsync(at);
                 r = await me.PerformAsync("MM-Animate", Uc2.C(Of("NilItem") ?? Persona, at: at, with: [avatar.DeepClone()]));
-                if (r.Http is >= 200 and < 300) { if (at is not null) Say("A-User", $"walking to {NameOfPlace(at)}"); await AnimatedAsync(Of("NilItem") ?? Persona); }
+                if (r.Http is >= 200 and < 300) { if (at is not null) Did($"walking to {NameOfPlace(at)}"); await AnimatedAsync(Of("NilItem") ?? Persona); }
                 else Say("A-User", $"I could not {(at is null ? "do it" : "go to " + NameOfPlace(at))}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             case "Property Change":
@@ -754,7 +763,7 @@ public sealed partial class AUserAgent
                     await WalkAsync(DoorUseCase.Doorway, 0, 0, 0);
                     r = await me.PerformAsync("Property Change", Uc2.C(item, with: with));
                 }
-                Say("A-User", r.Http is >= 200 and < 300 ? $"{NameOfDoor(item ?? "")}: {StateIn(with)}" : $"I could not change {NameOfDoor(item ?? "")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300) Did($"{NameOfDoor(item ?? "")}: {StateIn(with)}"); else Say("A-User", $"I could not change {NameOfDoor(item ?? "")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // A SOUND THE A-USER MAKES (2026-12-01): "ring the bell" - an MM-Add of the bell's sound; a doorbell sounds inside, in the room behind the front door nearest to the A-User
             // (the entrance hall of the apartment); a knock, at that door too.
@@ -768,7 +777,7 @@ public sealed partial class AUserAgent
                 await TurnToDoorAsync();
                 if (hall is not null) await MayAddAsync(hall);
                 r =await me.PerformAsync("MM-Add", Uc2.C(placed, at: hall, with: [sound, DoorUseCase.Attitude($"SA-{placed}", 0, 0, 0)]));
-                Say("A-User", r.Http is >= 200 and < 300 ? (what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking") : $"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300) Did(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking", pcm); else Say("A-User", $"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // THE A-USER TELLS ITS HUMAN SOMETHING (2026-12-01, as the door App, N-56): MU-Actuate of its Speech Object At the human's U-Location; the words go to the human's panel
             case "MU-Actuate":
