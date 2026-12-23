@@ -127,8 +127,8 @@ public sealed partial class AUserAgent
             .RegisterDevice("Doing",    new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Avatar",   new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Plan",     new HostDevice { OnDeliver = Delivered })
-            // the prompts of the workflow: said on the human's panel; the first says the A-User is ready
-            .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) { Say("A-User", words); var first = !Ready; Ready = true; if (first) _ = Task.Run(RememberAsync); } return Task.CompletedTask; });
+            // the prompts of the workflow: said on the human's panel; the first, that the A-User is ready, is only logged: nothing was asked of it
+            .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) { var first = !Ready; if (first) Console.WriteLine($"A-User {User} - A-User: {words}"); else Say("A-User", words); Ready = true; if (first) _ = Task.Run(RememberAsync); } return Task.CompletedTask; });
         RegisterEvents(devices);
         interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine($"A-User {User} [workflow] {line}"));
         var run = interpreter;
@@ -423,7 +423,7 @@ public sealed partial class AUserAgent
         // - "ring the bell, and if you are asked, tell your identity" - is not done again at a later entry; it is forgotten.
         if (!System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(when|whenever|every time|as soon as)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { File.Delete(OrderFile); File.Delete(OrderFile + Accepted); return; }
         reaccepting = File.Exists(OrderFile + Accepted);
-        Say("A-User", $"I still remember what you told me: {order}");
+        Did($"I still remember what you told me: {order}");
         await ObeyAsync(order);      // what the human says meanwhile waits for it, as for any order
     }
 

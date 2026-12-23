@@ -58,7 +58,7 @@ public class AUserAgentWorkflowTests
             string Said() => string.Join(" | ", agent.Since(0).Select(e => $"{e.Who}: {e.Text}"));
             for (var i = 0; i < 200 && !agent.Ready; i++) await Task.Delay(100);
             Assert.True(agent.Ready, "not ready: " + Said());
-            Assert.Contains(agent.Since(0), e => e.Text == "I am ready: tell me what to do.");   // the prompt of the workflow
+            Assert.DoesNotContain(agent.Since(0), e => e.Text.StartsWith("I am ready"));   // nothing was asked of it: it announces nothing
             // where its Persona stands is given to the Module without any command (2026-12-22)
             for (var i = 0; i < 50 && agent.AttitudeTold is null; i++) await Task.Delay(100);
             var first = agent.AttitudeTold?.ToJsonString();
@@ -94,8 +94,8 @@ public class AUserAgentWorkflowTests
             Assert.True(open, "the door did not open: " + Said());
             Assert.NotEqual(first, agent.AttitudeTold?.ToJsonString());      // it walked to the Doorway: the Module was given where it is now
             Assert.False(File.Exists(order), "the order was carried out and is still kept");
-            // every reply of the A-User can be heard
-            foreach (var reply in agent.Since(0).Where(e => e.Who == "A-User").Take(3))
+            // every reply of the A-User can be heard; the reports of its actions (no sound: Speech "") are written only
+            foreach (var reply in agent.Since(0).Where(e => e.Who == "A-User" && e.Speech != "").Take(3))
                 Assert.True(agent.SpeechOf(reply.Speech ?? "") is { Length: > 44 }, "no speech for: " + reply.Text);
 
             // ONE ORDER AT A TIME (2026-12-08): a second order given at once waits for the first, and is then given; "stop" drops what waits.

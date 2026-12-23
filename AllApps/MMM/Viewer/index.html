@@ -1371,9 +1371,14 @@ function playAloud(url, persona = false) {
   if (!persona && inThalia && !thaliaAloud) return;          // Text: Thalia's own answers are written only
   const a = new Audio(url); playing++;
   let done = false; const end = () => { if (!done) { done = true; playing--; } };
-  a.onended = a.onerror = end; document.dispatchEvent(new CustomEvent('mmm-playing'));
-  a.play().catch(end);
+  const start = () => new Promise(over => {
+    const stop = () => { end(); over(); };
+    a.onended = a.onerror = stop; document.dispatchEvent(new CustomEvent('mmm-playing'));
+    a.play().catch(stop);
+  });
+  if (persona) personaeSpeak = personaeSpeak.then(start); else start();   // the Personae speak one after another, not over each other (2026-12-23)
 }
+let personaeSpeak = Promise.resolve();
 let deskTo = null;                                           // the A-User the last command was for: its answer is what the window shows
 // INSIDE THALIA (2026-12-07): the world is shown in her environment, and the conversation is in her pane - the window of the page is not shown; commands and answers pass between them.
 // Thalia's page may be at localhost:5110 while the world is at 127.0.0.1:7099 (a person who starts from localhost enters the world by its loopback address): the parent's own origin is the one used
@@ -1780,8 +1785,9 @@ function toSecretary(text) {
   if (!client.askSecretary) return { ok: false, text: 'The Secretary is in the meeting room: take a seat in a meeting to speak to her.' };
   return client.askSecretary(text);
 }
+let heldName = null;                                        // a name said alone, waiting for what follows it
 async function deskUnderstand(said) {
-  const t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+  let t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').replace(/^["'“‘](\w+)["'”’]/, '$1');   // a name in quotes is the name
   const low = t.toLowerCase();
   // A WORLD THAT DOES NOT ANSWER IS SAID TO BE SO (2026-12-08: with the world stopped, the page said that no A-User was registered).
   const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -1794,6 +1800,11 @@ async function deskUnderstand(said) {
   const names = aUsers.map(a => a.Name).join(', ') || 'none yet - register them in the Chair Console';
   // EVERY COMMAND HAS A DESTINATION AND AN INSTRUCTION (2026-12-07): "Thalia, ..." for what is asked of the application, "<A-User>, ..." for an A-User; the comma may be left out
   // (speech has none).
+  // A PAUSE AFTER THE NAME ENDS WHAT IS HEARD (2026-12-23, "Anna ... return to the studio"): the name waits for the rest, 20 seconds
+  const alone = t.match(/^(\w+)\s*[,:]?$/);
+  if (alone && named(alone[1])) { heldName = { name: alone[1], until: Date.now() + 20000 }; return { ok: true, text: `${alone[1]} ...` }; }
+  if (heldName && Date.now() < heldName.until && !named(t.split(/[\s,:]/)[0])) t = `${heldName.name}, ${t}`;
+  heldName = null;
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
   // THE SCREEN NEEDS NO NAME (2026-12-22): "go full screen" is for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
   const addressed = m && (named(m[1]) || /^(thalia|taxi|taxy|cab|cav)$/i.test(m[1]) || /^secretar/i.test(m[1]) || (client.hName && plain(m[1]) === plain(client.hName)));

@@ -65,7 +65,13 @@ internal sealed class ResidentPiper
                     if (string.IsNullOrEmpty(path))
                         throw new IOException("piper stopped.");
 
-                    var wav = await File.ReadAllBytesAsync(path, cancellation).ConfigureAwait(false);
+                    // piper names the file while it may still be held open: waited for (2026-12-23: "used by another process", and a Persona said nothing)
+                    byte[] wav;
+                    for (var held = 0; ; held++)
+                    {
+                        try { wav = await File.ReadAllBytesAsync(path, cancellation).ConfigureAwait(false); break; }
+                        catch (IOException) when (held < 100) { await Task.Delay(30, cancellation).ConfigureAwait(false); }
+                    }
                     try { File.Delete(path); } catch { }
                     return wav;
                 }
