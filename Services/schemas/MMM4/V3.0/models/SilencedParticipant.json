@@ -1,0 +1,50 @@
+{
+  "Header": "MMM-ACC-V3.0",
+  "MInstanceID": "MI1",
+  "ProcessID": "U-Participant",
+  "ProcessType": "User",
+  "InRights": [
+    {
+      "Header": "MMM-RGT-V3.0",
+      "MInstanceID": "MI1",
+      "RightsID": "Meeting1-Silenced",
+      "RightsTime": {
+        "Header": "OSD-STM-V1.5",
+        "SimpleTimeID": "Meeting1-T",
+        "SimpleTimeData": [
+          {
+            "FlagsByte": 3,
+            "StartTime": 1798200000000,
+            "EndTime": 1798203600000,
+            "AccuracyPlusMinus": 1
+          }
+        ]
+      },
+      "RightsData": [
+        {
+          "DeonticVerb": "May Not",
+          "Level": "Granted",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Add",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Speech Object"
+                  },
+                  {
+                    "AtItem": "MeetingRoom"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

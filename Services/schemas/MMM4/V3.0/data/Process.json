@@ -16,6 +16,8 @@
 
     "ProcessType":            { "type": "string", "enum": [ "App", "Device", "Service", "User" ], "description": "Process type." },
 
+    "Metadata":               { "type": "object", "description": "Metadata of the Process." },
+
     "InRights":               { "type": "array", "items": { "$ref": "#/$defs/RightsRef" }, "description": "Rights the Process holds." },
 
     "OutRights":              { "type": "array", "items": { "$ref": "#/$defs/RightsRef" }, "description": "Rights others may acquire to act on this Process." },

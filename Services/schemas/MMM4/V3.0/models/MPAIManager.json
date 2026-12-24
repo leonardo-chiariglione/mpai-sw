@@ -1,0 +1,173 @@
+{
+  "Header": "MMM-ACC-V3.0",
+  "MInstanceID": "MI1",
+  "ProcessID": "U-MPAI-Manager",
+  "ProcessType": "User",
+  "InRights": [
+    {
+      "Header": "MMM-RGT-V3.0",
+      "MInstanceID": "MI1",
+      "RightsID": "MPAI-Manager",
+      "RightsData": [
+        {
+          "DeonticVerb": "Must",
+          "Level": "Granted",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Add",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-1"
+                  },
+                  {
+                    "AtItem": "MPAI"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "Must",
+          "Level": "Granted",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Animate",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-1"
+                  },
+                  {
+                    "AtItem": "MPAI"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Granted",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Move",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-1"
+                  },
+                  {
+                    "ToItem": "MPAI"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "Must",
+          "Level": "Granted",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Add",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-2"
+                  },
+                  {
+                    "AtItem": "MPAI"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "Must",
+          "Level": "Granted",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Animate",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-2"
+                  },
+                  {
+                    "AtItem": "MPAI"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Granted",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Move",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-2"
+                  },
+                  {
+                    "ToItem": "MPAI"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Granted",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Capture",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "MPAI"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

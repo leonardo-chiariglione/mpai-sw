@@ -3085,3 +3085,5 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 ## 2026-12-24 MMM-TEC V3.0: Status in Rights for a full Process Action
 - Schema MMM4/V3.0/data/Rights.json: the {ProcessAction} form of PAIDOrPA now takes Status (Model/Final, default Model), as the {ProcessActionID} form does. Upload needed to services.mpai.community. Web page: MMM-TEC V3.0 Rights (already lists Status). Rebuild the MKG for MMM-RGT.
 - Schema MMM4/V3.0/data/Penalties.json: the same, Status in the {ProcessAction} form of PAIDOrPA. Upload needed. Rebuild the MKG for MMM-PNL.
+- Schema MMM4/V3.0/data/Process.json: new optional element Metadata (object). Upload needed. Web page: MMM-TEC V3.0 Process needs the Metadata element. Rebuild the MKG for MMM-PRC.
+- New folder schemas/MMM4/V3.0/models: 8 Model Rules instances (Process with InRights). Upload needed. Web page: MMM-TEC V3.0 Rules, new informative chapter 5 Model Rules. Rebuild the MKG for MMM-RUL.

@@ -29,6 +29,8 @@ Test/Data/CUI/Bankruptcy/Taiwanese/
 Models/
 # the demonstration financial model of CUI-CPP is Access data obtained from this repository (2.3 KB, SHA-256 pinned in the L3 of its AIMs)
 !AIMs/CUI/V2.1/Models/
+# the model instances published beside the schemas (e.g. the MMM Model Rules) are source, not model binaries
+!Services/schemas/*/*/models/
 
 # OS
 Thumbs.db

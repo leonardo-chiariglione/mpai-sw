@@ -1,0 +1,193 @@
+{
+  "Header": "MMM-ACC-V3.0",
+  "MInstanceID": "MI1",
+  "ProcessID": "U-HomeOwner",
+  "ProcessType": "User",
+  "InRights": [
+    {
+      "Header": "MMM-RGT-V3.0",
+      "MInstanceID": "MI1",
+      "RightsID": "Home-Owner",
+      "RightsData": [
+        {
+          "DeonticVerb": "Must",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Add",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-1"
+                  },
+                  {
+                    "AtItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "Must",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Animate",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-1"
+                  },
+                  {
+                    "AtItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Move",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-1"
+                  },
+                  {
+                    "ToItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "Must",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Add",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-2"
+                  },
+                  {
+                    "AtItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "Must",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Animate",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-2"
+                  },
+                  {
+                    "AtItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Move",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Persona-2"
+                  },
+                  {
+                    "ToItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Capture",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "Rights Change",
+                "RQ-Complements": [
+                  {
+                    "AtItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
