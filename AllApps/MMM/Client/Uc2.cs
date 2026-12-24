@@ -108,7 +108,8 @@ public static class Uc2
     public static Complements C(string? nil = null, string? at = null, string? from = null, string? to = null, params JsonNode[] with) =>
         new() { Nil = nil, At = at, From = from, To = to, With = with.Length == 0 ? null : with.Select(w => (JsonNode?)w).ToList() };
 
-    public static string Said(MmmClient.Result r) =>
+    public static string Said(MmmClient.Result r) => System.Text.RegularExpressions.Regex.Replace(Answer(r), "-[0-9a-f]{32}", "");
+    private static string Answer(MmmClient.Result r) =>
         $"{r.Http} {r.Response.PaStatus.Code}" + (r.Response.Complements?.With is { Count: > 0 } w
             ? " " + string.Join(" ", w.Select(x => x is JsonObject o && o["itemID"] is not null ? $"{o["itemID"]}({o["status"]?.GetValue<string>()[0]})" : x?.ToString()))
             : "") + (r.Response.Complements?.Nil is { } n ? $" Nil {n}" : "") + (r.Response.PaStatus.Detail is { } d ? $" ({d})" : "");

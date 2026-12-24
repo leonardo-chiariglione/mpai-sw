@@ -1255,12 +1255,14 @@ function lifeSeat(id) {
   for (const r of b.rooms) for (const s of r.seats ?? []) if (s.id === id) return { seat: s.id, room: r.id, x: b.x + r.x + s.x, y: b.y + r.y + s.y, yaw: Number(s.yaw), name: r.name };
   return null;
 }
+// an identifier is used once: a UUID for each Right and Process Action (crypto.randomUUID needs a secure context, which this page may not have)
+const uuid = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
 // MM-Move of a Persona to a seat, with the Sit Process Action and its Right (as takeSeat does for the meeting room); token: whose Persona it is
 async function sitAt(user, persona, from, seat, yaw, token) {
-  const pa = `PA-Sit-${persona}-${Date.now()}`;
+  const pa = `PA-Sit-${persona}-${uuid()}`;
   const sitPA = { Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
     MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.room, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
-  const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
+  const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: `Seat-Move-${persona}-${uuid()}`, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
   // MPAI grants the Right to sit there (the Manager asks, for its Persona or one of its A-Users')
   const g = await fetch(`life/seat?persona=${encodeURIComponent(persona)}&seat=${encodeURIComponent(seat.seat)}`, { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } });
   if (!g.ok) return { http: g.status, body: { paStatus: { detail: g.status === 403 ? 'only the owner of a home seats its Personae there' : 'the seat was not granted' } } };
@@ -1603,7 +1605,7 @@ async function seatInMyCav(say) {
       say('You are in the driver\'s seat. Starting the CAV\'s driver: it is ready in about a minute.');
       const r = await callMyCav();
       if (!r.ok) { say(`MMM self-drive: ${r.text}`); return; }
-      const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
+      const given = await act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') });
       if (given.http !== 200) { say(`The CAV could not be given the Right to carry you (${given.http}).`); return; }
       await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
       say('Your CAV is running and you are in it. Write "CAV, ..." to speak to it.');
@@ -2088,10 +2090,10 @@ async function sitNearby() {
 }
 async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from where it is (the Square, or the meeting room) with the right MPAI gave
   if (client.taking) return; client.taking = true;
-  const pa = `PA-Sit-${client.persona}-${seat.room}`;      // the right to sit is of the Location (the room), and covers its seats: the same name as the right MPAI gave for it
+  const pa = `PA-Sit-${client.persona}-${uuid()}`;      // the right to sit is of the Location (the room), and covers its seats
   const sitPA = { Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
     MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.room, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
-  const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + client.persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
+  const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: `Seat-Move-${client.persona}-${uuid()}`, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
   const yaw = Number(seat.yaw);
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: seat.seat, With: [spatial('SA-' + client.name + '-Seat', 0, 0, yaw), sitPA, right] });
   client.taking = false;
@@ -3041,16 +3043,17 @@ const isRide = id => /^Taxi-\d+$/.test(id) || /^CAV-My.+-Vehicle$/.test(id);
 const taxiSeen = new Map();      // taxi -> { now: [x, y], was: [x, y] }, as the refreshes of the viewer found it
 const besideTaxi = (t, [ox, oy]) => { const a = (t.Yaw ?? 0) * Math.PI / 180; return [t.X + ox * Math.cos(a) - oy * Math.sin(a), t.Y + ox * Math.sin(a) + oy * Math.cos(a)]; };
 const pause = ms => new Promise(ok => setTimeout(ok, ms));
-const ridePA = () => ({ Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: 'PA-Ride-' + client.persona, Time: simpleTime('PA-Ride-' + client.persona + '-T'), MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona } } });
-const rideRight = (driver, verb) => ({ Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: `Ride-${verb === 'May' ? 'Give' : 'Take'}-${client.persona}-${driver}-${Date.now()}`, RightsData: [{ DeonticVerb: verb, Level: 'Granted', PAIDOrPA: [{ ProcessActionID: 'PA-Ride-' + client.persona }] }] });
+const ridePA = id => ({ Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: id, Time: simpleTime(id + '-T'), MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona } } });
+const rideRight = (driver, verb, pa) => ({ Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: `Ride-${verb === 'May' ? 'Give' : 'Take'}-${client.persona}-${driver}-${uuid()}`, RightsData: [{ DeonticVerb: verb, Level: 'Granted', PAIDOrPA: [{ ProcessActionID: pa }] }] });
+const ride = (driver, verb) => { const pa = `PA-Ride-${client.persona}-${uuid()}`; return [ridePA(pa), rideRight(driver, verb, pa)]; };
 // THE ORDER OF THE RIDE (2026-12-10, the user's): the CAV says "please get on"; the User gives it the Right to MM-Move its Persona (Rights Change); then it touches the door. On arrival the User
 // takes the Right back, then touches the door and walks out by its own MM-Move.
 async function letTaxiCarry(taxiId, driver) {
-  const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
+  const given = await act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') });
   if (given.http !== 200) { client.say['MMM'] = `The taxi could not be given the Right to carry you (${given.http}).`; return; }
   client.mayBoard = { taxi: taxiId, driver }; client.say[taxiId] = `Touch the door of ${taxiId} to get in.`;
 }
-const takeBackRight = driver => act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May Not')] });
+const takeBackRight = driver => act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May Not') });
 async function board(taxiId, driver) {
   const taxi = () => (client.things ?? []).find(t => t.ID === taxiId);
   if (!taxi()) return;

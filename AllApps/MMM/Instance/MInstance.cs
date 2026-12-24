@@ -699,7 +699,19 @@ public sealed class MInstance
             }
         }
 
-        return rq.Action switch
+        if (rq.Action != "Register")
+        {
+            var subject = rq.Action == "Rights Change" ? null : c.Nil;
+            if (Taken(subject, with) is { } taken) return Fail(409, service, "Clash", $"{taken} is in use: an identifier is used once");
+            if (NotCreatedBy(rq.SourceProcessID, with) is { } foreign) return Fail(403, service, "InsRights", $"{foreign} is not {rq.SourceProcessID}'s");
+        }
+
+        // A Process Action that carries a Right its Process does not hold is not performed (2026-12-24). Transact asks in its own
+        // Service, as its Rights come with what is bought; Rights Change has its own check.
+        if (rq.Action is not ("Register" or "Rights Change" or "Transact") && NotHeld(rq.SourceProcessID, c.Nil, with) is { } claimed)
+            return Fail(403, service, "InsRights", $"{rq.SourceProcessID} does not hold the Rights {claimed} says");
+
+        var done = rq.Action switch
         {
             "Register" => Register(service, with, caller),
             "Transact" => Transact(service, rq.SourceProcessID, with),
@@ -715,6 +727,10 @@ public sealed class MInstance
             "Rights Change" => RightsChange(service, rq.SourceProcessID, c, with),
             _ => Fail(422, service, "FaultyPA", rq.Action)
         };
+        // the Process Actions of a Request that is refused are not kept
+        if (done.Http >= 400 && rq.Action != "Register")
+            foreach (var id in with.Where(IsProcessAction).Select(IdOf).OfType<string>()) items.Remove(id);
+        return done;
     }
 
     // ---------------------------------------------------------------- the Services
@@ -973,6 +989,11 @@ public sealed class MInstance
             if (it.Holder != receiver) return Fail(409, service, "Clash", $"{a} is not {receiver}'s to sell");
         }
         // THE MV$ THE SENDER PAYS (2026-11-28): each Value of SToSPValues, from the Sender's Wallet to the Wallet it names; all of it, or nothing if the Wallet has not enough.
+        // the Rights the Request carries are asked for as they stand once the Assets are the Sender's: they are what the Transaction gives
+        foreach (var a in assets) items[a].Holder = source;
+        var claimed = NotHeld(source, null, with);
+        foreach (var a in assets) items[a].Holder = receiver;
+        if (claimed is not null) return Fail(403, service, "InsRights", $"{source} would not hold the Rights {claimed} says");
         var payments = new List<(string To, decimal Amount)>();
         foreach (var v in (tr["SenderData"]?["SToSPValues"] as JsonArray ?? []).OfType<JsonObject>())
         {
@@ -1385,14 +1406,25 @@ public sealed class MInstance
         if (!processes.ContainsKey(c.Nil!)) return Fail(404, service, "IncID", $"no Process {c.Nil}");
         var rights = with.Where(i => Header(i) == "MMM-RGT-V3.0").ToList();
         if (rights.Count == 0) return Fail(422, service, "FaultyPA", "Rights Change takes Rights");
-        Store(with);
+        Store(with, source);
         // Rights on a place are given by the Process holding the Rights to it: the targets (To, At) of the Process
         // Actions the Rights name - the Room - not what they act on (the Persona moving in). Rights to change an Item (Property Change, which has no target) are given by the
         // Process holding the Rights to the Item; so are Rights to move an Item anywhere (MM-Move with no target).
         foreach (var r in rights)
-            foreach (var t in Entries(r).SelectMany(e => e.PAs).Select(t => t.Target ?? (t.Action is "Property Change" or "MM-Move" ? t.Nil : null)).OfType<string>())
-                if (items.TryGetValue(t, out var it) && it.Holder != source && !it.Public)
-                    return Fail(403, service, "InsRights", $"{t} is not {source}'s to give Rights on");
+            foreach (var t in Entries(r).SelectMany(e => e.PAs))
+            {
+                var moved = t.Action is "Property Change" or "MM-Move";
+                var place = t.Target ?? (moved ? t.Nil : null);
+                if (place is not null && items.TryGetValue(place, out var at) && at.Holder != source && !at.Public)
+                    return Fail(403, service, "InsRights", $"{place} is not {source}'s to give Rights on");
+                // and the rest of the line: the giver holds what it says. What the recipient does with its own Item, at a place the giver may give, is the place's to say.
+                if (t.Action.Length == 0) return Fail(403, service, "InsRights", $"a line of {r["RightsID"]} cannot be read");
+                var item = t.Nil is { } n ? items.GetValueOrDefault(n) : null;
+                if (item is not null && (Holds(source, item) || t.Target is not null && Holds(c.Nil!, item) || t.Target is null && moved)) continue;
+                if (item is null && t.Target is not null) continue;
+                if (!Allowed(source, t.Action, t.Nil, t.Target))
+                    return Fail(403, service, "InsRights", $"{source} does not hold the Right to {t.Action} that {r["RightsID"]} says");
+            }
 
         var rs = new List<JsonNode?>();
         foreach (var r in rights)
@@ -1618,27 +1650,59 @@ public sealed class MInstance
         Entries(rights).SelectMany(e => e.PAs).SelectMany(t => new[] { t.Target, t.Nil }).OfType<string>().Distinct();
 
     // Keep the Process Actions a Request carries, so that the Rights naming them can be read.
-    private void Store(List<JsonObject> with)
+    private void Store(List<JsonObject> with, string creator)
     {
         foreach (var i in with)
             if (Header(i) is { } h && schemas.ActionOf(h) is not null && IdOf(i) is { } id)
-                items[id] = new Item { ID = id, DataType = h, Body = i };
+                items[id] = new Item { ID = id, DataType = h, Body = i, Holder = creator };
     }
 
     // Every Rights Item of a Request, made Final and held by the Process: Statused
     // References at Status=Final for the Response.
-    // VALIDATE (2026-12-24): a Process gives, to itself or to another, only Rights it holds. A Rights Item a Request carries is made Final when the requesting Process
-    // holds what every line of it says; otherwise it stays at Status=Model: it is not a Right.
-    private List<JsonNode?> GrantAll(List<JsonObject> with, string holder, string source)
+    private List<JsonNode?> GrantAll(List<JsonObject> with, string holder, string giver)
     {
-        Store(with);
-        return with.Where(i => Header(i) == "MMM-RGT-V3.0")
-                   .Select(r => Validates(source, r) ? Grant(r, holder) : Wire.Ref(r["RightsID"]!.GetValue<string>(), "Model")).ToList();
+        Store(with, giver);
+        return with.Where(i => Header(i) == "MMM-RGT-V3.0").Select(r => (JsonNode?)Grant(r, holder)).ToList();
     }
 
-    private bool Validates(string process, JsonObject rights) => Entries(rights).SelectMany(e => e.PAs).All(t => HasLine(process, t));
+    // AN IDENTIFIER IS USED ONCE (2026-12-24): a Right or a Process Action never comes with an identifier already in use - the sender's own included - and no other Item takes
+    // theirs. The first identifier of the Request that would, null when none does.
+    private string? Taken(string? subject, List<JsonObject> with)
+    {
+        bool Once(JsonObject i) => Header(i) == "MMM-RGT-V3.0" || IsProcessAction(i);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var id in with.Where(Once).Select(IdOf).OfType<string>())
+            if (items.ContainsKey(id) || !seen.Add(id)) return id;
+        return with.Where(i => !Once(i)).Select(IdOf).Append(subject).OfType<string>()
+                   .FirstOrDefault(id => seen.Contains(id) || items.TryGetValue(id, out var it) && (it.DataType == "MMM-RGT-V3.0" || schemas.ActionOf(it.DataType) is not null));
+    }
 
-    private bool HasLine(string process, PA t)
+    private bool IsProcessAction(JsonObject i) => Header(i) is { } h && schemas.ActionOf(h) is not null;
+
+    // A Process Action the M-Instance keeps is its creator's: only that Process names it in a Right. The first one a Right of the Request names that is another's.
+    private string? NotCreatedBy(string source, List<JsonObject> with) =>
+        with.Where(i => Header(i) == "MMM-RGT-V3.0").SelectMany(i => i["RightsData"] as JsonArray ?? []).SelectMany(e => e?["PAIDOrPA"] as JsonArray ?? []).OfType<JsonObject>()
+            .Where(l => l["ProcessAction"] is null).Select(l => l["ProcessActionID"]?.GetValue<string>()).OfType<string>()
+            .FirstOrDefault(id => items.TryGetValue(id, out var it) && it.Holder != source);
+
+    // VALIDATE (2026-12-24): a Process gives, to itself or to another, only Rights it holds. It is asked before the Process Action is performed: the first Rights Item of the
+    // Request with a line the Process does not hold, null when there is none. The Items the Request brings (its Nil, what it carries) and that do not exist yet count as its own.
+    private string? NotHeld(string source, string? subject, List<JsonObject> with)
+    {
+        var rights = with.Where(i => Header(i) == "MMM-RGT-V3.0").ToList();
+        if (rights.Count == 0) return null;
+        var brought = with.Select(IdOf).Append(subject).OfType<string>().Where(id => !items.ContainsKey(id)).ToHashSet();
+        // the Process Actions the Request carries are read with the Rights, and not kept if the Request is refused
+        var carried = with.Where(i => Header(i) is { } h && schemas.ActionOf(h) is not null).Select(IdOf).OfType<string>().Distinct()
+                          .Select(id => (Id: id, Before: items.GetValueOrDefault(id))).ToList();
+        Store(with, source);
+        var refused = rights.FirstOrDefault(r => !Entries(r).SelectMany(e => e.PAs).All(t => HasLine(source, t, brought)));
+        foreach (var (id, before) in carried)
+            if (before is null) items.Remove(id); else items[id] = before;
+        return refused?["RightsID"]!.GetValue<string>();
+    }
+
+    private bool HasLine(string process, PA t, HashSet<string> brought)
     {
         if (t.Action.Length == 0) return false;
         // another's Item: only with a Right on it
@@ -1648,7 +1712,7 @@ public sealed class MInstance
         if (t.Target == AnyPublic) return true;
         if (t.Target is { } to && items.GetValueOrDefault(to) is { DataType: "MMM-LOC" }) return MayEnter(process, t.Action, t.Nil ?? "", to);
         // no M-Location: its own Item, or a Right that says so (a Right that names no M-Location opens none: MayEnter)
-        return item is not null || Allowed(process, t.Action, t.Nil, t.Target);
+        return item is not null || (t.Nil is { } n && brought.Contains(n)) || Allowed(process, t.Action, t.Nil, t.Target);
     }
 
     // THE RIGHTS A USER HOLDS BY STANDING (its account, its home): those of the Model Rules that fit it, in place of the ones given before. A RightsID begins "Rule-".
@@ -1656,11 +1720,18 @@ public sealed class MInstance
     {
         lock (gate)
         {
-            if (holdings.TryGetValue(user, out var had)) had.RemoveAll(h => h.StartsWith("Rule-", StringComparison.Ordinal) || h.StartsWith("Level-", StringComparison.Ordinal));
+            static bool Standing(string h) => h.StartsWith("Rule-", StringComparison.Ordinal) || h.StartsWith("Level-", StringComparison.Ordinal);
+            if (holdings.TryGetValue(user, out var had))
+            {
+                foreach (var h in had.Where(Standing)) items.Remove(h);
+                had.RemoveAll(Standing);
+            }
             foreach (var r in rights)
             {
                 if (schemas.Check(r) is { } fault) throw new InvalidDataException(fault);
-                Grant(r, user);
+                var own = r.DeepClone().AsObject();
+                own["RightsID"] = $"{(string)r["RightsID"]!}-{Guid.NewGuid():N}";
+                Grant(own, user);
             }
         }
     }
