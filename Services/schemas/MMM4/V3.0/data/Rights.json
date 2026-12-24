@@ -21,7 +21,8 @@
 
       "PAIDOrPA":             { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "oneOf": [
                               { "type": "object", "additionalProperties": false, "required": [ "ProcessAction" ], "properties": {
-        "ProcessAction":      { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" } } },
+        "ProcessAction":      { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" },
+        "Status":             { "type": "string", "enum": [ "Model", "Final" ], "default": "Model" } } },
                               { "type": "object", "additionalProperties": false,"required": [ "ProcessActionID" ], "properties": {
         "ProcessActionID":    { "type": "string" },
         "Status":             { "type": "string", "enum": [ "Model", "Final" ], "default": "Model" } } } ] } } } } },

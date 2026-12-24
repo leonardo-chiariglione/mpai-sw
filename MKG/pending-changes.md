@@ -3077,3 +3077,11 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 - Updated on mpai.community: visual-behaviour (34062: no Gazing/StadiumWave/StandSit under Behaviour; Gesture values listed; Gazing inside a Gesture), show-console (44629: ShowControl added; effect Types listed), re-operator-status (25208) and ve-operator-status (25210: ShowControl row removed, text points to Show Console), re-participant-status (18503: limits stated).
 - The server copies of the schemas are older than the local ones: upload still needed.
 - DECIDED: StandSit Intensity 100 = standing, 0 = sitting (exact match in a Cue, not a threshold). Behaviour.cs, JsonMatch.cs, Script.json, make_longer_evening.py, the test and the web page follow. make_longer_evening.py is behind its own data (would drop 900 lines): not run.
+
+## 2026-12-22 (night, later) XRV-LTP V1.0: group statuses of four Data Type web pages
+- Updated on mpai.community to follow the local schemas: ve-performance-status (18501: group Brainwaves and "Composite Brainwaves" removed, group BiometricData added), re-performance-status (18498: group BiometricData added), ve-participant-status (18505) and re-participant-status (18503): group Brainwaves removed.
+- Open: the RE Performance Status schema still has group Brainwaves, the other three do not. The published schemas are still older than the local ones: upload needed.
+
+## 2026-12-24 MMM-TEC V3.0: Status in Rights for a full Process Action
+- Schema MMM4/V3.0/data/Rights.json: the {ProcessAction} form of PAIDOrPA now takes Status (Model/Final, default Model), as the {ProcessActionID} form does. Upload needed to services.mpai.community. Web page: MMM-TEC V3.0 Rights (already lists Status). Rebuild the MKG for MMM-RGT.
+- Schema MMM4/V3.0/data/Penalties.json: the same, Status in the {ProcessAction} form of PAIDOrPA. Upload needed. Rebuild the MKG for MMM-PNL.
