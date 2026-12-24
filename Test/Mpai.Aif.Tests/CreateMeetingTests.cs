@@ -89,6 +89,7 @@ public class CreateMeetingTests
         {
             using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
             var meeting = new MeetingServices(http, m) { SecretaryOnCreation = true };
+            meeting.PreinviteEmails(["chair@example.com"]);          // the chair convenes, as on Thalia
             await meeting.StartAsync();
             var process = new CreateMeetingProcess(http, m, meeting, Path.Combine(Repository.Root, "AllApps", "MMM", "Registry", "people.json"));
             process.Start();
@@ -125,7 +126,16 @@ public class CreateMeetingTests
                 return answer + " | " + Meeting.TextOf((await dora.ReadAsync("Seat-" + join)).Item);
             }
 
+            // the chair is in its chair BEFORE the meeting is created, as on Thalia: the Secretary appointed afterwards answers it
+            Assert.InRange((await dora.PerformAsync("MM-Send", Uc2.C("Join-Dora-0", to: Meeting.BuildingService, with: Uc2.Message("Join-Dora-0", Meeting.JoinText("Dora-Persona"))))).Http, 200, 299);
+            await meeting.PumpAsync(); await meeting.PumpAsync();
+            // and Pete's inbox holds what an earlier meeting left there: not read again
+            const string old = "Left-Dora-old";
+            Assert.InRange((await new MmmClient(http, Meeting.BuildingService, m.TokenOf(Meeting.BuildingService)).PerformAsync("MM-Send", Uc2.C(old, to: "Pete", with: Uc2.Message(old, "left;user=Dora")))).Http, 200, 299);
             var first = await HoldAMeeting();
+            Assert.InRange((await dora.PerformAsync("MM-Send", Uc2.C("Ask-Dora-1", to: "Pete", with: Uc2.Message("Ask-Dora-1", "askn:close the meeting")))).Http, 200, 299);
+            await meeting.PumpAsync(); await meeting.PumpDialogueAsync();
+            Assert.Contains("close the meeting for everybody", Meeting.TextOf((await dora.ReadAsync("Secretary-Dora-1")).Item) ?? "");
             Assert.Contains("Pete is the Secretary", first);
             Assert.Contains("| seat=", first);
             await meeting.EndAsync();

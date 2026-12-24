@@ -356,6 +356,11 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         m.Remove(Meeting.SecretaryPersona);      // the room's own Secretary, still in a world kept from an earlier meeting, leaves: this meeting has an A-User for its Secretary
         invited.Remove(secId); secId = aUser; secPersona = persona; secretary = new MmmClient(http, aUser, m.TokenOf(aUser)); invited.Add(aUser);
         SecretaryUser = aUser;
+        // WHO IS SEATED ALREADY IS A PARTICIPANT (2026-12-24, "Pete, close the meeting" had no answer): the convener is in its chair before the meeting is created, and MPAI
+        // had told only the room's own Secretary; the A-User appointed afterwards answered nobody it had not been told of
+        participants.UnionWith(seatOf.Keys.Where(u => u != secId));
+        // WHAT AN A-USER'S INBOX HOLDS FROM EARLIER MEETINGS IS OVER (same day): it is kept from run to run, and read again it took the convener out ("you have left")
+        foreach (var (id, _) in m.InboxWithSenders(aUser)) handled.Add($"{aUser}|{id}");
         await SaySecretaryJoinAsync();
         return null;
     }
