@@ -447,7 +447,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                 else if (from == Meeting.Asr && id.StartsWith("Words-", StringComparison.Ordinal) && asked.Remove(id["Words-".Length..], out var who))
                 {
                     Interlocked.Decrement(ref roomPending);
-                    if (text != NoWords) { minutes.Add($"{who.Speaker}: {text}"); await Publish(); }
+                    if (text != NoWords && OrderSaid(who.Speaker, text) is { } order) { lock (dialogueAsked) dialogueAsked.Enqueue((who.Speaker, order)); }     // an order said aloud in the room: carried out, not minuted
+                    else if (text != NoWords) { minutes.Add($"{who.Speaker}: {text}"); await Publish(); }
                     lock (latencies) latencies.Add((who.Speaker, who.SpeechMs, (long)Stopwatch.GetElapsedTime(who.Since).TotalMilliseconds));
                 }
                 else if (text.StartsWith("pref;", StringComparison.Ordinal))
@@ -584,6 +585,19 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     }
 
     private const string NoWords = "[no words]";
+
+    // THE ORDERS SAID ALOUD IN THE ROOM (2026-12-23, no buttons under the table): only what begins with a name, so that it is not confused with what is said in the meeting.
+    // "Secretary, ..." or the name of the A-User that is the Secretary: a request to her. The name of another A-User of the speaker: only an order of the list. Returns what follows the name.
+    private string? OrderSaid(string speaker, string words)
+    {
+        var said = System.Text.RegularExpressions.Regex.Match(words, @"^\W*(\w+)\b\W*(.+)$", System.Text.RegularExpressions.RegexOptions.Singleline);
+        if (!said.Success) return null;
+        static string Heard(string name) => System.Text.RegularExpressions.Regex.Replace(name.ToLowerInvariant(), @"(.)\1+", "$1");     // speech recognition writes Ana for Anna
+        var name = Heard(said.Groups[1].Value); var rest = said.Groups[2].Value.Trim();
+        if (name == Heard(Meeting.Secretary) || name == Heard(secId)) return rest;
+        var human = m.HumanOf(speaker) ?? speaker;
+        return m.AUsers().Any(a => Heard(a.User) == name && m.HumanOf(a.User) == human) && Plain(rest) is not null ? rest : null;
+    }
     private readonly SemaphoreSlim asrOne = new(1, 1);
 
     // The ASR Service recognises the words of the Speech Objects it is sent, and answers the Process that sent them. Slow (seconds), so it has its own pump: the
@@ -652,16 +666,19 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     [
         (@"^(raise|put up) my hands?$", () => new JsonObject { ["Hand"] = "Raise" }),
         (@"^(lower my hands?|put my hands? down|lower it)$", () => new JsonObject { ["Hand"] = "Lower" }),
-        (@"^(mute me|mute my (microphone|mike|mic)|(turn|switch) (off )?my (microphone|mike|mic)( off)?|(microphone|mike|mic) off)$", () => new JsonObject { ["Microphone"] = "Off" }),
-        (@"^(unmute me|unmute my (microphone|mike|mic)|(turn|switch) on my (microphone|mike|mic)|(turn|switch) my (microphone|mike|mic) on|(microphone|mike|mic) on)$", () => new JsonObject { ["Microphone"] = "On" }),
-        (@"^(share my screen|share the screen|share my window)$", () => new JsonObject { ["Screen"] = "Share" }),
+        (@"^(mute me|mute my (microphone|mike|mic)|(turn|switch|set|put) (off )?my (microphone|mike|mic)( off| to off)?|(microphone|mike|mic) off)$", () => new JsonObject { ["Microphone"] = "Off" }),
+        (@"^(unmute me|unmute my (microphone|mike|mic)|(turn|switch|set|put) on my (microphone|mike|mic)|(turn|switch|set|put) my (microphone|mike|mic) (to )?on|(microphone|mike|mic) on)$", () => new JsonObject { ["Microphone"] = "On" }),
+        (@"^share (my |the )?(screen|window)$", () => new JsonObject { ["Screen"] = "Share" }),
+        (@"^edit (the |my )?slides$", () => new JsonObject { ["Screen"] = "Edit" }),
+        (@"^close (my |the )?(microphone|mike|mic)$", () => new JsonObject { ["Microphone"] = "Off" }),
+        (@"^open (my |the )?(microphone|mike|mic)$", () => new JsonObject { ["Microphone"] = "On" }),
         (@"^(stop sharing( my screen| the screen)?|stop the sharing)$", () => new JsonObject { ["Screen"] = "Stop" }),
         (@"^(summari[sz]e the meeting|make a summary|a summary)$", () => new JsonObject { ["Summary"] = new JsonObject() }),
         (@"^(hide the summary|take the summary away)$", () => new JsonObject { ["Display"] = "Hide" }),
         (@"^(stop reading|stop reading it)$", () => new JsonObject { ["Display"] = "StopReading" }),
         (@"^(answer out loud|answer by voice|speak your answers)$", () => new JsonObject { ["Answers"] = "Spoken" }),
         (@"^(answer in writing|write your answers)$", () => new JsonObject { ["Answers"] = "Written" }),
-        (@"^close the meeting$", () => new JsonObject { ["CloseMeeting"] = true }),
+        (@"^((close|end|adjourn)( the)? meeting|(the )?meeting is (closed|adjourned)|i (close|declare) the meeting( closed)?)$", () => new JsonObject { ["CloseMeeting"] = true }),
         (@"^(thank you|thanks|that is all|that's all|back to the meeting|goodbye)$", () => new JsonObject { ["ReturnToMeeting"] = true }),
     ];
 
@@ -866,12 +883,12 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (rq["Screen"] is JsonValue sc)
         {
             if (sc.GetValue<string>() == "Stop") { ui["Screen"] = "Stop"; say.Add("Screen sharing stopped."); }
-            else { ui["Screen"] = "Share"; say.Add("Choose what to share in the window of the screen helper."); }     // the client starts it: with the screen helper no click in the browser is needed
+            else { ui["Screen"] = sc.GetValue<string>() == "Edit" ? "Edit" : "Share"; say.Add("Choose what to share in the window of the screen helper."); }     // the client starts it: with the screen helper no click in the browser is needed
         }
         if (rq["CloseMeeting"] is JsonValue cm && cm.GetValue<bool>())
         {
             if (user != convener) say.Add("Only the convener can close the meeting.");
-            else { closing.Add(user); say.Add("Do you want to close the meeting for everybody? Say yes or no."); }
+            else { closing.Add(user); say.Add("Do you want to close the meeting for everybody? Say \"Secretary, yes\" or \"Secretary, no\"."); }
         }
         if (rq["Confirm"] is not null && !say.Any())          // a yes or a no with no question before it: the request was not understood - no OK, so the participant says it again
         {
