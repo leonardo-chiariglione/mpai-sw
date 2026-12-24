@@ -1816,8 +1816,8 @@ function barCommand(said) {
   if (/^(exit|close the world)$/.test(w)) { press('exitBtn'); return ok('Closing.'); }
   if (/^(leave my body|back in my body|return to my body)$/.test(w)) { window.mmmGhost?.(w === 'leave my body'); return ok(w === 'leave my body' ? 'You are out of your body.' : 'You are back in your body.'); }
   if (/^go out( to the square)?$/.test(w)) { const b = document.getElementById('outBtn'); if (!b || b.hidden) return no('You are not in an apartment.'); b.click(); return ok('Going out to the Square.'); }
-  if (/^((go|make it) )?(to )?full ?screen$/.test(w)) return setFullScreen(true);                  // as in MMM Show (2026-12-24)
-  if (/^(leave|exit|close|stop) (the )?full ?screen$/.test(w)) return setFullScreen(false);
+  if (/^((go|make it) )?(to )?full ?screen$/.test(w)) return setFullScreen(true).then(r => { if (watching) openScreenView(); return r; });   // as in MMM Show: what is watched takes the whole view (2026-12-24)
+  if (/^(leave|exit|close|stop) (the )?full ?screen$/.test(w)) { closeScreenView(); return setFullScreen(false); }
   if (!client.askSecretary) return null;                        // the rest is of a meeting: only from a seat in one
   if (/^(raise|put up|lower|put down) my hand$/.test(w)) { const up = /^(raise|put up)/.test(w); sendTo('MPAI', `Hand-${client.name}-${Date.now()}`, up ? 'hand;up' : 'hand;down'); return ok(up ? 'Your hand is up.' : 'Your hand is down.'); }
   const mic = w.match(/^(mute|unmute) (me|my microphone)$/) || w.match(/^(?:turn |switch |set |put )?(?:(?:my|the) )?microphone (?:to )?(on|off)$/) || w.match(/^(?:turn|switch|set|put) (on|off) (?:my |the )?microphone$/) || w.match(/^open (?:my |the )?(microphone)$/) || w.match(/^(close) (?:my |the )?microphone$/);
