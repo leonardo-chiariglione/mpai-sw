@@ -3090,3 +3090,10 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 - Model Rules moved to schemas/MMM4/V3.0/models/ModelRules/ (Model Rights will be a sibling folder). Upload needed; delete the 8 old files directly in models/. Rules web page links updated.
 - Rules web page links put back to models/ (ModelRules/ not yet uploaded). After the upload: repoint the 8 links, then delete the 8 old files on the site.
 - ModelRules/ uploaded and checked; Rules web page links repointed to it. The 8 old files directly in models/ on the site can be deleted.
+- Model Rules: 12 instances (new: HomeOwnerAUser, MeetingSecretary, Performer, RemovedParticipant; added lines in PublicPlaces, ParticipantAccount, HomeOwner, MeetingChair). Rules web page chapter 5 updated; the 4 new file names are not linked until the upload.
+- All 12 Model Rules uploaded and checked; the Rules web page links all 12.
+- MMM4 V3.0 Capabilities.json: WalletID and the Item, M-Instance and Process parts no longer required (nor SupportedApps, TransactionInfo, CapabilityChange of a Process); an Item's Processes are identified by ProcessID or by Metadata. Upload needed. Capabilities web page: Processes[] row added to Semantics, Syntax link to services. Rebuild the MKG for MMM-CPB.
+- MMM4 V3.0: seven sets moved from models/ModelRules to the new models/ModelRights, as Rights with Status Model (meeting participant, chair, secretary, silenced, taken out, performer, home owner's A-User). Rules web page chapter 5 keeps five Model Rules. Upload needed; then delete the seven from ModelRules on the site.
+- Correction: the seven Model Rights are real, enforceable ready-made Rights and carry Status Final (not Model). 'Model' is the folder's name, as for Model Rules.
+- MMM-TEC V3.0 Rights web page: informative chapter 5 Model Rights (7 sets, linked to models/ModelRights); Syntax link moved to services.mpai.community.
+- The 15 duplicate model files deleted from services.mpai.community (8 directly in models/, 7 in models/ModelRules/). The site holds 5 Model Rules and 7 Model Rights.

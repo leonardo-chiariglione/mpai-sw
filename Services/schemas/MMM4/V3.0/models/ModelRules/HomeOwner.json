@@ -176,6 +176,29 @@
               "ProcessAction": {
                 "Header": "MMM-PAC-V3.0",
                 "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Add",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Speech Object"
+                  },
+                  {
+                    "AtItem": "Villa01"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
                 "ProcessActionID": "Rights Change",
                 "RQ-Complements": [
                   {

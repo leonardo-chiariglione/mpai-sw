@@ -169,6 +169,29 @@
               }
             }
           ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Send",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Message"
+                  },
+                  {
+                    "ToProcess": "U-A-User"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
         }
       ]
     }

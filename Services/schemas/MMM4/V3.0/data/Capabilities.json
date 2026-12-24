@@ -3,8 +3,7 @@
   "title":                    "Capabilities V3.0",
   "type":                     "object",
   "additionalProperties":     false,
-  "required":                 [ "Header", "MInstanceID", "MEnvironmentID", "CapabilitiesID", "WalletID", "ItemCapabilities",
-                                "MInstanceCapabilities", "ProcessCapabilities", "DataXMData" ],
+  "required":                 [ "Header", "MInstanceID", "MEnvironmentID", "CapabilitiesID", "DataXMData" ],
   "properties":               {
 
     "Header":                 { "type": "string", "const": "MMM-CPB-V3.0" },
@@ -28,10 +27,13 @@
                                 "required": [ "Processes", "ProcessActions", "ItemMetadata" ], "properties": {
 
       "Processes":            { "type": "array",
-                                "description": "Processes with the Rights they hold.",
+                                "description": "Processes, identified by ID or by Metadata, with the Rights they hold.",
                                 "items": { "type": "object", "additionalProperties": false,
-                                          "required": [ "ProcessID", "Rights" ], "properties": {
+                                          "required": [ "Rights" ],
+                                          "anyOf": [ { "required": [ "ProcessID" ] }, { "required": [ "Metadata" ] } ],
+                                          "properties": {
         "ProcessID":          { "type": "string" },
+        "Metadata":           { "type": "object", "description": "Metadata of the Processes." },
         "Rights":             { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" } } } },
 
       "ProcessActions":       { "type": "array", "description": "Actions each Process can perform on the Item.",
@@ -54,8 +56,8 @@
       "IMetadata":            { "type": "array", "items": { "type": "string" } } } },
 
     "ProcessCapabilities":    { "type": "object", "additionalProperties": false,
-                                "required": [ "HumanID", "SupportedApps", "Actions", "ProcessMetadata", "Processes", "ItemsTypes",
-                                              "ItemMetadata", "ItemQualifiers", "TransactionInfo", "CapabilityChange", "MInstances" ], 
+                                "required": [ "HumanID", "Actions", "ProcessMetadata", "Processes", "ItemsTypes",
+                                              "ItemMetadata", "ItemQualifiers", "MInstances" ],
                                 "properties": {
 
       "HumanID":              { "type": "string" },

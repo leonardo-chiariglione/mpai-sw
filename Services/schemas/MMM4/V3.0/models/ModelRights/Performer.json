@@ -1,0 +1,346 @@
+{
+  "Header": "MMM-RGT-V3.0",
+  "MInstanceID": "MI1",
+  "RightsID": "Performer",
+  "RightsData": [
+    {
+      "DeonticVerb": "Must",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Add",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "AtItem": "Theatre-Stage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Animate",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "AtItem": "Theatre-Stage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Move",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "ToItem": "Theatre-Stage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Add",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "AtItem": "Theatre-Stage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Animate",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "AtItem": "Theatre-Stage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Move",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "ToItem": "Theatre-Stage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Capture",
+            "RQ-Complements": [
+              {
+                "NilItem": "Theatre-Stage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Add",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "AtItem": "Theatre-Backstage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Animate",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "AtItem": "Theatre-Backstage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Move",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "ToItem": "Theatre-Backstage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Add",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "AtItem": "Theatre-Backstage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Animate",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "AtItem": "Theatre-Backstage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Move",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "ToItem": "Theatre-Backstage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Capture",
+            "RQ-Complements": [
+              {
+                "NilItem": "Theatre-Backstage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Granted",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Add",
+            "RQ-Complements": [
+              {
+                "NilItem": "Speech Object"
+              },
+              {
+                "AtItem": "Theatre-Stage"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    }
+  ]
+}

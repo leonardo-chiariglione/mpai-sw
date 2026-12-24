@@ -201,6 +201,62 @@
               }
             }
           ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Add",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Speech Object"
+                  },
+                  {
+                    "AtItem": {
+                      "Header": "OSD-BLC-V1.5",
+                      "Metadata": {
+                        "Public": true
+                      }
+                    }
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        },
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "MM-Add",
+                "RQ-Complements": [
+                  {
+                    "NilItem": "Audio Object"
+                  },
+                  {
+                    "AtItem": {
+                      "Header": "OSD-BLC-V1.5",
+                      "Metadata": {
+                        "Public": true
+                      }
+                    }
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
         }
       ]
     }
