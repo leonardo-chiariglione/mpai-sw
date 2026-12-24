@@ -75,6 +75,25 @@ public class MmmKnowingTests
     }
 
     [Fact]
+    public void APersonAtAnOpenFrontDoorSeesTheRoomBehindIt_AndAnAUserDoesNot()
+    {
+        try
+        {
+            var m = World_();
+            var home = m.HomeIdOf("Owner")!;
+            var hall = m.HomeItemsOf("Owner").First(i => m.Get(i + "-Doorstep") is not null);
+            m.AddItem("Owner-Vase", "OSD-3DO-V1.5", "Owner", hall, 0, 0, kind: "Object");
+            Assert.DoesNotContain("Owner-Vase", Ids(m, "Stranger"));
+            m.MoveOut("Stranger-Persona", hall + "-Doorstep");
+            Assert.Contains("Owner-Vase", Ids(m, "Stranger"));
+            var door = m.Snapshot()["Things"]!.AsArray().Select(t => m.Get((string)t!["ID"]!)!).First(i => i.Kind == "Door" && i.Leads == hall);
+            door.Properties["OpenState"] = JsonValue.Create("Closed");
+            Assert.DoesNotContain("Owner-Vase", Ids(m, "Stranger"));
+        }
+        finally { Meeting.Reset(); }
+    }
+
+    [Fact]
     public void TheRightsOfAnotherAreNotTold()
     {
         try
