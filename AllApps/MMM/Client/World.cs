@@ -124,6 +124,7 @@ public static class World
         ProvingGround.Setup(m, world);                                   // the CAV Proving Ground, at the east end of Street y=-66
         Taxis.Setup(m, world);                                            // the taxis at the rank on Rank Street, the Taxi Service's (M3329)
         GeometryService.Setup(m);                                         // the Geometry Service: the places, answered to whoever asks (2026-12-12)
+        SpatialServices.Setup(m);                                         // the Item and Building Management Services, and Domain Access (2026-12-25)
         m.AddService(Meeting.Asr);
         m.AddService(Meeting.Secretary, Meeting.SecretaryPersona, "catalogue/Female_Adult_05.glb");
         foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())

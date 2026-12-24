@@ -456,6 +456,8 @@ if (m.Get(ProvingGround.ID) is not null)        // the CAV Proving Ground: its S
 }
 if (m.TokenOf(Geometry.Service) is not null)    // the Geometry Service answers the places of the world to a Process that asks (the CAV: where the Proving Ground is)
 {
+    var spatial = new SpatialServices(inside, m, World.Load(repo));
+    _ = Task.Run(async () => { while (true) { try { await spatial.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("spatial: " + e.Message); } await Task.Delay(300); } });
     var geometry = new GeometryService(inside, m, World.Load(repo));
     _ = Task.Run(async () => { while (true) { try { await geometry.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("geometry: " + e.Message); } await Task.Delay(300); } });
     Console.WriteLine("Geometry Service: answers the places of the world.");

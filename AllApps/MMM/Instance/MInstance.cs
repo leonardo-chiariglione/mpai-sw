@@ -42,6 +42,7 @@ public sealed class MInstance
         public string? Model { get; set; }           // the 3D Model that renders it (a GLB file)
         public long Created { get; set; }            // a Message: when it was sent (Unix milliseconds); it is discarded in its time
         public long ReadAt { get; set; }             // a Message: when its recipient first read it
+        public string? LastLocation { get; set; }     // where it was before it was last moved: the last and the new place are kept, no more
         public bool Streaming { get; set; }          // a Speech Object whose data is still arriving, as a stream
         public JsonObject? LightSource { get; set; } // the Light Source (CVE-LTS-V1.0) a Property Change gave it: its Type, Colour and Intensity
         public Dictionary<string, JsonNode?> Properties { get; } = new(StringComparer.Ordinal);   // its Item Properties (MMM-IPR-V3.0, RQ12 of Property Change V3.0): OpenState of a door...
@@ -601,6 +602,8 @@ public sealed class MInstance
         }
     }
 
+    public bool HeldByPersonOf(string process, string id) { lock (gate) return items.TryGetValue(id, out var it) && it.Holder is { } h && SamePerson(process).Contains(h); }
+
     public bool MayReadRightsOf(string caller, string process) { lock (gate) return ActsForTheService(caller) || SamePerson(caller).Contains(process); }
 
     public JsonObject Snapshot()
@@ -1149,6 +1152,7 @@ public sealed class MInstance
         if (it.DataType == "OSD-3DO-V1.5" && it.Kind is null && items.TryGetValue(c.To!, out var to) && to.DataType == "MMM-LOC" && !to.Perceptible && to.Size == 0.8
             && items.Values.FirstOrDefault(i => i.Location == c.To && i.DataType == "OSD-3DO-V1.5" && i.Kind is null && i.Holder != it.Holder) is { } there)
             return Fail(409, service, "Clash", $"{there.ID} is at {c.To}");
+        if (it.Location != c.To) it.LastLocation = it.Location;
         it.Location = c.To; it.SpatialAttitude = SpatialAttitude(with) ?? it.SpatialAttitude;
         return Ok(200, service, new Complements { With = GrantAll(with, source, source) });
     }
