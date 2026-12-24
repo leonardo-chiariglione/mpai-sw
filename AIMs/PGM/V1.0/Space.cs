@@ -123,12 +123,14 @@ public static class Space
     {
         if (state["Relations"] is not JsonArray relations) return;
         var said = relations.OfType<JsonObject>().Select(r => r["Relation"]).OfType<JsonObject>().ToList();
-        if (said.FirstOrDefault(r => (string?)r["Relation"] == PlnAim.LeadsInto)?["Object"] is not { } into) return;
-        var hall = (string)into!;
+        var hall = (string?)said.FirstOrDefault(r => (string?)r["Relation"] == PlnAim.LeadsInto)?["Object"];
+        // ONE'S OWN HOME, WHEREVER ONE IS (2026-12-24, "return to the studio in my apartment" from a meeting room was answered "I do not know how to"): the State may say where "home" is
+        var home = (string?)said.FirstOrDefault(r => (string?)r["Relation"] == PlnAim.PlaceOf && (string?)r["Subject"] == "home")?["Object"];
+        if (hall is null && home is null) return;
         var buildings = (geometry["SubLocations"] as JsonArray ?? []).Select(e => e?["SubLocIDOrSubLoc"]?[0] as JsonObject).OfType<JsonObject>()
             .Select(b => (Id: (string?)b["LocationObjectID"] ?? "", Name: (string?)b["LocationName"] ?? "", Home: (string?)b["DescrMetadata"] == "home",
                           Rooms: BoxesOf(b).Where(q => q.What == "room").ToList())).ToList();
-        var own = buildings.Where(b => b.Rooms.Any(q => q.Id == hall)).SelectMany(b => b.Rooms).Select(q => (q.Name, q.Id));
+        var own = buildings.Where(b => b.Rooms.Any(q => q.Id == hall)).Concat(buildings.Where(b => b.Rooms.Any(q => q.Id == home))).Distinct().SelectMany(b => b.Rooms).Select(q => (q.Name, q.Id));
         var open = buildings.Where(b => !b.Home).SelectMany(b => b.Rooms.Select(q => (q.Name, q.Id)).Prepend((b.Name, b.Id)));
         var named = new HashSet<string>(said.Where(r => (string?)r["Relation"] == PlnAim.PlaceOf).Select(r => (string?)r["Subject"] ?? ""), StringComparer.OrdinalIgnoreCase);
         foreach (var (name, id) in own.Concat(open))

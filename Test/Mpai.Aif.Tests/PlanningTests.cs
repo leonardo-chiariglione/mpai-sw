@@ -131,6 +131,28 @@ public class PlanningTests(ITestOutputHelper output)
         Assert.Equal([$"{Perform}MM-Animate At \"{place}\""], r.Lines);
     }
 
+    // FROM A MEETING ROOM (2026-12-24, "Pete, return to the studio in my apartment": "I do not know how to"): the State says where the person's home is, and the geometry gives its rooms
+    [Theory]
+    [InlineData("studio", "Apt-Studio")]
+    [InlineData("studio in my apartment", "Apt-Studio")]
+    [InlineData("the studio in my apartment", "Apt-Studio")]
+    public void ReturnFromAMeetingRoomToARoomOfOnesHome(string thing, string place)
+    {
+        var world = (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Root, "AllApps", "MMM", "Viewer", "world", "world.json")))!;
+        var geometry = Space.OfWorld(world, "MI", (_, _) => [], _ => true);
+        JsonObject Rel(string s, string r, string o) => new() { ["Relation"] = new JsonObject { ["Subject"] = s, ["Relation"] = r, ["Object"] = o } };
+        var state = new JsonObject { ["Relations"] = new JsonArray(Rel("Pete", PlnAim.At, "MeetingRoom"), Rel("Pete", PlnAim.Serves, "Leo"), Rel("MeetingRoom-door", PlnAim.OpenState, "Open"),
+            Rel("MeetingRoom-door", PlnAim.LeadsInto, "MeetingRoom"), Rel("MeetingRoom-door", PlnAim.LeadsOutTo, "MeetingsWing"), Rel("door", PlnAim.PlaceOf, "MeetingRoom" + PlnAim.ByDoor), Rel("home", PlnAim.PlaceOf, "Apt-Hall")) };
+        Space.AddPlaces(state, geometry);
+        Assert.DoesNotContain(state["Relations"]!.AsArray(), r => ((string)r!["Relation"]!["Object"]!).StartsWith("Villa", StringComparison.Ordinal));
+        var goal = new JsonObject { ["Objectives"] = new JsonArray(new JsonObject { ["ObjectiveID"] = "O1", ["Description"] = "go to " + thing, ["ActionType"] = "act",
+            ["IntentPayload"] = new JsonObject { ["Action"] = "GoToAThing", ["Parameters"] = new JsonObject { ["to"] = thing } }.ToJsonString() }) };
+        var (facts, me, human) = PlnAim.Facts(state);
+        var r = new Planning(Knowledge).Plan(goal, facts, me!, human!);
+        output.WriteLine(r.Workflow ?? r.Reason);
+        Assert.Equal([$"{Perform}MM-Animate At \"{place}\""], r.Lines);
+    }
+
     // The vocabulary is one file per language, English the reference: every language has every area English has, and says its own default greeting.
     [Fact]
     public void EveryLanguageHasEveryAreaOfEnglish()

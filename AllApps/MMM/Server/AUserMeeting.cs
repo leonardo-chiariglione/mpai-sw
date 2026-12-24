@@ -69,6 +69,10 @@ public sealed partial class AUserAgent
         // WHERE THE THINGS ARE, by the words a person uses for them: the place of each is a fact of the State, so that "go to the seat" and "go to the door" are one Action of the A-User
         if ((lastSeat ?? outside?.Seat) is { } seat) Is("seat", PlnAim.PlaceOf, seat);
         Is("door", PlnAim.PlaceOf, roomId + PlnAim.ByDoor);
+        // WHERE HOME IS: the home of the person served, whose rooms the geometry then gives ("return to the studio in my apartment", said in a meeting)
+        if (m.HumanProcessOf(User) is { } h && m.HomeIdOf(h) is { } homeId
+            && World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (string?)b["id"] == homeId)?["rooms"]?[0]?["id"] is { } entrance)
+            Is("home", PlnAim.PlaceOf, (string)entrance!);
         Is(me_, PlnAim.Serves, HUserName());
         if (inside is not null)
         {

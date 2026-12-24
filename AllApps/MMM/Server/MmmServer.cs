@@ -307,12 +307,12 @@ public static class MmmServer
             : m.Get(itemID) is not { } it ? Results.NotFound()
             : m.MayRead(p, itemID) ? Results.Json(m.AsAnyItem(it)) : Results.StatusCode(403));
         app.MapGet("/api/v3.0/items/{itemID}/rights", (HttpContext ctx, string itemID) =>
-            Caller(ctx) is null ? Results.Unauthorized() : Results.Json(m.HoldersOf(itemID).Select(h => new { processID = h, rights = m.RightsOf(h) })));
+            Caller(ctx) is not { } p ? Results.Unauthorized() : Results.Json(m.RightsOn(p, itemID).Select(h => new { processID = h.Process, rights = h.Rights })));
         // Not in MMM-TEC V3.0: how a Process learns which Messages reached it (it reads each by its identifier with GET items/{itemID}).
         app.MapGet("/api/v3.0/processes/{processID}/inbox", (HttpContext ctx, string processID) =>
             Caller(ctx) != processID ? Results.StatusCode(403) : Results.Json(m.InboxWithSenders(processID).Select(i => new { itemID = i.ID, from = i.From })));
         app.MapGet("/api/v3.0/processes/{processID}/rights", (HttpContext ctx, string processID) =>
-            Caller(ctx) is null ? Results.Unauthorized() : Results.Json(m.RightsOf(processID)));
+            Caller(ctx) is not { } p ? Results.Unauthorized() : m.MayReadRightsOf(p, processID) ? Results.Json(m.RightsOf(processID)) : Results.StatusCode(403));
         app.MapGet("/api/v3.0/processes/{processID}/capabilities", (HttpContext ctx, string processID) =>
             Caller(ctx) is null ? Results.Unauthorized() : Results.Json(new { processID, rights = m.RightsOf(processID).Count }));
         app.MapGet("/api/v3.0/m-instance/capabilities", () => Results.Json(new JsonObject
@@ -394,7 +394,7 @@ public static class MmmServer
         });        if (viewer is not null)
         {
             var root = Path.GetFullPath(viewer);
-            app.MapGet("/viewer/state", () => Results.Json(state?.Invoke() ?? m.Snapshot()));
+            app.MapGet("/viewer/state", (HttpContext ctx) => Results.Json(state?.Invoke() ?? (m.RequireCredentials ? m.SnapshotFor(Caller(ctx)) : m.Snapshot())));   // with accounts, only what the caller may know
             var thisRun = Guid.NewGuid().ToString("N");                  // a page left open sees the server was started again, and asks for its seat again
             app.MapGet("/viewer/run", () => Results.Text(thisRun));
             app.MapGet("/viewer/doors/locked", (HttpContext ctx, string persona) => Caller(ctx) is { } user ? Results.Json(m.DoorsNotPassable(user, persona)) : Results.Unauthorized());

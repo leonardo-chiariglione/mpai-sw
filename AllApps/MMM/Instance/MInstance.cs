@@ -542,6 +542,65 @@ public sealed class MInstance
     // one, where it is in metres - a Location at another (a Room on its Parcel) placed
     // within it - and whether it is perceptible. What the viewer draws; what the
     // tests compare.
+    // WHAT A PROCESS MAY KNOW OF THE WORLD (2026-12-24). A private place keeps what is in it: an Item there is known to whoever holds it, hears or sees it, may enter the place,
+    // or is in it. The Processes of one person (its H-User and A-Users) know what any of them may. A public place, and what is in no place, is known to all.
+    public JsonObject SnapshotFor(string? process)
+    {
+        lock (gate)
+        {
+            var all = Snapshot();
+            var things = all["Things"]!.AsArray();
+            foreach (var t in things.OfType<JsonObject>().ToList())
+            {
+                if (Knows(process, (string)t["ID"]!)) continue;
+                if ((string?)t["Kind"] == "Location") t.Remove("Holder");     // the place is on the map; whose it is, is not told
+                else things.Remove(t);
+            }
+            all["Recent"] = new JsonArray();        // what others have just done is not told
+            return all;
+        }
+    }
+
+    private List<string> SamePerson(string process) =>
+        processes.GetValueOrDefault(process)?.HumanID is { } human ? processes.Values.Where(p => p.HumanID == human).Select(p => p.ID).ToList() : [process];
+
+    public bool Knows(string? process, string id)
+    {
+        lock (gate)
+        {
+            if (!items.TryGetValue(id, out var item)) return false;
+            string? place = null;                                             // the M-Location the Item is in (a Location is its own)
+            for (var (at, d) = (id, 0); at is not null && d < 8 && items.TryGetValue(at, out var it); at = it.Location, d++)
+                if (it.DataType == "MMM-LOC") { place = at; break; }
+            if (place is null || items[place].Public) return true;
+            if (process is null) return false;
+            var room = !items[place].Perceptible && items[place].Location is { } r ? r : place;       // a seat stands for its room
+            bool In(string? l) { for (var d = 0; l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == room) return true; return false; }
+            foreach (var q in SamePerson(process))
+            {
+                if (item.Holder == q || MayRead(q, id) || MayGoTo(q, place) || MayGoTo(q, room)) return true;
+                if (items.Values.Any(i => i.Holder == q && i.DataType == "OSD-3DO-V1.5" && i.Kind is null && In(i.Location))
+                    && !Live(q).SelectMany(Entries).Where(e => e.Verb == "May Not").SelectMany(e => e.PAs).Any(t => t.Target is not null && In(t.Target))) return true;
+            }
+            return false;
+        }
+    }
+
+    // The Rights on an Item that a Process is told: all of them for the Item's holder and the Manager; otherwise its own person's, and those of others only on an Item it knows of.
+    public IReadOnlyList<(string Process, IReadOnlyList<JsonObject> Rights)> RightsOn(string caller, string itemId)
+    {
+        lock (gate)
+        {
+            var mine = SamePerson(caller);
+            var all = ActsForTheService(caller) || (items.TryGetValue(itemId, out var it) && it.Holder is { } h && mine.Contains(h));
+            var knows = all || Knows(caller, itemId);
+            return HoldersOf(itemId).Where(h => knows || mine.Contains(h))
+                .Select(h => (h, (IReadOnlyList<JsonObject>)RightsOf(h).Where(r => all || mine.Contains(h) || Targets(r).Contains(itemId)).ToList())).ToList();
+        }
+    }
+
+    public bool MayReadRightsOf(string caller, string process) { lock (gate) return ActsForTheService(caller) || SamePerson(caller).Contains(process); }
+
     public JsonObject Snapshot()
     {
         lock (gate)
@@ -1122,7 +1181,7 @@ public sealed class MInstance
             return false;
         }
         var heardSince = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - 60_000;   // a Speech Object is heard while it lasts: what was said more than a minute ago is not returned
-        var scene = things.Where(t => Inside(t) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
+        var scene = things.Where(t => Inside(t) && Knows(source, (string)t["ID"]!) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
         var item = new JsonObject
         {
             ["ItemName"] = $"Scene-{c.At}", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID,
