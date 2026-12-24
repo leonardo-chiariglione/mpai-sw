@@ -22,6 +22,7 @@ public static class ProvingGround
         var (ex, ey) = ((double)e["x"]!, (double)e["y"]!);
         var b = e["bounds"]!.AsArray().Select(v => (double)v!).ToArray();
         m.AddService(Service);
+        m.Unlogged.Add(Service);                 // its traffic lights change all the time: that is not the record of what happened
         m.AddLocation(ID, holder: Service, isPublic: true, x: ex, y: ey, size: Math.Max(b[2] - b[0], b[3] - b[1]));
         var place = m.Get(ID)!;
         foreach (var (name, value) in e["conditions"]!.AsObject()) place.Properties[name] = value!.DeepClone();      // as it starts: noon, clear, a dry road

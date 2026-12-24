@@ -154,6 +154,7 @@ public static class MmmServer
         // Persona is offered again to whoever registers (MInstance.EndVisit).
         var lastSeen = new ConcurrentDictionary<string, DateTimeOffset>(StringComparer.Ordinal);
         var links = new ConcurrentDictionary<string, LinkRequest>(StringComparer.Ordinal);      // the requests of devices to be linked to an Account (2026-11-26)
+        IResult Read(string process, string id, MInstance.Item item) { m.NoteRead(process, id); return Results.Json(m.AsAnyItem(item)); }   // a Message read is kept a little longer, then discarded
         string? Caller(HttpContext ctx)
         {
             var who = ctx.Request.Headers.Authorization.ToString() is { } a && a.StartsWith("Bearer ", StringComparison.Ordinal) ? m.ProcessOf(a["Bearer ".Length..].Trim()) : null;
@@ -305,7 +306,7 @@ public static class MmmServer
         app.MapGet("/api/v3.0/items/{itemID}", (HttpContext ctx, string itemID) =>
             Caller(ctx) is not { } p ? Results.Unauthorized()
             : m.Get(itemID) is not { } it ? Results.NotFound()
-            : m.MayRead(p, itemID) ? Results.Json(m.AsAnyItem(it)) : Results.StatusCode(403));
+            : m.MayRead(p, itemID) ? Read(p, itemID, it) : Results.StatusCode(403));
         app.MapGet("/api/v3.0/items/{itemID}/rights", (HttpContext ctx, string itemID) =>
             Caller(ctx) is not { } p ? Results.Unauthorized() : Results.Json(m.RightsOn(p, itemID).Select(h => new { processID = h.Process, rights = h.Rights })));
         // Not in MMM-TEC V3.0: how a Process learns which Messages reached it (it reads each by its identifier with GET items/{itemID}).

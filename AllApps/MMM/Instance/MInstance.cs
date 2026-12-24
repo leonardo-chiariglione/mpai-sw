@@ -40,6 +40,8 @@ public sealed class MInstance
                                                      // M-Environment, or in the Location it is at
         public double Size { get; set; }             // a Location's side, metres
         public string? Model { get; set; }           // the 3D Model that renders it (a GLB file)
+        public long Created { get; set; }            // a Message: when it was sent (Unix milliseconds); it is discarded in its time
+        public long ReadAt { get; set; }             // a Message: when its recipient first read it
         public bool Streaming { get; set; }          // a Speech Object whose data is still arriving, as a stream
         public JsonObject? LightSource { get; set; } // the Light Source (CVE-LTS-V1.0) a Property Change gave it: its Type, Colour and Intensity
         public Dictionary<string, JsonNode?> Properties { get; } = new(StringComparer.Ordinal);   // its Item Properties (MMM-IPR-V3.0, RQ12 of Property Change V3.0): OpenState of a door...
@@ -721,7 +723,7 @@ public sealed class MInstance
         {
             var outcome = PerformLocked(caller, rq);
             if (rq.Action != "MM-Capture")     // looking changes nothing: it is not the record of what happened
-                activity.Add(new Activity(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), rq.SourceProcessID, rq.Action,
+                if (!Unlogged.Contains(rq.SourceProcessID)) activity.Add(new Activity(Clock().ToUnixTimeMilliseconds(), rq.SourceProcessID, rq.Action,
                                           outcome.Response.DestinationProcessID, outcome.Http, outcome.Response.PaStatus.Code));
             return outcome;
         }
@@ -1429,7 +1431,7 @@ public sealed class MInstance
             if (!inbox.Contains(own)) inbox.Add(own);
             return Ok(200, service, new Complements { With = GrantAll(with, c.To!, source) });
         }
-        items[c.Nil!] = new Item { ID = c.Nil!, DataType = message is null ? "MMM-MSG-V3.0" : Header(message)!, Body = message, Holder = source };
+        items[c.Nil!] = new Item { ID = c.Nil!, DataType = message is null ? "MMM-MSG-V3.0" : Header(message)!, Body = message, Holder = source, Created = Clock().ToUnixTimeMilliseconds() };
         var box = inboxes.TryGetValue(c.To!, out var b) ? b : inboxes[c.To!] = [];
         if (!box.Contains(c.Nil!)) box.Add(c.Nil!);          // a Message sent again under the same identifier replaces the first
         return Ok(200, service, new Complements { With = GrantAll(with, c.To!, source) });
@@ -2169,10 +2171,49 @@ public sealed class MInstance
     };
     private const int KeptActivity = 5000;
 
+    // ---------------------------------------------------------------- WHAT IS STORED IS DISCARDED IN ITS TIME (2026-12-25)
+    // A Message is kept until it is read or acted on - ten minutes more, for what reads it twice - and one day at most; the log of the actions one day, and no more than its
+    // maximum; what was said or sounded (held for who is there to hear it) one hour. A route is in a Message: it goes with it. What a Service moves all the time (traffic lights)
+    // is not logged.
+    public HashSet<string> Unlogged { get; } = new(StringComparer.Ordinal);
+    private static readonly TimeSpan MessageKept = TimeSpan.FromDays(1), ReadKept = TimeSpan.FromMinutes(10), LogKept = TimeSpan.FromDays(1), SoundKept = TimeSpan.FromHours(1);
+
+    public void NoteRead(string process, string id)
+    {
+        lock (gate)
+            if (items.TryGetValue(id, out var it) && it.DataType == "MMM-MSG-V3.0" && it.ReadAt == 0 && (inboxes.GetValueOrDefault(process)?.Contains(id) ?? false))
+                it.ReadAt = Clock().ToUnixTimeMilliseconds();
+    }
+
+    public int Discard()
+    {
+        lock (gate)
+        {
+            var now = Clock().ToUnixTimeMilliseconds();
+            bool Past(long since, TimeSpan kept) => since > 0 && now - since > (long)kept.TotalMilliseconds;
+            var gone = items.Values.Where(i => !i.Streaming && (
+                    i.DataType == "MMM-MSG-V3.0" && (Past(i.Created, MessageKept) || Past(i.ReadAt, ReadKept))
+                    || i.DataType is "OSD-BSO-V1.5" or "OSD-AUO-V1.5" && Past(i.Started, SoundKept)))
+                .Select(i => i.ID).ToHashSet(StringComparer.Ordinal);
+            activity.RemoveAll(a => Past(a.Time, LogKept));
+            if (activity.Count > KeptActivity) activity.RemoveRange(0, activity.Count - KeptActivity);
+            if (gone.Count == 0) return 0;
+            // ...and the Rights that were on those alone
+            var rights = holdings.Values.SelectMany(h => h).Distinct().Where(r => items.TryGetValue(r, out var it) && it.Body is { } b
+                             && Targets(b).ToList() is { Count: > 0 } on && on.All(gone.Contains)).ToHashSet(StringComparer.Ordinal);
+            gone.UnionWith(rights);
+            foreach (var id in gone) items.Remove(id);
+            foreach (var held in holdings.Values) held.RemoveAll(gone.Contains);
+            foreach (var box in inboxes.Values) box.RemoveAll(gone.Contains);
+            return gone.Count;
+        }
+    }
+
     public JsonObject SaveState()
     {
         lock (gate)
         {
+            Discard();
             var kept = items.Values.Where(i => !Momentary.Contains(i.DataType) && !i.Streaming && i.Qualifier is null).ToList();
             return new JsonObject
             {
@@ -2213,6 +2254,7 @@ public sealed class MInstance
                 it.Animation = null; it.WalkFrom = null; it.WalkTo = null; it.WalkPath = null; it.WalkStart = 0; it.WalkEnd = 0; it.AnimatedUntil = 0;
                 // a door is where the world has it, whatever was kept (2026-12-08: a door taken for a Persona had been walked about)
                 if (items.TryGetValue(it.ID, out var door) && door.Kind == "Door") { it.SpatialAttitude = door.SpatialAttitude; it.Location = door.Location; }
+                if (it.DataType == "MMM-MSG-V3.0" && it.Created == 0) it.Created = Clock().ToUnixTimeMilliseconds();   // kept before Messages had their time: from now
                 items[it.ID] = it; restored++;
             }
             var users = 0;
