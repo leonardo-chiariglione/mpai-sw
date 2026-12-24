@@ -590,14 +590,20 @@ public sealed class MInstance
         }
     }
 
-    // A PERSON LOOKING THROUGH AN OPEN DOOR SEES (2026-12-25): the H-User whose Persona stands on the doorstep of an open front door sees the room behind it (a seat of it too).
+    // A PERSON LOOKING THROUGH AN OPEN DOOR SEES (2026-12-25): the H-User whose Persona is in the room a door is in, or on the doorstep of a front door, sees the room behind it
+    // when it is open (a seat of it too): the audience sees the stage.
     // An A-User or a CAV does not: it records exactly and remembers, and takes the owner's Right.
     private bool SeenThroughADoor(string process, string place)
     {
         if (processes.GetValueOrDefault(process) is not { Kind: "User", Autonomous: false }) return false;
         var room = !items[place].Perceptible && items[place].Location is { } r ? r : place;
-        return items.Values.Any(i => i.Holder == process && i.DataType == "OSD-3DO-V1.5" && i.Kind is null && i.Location == room + "-Doorstep")
-            && items.Values.Any(d => d.Kind == "Door" && d.Leads == room && (string?)d.Properties.GetValueOrDefault("OpenState") == "Open");
+        var door = items.Values.FirstOrDefault(d => d.Kind == "Door" && d.Leads == room && (string?)d.Properties.GetValueOrDefault("OpenState") == "Open");
+        if (door is null) return false;
+        var from = door.Location is { } at && items.TryGetValue(at, out var f) && !f.Public ? at : null;      // a room that is not public: whoever is in it looks on
+        var publicRoom = door.Location is { } p && items.TryGetValue(p, out var q) && q.Public && q.Location is not null ? p : null;      // a public room of a building (not the Square)
+        bool At(string? l, string? where) { for (var d = 0; where is not null && l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == where) return true; return false; }
+        return items.Values.Any(i => i.Holder == process && i.DataType == "OSD-3DO-V1.5" && i.Kind is null
+                                     && (i.Location == room + "-Doorstep" || At(i.Location, from) || At(i.Location, publicRoom)));
     }
 
     // The Rights on an Item that a Process is told: all of them for the Item's holder and the Manager; otherwise its own person's, and those of others only on an Item it knows of.

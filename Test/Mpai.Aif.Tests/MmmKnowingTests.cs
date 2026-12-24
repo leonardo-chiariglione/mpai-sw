@@ -94,6 +94,20 @@ public class MmmKnowingTests
     }
 
     [Fact]
+    public void TheAudienceSeesTheStage_AndTheSquareDoesNot()
+    {
+        try
+        {
+            var m = World_();
+            m.AddItem("Actor", "OSD-3DO-V1.5", "Owner", "Theatre-Stage", 0, 0, kind: "Object");
+            Assert.DoesNotContain("Actor", Ids(m, "Stranger"));             // from the Square
+            m.MoveOut("Stranger-Persona", "Theatre-Auditorium");
+            Assert.Contains("Actor", Ids(m, "Stranger"));
+        }
+        finally { Meeting.Reset(); }
+    }
+
+    [Fact]
     public void TheRightsOfAnotherAreNotTold()
     {
         try
