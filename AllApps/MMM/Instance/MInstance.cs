@@ -1143,6 +1143,10 @@ public sealed class MInstance
         if (c.From is not null && it.Location != c.From) return Fail(409, service, "Clash", $"{c.Nil} is at {it.Location}, not {c.From}");
         if (!MayEnter(source, "MM-Move", c.Nil!, c.To!)) return Fail(403, service, "InsRights", $"{source} may not move {c.Nil} to {c.To}");
         if (ClosedOnTheWay(it.Location, c.To!) is { } shut) return Fail(409, service, "Clash", $"{shut.ID} is closed");
+        // A SEAT TAKES ONE PERSONA (2026-12-25): the right to sit is of the room and covers its seats; a seat somebody else's Persona is in is not to be had.
+        if (it.DataType == "OSD-3DO-V1.5" && it.Kind is null && items.TryGetValue(c.To!, out var to) && to.DataType == "MMM-LOC" && !to.Perceptible && to.Size == 0.8
+            && items.Values.FirstOrDefault(i => i.Location == c.To && i.DataType == "OSD-3DO-V1.5" && i.Kind is null && i.Holder != it.Holder) is { } there)
+            return Fail(409, service, "Clash", $"{there.ID} is at {c.To}");
         it.Location = c.To; it.SpatialAttitude = SpatialAttitude(with) ?? it.SpatialAttitude;
         return Ok(200, service, new Complements { With = GrantAll(with, source, source) });
     }

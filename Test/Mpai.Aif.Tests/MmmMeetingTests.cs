@@ -135,9 +135,9 @@ public class MmmMeetingTests
         Assert.Equal(a.Y, (double)annaThing["Y"]!, 3);
         Assert.Equal(a.Yaw, (double)annaThing["Yaw"]!, 3);
 
-        // Anna and Bruno cannot take each other's seats: the right is for one seat.
+        // Anna and Bruno cannot take each other's seats: a seat takes one Persona (the right to sit is of the room).
         var swap = await anna.PerformAsync("MM-Move", Uc2.C("Anna-Formal", from: a.Seat, to: b.Seat, with: Uc2.SpatialAttitude("SA-Y")));
-        Assert.Equal(403, swap.Http);
+        Assert.Equal(409, swap.Http);
 
         // The room, as the Secretary's neighbour sees it: MM-Capture of the Room returns the three Personae.
         var seen = await anna.PerformAsync("MM-Capture", Uc2.C(at: Meeting.Room, with: new JsonObject
