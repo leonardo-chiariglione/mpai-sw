@@ -666,8 +666,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     [
         (@"^(raise|put up) my hands?$", () => new JsonObject { ["Hand"] = "Raise" }),
         (@"^(lower my hands?|put my hands? down|lower it)$", () => new JsonObject { ["Hand"] = "Lower" }),
-        (@"^(mute me|mute my (microphone|mike|mic)|(turn|switch|set|put) (off )?my (microphone|mike|mic)( off| to off)?|(microphone|mike|mic) off)$", () => new JsonObject { ["Microphone"] = "Off" }),
-        (@"^(unmute me|unmute my (microphone|mike|mic)|(turn|switch|set|put) on my (microphone|mike|mic)|(turn|switch|set|put) my (microphone|mike|mic) (to )?on|(microphone|mike|mic) on)$", () => new JsonObject { ["Microphone"] = "On" }),
+        (@"^(mute me|mute my (microphone|mike|mic)|(turn|switch|set|put) (off )?(my|the) (microphone|mike|mic)( off| to off)?|(microphone|mike|mic) off)$", () => new JsonObject { ["Microphone"] = "Off" }),
+        (@"^(unmute me|unmute my (microphone|mike|mic)|(turn|switch|set|put) on (my|the) (microphone|mike|mic)|(turn|switch|set|put) (my|the) (microphone|mike|mic) (to )?on|(microphone|mike|mic) on)$", () => new JsonObject { ["Microphone"] = "On" }),
         (@"^share (my |the )?(screen|window)$", () => new JsonObject { ["Screen"] = "Share" }),
         (@"^edit (the |my )?slides$", () => new JsonObject { ["Screen"] = "Edit" }),
         (@"^close (my |the )?(microphone|mike|mic)$", () => new JsonObject { ["Microphone"] = "Off" }),

@@ -60,7 +60,7 @@
 <body>
 <div id="panel"><h1 id="title">M-Instance</h1><div id="recent" class="muted">waiting for the M-Instance...</div></div>
 <div id="notice"></div>
-<style>#bar.commands button { display: none !important; } #micState { order: 1; align-self: center; font-size: 15px; font-weight: 600; padding: 4px 12px; border-radius: 8px; border: 1px solid; background: var(--panel); }   /* NO BUTTONS AT THE TABLE (2026-12-23): each is said or written, the name first - barCommand() */</style>
+<style>#bar.commands button { display: none !important; } #bar.commands { justify-content: flex-start; background: transparent; padding-bottom: 8px; pointer-events: none; }   /* bottom left: the browser's "Stop sharing" bar sits at the bottom centre */#micState { order: 1; align-self: center; font-size: 15px; font-weight: 600; padding: 4px 12px; border-radius: 8px; border: 1px solid; background: var(--panel); }   /* NO BUTTONS AT THE TABLE (2026-12-23): each is said or written, the name first - barCommand() */</style>
 <div id="bar"><button id="ghostBtn" style="order:7;display:none" title="G">Leave my body</button><button id="exitBtn" style="order:99;display:none" title="Close the world: your Persona stays where it is">Exit</button></div><div id="handsList"></div>
 <div id="summary" hidden><h2><span id="summaryTitle">Summary</span><span><button id="summaryClose" title="Close this panel">&times;</button><button id="summaryUpdate" title="A new summary, from everything said until now">Update</button></span></h2><div id="summaryText"></div></div>
 <div id="secHelp" hidden><h3 id="secHead">Say to the Secretary</h3>
@@ -1810,7 +1810,7 @@ async function peteStep(step) {
 const secTo = () => client?.seatInfo?.secretary || 'Secretary';
 // THE BUTTONS AT THE TABLE ARE COMMANDS (2026-12-23): said or written after "Secretary" or the name of an A-User (closing the meeting is asked of the Secretary: the world checks that it is the chair). The buttons are still made (their state is kept in them), but not shown.
 function barCommand(said) {
-  const w = said.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\b(please|can you|could you|now)\b/g, ' ').replace(/\bmike?\b|\bmic\b/g, 'microphone').replace(/\s+/g, ' ').trim();
+  const w = said.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\b(please|can you|could you|now)\b/g, ' ').replace(/\bmike?\b|\bmic\b/g, 'microphone').replace(/\bturm\b/g, 'turn').replace(/\s+/g, ' ').trim();
   const press = id => { const b = document.getElementById(id); if (b) b.click(); return !!b; };
   const ok = text => ({ ok: true, text }), no = text => ({ ok: false, text });
   if (/^(exit|close the world)$/.test(w)) { press('exitBtn'); return ok('Closing.'); }
@@ -1818,7 +1818,7 @@ function barCommand(said) {
   if (/^go out( to the square)?$/.test(w)) { const b = document.getElementById('outBtn'); if (!b || b.hidden) return no('You are not in an apartment.'); b.click(); return ok('Going out to the Square.'); }
   if (!client.askSecretary) return null;                        // the rest is of a meeting: only from a seat in one
   if (/^(raise|put up|lower|put down) my hand$/.test(w)) { const up = /^(raise|put up)/.test(w); sendTo('MPAI', `Hand-${client.name}-${Date.now()}`, up ? 'hand;up' : 'hand;down'); return ok(up ? 'Your hand is up.' : 'Your hand is down.'); }
-  const mic = w.match(/^(mute|unmute) (me|my microphone)$/) || w.match(/^(?:turn |switch |set |put )?(?:my )?microphone (?:to )?(on|off)$/) || w.match(/^(?:turn|switch|set|put) (on|off) (?:my |the )?microphone$/) || w.match(/^open (?:my |the )?(microphone)$/) || w.match(/^(close) (?:my |the )?microphone$/);
+  const mic = w.match(/^(mute|unmute) (me|my microphone)$/) || w.match(/^(?:turn |switch |set |put )?(?:(?:my|the) )?microphone (?:to )?(on|off)$/) || w.match(/^(?:turn|switch|set|put) (on|off) (?:my |the )?microphone$/) || w.match(/^open (?:my |the )?(microphone)$/) || w.match(/^(close) (?:my |the )?microphone$/);
   if (mic) {
     const off = ['mute', 'off', 'close'].includes(mic[1]);
     if (!off && press('micOpen')) return ok('Your microphone is open.');
