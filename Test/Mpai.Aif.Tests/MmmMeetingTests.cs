@@ -53,6 +53,42 @@ public class MmmMeetingTests
         return (told["seat"], double.Parse(told["x"], CultureInfo.InvariantCulture), double.Parse(told["y"], CultureInfo.InvariantCulture), yaw);
     }
 
+    // THE SECRETARY HEARS AFTER ITS KEY IS RENEWED (2026-12-24, "Pete, close the meeting" had no answer: an A-User's token is renewed when its module or its human resumes it)
+    [Fact]
+    public async Task TheSecretaryAnswersAfterItsTokenIsRenewed()
+    {
+        var m = new MInstance(Repository.Schemas);
+        Uc2.Setup(m);
+        m.DefaultModels = ["Persona1.glb", "Persona2.glb"];
+        Meeting.Setup(m);
+        m.Catalogue = new HashSet<string>(["Medical_Male_01"], StringComparer.Ordinal);
+        await using var app = MmmServer.Build(m, "http://127.0.0.1:0");
+        await app.StartAsync();
+        using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
+        var services = new MeetingServices(http, m);
+        var anna = await Join(http, "Anna", "Anna-Persona", "Anna-Persona");
+        // Anna's A-User, Pete, is the Secretary
+        var profile = Profile("Anna", "Pete-Persona");
+        profile["PersonalProfile"]!["Processes"]![0]!["ProcessIDOrProcess"]![0]!["ProcessID"] = "Pete";
+        profile["PersonalProfile"]!["Processes"]![0]!["PersonaIDOrPersona"]![0]!["PersonaChoice"] = "Medical_Male_01";
+        var made = await new MmmClient(http, "Anna-human", anna.Token).PerformAsync("Register", new Complements { With = [profile] });
+        Assert.True(made.Http is 200 or 201, made.Response.PaStatus.Detail);
+        Assert.Equal(200, (await new MmmClient(http, "Pete", made.Tokens["Pete"]).PerformAsync("MM-Add", Uc2.C("Pete-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-Pete", 2, 0)))).Http);
+        if (made.Tokens.TryGetValue("Anna", out var fresh)) anna = new MmmClient(http, "Anna", fresh);      // entering gives a new token
+        Assert.Null(await services.UseSecretaryAsync("Pete"));
+        await services.PumpAsync(); await services.PumpAsync();
+        Assert.Equal(200, (await anna.PerformAsync("MM-Send", Uc2.C("Convene-Anna", to: Meeting.BuildingService, with: Uc2.Message("Convene-Anna", "convene")))).Http);
+        await services.PumpAsync();
+        await SitDown(http, services, anna, "Anna-Persona");
+        await services.PumpAsync();
+
+        Assert.NotNull(m.Resume("Pete"));                                  // Pete's token is renewed, as when his module or his human resumes him
+        Assert.Equal(200, (await anna.PerformAsync("MM-Send", Uc2.C("Ask-Anna-1", to: "Pete", with: Uc2.Message("Ask-Anna-1", "ask:close the meeting")))).Http);
+        await services.PumpAsync(); await services.PumpDialogueAsync();
+        var told = await anna.ReadAsync("Secretary-Anna-1");
+        Assert.Contains("close the meeting for everybody", Meeting.TextOf(told.Item) ?? "");
+    }
+
     [Fact]
     public async Task TwoParticipantsAndTheSecretaryMeetInARoom()
     {

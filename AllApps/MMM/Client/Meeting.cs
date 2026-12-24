@@ -133,7 +133,13 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     private readonly List<(string Speaker, long SpeechMs, long TotalMs)> latencies = [];
     private readonly MmmClient building = new(http, Meeting.BuildingService, m.TokenOf(Meeting.BuildingService));
     private string secId = Meeting.Secretary, secPersona = Meeting.SecretaryPersona;      // who the Secretary is: the room's own, or an A-User of the convener (UseSecretaryAsync)
-    private MmmClient secretary = new(http, Meeting.Secretary, m.TokenOf(Meeting.Secretary));
+    // ITS KEY IS TAKEN AT EACH USE (2026-12-24, "Pete, close the meeting" had no answer): an A-User's token is renewed when its module or its human resumes it, and a Secretary holding the old one heard nothing
+    private MmmClient? secretaryClient;
+    private MmmClient secretary
+    {
+        get { var c = secretaryClient ??= new MmmClient(http, secId, null); c.Token = m.TokenOf(secId); return c; }
+        set => secretaryClient = value;
+    }
     private readonly MmmClient? reception = Meeting.Reception is null ? null : new(http, Meeting.ReceptionService, m.TokenOf(Meeting.ReceptionService));
     private readonly Dictionary<string, string> seatOf = new();               // User -> seat
     private readonly HashSet<string> handled = new();
