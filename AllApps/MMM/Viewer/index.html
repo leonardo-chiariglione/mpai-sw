@@ -2252,7 +2252,7 @@ async function startShare(editing = false) {
   });
   ws.onopen = () => { for (const m of queue.splice(0)) ws.send(m); };
   share.start();
-  // A window that is shared is seen by its sharer on the walls too, like by everybody; a whole screen, or the tab of the meeting, would show the room in itself.
+  // What is shared, a window or a whole screen, is seen by its sharer on the wall too, like by everybody (2026-12-24); a screen that shows the meeting shows the room in itself.
   sharing = { id, ws, share, own: share.surface === 'window' };
   b.textContent = 'Close screen'; b.style.borderColor = '#e55'; if (eb) { eb.disabled = true; eb.style.opacity = '0.5'; }      // all the buttons stay; the one that cannot be used now is dimmed
   client.say['Screen sharing'] = share.hasAudio ? 'You are sharing your screen, with its sound.' : 'You are sharing your screen, without sound (to share the sound, tick "share tab audio" / "share system audio" when the browser asks).';
@@ -2721,7 +2721,7 @@ async function captureView() {   // MM-Capture: the Things of the M-Location tha
     if (me) { const o = origin[client.at] ?? [0, 0]; Object.assign(client, { x: me.X, y: me.Y, yaw: ((me.Yaw ?? 0) + 360) % 360, loc: client.at, ox: o[0], oy: o[1] }); }
     else { const places = ['MVS', ...envs.keys()]; client.at = places[(places.indexOf(client.at) + 1) % places.length]; }   // carried into another M-Location: looked for there
   }
-  if (r.http === 200 && scene) { client.things = scene.Things; if (W) { doorsAsSeen(scene.Things); conditionsAsSeen(scene.Things); } for (const t of scene.Things) if (t.Kind === 'Speech') hear(t); { const sc = scene.Things.find(t => t.Kind === 'Screen' && (t.Holder !== client.name || sharing?.own) && t.Streaming); watchScreen(sc?.ID ?? null, sc?.Holder === client.name); } }
+  if (r.http === 200 && scene) { client.things = scene.Things; if (W) { doorsAsSeen(scene.Things); conditionsAsSeen(scene.Things); } for (const t of scene.Things) if (t.Kind === 'Speech') hear(t); { const sc = scene.Things.find(t => t.Kind === 'Screen' && (t.Holder !== client.name || sharing) && t.Streaming); watchScreen(sc?.ID ?? null, sc?.Holder === client.name); } }
   // THE MEETING IS OVER ONLY IN ITS BUILDING (2026-12-22, the user: "this is wrong" - Leo went from the Theatre to the studio and was put out in the Square): a view of the Theatre, refused because
   // Leo had left it while it was asked, was taken for the rights of a meeting. It is so only when the view refused is of where the person still is, and that is a place of the meeting's building.
   else if (W && r.http === 403 && client.loc !== 'MVS' && client.at === asked && roomOf(asked) && roomOf(asked).b === roomOf('MeetingRoom')?.b) meetingOver();   // the rights of the meeting are gone
