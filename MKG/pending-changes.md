@@ -3087,3 +3087,6 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 - Schema MMM4/V3.0/data/Penalties.json: the same, Status in the {ProcessAction} form of PAIDOrPA. Upload needed. Rebuild the MKG for MMM-PNL.
 - Schema MMM4/V3.0/data/Process.json: new optional element Metadata (object). Upload needed. Web page: MMM-TEC V3.0 Process needs the Metadata element. Rebuild the MKG for MMM-PRC.
 - New folder schemas/MMM4/V3.0/models: 8 Model Rules instances (Process with InRights). Upload needed. Web page: MMM-TEC V3.0 Rules, new informative chapter 5 Model Rules. Rebuild the MKG for MMM-RUL.
+- Model Rules moved to schemas/MMM4/V3.0/models/ModelRules/ (Model Rights will be a sibling folder). Upload needed; delete the 8 old files directly in models/. Rules web page links updated.
+- Rules web page links put back to models/ (ModelRules/ not yet uploaded). After the upload: repoint the 8 links, then delete the 8 old files on the site.
+- ModelRules/ uploaded and checked; Rules web page links repointed to it. The 8 old files directly in models/ on the site can be deleted.
