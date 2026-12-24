@@ -3097,3 +3097,5 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 - Correction: the seven Model Rights are real, enforceable ready-made Rights and carry Status Final (not Model). 'Model' is the folder's name, as for Model Rules.
 - MMM-TEC V3.0 Rights web page: informative chapter 5 Model Rights (7 sets, linked to models/ModelRights); Syntax link moved to services.mpai.community.
 - The 15 duplicate model files deleted from services.mpai.community (8 directly in models/, 7 in models/ModelRules/). The site holds 5 Model Rules and 7 Model Rights.
+- MMM4 V3.0: new Model Rule Transact (any Process; instance typed User since Process requires a ProcessType) and new Model Right TaxiPassenger (Level Acquired). Rules page 5.6 and Rights page 5.8 added, unlinked until the upload.
+- Transact and TaxiPassenger uploaded, checked and linked on the Rules and Rights pages.

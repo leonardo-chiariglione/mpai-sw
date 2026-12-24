@@ -1,0 +1,38 @@
+{
+  "Header": "MMM-ACC-V3.0",
+  "MInstanceID": "MI1",
+  "ProcessID": "Process",
+  "ProcessType": "User",
+  "InRights": [
+    {
+      "Header": "MMM-RGT-V3.0",
+      "MInstanceID": "MI1",
+      "RightsID": "Transact",
+      "RightsData": [
+        {
+          "DeonticVerb": "May",
+          "Level": "Internal",
+          "PAIDOrPA": [
+            {
+              "Status": "Final",
+              "ProcessAction": {
+                "Header": "MMM-PAC-V3.0",
+                "MInstanceID": "MI1",
+                "ProcessActionID": "Transact",
+                "RQ-Complements": [
+                  {
+                    "WithItem": "Transaction"
+                  },
+                  {
+                    "WithItem": "Service Pricing Model"
+                  }
+                ],
+                "PAStatus": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

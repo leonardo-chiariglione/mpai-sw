@@ -1,0 +1,188 @@
+{
+  "Header": "MMM-RGT-V3.0",
+  "MInstanceID": "MI1",
+  "RightsID": "Taxi-Passenger",
+  "RightsData": [
+    {
+      "DeonticVerb": "Must",
+      "Level": "Acquired",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Add",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "AtItem": "CAV1"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Acquired",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Animate",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "AtItem": "CAV1"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Acquired",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Move",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-1"
+              },
+              {
+                "ToItem": "CAV1"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Acquired",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Add",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "AtItem": "CAV1"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "Must",
+      "Level": "Acquired",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Animate",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "AtItem": "CAV1"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Acquired",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Move",
+            "RQ-Complements": [
+              {
+                "NilItem": "Persona-2"
+              },
+              {
+                "ToItem": "CAV1"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Acquired",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Capture",
+            "RQ-Complements": [
+              {
+                "NilItem": "CAV1"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    },
+    {
+      "DeonticVerb": "May",
+      "Level": "Acquired",
+      "PAIDOrPA": [
+        {
+          "Status": "Final",
+          "ProcessAction": {
+            "Header": "MMM-PAC-V3.0",
+            "MInstanceID": "MI1",
+            "ProcessActionID": "MM-Add",
+            "RQ-Complements": [
+              {
+                "NilItem": "Speech Object"
+              },
+              {
+                "AtItem": "CAV1"
+              }
+            ],
+            "PAStatus": []
+          }
+        }
+      ]
+    }
+  ]
+}
