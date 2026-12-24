@@ -44,7 +44,7 @@ public class MmmSecretaryWrittenTests
         await services.PumpAsync();
         var seat = Meeting.ParseSeat(Meeting.TextOf((await user.ReadAsync($"Seat-{ask}")).Item)!);
         var move = await user.PerformAsync("MM-Move", Uc2.C(persona, from: "MVS", to: seat["seat"],
-            with: [MeetingServices.SeatedAt($"SA-{persona}-Seat", 0), Meeting.SitPA(persona, seat["seat"]), Uc2.Rights($"Seat-Move-{persona}", "May", "Acquired", Meeting.SitID(persona))]));
+            with: [MeetingServices.SeatedAt($"SA-{persona}-Seat", 0), Meeting.SitPA(persona, seat["seat"]), Uc2.Rights($"Seat-Move-{persona}", "May", "Acquired", Meeting.SitID(persona, seat["seat"]))]));
         Assert.Equal(200, move.Http);
         return seat;
     }
@@ -86,6 +86,19 @@ public class MmmSecretaryWrittenTests
             Assert.True(told is not null, $"no answer to \"{words}\"");
             return (JsonObject)JsonNode.Parse(Meeting.TextOf(told)!)!;
         }
+
+        Task<MmmClient.Result> Share(string id) => bruno.PerformAsync("MM-Add", Uc2.C(id, at: Meeting.Room, with: new JsonObject
+        {
+            ["Header"] = "OSD-BVO-V1.5", ["MInstanceID"] = "MI1", ["BasicVisualObjectID"] = id,
+            ["BasicVisualObjectData"] = new JsonArray(new JsonObject { ["DataURI"] = "ws://x/watch" })
+        }));
+        Assert.Equal(403, (await Share("Screen-0")).Http);                     // a participant has no Right to share a screen until it is let
+        // the convener lets a participant show a screen, by name, and takes it back; nobody else may
+        Assert.Contains("Bruno may share a screen", (string?)(await Write(anna, "Let Bruno share their screen."))["Say"]);
+        Assert.Equal(200, (await Share("Screen-1")).Http);
+        Assert.Contains("may no longer share", (string?)(await Write(anna, "Stop Bruno sharing."))["Say"]);
+        Assert.Equal(403, (await Share("Screen-2")).Http);
+        Assert.Contains("Only the convener", (string?)(await Write(bruno, "Let Anna share her screen"))["Say"]);
 
         var r = await Write(anna, "Raise my hand.");
         Assert.Equal("OK. Your hand is up.", (string?)r["Say"]);

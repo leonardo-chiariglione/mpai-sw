@@ -402,8 +402,8 @@ public sealed class MInstance
             return it.Holder == process || it.Public || HeardBy(process, it) || SoundHeardBy(process, it) || SeenBy(process, it) || (inboxes.GetValueOrDefault(process)?.Contains(itemId) ?? false)
                    || (holdings.GetValueOrDefault(process) ?? []).Any(r => r == itemId)
                    // ...a Right that allows something on it: not one that withdraws a Right (May Not), and not one whose period is over
-                   || Live(process).Any(b => Entries(b).Where(e => e.Verb != "May Not").SelectMany(e => e.PAs).Select(Template).OfType<PA>()
-                                             .SelectMany(t => new[] { t.Target, t.Nil }).Contains(itemId));
+                   || Live(process).Any(b => Entries(b).Where(e => e.Verb != "May Not").SelectMany(e => e.PAs)
+                                             .Any(t => t.Nil == itemId || t.Target == itemId || (t.Target is not null && it.DataType == "MMM-LOC" && Covers(t.Target, itemId))));
         }
     }
 
@@ -463,7 +463,7 @@ public sealed class MInstance
             bool InRoom(string? l) { for (var d = 0; l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == room) return true; return false; }
             if (!items.Values.Any(i => i.Holder == process && InRoom(i.Location))) return false;
             return !Live(process).SelectMany(Entries).Where(e => e.Verb == "May Not")
-                             .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => t.Target is not null && InRoom(t.Target));
+                             .SelectMany(e => e.PAs).Any(t => t.Target is not null && InRoom(t.Target));
         }
     }
 
@@ -497,7 +497,7 @@ public sealed class MInstance
         bool InRoom(string? l) { for (var d = 0; l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == room) return true; return false; }
         if (!items.Values.Any(i => i.Holder == process && i.DataType != ScreenHeader && InRoom(i.Location))) return false;
         return !Live(process).SelectMany(Entries).Where(e => e.Verb == "May Not")
-                         .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => t.Target is not null && InRoom(t.Target));
+                         .SelectMany(e => e.PAs).Any(t => t.Target is not null && InRoom(t.Target));
     }
 
     // A Speech Object is heard by whoever has an Item in the Room around the seat it was placed at - its User's Persona seated in it - unless a Right bars it from the
@@ -509,7 +509,7 @@ public sealed class MInstance
         bool InRoom(string? l) { for (var d = 0; l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == room) return true; return false; }
         if (!items.Values.Any(i => i.Holder == process && InRoom(i.Location))) return false;
         return !Live(process).SelectMany(Entries).Where(e => e.Verb == "May Not")
-                         .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => t.Target is not null && InRoom(t.Target));
+                         .SelectMany(e => e.PAs).Any(t => t.Target is not null && InRoom(t.Target));
     }
 
     // AN AUDIO OBJECT IS HEARD WHERE IT SOUNDS (2026-12-01, "MMM Life": Leo rings the bell in the hall, Anna hears it in the studio): by whoever has an Item in the place it
@@ -523,7 +523,7 @@ public sealed class MInstance
         bool InArea(string? l) { for (var d = 0; l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == area) return true; return false; }
         if (!items.Values.Any(i => i.Holder == process && InArea(i.Location))) return false;
         return !Live(process).SelectMany(Entries).Where(e => e.Verb == "May Not")
-                         .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => t.Target is not null && InArea(t.Target));
+                         .SelectMany(e => e.PAs).Any(t => t.Target is not null && InArea(t.Target));
     }
 
     public JsonObject AsAnyItem(Item it) => new()
@@ -998,7 +998,7 @@ public sealed class MInstance
         tr["TransactionStatus"] = "Final";
         items[trId] = new Item { ID = trId, DataType = "MMM-TRA-V3.0", Body = tr, Holder = source };
         var rs = new List<JsonNode?> { Wire.Ref(trId, "Final") };
-        rs.AddRange(GrantAll(with, source));
+        rs.AddRange(GrantAll(with, source, source));
         return Ok(200, service, new Complements { With = rs });
     }
 
@@ -1047,7 +1047,7 @@ public sealed class MInstance
         if (it.Holder != source && !Allowed(source, "MM-Add", c.Nil, c.At)) return Fail(403, service, "InsRights", $"{c.Nil} is not {source}'s");
         if (!MayEnter(source, "MM-Add", c.Nil!, c.At!)) { if (created) items.Remove(c.Nil!); return Fail(403, service, "InsRights", $"{source} may not place Items at {c.At}"); }
         it.Location = c.At; it.SpatialAttitude = SpatialAttitude(with);
-        return Ok(200, service, new Complements { With = GrantAll(with, source) });
+        return Ok(200, service, new Complements { With = GrantAll(with, source, source) });
     }
 
     // LCSrvc. MM-Move moves an Item from where it is to an M-Location the Process may enter.
@@ -1064,7 +1064,7 @@ public sealed class MInstance
         if (!MayEnter(source, "MM-Move", c.Nil!, c.To!)) return Fail(403, service, "InsRights", $"{source} may not move {c.Nil} to {c.To}");
         if (ClosedOnTheWay(it.Location, c.To!) is { } shut) return Fail(409, service, "Clash", $"{shut.ID} is closed");
         it.Location = c.To; it.SpatialAttitude = SpatialAttitude(with) ?? it.SpatialAttitude;
-        return Ok(200, service, new Complements { With = GrantAll(with, source) });
+        return Ok(200, service, new Complements { With = GrantAll(with, source, source) });
     }
 
     // How many M-Locations contain an Item, one inside the other: a Persona at the Square 1, one at a Seat in a Room on a Parcel 3.
@@ -1086,7 +1086,7 @@ public sealed class MInstance
         bool IsIn(string? l) { for (var d = 0; l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == c.At) return true; return false; }
         // ...unless a Right bars it from the places in it (May Not: the convener took it out of the meeting).
         bool Barred() => Live(source).SelectMany(Entries).Where(e => e.Verb == "May Not")
-                             .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => t.Target is not null && IsIn(t.Target));
+                             .SelectMany(e => e.PAs).Any(t => t.Target is not null && IsIn(t.Target));
         if (!MayRead(source, c.At!) && !MayEnter(source, "MM-Capture", source, c.At!) && !(items.Values.Any(i => i.Holder == source && IsIn(i.Location)) && !Barred()))
             return Fail(403, service, "InsRights", $"{source} may not capture {c.At}");
         var things = Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
@@ -1162,7 +1162,7 @@ public sealed class MInstance
         // A Portable Avatar that speaks: the Item is animated while the speech lasts (its PCM, 16 kHz, 16 bit, mono, or a WAV file).
         if (avatar?["SPOOrSPOID"]?[0] is JsonObject speech && SpeechSeconds(speech) is { } said)
             it.AnimatedUntil = Math.Max(it.AnimatedUntil, now + (long)(said * 1000));
-        return Ok(200, service, new Complements { With = GrantAll(with.Where(i => i != avatar).ToList(), source) });
+        return Ok(200, service, new Complements { With = GrantAll(with.Where(i => i != avatar).ToList(), source, source) });
     }
 
     public const double DoorReach = 2.5;      // metres: how near a Persona is to a door it opens
@@ -1264,7 +1264,7 @@ public sealed class MInstance
         if (!items.TryGetValue(c.Nil!, out var it)) return Fail(404, service, "IncID", $"no Item {c.Nil}");
         // the Process holding the Rights to the Item changes it; an Item that gives access to an M-Location (a door), also whoever may enter that M-Location; any Item, also a Process
         // that a Right lets change it (the conditions of the Proving Ground: its M-Location's Properties)
-        if (it.Holder != source && !(it.Leads is { } beyond && MayEnter(source, "MM-Move", c.Nil!, beyond)) && !Allowed(source, "Property Change", c.Nil, null))
+        if (it.Holder != source && !(it.Leads is { } beyond && MayGoTo(source, beyond)) && !Allowed(source, "Property Change", c.Nil, null))
             return Fail(403, service, "InsRights", it.Leads is null ? $"{c.Nil} is not {source}'s" : $"{source} may not enter {it.Leads}, beyond {c.Nil}");
         // A DOOR OF A HOME IS OPENED AND CLOSED BY WHOEVER IS AT IT (2026-12-08: "opening the door requires that you are close to the door"): the Persona of the Process within DoorReach.
         if (it.Kind == "Door" && processes.GetValueOrDefault(it.Holder ?? "")?.Kind == "User"
@@ -1283,7 +1283,7 @@ public sealed class MInstance
         foreach (var p in props.SelectMany(p => p["Properties"]?.AsArray() ?? []).OfType<JsonObject>())
             it.Properties[(string)p["Name"]!] = p["Value"]?.DeepClone();
         it.Perceptible = true;
-        return Ok(200, service, new Complements { With = GrantAll(with, source) });
+        return Ok(200, service, new Complements { With = GrantAll(with, source, source) });
     }
 
     // EISrvc (the Import Service). UM-Capture: a Process of a human - its Device - asks that a scene at a U-Location be captured as Data, With the Qualifier the Data is to have.
@@ -1343,12 +1343,12 @@ public sealed class MInstance
         {
             var inbox = inboxes.TryGetValue(c.To!, out var ib) ? ib : inboxes[c.To!] = [];
             if (!inbox.Contains(own)) inbox.Add(own);
-            return Ok(200, service, new Complements { With = GrantAll(with, c.To!) });
+            return Ok(200, service, new Complements { With = GrantAll(with, c.To!, source) });
         }
         items[c.Nil!] = new Item { ID = c.Nil!, DataType = message is null ? "MMM-MSG-V3.0" : Header(message)!, Body = message, Holder = source };
         var box = inboxes.TryGetValue(c.To!, out var b) ? b : inboxes[c.To!] = [];
         if (!box.Contains(c.Nil!)) box.Add(c.Nil!);          // a Message sent again under the same identifier replaces the first
-        return Ok(200, service, new Complements { With = GrantAll(with, c.To!) });
+        return Ok(200, service, new Complements { With = GrantAll(with, c.To!, source) });
     }
 
     // EISrvc. MU-Actuate renders an Item its Process owns at a U-Location, as an R-Item.
@@ -1373,7 +1373,7 @@ public sealed class MInstance
             ID = ritem, DataType = "MMM-RIT-V3.0", Holder = source, Location = c.At,
             Body = new JsonObject { ["Header"] = "MMM-RIT-V3.0", ["MInstanceID"] = ID, ["RItemID"] = ritem, ["RItemType"] = refs.FirstOrDefault() }
         };
-        var rs = new List<JsonNode?>(GrantAll(with, source));
+        var rs = new List<JsonNode?>(GrantAll(with, source, source));
         return Ok(201, service, new Complements { Nil = ritem, With = rs });
     }
 
@@ -1390,7 +1390,7 @@ public sealed class MInstance
         // Actions the Rights name - the Room - not what they act on (the Persona moving in). Rights to change an Item (Property Change, which has no target) are given by the
         // Process holding the Rights to the Item; so are Rights to move an Item anywhere (MM-Move with no target).
         foreach (var r in rights)
-            foreach (var t in Entries(r).SelectMany(e => e.PAs).Select(Template).OfType<PA>().Select(t => t.Target ?? (t.Action is "Property Change" or "MM-Move" ? t.Nil : null)).OfType<string>())
+            foreach (var t in Entries(r).SelectMany(e => e.PAs).Select(t => t.Target ?? (t.Action is "Property Change" or "MM-Move" ? t.Nil : null)).OfType<string>())
                 if (items.TryGetValue(t, out var it) && it.Holder != source && !it.Public)
                     return Fail(403, service, "InsRights", $"{t} is not {source}'s to give Rights on");
 
@@ -1400,24 +1400,67 @@ public sealed class MInstance
             var id = r["RightsID"]!.GetValue<string>();
             var withdrawn = Entries(r).Where(e => e.Verb == "May Not").SelectMany(e => e.PAs).ToHashSet();
             if (withdrawn.Count > 0 && holdings.TryGetValue(c.Nil!, out var held))
-                held.RemoveAll(h => Entries(items[h].Body!).Any(e => e.Verb == "May" && e.PAs.Any(p => withdrawn.Any(w => SamePA(p, w)))));
+                held.RemoveAll(h => Entries(items[h].Body!).Any(e => e.Verb == "May" && e.PAs.Any(p => withdrawn.Contains(p))));
             // and the other way: what is given now replaces what was taken away before for the same Process Action (a taxi hired again by the CAV Process it was once taken from)
             var given = Entries(r).Where(e => e.Verb == "May").SelectMany(e => e.PAs).ToHashSet();
             if (given.Count > 0 && holdings.TryGetValue(c.Nil!, out var held2))
-                held2.RemoveAll(h => Entries(items[h].Body!).Any(e => e.Verb == "May Not" && e.PAs.Any(p => given.Any(g => SamePA(p, g)))));
+                held2.RemoveAll(h => Entries(items[h].Body!).Any(e => e.Verb == "May Not" && e.PAs.Any(p => given.Contains(p))));
             rs.Add(Grant(r, c.Nil!));
         }
         return Ok(200, service, new Complements { With = rs });
     }
 
     // ---------------------------------------------------------------- Rights
-    private sealed record Entry(string Verb, IReadOnlyList<string> PAs);
+    private sealed record Entry(string Verb, IReadOnlyList<PA> PAs);
     private sealed record PA(string Action, string? Nil, string? Target);
 
-    private static IEnumerable<Entry> Entries(JsonObject rights) =>
+    // THE LINES OF A RIGHT, AS MMM-TEC V3.0 WRITES THEM (2026-12-24). PAIDOrPA names a Process Action by its ID (one the M-Instance keeps) or carries the Process Action
+    // itself: then ProcessActionID is the Action ("MM-Move") and the RQ-Complements say on what (Nil) and where (At, To). A class of Items may stand for the Nil -
+    // "Persona-1", "Speech Object", "Audio Object": it is the User's own - and {"Metadata":{"Public":true}} for any public M-Location. A line that cannot be read
+    // allows nothing.
+    private IEnumerable<Entry> Entries(JsonObject rights) =>
         (rights["RightsData"]?.AsArray() ?? []).OfType<JsonObject>().Select(e => new Entry(
             e["DeonticVerb"]?.GetValue<string>() ?? "",
-            (e["PAIDOrPA"]?.AsArray() ?? []).Select(p => p?["ProcessActionID"]?.GetValue<string>()).OfType<string>().ToList()));
+            (e["PAIDOrPA"]?.AsArray() ?? []).OfType<JsonObject>().Select(Read).OfType<PA>().ToList()));
+
+    private PA? Read(JsonObject line)
+    {
+        var carried = line["ProcessAction"] as JsonObject;
+        var id = (carried ?? line)["ProcessActionID"]?.GetValue<string>();
+        if (id is null) return null;
+        if (carried is null || !schemas.Actions.Contains(id)) return Template(id) ?? new PA("", id, null);
+        string? nil = null, target = null;
+        foreach (var complement in (carried["RQ-Complements"] as JsonArray ?? []).OfType<JsonObject>().SelectMany(c => c))
+        {
+            var value = complement.Value switch
+            {
+                JsonValue v when v.TryGetValue<string>(out var t) => t,
+                JsonObject o when o["Metadata"]?["Public"]?.GetValue<bool>() == true => AnyPublic,
+                _ => "?"
+            };
+            if (complement.Key.StartsWith("Nil", StringComparison.Ordinal)) nil = value;
+            else if (complement.Key.StartsWith("To", StringComparison.Ordinal) || complement.Key.StartsWith("At", StringComparison.Ordinal)) target = value;
+        }
+        // MM-Capture and Rights Change name the M-Location as their Nil when there is no At
+        if (target is null && id is "MM-Capture" or "Rights Change") (nil, target) = (null, nil);
+        return new PA(id, ClassOf(nil), target);
+    }
+
+    // A class of Items named where an Item would be: "Persona-1", "Speech Object", "Audio Object", "Visual Object" - the User's own; "Message" - any.
+    private static string? ClassOf(string? nil) => nil switch
+    {
+        "Persona" or "Persona-1" or "Persona-2" => OwnPersona,
+        "Speech Object" => OwnSpeech,
+        "Audio Object" => OwnAudio,
+        "Visual Object" => OwnVisual,
+        "Message" => null,
+        _ => nil
+    };
+
+    private const string AnyPublic = "@Public", OwnPersona = "@Persona", OwnSpeech = "@Speech", OwnAudio = "@Audio", OwnVisual = "@Visual";
+
+    // The wings of a building and the rooms reached through each (World.Setup): a Right to a wing is a Right to its rooms.
+    public Dictionary<string, string[]> Wings { get; set; } = new(StringComparer.Ordinal);
 
     // A Process Action the M-Instance keeps, as what it allows: its Action, by its
     // Header; its Nil; its target - To, At, or the Point of View of To.
@@ -1432,24 +1475,42 @@ public sealed class MInstance
             var value = rq.Where(p => p.Key != "Complement").Select(p => p.Value switch
             {
                 JsonValue v when v.TryGetValue<string>(out var s) => s,
-                JsonObject o => o.Where(q => q.Key.EndsWith("ID", StringComparison.Ordinal)).Select(q => q.Value?.GetValue<string>()).FirstOrDefault(),
+                JsonObject o => IdOf(o),
                 _ => null
             }).FirstOrDefault(v => v is not null);
             if (complement == "Nil") nil = value;
             else if (complement is "To" or "At") target = value;
         }
-        return new PA(action, nil, target);
+        return new PA(action, ClassOf(nil), target);
     }
 
-    private bool SamePA(string a, string b) => a == b || (Template(a) is { } x && Template(b) is { } y && x == y);
 
     // A RIGHT OF A LOCATION COVERS WHAT IS IN IT (2026-12-23): the right to sit, or to speak, is of the Meeting Room or of an auditorium, and holds at each of its seats - May and May Not alike.
-    private bool Matches(PA t, string action, string? nil, string? target)
+    private bool Matches(PA t, string process, string action, string? nil, string? target) =>
+        t.Action == action && (t.Nil is null || t.Nil == nil || Own(process, t.Nil, nil)) && (t.Target is null || Covers(t.Target, target));
+
+    // Is the Item one of the class, and the Process's own (or its H-User's)?
+    private bool Own(string process, string kind, string? item)
     {
-        if (t.Action != action || !(t.Nil is null || t.Nil == nil)) return false;
-        if (t.Target is null || t.Target == target) return true;
-        for (var (l, d) = (target, 0); l is not null && d < 8 && items.TryGetValue(l, out var it); l = it.Location, d++)
-            if (l == t.Target) return true;
+        if (item is null || !items.TryGetValue(item, out var it) || !Holds(process, it)) return false;
+        return kind switch
+        {
+            OwnPersona => it.DataType == "OSD-3DO-V1.5" && it.Kind is null,
+            OwnSpeech => it.DataType is "OSD-BSO-V1.5" or "OSD-SPO-V1.5",
+            OwnAudio => it.DataType == "OSD-AUO-V1.5",
+            OwnVisual => it.DataType is "OSD-BVO-V1.5" or "OSD-VSO-V1.5",
+            _ => false
+        };
+    }
+
+    // Does what a Right names cover the M-Location: itself, what is in it, the rooms of a wing; "any public" covers a public M-Location, not what is in one.
+    private bool Covers(string named, string? location)
+    {
+        if (location is null) return false;
+        if (named == location) return true;
+        if (named == AnyPublic) return items.TryGetValue(location, out var p) && p.Public;
+        for (var (l, d) = (location, 0); l is not null && d < 8 && items.TryGetValue(l, out var it); l = it.Location, d++)
+            if (l == named || (Wings.TryGetValue(named, out var rooms) && rooms.Contains(l))) return true;
         return false;
     }
 
@@ -1499,27 +1560,32 @@ public sealed class MInstance
     public bool MayDo(string process, string action, string? nil, string? target) { lock (gate) return Allowed(process, action, nil, target); }
 
     // Does a Right of the Process allow it? A May Not prevails.
-    private bool Allowed(string process, string action, string? nil, string? target)
+    private bool Allowed(string process, string action, string? nil, string? target, bool named = false)
     {
         var held = Live(process).ToList();
         bool Any(string verb) => held.SelectMany(Entries).Where(e => e.Verb == verb)
-                                     .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => Matches(t, action, nil, target));
-        return !Any("May Not") && Any("May");
+                                     .SelectMany(e => e.PAs).Any(t => (!named || verb == "May Not" || t.Target is not null) && Matches(t, process, action, nil, target));
+        return !Any("May Not") && (Any("May") || Any("Must"));      // what a Process Must do it may do
     }
 
     // An M-Location a Process may enter: its own, a Public one, one inside its own (a
     // Room on its Parcel), or one a Right lets it enter.
     private bool MayEnter(string process, string action, string item, string location)
     {
-        if (Allowed(process, action, item, location)) return true;
+        if (Allowed(process, action, item, location, named: true)) return true;
         var denied = Live(process).SelectMany(Entries)
-                     .Where(e => e.Verb == "May Not").SelectMany(e => e.PAs).Select(Template).OfType<PA>()
-                     .Any(t => Matches(t, action, item, location));
+                     .Where(e => e.Verb == "May Not").SelectMany(e => e.PAs)
+                     .Any(t => Matches(t, process, action, item, location));
         if (denied) return false;
         for (var l = location; l is not null && items.TryGetValue(l, out var it); l = it.Location)
             if (Holds(process, it) || it.Public) return true;
         return false;
     }
+
+    // May the Process go there: may it move a Persona of its own (or its H-User's) there? A Process without one is asked for itself.
+    private bool MayGoTo(string process, string location) =>
+        items.Values.Where(i => i.DataType == "OSD-3DO-V1.5" && i.Kind is null && Holds(process, i)).Select(i => i.ID).DefaultIfEmpty(process).ToList()
+             .Any(persona => MayEnter(process, "MM-Move", persona, location));
 
     // THE RIGHTS A PROCESS HOLDS NOW. A Rights Item may carry a RightsTime: a Simple Time whose Start and End differ is the period the Rights are valid for (the Rights of a meeting
     // last as long as the meeting does); after its End they are not held. A Rights Item without one, or whose times are the same instant, does not expire.
@@ -1543,12 +1609,13 @@ public sealed class MInstance
     {
         if (rights["RightsTime"]?["SimpleTimeData"]?[0] is not JsonObject t || t["StartTime"] is null || t["EndTime"] is null) return false;
         var (start, end) = (t["StartTime"]!.GetValue<long>(), t["EndTime"]!.GetValue<long>());
-        return end > start && Clock().ToUnixTimeMilliseconds() > end;
+        var now = Clock().ToUnixTimeMilliseconds();
+        return end > start && (now < start || now > end);      // a period: the Rights are not held before it or after it
     }
 
     // The Items a Rights Item concerns: the targets and Nils of its Process Actions.
     private IEnumerable<string> Targets(JsonObject rights) =>
-        Entries(rights).SelectMany(e => e.PAs).Select(Template).OfType<PA>().SelectMany(t => new[] { t.Target, t.Nil }).OfType<string>().Distinct();
+        Entries(rights).SelectMany(e => e.PAs).SelectMany(t => new[] { t.Target, t.Nil }).OfType<string>().Distinct();
 
     // Keep the Process Actions a Request carries, so that the Rights naming them can be read.
     private void Store(List<JsonObject> with)
@@ -1560,10 +1627,42 @@ public sealed class MInstance
 
     // Every Rights Item of a Request, made Final and held by the Process: Statused
     // References at Status=Final for the Response.
-    private List<JsonNode?> GrantAll(List<JsonObject> with, string holder)
+    // VALIDATE (2026-12-24): a Process gives, to itself or to another, only Rights it holds. A Rights Item a Request carries is made Final when the requesting Process
+    // holds what every line of it says; otherwise it stays at Status=Model: it is not a Right.
+    private List<JsonNode?> GrantAll(List<JsonObject> with, string holder, string source)
     {
         Store(with);
-        return with.Where(i => Header(i) == "MMM-RGT-V3.0").Select(r => Grant(r, holder)).ToList();
+        return with.Where(i => Header(i) == "MMM-RGT-V3.0")
+                   .Select(r => Validates(source, r) ? Grant(r, holder) : Wire.Ref(r["RightsID"]!.GetValue<string>(), "Model")).ToList();
+    }
+
+    private bool Validates(string process, JsonObject rights) => Entries(rights).SelectMany(e => e.PAs).All(t => HasLine(process, t));
+
+    private bool HasLine(string process, PA t)
+    {
+        if (t.Action.Length == 0) return false;
+        // another's Item: only with a Right on it
+        var item = t.Nil is { } nil ? items.GetValueOrDefault(nil) : null;
+        if (item is not null && !Holds(process, item)) return Allowed(process, t.Action, t.Nil, t.Target);
+        // at or to an M-Location: it may do that there (a Right, its own place, a public one)
+        if (t.Target == AnyPublic) return true;
+        if (t.Target is { } to && items.GetValueOrDefault(to) is { DataType: "MMM-LOC" }) return MayEnter(process, t.Action, t.Nil ?? "", to);
+        // no M-Location: its own Item, or a Right that says so (a Right that names no M-Location opens none: MayEnter)
+        return item is not null || Allowed(process, t.Action, t.Nil, t.Target);
+    }
+
+    // THE RIGHTS A USER HOLDS BY STANDING (its account, its home): those of the Model Rules that fit it, in place of the ones given before. A RightsID begins "Rule-".
+    public void SetStanding(string user, IEnumerable<JsonObject> rights)
+    {
+        lock (gate)
+        {
+            if (holdings.TryGetValue(user, out var had)) had.RemoveAll(h => h.StartsWith("Rule-", StringComparison.Ordinal) || h.StartsWith("Level-", StringComparison.Ordinal));
+            foreach (var r in rights)
+            {
+                if (schemas.Check(r) is { } fault) throw new InvalidDataException(fault);
+                Grant(r, user);
+            }
+        }
     }
 
     private JsonNode Grant(JsonObject rights, string holder)
@@ -1992,7 +2091,7 @@ public sealed class MInstance
             bool Seatless(string right) => items.GetValueOrDefault(right)?.Body is { } b && (string?)b["RightsID"] is { } rid
                 && (rid.StartsWith("Seat-Revoke-", StringComparison.Ordinal) ? "PA-Sit-" + rid["Seat-Revoke-".Length..]
                     : rid.StartsWith("Speak-Revoke-", StringComparison.Ordinal) ? "PA-Speak-" + rid["Speak-Revoke-".Length..] : null) is { } oldName
-                && Entries(b).Any(e => e.Verb == "May Not" && e.PAs.Contains(oldName));
+                && (b["RightsData"] as JsonArray ?? []).OfType<JsonObject>().Any(e => (string?)e["DeonticVerb"] == "May Not" && (e["PAIDOrPA"] as JsonArray ?? []).Any(l => (string?)l?["ProcessActionID"] == oldName));
             foreach (var held in holdings.Values) held.RemoveAll(Seatless);
             foreach (var (k, v) in state["Inboxes"]?.Deserialize<Dictionary<string, List<string>>>() ?? [])
                 if (processes.GetValueOrDefault(k)?.Kind != "Service") inboxes[k] = v.Where(items.ContainsKey).ToList();

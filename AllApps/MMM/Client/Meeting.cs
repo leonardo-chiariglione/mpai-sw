@@ -25,6 +25,7 @@ public static class Meeting
     public static string[] AllPlaces { get; set; } = [];
     // The areas of the building and their places (World.Areas): the Rights of an Account Level are given by area.
     public static Dictionary<string, string[]> Areas { get; set; } = [];
+    public static ModelRules? Rules { get; set; }      // where the standing Rights come from (World.Setup)
     // The lady at the counter of the atrium: a machine Process of the M-Instance with a Persona of its own, which stands where the world says and answers visitors (the Multimodal Conversation
     // Avatar). Null: there is none.
     public static (string Persona, string Model, string At, double X, double Y, double Yaw)? Reception { get; set; }
@@ -60,7 +61,7 @@ public static class Meeting
 
     // What the world (World.Setup) changes - where the building is, the seats, the doors - is put back as it was: the meeting of the demonstrations and of the tests is the one above.
     public static string[] Home { get; set; } = [];      // the Items of the homes: their Rights are their owner's
-    public static void Reset() { ParcelX = 12; ParcelY = 0; Seats = DefaultSeats; AllSeats = DefaultSeats; DoorsNeedRights = false; Doors = []; AllPlaces = []; Areas = []; Home = []; Reception = null; }
+    public static void Reset() { ParcelX = 12; ParcelY = 0; Seats = DefaultSeats; AllSeats = DefaultSeats; DoorsNeedRights = false; Doors = []; AllPlaces = []; Areas = []; Home = []; Reception = null; Rules = null; }
 
     // What the M-Instance starts with: the Services, the Room and its Seats. The Parcel, the Room and the Seats are MPAI's: not public, so that
     // entering needs a Right, which MPAI gives.
@@ -88,11 +89,11 @@ public static class Meeting
     // The right to place what it says - a Speech Object - at its seat: the seat is where it is heard from.
     public static string SpeakID(string user, string seat) => $"PA-Speak-{user}-{LocationOfSeat(seat)}";
     public static JsonObject SpeakPA(string user, string seat) =>
-        Uc2.PA("MMM-2DP-V3.0", "MMAdd", SpeakID(user, seat), ("RQ2", "At", "MLocationID", LocationOfSeat(seat)));
+        Uc2.PA("MMM-2DP-V3.0", "MMAdd", SpeakID(user, seat), ("RQ1", "Nil", "ItemID", "Speech Object"), ("RQ2", "At", "MLocationID", LocationOfSeat(seat)));
 
-    // The right to share a screen in the room - to place a Visual Object that is a stream there: the convener's only, for now.
+    // The right to share a screen in the room - to place a Visual Object that is a stream there: the convener's, and whoever the convener lets.
     public static string ShareID(string user) => $"PA-Share-{user}";
-    public static JsonObject SharePA(string user) => Uc2.PA("MMM-2DP-V3.0", "MMAdd", ShareID(user), ("RQ2", "At", "MLocationID", Room));
+    public static JsonObject SharePA(string user) => Uc2.PA("MMM-2DP-V3.0", "MMAdd", ShareID(user), ("RQ1", "Nil", "ItemID", "Visual Object"), ("RQ2", "At", "MLocationID", Room));
 
     // What a User asks: to join, with the Persona it brings (one of its own; if it names none, the one of its name).
     public static string JoinText(string persona) => $"join;persona={persona}";
@@ -379,12 +380,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                     // Showing a screen is the convener's to give, one participant at a time (and to take back).
                     var part = text.Split(';'); var who = part.Length > 2 && part[2].StartsWith("user=", StringComparison.Ordinal) ? part[2][5..] : "";
                     if (from != convener) { await Say(building, $"Refused-{id}", from, "only the convener lets a participant share a screen"); continue; }
-                    if (seatOf.ContainsKey(who) && who != secId)
-                    {
-                        var grant = part.Length > 1 && part[1] == "grant";
-                        lock (sharers) { if (grant) sharers.Add(who); else sharers.Remove(who); }
-                        await Say(building, $"Sharing-for-{who}", who, grant ? "granted" : "revoked");
-                    }
+                    if (seatOf.ContainsKey(who) && who != secId) await SetSharing(who, part.Length > 1 && part[1] == "grant");
                 }
                 else if (from == secId && text.StartsWith("spoke;", StringComparison.Ordinal))
                 {
@@ -789,6 +785,26 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         return null;
     }
 
+    // The convener lets a participant show a screen, or takes it back: MPAI gives or withdraws the Right, and tells the participant.
+    private async Task SetSharing(string who, bool grant)
+    {
+        var right = Uc2.Rights($"Share-{(grant ? "Right" : "Revoke")}-{who}", grant ? "May" : "May Not", "Granted", Meeting.ShareID(who));
+        await building.PerformAsync("Rights Change", Uc2.C(who, with: [Meeting.SharePA(who), grant ? Meant(right) : right]));
+        lock (sharers) { if (grant) sharers.Add(who); else sharers.Remove(who); }
+        await Say(building, $"Sharing-for-{who}", who, grant ? "granted" : "revoked");
+    }
+
+    // "Let X share their screen" and "stop X sharing": the name said, and whether it is let. Null when the words ask neither.
+    private static (string Name, bool Grant)? SharingAsked(string words)
+    {
+        var w = System.Text.RegularExpressions.Regex.Replace(words.ToLowerInvariant(), @"[^\p{L}\p{N}' -]+", " ");
+        w = System.Text.RegularExpressions.Regex.Replace(w, @"\s+", " ").Trim();
+        var let = System.Text.RegularExpressions.Regex.Match(w, @"\blet (.+?) (share|show) (their|his|her|a|the) screen( please)?$");
+        if (let.Success) return (let.Groups[1].Value, true);
+        var stop = System.Text.RegularExpressions.Regex.Match(w, @"\bstop (.+?) (from )?(sharing|showing)( (their|his|her|the) screen)?( please)?$");
+        return stop.Success && stop.Groups[1].Value is not ("the" or "my") ? (stop.Groups[1].Value, false) : null;
+    }
+
     private async Task Dialogue(string user, string words)
     {
         if (!participants.Contains(user)) return;                              // the Secretary speaks with the participants of the meeting
@@ -806,6 +822,15 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (StopSummary(words))                                                // the end of a summary asked before: it is made now, of what was said since
         {
             if (!await FinishSummary(user, "OK. The summary is stopped; it stays on your display.")) await Reply(user, "OK. No summary is running: say \"summarise the meeting\" to start one.", null, pref);
+            return;
+        }
+        if (SharingAsked(words) is { } asked)                                  // the convener lets a participant show a screen, by name
+        {
+            if (user != convener) { await Reply(user, "Only the convener lets a participant share a screen.", null, pref); return; }
+            var named = seatOf.Keys.FirstOrDefault(u => u != secId && string.Equals(u, asked.Name, StringComparison.OrdinalIgnoreCase));
+            if (named is null) { await Reply(user, $"Sorry, nobody called {asked.Name} is seated in the meeting.", null, pref); return; }
+            await SetSharing(named, asked.Grant);
+            await Reply(user, asked.Grant ? $"OK. {named} may share a screen." : $"OK. {named} may no longer share a screen.", null, pref);
             return;
         }
         // The requests of the list are carried out without the language model; with none (--no-summary), they are the only ones understood.
@@ -974,43 +999,19 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         await building.PerformAsync("Rights Change", Uc2.C(user, with: with.ToArray()));
     }
 
-    // THE RIGHTS OF AN ACCOUNT LEVEL (the author, 2026-11-27). MPAI holds the Rights to the places of the building, and gives each User the Rights of the
-    // Level of its Account - the H-User and the A-User alike, each its own: to move its Persona to the place and to walk it there (MM-Move, MM-Animate). The public places
-    // (the square, the Atrium, the Library, the Cafe) need none. A Visitor: no more. A Participant: the Member Companies area (and the meeting room it is invited to, by
-    // invitation). An Officer: also the MPAI meeting rooms and the Offices of MPAI. The Manager: every place. They do not end with a meeting; they are the Account's.
+    // THE RIGHTS A USER HOLDS BY STANDING come from the Model Rules (ModelRules.cs): those of the public places, of the Level of its Account - the H-User and the A-User
+    // alike, each its own - and of its home. They do not end with a meeting; they are the Account's.
     private readonly Dictionary<string, string> levelGiven = new(StringComparer.Ordinal);
-    public static IEnumerable<string> PlacesOfLevel(string? level)
+    private Task LevelRightsAsync(string user)
     {
-        IEnumerable<string> Area(string a) => Meeting.Areas.GetValueOrDefault(a) ?? [];
-        return level switch
-        {
-            "Participant" => Area(World.MembersArea),
-            "Officer" => Area(World.MembersArea).Concat(Area(World.MeetingsArea)).Concat(Area(World.OfficesArea)),
-            MInstance.Manager => Meeting.AllPlaces,
-            _ => []
-        };
-    }
-    private async Task LevelRightsAsync(string user)
-    {
-        if (!Meeting.DoorsNeedRights || m.AccountLevelOf(user) is not { } level) return;
-        if (levelGiven.TryGetValue(user, out var had) && had == level) return;
-        levelGiven[user] = level;
+        if (!Meeting.DoorsNeedRights || Meeting.Rules is not { } rules || m.AccountLevelOf(user) is not { } level) return Task.CompletedTask;
         if (!m.IsAUser(user) && Meeting.Home.Length > 0) m.AssignHome(user);      // every H-User is given its home: the Chair the Apartment, everybody else a Villa (2026-12-16)
-        var with = new List<JsonNode>();
-        foreach (var place in PlacesOfLevel(level).Distinct())
-        {
-            with.Add(World.DoorPA(user, place));
-            with.Add(Uc2.Rights($"Level-Right-{user}-{place}", "May", "Granted", World.DoorID(user, place)));
-            with.Add(World.WalkPA(user, place));
-            with.Add(Uc2.Rights($"Level-Walk-{user}-{place}", "May", "Granted", World.WalkID(user, place)));
-            // the Manager's Users (its H-User and its A-Users) may also place Items there - the bell's sound in the apartment's hall (2026-12-01)
-            if (level == MInstance.Manager)
-            {
-                with.Add(World.AddPA(user, place));
-                with.Add(Uc2.Rights($"Level-Add-{user}-{place}", "May", "Granted", World.AddID(user, place)));
-            }
-        }
-        if (with.Count > 0) await building.PerformAsync("Rights Change", Uc2.C(user, with: with.ToArray()));
+        var home = m.IsAUser(user) ? null : m.HomeIdOf(user);                     // an A-User holds what its H-User holds: the home's Rights are the H-User's
+        var key = $"{level}|{home}";
+        if (levelGiven.TryGetValue(user, out var had) && had == key) return Task.CompletedTask;
+        levelGiven[user] = key;
+        m.SetStanding(user, ModelRules.FilesFor(level, home is not null).SelectMany(f => rules.RightsFor(f, user, home)));
+        return Task.CompletedTask;
     }
 
     private async Task Invite(string user)

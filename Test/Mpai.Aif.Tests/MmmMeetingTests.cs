@@ -48,7 +48,7 @@ public class MmmMeetingTests
         Assert.Equal(persona, told["persona"]);                     // the right is for the Persona the User brought
         var pa = Meeting.SitPA(persona, told["seat"]);
         var move = await user.PerformAsync("MM-Move", Uc2.C(persona, from: "MVS", to: told["seat"],
-            with: [MeetingServices.SeatedAt($"SA-{user.ProcessID}-Seat", yaw), pa, Uc2.Rights($"Seat-Move-{persona}", "May", "Acquired", Meeting.SitID(persona))]));
+            with: [MeetingServices.SeatedAt($"SA-{user.ProcessID}-Seat", yaw), pa, Uc2.Rights($"Seat-Move-{persona}", "May", "Acquired", Meeting.SitID(persona, told["seat"]))]));
         Assert.Equal(200, move.Http);
         return (told["seat"], double.Parse(told["x"], CultureInfo.InvariantCulture), double.Parse(told["y"], CultureInfo.InvariantCulture), yaw);
     }

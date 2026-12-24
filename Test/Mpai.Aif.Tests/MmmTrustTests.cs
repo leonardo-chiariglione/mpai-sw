@@ -52,7 +52,7 @@ public class MmmTrustTests
         var persona = $"{user.ProcessID}-Persona";
         var move = await user.PerformAsync("MM-Move", Uc2.C(persona, from: "MVS", to: seat["seat"],
             with: [MeetingServices.SeatedAt($"SA-{user.ProcessID}-Seat", double.Parse(seat["yaw"], System.Globalization.CultureInfo.InvariantCulture)), Meeting.SitPA(persona, seat["seat"]),
-                   Uc2.Rights($"Seat-Move-{persona}", "May", "Acquired", Meeting.SitID(persona))]));
+                   Uc2.Rights($"Seat-Move-{persona}", "May", "Acquired", Meeting.SitID(persona, seat["seat"]))]));
         return move.Http == 200 ? "seated" : $"move {move.Http}";
     }
 

@@ -114,6 +114,8 @@ public static class World
         Meeting.DoorsNeedRights = true;
         Meeting.Doors = DoorsTo(world, Meeting.Room);
         Meeting.Areas = Areas(world);
+        m.Wings = Meeting.Areas;
+        Meeting.Rules = new ModelRules(ModelRules.FolderIn(repo));
         Meeting.AllPlaces = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (bool?)r["public"] != true).Select(r => (string)r["id"]!).Where(id => !id.StartsWith("Theatre-", StringComparison.Ordinal)).Except(HomeItems(world)).ToArray();      // the stage and the backstage are the show's, not MPAI's to give      // a home is its owner's: MPAI gives no Rights there
         Meeting.Home = HomeItems(world);
         m.Homes = HomesOf(world);

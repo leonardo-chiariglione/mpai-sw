@@ -323,7 +323,7 @@ public class MmmWorldTests
         Assert.Equal(200, (await Go(anna, Wing, Meeting.Room)).Http);
         Assert.Equal(200, (await anna.PerformAsync("MM-Move", Uc2.C("Anna-Persona", from: Meeting.Room, to: a["seat"],
             with: [MeetingServices.SeatedAt("SA-Anna-Seat", double.Parse(a["yaw"], System.Globalization.CultureInfo.InvariantCulture)), Meeting.SitPA("Anna-Persona", a["seat"]),
-                   Uc2.Rights("Seat-Move-Anna-Persona", "May", "Acquired", Meeting.SitID("Anna-Persona"))]))).Http);
+                   Uc2.Rights("Seat-Move-Anna-Persona", "May", "Acquired", Meeting.SitID("Anna-Persona", a["seat"]))]))).Http);
         Assert.Equal(200, (await Go(bruno, Building, Wing)).Http);
         Assert.Equal(200, (await Capture(anna, Meeting.Room)).Http);
 
