@@ -70,6 +70,7 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         if (secretary.Length > 0 && !mine.Contains(secretary))
             secretary = secretary.ToLowerInvariant() is "me" or "myself" or "i" ? (m.IsAUser(from) ? from : "") : mine.FirstOrDefault(a => a.StartsWith(secretary + "-", StringComparison.OrdinalIgnoreCase)) ?? secretary;
         if (secretary.Length > 0 && !m.AUsersOf(m.HumanOf(from) ?? from).Contains(secretary)) return $"{secretary} is not one of your A-Users: the meeting was not created.";
+        if (meeting.Ended) meeting.NewMeetingAsync().GetAwaiter().GetResult();      // the last one was closed: this is a new one
         meeting.InviteLater(emails);
         try { allow?.Invoke(emails); } catch (Exception e) { Console.WriteLine($"CreateMeeting: the invited emails could not be added to the list of Thalia ({e.Message})"); }
         // THE TIME IT STARTS (2026-12-16): given in UTC (the form sends it so); none, or already past: now. Before it an invited guest waits to be seated.

@@ -76,6 +76,66 @@ public class CreateMeetingTests
         finally { await app.StopAsync(); }
     }
 
+    // A SECOND MEETING WITHOUT RESTARTING THE SERVER (2026-12-24): after a meeting is closed, a new one is created with its Secretary, and people are seated again
+    [Fact]
+    public async Task AfterAMeetingIsClosedANewOneCanBeHeld()
+    {
+        var m = new MInstance(Repository.Schemas) { RequireCredentials = true, ManagerEmail = "chair@example.com" };
+        World.Setup(m, Repository.Root);
+        m.Catalogue = new HashSet<string>(["Female_Adult_01", "Medical_Male_01"], StringComparer.Ordinal);
+        var app = MmmServer.Build(m, "http://127.0.0.1:0");
+        await app.StartAsync();
+        try
+        {
+            using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
+            var meeting = new MeetingServices(http, m) { SecretaryOnCreation = true };
+            await meeting.StartAsync();
+            var process = new CreateMeetingProcess(http, m, meeting, Path.Combine(Repository.Root, "AllApps", "MMM", "Registry", "people.json"));
+            process.Start();
+
+            JsonObject Profile(string user, string model, bool account) => new()
+            {
+                ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = "Dora-human", ["PersonalProfileID"] = "Profile-" + user,
+                ["PersonalProfile"] = new JsonObject
+                {
+                    ["AccountLevel"] = "Participant", ["Credential"] = "secret1",
+                    ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = "Dora", ["LastName"] = "Test", ["Organisation"] = "MPAI", ["Email"] = "chair@example.com" }),
+                    ["Processes"] = new JsonArray(new JsonObject { ["ProcessIDOrProcess"] = new JsonArray(new JsonObject { ["ProcessID"] = user }), ["PersonaIDOrPersona"] = new JsonArray(new JsonObject { ["PersonaID"] = user + "-Persona", ["PersonaChoice"] = model }) })
+                }
+            };
+            var entered = await new MmmClient(http, "Dora-human", null).PerformAsync("Register", new Complements { With = [Profile("Dora", "Female_Adult_01", true)] });
+            Assert.Equal(201, entered.Http);
+            var made = await new MmmClient(http, "Dora-human", entered.Tokens["Dora"]).PerformAsync("Register", new Complements { With = [Profile("Pete", "Medical_Male_01", false)] });
+            Assert.True(made.Http is 200 or 201, made.Response.PaStatus.Detail);
+            var token = made.Tokens.GetValueOrDefault("Dora") ?? entered.Tokens["Dora"];
+            var dora = new MmmClient(http, "Dora", token);
+            Assert.Equal(200, (await new MmmClient(http, "Pete", made.Tokens["Pete"]).PerformAsync("MM-Add", Uc2.C("Pete-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-Pete", 2, 0)))).Http);
+
+            var n = 0;
+            async Task<string> HoldAMeeting()
+            {
+                var ask = "CreateMeeting-ask-" + ++n;
+                Assert.InRange((await dora.PerformAsync("MM-Send", Uc2.C(ask, to: CreateMeetingProcess.ID, with: [Taxis.Message(ask, "create;guests=bruno@example.com;secretary=Pete")]))).Http, 200, 299);
+                await process.PumpAsync();
+                var answer = Taxis.TextOf(m.Get(CreateMeetingProcess.ID + "-reply-" + ask)?.Body);
+                await meeting.PumpAsync(); await meeting.PumpAsync();
+                var join = "Join-Dora-" + n;
+                Assert.InRange((await dora.PerformAsync("MM-Send", Uc2.C(join, to: Meeting.BuildingService, with: Uc2.Message(join, Meeting.JoinText("Dora-Persona"))))).Http, 200, 299);
+                await meeting.PumpAsync(); await meeting.PumpAsync();
+                return answer + " | " + Meeting.TextOf((await dora.ReadAsync("Seat-" + join)).Item);
+            }
+
+            var first = await HoldAMeeting();
+            Assert.Contains("Pete is the Secretary", first);
+            Assert.Contains("| seat=", first);
+            await meeting.EndAsync();
+            var second = await HoldAMeeting();
+            Assert.Contains("Pete is the Secretary", second);
+            Assert.Contains("| seat=", second);
+        }
+        finally { await app.StopAsync(); }
+    }
+
     // THE RIGHT TO SEND THE NOTICE (2026-12-17, the user: "an example of the Right granted to Anna to send an email"): an A-User may call CreateMeeting only when its human has given it the Right
     // to send to it; the human's request gives it.
     [Fact]

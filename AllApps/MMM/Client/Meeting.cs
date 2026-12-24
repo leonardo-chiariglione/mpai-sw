@@ -254,7 +254,29 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     // The Users invited before anybody has registered (--invite A,B,C): the first is the convener. Each is given its seat, and the right to the doors, when it asks to join.
     public void Preinvite(IEnumerable<string> users)
     {
-        foreach (var u in users) { convener ??= u; invited.Add(u); }
+        foreach (var u in users) { convener ??= u; invited.Add(u); preinvited.Add(u); }
+    }
+    private readonly List<string> preinvited = [];      // invited when the server started: invited to every meeting
+
+    // A NEW MEETING AFTER ONE IS CLOSED (2026-12-24: a second meeting could not be held until the server was restarted): what belonged to the closed one is forgotten -
+    // who convened it and was invited, the seats, the Secretary, the minutes, the hands, the times. Those invited when the server started stay invited.
+    public async Task NewMeetingAsync()
+    {
+        await one.WaitAsync();
+        try
+        {
+            if (!ended) return;
+            if (secretaryJoined && seatOf.ContainsKey(secId)) await Revoke(secId);       // the Secretary of the closed meeting gives up its chair
+            if (secretaryJoined && secId == Meeting.Secretary) m.Remove(Meeting.SecretaryPersona);
+            secretaryJoined = false; secId = Meeting.Secretary; secPersona = Meeting.SecretaryPersona; secretaryClient = null; SecretaryUser = null;
+            convener = preinvited.FirstOrDefault(); invited.Clear(); invited.Add(Meeting.Secretary); invited.UnionWith(preinvited);
+            invitedEmails.ExceptWith(later); later.Clear(); admitted.Clear(); waiting.Clear(); answered.Clear();
+            seatOf.Clear(); personaOf.Clear(); participants.Clear(); minutes.Clear(); sharers.Clear(); closing.Clear(); byName.Clear();
+            lock (hands) hands.Clear(); handSpoken.Clear();
+            lock (summaryWindow) summaryWindow.Clear(); lock (summaryStarted) { summaryStarted.Clear(); summaryFrom.Clear(); } summarySent.Clear();
+            ended = false; began = null; EndsAt = null; StartsAt = null; Created = false; Title = null;
+        }
+        finally { one.Release(); }
     }
 
     // INVITED BY EMAIL (2026-11-26): with Accounts, the chair invites the email of each person's Account (--invite-emails, the chair's first). The invitation is the Rights the MPAI Building
@@ -324,7 +346,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     public string SecretaryId => secId;
     private bool secretaryJoined;
     private async Task AddSecretaryPersonaAsync() => await secretary.PerformAsync("MM-Add", Uc2.C(secPersona, at: "MVS", with: Uc2.SpatialAttitude("SA-Secretary", 0, 3)));
-    private async Task SaySecretaryJoinAsync() => await Say(secretary, "Join-Secretary", Meeting.BuildingService, Meeting.JoinText(secPersona));
+    private async Task SaySecretaryJoinAsync() => await Say(secretary, $"Join-Secretary-{Guid.NewGuid():N}", Meeting.BuildingService, Meeting.JoinText(secPersona));
     public async Task<string?> UseSecretaryAsync(string aUser)         // null: done; else why not
     {
         if (secretaryJoined) return "The meeting has its Secretary already.";
