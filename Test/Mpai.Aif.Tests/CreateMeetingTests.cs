@@ -139,6 +139,11 @@ public class CreateMeetingTests
             Assert.Contains("Pete is the Secretary", first);
             Assert.Contains("| seat=", first);
             await meeting.EndAsync();
+            await meeting.PumpAsync();
+            // the meeting is over: what is said to Pete by name goes back to the page, which gives it to the A-User
+            Assert.InRange((await dora.PerformAsync("MM-Send", Uc2.C("Ask-Dora-2", to: "Pete", with: Uc2.Message("Ask-Dora-2", "askn:return to my studio and sit")))).Http, 200, 299);
+            await meeting.PumpAsync(); await meeting.PumpDialogueAsync();
+            Assert.Contains("\"Pass\":true", Meeting.TextOf((await dora.ReadAsync("Secretary-Dora-2")).Item) ?? "");
             var second = await HoldAMeeting();
             Assert.Contains("Pete is the Secretary", second);
             Assert.Contains("| seat=", second);

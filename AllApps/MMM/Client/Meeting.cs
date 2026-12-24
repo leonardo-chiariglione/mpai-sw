@@ -857,7 +857,13 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
 
     private async Task Dialogue(string user, string words)
     {
-        if (!participants.Contains(user)) return;                              // the Secretary speaks with the participants of the meeting
+        if (!participants.Contains(user))                                     // the Secretary speaks with the participants of the meeting
+        {
+            // CALLED BY ITS NAME AFTER THE MEETING (2026-12-24, "Pete, return to my studio and sit" had no answer): the words are for it as the person's A-User
+            bool named; lock (byName) named = byName.Remove(user);
+            if (named) await Reply(user, "", null, null, null, pass: true);
+            return;
+        }
         var pref = preferences.TryGetValue(user, out var p0) ? p0 : preferences[user] = new Preference();
         if (string.IsNullOrWhiteSpace(words))                                  // the request was not heard (Whisper gave no words): the participant is told, never left without an answer
         {
