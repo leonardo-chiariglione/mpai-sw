@@ -56,7 +56,7 @@ public sealed class PgmProvider : IAimProvider
                 Rules = settings.TryGetValue(AucAim.RulesSetting, out var ruf) && ruf.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, ruf) is var rulf && System.IO.File.Exists(rulf)
                     ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(rulf)) as System.Text.Json.Nodes.JsonObject : null
             },
-            "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { Asd = (AsdAim)Make("1PGM-ASD-V1.0-I01", settings) },
+            "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { KeepsHistory = settings.TryGetValue(CxtAim.HistorySetting, out var keeps) && keeps == "1", Asd = (AsdAim)Make("1PGM-ASD-V1.0-I01", settings) },
             "1PGM-ASD-V1.0-I01" => new AsdAim(aimName, Ports(aimName)),
             "1PGM-PRC-V1.0-I01" => new PrcAim(aimName, Ports(aimName)) { Items = List(PrcAim.ItemsSetting) ?? ["doors", "window", "table", "lamp"], MLocations = List(PrcAim.MLocationsSetting) ?? [], PersonaBehaviours = behaviours ?? Communicative.Behaviours },
             "1PGM-BKN-V1.0-I01" => new BknAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings), persona) { LevelDeclared = Number(BknAim.LevelSetting) ?? 1, PlansOrders = settings.TryGetValue(BknAim.OrdersSetting, out var po) && po == BknAim.PlanOrders,

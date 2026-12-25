@@ -144,6 +144,24 @@ public sealed class TranslationAim : PgmAim
         return string.Join(" ", sentences.Where(t => !t.Contains('\u0001')));
     }
 
+    // Set where the User Agent keeps the Interaction History.
+    public bool ResolvesThere { get; set; }
+    private JsonObject? _context;
+    private (JsonObject Tdo, string? From)? _waiting;
+
+    // The sentence with "there" replaced by the place the Context Descriptors give; unchanged when they give none.
+    private static JsonObject Resolved(JsonObject tdo, string? context)
+    {
+        var at = context?.IndexOf(CxtAim.ThereMark, StringComparison.Ordinal) ?? -1;
+        if (at < 0) return tdo;
+        var place = context![(at + CxtAim.ThereMark.Length)..];
+        var words = TextOf(tdo)!;
+        var way = System.Text.RegularExpressions.Regex.IsMatch(words, @"\b(go|take|drive|bring|walk|get)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? "to" : "at";
+        var resolved = (JsonObject)tdo.DeepClone();
+        resolved["TextDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = System.Text.RegularExpressions.Regex.Replace(words, @"\b(over\s+)?there\b", $"{way} the {place}", System.Text.RegularExpressions.RegexOptions.IgnoreCase) });
+        return resolved;
+    }
+
     public override async Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
@@ -163,7 +181,16 @@ public sealed class TranslationAim : PgmAim
         if (Read(message, _auc) is { } rq && Auc.IsRequest(rq)) outputs.Add((_aucOut, Auc.Status(rq)));
         if (Read(message, _wordsIn) is not null) { if (_echoes > 0) _echoes--; else _readbackWaiting = true; }
         var from = message.Ports.TryGetValue(_source, out var raw) && !string.IsNullOrWhiteSpace(raw) ? (JsonNode.Parse(raw) is JsonValue v && v.TryGetValue<string>(out var s) ? s : raw) : null;
-        if (Read(message, _tdo) is { } tdo && TextOf(tdo) is { Length: > 0 } sentence)
+        // A SENTENCE THAT SAYS "there" (2026-12-25) waits for the Context Descriptors of its own words, in which Context Description says where that is; Translation alone resolves it (M3367).
+        if (Read(message, _cxd) is { } cxd) _context = cxd;
+        var tdo = Read(message, _tdo);
+        if (ResolvesThere && tdo is not null && TextOf(tdo) is { } words && CxtAim.SaysThere(words)) { _waiting = (tdo, from); tdo = null; }
+        if (_waiting is { } held2 && _context is not null && CxtAim.WordsOf(_context) == TextOf(held2.Tdo))
+        {
+            tdo = Resolved(held2.Tdo, (string?)_context["DescrMetadata"]);
+            from = held2.From; _waiting = null; _context = null;
+        }
+        if (tdo is not null && TextOf(tdo) is { Length: > 0 } sentence)
         {
             var session = Session.Of(tdo);
             if (_readbackWaiting && OrderGoal.Answer(sentence) is not null)

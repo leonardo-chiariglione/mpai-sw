@@ -16,6 +16,7 @@
 #                      and the Spatial Attitude of its Persona each time it moves or turns
 #    Command         - also the Domain Knowledge, given anew when its human teaches or withdraws something
 #    Response        - the Human Command Response, said on the human's panel when refused
+#    History         - the Interaction History, kept by the User Agent: what the Module writes, and reads back
 #    Doing           - the Actions of the Module
 #    Avatar          - the A-User's Portable Avatar: its speech and motion
 #    Plan            - the Workflow of an accepted order, run beside this one (PGM-AUA 4.4);
@@ -45,12 +46,14 @@ on Start:
     stream  Geometry        (OSD-LOC-V1.5)  from device "Room"
     stream  Attitude        (OSD-OSA-V1.5)  from device "Room"
     stream  Knowledge       (MMC-DKN-V2.5)  from device "Command"
+    stream  Remembered      (PGM-IHI-V1.0)  from device "History"
 
     deliver Response        (PGM-HCM-V1.0)  to device "Response"
     deliver Action          (MMM-ACT-V3.0)  to device "Doing"
     deliver RoomRequest     (MMM-PAC-V3.0)  to device "Room"
     deliver Avatar          (MMM-PAT-V3.0)  to device "Avatar"
     deliver Plan            (MMC-WKF-V2.5)  to device "Plan"
+    deliver Remember        (PGM-IHI-V1.0)  to device "History"
 
     prompt "I am ready: tell me what to do."
 

@@ -30,7 +30,7 @@ internal sealed class AUserModule
     public static string? SpokenWordsOf(JsonObject pav) =>
         pav["SPOOrSPOID"] is JsonArray { Count: > 0 } speeches && speeches[0] is JsonObject speech && (string?)speech["DescrMetadata"] is { Length: > 0 } words ? words : null;
 
-    public AUserModule(string repo, string folder, string persona, IEnumerable<string> doors, IEnumerable<string> places, IEnumerable<string> placeIds, JsonObject knowledge, JsonArray rights, ILanguageModel model, ISpeechSynthesiser voice, bool plansOrders = true, JsonObject? rules = null, JsonObject? settingsMore = null)
+    public AUserModule(string repo, string folder, string persona, IEnumerable<string> doors, IEnumerable<string> places, IEnumerable<string> placeIds, JsonObject knowledge, JsonArray rights, ILanguageModel model, ISpeechSynthesiser voice, bool plansOrders = true, JsonObject? rules = null, JsonObject? settingsMore = null, bool keepsHistory = false)
     {
         Directory.CreateDirectory(folder);
         foreach (var aim in Aims) File.Copy(Path.Combine(repo, "AIMs", "AMDs", aim + ".json"), Path.Combine(folder, aim + ".json"), overwrite: true);
@@ -49,6 +49,12 @@ internal sealed class AUserModule
             ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = persona, [BknAim.PersonaSetting] = persona },
             ["1MMC-TRL-V2.5-I01"] = new JsonObject { [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1" }
         };
+        // The User Agent keeps the Interaction History: Context Description writes and reads it, and Translation resolves "there" (M3367)
+        if (keepsHistory)
+        {
+            settings["1PGM-CXT-V1.0-I01"] = new JsonObject { [CxtAim.HistorySetting] = "1" };
+            settings["1MMC-TRL-V2.5-I01"]![CxtAim.HistorySetting] = "1";
+        }
         // Orders go through Planning (translation, read-back, acceptance) only where the User Agent runs the accepted Workflow; the places and Items Prompt Creation lists come with them.
         if (plansOrders) { settings["1PGM-BKN-V1.0-I01"]![BknAim.OrdersSetting] = BknAim.PlanOrders; settings["1PGM-BKN-V1.0-I01"]![BknAim.InstructionsSetting] = "1"; }
         if (doors.Any() || places.Any())

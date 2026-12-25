@@ -22,6 +22,25 @@ public sealed class CxtAim : PgmAim
     // Where the A-User is (the User Agent says so), and the turn that waits for the geometry asked of Domain Access.
     private (double X, double Y)? _at;
     private (string Query, JsonObject Cxd, JsonObject Response)? _located;
+    // INTERACTION HISTORY (M3367, 2026-12-25): where the User Agent keeps it, what is said to the A-User and near it is written there as Turns, and "there" is the place last named in them.
+    public const string HistorySetting = "Interaction.History";
+    public bool KeepsHistory { get; init; }
+    private (string Exchange, string Words, JsonObject Cxd, JsonObject Response, JsonObject Geometry)? _recalling;
+
+    // "there" as a place ("go there", "what do they have there"), not "is there a show" or "there are".
+    public static bool SaysThere(string words) => System.Text.RegularExpressions.Regex.IsMatch(words,
+        @"(?<!\b(is|are|was|were)\s)\bthere\b(?!\s+(is|are|was|were|any|a|an)\b)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    private JsonObject HistoryRequest(Session session, string said, bool read)
+    {
+        var q = new JsonObject { ["Header"] = "PGM-IHI-V1.0", ["Mode"] = "RQ" };
+        session.Stamp(q);
+        q["SourceAIM"] = "PGM-CXT-V1.0"; q["Subject"] = "context";
+        q["ExchangeID"] = NewId("ihi"); q["ExchangeTime"] = Time();
+        q["Write"] = new JsonArray(new JsonObject { ["Category"] = "Turns", ["Content"] = new JsonObject { ["Words"] = said } });
+        if (read) q["Read"] = new JsonArray(new JsonObject { ["Category"] = "Turns" });
+        return q;
+    }
     private JsonObject? _watch;         // a Request of A-User Control to report an Audio Event (the Condition of a pending goal): answered when the event is heard
 
     // What it heard last (for a report): the Audio Event, the Basic Audio Object, why.
@@ -57,10 +76,25 @@ public sealed class CxtAim : PgmAim
         if (Read(message, _speech) is { } others && (string?)others["DescrMetadata"] is { } who && who.StartsWith(OthersSpeech.SaidBy, StringComparison.Ordinal))
         {
             if (_lastRequest is null) return Give(message, []);
+            var kept = KeepsHistory ? HistoryRequest(Session.Of(_lastRequest), who[OthersSpeech.SaidBy.Length..], false) : null;
             var heardResponse = Auc.Make(Auc.Cxt, Auc.Response, Session.Of(_lastRequest), Auc.IdOf(_lastRequest));
             heardResponse["Outcome"] = "achieved";
             heardResponse["GoalUnderstood"] = new JsonObject { ["Objective"] = "What was said to the A-User", ["Constraints"] = new JsonArray((JsonNode)who) };
-            return Give(message, [(_response, heardResponse)]);
+            return Give(message, [(_response, heardResponse), (_historyOut, kept)]);
+        }
+        // what was kept, read back: the latest earlier Turn that names a place of the geometry says where "there" is
+        if (_recalling is { } asked && Read(message, _historyIn) is { } history && (string?)history["Mode"] == "RS" && (string?)history["RequestID"] == asked.Exchange)
+        {
+            _recalling = null;
+            var turns = (history["Items"] as JsonArray ?? []).Select(i => (string?)i?["Content"]?["Words"] ?? "").ToList();
+            if (turns.Count > 0 && turns[^1] == asked.Words) turns.RemoveAt(turns.Count - 1);
+            for (var n = turns.Count - 1; n >= 0; n--)
+                if (Space.Named(asked.Geometry, turns[n]) is { Count: > 0 } named)
+                {
+                    asked.Cxd["DescrMetadata"] = $"{(string?)asked.Cxd["DescrMetadata"]}{ThereMark}{named[^1].Name}";
+                    break;
+                }
+            return Give(message, [(_descriptors, asked.Cxd), (_response, asked.Response)]);
         }
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq))
         {
@@ -76,7 +110,14 @@ public sealed class CxtAim : PgmAim
         {
             _located = null;
             if (domain["LocationObject"] is JsonObject geometry && _at is { } at && Space.Describe(geometry, at.X, at.Y) is { Length: > 0 } around) waiting.Cxd["DescrMetadata"] = around;
-            return Give(message, [(_descriptors, waiting.Cxd), (_response, waiting.Response)]);
+            var said = WordsOf(waiting.Cxd) ?? "";
+            var keep = KeepsHistory ? HistoryRequest(Session.Of(waiting.Response), said, SaysThere(said)) : null;
+            if (keep?["Read"] is not null && domain["LocationObject"] is JsonObject places)
+            {
+                _recalling = ((string)keep["ExchangeID"]!, said, waiting.Cxd, waiting.Response, (JsonObject)places.DeepClone());
+                return Give(message, [(_historyOut, keep)]);
+            }
+            return Give(message, [(_descriptors, waiting.Cxd), (_response, waiting.Response), (_historyOut, keep)]);
         }
         if (Read(message, _audio) is { } audio && AudioEvents.PcmOf(audio) is { } pcm)
         {
@@ -163,6 +204,9 @@ public sealed class CxtAim : PgmAim
         cxd["UserState"] = new JsonObject { ["Header"] = "MMC-EST-V2.5", ["EntityStateID"] = NewId("est"), ["Engagement"] = new JsonObject { ["Level"] = "medium", ["Mode"] = "interactive" } };
         return cxd;
     }
+
+    // Where Context Description says, in the Context Descriptors, what "there" is.
+    public const string ThereMark = "; there: ";
 
     // The words the CXD carries, for the AIM that reads them.
     public static string? WordsOf(JsonObject cxd) => TextOf(cxd["RecognisedText"] as JsonObject);

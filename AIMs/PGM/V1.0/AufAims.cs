@@ -373,6 +373,15 @@ public sealed class AufAim : PgmAim
         if (speech is not null) { if (words.Length > 0) speech["DescrMetadata"] = words.Length <= 2048 ? words : words[..2048]; pav["SPOOrSPOID"] = new JsonArray(speech); }
         if (Take(efd, _efd, "PAF-FDO-V1.6") is { } fdo) pav["FaceDescriptorsObject"] = fdo;
         if (Take(ebd, _ebd, "PAF-BDO-V1.6") is { } bdo) pav["BodyDescriptorsObject"] = bdo;
+        // with speech, the speech and every face and body item carry their time, on one time base (PAF V1.6 Portable Avatar)
+        if (speech is not null)
+        {
+            var said = (JsonObject)pav["SPOOrSPOID"]![0]!;
+            if (said["BasicSpeechObjectTime"] is null) said["BasicSpeechObjectTime"] = Time();
+            foreach (var list in new[] { pav["FaceDescriptorsObject"]?["FaceDescriptorsData"], pav["BodyDescriptorsObject"]?["BodyDescriptorsData"] })
+                foreach (var item in (list as JsonArray ?? []).OfType<JsonObject>())
+                    if (item["Time"] is null) item["Time"] = said["BasicSpeechObjectTime"]!.DeepClone();
+        }
 
         var response = AufResponse.Make(request);
         response["RenderState"] = "rendered";

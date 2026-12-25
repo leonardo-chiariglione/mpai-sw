@@ -130,7 +130,7 @@ public sealed partial class AUserAgent
         var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", mine == 1 ? $"{User}-{Environment.ProcessId}" : $"{User}-{Environment.ProcessId}-{mine}");
         // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
         // knock - so that "ring the bell" is a Process Action it can do (an MM-Add of the bell's sound); the Process Actions it may perform: walk its Persona, change a door, add a sound.
-        module = new AUserModule(repo, folder, Persona, doors.Keys, places.Keys, places.Values.Concat(places.Values.Select(v => v + "-Doorstep")).Distinct(), KnowledgeOf(), RightsOf(), new Counted(model, this, mine), voice, rules: RulesOf());
+        module = new AUserModule(repo, folder, Persona, doors.Keys, places.Keys, places.Values.Concat(places.Values.Select(v => v + "-Doorstep")).Distinct(), KnowledgeOf(), RightsOf(), new Counted(model, this, mine), voice, rules: RulesOf(), keepsHistory: true);
         api = module.Api;
 
         // THE WORKFLOW asks the Controller to start the Module, binds the devices and says that the A-User is ready; it runs until the A-User is no more.
@@ -142,6 +142,7 @@ public sealed partial class AUserAgent
         room.OnDeliver = Delivered;   // a Process Action Request, performed on the M-Instance
         var devices = new DeviceRegistry()
             .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room)
+            .RegisterDevice("History", History())
             .RegisterDevice("Response", new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Doing",    new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Avatar",   new HostDevice { OnDeliver = Delivered })
@@ -160,6 +161,28 @@ public sealed partial class AUserAgent
     }
 
     private WorkflowInterpreter? interpreter;
+
+    // THE INTERACTION HISTORY (M3367): the User Agent keeps it for the life of the Module and gives back what is asked for. It reads nothing in it.
+    private HostDevice History()
+    {
+        var turns = new List<JsonNode>();
+        var device = new HostDevice();
+        device.OnDeliver = (_, json) =>
+        {
+            var q = JsonNode.Parse(json)!.AsObject();
+            if ((string?)q["Mode"] != "RQ") return Task.CompletedTask;
+            foreach (var write in q["Write"] as JsonArray ?? [])
+                if ((string?)write?["Category"] == "Turns") turns.Add(write!["Content"]!.DeepClone());
+            while (turns.Count > 100) turns.RemoveAt(0);
+            var r = (JsonObject)q.DeepClone();
+            r.Remove("Write"); r.Remove("Read");
+            r["Mode"] = "RS"; r["RequestID"] = (string?)q["ExchangeID"]; r["ExchangeID"] = $"{(string?)q["ExchangeID"]}-rs";
+            if (q["Read"] is not null) r["Items"] = new JsonArray(turns.Select(t => (JsonNode)new JsonObject { ["Category"] = "Turns", ["Content"] = t.DeepClone() }).ToArray());
+            device.Produce("PGM-IHI-V1.0", r.ToJsonString());
+            return Task.CompletedTask;
+        };
+        return device;
+    }
 
     // The A-User is no more: its workflow ends, and its On Stop asks the Controller to stop the Module.
     public void Stop() { if (Lessons is not null) Lessons.Changed -= Teach; stop.Cancel(); }

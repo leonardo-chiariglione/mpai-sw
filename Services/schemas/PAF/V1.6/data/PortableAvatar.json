@@ -53,4 +53,9 @@
 
     "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                               "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Portable Avatar in a trusted data exchange context." },
-    "DescrMetadata":        { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Portable Avatar (plain text, max 2048 characters)." } } }
+    "DescrMetadata":        { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Portable Avatar (plain text, max 2048 characters)." } },
+  "if":   { "required": [ "SPOOrSPOID" ] },
+  "then": { "properties": {
+    "FaceDescriptorsObject": { "properties": { "FaceDescriptorsData": { "items": { "required": [ "Time" ] } } } },
+    "BodyDescriptorsObject": { "properties": { "BodyDescriptorsData": { "items": { "required": [ "Time" ] } } } } } }
+}
