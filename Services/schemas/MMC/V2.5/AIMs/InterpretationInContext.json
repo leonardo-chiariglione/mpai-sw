@@ -1,0 +1,50 @@
+{ "Identifier":       {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */"},
+  "Header":           "AIF-AMM-V3.0",
+  "AIMType":          "MMC-IIC-V2.5",
+
+  "APIProfile":       "Basic",
+  "Description":      "Interpretation in Context: interprets each sentence once, in the context given by the Context Descriptors and the ontology of the domain. It gives the Entity State of who spoke (Goals, Intentions, Knowledge referring to Propositions), tells the answer to a read-back and a sentence that is not an order apart, and says what it has not understood.",
+
+  "InternalTypes":   [ ],
+
+  "ExternalPorts":   [{"Name": "TextDescriptors", "Direction": "Input", "DataType": "MMC-TDO-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "SpeechDescriptors", "Direction": "Input", "DataType": "MMC-SDO-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "SourceID", "Direction": "Input", "DataType": "string", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "OntologyResponse", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "SpeakerEntityState", "Direction": "Output", "DataType": "MMC-EST-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "NotUnderstood", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "PortNumber": 1},
+                      {"Name": "NotAnOrder", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "PortNumber": 2},
+                      {"Name": "Answer", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true, "PortNumber": 3},
+                      {"Name": "ReadbackWords", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "OntologyRequest", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "ContextDescriptors", "Direction": "Input", "DataType": "PGM-CXD-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "AUCTRLRequest", "Direction": "Input", "DataType": "PGM-UCT-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "AUCTRLResponse", "Direction": "Output", "DataType": "PGM-UCT-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+
+  "SubAIMs":         [ ],
+
+  "Topology":        [ ],
+
+  "AIMLicence":       "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",
+
+  "Implementations": [{ "ImplementationURI":"/* absolute URI locating the Implementation */",
+                        "BinaryName":       "/* provided by implementer */",
+                        "Architecture":     "/* x86-64 | ARM64 */",
+                        "MASPort":          443,
+                        "Firewall":         [{ "Protocol": "TCP | UDP", "Version": "IPV4 | IPV6", "Direction": "Ingress | Egress | Both", "Range": "9990[-9999]", "Source": "0.0.0.0/0" }],
+                        "OperatingSystem":  "/* Windows | Linux | MacOS */",
+                        "Version":          "/* implementer version */",
+                        "Source":           "/* AIMStorage | MPAIStore */",
+                        "Destination":      "/* provided by implementer */" }],
+
+  "ResourcePolicies":[{"Name": "Memory",               "Minimum": "/* GB */",             "Maximum": "/* GB */",             "Request": "/* GB */"},
+                      {"Name": "CPU:Number",           "Minimum": "/* integer, 0=all */", "Maximum": "/* integer, 0=all */", "Request": "/* integer */"},
+                      {"Name": "CPU:Class",            "Minimum": "/* string */",         "Maximum": "/* string */",         "Request": "/* string */"},
+                      {"Name": "GPU:Number",           "Minimum": "/* integer, 0=all */", "Maximum": "/* integer, 0=all */", "Request": "/* integer */"},
+                      {"Name": "GPU:CUDA:Class",       "Minimum": "/* string */",         "Maximum": "/* string */",         "Request": "/* string */"},
+                      {"Name": "GPU:CUDA:FrameBuffer", "Minimum": "/* GB */",             "Maximum": "/* GB */",             "Request": "/* GB */"},
+                      {"Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */",           "Maximum": "/* GB/s */",           "Request": "/* GB/s */"}],
+
+  "DataXMData":       { },
+
+  "Documentation":   [{"Type": "Specification", "URI": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/interpretation-in-context/"}]}

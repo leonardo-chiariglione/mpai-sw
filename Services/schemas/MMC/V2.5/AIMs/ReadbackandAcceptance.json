@@ -8,11 +8,11 @@
   "InternalTypes":   [ ],
 
   "ExternalPorts":   [{"Name": "Workflow", "Direction": "Input", "DataType": "MMC-WKF-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "Answer", "Direction": "Input", "DataType": "MMC-TDO-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "Answer", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "OntologyResponse", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "AcceptedWorkflow", "Direction": "Output", "DataType": "MMC-WKF-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "Action", "Direction": "Output", "DataType": "MMM-ACT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "Words", "Direction": "Output", "DataType": "PGM-FRS-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Words", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "OntologyRequest", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCRBARequest", "Direction": "Input", "DataType": "PGM-UCA-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "AUCRBAResponse", "Direction": "Output", "DataType": "PGM-UCA-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],

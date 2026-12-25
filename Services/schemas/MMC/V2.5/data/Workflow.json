@@ -17,7 +17,7 @@
     "GoalID":             { "type": "string", "description": "Identifier of the Goal the Workflow reaches." },
     "ProcessID":          { "type": "string", "description": "Identifier of the Process that is to run the Workflow." },
     "Rights":             { "type": "array", "items": { "type": "string" }, "description": "The Rights the steps of the Workflow require." },
-    "WDL":                { "type": "string", "description": "The Workflow, in the Workflow Description Language." },
+    "WDL":                { "type": "string", "description": "The Workflow, in the Workflow Description Language (WDL) of MPAI-THL, as extended by PGM-AUA for the orders of an A-User (needs, perform)." },
     "Language":           { "type": "string", "minLength": 2, "maxLength": 3, "description": "Language of the order of the Goal (ISO 639)." },
     "ReadBack":           { "type": "string", "maxLength": 2048, "description": "What Read-back & Acceptance says to the H-User, in the Language; from the Goal." },
 

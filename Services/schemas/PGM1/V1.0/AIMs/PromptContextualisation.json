@@ -7,14 +7,12 @@
 
   "InternalTypes":   [ ],
 
-  "ExternalPorts":   [{"Name": "Intent",                        "Direction": "Input",  "DataType": "MMC-EIT-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "Proposition",                   "Direction": "Input",  "DataType": "PGM-PRP-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+  "ExternalPorts":   [{"Name": "SpeakerEntityState", "Direction": "Input", "DataType": "MMC-EST-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "AUCPRCRequest",                 "Direction": "Input",  "DataType": "PGM-UCR-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "PRCInteractionHistoryResponse", "Direction": "Input",  "DataType": "PGM-IHI-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "ContextDescriptors",            "Direction": "Input",  "DataType": "PGM-CXD-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "Goal",                          "Direction": "Output", "DataType": "MMC-GOA-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "Personality",                   "Direction": "Output", "DataType": "PGM-PRS-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "Proposition",                   "Direction": "Output", "DataType": "PGM-PRP-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCPRCResponse",                "Direction": "Output", "DataType": "PGM-UCR-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "PRCInteractionHistoryRequest",  "Direction": "Output", "DataType": "PGM-IHI-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 

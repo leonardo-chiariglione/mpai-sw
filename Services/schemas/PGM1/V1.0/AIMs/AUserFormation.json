@@ -15,8 +15,8 @@
                       {"Name": "AvatarID",       "Direction": "Input",  "DataType": "OSD-IID-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "Action",         "Direction": "Input",  "DataType": "MMM-ACT-V3.0", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "ExecutedAction", "Direction": "Input",  "DataType": "MMM-ACT-V3.0", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "NotUnderstood", "Direction": "Input",  "DataType": "MMC-NUN-V2.5", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "NotUnderstoodByPlanning", "Direction": "Input",  "DataType": "MMC-NUN-V2.5", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "NotUnderstood", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true, "PortNumber": 1},
+                      {"Name": "NotUnderstoodByPlanning", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true, "PortNumber": 2},
                       {"Name": "AUCAUFResponse", "Direction": "Output", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "ProcessActions", "Direction": "Output", "DataType": "MMM-PAT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 

@@ -8,11 +8,11 @@
   "InternalTypes":   [ ],
 
   "ExternalPorts":    [{"Name": "BasicKnowledgeResponse", "Direction": "Input", "DataType": "PGM-FRS-V1.0", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "ReadbackWords", "Direction": "Input", "DataType": "PGM-FRS-V1.0", "PortNumber": 2, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "ExecutionWords", "Direction": "Input", "DataType": "PGM-FRS-V1.0", "PortNumber": 3, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "HarmonisedAction", "Direction": "Input", "DataType": "MMM-ACT-V3.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "HarmonisedProcessActionRequest", "Direction": "Input", "DataType": "MMM-PAC-V3.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "FinalResponse", "Direction": "Output", "DataType": "PGM-FRS-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                       {"Name": "ReadbackWords", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false, "PortNumber": 1},
+                       {"Name": "ExecutionWords", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false, "PortNumber": 2},
+                       {"Name": "HarmonisedAction", "Direction": "Input", "DataType": "MMM-ACT-V3.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                       {"Name": "HarmonisedProcessActionRequest", "Direction": "Input", "DataType": "MMM-PAC-V3.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                       {"Name": "FinalResponse", "Direction": "Output", "DataType": "PGM-FRS-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [ ],
 
