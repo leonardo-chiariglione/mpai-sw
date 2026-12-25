@@ -1913,6 +1913,11 @@ async function deskUnderstand(said) {
   if (!addressed) { const steps = await peteUnderstands(t, aUsers); if (steps?.length && steps.every(screenStep)) return setFullScreen(steps.at(-1).do === 'full_screen');
     if (steps?.length === 1 && steps[0].do === 'start_show') return startShow();
     if (steps?.length === 1 && steps[0].do === 'stop_show') return stopShow(); }
+  // WHICH EVENT (2026-12-25): a question about a show, asked of nobody, of Thalia or of the person's own User, is asked of Domain Access for the person. The CAV and the A-Users ask it themselves.
+  if (!addressed || /^thalia$/i.test(m[1]) || (client.hName && plain(m[1]) === plain(client.hName))) {
+    const about = await fetch('events', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: addressed ? m[2] : t }).catch(() => null);
+    if (about?.status === 200) return { ok: true, text: `${addressed ? m[1] + ': ' : ''}${await about.text()}` };
+  }
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m) return { ok: false, text: heard };

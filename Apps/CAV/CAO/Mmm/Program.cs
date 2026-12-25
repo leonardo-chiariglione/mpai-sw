@@ -842,6 +842,14 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
             if (!speech)
             {
                 var words = (MessageText(item) ?? "").Trim();
+                // WHICH EVENT (2026-12-25): a question about a show is no order to drive there: the CAV asks Domain Access and says what it is told
+                if (Spatial.EventsQuestion(words) is { } building)
+                {
+                    var answer = await AskService(process, seen, Spatial.Access, "events " + building) ?? "Nobody answers about the events now.";
+                    await ride.Tell(process, from, new JsonObject { ["Say"] = answer });
+                    Console.WriteLine($"  {from}: {words} - Domain Access: {answer}");
+                    continue;
+                }
                 // THE PERSONAL CAV (2026-12-12): its owner speaks to it from outside; its outside camera must see the owner's Persona near it before the door opens
                 if (recognise is not null && ride.Passenger != from && words.Length > 0 && !words.Equals("open the door", StringComparison.OrdinalIgnoreCase)
                     && !words.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) && !words.Equals("out", StringComparison.OrdinalIgnoreCase)
@@ -926,15 +934,18 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
 static string? Asked(string? text) => text?.Trim() is { Length: > 0 } t && t is not ("paid" or "hello" or "out" or "open the door") && !t.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) ? t : null;
 
 // A question to the Taxi Service (MM-Send) and its answer, the text of the Message it sends back; null when it says nothing within 10 s.
-static async Task<string?> AskTaxiService(MmmClient process, HashSet<string> seen, string question)
+static Task<string?> AskTaxiService(MmmClient process, HashSet<string> seen, string question) => AskService(process, seen, Taxis.Service, question);
+
+// A question to a Service of the world (MM-Send) and its answer; null when it says nothing within 10 s.
+static async Task<string?> AskService(MmmClient process, HashSet<string> seen, string service, string question)
 {
-    var r = await process.PerformAsync("MM-Send", Uc2.C($"Msg-{process.ProcessID}-ask-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: Taxis.Service, with: [Taxis.Message($"Msg-{process.ProcessID}-ask", question)]));
+    var r = await process.PerformAsync("MM-Send", Uc2.C($"Msg-{process.ProcessID}-ask-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: service, with: [Taxis.Message($"Msg-{process.ProcessID}-ask", question)]));
     if (r.Http != 200) return null;
     for (var i = 0; i < 50; i++)
     {
         await Task.Delay(200);
         foreach (var (id, sender) in await process.InboxAsync())
-            if (sender == Taxis.Service && seen.Add(id) && (await process.ReadAsync(id)).Item is { } item) return MessageText(item);
+            if (sender == service && seen.Add(id) && (await process.ReadAsync(id)).Item is { } item) return MessageText(item);
     }
     return null;
 }

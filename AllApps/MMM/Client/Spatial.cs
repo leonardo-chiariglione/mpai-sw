@@ -13,7 +13,23 @@ namespace Mpai.Mmm.Client;
 // An Item is told to a Process whose person holds it (where it is and no more) or that may know it where it is; to any other it is "no such thing".
 public static class Spatial
 {
-    public const string Items = "ItemService", Buildings = "BuildingManagementService", Access = "DomainAccess";
+    public const string Items = "ItemService", Buildings = "BuildingManagementService", Access = "DomainAccess", Theatre = "TheatreManagementService";
+
+    // WHICH EVENT (2026-12-25, the user: "there are events on demand, the point is which event? Domain access should redirect this request to The Theatre Management Service that
+    // knows the answer"). "events <building>" is asked of Domain Access, which passes it to whoever manages the events of that building; the answer comes back the same way.
+    // The building a question about events is about, or null when the words are no such question: a question about a show or an event, not about the way there.
+    public static string? EventsQuestion(string words)
+    {
+        var w = System.Text.RegularExpressions.Regex.Replace(words.Trim().ToLowerInvariant(), @"^(cav|taxi)\s*[,:]\s*", "");
+        bool Is(string pattern) => System.Text.RegularExpressions.Regex.IsMatch(w, pattern);
+        if (!Is(@"^(what|which|is there|are there|any|tell me)\b") || Is(@"\b(take|drive|bring|go|start|stop|route|way|far|long|where|seats?)\b")) return null;
+        return Is(@"\b(shows?|events?|performances?|programme|program|playing|happening|theatre|theater)\b|\bwhat(['’]s| is) on\b") ? "Theatre" : null;
+    }
+
+    // Theatre Management Service: the events the Theatre offers, and whether one is running. There is no timetable: an event starts when it is asked for.
+    public static string Events(bool running) => running
+        ? "\"The Lamplighter\" is running at the Theatre now: Anna on the stage, with Bot and three guests in the Metaverse Square."
+        : "The Theatre offers \"The Lamplighter\": Anna on the stage, with Bot and three guests in the Metaverse Square. It is not running: go in and say \"start the show\".";
 
     // MMM Item Service: where an Item is.
     public static JsonObject? Item(MInstance m, string asker, string id)
@@ -58,30 +74,69 @@ public static class Spatial
     }
 }
 
-public sealed class SpatialServices(HttpClient http, MInstance m, JsonObject world)
+public sealed class SpatialServices(HttpClient http, MInstance m, JsonObject world, Func<bool>? showRunning = null)
 {
     private readonly IReadOnlyList<Geometry.Place> places = Geometry.Places(world);
     private readonly HashSet<string> seen = [];
-    private long sent;
+    private long sent, asked;
+    private readonly Dictionary<string, string> waiting = [];      // a question Domain Access has passed on -> who asked it
     private readonly long run = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
-    public static void Setup(MInstance m) { m.AddService(Spatial.Items); m.AddService(Spatial.Buildings); m.AddService(Spatial.Access); }
+    public static void Setup(MInstance m) { m.AddService(Spatial.Items); m.AddService(Spatial.Buildings); m.AddService(Spatial.Access); m.AddService(Spatial.Theatre); }
 
     public async Task PumpAsync()
     {
-        foreach (var service in new[] { Spatial.Items, Spatial.Buildings, Spatial.Access })
+        foreach (var service in new[] { Spatial.Items, Spatial.Buildings, Spatial.Access, Spatial.Theatre })
             foreach (var (id, from) in m.InboxWithSenders(service))
             {
                 if (!seen.Add(service + "|" + id)) continue;
                 var text = Taxis.TextOf(m.Get(id)?.Body).Trim();
                 var (verb, what) = text.IndexOf(' ') is var i && i > 0 ? (text[..i].ToLowerInvariant(), text[(i + 1)..].Trim()) : (text.ToLowerInvariant(), "");
+                if (service == Spatial.Theatre)      // asked by Domain Access only: "events <n>"
+                {
+                    if (from == Spatial.Access && verb == "events") await SendAsync(service, from, $"answer {what} {Spatial.Events(showRunning?.Invoke() == true)}");
+                    continue;
+                }
+                if (service == Spatial.Access && from == Spatial.Theatre && verb == "answer")
+                {
+                    if (what.IndexOf(' ') is var cut && cut > 0 && waiting.Remove(what[..cut], out var who)) await SendAsync(service, who, what[(cut + 1)..]);
+                    continue;
+                }
+                if (service == Spatial.Access && verb == "events")
+                {
+                    if (!string.Equals(what, "Theatre", StringComparison.OrdinalIgnoreCase)) { await SendAsync(service, from, $"I know of no events at {what}."); continue; }
+                    var number = (++asked).ToString();
+                    waiting[number] = from;
+                    await SendAsync(service, Spatial.Theatre, $"events {number}");
+                    continue;
+                }
                 JsonNode? answer =
                     verb == "where" && service == Spatial.Access ? Spatial.Where(m, world, places, from, what)
                     : verb == "where" && service == Spatial.Items ? Spatial.Item(m, from, what)
                     : verb == "rooms" && service != Spatial.Items ? Spatial.Rooms(m, world, from, what)
                     : null;
-                var name = $"Msg-{service}-{run}-{++sent}-{from}";
-                await new MmmClient(http, service, m.TokenOf(service)).PerformAsync("MM-Send", Uc2.C(name, to: from, with: [Taxis.Message(name, answer?.ToJsonString() ?? "no such thing")]));
+                await SendAsync(service, from, answer?.ToJsonString() ?? "no such thing");
             }
+    }
+
+    private Task SendAsync(string service, string to, string text)
+    {
+        var name = $"Msg-{service}-{run}-{++sent}-{to}";
+        return new MmmClient(http, service, m.TokenOf(service)).PerformAsync("MM-Send", Uc2.C(name, to: to, with: [Taxis.Message(name, text)]));
+    }
+
+    // A Process of this world asks Domain Access and waits for the answer (10 s): null when none comes.
+    public static async Task<string?> AskAsync(HttpClient http, MInstance m, string asker, string question)
+    {
+        var before = m.InboxWithSenders(asker).Select(x => x.Item1).ToHashSet();
+        var name = $"Msg-{asker}-ask-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
+        if ((await new MmmClient(http, asker, m.TokenOf(asker)).PerformAsync("MM-Send", Uc2.C(name, to: Spatial.Access, with: [Taxis.Message(name, question)]))).Http != 200) return null;
+        for (var i = 0; i < 50; i++)
+        {
+            await Task.Delay(200);
+            foreach (var (id, from) in m.InboxWithSenders(asker))
+                if (from == Spatial.Access && !before.Contains(id)) return Taxis.TextOf(m.Get(id)?.Body);
+        }
+        return null;
     }
 }

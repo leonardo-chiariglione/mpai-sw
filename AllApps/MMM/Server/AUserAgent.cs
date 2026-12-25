@@ -182,6 +182,12 @@ public sealed partial class AUserAgent
         // an order is addressed by name ("Pete, leave the apartment ..."): the name of this A-User is not part of the order
         if (System.Text.RegularExpressions.Regex.Match(text, "^" + System.Text.RegularExpressions.Regex.Escape(User.Split('-')[0]) + @"\s*[,:]\s+(?<order>.+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Singleline) is { Success: true } addressed)
             text = addressed.Groups["order"].Value;
+        // WHICH EVENT (2026-12-25): a question about the events of a building is asked of Domain Access by the A-User itself, and it says the answer
+        if (Mpai.Mmm.Client.Spatial.EventsQuestion(text) is { } building)
+        {
+            Say("A-User", await Mpai.Mmm.Client.SpatialServices.AskAsync(inside, m, User, "events " + building) ?? "Nobody answers about the events now.");
+            return;
+        }
         // A CORRECTION IS NOT AN ORDER (N-82, Teaching.cs): it is translated, said back and kept only if accepted.
         try { if (await TaughtAsync(text)) return; }
         catch (Exception e) { pending = null; Say("A-User", $"I could not take that as a correction ({e.Message}). Nothing is kept."); return; }

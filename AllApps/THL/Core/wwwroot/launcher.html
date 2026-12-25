@@ -393,7 +393,7 @@ addEventListener('message', e => {
   if (e.data?.type === 'mmm-screen') { document.body.classList.toggle('appfull', !!e.data.full); if (e.data.full) fullscreen(); }
   if (e.data?.type === 'mmm-ready') document.body.classList.remove('appfull');
   if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers);
-  if (e.data?.type === 'mmm-answer') $('#answered').textContent = e.data.text;
+  if (e.data?.type === 'mmm-answer') { const a = $('#answered'); a.textContent = e.data.text; a.scrollTop = a.scrollHeight; }      // the newest answer is the one seen (2026-12-25)
   if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }
 });
 // VOICE AND TEXT WITH MY MMM LIFE: Voice - the microphone is open, and she and the A-Users answer aloud; Text - the person writes and the answers are written. Red until chosen.

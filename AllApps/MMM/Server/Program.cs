@@ -282,6 +282,15 @@ app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
     }
     catch (Exception e) { Console.WriteLine("H-User command: " + e.Message); return Results.StatusCode(503); }
 });
+// WHICH EVENT, asked for the person (by their own User, as Leo): Domain Access passes it to whoever manages the events
+app.MapPost("/viewer/events", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    var building = Mpai.Mmm.Client.Spatial.EventsQuestion(await new StreamReader(ctx.Request.Body).ReadToEndAsync());
+    if (building is null) return Results.NoContent();       // not a question about events: the page goes on as before
+    var self = new HttpClient { BaseAddress = new Uri(app.Urls.First()) }; self.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
+    using (self) return Results.Text(await Mpai.Mmm.Client.SpatialServices.AskAsync(self, m, caller, "events " + building) ?? "Nobody answers about the events now.");
+});
 app.MapPost("/viewer/auser/command", async (HttpContext ctx) =>
 {
     if (AUserOfCaller(ctx) is not { } a) return Results.NotFound();
@@ -456,7 +465,7 @@ if (m.Get(ProvingGround.ID) is not null)        // the CAV Proving Ground: its S
 }
 if (m.TokenOf(Geometry.Service) is not null)    // the Geometry Service answers the places of the world to a Process that asks (the CAV: where the Proving Ground is)
 {
-    var spatial = new SpatialServices(inside, m, World.Load(repo));
+    var spatial = new SpatialServices(inside, m, World.Load(repo), () => theatreShow?.Running == true);
     _ = Task.Run(async () => { while (true) { try { await spatial.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("spatial: " + e.Message); } await Task.Delay(300); } });
     var geometry = new GeometryService(inside, m, World.Load(repo));
     _ = Task.Run(async () => { while (true) { try { await geometry.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("geometry: " + e.Message); } await Task.Delay(300); } });
