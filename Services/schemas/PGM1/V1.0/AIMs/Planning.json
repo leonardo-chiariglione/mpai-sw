@@ -7,13 +7,18 @@
 
   "InternalTypes":   [ ],
 
-  "ExternalPorts":   [{"Name": "AUCPLNRequest",     "Direction": "Input",   "DataType": "PGM-UCN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "BKNPLNRequest",     "Direction": "Input",   "DataType": "PGM-KPL-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "DomainResponse",    "Direction": "Input",   "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "AUCPLNResponse",    "Direction": "Output",  "DataType": "PGM-UCN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "BKNPLNResponse",    "Direction": "Output",  "DataType": "PGM-KPL-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "DomainRequest",     "Direction": "Output",  "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "Action",            "Direction": "Output",  "DataType": "MMM-ACT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+  "ExternalPorts":   [{"Name": "SpeakerEntityState", "Direction": "Input", "DataType": "MMC-EST-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "State", "Direction": "Input", "DataType": "MMC-STT-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "Rules", "Direction": "Input", "DataType": "MMM-RUL-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "Rights", "Direction": "Input", "DataType": "MMM-RGT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "PlanObstacle", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "ExecReport", "Direction": "Input", "DataType": "MMC-EXR-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "OntologyResponse", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "Workflow", "Direction": "Output", "DataType": "MMC-WKF-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "NotUnderstood", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "OntologyRequest", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "AUCPLNRequest", "Direction": "Input", "DataType": "PGM-UCN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "AUCPLNResponse", "Direction": "Output", "DataType": "PGM-UCN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [ ],
 
@@ -41,4 +46,4 @@
 
   "DataXMData":       { },
 
-  "Documentation":   [{"Type": "Specification", "URI": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/planning/"}]}
+  "Documentation":   [{"Type": "Specification", "URI": "https://mpai.community/standards/mpai-mmc/v2-5/"}]}

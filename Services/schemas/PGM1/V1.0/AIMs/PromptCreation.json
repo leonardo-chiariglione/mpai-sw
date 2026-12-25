@@ -43,7 +43,9 @@
                       {"Output": {"AIMCode": "PGM-IPD-V1.0", "DataType": "PGM-IHI-V1.0"}, "Input": {"AIMCode": "PGM-PPF-V1.0", "DataType": "PGM-IHI-V1.0", "PortNumber": 1}},
                       {"Output": {"AIMCode": "PGM-IPD-V1.0", "DataType": "PGM-KPR-V1.0"}, "Input": {"AIMCode": "PGM-PPF-V1.0", "DataType": "PGM-KPR-V1.0"}},
                       {"Output": {"AIMCode": "PGM-PCX-V1.0", "DataType": "PGM-UCR-V1.0"}, "Input": {"AIMCode": "PGM-PPF-V1.0", "DataType": "PGM-UCR-V1.0", "PortNumber": 2}},
-                      {"Output": {"AIMCode": "PGM-PCX-V1.0", "DataType": "PGM-IHI-V1.0"}, "Input": {"AIMCode": "PGM-PPF-V1.0", "DataType": "PGM-IHI-V1.0", "PortNumber": 2}}],
+                      {"Output": {"AIMCode": "PGM-PCX-V1.0", "DataType": "PGM-IHI-V1.0"}, "Input": {"AIMCode": "PGM-PPF-V1.0", "DataType": "PGM-IHI-V1.0", "PortNumber": 2}},
+                      {"Output": {"AIMCode": "PGM-PCX-V1.0", "DataType": "PGM-PRP-V1.0"}, "Input": {"AIMCode": "PGM-PPF-V1.0", "DataType": "PGM-PRP-V1.0"}},
+                      {"Output": {"AIMCode": "", "DataType": "OSD-BTO-V1.5"}, "Input": {"AIMCode": "PGM-PPF-V1.0", "DataType": "OSD-BTO-V1.5"}}],
 
   "AIMLicence":       "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",
 

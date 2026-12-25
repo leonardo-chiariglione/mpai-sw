@@ -9,6 +9,8 @@
 
   "ExternalPorts":   [{"Name": "FinalResponse", "Direction": "Input", "DataType": "PGM-FRS-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCAUFRequest", "Direction": "Input", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "NotUnderstood", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "NotUnderstoodByPlanning", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "PortNumber": 2, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "Text", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "CommunicativeFunctions", "Direction": "Output", "DataType": "PGM-CFN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "Actions", "Direction": "Output", "DataType": "MMM-ACT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
