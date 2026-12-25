@@ -157,6 +157,7 @@ function placeLabels() {
 // has no Right to the Location behind it. What stops a walker is the walls; the door is shut until the M-Instance has let the Persona through.
 const W = new URLSearchParams(location.search).has('world') ? await (await fetch('world/world.json', { cache: 'no-store' })).json() : null;
 const solids = [], doors = [], origin = {}, buildingLabels = [], signBoards = [];
+let squarePortal = null, squareLampPost = null;      // the upright things of the Square's stage (the show adds to them)
 // What the model of a building does when it has loaded can run before the rest of this page has: the things it uses are defined here, at the top.
 let plannedSeats = null;                      // the seats the meeting planned (the server's list): the room has their chairs and no more
 fetch('/viewer/seats').then(r => r.ok ? r.json() : null).then(a => { if (Array.isArray(a) && a.length) plannedSeats = new Set(a); }).catch(() => { });
@@ -181,6 +182,12 @@ if (W) {
   const pod = new THREE.Group(); const stone = new THREE.MeshStandardMaterial({ color: 0xd8c9a8, roughness: 0.85 });
   const t1 = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.8, 0.2, 48), stone); t1.position.y = 0.1; const t2 = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.6, 0.2, 48), stone); t2.position.y = 0.3;
   pod.add(t1, t2); pod.position.set(-9.5, 0, 0); scene.add(pod);
+  // and what stands upright by it: the screen in its golden frame behind the stage, and the lamp post (the show puts its picture in the one and its light on the other)
+  squarePortal = new THREE.Group(); squarePortal.add(new THREE.Mesh(new THREE.BoxGeometry(10.6, 6.2, 0.22), new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.7, roughness: 0.35 })));
+  const dark = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), new THREE.MeshBasicMaterial({ color: 0x070a14, transparent: true, opacity: 0.9, toneMapped: false })); dark.position.z = 0.12; squarePortal.add(dark);
+  squarePortal.position.set(-14.4, 3.3, 0); squarePortal.rotation.y = Math.PI / 2; scene.add(squarePortal);
+  squareLampPost = new THREE.Group(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.6, 12), new THREE.MeshStandardMaterial({ color: 0x1c2026 })); pole.position.y = 1.8; squareLampPost.add(pole);
+  squareLampPost.position.set(-7.5, 0, -5.8); scene.add(squareLampPost);
   const wl = new GLTFLoader(), buildingModels = new Map();
   for (const b of W.buildings) {
     origin[b.id] = [b.x, b.y];
@@ -3692,9 +3699,8 @@ function showBuild() {
   fx.scrimMat = pic(fx.rtScrim); fx.portalMat = pic(fx.rtPortal);
   const scrim = new THREE.Group(); scrim.add(new THREE.Mesh(new THREE.PlaneGeometry(10.4, 5.8), panel)); const sp = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), fx.scrimMat); sp.position.z = 0.01; scrim.add(sp);
   scrim.position.set(-40, 3.6, 56.2); scrim.rotation.y = Math.PI; scene.add(scrim);
-  const portal = new THREE.Group(); const gold = new THREE.Mesh(new THREE.BoxGeometry(10.6, 6.2, 0.22), new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.7, roughness: 0.35 }));
-  portal.add(gold); const pd = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), panel); pd.position.z = 0.12; portal.add(pd); const pp = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), fx.portalMat); pp.position.z = 0.13; portal.add(pp);
-  portal.position.set(-14.4, 3.3, 0); portal.rotation.y = Math.PI / 2; scene.add(portal);
+  const portal = squarePortal;
+  const pp = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), fx.portalMat); pp.position.z = 0.13; portal.add(pp);
   // the lamps of the Theatre: a white one and an amber one over the front of the stage, and the follow spot; each with its beam
   const beamMat = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
   const lamp = (color, from, angle, power) => {
@@ -3703,10 +3709,10 @@ function showBuild() {
     return { l, tg, b, from, power, angle };
   };
   fx.white = lamp(0xdfe8ff, T(-45, 9.5, 45.5), 0.30, 900); fx.amber = lamp(0xffa84a, T(-35, 9.5, 45.5), 0.30, 800); fx.spot = lamp(0xffffff, T(-40, 9.5, 44), 0.11, 700);
-  // the virtual lamp of the Square, with its glow
-  const lampPost = new THREE.Group(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.6, 12), new THREE.MeshStandardMaterial({ color: 0x1c2026 })); pole.position.y = 1.8; lampPost.add(pole);
+  // the virtual lamp of the Square (on its post), with its glow
+  const lampPost = squareLampPost;
   fx.bulb = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 16), new THREE.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0, toneMapped: false })); fx.bulb.position.y = 3.8; lampPost.add(fx.bulb);
-  fx.lampLight = new THREE.PointLight(0x9fe8ff, 0, 14, 2); fx.lampLight.position.y = 3.8; lampPost.add(fx.lampLight); lampPost.position.set(-7.5, 0, -5.8); scene.add(lampPost); fx.lampPos = lampPost.position;
+  fx.lampLight = new THREE.PointLight(0x9fe8ff, 0, 14, 2); fx.lampLight.position.y = 3.8; lampPost.add(fx.lampLight); fx.lampPos = lampPost.position;
   // the string lights over the Square (visible at dusk)
   const bulbs = [], cable = []; for (const z of [-10.5, 10.5]) for (let i = 0; i <= 24; i++) { const x = -14 + i * 28 / 24, y = 5.8 - 0.9 * Math.sin(Math.PI * (i % 6) / 6); bulbs.push(x, y, z); cable.push(x, y, z); }
   fx.strings = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(bulbs, 3)), new THREE.PointsMaterial({ color: 0xffe0a8, size: 0.42, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); fx.strings.frustumCulled = false; scene.add(fx.strings);
