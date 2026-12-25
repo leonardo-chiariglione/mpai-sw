@@ -20,7 +20,7 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
     {
         lock (gate)
         {
-            if (m.Get(VehicleOf(owner)) is not null && running.TryGetValue(owner, out var p0) && !p0.HasExited) return Answer("ready", "Your CAV is in front of the Apartment.");
+            if (m.Get(VehicleOf(owner)) is not null && running.TryGetValue(owner, out var p0) && !p0.HasExited) return Answer("ready", "Your CAV is in front of your home.");
             if (running.TryGetValue(owner, out var p) && !p.HasExited) return Answer("coming", "Your CAV is on its way: it takes about a minute.");
             var project = Path.Combine(repo, "Apps", "CAV", "CAO", "Mmm");
             if (!Directory.Exists(project)) return Answer("none", "This M-Instance has no CAV to call.");
@@ -29,7 +29,7 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
             Directory.CreateDirectory(Path.GetDirectoryName(log)!);
             var info = new ProcessStartInfo("dotnet") { WorkingDirectory = repo, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
             foreach (var a in CavLaunch.Args(repo, project, new[] { "--mmm", mmmUrl, "--who", who, "--first", owner, "--last", "CAV", "--org", "Personal CAV",
-                                      "--email", $"{who.ToLowerInvariant()}@example.invalid", "--credential", Credential(who), "--personal", "--owner", owner, "--call-owner", (string?)m.InfoOf(owner)?["HUserName"] is { Length: > 0 } called ? called : owner, "--listen" }))
+                                      "--email", $"{who.ToLowerInvariant()}@example.invalid", "--credential", Credential(who), "--personal", "--owner", owner, "--home", m.HomeIdOf(owner) ?? "Apartment", "--call-owner", (string?)m.InfoOf(owner)?["HUserName"] is { Length: > 0 } called ? called : owner, "--listen" }))
                 info.ArgumentList.Add(a);
             try
             {
@@ -44,6 +44,27 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
             }
             catch (Exception e) { return Answer("none", "Your CAV could not be started: " + e.Message); }
         }
+    }
+
+    // EVERY PERSONAL CAV IS IN FRONT OF ITS OWNER'S HOME (2026-12-25): when the world starts no CAV program runs yet, and a vehicle left in front of somebody else's home - as all
+    // were in front of the Apartment until now - is put in front of its owner's. A vehicle left anywhere else (where a drive ended) stays. Returns the vehicles moved.
+    public static IReadOnlyList<string> SendHome(MInstance m, JsonObject world)
+    {
+        var fronts = m.Homes.Keys.Select(id => (Id: id, Front: Mpai.Mmm.Client.World.HomeFront(world, id))).Where(h => h.Front is not null).Select(h => (h.Id, At: h.Front!.Value)).ToList();
+        var square = world["square"]!; var (sx, sy) = ((double)square["x"]!, (double)square["y"]!);
+        var moved = new List<string>();
+        foreach (var (homeId, at) in fronts)
+        {
+            if (m.HomeOwnerOf(homeId) is not { } owner || m.Get(VehicleOf(owner)) is not { } vehicle) continue;
+            if (vehicle.SpatialAttitude?["Position"]?["CartPosition"] is not JsonArray p) continue;
+            var (x, y) = ((double)p[0]! + sx, (double)p[1]! + sy);
+            if (!fronts.Any(o => o.Id != homeId && Math.Abs(o.At.X - x) <= 4 && Math.Abs(o.At.Y - y) <= 4)) continue;
+            var sa = Mpai.Mmm.Client.Uc2.SpatialAttitude($"SA-{vehicle.ID}", at.X - sx, at.Y - 1.75 - sy);      // the kerb side of a road driven eastwards
+            sa["Orientation"]!["Orientation"] = new JsonArray(-90.0, 0.0, 0.0);
+            vehicle.SpatialAttitude = sa;
+            moved.Add(vehicle.ID);
+        }
+        return moved;
     }
 
     private static JsonObject Answer(string state, string text) => new() { ["state"] = state, ["text"] = text };

@@ -50,6 +50,21 @@ public static class World
                  .SelectMany(r => new[] { (string?)r["id"], (string?)r["door"]?["id"] }.Concat((r["seats"] as JsonArray ?? []).OfType<JsonObject>().Select(s => (string?)s["id"])))
                  .Prepend((string?)b["id"]).OfType<string>().ToArray());
 
+    // IN FRONT OF A HOME (2026-12-25, the user: "Every personal CAV should be in front of the relevant villa"): the point of the road or lane before the front door of a home, where its
+    // owner's CAV waits. The Apartment's is the one the city records; a villa faces south, onto a street or a lane. Null when the home is not known.
+    public static (string Name, double X, double Y)? HomeFront(JsonObject world, string homeId)
+    {
+        if ((world["city"]?["places"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(p => (string?)p["id"] == homeId) is { } named)
+            return ((string)named["name"]!, (double)named["x"]!, (double)named["y"]!);
+        if (world["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (string?)b["id"] == homeId && (bool?)b["home"] == true) is not { } home) return null;
+        if (home["rooms"]!.AsArray().OfType<JsonObject>().Select(r => r["door"] as JsonObject).FirstOrDefault(d => (string?)d?["id"] == homeId + "-FrontDoor") is not { } door) return null;
+        var (x, y) = ((double)door["x"]!, (double)door["y"]!);
+        var before = (world["city"]?["roads"] as JsonArray ?? []).OfType<JsonObject>().Select(r => r["centreline"]!.AsArray())
+            .Where(c => (double)c[0]![1]! == (double)c[1]![1]! && (double)c[0]![1]! < y && x >= Math.Min((double)c[0]![0]!, (double)c[1]![0]!) && x <= Math.Max((double)c[0]![0]!, (double)c[1]![0]!))
+            .Select(c => (double)c[0]![1]!).DefaultIfEmpty(double.NaN).Max();
+        return double.IsNaN(before) ? null : ((string)home["name"]!, x, before);
+    }
+
     public static JsonObject Load(string repo) =>
         JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject();
 

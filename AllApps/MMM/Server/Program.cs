@@ -467,6 +467,7 @@ if (m.Get("Taxi-1") is not null)                // the taxis of the Square: thei
     var taxis = new TaxiService(inside, m);
     _ = Task.Run(async () => { while (true) { try { await taxis.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("taxis: " + e.Message); } await Task.Delay(300); } });
     Console.WriteLine($"Taxis: {Taxis.Bays.Count} at the rank on Rank Street.");
+    if (PersonalCavs.SendHome(m, World.Load(repo)) is { Count: > 0 } home) Console.WriteLine($"Put in front of their owners' homes: {string.Join(", ", home)}.");
     personalCavs = new PersonalCavs(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
     drivers = new TaxiDrivers(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
 }

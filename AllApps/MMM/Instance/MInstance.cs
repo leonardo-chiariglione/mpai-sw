@@ -1651,6 +1651,7 @@ public sealed class MInstance
     // kept with the state of the M-Instance (HomeOwners); the Rights are given again when the M-Instance starts, as the world's Locations are those of the world as it now is.
     public Dictionary<string, string[]> Homes { get; set; } = new();                    // the id of a home (its building) -> its Items: the building, its rooms, their doors and seats
     private readonly Dictionary<string, string> homeOwners = new(StringComparer.Ordinal);   // the id of a home -> its owner, an H-User
+    private static bool IsVehicle(string user) => user.StartsWith("CAV-", StringComparison.Ordinal);
     public string? HomeIdOf(string user) { lock (gate) return homeOwners.FirstOrDefault(kv => kv.Value == user).Key; }
     public string? HomeOwnerOf(string homeId) { lock (gate) return homeOwners.GetValueOrDefault(homeId); }
     public string[] HomeItemsOf(string user) { lock (gate) return HomeIdOf(user) is { } id && Homes.TryGetValue(id, out var its) ? its : []; }
@@ -1659,6 +1660,7 @@ public sealed class MInstance
     // Gives the H-User its home: the Chair's is the Apartment, everybody else's the next free Villa. A User that has one keeps it. Returns the id of the home, null when none is free.
     public string? AssignHome(string owner)
     {
+        if (IsVehicle(owner)) return null;      // a CAV is not a person: it is given no home (2026-12-25, two villas had gone to CAVs)
         lock (gate)
         {
             if (HomeIdOf(owner) is { } have) { if (Homes.TryGetValue(have, out var mine)) GiveHome(owner, mine); return have; }
@@ -2302,7 +2304,7 @@ public sealed class MInstance
             foreach (var (k, v) in state["HNames"]?.Deserialize<Dictionary<string, string>>() ?? []) hNames[k] = v;
             // the homes are their owners' again (the world's Locations are those of the world as it now is: their holders were not kept)
             foreach (var (k, v) in state["HomeOwners"]?.Deserialize<Dictionary<string, string>>() ?? [])
-                if (Homes.TryGetValue(k, out var homeItems) && processes.ContainsKey(v)) { homeOwners[k] = v; GiveHome(v, homeItems); }
+                if (Homes.TryGetValue(k, out var homeItems) && processes.ContainsKey(v) && !IsVehicle(v)) { homeOwners[k] = v; GiveHome(v, homeItems); }
             activity.InsertRange(0, state["Activity"]?.Deserialize<List<Activity>>() ?? []);
             return $"{users} Users, {restored} Items and {holdings.Count} holdings of Rights of the run that closed at {(string?)state["Saved"]}";
         }

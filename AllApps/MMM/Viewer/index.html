@@ -1628,10 +1628,10 @@ async function selfDriveNow(info) {
   const say = t => { client.say['MMM self-drive'] = t; };
   await pause(1500);
   if (client.aboard) { await seatInMyCav(say); return; }
-  say('Calling your CAV: it comes to the front of the Apartment in about a minute.');
+  say('Calling your CAV: it comes to the front of your home in about a minute.');
   const r = await callMyCav();
   const inside = !!roomOf(client.at);
-  say(r.ok ? `Your CAV is in front of the Apartment. ${inside ? 'When you want to ride, walk out of the building and' : 'Walk'} up to it and say "CAV, take me out for a ride".` : `MMM self-drive: ${r.text}`);
+  say(r.ok ? `Your CAV is in front of your home. ${inside ? 'When you want to ride, walk out of the building and' : 'Walk'} up to it and say "CAV, take me out for a ride".` : `MMM self-drive: ${r.text}`);
 }
 // BUSINESS MEETING (2026-12-16), the App's two modes by who presses it: the MMM Chair is asked for the meeting to create (title, guests, the time it starts) and then, like everybody else, is
 // taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
@@ -1773,7 +1773,7 @@ async function callMyCav() {
     const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
     if (!r || r.state === 'none') return { ok: false, text: r?.text ?? 'Nobody answers for the CAVs.' };
     if (r.state === 'coming' && !started) started = Date.now();      // its Process was just started: the vehicle is there, but the Process takes about a minute to listen
-    if (r.state === 'ready' && (!started || Date.now() - started > 50000)) return { ok: true, text: 'Your CAV is in front of the Apartment: go out and say "CAV, take me out for a ride".' };
+    if (r.state === 'ready' && (!started || Date.now() - started > 50000)) return { ok: true, text: 'Your CAV is in front of your home: go out and say "CAV, take me out for a ride".' };
     await pause(3000);
   }
   return { ok: false, text: 'Your CAV did not come.' };

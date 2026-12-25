@@ -52,6 +52,7 @@ var listen = args.Contains("--listen");
 var ridden = (asTaxi || personal) && listen;            // a passenger rides: the vehicle waits for it, and moves only once it is on board
 // A taxi goes to the Proving Ground: its arrival is the Entrance Plaza, where the street from the city comes in (2026-11-29, the author: "make the Entrance Plaza the
 // arrival"; the use case: Thalia rides from the taxi rank to the Proving Ground to see CAVs tested there - the Roundabout was a default of this program, not the use case).
+var homeId = Arg(args, "--home", "Apartment");      // the owner's home: a personal CAV waits in front of it (2026-12-25)
 var (from, to) = (Arg(args, "--from", asTaxi ? "Taxi Rank" : personal ? "Apartment" : "Entrance Plaza"), Arg(args, "--to", asTaxi || personal ? "Entrance Plaza" : "Roundabout"));
 // THE CAVS OF THE PROVING GROUND (2026-11-29, Ground.cs): --wait - the CAV waits at its bay on the Entrance Plaza for a User's "test <name>"; for each, a drive of this program
 // with --token (the same Process, not registered again), --parked (its Vehicle Item is at its bay), --profile (its Motion Selection Planning), --test and --report (the User told).
@@ -70,7 +71,11 @@ var (ex, ey) = ((double)env["x"]!, (double)env["y"]!);
 // THE PUBLIC BUILDINGS ARE PLACES (2026-12-18, the user: "the CAV's A-User gets spatial information from Domain Access's MMM Geometry"): the geometry of the world - the Location Object that Domain Access holds - says
 // where each public building is entered, and the map names the point of the roads that is nearest to that door by the name of the building (the Theatre), where nothing named it before
 var entrances = Space.Entrances(Space.OfWorld(world, "MI1", (_, _) => [], _ => false));
-var map = CityMap.Of(world, env, entrances: entrances);
+// A PERSONAL CAV'S HOME IS ITS OWNER'S (2026-12-25): the point before the owner's front door is a place of this CAV's map, also called "home", and the drive starts there
+var home = personal ? World.HomeFront(world, homeId) : null;
+if (home is not null && from == "Apartment") from = home.Value.Name;
+IReadOnlyList<Geometry.Place> WithHome(IReadOnlyList<Geometry.Place> known) => home is not { } h ? known : [.. known, new Geometry.Place(h.Name, ["home", "my home"], h.Name, null, h.X, h.Y)];
+var map = CityMap.Of(world, env, WithHome(Geometry.Places(world)), entrances);
 var sq = world["square"]!; var square = (string)sq["id"]!;
 var origins = new Dictionary<string, (double X, double Y)> { [square] = ((double)sq["x"]!, (double)sq["y"]!), [ProvingGround.ID] = (ex, ey) };
 var pgBounds = env["bounds"]!.AsArray().Select(v => (double)v!).ToArray();
@@ -113,7 +118,7 @@ var vehicle = $"{cav}-Vehicle";
 // Taxi Service is asked for a taxi. The map the CAV drives on is named from its answer; with no Service to answer (an M-Instance without one) the map keeps the names of world.json.
 if (await AskPlaces() is { } geometryPlaces)
 {
-    map = CityMap.Of(world, env, geometryPlaces, entrances);
+    map = CityMap.Of(world, env, WithHome(geometryPlaces), entrances);
     Console.WriteLine($"The Geometry Service named {geometryPlaces.Count} places: {string.Join(", ", geometryPlaces.Select(p => p.Name))}.");
 }
 else Console.WriteLine("No Geometry Service answered: the places are those of world.json.");
@@ -125,7 +130,7 @@ if (personal && !asTaxi && !waiting && !parked && test is null && await Existing
     && map.WayPoints.OrderBy(w => Math.Pow(w.East - stood.X, 2) + Math.Pow(w.North - stood.Y, 2)).First() is var near
     && Math.Sqrt(Math.Pow(near.East - stood.X, 2) + Math.Pow(near.North - stood.Y, 2)) <= 60)
 {
-    var target = near.Id == Place(to) ? Place("Apartment") : Place(to);
+    var target = near.Id == Place(to) ? Place(home?.Name ?? "Apartment") : Place(to);
     if (map.FastestRoute(near.Id, target) is { } fromHere)
     {
         (route, kept) = (fromHere, true);
@@ -1020,7 +1025,8 @@ static class CityMap
         var corners = streets.SelectMany(s => s).Distinct().ToList();
         var crossings = (from a in streets from b in streets where Math.Abs(a[0].X - a[1].X) < 1e-6 && Math.Abs(b[0].Y - b[1].Y) < 1e-6
                          let p = (X: a[0].X, Y: b[0].Y) where On(p, a) && On(p, b) select p).ToList();
-        var points = corners.Concat(crossings).Distinct().ToList();
+        var fronts = places.Select(p => (p.X, p.Y)).Where(p => streets.Any(s => On(p, s)));      // a place on a road is a point of it (the front of a home)
+        var points = corners.Concat(crossings).Concat(fronts).Distinct().ToList();
         string Id((double X, double Y) p) => $"J{p.X.ToString(CultureInfo.InvariantCulture)}_{p.Y.ToString(CultureInfo.InvariantCulture)}";
         // the point of the roads nearest to the entrance of a public building (within 15 m) is the building's, if the places did not name it already
         var entered = new Dictionary<(double X, double Y), string>();

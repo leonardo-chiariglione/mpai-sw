@@ -146,7 +146,10 @@ for i in range(len(XS) - 1):
             _m, _n = m, len(solids); m = Mesh(); block(x0, y0, x1, y1); m = _m; del solids[_n:]
             m.box('sidewalk', x0, y0, 0, x1, y1, Z_WALK)
             m.box('grass', x0 + WALK, y0 + WALK, Z_WALK, x1 - WALK, y1 - WALK, Z_WALK + 0.02)
-            for ly0, ly1 in make_villa.lots((XS[i], YS[j], XS[i + 1], YS[j + 1]))[1]: m.box('asphalt', x0, ly0, Z_WALK, x1, ly1, Z_WALK + 0.03)
+            for k, (ly0, ly1) in enumerate(make_villa.lots((XS[i], YS[j], XS[i + 1], YS[j + 1]))[1]):
+                # a lane is a road, from avenue to avenue (2026-12-25): every personal CAV waits in front of its owner's villa, so it must be able to drive there
+                m.box('asphalt', XS[i], ly0, Z_WALK, XS[i + 1], ly1, Z_WALK + 0.03)
+                road(f'Lane-{int(XS[i])}-{int((ly0 + ly1) / 2)}', f'Villa Lane x={int(XS[i])} y={int((ly0 + ly1) / 2)}', [(XS[i], (ly0 + ly1) / 2), (XS[i + 1], (ly0 + ly1) / 2)], lane_w=2.75)
             continue
         if (XS[i], YS[j], XS[i + 1], YS[j + 1]) == STADIUM:
             _m, _n = m, len(solids); m = Mesh(); block(x0, y0, x1, y1); m = _m; del solids[_n:]     # its buildings are drawn and dropped: the random numbers stay those of the city as it was
