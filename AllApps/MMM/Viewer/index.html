@@ -1679,7 +1679,39 @@ async function toTaxiRank() {
 }
 // "Taxi, ...": SPOKEN TO THE CAV ITSELF (2026-12-10, the user: "CAVs can perform Actions, they dont need to ask Thalia to perform a PA"; "make the taxi take my command directly"). The words go to the
 // Process that drives the taxi, which answers and moves it. Beside a taxi the person first pays the fare and gets in (as with the Taxi button), then the words are given to it.
+// "TAKE ME THERE" (2026-12-25, the user: "the last place named, otherwise the one I am looking at"): "there" is put into words before the CAV is told. The place last named is the last one
+// the person named in what was said or written, to anybody; with none, the one the person looks at. Only places a CAV can drive to count: the Metaverse Square has no road on it.
+let lastPlace = null;
+function placesForACav() {
+  const b = id => W?.buildings.find(x => x.id === id), env = W?.environments?.find(e => e.id === 'ProvingGround'), rank = W?.city?.taxiRank, stadium = W?.city?.places?.find(p => p.id === 'Stadium');
+  return [['the Theatre', /\btheat(re|er)\b/i, b('Theatre')], ['the Cafe', /\bcaf(e|\u00e9)(?!\w)/i, b('Cafe')], ['the Library', /\blibrary\b/i, b('Library')], ['MPAI', /\bmpai\b/i, b('MPAI')],
+    ['the Apartment', /\bapartment\b/i, b('Apartment')], ['home', /\bhome\b|\bmy (villa|house)\b/i, null], ['the Stadium', /\bstadium\b/i, stadium],
+    ['the Proving Ground', /\bproving grounds?\b/i, env], ['the Taxi Rank', /\btaxi (rank|stand)\b/i, rank]];
+}
+function notePlace(said) {
+  let last = -1;
+  for (const [name, re] of placesForACav()) { const at = said.search(re); if (at > last) { last = at; lastPlace = name; } }
+}
+// the place the person looks at: the one nearest the middle of the view, within 30 degrees of it
+function placeLookedAt() {
+  const d = camera.getWorldDirection(new THREE.Vector3()), ahead = Math.atan2(d.x, -d.z); let best = null, off = Math.PI / 6;
+  for (const [name, , at] of placesForACav()) {
+    if (!at || at.x === undefined) continue;
+    const east = at.x - camera.position.x, north = at.y + camera.position.z;
+    if (Math.hypot(east, north) < 8 || Math.hypot(east, north) > 150) continue;      // too near to be looked at, or too far to be seen
+    const a = Math.abs(Math.atan2(Math.sin(Math.atan2(east, north) - ahead), Math.cos(Math.atan2(east, north) - ahead)));
+    if (a < off) { off = a; best = name; }
+  }
+  return best;
+}
+const THERE = /\b((?:take|drive|bring)\s+(?:me|us)|go|drive)((?:\s+\w+){0,2}?)\s+(?:over\s+)?there\b/i;
 async function toTaxiCav(words) {
+  if (THERE.test(words)) {
+    const place = lastPlace ?? placeLookedAt();
+    if (!place) return { ok: false, text: 'Where is there? Name the place.' };
+    words = words.replace(THERE, (all, verb, between) => `${verb}${between} ${place === 'home' ? '' : 'to '}${place}`);
+    client.say['User'] = `You mean: ${words}`;
+  }
   if (!client.aboard) {                                          // beside a taxi: the CAV asks the fare, then to get on (the person touches its door), and then does what was said
     if (!client.hail) return { ok: false, text: 'The taxis are not ready yet.' };
     return client.hail(words);
@@ -1873,6 +1905,7 @@ async function deskUnderstand(said) {
   if (alone && named(alone[1])) { heldName = { name: alone[1], until: Date.now() + 20000 }; return { ok: true, text: `${alone[1]} ...` }; }
   if (heldName && Date.now() < heldName.until && !named(t.split(/[\s,:]/)[0])) t = `${heldName.name}, ${t}`;
   heldName = null;
+  notePlace(t);
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
   if (client.askSecretary && /full ?screen$/i.test(t)) { const full = barCommand(t); if (full) return full; }      // in a meeting, with no name too
   // THE SCREEN AND THE SHOW NEED NO NAME (2026-12-22, 2026-12-23): "go full screen" and "start the show" are for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
