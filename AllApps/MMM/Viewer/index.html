@@ -177,6 +177,10 @@ if (W) {
   pad.position.set(sq.x, 0.02, -sq.y); pad.receiveShadow = true; scene.add(pad);
   const grid = new THREE.GridHelper(sq.size, sq.size / 2, 0x6b7380, 0x77808c); grid.position.set(sq.x, 0.045, -sq.y); scene.add(grid);
   const sl = label(sq.name); sl.position.set(sq.x, 0.5, -sq.y - sq.size / 2 + 1); scene.add(sl); buildingLabels.push(sl);
+  // the round stage of the Square, there for everybody and always (2026-12-25: it was drawn only once somebody had watched the show)
+  const pod = new THREE.Group(); const stone = new THREE.MeshStandardMaterial({ color: 0xd8c9a8, roughness: 0.85 });
+  const t1 = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.8, 0.2, 48), stone); t1.position.y = 0.1; const t2 = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.6, 0.2, 48), stone); t2.position.y = 0.3;
+  pod.add(t1, t2); pod.position.set(-9.5, 0, 0); scene.add(pod);
   const wl = new GLTFLoader(), buildingModels = new Map();
   for (const b of W.buildings) {
     origin[b.id] = [b.x, b.y];
@@ -3691,10 +3695,6 @@ function showBuild() {
   const portal = new THREE.Group(); const gold = new THREE.Mesh(new THREE.BoxGeometry(10.6, 6.2, 0.22), new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.7, roughness: 0.35 }));
   portal.add(gold); const pd = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), panel); pd.position.z = 0.12; portal.add(pd); const pp = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), fx.portalMat); pp.position.z = 0.13; portal.add(pp);
   portal.position.set(-14.4, 3.3, 0); portal.rotation.y = Math.PI / 2; scene.add(portal);
-  // the round stage of the Square
-  const pod = new THREE.Group(); const stone = new THREE.MeshStandardMaterial({ color: 0xd8c9a8, roughness: 0.85 });
-  const t1 = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.8, 0.2, 48), stone); t1.position.y = 0.1; const t2 = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.6, 0.2, 48), stone); t2.position.y = 0.3;
-  pod.add(t1, t2); pod.position.set(-9.5, 0, 0); scene.add(pod);
   // the lamps of the Theatre: a white one and an amber one over the front of the stage, and the follow spot; each with its beam
   const beamMat = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
   const lamp = (color, from, angle, power) => {
