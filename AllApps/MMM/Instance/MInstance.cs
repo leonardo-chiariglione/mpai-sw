@@ -670,7 +670,13 @@ public sealed class MInstance
                     {
                         var f = Math.Clamp((clock - i.WalkStart) / (double)Math.Max(1, i.WalkEnd - i.WalkStart), 0, 1);
                         if (i.WalkPath is { } path) (w, walkingYaw) = AlongPath(path, f);   // round an obstacle: along the way, facing where it goes
-                        else w = [wf[0] + (wt[0] - wf[0]) * f, wf[1] + (wt[1] - wf[1]) * f];
+                        else
+                        {
+                            w = [wf[0] + (wt[0] - wf[0]) * f, wf[1] + (wt[1] - wf[1]) * f];
+                            // A WALKER LOOKS WHERE IT GOES (2026-12-26, the user: "your eyes look at the place where the avatar goes": it walked backwards, then looking at a wall): whatever the
+                            // Request says it faces, that is how it stands on arriving, not while walking.
+                            if (Math.Abs(wt[0] - wf[0]) + Math.Abs(wt[1] - wf[1]) > 1e-6) walkingYaw = Math.Atan2(-(wt[0] - wf[0]), wt[1] - wf[1]) * 180 / Math.PI;
+                        }
                     }
                     var o = new JsonObject
                     {
