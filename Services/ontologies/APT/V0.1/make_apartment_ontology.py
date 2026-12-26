@@ -27,16 +27,23 @@ BASE = 'https://ontologies.mpai.community/APT/V0.1/apartment#'
 KINDS = ['Place', 'Thing', 'Role', 'Activity', 'Action']
 TERMS = [
     ('Outside', 'Place', 'outside the apartment'), ('Inside', 'Place', 'inside the apartment'),
-    ('Doorstep', 'Outside', 'on the doorstep, outside the front door'), ('EntranceHall', 'Inside', 'in the entrance hall'),
-    ('LivingRoom', 'Inside', 'in the living room'), ('Kitchen', 'Inside', 'in the kitchen'), ('Bedroom', 'Inside', 'in the bedroom'), ('Bathroom', 'Inside', 'in the bathroom'),
-    ('FrontDoor', 'Thing', 'the front door'), ('InnerDoor', 'Thing', 'an inner door'), ('Doorbell', 'Thing', 'the doorbell'), ('Sofa', 'Thing', 'the sofa'),
-    ('Chair', 'Thing', 'a chair'), ('Seat', 'Thing', 'a seat, where one person sits: a chair or the sofa'), ('Table', 'Thing', 'the table'),
-    ('Resident', 'Role', 'the resident'), ('Guest', 'Role', 'a guest'), ('Visitor', 'Role', 'a visitor'),
+    ('Doorstep', 'Outside', 'on the doorstep, outside the front door'), ('EntranceHall', 'Inside', None),
+    ('LivingRoom', 'Inside', None), ('Kitchen', 'Inside', None), ('Bedroom', 'Inside', None), ('Bathroom', 'Inside', None),
+    ('FrontDoor', 'Thing', None), ('InnerDoor', 'Thing', 'an inner door'), ('Doorbell', 'Thing', None), ('Sofa', 'Thing', None),
+    ('Chair', 'Thing', None), ('Seat', 'Thing', 'a seat, where one person sits: a chair or the sofa'), ('Table', 'Thing', None),
+    ('Resident', 'Role', None), ('Guest', 'Role', None), ('Visitor', 'Role', None),
     ('Visit', 'Activity', 'a visit'), ('Arriving', 'Activity', 'arriving'), ('Ringing', 'Activity', 'ringing the bell'), ('Knocking', 'Activity', 'knocking'),
     ('GoingToTheDoor', 'Activity', 'going to the door'), ('OpeningTheDoor', 'Activity', 'opening the front door'), ('Greeting', 'Activity', 'greeting'),
     ('InvitingIn', 'Activity', 'inviting in'), ('ComingIn', 'Activity', 'coming in'), ('ClosingTheDoor', 'Activity', 'closing the front door'),
     ('OfferingASeat', 'Activity', 'offering a seat'), ('Sitting', 'Activity', 'sitting down'), ('TakingLeave', 'Activity', 'taking leave'),
 ] + AK.terms(AA.ACTIONS)
+
+# ---- words from the lexicon, shared concepts from the core (links.json)
+import lexicon as LX
+sys.path.append(os.path.join(HERE, '..', '..', 'CORE', 'V0.1'))
+import make_core_ontology as CORE
+L = LX.Links(os.path.join(HERE, 'links.json'), CORE.senses())
+TERMS = [(i, p, L.words(i, w)) for i, p, w in TERMS]
 
 # ---- the relations: (id, kind of the subject, kind of the object, how a statement is said)
 RELATIONS = [
@@ -78,17 +85,19 @@ def write():
     q = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"@en'
     words = {i: w for i, _, w in TERMS}
     out = ['@prefix apt: <%s> .' % BASE, '@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .',
-           '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
+           '@prefix dcterms: <http://purl.org/dc/terms/> .', *L.header(BASE)[0], '',
            '<%s> a owl:Ontology ; rdfs:label "A visit to an apartment"@en ; owl:versionInfo "0.1" ;' % BASE[:-1],
-           '    rdfs:comment "A draft for the trial of M3349, Phase 1: not published, not part of a standard."@en .', '']
-    out += ['apt:%s a owl:Class ; rdfs:label "%s"@en .' % (k, k) for k in KINDS]
-    out += ['apt:%s a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:%s ; rdfs:label %s .' % (i, p, q(w)) for i, p, w in TERMS]
-    out += ['', 'apt:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .']
+           '    rdfs:comment "A draft for the trial of M3349, Phase 1: not published, not part of a standard."@en .', L.header(BASE)[1], '']
+    out += ['apt:%s a owl:Class ; owl:equivalentClass core:%s .' % (k, k) for k in KINDS]
+    out += ['apt:%s a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:%s%s%s .' % (i, p, L.parents(i), L.turtle(i, q(w))) for i, p, w in TERMS]
+    out += ['', 'apt:partOf a owl:ObjectProperty ; owl:equivalentProperty core:partOf .']
     out += ['apt:%s a owl:ObjectProperty ; rdfs:domain apt:%s ; rdfs:range apt:%s ; rdfs:label %s .' % (r, d, g, q(t.format(s='X', o='Y'))) for r, d, g, t in RELATIONS]
+    out += L.relation_turtle('apt')
     out += [''] + ['apt:%s apt:%s apt:%s .' % s for s in STATEMENTS]
-    out += AK.turtle('apt', BASE, AA.ACTIONS, AA.FACTS, AA.PLAN_KIND, q)
+    out += AK.turtle('apt', BASE, AA.ACTIONS, AA.FACTS, AA.PLAN_KIND, q, form='core', shared=CORE.FACTS)
     text = '\n'.join(out) + '\n'
 
+    L.check_terms({i for i, _, _ in TERMS}, {r for r, _, _, _ in RELATIONS})
     parents = {i: p for i, p, _ in TERMS}
     def kind(i):
         while i not in KINDS: i = parents[i]

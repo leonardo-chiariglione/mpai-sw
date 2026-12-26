@@ -2,174 +2,176 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix core: <https://ontologies.mpai.community/CORE/V0.1/core#> .
 
 <https://ontologies.mpai.community/AUTO/V0.1/automobile> a owl:Ontology ; rdfs:label "The automobile"@en ; owl:versionInfo "0.1" ;
     rdfs:comment "A draft: not published, not part of a standard. The vocabulary of an automobile and of a ride for the MMM taxi and the MMM self-drive Apps, given to the A-User that serves the passenger."@en .
+<https://ontologies.mpai.community/AUTO/V0.1/automobile> owl:imports <https://ontologies.mpai.community/CORE/V0.1/core> .
 
-auto:Place a owl:Class ; rdfs:label "Place"@en .
+auto:Place a owl:Class ; owl:equivalentClass core:Place .
 auto:Road a owl:Class ; rdfs:label "Road"@en .
 auto:Vehicle a owl:Class ; rdfs:label "Vehicle"@en .
 auto:Part a owl:Class ; rdfs:label "Part"@en .
 auto:Sensor a owl:Class ; rdfs:label "Sensor"@en .
 auto:Signal a owl:Class ; rdfs:label "Signal"@en .
-auto:Role a owl:Class ; rdfs:label "Role"@en .
-auto:Thing a owl:Class ; rdfs:label "Thing"@en .
+auto:Role a owl:Class ; owl:equivalentClass core:Role .
+auto:Thing a owl:Class ; owl:equivalentClass core:Thing .
 auto:State a owl:Class ; rdfs:label "State"@en .
 auto:Quantity a owl:Class ; rdfs:label "Quantity"@en .
-auto:Activity a owl:Class ; rdfs:label "Activity"@en .
-auto:Action a owl:Class ; rdfs:label "Action"@en .
-auto:MPAIBuilding a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the MPAI building"@en .
-auto:MetaverseSquare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Metaverse Square"@en .
-auto:EntrancePlaza a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Entrance Plaza"@en .
-auto:TaxiRank a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the taxi rank"@en .
+auto:Activity a owl:Class ; owl:equivalentClass core:Activity .
+auto:Action a owl:Class ; owl:equivalentClass core:Action .
+auto:MPAIBuilding a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the MPAI building"@en ; core:worldName true .
+auto:MetaverseSquare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Metaverse Square"@en ; core:worldName true .
+auto:EntrancePlaza a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Entrance Plaza"@en ; core:worldName true .
+auto:TaxiRank a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-08535244-n> .
 auto:TaxiBay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a bay of the taxi rank"@en .
-auto:LayBy a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the lay-by"@en .
-auto:Roundabout a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Roundabout"@en .
-auto:Park a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Park"@en .
-auto:ProvingGround a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Proving Ground"@en .
-auto:Stadium a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Stadium"@en .
-auto:Apartment a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the apartment"@en .
+auto:LayBy a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-04027138-n> .
+auto:Roundabout a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Roundabout"@en ; core:worldName true .
+auto:Park a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Park"@en ; core:worldName true .
+auto:ProvingGround a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Proving Ground"@en ; core:worldName true .
+auto:Stadium a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Stadium"@en ; core:worldName true .
+auto:Apartment a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-02729230-n> .
 auto:FrontOfTheApartment a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "in front of the apartment"@en .
-auto:Library a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Library"@en .
-auto:Cafe a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Cafe"@en .
-auto:Home a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "home"@en .
-auto:Kerb a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the kerb"@en .
-auto:Pavement a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the pavement"@en .
-auto:CarPark a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a car park"@en .
+auto:Library a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Library"@en ; core:worldName true .
+auto:Cafe a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Cafe"@en ; core:worldName true .
+auto:Home a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-08577045-n> .
+auto:Kerb a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-03153586-n> .
+auto:Pavement a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-04222469-n> .
+auto:CarPark a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-08633213-n> .
 auto:ChargingPoint a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a charging point"@en .
 auto:Origin a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "where the ride starts"@en .
-auto:Destination a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the destination"@en .
+auto:Destination a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-08585406-n> .
 auto:PickUpPoint a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the pick-up point"@en .
 auto:DropOffPoint a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the drop-off point"@en .
 auto:WayPoint a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a way point"@en .
 auto:IntermediateStop a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a stop on the way"@en .
-auto:Outside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "outside"@en .
-auto:Inside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "inside"@en .
-auto:Cabin a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the cabin"@en .
-auto:Street a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a street"@en .
-auto:Avenue a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "an avenue"@en .
-auto:ApartmentStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "Apartment Street"@en .
-auto:StadiumStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "Stadium Street"@en .
-auto:Lane a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a lane"@en .
-auto:Junction a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a junction"@en .
+auto:Outside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; owl:equivalentClass core:Outside .
+auto:Inside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; owl:equivalentClass core:Inside .
+auto:Cabin a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; core:sense <https://en-word.net/id/oewn-02935403-n> .
+auto:Street a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-04341737-n> .
+auto:Avenue a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-02766477-n> .
+auto:ApartmentStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "Apartment Street"@en ; core:worldName true .
+auto:StadiumStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "Stadium Street"@en ; core:worldName true .
+auto:Lane a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-03645903-n> .
+auto:Junction a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-03610935-n> .
 auto:RoundaboutEntry a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the entry of the Roundabout"@en .
 auto:RoundaboutExit a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "an exit of the Roundabout"@en .
-auto:PedestrianCrossing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a pedestrian crossing"@en .
+auto:PedestrianCrossing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-03910302-n> .
 auto:StopLine a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the stop line"@en .
-auto:RoadSurface a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the road surface"@en .
-auto:Bend a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a bend"@en .
-auto:Straight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a straight"@en .
-auto:Hill a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a hill"@en .
-auto:SpeedBump a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a speed bump"@en .
-auto:SpeedLimit a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the speed limit"@en .
+auto:RoadSurface a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-04104621-n> .
+auto:Bend a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-02832880-n> .
+auto:Straight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-04338264-n> .
+auto:Hill a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-09325914-n> .
+auto:SpeedBump a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-04280778-n> .
+auto:SpeedLimit a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-06677218-n> .
 auto:RoadEdge a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the edge of the road"@en .
 auto:RoadWorks a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "road works"@en .
-auto:OneWayStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a one-way street"@en .
-auto:Automobile a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "an automobile"@en .
-auto:Car a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "a car"@en .
+auto:OneWayStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; core:sense <https://en-word.net/id/oewn-03852854-n> .
+auto:Automobile a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; core:sense <https://en-word.net/id/oewn-02961779-n> .
+auto:Car a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; core:sense <https://en-word.net/id/oewn-02961779-n> .
 auto:Saloon a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "a saloon car"@en .
-auto:Taxi a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "a taxi"@en .
+auto:Taxi a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; core:sense <https://en-word.net/id/oewn-02934150-n> .
 auto:PersonalCAV a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "my CAV, the personal CAV of its H-User"@en .
-auto:ElectricAutomobile a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "an electric automobile"@en .
+auto:ElectricAutomobile a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; core:sense <https://en-word.net/id/oewn-03273701-n> .
 auto:ConnectedAutonomousVehicle a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "a connected autonomous vehicle"@en .
-auto:Door a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the door"@en .
-auto:PassengerDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the door for the passenger"@en .
-auto:Seat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the seat"@en .
-auto:PassengerSeat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the passenger seat"@en .
-auto:SeatBelt a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the seat belt"@en .
-auto:Window a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the window"@en .
-auto:Boot a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the boot"@en .
-auto:Bonnet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the bonnet"@en .
-auto:Wheel a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a wheel"@en .
-auto:Tyre a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a tyre"@en .
-auto:Brake a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the brake"@en .
-auto:SteeringWheel a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the steering wheel"@en .
-auto:Accelerator a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the accelerator"@en .
-auto:ElectricMotor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the electric motor"@en .
-auto:Battery a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the battery"@en .
+auto:Door a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; owl:equivalentClass core:Door .
+auto:PassengerDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part, core:Door ; rdfs:label "the door for the passenger"@en .
+auto:Seat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; owl:equivalentClass core:Seat .
+auto:PassengerSeat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part, core:Seat ; rdfs:label "the passenger seat"@en .
+auto:SeatBelt a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04169767-n> .
+auto:Window a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04595668-n> .
+auto:Boot a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-03701391-n> .
+auto:Bonnet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-03536090-n> .
+auto:Wheel a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04582285-n> .
+auto:Tyre a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04447883-n> .
+auto:Brake a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-02892666-n> .
+auto:SteeringWheel a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04320641-n> .
+auto:Accelerator a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-02673313-n> .
+auto:ElectricMotor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-03277972-n> .
+auto:Battery a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-02813606-n> .
 auto:ChargingPort a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the charging port"@en .
-auto:Headlamp a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a headlamp"@en .
-auto:BrakeLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a brake light"@en .
+auto:Headlamp a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-03509141-n> .
+auto:BrakeLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-07280695-n> .
 auto:IndicatorLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "an indicator light"@en .
 auto:HazardLights a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the hazard lights"@en .
-auto:Horn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the horn"@en .
-auto:WindscreenWiper a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a windscreen wiper"@en .
-auto:Mirror a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a mirror"@en .
-auto:Dashboard a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the dashboard"@en .
+auto:Horn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-02764839-n> .
+auto:WindscreenWiper a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04598049-n> .
+auto:Mirror a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-03778568-n> .
+auto:Dashboard a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-03167888-n> .
 auto:Display a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the display of the cabin"@en .
 auto:Speaker a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the speaker of the cabin"@en .
 auto:CabinMicrophone a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the microphone of the cabin"@en .
 auto:TaxiSign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the TAXI sign on the roof"@en .
-auto:Taximeter a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the taximeter"@en .
-auto:Roof a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the roof"@en .
-auto:Windscreen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the windscreen"@en .
-auto:Bumper a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a bumper"@en .
+auto:Taximeter a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04403470-n> .
+auto:Roof a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04112532-n> .
+auto:Windscreen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-04597856-n> .
+auto:Bumper a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-02921979-n> .
 auto:DoorLock a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the lock of the door"@en .
 auto:ChildLock a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the child lock"@en .
-auto:AirConditioning a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the air conditioning"@en .
+auto:AirConditioning a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-02689238-n> .
 auto:Handle a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the door handle"@en .
-auto:Luggage a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the luggage"@en .
-auto:Camera a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "a camera"@en .
+auto:Luggage a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; core:sense <https://en-word.net/id/oewn-02777635-n> .
+auto:Camera a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; core:sense <https://en-word.net/id/oewn-02946154-n> .
 auto:OutsideCamera a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the camera outside the vehicle"@en .
 auto:CabinCamera a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the camera of the cabin"@en .
-auto:Lidar a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the lidar"@en .
-auto:Radar a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the radar"@en .
+auto:Lidar a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; core:sense <https://en-word.net/id/oewn-03666947-n> .
+auto:Radar a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; core:sense <https://en-word.net/id/oewn-04046324-n> .
 auto:UltrasonicSensor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "an ultrasonic sensor"@en .
 auto:PositioningReceiver a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the positioning receiver"@en .
 auto:WheelSpeedSensor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the wheel speed sensor"@en .
 auto:InertialUnit a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the inertial unit"@en .
-auto:Speedometer a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the speedometer"@en .
+auto:Speedometer a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; core:sense <https://en-word.net/id/oewn-04280915-n> .
 auto:BatteryGauge a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the battery gauge"@en .
 auto:RainSensor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the rain sensor"@en .
-auto:TrafficLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a traffic light"@en .
-auto:RedLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a red light"@en .
+auto:TrafficLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; core:sense <https://en-word.net/id/oewn-06887235-n> .
+auto:RedLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; core:sense <https://en-word.net/id/oewn-06887547-n> .
 auto:AmberLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "an amber light"@en .
-auto:GreenLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a green light"@en .
-auto:StopSign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a stop sign"@en .
+auto:GreenLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; core:sense <https://en-word.net/id/oewn-06887441-n> .
+auto:StopSign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; core:sense <https://en-word.net/id/oewn-92470663-n> .
 auto:GiveWaySign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a give-way sign"@en .
 auto:SpeedLimitSign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a speed limit sign"@en .
 auto:PedestrianSignal a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a pedestrian signal"@en .
-auto:Sound a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a sound"@en .
+auto:Sound a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; core:sense <https://en-word.net/id/oewn-04988388-n> .
 auto:HornSound a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "the sound of the horn"@en .
 auto:DoorSound a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "the sound of the door"@en .
-auto:Passenger a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the passenger"@en .
-auto:Driver a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the driver"@en .
+auto:Passenger a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; core:sense <https://en-word.net/id/oewn-10423621-n> .
+auto:Driver a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; core:sense <https://en-word.net/id/oewn-10054631-n> .
 auto:TaxiDriver a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the driver of the taxi"@en .
 auto:CAVProcess a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the CAV, the Process that drives"@en .
 auto:HCIAUser a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the A-User of the Human-CAV Interaction"@en .
 auto:Owner a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the owner of the CAV"@en .
-auto:Rider a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the rider"@en .
-auto:Pedestrian a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "a pedestrian"@en .
-auto:Cyclist a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "a cyclist"@en .
+auto:Rider a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; core:sense <https://en-word.net/id/oewn-10423621-n> .
+auto:Pedestrian a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; core:sense <https://en-word.net/id/oewn-10431800-n> .
+auto:Cyclist a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; core:sense <https://en-word.net/id/oewn-10005719-n> .
 auto:OtherRoadUser a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "another road user"@en .
 auto:TaxiOperator a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the operator of the taxi service"@en .
 auto:ProvingGroundService a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the Proving Ground Service"@en .
 auto:HUser a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the H-User"@en .
-auto:Visitor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "a visitor"@en .
-auto:Ride a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the ride"@en .
-auto:Trip a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the trip"@en .
-auto:Booking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the booking"@en .
-auto:Fare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the fare"@en .
+auto:Visitor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; owl:equivalentClass core:Visitor .
+auto:Ride a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-00308457-n> .
+auto:Trip a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-00309196-n> .
+auto:Booking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-01220817-n> .
+auto:Fare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-13329169-n> .
 auto:FareCard a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the fare card"@en .
-auto:Payment a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the payment"@en .
-auto:Receipt a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the receipt"@en .
-auto:Route a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the route"@en .
+auto:Payment a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-13299398-n> .
+auto:Receipt a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-06532213-n> .
+auto:Route a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-08633886-n> .
 auto:LeastTimeRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the quickest route"@en .
 auto:SightseeingRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a route for sightseeing"@en .
 auto:AlternativeRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "another route"@en .
 auto:RouteChoice a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the choice of the route"@en .
-auto:OfflineMap a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the map"@en .
+auto:OfflineMap a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-03725654-n> .
 auto:RideRight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the Right for the ride"@en .
 auto:DigitalKey a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the digital key"@en .
-auto:Belongings a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the belongings"@en .
-auto:Message a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a message"@en .
+auto:Belongings a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-13265007-n> .
+auto:Message a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-06263820-n> .
 auto:ViewOfTheRoad a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a view of the road"@en .
 auto:ViewOfTheOutside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a view of the outside"@en .
-auto:Reason a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the reason"@en .
+auto:Reason a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-06752739-n> .
 auto:Rule a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a rule of the road"@en .
-auto:Weather a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the weather"@en .
+auto:Weather a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-11545095-n> .
 auto:Grip a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the grip of the road"@en .
-auto:Time a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the time"@en .
+auto:Time a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; core:sense <https://en-word.net/id/oewn-15154879-n> .
 auto:Free a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "free"@en .
 auto:Hired a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "hired"@en .
 auto:Waiting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "waiting"@en .
@@ -194,18 +196,18 @@ auto:NotRecognised a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State
 auto:AtTheBay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "at its bay"@en .
 auto:Delayed a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "delayed"@en .
 auto:Lost a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "lost"@en .
-auto:Speed a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the speed"@en .
-auto:Distance a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the distance"@en .
-auto:Duration a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the duration"@en .
+auto:Speed a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-15307914-n> .
+auto:Distance a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-05136830-n> .
+auto:Duration a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-15158573-n> .
 auto:EstimatedArrival a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the estimated time of arrival"@en .
 auto:FareAmount a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the amount of the fare"@en .
 auto:BatteryLevel a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the level of the battery"@en .
-auto:Range a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the range"@en .
-auto:Acceleration a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the acceleration"@en .
-auto:Heading a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the heading"@en .
-auto:Position a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the position"@en .
-auto:Temperature a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the temperature"@en .
-auto:Visibility a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the visibility"@en .
+auto:Range a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-05631411-n> .
+auto:Acceleration a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-15300837-n> .
+auto:Heading a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-08698626-n> .
+auto:Position a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-08639173-n> .
+auto:Temperature a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-05018974-n> .
+auto:Visibility a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; core:sense <https://en-word.net/id/oewn-05024624-n> .
 auto:DistanceToTheCarAhead a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the distance to the car ahead"@en .
 auto:CallingATaxi a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "calling a taxi"@en ; skos:altLabel "call a taxi"@en ; skos:altLabel "get me a taxi"@en ; skos:altLabel "I need a taxi"@en ; skos:altLabel "I want a taxi"@en ; skos:altLabel "order a taxi"@en .
 auto:HailingATaxi a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "hailing a taxi"@en ; skos:altLabel "taxi"@en ; skos:altLabel "taxi please"@en ; skos:altLabel "over here"@en .
@@ -221,11 +223,11 @@ auto:CancellingTheRide a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:A
 auto:WalkingToTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "walking to the door"@en .
 auto:RecognisingThePassenger a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "recognising the passenger"@en .
 auto:UnlockingTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "unlocking the door"@en ; skos:altLabel "unlock the door"@en .
-auto:OpeningTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "opening the door"@en ; skos:altLabel "open the door"@en ; skos:altLabel "open the door please"@en ; skos:altLabel "let me in"@en .
+auto:OpeningTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity, core:OpeningADoor ; rdfs:label "opening the door"@en ; skos:altLabel "open the door"@en ; skos:altLabel "open the door please"@en ; skos:altLabel "let me in"@en .
 auto:GettingIn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "getting in"@en ; skos:altLabel "get in"@en ; skos:altLabel "I get in"@en ; skos:altLabel "I am getting in"@en .
-auto:TakingTheSeat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "taking the seat"@en ; skos:altLabel "sit down"@en ; skos:altLabel "take a seat"@en ; skos:altLabel "sit on the seat"@en .
+auto:TakingTheSeat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; owl:equivalentClass core:Sitting ; skos:altLabel "sit down"@en ; skos:altLabel "take a seat"@en ; skos:altLabel "sit on the seat"@en .
 auto:FasteningTheSeatBelt a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "fastening the seat belt"@en ; skos:altLabel "fasten the seat belt"@en ; skos:altLabel "put on the seat belt"@en ; skos:altLabel "belt up"@en .
-auto:ClosingTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "closing the door"@en ; skos:altLabel "close the door"@en ; skos:altLabel "shut the door"@en .
+auto:ClosingTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity, core:ClosingADoor ; rdfs:label "closing the door"@en ; skos:altLabel "close the door"@en ; skos:altLabel "shut the door"@en .
 auto:GoingAboard a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "going aboard"@en .
 auto:GivingTheRightForTheRide a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "giving the Right for the ride"@en .
 auto:TakingTheRightBack a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "taking the Right back"@en .
@@ -264,7 +266,7 @@ auto:ShowingTheOutside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:A
 auto:AnnouncingTheArrival a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "announcing the arrival"@en .
 auto:AnnouncingTheRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "saying the route"@en .
 auto:SayingWhatChanges a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "saying what changes on the way"@en .
-auto:Arriving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "arriving"@en .
+auto:Arriving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; owl:equivalentClass core:Arriving .
 auto:Parking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "parking"@en ; skos:altLabel "park here"@en ; skos:altLabel "park the car"@en ; skos:altLabel "find a place to park"@en .
 auto:StoppingTheRide a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "stopping the ride"@en ; skos:altLabel "stop the ride"@en ; skos:altLabel "let me out"@en ; skos:altLabel "I want to get out"@en ; skos:altLabel "drop me here"@en ; skos:altLabel "this is fine, stop"@en .
 auto:GettingOut a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "getting out"@en ; skos:altLabel "get out"@en ; skos:altLabel "I get out"@en ; skos:altLabel "I am getting out"@en ; skos:altLabel "step out"@en .
@@ -298,7 +300,7 @@ auto:GetOut a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdf
 auto:TakeTheRightBack a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "take the Right for the ride back"@en .
 auto:ReturnToTheBay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Action ; rdfs:label "return to a bay of the rank and be free"@en .
 
-auto:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
+auto:partOf a owl:ObjectProperty ; owl:equivalentProperty core:partOf .
 auto:locatedAt a owl:ObjectProperty ; rdfs:range auto:Place ; rdfs:label "X is at Y"@en .
 auto:startsAt a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:range auto:Place ; rdfs:label "X starts at Y"@en .
 auto:endsAt a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:range auto:Place ; rdfs:label "X ends at Y"@en .
@@ -328,6 +330,14 @@ auto:mayDo a owl:ObjectProperty ; rdfs:domain auto:Role ; rdfs:range auto:Activi
 auto:mayNotDo a owl:ObjectProperty ; rdfs:domain auto:Role ; rdfs:range auto:Activity ; rdfs:label "X may not see to Y"@en .
 auto:shouldDo a owl:ObjectProperty ; rdfs:domain auto:Role ; rdfs:range auto:Activity ; rdfs:label "X should see to Y"@en .
 auto:shouldNotDo a owl:ObjectProperty ; rdfs:domain auto:Role ; rdfs:range auto:Activity ; rdfs:label "X should refrain from Y"@en .
+auto:locatedAt owl:equivalentProperty core:locatedAt .
+auto:doneAt owl:equivalentProperty core:doneAt .
+auto:doneBy owl:equivalentProperty core:doneBy .
+auto:followedBy owl:equivalentProperty core:followedBy .
+auto:usedFor owl:equivalentProperty core:usedFor .
+auto:shouldDo owl:equivalentProperty core:shouldDo .
+auto:shouldNotDo owl:equivalentProperty core:shouldNotDo .
+auto:realises owl:equivalentProperty core:realises .
 
 auto:TaxiRank auto:locatedAt auto:MetaverseSquare .
 auto:TaxiBay auto:partOf auto:TaxiRank .
@@ -778,206 +788,210 @@ auto:GetOut auto:performedBy auto:Passenger .
 auto:TakeTheRightBack auto:performedBy auto:TaxiOperator .
 auto:ReturnToTheBay auto:performedBy auto:CAVProcess .
 
-auto:Fact a owl:Class ; rdfs:label "Fact"@en ; rdfs:comment "A relation of the facts Planning reasons over: an Action needs, adds and removes facts of these relations."@en .
-auto:processAction a owl:AnnotationProperty ; rdfs:label "processAction"@en .
-auto:performer a owl:AnnotationProperty ; rdfs:label "performer"@en .
-auto:askedBy a owl:AnnotationProperty ; rdfs:label "askedBy"@en .
-auto:parameters a owl:AnnotationProperty ; rdfs:label "parameters"@en .
-auto:needs a owl:AnnotationProperty ; rdfs:label "needs"@en .
-auto:adds a owl:AnnotationProperty ; rdfs:label "adds"@en .
-auto:removes a owl:AnnotationProperty ; rdfs:label "removes"@en .
-auto:fails a owl:AnnotationProperty ; rdfs:label "fails"@en .
-auto:basis a owl:AnnotationProperty ; rdfs:label "basis"@en .
-auto:right a owl:AnnotationProperty ; rdfs:label "right"@en .
-auto:wdl a owl:AnnotationProperty ; rdfs:label "wdl"@en .
-auto:answer a owl:AnnotationProperty ; rdfs:label "answer"@en .
-auto:also a owl:AnnotationProperty ; rdfs:label "also"@en .
-auto:planKind a owl:AnnotationProperty ; rdfs:label "plan kind"@en .
-<https://ontologies.mpai.community/AUTO/V0.1/automobile> auto:planKind "protocol: the steps of a ride follow one another as the world allows; each needs what the one before it added, and the Right for the ride is given and taken back"@en .
-auto:fact_at a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} is at {1}"@en ; auto:arity 2 .
-auto:fact_called a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} has called {1}"@en ; auto:arity 2 .
-auto:fact_free a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} is free"@en ; auto:arity 1 .
-auto:fact_destinationIs a owl:NamedIndividual, auto:Fact ; rdfs:label "the destination of {0} is {1}"@en ; auto:arity 2 .
-auto:fact_fareQuoted a owl:NamedIndividual, auto:Fact ; rdfs:label "the fare quoted to {0} is {1}"@en ; auto:arity 2 .
-auto:fact_fareConfirmed a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} has confirmed the fare"@en ; auto:arity 1 .
-auto:fact_rightForRide a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} holds the Right for the ride of {1}"@en ; auto:arity 2 .
-auto:fact_doorOpen a owl:NamedIndividual, auto:Fact ; rdfs:label "the door of {0} is open"@en ; auto:arity 1 .
-auto:fact_aboard a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} is aboard {1}"@en ; auto:arity 2 .
-auto:fact_route a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} follows a route to {1}"@en ; auto:arity 2 .
-auto:fact_moving a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} is moving"@en ; auto:arity 1 .
-auto:fact_stopped a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} is stopped"@en ; auto:arity 1 .
-auto:fact_redLight a owl:NamedIndividual, auto:Fact ; rdfs:label "the light {0} is red"@en ; auto:arity 1 .
-auto:fact_greenLight a owl:NamedIndividual, auto:Fact ; rdfs:label "the light {0} is green"@en ; auto:arity 1 .
-auto:fact_nearDestination a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} is near {1}"@en ; auto:arity 2 .
-auto:fact_paid a owl:NamedIndividual, auto:Fact ; rdfs:label "{0} has paid the fare"@en ; auto:arity 1 .
-auto:arity a owl:AnnotationProperty ; rdfs:label "number of words"@en .
-auto:CallTheTaxi auto:processAction "MM-Send" ; auto:performer "Passenger" .
-auto:CallTheTaxi auto:parameters "[\"?p\", \"?cav\", \"?place\"]" .
-auto:CallTheTaxi auto:needs "[\"at\", \"?p\", \"?place\"]" .
-auto:CallTheTaxi auto:needs "[\"free\", \"?cav\"]" .
-auto:CallTheTaxi auto:adds "[\"called\", \"?p\", \"?cav\"]" .
-auto:CallTheTaxi auto:fails "no taxi is free" .
-auto:CallTheTaxi auto:right "MM-Send \"?cav\"" .
-auto:CallTheTaxi auto:basis "The passenger calls from where it is, or waits at the rank (HailingATaxi, WaitingAtTheRank)." .
-auto:GiveTheDestination auto:processAction "MM-Send" ; auto:performer "Passenger" .
-auto:GiveTheDestination auto:parameters "[\"?p\", \"?cav\", \"?d\"]" .
-auto:GiveTheDestination auto:needs "[\"called\", \"?p\", \"?cav\"]" .
-auto:GiveTheDestination auto:adds "[\"destinationIs\", \"?p\", \"?d\"]" .
-auto:GiveTheDestination auto:fails "the destination is not known to the A-User of the CAV" .
-auto:GiveTheDestination auto:right "MM-Send \"?cav\"" .
-auto:GiveTheDestination auto:basis "Said once; it may be changed before the ride starts (ChangingTheDestination)." .
-auto:QuoteTheFare auto:processAction "MM-Send" ; auto:performer "HCIAUser" .
-auto:QuoteTheFare auto:parameters "[\"?p\", \"?cav\", \"?fare\"]" .
-auto:QuoteTheFare auto:needs "[\"destinationIs\", \"?p\", \"?d\"]" .
-auto:QuoteTheFare auto:adds "[\"fareQuoted\", \"?p\", \"?fare\"]" .
-auto:QuoteTheFare auto:right "MM-Send \"?p\"" .
-auto:QuoteTheFare auto:basis "The fare is on a card of the taxi service." .
-auto:ConfirmTheFare auto:processAction "MM-Send" ; auto:performer "Passenger" .
-auto:ConfirmTheFare auto:parameters "[\"?p\", \"?cav\"]" .
-auto:ConfirmTheFare auto:needs "[\"fareQuoted\", \"?p\", \"?fare\"]" .
-auto:ConfirmTheFare auto:adds "[\"fareConfirmed\", \"?p\"]" .
-auto:ConfirmTheFare auto:fails "the passenger does not agree: the ride is cancelled (CancellingTheRide)" .
-auto:ConfirmTheFare auto:right "MM-Send \"?cav\"" .
-auto:ConfirmTheFare auto:basis "No ride starts before the fare is confirmed." .
-auto:ComeToThePassenger auto:processAction "MM-Move" ; auto:performer "CAVProcess" .
-auto:ComeToThePassenger auto:parameters "[\"?p\", \"?cav\", \"?place\"]" .
-auto:ComeToThePassenger auto:needs "[\"called\", \"?p\", \"?cav\"]" .
-auto:ComeToThePassenger auto:needs "[\"fareConfirmed\", \"?p\"]" .
-auto:ComeToThePassenger auto:needs "[\"at\", \"?p\", \"?place\"]" .
-auto:ComeToThePassenger auto:adds "[\"at\", \"?cav\", \"?place\"]" .
-auto:ComeToThePassenger auto:adds "[\"stopped\", \"?cav\"]" .
-auto:ComeToThePassenger auto:removes "[\"free\", \"?cav\"]" .
-auto:ComeToThePassenger auto:fails "an obstacle on the way" .
-auto:ComeToThePassenger auto:fails "no Right to be at the place" .
-auto:ComeToThePassenger auto:right "MM-Move \"?cav\"" .
-auto:ComeToThePassenger auto:basis "The CAV is the Process that moves the Vehicle Item." .
-auto:GiveTheRightForTheRide auto:processAction "MM-Send" ; auto:performer "TaxiOperator" .
-auto:GiveTheRightForTheRide auto:parameters "[\"?p\", \"?cav\", \"?place\"]" .
-auto:GiveTheRightForTheRide auto:needs "[\"fareConfirmed\", \"?p\"]" .
-auto:GiveTheRightForTheRide auto:needs "[\"at\", \"?cav\", \"?place\"]" .
-auto:GiveTheRightForTheRide auto:needs "[\"at\", \"?p\", \"?place\"]" .
-auto:GiveTheRightForTheRide auto:adds "[\"rightForRide\", \"?p\", \"?cav\"]" .
-auto:GiveTheRightForTheRide auto:right "MM-Send \"?p\"" .
-auto:GiveTheRightForTheRide auto:basis "Rule 2: a Process asked by another that holds the Right is granted it; here the Right is for the ride." .
-auto:OpenTheTaxiDoor auto:processAction "Property Change" ; auto:performer "CAVProcess" .
-auto:OpenTheTaxiDoor auto:parameters "[\"?p\", \"?cav\"]" .
-auto:OpenTheTaxiDoor auto:needs "[\"rightForRide\", \"?p\", \"?cav\"]" .
-auto:OpenTheTaxiDoor auto:needs "[\"stopped\", \"?cav\"]" .
-auto:OpenTheTaxiDoor auto:adds "[\"doorOpen\", \"?cav\"]" .
-auto:OpenTheTaxiDoor auto:fails "no Right for the ride" .
-auto:OpenTheTaxiDoor auto:right "Property Change \"?cav\"" .
-auto:OpenTheTaxiDoor auto:basis "The CAV opens the door with a Property Change; the passenger does not." .
-auto:GetIn auto:processAction "MM-Animate" ; auto:performer "Passenger" .
-auto:GetIn auto:parameters "[\"?p\", \"?cav\", \"?place\"]" .
-auto:GetIn auto:needs "[\"doorOpen\", \"?cav\"]" .
-auto:GetIn auto:needs "[\"at\", \"?p\", \"?place\"]" .
-auto:GetIn auto:needs "[\"at\", \"?cav\", \"?place\"]" .
-auto:GetIn auto:adds "[\"aboard\", \"?p\", \"?cav\"]" .
-auto:GetIn auto:removes "[\"at\", \"?p\", \"?place\"]" .
-auto:GetIn auto:fails "no Right to be in the taxi" .
-auto:GetIn auto:right "MM-Animate \"?cav\"" .
-auto:GetIn auto:basis "The passenger takes the seat and fastens the seat belt (TakingTheSeat, FasteningTheSeatBelt)." .
-auto:CloseTheTaxiDoor auto:processAction "Property Change" ; auto:performer "CAVProcess" .
-auto:CloseTheTaxiDoor auto:parameters "[\"?p\", \"?cav\"]" .
-auto:CloseTheTaxiDoor auto:needs "[\"doorOpen\", \"?cav\"]" .
-auto:CloseTheTaxiDoor auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
-auto:CloseTheTaxiDoor auto:removes "[\"doorOpen\", \"?cav\"]" .
-auto:CloseTheTaxiDoor auto:right "Property Change \"?cav\"" .
-auto:CloseTheTaxiDoor auto:basis "The ride does not start with a door open." .
-auto:ChooseTheRoute auto:processAction "MM-Send" ; auto:performer "HCIAUser" .
-auto:ChooseTheRoute auto:parameters "[\"?p\", \"?cav\", \"?d\"]" .
-auto:ChooseTheRoute auto:needs "[\"destinationIs\", \"?p\", \"?d\"]" .
-auto:ChooseTheRoute auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
-auto:ChooseTheRoute auto:adds "[\"route\", \"?cav\", \"?d\"]" .
-auto:ChooseTheRoute auto:fails "no route to the destination" .
-auto:ChooseTheRoute auto:right "MM-Send \"?p\"" .
-auto:ChooseTheRoute auto:basis "Chosen by the A-User of the CAV, or selected by the passenger (SelectingARoute)." .
-auto:SetOff auto:processAction "MM-Move" ; auto:performer "CAVProcess" .
-auto:SetOff auto:parameters "[\"?p\", \"?cav\", \"?d\"]" .
-auto:SetOff auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
-auto:SetOff auto:needs "[\"route\", \"?cav\", \"?d\"]" .
-auto:SetOff auto:needs "[\"stopped\", \"?cav\"]" .
-auto:SetOff auto:needs "[\"not\", [\"doorOpen\", \"?cav\"]]" .
-auto:SetOff auto:adds "[\"moving\", \"?cav\"]" .
-auto:SetOff auto:removes "[\"stopped\", \"?cav\"]" .
-auto:SetOff auto:fails "a door is open" .
-auto:SetOff auto:fails "the road is blocked" .
-auto:SetOff auto:right "MM-Move \"?cav\"" .
-auto:SetOff auto:basis "The CAV moves the Vehicle Item along the route." .
-auto:StopAtTheLight auto:processAction "MM-Move" ; auto:performer "CAVProcess" .
-auto:StopAtTheLight auto:parameters "[\"?p\", \"?cav\", \"?l\"]" .
-auto:StopAtTheLight auto:needs "[\"moving\", \"?cav\"]" .
-auto:StopAtTheLight auto:needs "[\"redLight\", \"?l\"]" .
-auto:StopAtTheLight auto:adds "[\"stopped\", \"?cav\"]" .
-auto:StopAtTheLight auto:removes "[\"moving\", \"?cav\"]" .
-auto:StopAtTheLight auto:right "MM-Move \"?cav\"" .
-auto:StopAtTheLight auto:basis "The stop line is where the car stops; the traffic light is a Signal of the road." .
-auto:GoOnAtGreen auto:processAction "MM-Move" ; auto:performer "CAVProcess" .
-auto:GoOnAtGreen auto:parameters "[\"?p\", \"?cav\", \"?l\"]" .
-auto:GoOnAtGreen auto:needs "[\"stopped\", \"?cav\"]" .
-auto:GoOnAtGreen auto:needs "[\"greenLight\", \"?l\"]" .
-auto:GoOnAtGreen auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
-auto:GoOnAtGreen auto:adds "[\"moving\", \"?cav\"]" .
-auto:GoOnAtGreen auto:removes "[\"stopped\", \"?cav\"]" .
-auto:GoOnAtGreen auto:fails "something in the way" .
-auto:GoOnAtGreen auto:right "MM-Move \"?cav\"" .
-auto:GoOnAtGreen auto:basis "It does not go before the light is green." .
-auto:ArriveAtTheDestination auto:processAction "MM-Move" ; auto:performer "CAVProcess" .
-auto:ArriveAtTheDestination auto:parameters "[\"?p\", \"?cav\", \"?d\"]" .
-auto:ArriveAtTheDestination auto:needs "[\"moving\", \"?cav\"]" .
-auto:ArriveAtTheDestination auto:needs "[\"nearDestination\", \"?cav\", \"?d\"]" .
-auto:ArriveAtTheDestination auto:adds "[\"at\", \"?cav\", \"?d\"]" .
-auto:ArriveAtTheDestination auto:adds "[\"stopped\", \"?cav\"]" .
-auto:ArriveAtTheDestination auto:removes "[\"moving\", \"?cav\"]" .
-auto:ArriveAtTheDestination auto:fails "the kerb side is not free" .
-auto:ArriveAtTheDestination auto:right "MM-Move \"?cav\"" .
-auto:ArriveAtTheDestination auto:basis "It stops on the kerb side; the A-User says that the ride has arrived (AnnouncingTheArrival)." .
-auto:OpenTheDoorAtTheDestination auto:processAction "Property Change" ; auto:performer "CAVProcess" .
-auto:OpenTheDoorAtTheDestination auto:parameters "[\"?p\", \"?cav\", \"?d\"]" .
-auto:OpenTheDoorAtTheDestination auto:needs "[\"at\", \"?cav\", \"?d\"]" .
-auto:OpenTheDoorAtTheDestination auto:needs "[\"stopped\", \"?cav\"]" .
-auto:OpenTheDoorAtTheDestination auto:needs "[\"rightForRide\", \"?p\", \"?cav\"]" .
-auto:OpenTheDoorAtTheDestination auto:adds "[\"doorOpen\", \"?cav\"]" .
-auto:OpenTheDoorAtTheDestination auto:right "Property Change \"?cav\"" .
-auto:OpenTheDoorAtTheDestination auto:basis "The Right for the ride is still held: it is taken back after the passenger is out." .
-auto:StopTheCav auto:processAction "MM-Move" ; auto:performer "CAVProcess" .
-auto:StopTheCav auto:parameters "[\"?p\", \"?cav\"]" .
-auto:StopTheCav auto:needs "[\"moving\", \"?cav\"]" .
-auto:StopTheCav auto:adds "[\"stopped\", \"?cav\"]" .
-auto:StopTheCav auto:removes "[\"moving\", \"?cav\"]" .
-auto:StopTheCav auto:fails "the CAV cannot stop safely here" .
-auto:StopTheCav auto:right "MM-Move \"?cav\"" .
-auto:StopTheCav auto:basis "The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side." .
-auto:StopTheCav auto:wdl "perform (MMM-PAT-V3.0) MM-Move Nil \"?cav\" With \"Speed=0\"" .
-auto:LetThePassengerOut auto:processAction "Property Change" ; auto:performer "HCIAUser" .
-auto:LetThePassengerOut auto:parameters "[\"?p\", \"?cav\"]" .
-auto:LetThePassengerOut auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
-auto:LetThePassengerOut auto:needs "[\"stopped\", \"?cav\"]" .
-auto:LetThePassengerOut auto:adds "[\"doorOpen\", \"?cav\"]" .
-auto:LetThePassengerOut auto:fails "the CAV cannot stop safely here" .
-auto:LetThePassengerOut auto:right "Property Change \"?cav\"" .
-auto:LetThePassengerOut auto:basis "The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut)." .
-auto:LetThePassengerOut auto:wdl "perform (MMM-PAT-V3.0) Property Change Nil \"?cav\" With \"OpenState=Open\"" .
-auto:GetOut auto:processAction "MM-Animate" ; auto:performer "Passenger" .
-auto:GetOut auto:parameters "[\"?p\", \"?cav\", \"?d\"]" .
-auto:GetOut auto:needs "[\"aboard\", \"?p\", \"?cav\"]" .
-auto:GetOut auto:needs "[\"doorOpen\", \"?cav\"]" .
-auto:GetOut auto:needs "[\"at\", \"?cav\", \"?d\"]" .
-auto:GetOut auto:adds "[\"at\", \"?p\", \"?d\"]" .
-auto:GetOut auto:removes "[\"aboard\", \"?p\", \"?cav\"]" .
-auto:GetOut auto:right "MM-Animate \"?cav\"" .
-auto:GetOut auto:basis "The passenger leaves the taxi." .
-auto:TakeTheRightBack auto:processAction "MM-Send" ; auto:performer "TaxiOperator" .
-auto:TakeTheRightBack auto:parameters "[\"?p\", \"?cav\"]" .
-auto:TakeTheRightBack auto:needs "[\"rightForRide\", \"?p\", \"?cav\"]" .
-auto:TakeTheRightBack auto:needs "[\"not\", [\"aboard\", \"?p\", \"?cav\"]]" .
-auto:TakeTheRightBack auto:removes "[\"rightForRide\", \"?p\", \"?cav\"]" .
-auto:TakeTheRightBack auto:right "MM-Send \"?p\"" .
-auto:TakeTheRightBack auto:basis "After the passenger is out." .
-auto:ReturnToTheBay auto:processAction "MM-Move" ; auto:performer "CAVProcess" .
-auto:ReturnToTheBay auto:parameters "[\"?p\", \"?cav\"]" .
-auto:ReturnToTheBay auto:needs "[\"not\", [\"aboard\", \"?p\", \"?cav\"]]" .
-auto:ReturnToTheBay auto:needs "[\"not\", [\"rightForRide\", \"?p\", \"?cav\"]]" .
-auto:ReturnToTheBay auto:adds "[\"free\", \"?cav\"]" .
-auto:ReturnToTheBay auto:right "MM-Move \"?cav\"" .
-auto:ReturnToTheBay auto:basis "The taxi is free again at a bay." .
+<https://ontologies.mpai.community/AUTO/V0.1/automobile> core:planKind "protocol: the steps of a ride follow one another as the world allows; each needs what the one before it added, and the Right for the ride is given and taken back"@en .
+auto:fact_at owl:sameAs core:fact_at .
+auto:fact_called a owl:NamedIndividual, core:Fact ; rdfs:label "{0} has called {1}"@en ; core:arity 2 .
+auto:fact_free a owl:NamedIndividual, core:Fact ; rdfs:label "{0} is free"@en ; core:arity 1 .
+auto:fact_destinationIs a owl:NamedIndividual, core:Fact ; rdfs:label "the destination of {0} is {1}"@en ; core:arity 2 .
+auto:fact_fareQuoted a owl:NamedIndividual, core:Fact ; rdfs:label "the fare quoted to {0} is {1}"@en ; core:arity 2 .
+auto:fact_fareConfirmed a owl:NamedIndividual, core:Fact ; rdfs:label "{0} has confirmed the fare"@en ; core:arity 1 .
+auto:fact_rightForRide a owl:NamedIndividual, core:Fact ; rdfs:label "{0} holds the Right for the ride of {1}"@en ; core:arity 2 .
+auto:fact_doorOpen a owl:NamedIndividual, core:Fact ; rdfs:label "the door of {0} is open"@en ; core:arity 1 .
+auto:fact_aboard a owl:NamedIndividual, core:Fact ; rdfs:label "{0} is aboard {1}"@en ; core:arity 2 .
+auto:fact_route a owl:NamedIndividual, core:Fact ; rdfs:label "{0} follows a route to {1}"@en ; core:arity 2 .
+auto:fact_moving a owl:NamedIndividual, core:Fact ; rdfs:label "{0} is moving"@en ; core:arity 1 .
+auto:fact_stopped a owl:NamedIndividual, core:Fact ; rdfs:label "{0} is stopped"@en ; core:arity 1 .
+auto:fact_redLight a owl:NamedIndividual, core:Fact ; rdfs:label "the light {0} is red"@en ; core:arity 1 .
+auto:fact_greenLight a owl:NamedIndividual, core:Fact ; rdfs:label "the light {0} is green"@en ; core:arity 1 .
+auto:fact_nearDestination a owl:NamedIndividual, core:Fact ; rdfs:label "{0} is near {1}"@en ; core:arity 2 .
+auto:fact_paid a owl:NamedIndividual, core:Fact ; rdfs:label "{0} has paid the fare"@en ; core:arity 1 .
+auto:CallTheTaxi core:processAction "MM-Send" .
+auto:CallTheTaxi core:performer "Passenger" .
+auto:CallTheTaxi core:parameters "[\"?p\", \"?cav\", \"?place\"]" .
+auto:CallTheTaxi core:needs "[\"at\", \"?p\", \"?place\"]" .
+auto:CallTheTaxi core:needs "[\"free\", \"?cav\"]" .
+auto:CallTheTaxi core:adds "[\"called\", \"?p\", \"?cav\"]" .
+auto:CallTheTaxi core:fails "no taxi is free" .
+auto:CallTheTaxi core:right "MM-Send \"?cav\"" .
+auto:CallTheTaxi core:basis "The passenger calls from where it is, or waits at the rank (HailingATaxi, WaitingAtTheRank)." .
+auto:GiveTheDestination core:processAction "MM-Send" .
+auto:GiveTheDestination core:performer "Passenger" .
+auto:GiveTheDestination core:parameters "[\"?p\", \"?cav\", \"?d\"]" .
+auto:GiveTheDestination core:needs "[\"called\", \"?p\", \"?cav\"]" .
+auto:GiveTheDestination core:adds "[\"destinationIs\", \"?p\", \"?d\"]" .
+auto:GiveTheDestination core:fails "the destination is not known to the A-User of the CAV" .
+auto:GiveTheDestination core:right "MM-Send \"?cav\"" .
+auto:GiveTheDestination core:basis "Said once; it may be changed before the ride starts (ChangingTheDestination)." .
+auto:QuoteTheFare core:processAction "MM-Send" .
+auto:QuoteTheFare core:performer "HCIAUser" .
+auto:QuoteTheFare core:parameters "[\"?p\", \"?cav\", \"?fare\"]" .
+auto:QuoteTheFare core:needs "[\"destinationIs\", \"?p\", \"?d\"]" .
+auto:QuoteTheFare core:adds "[\"fareQuoted\", \"?p\", \"?fare\"]" .
+auto:QuoteTheFare core:right "MM-Send \"?p\"" .
+auto:QuoteTheFare core:basis "The fare is on a card of the taxi service." .
+auto:ConfirmTheFare core:processAction "MM-Send" .
+auto:ConfirmTheFare core:performer "Passenger" .
+auto:ConfirmTheFare core:parameters "[\"?p\", \"?cav\"]" .
+auto:ConfirmTheFare core:needs "[\"fareQuoted\", \"?p\", \"?fare\"]" .
+auto:ConfirmTheFare core:adds "[\"fareConfirmed\", \"?p\"]" .
+auto:ConfirmTheFare core:fails "the passenger does not agree: the ride is cancelled (CancellingTheRide)" .
+auto:ConfirmTheFare core:right "MM-Send \"?cav\"" .
+auto:ConfirmTheFare core:basis "No ride starts before the fare is confirmed." .
+auto:ComeToThePassenger core:processAction "MM-Move" .
+auto:ComeToThePassenger core:performer "CAVProcess" .
+auto:ComeToThePassenger core:parameters "[\"?p\", \"?cav\", \"?place\"]" .
+auto:ComeToThePassenger core:needs "[\"called\", \"?p\", \"?cav\"]" .
+auto:ComeToThePassenger core:needs "[\"fareConfirmed\", \"?p\"]" .
+auto:ComeToThePassenger core:needs "[\"at\", \"?p\", \"?place\"]" .
+auto:ComeToThePassenger core:adds "[\"at\", \"?cav\", \"?place\"]" .
+auto:ComeToThePassenger core:adds "[\"stopped\", \"?cav\"]" .
+auto:ComeToThePassenger core:removes "[\"free\", \"?cav\"]" .
+auto:ComeToThePassenger core:fails "an obstacle on the way" .
+auto:ComeToThePassenger core:fails "no Right to be at the place" .
+auto:ComeToThePassenger core:right "MM-Move \"?cav\"" .
+auto:ComeToThePassenger core:basis "The CAV is the Process that moves the Vehicle Item." .
+auto:GiveTheRightForTheRide core:processAction "MM-Send" .
+auto:GiveTheRightForTheRide core:performer "TaxiOperator" .
+auto:GiveTheRightForTheRide core:parameters "[\"?p\", \"?cav\", \"?place\"]" .
+auto:GiveTheRightForTheRide core:needs "[\"fareConfirmed\", \"?p\"]" .
+auto:GiveTheRightForTheRide core:needs "[\"at\", \"?cav\", \"?place\"]" .
+auto:GiveTheRightForTheRide core:needs "[\"at\", \"?p\", \"?place\"]" .
+auto:GiveTheRightForTheRide core:adds "[\"rightForRide\", \"?p\", \"?cav\"]" .
+auto:GiveTheRightForTheRide core:right "MM-Send \"?p\"" .
+auto:GiveTheRightForTheRide core:basis "Rule 2: a Process asked by another that holds the Right is granted it; here the Right is for the ride." .
+auto:OpenTheTaxiDoor core:processAction "Property Change" .
+auto:OpenTheTaxiDoor core:performer "CAVProcess" .
+auto:OpenTheTaxiDoor core:parameters "[\"?p\", \"?cav\"]" .
+auto:OpenTheTaxiDoor core:needs "[\"rightForRide\", \"?p\", \"?cav\"]" .
+auto:OpenTheTaxiDoor core:needs "[\"stopped\", \"?cav\"]" .
+auto:OpenTheTaxiDoor core:adds "[\"doorOpen\", \"?cav\"]" .
+auto:OpenTheTaxiDoor core:fails "no Right for the ride" .
+auto:OpenTheTaxiDoor core:right "Property Change \"?cav\"" .
+auto:OpenTheTaxiDoor core:basis "The CAV opens the door with a Property Change; the passenger does not." .
+auto:GetIn core:processAction "MM-Animate" .
+auto:GetIn core:performer "Passenger" .
+auto:GetIn core:parameters "[\"?p\", \"?cav\", \"?place\"]" .
+auto:GetIn core:needs "[\"doorOpen\", \"?cav\"]" .
+auto:GetIn core:needs "[\"at\", \"?p\", \"?place\"]" .
+auto:GetIn core:needs "[\"at\", \"?cav\", \"?place\"]" .
+auto:GetIn core:adds "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:GetIn core:removes "[\"at\", \"?p\", \"?place\"]" .
+auto:GetIn core:fails "no Right to be in the taxi" .
+auto:GetIn core:right "MM-Animate \"?cav\"" .
+auto:GetIn core:basis "The passenger takes the seat and fastens the seat belt (TakingTheSeat, FasteningTheSeatBelt)." .
+auto:CloseTheTaxiDoor core:processAction "Property Change" .
+auto:CloseTheTaxiDoor core:performer "CAVProcess" .
+auto:CloseTheTaxiDoor core:parameters "[\"?p\", \"?cav\"]" .
+auto:CloseTheTaxiDoor core:needs "[\"doorOpen\", \"?cav\"]" .
+auto:CloseTheTaxiDoor core:needs "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:CloseTheTaxiDoor core:removes "[\"doorOpen\", \"?cav\"]" .
+auto:CloseTheTaxiDoor core:right "Property Change \"?cav\"" .
+auto:CloseTheTaxiDoor core:basis "The ride does not start with a door open." .
+auto:ChooseTheRoute core:processAction "MM-Send" .
+auto:ChooseTheRoute core:performer "HCIAUser" .
+auto:ChooseTheRoute core:parameters "[\"?p\", \"?cav\", \"?d\"]" .
+auto:ChooseTheRoute core:needs "[\"destinationIs\", \"?p\", \"?d\"]" .
+auto:ChooseTheRoute core:needs "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:ChooseTheRoute core:adds "[\"route\", \"?cav\", \"?d\"]" .
+auto:ChooseTheRoute core:fails "no route to the destination" .
+auto:ChooseTheRoute core:right "MM-Send \"?p\"" .
+auto:ChooseTheRoute core:basis "Chosen by the A-User of the CAV, or selected by the passenger (SelectingARoute)." .
+auto:SetOff core:processAction "MM-Move" .
+auto:SetOff core:performer "CAVProcess" .
+auto:SetOff core:parameters "[\"?p\", \"?cav\", \"?d\"]" .
+auto:SetOff core:needs "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:SetOff core:needs "[\"route\", \"?cav\", \"?d\"]" .
+auto:SetOff core:needs "[\"stopped\", \"?cav\"]" .
+auto:SetOff core:needs "[\"not\", [\"doorOpen\", \"?cav\"]]" .
+auto:SetOff core:adds "[\"moving\", \"?cav\"]" .
+auto:SetOff core:removes "[\"stopped\", \"?cav\"]" .
+auto:SetOff core:fails "a door is open" .
+auto:SetOff core:fails "the road is blocked" .
+auto:SetOff core:right "MM-Move \"?cav\"" .
+auto:SetOff core:basis "The CAV moves the Vehicle Item along the route." .
+auto:StopAtTheLight core:processAction "MM-Move" .
+auto:StopAtTheLight core:performer "CAVProcess" .
+auto:StopAtTheLight core:parameters "[\"?p\", \"?cav\", \"?l\"]" .
+auto:StopAtTheLight core:needs "[\"moving\", \"?cav\"]" .
+auto:StopAtTheLight core:needs "[\"redLight\", \"?l\"]" .
+auto:StopAtTheLight core:adds "[\"stopped\", \"?cav\"]" .
+auto:StopAtTheLight core:removes "[\"moving\", \"?cav\"]" .
+auto:StopAtTheLight core:right "MM-Move \"?cav\"" .
+auto:StopAtTheLight core:basis "The stop line is where the car stops; the traffic light is a Signal of the road." .
+auto:GoOnAtGreen core:processAction "MM-Move" .
+auto:GoOnAtGreen core:performer "CAVProcess" .
+auto:GoOnAtGreen core:parameters "[\"?p\", \"?cav\", \"?l\"]" .
+auto:GoOnAtGreen core:needs "[\"stopped\", \"?cav\"]" .
+auto:GoOnAtGreen core:needs "[\"greenLight\", \"?l\"]" .
+auto:GoOnAtGreen core:needs "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:GoOnAtGreen core:adds "[\"moving\", \"?cav\"]" .
+auto:GoOnAtGreen core:removes "[\"stopped\", \"?cav\"]" .
+auto:GoOnAtGreen core:fails "something in the way" .
+auto:GoOnAtGreen core:right "MM-Move \"?cav\"" .
+auto:GoOnAtGreen core:basis "It does not go before the light is green." .
+auto:ArriveAtTheDestination core:processAction "MM-Move" .
+auto:ArriveAtTheDestination core:performer "CAVProcess" .
+auto:ArriveAtTheDestination core:parameters "[\"?p\", \"?cav\", \"?d\"]" .
+auto:ArriveAtTheDestination core:needs "[\"moving\", \"?cav\"]" .
+auto:ArriveAtTheDestination core:needs "[\"nearDestination\", \"?cav\", \"?d\"]" .
+auto:ArriveAtTheDestination core:adds "[\"at\", \"?cav\", \"?d\"]" .
+auto:ArriveAtTheDestination core:adds "[\"stopped\", \"?cav\"]" .
+auto:ArriveAtTheDestination core:removes "[\"moving\", \"?cav\"]" .
+auto:ArriveAtTheDestination core:fails "the kerb side is not free" .
+auto:ArriveAtTheDestination core:right "MM-Move \"?cav\"" .
+auto:ArriveAtTheDestination core:basis "It stops on the kerb side; the A-User says that the ride has arrived (AnnouncingTheArrival)." .
+auto:OpenTheDoorAtTheDestination core:processAction "Property Change" .
+auto:OpenTheDoorAtTheDestination core:performer "CAVProcess" .
+auto:OpenTheDoorAtTheDestination core:parameters "[\"?p\", \"?cav\", \"?d\"]" .
+auto:OpenTheDoorAtTheDestination core:needs "[\"at\", \"?cav\", \"?d\"]" .
+auto:OpenTheDoorAtTheDestination core:needs "[\"stopped\", \"?cav\"]" .
+auto:OpenTheDoorAtTheDestination core:needs "[\"rightForRide\", \"?p\", \"?cav\"]" .
+auto:OpenTheDoorAtTheDestination core:adds "[\"doorOpen\", \"?cav\"]" .
+auto:OpenTheDoorAtTheDestination core:right "Property Change \"?cav\"" .
+auto:OpenTheDoorAtTheDestination core:basis "The Right for the ride is still held: it is taken back after the passenger is out." .
+auto:StopTheCav core:processAction "MM-Move" .
+auto:StopTheCav core:performer "CAVProcess" .
+auto:StopTheCav core:parameters "[\"?p\", \"?cav\"]" .
+auto:StopTheCav core:needs "[\"moving\", \"?cav\"]" .
+auto:StopTheCav core:adds "[\"stopped\", \"?cav\"]" .
+auto:StopTheCav core:removes "[\"moving\", \"?cav\"]" .
+auto:StopTheCav core:fails "the CAV cannot stop safely here" .
+auto:StopTheCav core:right "MM-Move \"?cav\"" .
+auto:StopTheCav core:basis "The CAV is the Process that moves the Vehicle Item; it stops it at a safe place on the kerb side." .
+auto:StopTheCav core:wdl "perform (MMM-PAT-V3.0) MM-Move Nil \"?cav\" With \"Speed=0\"" .
+auto:LetThePassengerOut core:processAction "Property Change" .
+auto:LetThePassengerOut core:performer "HCIAUser" .
+auto:LetThePassengerOut core:parameters "[\"?p\", \"?cav\"]" .
+auto:LetThePassengerOut core:needs "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:LetThePassengerOut core:needs "[\"stopped\", \"?cav\"]" .
+auto:LetThePassengerOut core:adds "[\"doorOpen\", \"?cav\"]" .
+auto:LetThePassengerOut core:fails "the CAV cannot stop safely here" .
+auto:LetThePassengerOut core:right "Property Change \"?cav\"" .
+auto:LetThePassengerOut core:basis "The passenger asks to get out; the A-User of the CAV says it back and, on the yes, has the CAV stop and open the door. The passenger gets out by themself (GetOut)." .
+auto:LetThePassengerOut core:wdl "perform (MMM-PAT-V3.0) Property Change Nil \"?cav\" With \"OpenState=Open\"" .
+auto:GetOut core:processAction "MM-Animate" .
+auto:GetOut core:performer "Passenger" .
+auto:GetOut core:parameters "[\"?p\", \"?cav\", \"?d\"]" .
+auto:GetOut core:needs "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:GetOut core:needs "[\"doorOpen\", \"?cav\"]" .
+auto:GetOut core:needs "[\"at\", \"?cav\", \"?d\"]" .
+auto:GetOut core:adds "[\"at\", \"?p\", \"?d\"]" .
+auto:GetOut core:removes "[\"aboard\", \"?p\", \"?cav\"]" .
+auto:GetOut core:right "MM-Animate \"?cav\"" .
+auto:GetOut core:basis "The passenger leaves the taxi." .
+auto:TakeTheRightBack core:processAction "MM-Send" .
+auto:TakeTheRightBack core:performer "TaxiOperator" .
+auto:TakeTheRightBack core:parameters "[\"?p\", \"?cav\"]" .
+auto:TakeTheRightBack core:needs "[\"rightForRide\", \"?p\", \"?cav\"]" .
+auto:TakeTheRightBack core:needs "[\"not\", [\"aboard\", \"?p\", \"?cav\"]]" .
+auto:TakeTheRightBack core:removes "[\"rightForRide\", \"?p\", \"?cav\"]" .
+auto:TakeTheRightBack core:right "MM-Send \"?p\"" .
+auto:TakeTheRightBack core:basis "After the passenger is out." .
+auto:ReturnToTheBay core:processAction "MM-Move" .
+auto:ReturnToTheBay core:performer "CAVProcess" .
+auto:ReturnToTheBay core:parameters "[\"?p\", \"?cav\"]" .
+auto:ReturnToTheBay core:needs "[\"not\", [\"aboard\", \"?p\", \"?cav\"]]" .
+auto:ReturnToTheBay core:needs "[\"not\", [\"rightForRide\", \"?p\", \"?cav\"]]" .
+auto:ReturnToTheBay core:adds "[\"free\", \"?cav\"]" .
+auto:ReturnToTheBay core:right "MM-Move \"?cav\"" .
+auto:ReturnToTheBay core:basis "The taxi is free again at a bay." .

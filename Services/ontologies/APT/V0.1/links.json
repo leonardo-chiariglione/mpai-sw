@@ -1,0 +1,94 @@
+{
+ "Senses": {
+  "EntranceHall": {
+   "Sense": "02718424-n",
+   "Lemma": "entrance hall",
+   "Lead": "in the"
+  },
+  "LivingRoom": {
+   "Sense": "03685038-n",
+   "Lemma": "living room",
+   "Lead": "in the"
+  },
+  "Kitchen": {
+   "Sense": "03625099-n",
+   "Lemma": "kitchen",
+   "Lead": "in the"
+  },
+  "Bedroom": {
+   "Sense": "02824762-n",
+   "Lemma": "bedroom",
+   "Lead": "in the"
+  },
+  "Bathroom": {
+   "Sense": "02810916-n",
+   "Lemma": "bathroom",
+   "Lead": "in the"
+  },
+  "FrontDoor": {
+   "Sense": "03404155-n",
+   "Lemma": "front door",
+   "Lead": "the"
+  },
+  "Doorbell": {
+   "Sense": "03227219-n",
+   "Lemma": "doorbell",
+   "Lead": "the"
+  },
+  "Sofa": {
+   "Sense": "04263630-n",
+   "Lemma": "sofa",
+   "Lead": "the"
+  },
+  "Chair": {
+   "Sense": "03005231-n",
+   "Lemma": "chair",
+   "Lead": "a"
+  },
+  "Table": {
+   "Sense": "04386330-n",
+   "Lemma": "table",
+   "Lead": "the"
+  },
+  "Resident": {
+   "Sense": "10543112-n",
+   "Lemma": "resident",
+   "Lead": "the"
+  },
+  "Guest": {
+   "Sense": "10170460-n",
+   "Lemma": "guest",
+   "Lead": "a"
+  },
+  "Visitor": {
+   "Lemma": "visitor",
+   "Lead": "a"
+  }
+ },
+ "SameAs": {
+  "Visitor": "Visitor",
+  "Seat": "Seat",
+  "Sitting": "Sitting",
+  "Arriving": "Arriving",
+  "Inside": "Inside",
+  "Outside": "Outside"
+ },
+ "KindOf": {
+  "FrontDoor": "Door",
+  "InnerDoor": "Door",
+  "OpeningTheDoor": "OpeningADoor",
+  "ClosingTheDoor": "ClosingADoor"
+ },
+ "Relations": {
+  "isAt": "locatedAt",
+  "doneFrom": "doneAt",
+  "doneBy": "doneBy",
+  "followedBy": "followedBy",
+  "usedFor": "usedFor",
+  "shouldDo": "shouldDo",
+  "shouldNotDo": "shouldNotDo",
+  "realises": "realises"
+ },
+ "WorldNames": [],
+ "Keep": {}
+}

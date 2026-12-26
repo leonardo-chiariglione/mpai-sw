@@ -1,0 +1,483 @@
+{
+ "Senses": {
+  "TaxiRank": {
+   "Sense": "08535244-n",
+   "Lemma": "taxi rank",
+   "Lead": "the"
+  },
+  "LayBy": {
+   "Sense": "04027138-n",
+   "Lemma": "lay-by",
+   "Lead": "the"
+  },
+  "Apartment": {
+   "Sense": "02729230-n",
+   "Lemma": "apartment",
+   "Lead": "the"
+  },
+  "Home": {
+   "Sense": "08577045-n",
+   "Lemma": "home",
+   "Lead": ""
+  },
+  "Kerb": {
+   "Sense": "03153586-n",
+   "Lemma": "kerb",
+   "Lead": "the"
+  },
+  "Pavement": {
+   "Sense": "04222469-n",
+   "Lemma": "pavement",
+   "Lead": "the"
+  },
+  "CarPark": {
+   "Sense": "08633213-n",
+   "Lemma": "car park",
+   "Lead": "a"
+  },
+  "Destination": {
+   "Sense": "08585406-n",
+   "Lemma": "destination",
+   "Lead": "the"
+  },
+  "Cabin": {
+   "Sense": "02935403-n",
+   "Lemma": "cabin",
+   "Lead": "the"
+  },
+  "Street": {
+   "Sense": "04341737-n",
+   "Lemma": "street",
+   "Lead": "a"
+  },
+  "Avenue": {
+   "Sense": "02766477-n",
+   "Lemma": "avenue",
+   "Lead": "an"
+  },
+  "Lane": {
+   "Sense": "03645903-n",
+   "Lemma": "lane",
+   "Lead": "a"
+  },
+  "Junction": {
+   "Sense": "03610935-n",
+   "Lemma": "junction",
+   "Lead": "a"
+  },
+  "PedestrianCrossing": {
+   "Sense": "03910302-n",
+   "Lemma": "pedestrian crossing",
+   "Lead": "a"
+  },
+  "RoadSurface": {
+   "Sense": "04104621-n",
+   "Lemma": "road surface",
+   "Lead": "the"
+  },
+  "Bend": {
+   "Sense": "02832880-n",
+   "Lemma": "bend",
+   "Lead": "a"
+  },
+  "Straight": {
+   "Sense": "04338264-n",
+   "Lemma": "straight",
+   "Lead": "a"
+  },
+  "Hill": {
+   "Sense": "09325914-n",
+   "Lemma": "hill",
+   "Lead": "a"
+  },
+  "SpeedBump": {
+   "Sense": "04280778-n",
+   "Lemma": "speed bump",
+   "Lead": "a"
+  },
+  "SpeedLimit": {
+   "Sense": "06677218-n",
+   "Lemma": "speed limit",
+   "Lead": "the"
+  },
+  "OneWayStreet": {
+   "Sense": "03852854-n",
+   "Lemma": "one-way street",
+   "Lead": "a"
+  },
+  "Automobile": {
+   "Sense": "02961779-n",
+   "Lemma": "automobile",
+   "Lead": "an"
+  },
+  "Car": {
+   "Sense": "02961779-n",
+   "Lemma": "car",
+   "Lead": "a"
+  },
+  "Taxi": {
+   "Sense": "02934150-n",
+   "Lemma": "taxi",
+   "Lead": "a"
+  },
+  "ElectricAutomobile": {
+   "Sense": "03273701-n",
+   "Lemma": "electric automobile",
+   "Lead": "an"
+  },
+  "SeatBelt": {
+   "Sense": "04169767-n",
+   "Lemma": "seat belt",
+   "Lead": "the"
+  },
+  "Window": {
+   "Sense": "04595668-n",
+   "Lemma": "window",
+   "Lead": "the"
+  },
+  "Boot": {
+   "Sense": "03701391-n",
+   "Lemma": "boot",
+   "Lead": "the"
+  },
+  "Bonnet": {
+   "Sense": "03536090-n",
+   "Lemma": "bonnet",
+   "Lead": "the"
+  },
+  "Wheel": {
+   "Sense": "04582285-n",
+   "Lemma": "wheel",
+   "Lead": "a"
+  },
+  "Tyre": {
+   "Sense": "04447883-n",
+   "Lemma": "tyre",
+   "Lead": "a"
+  },
+  "Brake": {
+   "Sense": "02892666-n",
+   "Lemma": "brake",
+   "Lead": "the"
+  },
+  "SteeringWheel": {
+   "Sense": "04320641-n",
+   "Lemma": "steering wheel",
+   "Lead": "the"
+  },
+  "Accelerator": {
+   "Sense": "02673313-n",
+   "Lemma": "accelerator",
+   "Lead": "the"
+  },
+  "ElectricMotor": {
+   "Sense": "03277972-n",
+   "Lemma": "electric motor",
+   "Lead": "the"
+  },
+  "Battery": {
+   "Sense": "02813606-n",
+   "Lemma": "battery",
+   "Lead": "the"
+  },
+  "Headlamp": {
+   "Sense": "03509141-n",
+   "Lemma": "headlamp",
+   "Lead": "a"
+  },
+  "BrakeLight": {
+   "Sense": "07280695-n",
+   "Lemma": "brake light",
+   "Lead": "a"
+  },
+  "WindscreenWiper": {
+   "Sense": "04598049-n",
+   "Lemma": "windscreen wiper",
+   "Lead": "a"
+  },
+  "Mirror": {
+   "Sense": "03778568-n",
+   "Lemma": "mirror",
+   "Lead": "a"
+  },
+  "Dashboard": {
+   "Sense": "03167888-n",
+   "Lemma": "dashboard",
+   "Lead": "the"
+  },
+  "Taximeter": {
+   "Sense": "04403470-n",
+   "Lemma": "taximeter",
+   "Lead": "the"
+  },
+  "Roof": {
+   "Sense": "04112532-n",
+   "Lemma": "roof",
+   "Lead": "the"
+  },
+  "Windscreen": {
+   "Sense": "04597856-n",
+   "Lemma": "windscreen",
+   "Lead": "the"
+  },
+  "Bumper": {
+   "Sense": "02921979-n",
+   "Lemma": "bumper",
+   "Lead": "a"
+  },
+  "AirConditioning": {
+   "Sense": "02689238-n",
+   "Lemma": "air conditioning",
+   "Lead": "the"
+  },
+  "Luggage": {
+   "Sense": "02777635-n",
+   "Lemma": "luggage",
+   "Lead": "the"
+  },
+  "Camera": {
+   "Sense": "02946154-n",
+   "Lemma": "camera",
+   "Lead": "a"
+  },
+  "Lidar": {
+   "Sense": "03666947-n",
+   "Lemma": "lidar",
+   "Lead": "the"
+  },
+  "Radar": {
+   "Sense": "04046324-n",
+   "Lemma": "radar",
+   "Lead": "the"
+  },
+  "Speedometer": {
+   "Sense": "04280915-n",
+   "Lemma": "speedometer",
+   "Lead": "the"
+  },
+  "TrafficLight": {
+   "Sense": "06887235-n",
+   "Lemma": "traffic light",
+   "Lead": "a"
+  },
+  "RedLight": {
+   "Sense": "06887547-n",
+   "Lemma": "red light",
+   "Lead": "a"
+  },
+  "GreenLight": {
+   "Sense": "06887441-n",
+   "Lemma": "green light",
+   "Lead": "a"
+  },
+  "StopSign": {
+   "Sense": "92470663-n",
+   "Lemma": "stop sign",
+   "Lead": "a"
+  },
+  "Sound": {
+   "Sense": "04988388-n",
+   "Lemma": "sound",
+   "Lead": "a"
+  },
+  "Passenger": {
+   "Sense": "10423621-n",
+   "Lemma": "passenger",
+   "Lead": "the"
+  },
+  "Driver": {
+   "Sense": "10054631-n",
+   "Lemma": "driver",
+   "Lead": "the"
+  },
+  "Rider": {
+   "Sense": "10423621-n",
+   "Lemma": "rider",
+   "Lead": "the"
+  },
+  "Pedestrian": {
+   "Sense": "10431800-n",
+   "Lemma": "pedestrian",
+   "Lead": "a"
+  },
+  "Cyclist": {
+   "Sense": "10005719-n",
+   "Lemma": "cyclist",
+   "Lead": "a"
+  },
+  "Ride": {
+   "Sense": "00308457-n",
+   "Lemma": "ride",
+   "Lead": "the"
+  },
+  "Trip": {
+   "Sense": "00309196-n",
+   "Lemma": "trip",
+   "Lead": "the"
+  },
+  "Booking": {
+   "Sense": "01220817-n",
+   "Lemma": "booking",
+   "Lead": "the"
+  },
+  "Fare": {
+   "Sense": "13329169-n",
+   "Lemma": "fare",
+   "Lead": "the"
+  },
+  "Payment": {
+   "Sense": "13299398-n",
+   "Lemma": "payment",
+   "Lead": "the"
+  },
+  "Receipt": {
+   "Sense": "06532213-n",
+   "Lemma": "receipt",
+   "Lead": "the"
+  },
+  "Route": {
+   "Sense": "08633886-n",
+   "Lemma": "route",
+   "Lead": "the"
+  },
+  "OfflineMap": {
+   "Sense": "03725654-n",
+   "Lemma": "map",
+   "Lead": "the"
+  },
+  "Belongings": {
+   "Sense": "13265007-n",
+   "Lemma": "belongings",
+   "Lead": "the"
+  },
+  "Message": {
+   "Sense": "06263820-n",
+   "Lemma": "message",
+   "Lead": "a"
+  },
+  "Reason": {
+   "Sense": "06752739-n",
+   "Lemma": "reason",
+   "Lead": "the"
+  },
+  "Weather": {
+   "Sense": "11545095-n",
+   "Lemma": "weather",
+   "Lead": "the"
+  },
+  "Time": {
+   "Sense": "15154879-n",
+   "Lemma": "time",
+   "Lead": "the"
+  },
+  "Speed": {
+   "Sense": "15307914-n",
+   "Lemma": "speed",
+   "Lead": "the"
+  },
+  "Distance": {
+   "Sense": "05136830-n",
+   "Lemma": "distance",
+   "Lead": "the"
+  },
+  "Duration": {
+   "Sense": "15158573-n",
+   "Lemma": "duration",
+   "Lead": "the"
+  },
+  "Range": {
+   "Sense": "05631411-n",
+   "Lemma": "range",
+   "Lead": "the"
+  },
+  "Acceleration": {
+   "Sense": "15300837-n",
+   "Lemma": "acceleration",
+   "Lead": "the"
+  },
+  "Heading": {
+   "Sense": "08698626-n",
+   "Lemma": "heading",
+   "Lead": "the"
+  },
+  "Position": {
+   "Sense": "08639173-n",
+   "Lemma": "position",
+   "Lead": "the"
+  },
+  "Temperature": {
+   "Sense": "05018974-n",
+   "Lemma": "temperature",
+   "Lead": "the"
+  },
+  "Visibility": {
+   "Sense": "05024624-n",
+   "Lemma": "visibility",
+   "Lead": "the"
+  },
+  "Visitor": {
+   "Lemma": "visitor",
+   "Lead": "a"
+  },
+  "Door": {
+   "Lemma": "door",
+   "Lead": "the"
+  },
+  "Seat": {
+   "Lemma": "seat",
+   "Lead": "the"
+  },
+  "Inside": {
+   "Lemma": "inside",
+   "Lead": ""
+  },
+  "Outside": {
+   "Lemma": "outside",
+   "Lead": ""
+  },
+  "Horn": {
+   "Sense": "02764839-n",
+   "Lemma": "horn",
+   "Lead": "the"
+  }
+ },
+ "SameAs": {
+  "Visitor": "Visitor",
+  "Seat": "Seat",
+  "Inside": "Inside",
+  "Outside": "Outside",
+  "Arriving": "Arriving",
+  "TakingTheSeat": "Sitting",
+  "Door": "Door"
+ },
+ "KindOf": {
+  "PassengerDoor": "Door",
+  "PassengerSeat": "Seat",
+  "OpeningTheDoor": "OpeningADoor",
+  "ClosingTheDoor": "ClosingADoor"
+ },
+ "Relations": {
+  "locatedAt": "locatedAt",
+  "doneAt": "doneAt",
+  "doneBy": "doneBy",
+  "followedBy": "followedBy",
+  "usedFor": "usedFor",
+  "shouldDo": "shouldDo",
+  "shouldNotDo": "shouldNotDo",
+  "realises": "realises"
+ },
+ "WorldNames": [
+  "MPAIBuilding",
+  "MetaverseSquare",
+  "EntrancePlaza",
+  "Roundabout",
+  "Park",
+  "ProvingGround",
+  "Stadium",
+  "Library",
+  "Cafe",
+  "ApartmentStreet",
+  "StadiumStreet"
+ ],
+ "Keep": {}
+}

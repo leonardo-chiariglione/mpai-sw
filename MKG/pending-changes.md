@@ -3116,3 +3116,5 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 2026-12-26 - MMC V2.5: Proposition header is MMC-PRP-V2.5 (was MMC-BLF-V2.5), also in the MMM V3.0 API file; Discourse Structure Representation is V2.5 and now in Services/schemas. Both uploaded; the two data type pages and the MMC Data Types list link to services.mpai.community.
 
 2026-12-26 - PGM-ATU: Interpretation in Context gives Dialogue Act (MMC-TEE), Propositions (MMC-PRP) and Semantic Relations (MMC-SRD) for each sentence received as Text Descriptors; Prompt Planning and Formatting and Planning receive them; Prompt Planning and Formatting also receives Context Descriptors (Prompt Creation topology: Input Prompt Demultiplexing to Prompt Planning and Formatting). PGM1/V1.0/AIMs schemas, deck (slides 61, 62) and web pages updated.
+
+2026-12-26 - Ontologies: new core ontology (Services/ontologies/CORE/V0.1); apartment and automobile (V0.1) now import it and name senses of Open English WordNet 2024 instead of writing words; their vocabulary and planning files are unchanged.

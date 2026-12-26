@@ -62,31 +62,40 @@ def planner_file(actions):
     return json.dumps({'Draft': True, 'Actions': [plain(a) for a in actions]}, indent=2, ensure_ascii=False) + '\n'
 
 
-def turtle(prefix, base, actions, facts, plan_kind, q):
-    """The annotation properties, the facts and what each Action needs and changes, as Turtle. q quotes a string as a language-tagged literal."""
+def turtle(prefix, base, actions, facts, plan_kind, q, form=None, shared=()):
+    """The annotation properties, the facts and what each Action needs and changes, as Turtle. q quotes a string as a language-tagged literal.
+    form: the prefix of the ontology that declares the form of an Action (the core); without it the ontology declares the form itself."""
+    f_ = form or prefix
     props = ['processAction', 'performer', 'askedBy', 'parameters', 'needs', 'adds', 'removes', 'fails', 'basis', 'right', 'wdl', 'answer', 'also']
     lit = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
-    out = ['', '%s:Fact a owl:Class ; rdfs:label "Fact"@en ; rdfs:comment "A relation of the facts Planning reasons over: an Action needs, adds and removes facts of these relations."@en .' % prefix]
-    out += ['%s:%s a owl:AnnotationProperty ; rdfs:label "%s"@en .' % (prefix, p, p) for p in props]
-    out += ['%s:planKind a owl:AnnotationProperty ; rdfs:label "plan kind"@en .' % prefix]
-    out += ['<%s> %s:planKind %s .' % (base[:-1], prefix, q(plan_kind))]
+    out = ['']
+    if not form:
+        out += ['%s:Fact a owl:Class ; rdfs:label "Fact"@en ; rdfs:comment "A relation of the facts Planning reasons over: an Action needs, adds and removes facts of these relations."@en .' % prefix]
+        out += ['%s:%s a owl:AnnotationProperty ; rdfs:label "%s"@en .' % (prefix, p, p) for p in props]
+        out += ['%s:planKind a owl:AnnotationProperty ; rdfs:label "plan kind"@en .' % prefix]
+        out += ['%s:arity a owl:AnnotationProperty ; rdfs:label "number of words"@en .' % prefix]
+    out += ['<%s> %s:planKind %s .' % (base[:-1], f_, q(plan_kind))]
     for name, (arity, said) in facts.items():
-        out.append('%s:fact_%s a owl:NamedIndividual, %s:Fact ; rdfs:label %s ; %s:arity %d .' % (prefix, name, prefix, q(said), prefix, arity))
-    out.append('%s:arity a owl:AnnotationProperty ; rdfs:label "number of words"@en .' % prefix)
+        if name in shared:
+            assert shared[name] == (arity, said), (prefix, name, 'differs from the fact of the core')
+            out.append('%s:fact_%s owl:sameAs %s:fact_%s .' % (prefix, name, f_, name))
+            continue
+        out.append('%s:fact_%s a owl:NamedIndividual, %s:Fact ; rdfs:label %s ; %s:arity %d .' % (prefix, name, f_, q(said), f_, arity))
     for a in actions:
-        i = a['_Id']
-        out.append('%s:%s %s:processAction %s ; %s:performer %s .' % (prefix, i, prefix, lit(a['Action']), prefix, lit(a['Performer'])))
-        if 'AskedBy' in a: out.append('%s:%s %s:askedBy %s .' % (prefix, i, prefix, lit(a['AskedBy'])))
-        out.append('%s:%s %s:parameters %s .' % (prefix, i, prefix, lit(json.dumps(a['Parameters'], ensure_ascii=False))))
+        i = '%s:%s' % (prefix, a['_Id'])
+        say = lambda p, v: out.append('%s %s:%s %s .' % (i, f_, p, v))
+        say('processAction', lit(a['Action'])); say('performer', lit(a['Performer']))
+        if 'AskedBy' in a: say('askedBy', lit(a['AskedBy']))
+        say('parameters', lit(json.dumps(a['Parameters'], ensure_ascii=False)))
         for key in ('Needs', 'Adds', 'Removes'):
-            for f in a[key]:
-                out.append('%s:%s %s:%s %s .' % (prefix, i, prefix, key.lower(), lit(json.dumps(f, ensure_ascii=False))))
-        for f in a['Fails']: out.append('%s:%s %s:fails %s .' % (prefix, i, prefix, lit(f)))
-        if a.get('Right'): out.append('%s:%s %s:right %s .' % (prefix, i, prefix, lit(a['Right'])))
-        out.append('%s:%s %s:basis %s .' % (prefix, i, prefix, lit(a['Basis'])))
-        for line in a.get('WDL', []): out.append('%s:%s %s:wdl %s .' % (prefix, i, prefix, lit(line)))
-        if a.get('Answer'): out.append('%s:%s %s:answer %s .' % (prefix, i, prefix, lit(a['Answer'])))
-        if a.get('Also'): out.append('%s:%s %s:also %s .' % (prefix, i, prefix, lit(a['Also'])))
+            for fact in a[key]:
+                say(key.lower(), lit(json.dumps(fact, ensure_ascii=False)))
+        for why in a['Fails']: say('fails', lit(why))
+        if a.get('Right'): say('right', lit(a['Right']))
+        say('basis', lit(a['Basis']))
+        for line in a.get('WDL', []): say('wdl', lit(line))
+        if a.get('Answer'): say('answer', lit(a['Answer']))
+        if a.get('Also'): say('also', lit(a['Also']))
     return out
 
 

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:core="https://ontologies.mpai.community/CORE/V0.1/core#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Sitting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Activity"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-01988916-v"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#followedBy"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#sense">
+    <rdfs:comment xml:lang="en">The sense of a lexicon that names the concept.</rdfs:comment>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#removes"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Visitor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Role"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-10776861-n"/>
+  </owl:Class>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#wdl"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#OpeningADoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Activity"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-01348685-v"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#doneAt"/>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/CORE/V0.1/core">
+    <rdfs:label xml:lang="en">Core</rdfs:label>
+    <owl:versionInfo>0.1</owl:versionInfo>
+    <rdfs:comment xml:lang="en">A draft: not published, not part of a standard. Senses are those of Open English WordNet 2024 (CC BY 4.0, Princeton WordNet and the Open English WordNet team).</rdfs:comment>
+  </owl:Ontology>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#needs"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#worldName">
+    <rdfs:comment xml:lang="en">A name in one world, to be held by that world's data.</rdfs:comment>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Door">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Thing"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-03226423-n"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#realises"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Inside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Place"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-08605849-n"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#ClosingADoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Activity"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-01347791-v"/>
+  </owl:Class>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#fails"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#locatedAt"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Action"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#shouldDo"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#doneBy"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#arity"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#basis"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Seat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Thing"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-04168419-n"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Outside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Place"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-08631168-n"/>
+  </owl:Class>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#adds"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#performer"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#parameters"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#answer"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Arriving">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Activity"/>
+    <core:sense rdf:resource="https://en-word.net/id/oewn-02009962-v"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#fact_at">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CORE/V0.1/core#Fact"/>
+    <rdfs:label xml:lang="en">{0} is at {1}</rdfs:label>
+    <core:arity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</core:arity>
+  </owl:NamedIndividual>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#right"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#askedBy"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#shouldNotDo"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#partOf"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#also"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#planKind"/>
+  <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#processAction"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#usedFor"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Fact">
+    <rdfs:comment xml:lang="en">A relation of the facts an Action needs, adds and removes.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Thing"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Activity"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Place"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CORE/V0.1/core#Role"/>
+</rdf:RDF>

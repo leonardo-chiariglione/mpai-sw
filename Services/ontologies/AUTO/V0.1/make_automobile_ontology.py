@@ -25,54 +25,54 @@ KINDS = ['Place', 'Road', 'Vehicle', 'Part', 'Sensor', 'Signal', 'Role', 'Thing'
 # ---- the terms by kind: (id, the words for it)
 BY_KIND = {
     'Place': [
-        ('MPAIBuilding', 'the MPAI building'), ('MetaverseSquare', 'the Metaverse Square'), ('EntrancePlaza', 'the Entrance Plaza'), ('TaxiRank', 'the taxi rank'),
-        ('TaxiBay', 'a bay of the taxi rank'), ('LayBy', 'the lay-by'), ('Roundabout', 'the Roundabout'), ('Park', 'the Park'), ('ProvingGround', 'the Proving Ground'),
-        ('Stadium', 'the Stadium'), ('Apartment', 'the apartment'), ('FrontOfTheApartment', 'in front of the apartment'), ('Library', 'the Library'), ('Cafe', 'the Cafe'),
-        ('Home', 'home'), ('Kerb', 'the kerb'), ('Pavement', 'the pavement'), ('CarPark', 'a car park'), ('ChargingPoint', 'a charging point'),
-        ('Origin', 'where the ride starts'), ('Destination', 'the destination'), ('PickUpPoint', 'the pick-up point'), ('DropOffPoint', 'the drop-off point'),
-        ('WayPoint', 'a way point'), ('IntermediateStop', 'a stop on the way'), ('Outside', 'outside'), ('Inside', 'inside'), ('Cabin', 'the cabin'),
+        ('MPAIBuilding', 'the MPAI building'), ('MetaverseSquare', 'the Metaverse Square'), ('EntrancePlaza', 'the Entrance Plaza'), ('TaxiRank', None),
+        ('TaxiBay', 'a bay of the taxi rank'), ('LayBy', None), ('Roundabout', 'the Roundabout'), ('Park', 'the Park'), ('ProvingGround', 'the Proving Ground'),
+        ('Stadium', 'the Stadium'), ('Apartment', None), ('FrontOfTheApartment', 'in front of the apartment'), ('Library', 'the Library'), ('Cafe', 'the Cafe'),
+        ('Home', None), ('Kerb', None), ('Pavement', None), ('CarPark', None), ('ChargingPoint', 'a charging point'),
+        ('Origin', 'where the ride starts'), ('Destination', None), ('PickUpPoint', 'the pick-up point'), ('DropOffPoint', 'the drop-off point'),
+        ('WayPoint', 'a way point'), ('IntermediateStop', 'a stop on the way'), ('Outside', None), ('Inside', None), ('Cabin', None),
     ],
     'Road': [
-        ('Street', 'a street'), ('Avenue', 'an avenue'), ('ApartmentStreet', 'Apartment Street'), ('StadiumStreet', 'Stadium Street'), ('Lane', 'a lane'),
-        ('Junction', 'a junction'), ('RoundaboutEntry', 'the entry of the Roundabout'), ('RoundaboutExit', 'an exit of the Roundabout'), ('PedestrianCrossing', 'a pedestrian crossing'),
-        ('StopLine', 'the stop line'), ('RoadSurface', 'the road surface'), ('Bend', 'a bend'), ('Straight', 'a straight'), ('Hill', 'a hill'), ('SpeedBump', 'a speed bump'),
-        ('SpeedLimit', 'the speed limit'), ('RoadEdge', 'the edge of the road'), ('RoadWorks', 'road works'), ('OneWayStreet', 'a one-way street'),
+        ('Street', None), ('Avenue', None), ('ApartmentStreet', 'Apartment Street'), ('StadiumStreet', 'Stadium Street'), ('Lane', None),
+        ('Junction', None), ('RoundaboutEntry', 'the entry of the Roundabout'), ('RoundaboutExit', 'an exit of the Roundabout'), ('PedestrianCrossing', None),
+        ('StopLine', 'the stop line'), ('RoadSurface', None), ('Bend', None), ('Straight', None), ('Hill', None), ('SpeedBump', None),
+        ('SpeedLimit', None), ('RoadEdge', 'the edge of the road'), ('RoadWorks', 'road works'), ('OneWayStreet', None),
     ],
     'Vehicle': [
-        ('Automobile', 'an automobile'), ('Car', 'a car'), ('Saloon', 'a saloon car'), ('Taxi', 'a taxi'), ('PersonalCAV', 'my CAV, the personal CAV of its H-User'),
-        ('ElectricAutomobile', 'an electric automobile'), ('ConnectedAutonomousVehicle', 'a connected autonomous vehicle'),
+        ('Automobile', None), ('Car', None), ('Saloon', 'a saloon car'), ('Taxi', None), ('PersonalCAV', 'my CAV, the personal CAV of its H-User'),
+        ('ElectricAutomobile', None), ('ConnectedAutonomousVehicle', 'a connected autonomous vehicle'),
     ],
     'Part': [
-        ('Door', 'the door'), ('PassengerDoor', 'the door for the passenger'), ('Seat', 'the seat'), ('PassengerSeat', 'the passenger seat'), ('SeatBelt', 'the seat belt'),
-        ('Window', 'the window'), ('Boot', 'the boot'), ('Bonnet', 'the bonnet'), ('Wheel', 'a wheel'), ('Tyre', 'a tyre'), ('Brake', 'the brake'), ('SteeringWheel', 'the steering wheel'),
-        ('Accelerator', 'the accelerator'), ('ElectricMotor', 'the electric motor'), ('Battery', 'the battery'), ('ChargingPort', 'the charging port'), ('Headlamp', 'a headlamp'),
-        ('BrakeLight', 'a brake light'), ('IndicatorLight', 'an indicator light'), ('HazardLights', 'the hazard lights'), ('Horn', 'the horn'), ('WindscreenWiper', 'a windscreen wiper'),
-        ('Mirror', 'a mirror'), ('Dashboard', 'the dashboard'), ('Display', 'the display of the cabin'), ('Speaker', 'the speaker of the cabin'), ('CabinMicrophone', 'the microphone of the cabin'),
-        ('TaxiSign', 'the TAXI sign on the roof'), ('Taximeter', 'the taximeter'), ('Roof', 'the roof'), ('Windscreen', 'the windscreen'), ('Bumper', 'a bumper'),
-        ('DoorLock', 'the lock of the door'), ('ChildLock', 'the child lock'), ('AirConditioning', 'the air conditioning'), ('Handle', 'the door handle'), ('Luggage', 'the luggage'),
+        ('Door', None), ('PassengerDoor', 'the door for the passenger'), ('Seat', None), ('PassengerSeat', 'the passenger seat'), ('SeatBelt', None),
+        ('Window', None), ('Boot', None), ('Bonnet', None), ('Wheel', None), ('Tyre', None), ('Brake', None), ('SteeringWheel', None),
+        ('Accelerator', None), ('ElectricMotor', None), ('Battery', None), ('ChargingPort', 'the charging port'), ('Headlamp', None),
+        ('BrakeLight', None), ('IndicatorLight', 'an indicator light'), ('HazardLights', 'the hazard lights'), ('Horn', None), ('WindscreenWiper', None),
+        ('Mirror', None), ('Dashboard', None), ('Display', 'the display of the cabin'), ('Speaker', 'the speaker of the cabin'), ('CabinMicrophone', 'the microphone of the cabin'),
+        ('TaxiSign', 'the TAXI sign on the roof'), ('Taximeter', None), ('Roof', None), ('Windscreen', None), ('Bumper', None),
+        ('DoorLock', 'the lock of the door'), ('ChildLock', 'the child lock'), ('AirConditioning', None), ('Handle', 'the door handle'), ('Luggage', None),
     ],
     'Sensor': [
-        ('Camera', 'a camera'), ('OutsideCamera', 'the camera outside the vehicle'), ('CabinCamera', 'the camera of the cabin'), ('Lidar', 'the lidar'), ('Radar', 'the radar'),
+        ('Camera', None), ('OutsideCamera', 'the camera outside the vehicle'), ('CabinCamera', 'the camera of the cabin'), ('Lidar', None), ('Radar', None),
         ('UltrasonicSensor', 'an ultrasonic sensor'), ('PositioningReceiver', 'the positioning receiver'), ('WheelSpeedSensor', 'the wheel speed sensor'),
-        ('InertialUnit', 'the inertial unit'), ('Speedometer', 'the speedometer'), ('BatteryGauge', 'the battery gauge'), ('RainSensor', 'the rain sensor'),
+        ('InertialUnit', 'the inertial unit'), ('Speedometer', None), ('BatteryGauge', 'the battery gauge'), ('RainSensor', 'the rain sensor'),
     ],
     'Signal': [
-        ('TrafficLight', 'a traffic light'), ('RedLight', 'a red light'), ('AmberLight', 'an amber light'), ('GreenLight', 'a green light'), ('StopSign', 'a stop sign'),
-        ('GiveWaySign', 'a give-way sign'), ('SpeedLimitSign', 'a speed limit sign'), ('PedestrianSignal', 'a pedestrian signal'), ('Sound', 'a sound'),
+        ('TrafficLight', None), ('RedLight', None), ('AmberLight', 'an amber light'), ('GreenLight', None), ('StopSign', None),
+        ('GiveWaySign', 'a give-way sign'), ('SpeedLimitSign', 'a speed limit sign'), ('PedestrianSignal', 'a pedestrian signal'), ('Sound', None),
         ('HornSound', 'the sound of the horn'), ('DoorSound', 'the sound of the door'),
     ],
     'Role': [
-        ('Passenger', 'the passenger'), ('Driver', 'the driver'), ('TaxiDriver', 'the driver of the taxi'), ('CAVProcess', 'the CAV, the Process that drives'),
-        ('HCIAUser', 'the A-User of the Human-CAV Interaction'), ('Owner', 'the owner of the CAV'), ('Rider', 'the rider'), ('Pedestrian', 'a pedestrian'),
-        ('Cyclist', 'a cyclist'), ('OtherRoadUser', 'another road user'), ('TaxiOperator', 'the operator of the taxi service'), ('ProvingGroundService', 'the Proving Ground Service'),
-        ('HUser', 'the H-User'), ('Visitor', 'a visitor'),
+        ('Passenger', None), ('Driver', None), ('TaxiDriver', 'the driver of the taxi'), ('CAVProcess', 'the CAV, the Process that drives'),
+        ('HCIAUser', 'the A-User of the Human-CAV Interaction'), ('Owner', 'the owner of the CAV'), ('Rider', None), ('Pedestrian', None),
+        ('Cyclist', None), ('OtherRoadUser', 'another road user'), ('TaxiOperator', 'the operator of the taxi service'), ('ProvingGroundService', 'the Proving Ground Service'),
+        ('HUser', 'the H-User'), ('Visitor', None),
     ],
     'Thing': [
-        ('Ride', 'the ride'), ('Trip', 'the trip'), ('Booking', 'the booking'), ('Fare', 'the fare'), ('FareCard', 'the fare card'), ('Payment', 'the payment'), ('Receipt', 'the receipt'),
-        ('Route', 'the route'), ('LeastTimeRoute', 'the quickest route'), ('SightseeingRoute', 'a route for sightseeing'), ('AlternativeRoute', 'another route'),
-        ('RouteChoice', 'the choice of the route'), ('OfflineMap', 'the map'), ('RideRight', 'the Right for the ride'), ('DigitalKey', 'the digital key'),
-        ('Belongings', 'the belongings'), ('Message', 'a message'), ('ViewOfTheRoad', 'a view of the road'), ('ViewOfTheOutside', 'a view of the outside'),
-        ('Reason', 'the reason'), ('Rule', 'a rule of the road'), ('Weather', 'the weather'), ('Grip', 'the grip of the road'), ('Time', 'the time'),
+        ('Ride', None), ('Trip', None), ('Booking', None), ('Fare', None), ('FareCard', 'the fare card'), ('Payment', None), ('Receipt', None),
+        ('Route', None), ('LeastTimeRoute', 'the quickest route'), ('SightseeingRoute', 'a route for sightseeing'), ('AlternativeRoute', 'another route'),
+        ('RouteChoice', 'the choice of the route'), ('OfflineMap', None), ('RideRight', 'the Right for the ride'), ('DigitalKey', 'the digital key'),
+        ('Belongings', None), ('Message', None), ('ViewOfTheRoad', 'a view of the road'), ('ViewOfTheOutside', 'a view of the outside'),
+        ('Reason', None), ('Rule', 'a rule of the road'), ('Weather', None), ('Grip', 'the grip of the road'), ('Time', None),
     ],
     'State': [
         ('Free', 'free'), ('Hired', 'hired'), ('Waiting', 'waiting'), ('OnTheWay', 'on the way'), ('Arrived', 'arrived'), ('Aboard', 'aboard'), ('Moving', 'moving'), ('Stopped', 'stopped'),
@@ -81,9 +81,9 @@ BY_KIND = {
         ('Recognised', 'recognised'), ('NotRecognised', 'not recognised'), ('AtTheBay', 'at its bay'), ('Delayed', 'delayed'), ('Lost', 'lost'),
     ],
     'Quantity': [
-        ('Speed', 'the speed'), ('Distance', 'the distance'), ('Duration', 'the duration'), ('EstimatedArrival', 'the estimated time of arrival'), ('FareAmount', 'the amount of the fare'),
-        ('BatteryLevel', 'the level of the battery'), ('Range', 'the range'), ('Acceleration', 'the acceleration'), ('Heading', 'the heading'), ('Position', 'the position'),
-        ('Temperature', 'the temperature'), ('Visibility', 'the visibility'), ('DistanceToTheCarAhead', 'the distance to the car ahead'),
+        ('Speed', None), ('Distance', None), ('Duration', None), ('EstimatedArrival', 'the estimated time of arrival'), ('FareAmount', 'the amount of the fare'),
+        ('BatteryLevel', 'the level of the battery'), ('Range', None), ('Acceleration', None), ('Heading', None), ('Position', None),
+        ('Temperature', None), ('Visibility', None), ('DistanceToTheCarAhead', 'the distance to the car ahead'),
     ],
     'Activity': [
         # asking for a ride and paying
@@ -115,6 +115,13 @@ BY_KIND = {
 }
 
 TERMS = [(i, k, w) for k, items in BY_KIND.items() for i, w in items] + AK.terms(TA.ACTIONS)
+
+# ---- words from the lexicon, shared concepts from the core (links.json)
+import lexicon as LX
+sys.path.append(os.path.join(HERE, '..', '..', 'CORE', 'V0.1'))
+import make_core_ontology as CORE
+L = LX.Links(os.path.join(HERE, 'links.json'), CORE.senses())
+TERMS = [(i, k, L.words(i.rstrip('_'), w)) for i, k, w in TERMS]
 
 # ---- the relations: (id, kinds of the subject, kinds of the object, how a statement is said)
 RELATIONS = [
@@ -318,22 +325,24 @@ def write():
     q = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"@en'
     ident = lambda i: i.rstrip('_') if i.endswith('_') else i
     out = ['@prefix auto: <%s> .' % BASE, '@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .',
-           '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '',
+           '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', *L.header(BASE)[0], '',
            '<%s> a owl:Ontology ; rdfs:label "The automobile"@en ; owl:versionInfo "0.1" ;' % BASE[:-1],
-           '    rdfs:comment "A draft: not published, not part of a standard. The vocabulary of an automobile and of a ride for the MMM taxi and the MMM self-drive Apps, given to the A-User that serves the passenger."@en .', '']
-    out += ['auto:%s a owl:Class ; rdfs:label "%s"@en .' % (k, k) for k in KINDS]
+           '    rdfs:comment "A draft: not published, not part of a standard. The vocabulary of an automobile and of a ride for the MMM taxi and the MMM self-drive Apps, given to the A-User that serves the passenger."@en .', L.header(BASE)[1], '']
+    out += ['auto:%s a owl:Class ; %s .' % (k, 'owl:equivalentClass core:%s' % k if k in CORE.KINDS else 'rdfs:label "%s"@en' % k) for k in KINDS]
     for i, k, w in TERMS:
         say = ''.join(' ; skos:altLabel %s' % q(s) for s in SAYINGS.get(i, []))
-        out.append('auto:%s a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:%s ; rdfs:label %s%s .' % (ident(i), k, q(w), say))
-    out += ['', 'auto:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .']
+        out.append('auto:%s a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:%s%s%s%s .' % (ident(i), k, L.parents(ident(i)), L.turtle(ident(i), q(w)), say))
+    out += ['', 'auto:partOf a owl:ObjectProperty ; owl:equivalentProperty core:partOf .']
     for r, d, g, t in RELATIONS:
         dom = ' ; rdfs:domain auto:%s' % d[0] if len(d) == 1 else ''
         rng = ' ; rdfs:range auto:%s' % g[0] if len(g) == 1 else ''
         out.append('auto:%s a owl:ObjectProperty%s%s ; rdfs:label %s .' % (r, dom, rng, q(t.format(s='X', o='Y'))))
+    out += L.relation_turtle('auto')
     out += [''] + ['auto:%s auto:%s auto:%s .' % (ident(s), r, ident(o)) for s, r, o in STATEMENTS]
-    out += AK.turtle('auto', BASE, TA.ACTIONS, TA.FACTS, TA.PLAN_KIND, q)
+    out += AK.turtle('auto', BASE, TA.ACTIONS, TA.FACTS, TA.PLAN_KIND, q, form='core', shared=CORE.FACTS)
     text = '\n'.join(out) + '\n'
 
+    L.check_terms({ident(i) for i, _, _ in TERMS}, {r for r, _, _, _ in RELATIONS})
     parents = {i: k for i, k, _ in TERMS}
     assert len(parents) == len(TERMS), 'a term is listed twice: ' + ', '.join(sorted(i for i in parents if sum(1 for t in TERMS if t[0] == i) > 1))
     assert not {ident(i) for i in parents if i.endswith('_')} & set(parents), 'a trailing underscore collides with a term'

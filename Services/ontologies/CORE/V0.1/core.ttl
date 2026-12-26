@@ -1,0 +1,52 @@
+@prefix core: <https://ontologies.mpai.community/CORE/V0.1/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://ontologies.mpai.community/CORE/V0.1/core> a owl:Ontology ; rdfs:label "Core"@en ; owl:versionInfo "0.1" ;
+    rdfs:comment "A draft: not published, not part of a standard. Senses are those of Open English WordNet 2024 (CC BY 4.0, Princeton WordNet and the Open English WordNet team)."@en .
+
+core:sense a owl:AnnotationProperty ; rdfs:comment "The sense of a lexicon that names the concept."@en .
+core:worldName a owl:AnnotationProperty ; rdfs:comment "A name in one world, to be held by that world's data."@en .
+
+core:Place a owl:Class .
+core:Thing a owl:Class .
+core:Role a owl:Class .
+core:Activity a owl:Class .
+core:Action a owl:Class .
+core:Door a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Thing ; core:sense <https://en-word.net/id/oewn-03226423-n> .
+core:Seat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Thing ; core:sense <https://en-word.net/id/oewn-04168419-n> .
+core:Visitor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Role ; core:sense <https://en-word.net/id/oewn-10776861-n> .
+core:Inside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Place ; core:sense <https://en-word.net/id/oewn-08605849-n> .
+core:Outside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Place ; core:sense <https://en-word.net/id/oewn-08631168-n> .
+core:Arriving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Activity ; core:sense <https://en-word.net/id/oewn-02009962-v> .
+core:OpeningADoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Activity ; core:sense <https://en-word.net/id/oewn-01348685-v> .
+core:ClosingADoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Activity ; core:sense <https://en-word.net/id/oewn-01347791-v> .
+core:Sitting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf core:Activity ; core:sense <https://en-word.net/id/oewn-01988916-v> .
+
+core:partOf a owl:ObjectProperty .
+core:locatedAt a owl:ObjectProperty .
+core:doneAt a owl:ObjectProperty .
+core:doneBy a owl:ObjectProperty .
+core:followedBy a owl:ObjectProperty .
+core:usedFor a owl:ObjectProperty .
+core:shouldDo a owl:ObjectProperty .
+core:shouldNotDo a owl:ObjectProperty .
+core:realises a owl:ObjectProperty .
+
+core:Fact a owl:Class ; rdfs:comment "A relation of the facts an Action needs, adds and removes."@en .
+core:processAction a owl:AnnotationProperty .
+core:performer a owl:AnnotationProperty .
+core:askedBy a owl:AnnotationProperty .
+core:parameters a owl:AnnotationProperty .
+core:needs a owl:AnnotationProperty .
+core:adds a owl:AnnotationProperty .
+core:removes a owl:AnnotationProperty .
+core:fails a owl:AnnotationProperty .
+core:basis a owl:AnnotationProperty .
+core:right a owl:AnnotationProperty .
+core:wdl a owl:AnnotationProperty .
+core:answer a owl:AnnotationProperty .
+core:also a owl:AnnotationProperty .
+core:planKind a owl:AnnotationProperty .
+core:arity a owl:AnnotationProperty .
+core:fact_at a owl:NamedIndividual, core:Fact ; rdfs:label "{0} is at {1}"@en ; core:arity 2 .
