@@ -80,6 +80,8 @@ public static class OrderGoal
             // "walk to the door" (2026-12-18, the user: Anna left the room): the door is walked up to, on this side of it; going out needs the words out, outside, leave, exit or the doorstep
             if (said[i] is "stand_outside" or "other" && Regex.IsMatch(part, @"\b(go|walk|come|move|head|get|step)\b[^.]*\b(to|toward|towards|up to|next to)\b[^.]*\bdoor\b|\b(next to|beside|near|approach)\b[^.]*\bdoor\b")
                 && !Regex.IsMatch(part, @"\b(out|outside|outdoors|leave|exit|doorstep|front of|behind)\b")) said[i] = "go_to_door";
+            // AN ORDER THAT SPEAKS OF NO DOOR IS NO ORDER ABOUT ONE (2026-12-26: "go to the library" was taken as "walk up to the door" and answered "I do not know how to: be next to the door")
+            if (said[i] == "go_to_door" && OrderVocabulary.LanguageOf(order) == "en" && !Regex.IsMatch(part, @"\bdoor\b")) said[i] = "other";
             // going out is only for a part that speaks of out or of the door: the model took "sing me a song" for it, and an A-User never does what was not ordered
             if (said[i] == "stand_outside" && !OrderVocabulary.Of("GoingOut").IsMatch(part)) said[i] = "other";
         }

@@ -1038,6 +1038,7 @@ async function enterWithAccount() {
   client.oneWindow = true; deskPanel();
   // the token the User has now (a Register while choosing the Persona or deploying the A-User gives a new one) is the one a reload enters with
   if (fromThalia) try { sessionStorage.setItem('mmm-thalia', JSON.stringify({ token: client.token, user: client.name })); } catch { }
+  await fetch('auser/forget', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => null);      // the App starts anew: no unfinished order is remembered
   officerOutcome(info); setInterval(async () => officerOutcome(await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)), 30000);
   if (info.AccountLevelName === 'MMM Chair') managerButton();
   const q = new URLSearchParams(location.search);

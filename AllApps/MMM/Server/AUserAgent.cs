@@ -446,7 +446,7 @@ public sealed partial class AUserAgent
     // A WAITING ORDER SURVIVES A RESTART OF THE WORLD (2026-12-07: "MMM is an intermittently persistent world"). An order for later ("when the bell rings, ...") is kept in a file
     // with the world; the A-User that starts again is given it again; once it has acted on what it waited for, the file goes - unless the order is for every time.
     public string? OrderFile { get; set; }
-    private const string Accepted = ".accepted";
+    internal const string Accepted = ".accepted";
     private volatile bool heardSinceOrder;
     private static bool ForLater(string text) => System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(when|whenever|if|once|as soon|every time)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
@@ -784,6 +784,8 @@ public sealed partial class AUserAgent
                 // what it says: the words A-User Formation formed (its report), with the speech of the Portable Avatar for the human's page
                 if (data["SPOOrSPOID"] is not null && AUserModule.SpokenWordsOf(data) is { } formed)
                 {
+                    // A NO, OR ANY WORD THAT ASKS NOTHING, CLOSES THE ORDER (2026-12-26: after "I do not know how to" every later order got "I am still on your last order" for five minutes)
+                    if (!formed.TrimEnd().EndsWith('?')) acceptedOf = commands;
                     Say("A-User", formed, (string?)data["PortableAvatarID"]);
                     await AloudAsync(formed, data);
                 }
@@ -1125,6 +1127,19 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
         var n = 0;
         foreach (var user in aUsers) if (agents.TryRemove(user, out var a)) { a.Stop(); n++; Console.WriteLine($"A-User {user} hibernates: its human has left; its Persona stays where it is."); }
         return n;
+    }
+    // RESTARTING THE APP ERASES THE MEMORY (2026-12-26, the user): the orders in hand and waiting, the unanswered questions and the orders kept for later of these A-Users are gone; each agent
+    // is made again at its next use. Their Personas stay where they are, and what their humans taught them is kept (history).
+    public void Forget(IEnumerable<string> aUsers)
+    {
+        foreach (var user in aUsers)
+        {
+            if (agents.TryRemove(user, out var a)) a.Stop();
+            m.WithdrawRequested(user);
+            if (OrdersFolder is null) continue;
+            var kept = Path.Combine(OrdersFolder, user + ".txt");
+            if (File.Exists(kept)) { File.Delete(kept); File.Delete(kept + AUserAgent.Accepted); }
+        }
     }
     public bool Any => !agents.IsEmpty;
     public IEnumerable<string> Running => agents.Keys;

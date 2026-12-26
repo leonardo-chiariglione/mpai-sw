@@ -291,6 +291,12 @@ app.MapPost("/viewer/events", async (HttpContext ctx) =>
     var self = new HttpClient { BaseAddress = new Uri(app.Urls.First()) }; self.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
     using (self) return Results.Text(await Mpai.Mmm.Client.SpatialServices.AskAsync(self, m, caller, "events " + building) ?? "Nobody answers about the events now.");
 });
+app.MapPost("/viewer/auser/forget", (HttpContext ctx) =>                  // the App is started again: its A-Users remember no unfinished order
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    if (aUsers is not null && m.HumanOf(caller) is { } human) aUsers.Forget(m.AUsers().Where(x => m.HumanOf(x.User) == human).Select(x => x.User).ToList());
+    return Results.Ok();
+});
 app.MapPost("/viewer/auser/command", async (HttpContext ctx) =>
 {
     if (AUserOfCaller(ctx) is not { } a) return Results.NotFound();
