@@ -219,6 +219,19 @@ public static class World
         }
         return way is not null && paces ? (Math.Clamp(count, 1, 20), way) : null;
     }
+    // A DOOR TO OPEN OR CLOSE, said alone (2026-12-26): which door, and whether it is to be open; null when the words are something else or say more.
+    public static (string Door, bool Open)? DoorChange(string order)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(order.Trim().TrimEnd('.', '!', '?').ToLowerInvariant(), @"^(?:please )?(?<verb>open|close|shut) (?:the |my )?(?<door>(?:[a-z]+ ){0,2}door)(?: please)?$");
+        return m.Success ? (m.Groups["door"].Value, m.Groups["verb"].Value == "open") : null;
+    }
+    // TO GO TO A DOOR, said alone (2026-12-26): which door; null when the words are something else or say more ("go out", "go to the door and open it").
+    public static string? ToDoor(string order)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(order.Trim().TrimEnd('.', '!', '?').ToLowerInvariant(),
+            @"^(?:please )?(?:go|walk|come|move|step|get) (?:up to|next to|to|towards?|by) (?:the |my )?(?<door>(?:[a-z]+ ){0,2}door)(?: please)?$");
+        return m.Success ? m.Groups["door"].Value : null;
+    }
     public static bool IsGoing(string order) => System.Text.RegularExpressions.Regex.IsMatch(BaseVerbs(order), @"\b(?:walk|stroll|go|head|return|come|move|take|teleport|drive|ride)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     // THE WAY ON FOOT from one place to another: through the doors. For each door, the point before it and the point after it (metres of the world), each with the M-Location it is in.

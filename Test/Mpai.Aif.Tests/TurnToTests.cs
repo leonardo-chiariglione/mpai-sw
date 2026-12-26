@@ -43,6 +43,26 @@ public class TurnToTests
     }
 
     [Fact]
+    public async Task AnAUserClosesTheDoorOnYesAndSaysWhenItIsClosed()
+    {
+        await using var home = await ThreeOrdersTests.Home.OpenAsync(new ThreeOrdersTests.Translator(), doorOpen: true, leoOutside: false, annaInHall: true);
+        var anna = home.AnnaAgent;
+        var from = anna.Since(0).LastOrDefault()?.N ?? 0;
+        await anna.CommandAsync("Anna, close the door");
+        Assert.Contains(anna.Since(from), e => e.Text == "I will close the door. Shall I?");
+        await anna.CommandAsync("yes");
+        Assert.Contains(anna.Since(from), e => e.Text.EndsWith("door: closed", StringComparison.Ordinal));
+        // having closed it she stands within reach of it: going to it would change nothing
+        var close = anna.Since(0)[^1].N;
+        await anna.CommandAsync("Anna, walk to the door");
+        Assert.Contains(anna.Since(close), e => e.Text == "I am already at the door.");
+        var again = anna.Since(0)[^1].N;
+        await anna.CommandAsync("Anna, close the front door");
+        Assert.Contains(anna.Since(again), e => e.Text == "The front door is already closed.");
+        Assert.False(home.DoorIsOpen);
+    }
+
+    [Fact]
     public async Task AnAUserTurnsToTheFrontDoorOnYes()
     {
         await using var home = await ThreeOrdersTests.Home.OpenAsync(new ThreeOrdersTests.Translator(), doorOpen: false, leoOutside: false, annaInHall: true);

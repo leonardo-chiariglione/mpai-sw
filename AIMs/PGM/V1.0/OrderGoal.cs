@@ -85,6 +85,8 @@ public static class OrderGoal
                 && !Regex.IsMatch(part, @"\b(out|outside|outdoors|leave|exit|doorstep|front of|behind)\b")) said[i] = "go_to_door";
             // OUT IS NOT IN (2026-12-26: "stand in front of the entrance door" was read back as also walking to the door inside): a part that says out, outside, the doorstep or in front of is outside
             if (said[i] == "go_to_door" && Regex.IsMatch(part, @"\b(out|outside|outdoors|leave|exit|doorstep|in front of)\b")) said[i] = "stand_outside";
+            // TO CLOSE A DOOR IS NOT TO GO TO IT (2026-12-26: "close the door" was read back as "I will go to door" and the door stayed open)
+            if (said[i] == "go_to_door" && Regex.IsMatch(part, @"\b(close|shut)\b") && !Regex.IsMatch(part, @"\b(go|walk|come|move|head|get|step)\b")) said[i] = "other";
             // AN ORDER THAT SPEAKS OF NO DOOR IS NO ORDER ABOUT ONE (2026-12-26: "go to the library" was taken as "walk up to the door" and answered "I do not know how to: be next to the door")
             if (said[i] == "go_to_door" && OrderVocabulary.LanguageOf(order) == "en" && !Regex.IsMatch(part, @"\bdoor\b")) said[i] = "other";
             // going out is only for a part that speaks of out or of the door: the model took "sing me a song" for it, and an A-User never does what was not ordered

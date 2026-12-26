@@ -1747,7 +1747,7 @@ async function thaliaSays(said, aUsers) {
 }
 // LEO UNDERSTANDS (2026-12-10, the user: "what follows should not be pre-cooked phrases but be decently understood"): the language model turns what is said into steps, done here in order.
 async function peteUnderstands(said, aUsers) {
-  const turned = turnSteps(said) ?? paceSteps(said);
+  const turned = turnSteps(said) ?? paceSteps(said) ?? doorSteps(said) ?? toDoorSteps(said);
   if (turned) return turned;
   const out = getOutSteps(said);
   if (out) return out;
@@ -1990,6 +1990,48 @@ async function paceStep(way, count) {
   }
   return gone() > far - 0.25 ? { ok: true, text: said } : { ok: false, text: 'Something is in the way.' };
 }
+// A DOOR TO OPEN OR CLOSE (2026-12-26): one walks within reach of it and opens or closes it; what is already so is said.
+function doorSteps(said) {
+  const m = String(said).toLowerCase().replace(/[.!?]+$/, '').trim().match(/^(?:please )?(open|close|shut) (?:the |my )?((?:[a-z]+ ){0,2}door)(?: please)?$/);
+  return m ? [{ do: 'door', target: m[2], open: m[1] === 'open' }] : null;
+}
+const far = d => Math.hypot(d.x - client.x, d.y - client.y);
+function doorSaid(target) {                                     // the door the words name; where there is a front door, "the door" is that one
+  const named = doors.filter(d => d.name && d.name.toLowerCase().replace(/^the /, '') === target), here = doors.filter(d => d.from === client.at || d.to === client.at);
+  const pool = named.length ? named : /\b(front|entrance)\b/.test(target) ? [here, doors].map(l => l.filter(d => d.from === 'MVS')).find(l => l.length) : target === 'door' ? (here.some(d => d.from === 'MVS') ? here.filter(d => d.from === 'MVS') : here.length ? here : doors) : [];      // where there is a front door, "the door" is that one
+  return [...(pool ?? [])].sort((a, b) => far(a) - far(b))[0];
+}
+// TO THE DOOR (2026-12-26): within reach of it already, that is said; else one walks there, or with "go" is there at once.
+function toDoorSteps(said) {
+  const m = String(said).toLowerCase().replace(/[.!?]+$/, '').trim().match(/^(?:please )?(go|walk|come|move|step|get) (?:up to|next to|to|towards?|by) (?:the |my )?((?:[a-z]+ ){0,2}door)(?: please)?$/);
+  return m ? [{ do: 'to_door', target: m[2], walk: m[1] === 'walk' || m[1] === 'step' }] : null;
+}
+async function toDoorStep(target, walk) {
+  if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
+  const d = doorSaid(target);
+  if (!d) return { ok: false, text: `I see no ${target}.` };
+  if (!client.aboard && far(d) <= 1.8) return { ok: true, text: `I am already at the ${target}.` };
+  await leaveRide();
+  const here = d.from === client.at || d.to === client.at, place = here ? client.at : d.to;
+  const [ox, oy] = origin[place] ?? [d.x, d.y], from = here ? [client.x, client.y] : [ox, oy], k = 1.2 / (Math.hypot(from[0] - d.x, from[1] - d.y) || 1);
+  const x = d.x + (from[0] - d.x) * k, y = d.y + (from[1] - d.y) * k;
+  if (walk) return walkPoint(x, y, `I have walked to the ${target}.`);
+  const mv = await moveTo(place, ox, oy, x, y, (Math.atan2(-(d.x - x), d.y - y) * 180 / Math.PI + 360) % 360);
+  return mv.http === 200 ? { ok: true, text: `I am at the ${target}.` } : { ok: false, text: `I could not go to the ${target}: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+}
+async function doorStep(target, open) {
+  if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
+  if (client.aboard) return { ok: false, text: 'I am in a car.' };
+  const d = doorSaid(target);
+  if (!d) return { ok: false, text: `I see no ${target}.` };
+  if (d.open === open) return { ok: true, text: `The ${target} is already ${open ? 'open' : 'closed'}.` };
+  if (far(d) > 1.8) {
+    const k = 1.2 / far(d), near = await walkPoint(d.x + (client.x - d.x) * k, d.y + (client.y - d.y) * k, '');
+    if (!near.ok) return near;
+  }
+  const r = await setDoor(d, open);
+  return r.http === 200 ? { ok: true, text: `I have ${open ? 'opened' : 'closed'} the ${target}.` } : { ok: false, text: r.http === 403 ? `I have no Right to ${open ? 'open' : 'close'} the ${target}.` : `I could not ${open ? 'open' : 'close'} the ${target}.` };
+}
 function turnStep(target) {
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
   if (client.aboard) return { ok: false, text: 'I am in a car.' };
@@ -2035,6 +2077,8 @@ async function peteStep(step) {
   if (step.do === 'get_out') return getOutStep(step);
   if (step.do === 'turn') return turnStep(target);
   if (step.do === 'paces') return paceStep(target, step.count);
+  if (step.do === 'door') return doorStep(target, step.open);
+  if (step.do === 'to_door') return toDoorStep(target, step.walk);
   const there = step.do === 'go_to_place' ? alreadyThere(target.toLowerCase()) : null;
   if (there) return { ok: true, text: there };
   if (step.walk) return walkStep(step);

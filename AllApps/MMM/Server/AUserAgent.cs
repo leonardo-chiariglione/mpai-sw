@@ -227,6 +227,24 @@ public sealed partial class AUserAgent
         }
         pacing = null;
         if (Mpai.Mmm.Client.World.Paces(text) is { } paced) { pacing = paced; Say("A-User", $"I will make {Paced(paced.Count, paced.Way)}. Shall I?"); return; }
+        // A DOOR TO CLOSE (2026-12-26): read back, and closed on yes. "Open the door" is the Module's (it can be taught); closing had no step of its own.
+        if (closing is { } shutting && OrderGoal.Answer(text) is { } shut)
+        {
+            closing = null;
+            if (shut) await CloseAsync(shutting); else Say("A-User", "All right: I will not.");
+            return;
+        }
+        closing = null;
+        if (Mpai.Mmm.Client.World.DoorChange(text) is { Open: false } change)
+        {
+            var door = DoorSaid(change.Door);
+            if (door is null) Say("A-User", $"I see no {change.Door}.");
+            else if (!IsOpen((string)door["id"]!)) Say("A-User", $"The {change.Door} is already closed.");
+            else { closing = door; Say("A-User", $"I will close the {change.Door}. Shall I?"); }
+            return;
+        }
+        // ALREADY AT THE DOOR (2026-12-26, the user: "anna WAS already close to the door. why did she not say so?"): within reach of it, going to it would change nothing
+        if (Mpai.Mmm.Client.World.ToDoor(text) is { } at && DoorSaid(at) is { } there && Reach(there)) { Say("A-User", $"I am already at the {at}."); return; }
         if (Mpai.Mmm.Client.World.Turning(text) is { } toward)
         {
             // what would change nothing is not asked: it is so (2026-12-26, the user: "it should have said that it was already turned to the door")
@@ -576,6 +594,39 @@ public sealed partial class AUserAgent
     }
     private string? Where() => (string?)m.InfoOf(User)?["Location"];
 
+    private JsonObject? closing;
+    private bool IsOpen(string door) => (string?)m.Get(door)?.Properties.GetValueOrDefault("OpenState") != "Closed";
+
+    // The door the words name: by its name; "front" or "entrance" the one from outside; else the nearest of the place one is in.
+    private JsonObject? DoorSaid(string what)
+    {
+        var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
+        if (Where() is not { } at || self is null) return null;
+        double x = (double)self["X"]!, y = (double)self["Y"]!;
+        var all = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>()).Select(r => r["door"]).OfType<JsonObject>().ToList();
+        var mine = RoomOf(at).Replace("-Doorstep", "");
+        var here = all.Where(d => (string?)d["from"] == mine || (string?)d["to"] == mine).ToList();
+        var named = all.Where(d => NameOfDoor((string)d["id"]!) == "the " + what).ToList();
+        var front = System.Text.RegularExpressions.Regex.IsMatch(what, @"\b(front|entrance)\b");
+        var pool = named.Count > 0 ? named : front ? (here.Any(d => (string?)d["from"] == "MVS") ? here : all).Where(d => (string?)d["from"] == "MVS").ToList()
+                 : what == "door" ? (here.Any(d => (string?)d["from"] == "MVS") ? here.Where(d => (string?)d["from"] == "MVS").ToList() : here.Count > 0 ? here : all) : [];      // where there is a front door, "the door" is that one
+        return pool.OrderBy(d => Math.Pow((double)d["x"]! - x, 2) + Math.Pow((double)d["y"]! - y, 2)).FirstOrDefault();
+    }
+
+    private bool Reach(JsonObject door) =>
+        m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona) is { } self
+        && Math.Sqrt(Math.Pow((double)self["X"]! - (double)door["x"]!, 2) + Math.Pow((double)self["Y"]! - (double)door["y"]!, 2)) <= 1.8;
+
+    private async Task CloseAsync(JsonObject door)
+    {
+        var id = (string)door["id"]!;
+        await ApproachAsync(id);
+        await MayChangeAsync(id);
+        var r = await me.PerformAsync("Property Change", Uc2.C(id, with: [OpenState(id, "Closed")]));
+        if (r.Http is >= 200 and < 300) Did($"{NameOfDoor(id)}: closed");
+        else Say("A-User", $"I could not close {NameOfDoor(id)}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+    }
+
     private (int Count, string Way)? pacing;
     private static string Paced(int count, string way) => $"{(count == 1 ? "one step" : count + " steps")} {(way is "back" or "forward" ? way : "to the " + way)}";
 
@@ -619,16 +670,9 @@ public sealed partial class AUserAgent
         {
             (double X, double Y)? point = null;
             var rooms = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => (B: b, R: r))).ToList();
-            (double X, double Y)? Nearest(IEnumerable<JsonObject> list) => list.Select(d => ((double X, double Y)?)((double)d["x"]!, (double)d["y"]!))
-                .OrderBy(p => Math.Pow(p!.Value.X - x, 2) + Math.Pow(p.Value.Y - y, 2)).FirstOrDefault();
             if (System.Text.RegularExpressions.Regex.IsMatch(what, @"\bdoor\b"))
             {
-                var all = rooms.Select(r => r.R["door"]).OfType<JsonObject>().ToList();
-                var mine = RoomOf(at).Replace("-Doorstep", "");
-                var here = all.Where(d => (string?)d["from"] == mine || (string?)d["to"] == mine).ToList();
-                var named = all.Where(d => NameOfDoor((string)d["id"]!) == "the " + what).ToList();
-                var front = System.Text.RegularExpressions.Regex.IsMatch(what, @"\b(front|entrance)\b");
-                point = Nearest(named.Count > 0 ? named : front ? (here.Any(d => (string?)d["from"] == "MVS") ? here : all).Where(d => (string?)d["from"] == "MVS") : here.Count > 0 ? here : all);
+                if (DoorSaid(what) is { } said) point = ((double)said["x"]!, (double)said["y"]!);
             }
             else if (things.FirstOrDefault(t => (string?)t["ID"] != Persona && (string?)t["Kind"] == "Persona" && string.Equals(((string?)t["Holder"])?.Split('-')[0], what, StringComparison.OrdinalIgnoreCase)) is { } someone)
                 point = ((double)someone["X"]!, (double)someone["Y"]!);
