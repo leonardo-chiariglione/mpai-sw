@@ -1843,10 +1843,11 @@ async function stopShow() {
 // TO WALK IS TO BE SEEN ON THE WAY (2026-12-26, the user: "if the verb is go, then it is teleporting. if i say walk to the apartment, that is clearly different"): the Persona goes there on its own
 // legs, along the path a click would give it, through the doors. Which goings are walked is read from the words said: the verb of each of them.
 function walkedSteps(said, steps) {
-  if (!steps || !/\bwalk\b/i.test(said)) return steps;
+  const afoot = /\b(walk|stroll)\b|\bon foot\b/i, riding = /\bby\s+((a|the|my)\s+)?(cav|car|taxi|cab)\b/i;      // the means, if the words say one (2026-12-26)
+  if (!steps || !(afoot.test(said) || riding.test(said))) return steps;
   const goings = steps.filter(s => ['go_to_place', 'go_outside', 'go_to_someone'].includes(s.do));
   const moving = said.split(/\b(?:and|then)\b|[,;.]/i).filter(c => /\b(walk|go|head|return|come|move|take|teleport)\b/i.test(c));
-  goings.forEach((s, i) => { s.walk = moving.length === goings.length ? /\bwalk\b/i.test(moving[i]) : true; });
+  goings.forEach((s, i) => { const words = moving.length === goings.length ? moving[i] : said; s.ride = riding.test(words); s.walk = !s.ride && afoot.test(words); });
   return steps;
 }
 async function walkPoint(x, y, arrived) {
@@ -1927,7 +1928,8 @@ async function peteStep(step) {
   if (step.do === 'get_out') return getOutStep(step);
   if (step.walk) return walkStep(step);
   switch (step.do) {
-    case 'go_to_place': return takeMe(target.toLowerCase());
+    case 'go_to_place': if (step.ride) return { ok: false, text: 'I cannot go there by CAV on one order yet: call the CAV and tell it where to take you.' };
+      return takeMe(target.toLowerCase());
     case 'go_outside': return goOutside();
     case 'go_to_someone': return goToSomeone(target);
     case 'create_meeting': return createMeeting(client.hName);
@@ -1983,6 +1985,15 @@ function toSecretary(text) {
   return client.askSecretary(text);
 }
 let heldName = null;                                        // a name said alone, waiting for what follows it
+// AN ORDER TO SEVERAL IS EACH ONE'S ORDER (2026-12-26, the user: "anna and Leo, go to the library"): the names at its head, however they are joined; whatever follows is a command each of them carries out, as if told alone.
+function jointOrder(text, isName) {
+  const names = []; let rest = text;
+  for (let m; (m = rest.match(/^(\w+)(\s*,\s*and\s+|\s+and\s+|\s*&\s*|\s*[,:]\s*|\s+)/i)) && isName(m[1]); ) { names.push({ name: m[1], by: m[2] }); rest = rest.slice(m[0].length); }
+  const last = rest.match(/^(\w+)\s*[,:]?\s+/);
+  if (last && isName(last[1])) { names.push({ name: last[1], by: '' }); rest = rest.slice(last[0].length); }
+  if (names.length < 2 || !rest) return null;
+  return { names: names.map(n => n.name), rest };
+}
 async function deskUnderstand(said) {
   let t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').replace(/^["'“‘](\w+)["'”’]/, '$1');   // a name in quotes is the name
   const low = t.toLowerCase();
@@ -2003,6 +2014,13 @@ async function deskUnderstand(said) {
   if (heldName && Date.now() < heldName.until && !named(t.split(/[\s,:]/)[0])) t = `${heldName.name}, ${t}`;
   heldName = null;
   notePlace(t);
+  const isH = n => !!client.hName && plain(n) === plain(client.hName);
+  const joint = jointOrder(t, n => !!named(n) || isH(n));
+  if (joint) {
+    const said1 = [];
+    for (const n of [...joint.names].sort((a, b) => isH(a) - isH(b))) said1.push(await deskUnderstand(`${n}, ${joint.rest}`));      // the person's own last: its answer stays in view
+    return { ok: said1.every(r => r?.ok), text: said1.map(r => r?.text).filter(Boolean).join(' ') };
+  }
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
   if (client.askSecretary && /full ?screen$/i.test(t)) { const full = barCommand(t); if (full) return full; }      // in a meeting, with no name too
   // THE SCREEN AND THE SHOW NEED NO NAME (2026-12-22, 2026-12-23): "go full screen" and "start the show" are for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
@@ -2071,8 +2089,22 @@ async function deskUnderstand(said) {
   }
 }
 // everything else is for the A-User itself: what happens is its doing
+// TO ACCOMPANY IS TO GO ON FOOT, BOTH (2026-12-26, the user: "anna, accompany leo to the library. accompaniment means that leo will be moving on foot"): the A-User is told to walk there,
+// and the person's own Persona sets off on foot when the person says yes to it.
+let accompanying = null;      // { user, place }: asked, not yet said yes to
+function accompaniment(text, hName) {
+  const me = ['me', 'us', hName].filter(Boolean).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const m = text.trim().match(new RegExp(`^(?:please\\s+)?(?:(?:accompany|escort)\\s+(?:${me})|walk\\s+(?:with\\s+)?(?:${me})|(?:go|come)\\s+with\\s+(?:${me}))\\s+(?:to\\s+)?(.+?)[.!]?$`, 'i'));
+  return m ? m[1] : null;
+}
 async function toAUser(a, text) {
   deskTo = a.User; aUserPanel(a);
+  const place = accompaniment(text, client.hName);
+  if (place) { accompanying = { user: a.User, place }; text = `walk to ${place}`; }
+  else if (accompanying?.user === a.User) {
+    if (/^(yes|ok|okay|sure|go ahead|do it)\b/i.test(text.trim())) peteStep({ do: 'go_to_place', target: accompanying.place, walk: true }).then(r => { if (!r?.ok) deskShows('', `${client.hName}: ${r?.text ?? 'I could not walk there.'}`, '#ff9b8f'); });
+    accompanying = null;
+  }
   const sent = await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: text }).catch(() => null);
   // THE WORLD SAYS IF IT DID NOT TAKE THE ORDER (2026-12-16: "Leo is working on it" stayed on the screen for an A-User that was not in the world)
   if (!sent?.ok) return { ok: false, text: `${a.Name} did not take the order: ${a.Location ? 'the world did not answer.' : `${a.Name} is not in the world yet.`}` };

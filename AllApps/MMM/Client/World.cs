@@ -151,6 +151,69 @@ public static class World
         return world;
     }
 
+    // THE MEANS IS IN THE ORDER (2026-12-26, the user: "Go to the library does not express the means to move, then it is teleporting, walk is very clear using the legs"; "if i say go on
+    // foot, i am expressing the means, or go by cav"): "Foot", "Ride", or null - no means said: the Persona is there at once. With more goings in one order, the one that names the place.
+    public static string? Means(string order, string place)
+    {
+        const System.Text.RegularExpressions.RegexOptions i = System.Text.RegularExpressions.RegexOptions.IgnoreCase;
+        var goings = System.Text.RegularExpressions.Regex.Split(order, @"\b(?:and|then)\b|[,;.]", i).Where(IsGoing).ToList();
+        var said = goings.LastOrDefault(c => place.Length > 0 && c.Contains(place, StringComparison.OrdinalIgnoreCase)) ?? goings.LastOrDefault() ?? "";
+        return System.Text.RegularExpressions.Regex.IsMatch(said, @"\bby\s+(?:(?:a|the|my|our|your)\s+)?(?:cav|car|taxi|cab)\b|\bdrive\b|\bride\b", i) ? "Ride"
+             : System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(?:walk|stroll)\b|\bon foot\b", i) ? "Foot" : null;
+    }
+    public static bool IsGoing(string order) => System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(?:walk|stroll|go|head|return|come|move|take|teleport|drive|ride)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    // THE WAY ON FOOT from one place to another: through the doors. For each door, the point before it and the point after it (metres of the world), each with the M-Location it is in.
+    public static List<(string Door, string Location, double X, double Y)> Way(JsonObject world, string from, string to)
+    {
+        var doors = new Dictionary<string, JsonObject>(StringComparer.Ordinal);      // by the place it leads into
+        var centres = new Dictionary<string, (double X, double Y)>(StringComparer.Ordinal);
+        foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())
+        {
+            var (bx, by) = ((double)b["x"]!, (double)b["y"]!);
+            centres[(string)b["id"]!] = (bx, by);
+            foreach (var r in b["rooms"]!.AsArray().OfType<JsonObject>())
+            {
+                centres[(string)r["id"]!] = (bx + (double)r["x"]!, by + (double)r["y"]!);
+                if (r["door"] is JsonObject d) doors[(string)d["to"]!] = d;
+            }
+            foreach (var d in (b["doors"] as JsonArray ?? []).OfType<JsonObject>()) doors[(string)d["to"]!] = d;
+        }
+        static string Plain(string at) => System.Text.RegularExpressions.Regex.Replace(at, @"(-S\d+|-ByDoor)$", "");
+        List<string> Up(string at)      // the place, the place its door is from, and so on, to the Square
+        {
+            var chain = new List<string> { at.EndsWith("-Doorstep", StringComparison.Ordinal) ? (string)world["square"]!["id"]! : Plain(at) };
+            while (chain.Count < 12 && doors.TryGetValue(chain[^1], out var d)) chain.Add((string)d["from"]!);
+            return chain;
+        }
+        var a = Up(from); var z = Up(to);
+        var crossings = a.TakeWhile(l => !z.Contains(l)).Select(l => (Door: doors[l], A: l, B: (string)doors[l]["from"]!))
+                         .Concat(z.TakeWhile(l => !a.Contains(l)).Reverse().Select(l => (Door: doors[l], A: (string)doors[l]["from"]!, B: l)));
+        var way = new List<(string, string, double, double)>();
+        foreach (var (d, one, two) in crossings)
+        {
+            double x = (double)d["x"]!, y = (double)d["y"]!;
+            var alongX = (string?)d["axis"] == "x";
+            var into = (string)d["to"]!;
+            var sign = Math.Sign(alongX ? centres[into].X - x : centres[into].Y - y) is var s && s != 0 ? s : 1;      // across the door, towards the place it leads into
+            var toTwo = two == into ? sign : -sign;
+            way.Add(((string)d["id"]!, one, alongX ? x - toTwo * 1.2 : x, alongX ? y : y - toTwo * 1.2));
+            way.Add(((string)d["id"]!, two, alongX ? x + toTwo * 1.2 : x, alongX ? y : y + toTwo * 1.2));
+        }
+        return way;
+    }
+    // Where the middle of a place is (metres of the world): a room, a building that is one room, the Square.
+    public static (double X, double Y) CentreOf(JsonObject world, string place)
+    {
+        foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())
+        {
+            if ((string?)b["id"] == place) return ((double)b["x"]!, (double)b["y"]!);
+            foreach (var r in b["rooms"]!.AsArray().OfType<JsonObject>())
+                if ((string?)r["id"] == place) return ((double)b["x"]! + (double)r["x"]!, (double)b["y"]! + (double)r["y"]!);
+        }
+        return world["square"] is JsonObject q && (string?)q["id"] == place ? ((double)q["x"]!, (double)q["y"]!) : (0, 0);
+    }
+
     // The Locations a Persona goes through to reach a room, that need a Right: from the public atrium, the wing, the room.
     public static string[] DoorsTo(JsonObject world, string room)
     {

@@ -363,10 +363,12 @@ public sealed partial class AUserAgent
     // (THE WORD RULE "THE FRONT DOOR IS OUTSIDE" of 2026-12-07, MeansDoorstep, is removed - N-83, 2026-12-09: without it the A-User went to the doorstep for every order it was made for,
     // from the living room and from the Square, and rang from there; the place outside the front door is now in the geometry and the Domain Knowledge it is given.)
     private string lastCommand = "";
+    private string lastGoing = "";      // the last order that says to go: its words say the means (a "yes" that follows does not)
 
     private async Task GiveAsync(string text)
     {
         lastCommand = text;
+        if (World.IsGoing(text)) lastGoing = text;
         Active();
         var hc = new JsonObject
         {
@@ -616,6 +618,44 @@ public sealed partial class AUserAgent
         else Say("A-User", $"I could not go to the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
+    // ON FOOT the Persona goes door by door and is in each place as it crosses it, so that who is there sees it pass (2026-12-26: it was put in the place it was going to from the first
+    // step, and nobody saw it on the way); with no means said it is there at once. A closed door on the way is opened, as the A-User may.
+    private async Task<bool> GoAsync(string from, string to, bool onFoot, JsonObject avatar)
+    {
+        var world = World.Load(repo);
+        var way = World.Way(world, from, to);
+        var shut = m.ClosedBetween(from, to).ToHashSet();
+        var name = NameOfPlace(to);
+        var steps = way.Select(p => (p.Door, p.Location, P: ((double X, double Y)?)(p.X, p.Y))).Append(("", to, null)).ToList();
+        if (!onFoot) steps = steps.Where((s, k) => k == steps.Count - 1 || shut.Contains(s.Door) && k % 2 == 0).ToList();      // only as far as each closed door, then there
+        else Did($"walking to {name}");
+        foreach (var (door, location, point) in steps)
+        {
+            await MayWalkAsync(location);
+            var centre = World.CentreOf(world, location);
+            var attitude = DoorUseCase.Attitude($"SA-go-{User}-{++made}", point is { } p ? p.X - centre.X : 0, point is { } q ? q.Y - centre.Y : 0, 0);
+            if (point is null) attitude.Remove("Orientation");
+            MmmClient.Result r;
+            if (onFoot)
+            {
+                var walk = (JsonObject)avatar.DeepClone();
+                walk["PortableAvatarID"] = $"pav-go-{User}-{++made}";
+                r = await me.PerformAsync("MM-Animate", Uc2.C(Persona, at: location, with: [walk, attitude]));
+            }
+            else r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: location, with: [attitude]));
+            if (r.Http is < 200 or >= 300) { Say("A-User", $"I could not go to {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return false; }
+            if (onFoot) await AnimatedAsync(Persona);
+            if (door.Length > 0 && shut.Remove(door))
+            {
+                await MayChangeAsync(door);
+                var opened = await me.PerformAsync("Property Change", Uc2.C(door, with: [OpenState(door, "Open")]));
+                if (opened.Http is >= 200 and < 300) Did($"opening {NameOfDoor(door)}"); else { Say("A-User", $"{NameOfDoor(door)} is closed and I may not open it"); return false; }
+            }
+        }
+        if (!onFoot) Did($"I am in {name}");
+        return true;
+    }
+
     private async Task ListenAsync()
     {
         while (!stop.IsCancellationRequested)
@@ -786,6 +826,14 @@ public sealed partial class AUserAgent
                     await ApproachAsync(byDoorId);
                     Did("walking to the door");
                     await AnswerAsync(pac, rq, true, "");
+                    return;
+                }
+                // ON FOOT, BY A RIDE, OR THERE AT ONCE (2026-12-26): as the words of the order say
+                if (at is not null && Of("NilItem") is null && Where() is { } from && from != at)
+                {
+                    var means = World.Means(lastGoing, NameOfPlace(at).Replace("the ", ""));
+                    if (means == "Ride") { Say("A-User", "I cannot go by CAV yet"); await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
+                    await AnswerAsync(pac, rq, await GoAsync(from, at, means == "Foot", avatar), "InsRights");
                     return;
                 }
                 // A CLOSED DOOR ON THE WAY is opened first, as the A-User may (2026-11-27: the doors are Items; closed, a door stops a Persona)
