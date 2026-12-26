@@ -26,6 +26,8 @@ internal sealed class PgmRig
     {
         var all = AIF.Metadata.PublishedSchemas.At(Repository.Schemas);
         var map = new Dictionary<string, Json.Schema.JsonSchema>();
+        foreach (var (header, file) in new[] { ("MMC-TEE-V2.5", "TimeEventExpression.json"), ("MMC-SRD-V2.5", "SemanticRelationsInDiscourse.json") })
+            map[header] = Json.Schema.JsonSchema.FromText(File.ReadAllText(Path.Combine(Repository.Root, "Test", "Mpai.Aif.Tests", "schemas-mmc", file)));
         foreach (var (path, schema) in all)
         {
             // the Data Types, not the wrappers; and the Process Actions of MMM-TEC (actions\, N-56: the Process Actions a Rights names)
@@ -71,12 +73,13 @@ internal sealed class PgmRig
 
     private readonly List<(string OutAim, string DataType, string InAim, int? OutPort, int? InPort)> _topology = new();
 
-    public PgmRig(ILanguageModel model, ISpeechRecogniser? recogniser = null, IReadOnlyDictionary<string, string>? settings = null)
+    public PgmRig(ILanguageModel model, ISpeechRecogniser? recogniser = null, IReadOnlyDictionary<string, string>? settings = null, bool takesOrders = false)
     {
         Store = new AmdStore(Repository.Amds);
         Store.Scan();
         var provider = new PgmProvider(Store, model, recogniser);
         settings ??= new Dictionary<string, string>();
+        if (!takesOrders && !settings.ContainsKey(InterpretationAim.FixedOrdersSetting)) settings = new Dictionary<string, string>(settings) { [InterpretationAim.FixedOrdersSetting] = "0" };
         // PGM_ORDERS_PLAN=1: the orders go through Planning (Bkn.Orders=Plan), to try the door App on the path of the MMM A-User.
         if (Environment.GetEnvironmentVariable("PGM_ORDERS_PLAN") == "1") settings = new Dictionary<string, string>(settings) { [BknAim.OrdersSetting] = BknAim.PlanOrders };
         foreach (var aim in SliceAims)
@@ -124,6 +127,8 @@ internal sealed class PgmRig
     {
         foreach (var t in _topology.Where(t => t.OutAim == "" && t.DataType == dataType && (portNumber is null || t.OutPort == portNumber)))
             Deliver(t.InAim, Readers[t.InAim].Input(dataType, t.InPort ?? 1), data.ToJsonString());
+        if (dataType == "OSD-BTO-V1.5" && portNumber is null)
+            Write("MMC-TDO-V2.5", new JsonObject { ["Header"] = "MMC-TDO-V2.5", ["TextDescriptorsObjectID"] = "t-rig", ["TextDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = PgmAim.TextOf((JsonObject)data) }) });
     }
 
     // The latest Data of each Data Type delivered to an AIM (for a report).

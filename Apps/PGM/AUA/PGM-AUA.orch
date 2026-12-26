@@ -30,6 +30,7 @@ on Start:
 
     stream  Command         (PGM-HCM-V1.0)  from device "Command"
     stream  Text            (OSD-BTO-V1.5)  from device "Command"
+    stream  Descriptors     (MMC-TDO-V2.5)  from device "Command"
     stream  Speech          (OSD-BSO-V1.5)  from device "Hearing"
     stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
     stream  Sight           (OSD-BVO-V1.5)  from device "Seeing"

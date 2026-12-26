@@ -8,7 +8,7 @@
   "AIMType": "PGM-IIC-V1.0",
   "APIProfile": "Basic",
   "OnDegraded": "Continue",
-  "Description": "Translation",
+  "Description": "Interpretation in Context",
   "InternalTypes": [],
   "ExternalPorts": [
     {
@@ -66,13 +66,31 @@
       "PortNumber": 1
     },
     {
-      "Name": "NotAnOrder",
+      "Name": "DialogueAct",
       "Direction": "Output",
-      "DataType": "OSD-BTO-V1.5",
+      "DataType": "MMC-TEE-V2.5",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
-      "PortNumber": 2
+      "IsOptional": true
+    },
+    {
+      "Name": "Propositions",
+      "Direction": "Output",
+      "DataType": "MMC-PRP-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "SemanticRelations",
+      "Direction": "Output",
+      "DataType": "MMC-SRD-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "Answer",
@@ -82,7 +100,7 @@
       "Protocol": "",
       "IsRemote": false,
       "IsOptional": true,
-      "PortNumber": 3
+      "PortNumber": 2
     },
     {
       "Name": "ReadbackWords",

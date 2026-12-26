@@ -7,7 +7,9 @@
 
   "InternalTypes":   [ ],
 
-  "ExternalPorts":    [{"Name": "NotAnOrder", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+  "ExternalPorts":    [{"Name": "DialogueAct", "Direction": "Input", "DataType": "MMC-TEE-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                       {"Name": "Propositions", "Direction": "Input", "DataType": "MMC-PRP-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                       {"Name": "SemanticRelations", "Direction": "Input", "DataType": "MMC-SRD-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "SpeakerEntityState", "Direction": "Input", "DataType": "MMC-EST-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "ContextDescriptors", "Direction": "Input", "DataType": "PGM-CXD-V1.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "AUCPRCRequest", "Direction": "Input", "DataType": "PGM-UCR-V1.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
@@ -36,7 +38,9 @@
 
   "Topology":         [{"Output": {"AIMCode": "PGM-BKN-V1.0", "DataType": "MMM-ACT-V3.0"}, "Input": {"AIMCode": "", "DataType": "MMM-ACT-V3.0"}},
                        {"Output": {"AIMCode": "PGM-BKN-V1.0", "DataType": "MMM-PAC-V3.0"}, "Input": {"AIMCode": "", "DataType": "MMM-PAC-V3.0"}},
-                       {"Output": {"AIMCode": "", "DataType": "OSD-BTO-V1.5"}, "Input": {"AIMCode": "PGM-PRC-V1.0", "DataType": "OSD-BTO-V1.5"}},
+                       {"Output": {"AIMCode": "", "DataType": "MMC-TEE-V2.5"}, "Input": {"AIMCode": "PGM-PRC-V1.0", "DataType": "MMC-TEE-V2.5"}},
+                       {"Output": {"AIMCode": "", "DataType": "MMC-PRP-V2.5"}, "Input": {"AIMCode": "PGM-PRC-V1.0", "DataType": "MMC-PRP-V2.5"}},
+                       {"Output": {"AIMCode": "", "DataType": "MMC-SRD-V2.5"}, "Input": {"AIMCode": "PGM-PRC-V1.0", "DataType": "MMC-SRD-V2.5"}},
                        {"Output": {"AIMCode": "", "DataType": "MMC-EST-V2.5"}, "Input": {"AIMCode": "PGM-PRC-V1.0", "DataType": "MMC-EST-V2.5"}},
                        {"Output": {"AIMCode": "PGM-PRC-V1.0", "DataType": "PGM-UCR-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-UCR-V1.0"}},
                        {"Output": {"AIMCode": "PGM-BKN-V1.0", "DataType": "PGM-UCK-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-UCK-V1.0"}},

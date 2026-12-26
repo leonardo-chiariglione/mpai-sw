@@ -41,7 +41,7 @@ public class OrderThroughAtuTests
 
     private static async Task<PgmRig> SaidBack(string order = "step outside and ring the bell")
     {
-        var rig = new PgmRig(new Labeller());
+        var rig = new PgmRig(new Labeller(), takesOrders: true);
         ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = Home();
         rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());   // the Context is asked for and State Generation gets it
         await rig.RunAsync();
@@ -89,7 +89,7 @@ public class OrderThroughAtuTests
     [Fact]
     public async Task TranslationGivesTheYesToReadbackOnlyWhileAReadbackWaits()
     {
-        var rig = new PgmRig(new Labeller());
+        var rig = new PgmRig(new Labeller(), takesOrders: true);
         ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = Home();
         rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());
         await rig.RunAsync();

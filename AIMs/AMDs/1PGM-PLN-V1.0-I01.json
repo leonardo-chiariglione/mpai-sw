@@ -38,6 +38,33 @@
       "IsRemote": false
     },
     {
+      "Name": "DialogueAct",
+      "Direction": "Input",
+      "DataType": "MMC-TEE-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "Propositions",
+      "Direction": "Input",
+      "DataType": "MMC-PRP-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "SemanticRelations",
+      "Direction": "Input",
+      "DataType": "MMC-SRD-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
       "Name": "State",
       "Direction": "Input",
       "DataType": "MMC-STT-V2.5",

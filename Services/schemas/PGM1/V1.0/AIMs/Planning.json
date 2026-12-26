@@ -8,6 +8,9 @@
   "InternalTypes":   [ ],
 
   "ExternalPorts":   [{"Name": "SpeakerEntityState", "Direction": "Input", "DataType": "MMC-EST-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+  {"Name": "DialogueAct", "Direction": "Input", "DataType": "MMC-TEE-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+  {"Name": "Propositions", "Direction": "Input", "DataType": "MMC-PRP-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+  {"Name": "SemanticRelations", "Direction": "Input", "DataType": "MMC-SRD-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "State", "Direction": "Input", "DataType": "MMC-STT-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "Rules", "Direction": "Input", "DataType": "MMM-RUL-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "Rights", "Direction": "Input", "DataType": "MMM-RGT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},

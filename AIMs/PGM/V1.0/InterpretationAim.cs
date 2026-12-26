@@ -9,18 +9,20 @@ using AIF.Controller;
 namespace Mpai.Pgm;
 
 // PGM-IIC-V1.0 - Interpretation in Context. Interprets the sentence once, in the context in which it was said. An order is a Goal in the Entity State of who spoke (MMC-EST-V2.5, the
-// Source ID in the Goal's Provenance); a sentence that is not an order goes on as a Basic Text Object (Prompt Creation and Basic Knowledge answer it); one that cannot be taken
+// Source ID in the Goal's Provenance). Every sentence gives its Dialogue Act, its Propositions and the Semantic Relations between them (see Understanding), which Conversation and
+// Planning receive: only an instruct or a request can become a Goal, and what is asked not to be done never does. One that cannot be taken
 // further is Not Understood: a Basic Text Object with the reason, a colon and the sentence. The sentence arrives as a Text Descriptors Object.
 public sealed class InterpretationAim : PgmAim
 {
-    private readonly string _tdo, _sdo, _source, _cxd, _onqIn, _auc, _wordsIn, _goal, _nun, _notOrder, _answer, _onqOut, _aucOut;
+    private readonly string _tdo, _sdo, _source, _cxd, _onqIn, _auc, _wordsIn, _goal, _nun, _act, _propositions, _relations, _answer, _onqOut, _aucOut;
     private readonly ILanguageModel _model;
 
     public InterpretationAim(string instanceId, AimPortReader ports, ILanguageModel model) : base(instanceId, ports)
     {
         _model = model;
         _tdo = In("MMC-TDO-V2.5"); _sdo = In("MMC-SDO-V2.5"); _source = In("string"); _cxd = In("PGM-CXD-V1.0"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Trl); _wordsIn = In("OSD-BTO-V1.5");
-        _goal = Out("MMC-EST-V2.5"); _nun = Out("OSD-BTO-V1.5", 1); _notOrder = Out("OSD-BTO-V1.5", 2); _answer = Out("OSD-BTO-V1.5", 3); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Trl);
+        _goal = Out("MMC-EST-V2.5"); _nun = Out("OSD-BTO-V1.5", 1); _answer = Out("OSD-BTO-V1.5", 2);
+        _act = Out(Understanding.ActType); _propositions = Out(Understanding.PropositionType); _relations = Out(Understanding.RelationType); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Trl);
     }
 
     // EVERY SENTENCE COMES HERE (2026-12-21). The User Agent does not tell a yes or a no from other words: its speech goes to Context Description and its sentence to Translation, like any other. Translation
@@ -43,9 +45,16 @@ public sealed class InterpretationAim : PgmAim
     // turns them off (Translation.FixedOrders = 0) and every sentence goes to Domain Access, to be matched to an Action of the ontologies it is given. The default is on, as before.
     public const string FixedOrdersSetting = "Translation.FixedOrders";
     public bool FixedOrders { get; init; } = true;
-    private readonly Dictionary<string, (JsonObject Tdo, string Sentence, string? From)> _asked = new();
+    private readonly Dictionary<string, (JsonObject Tdo, string Sentence, string? From, Understanding.Result? Meaning)> _asked = new();
 
     private Task<bool> IsInstructionAsync(string sentence) => OrderGoal.IsInstructionAsync(_model, sentence);
+
+    // The three Data of the sentence, given together with what is made of it. With no analysis from the model the Dialogue Act says only whether it is an order.
+    private void Say(List<(string, JsonNode?)> outputs, Understanding.Result? meaning, string sentence, string? from, JsonObject tdo, bool order)
+    {
+        var (act, propositions, relations) = Understanding.DataOf(meaning ?? Understanding.Guarded(new(order ? "instruct" : "inform", [], []), sentence), sentence, from, tdo);
+        outputs.Add((_act, act)); outputs.Add((_propositions, propositions)); outputs.Add((_relations, relations));
+    }
 
     // What the H-User is told when an order cannot be taken further: what the ontologies hold of its words, or that they hold nothing.
     private static string ReasonOf(JsonObject answer)
@@ -176,8 +185,10 @@ public sealed class InterpretationAim : PgmAim
         var outputs = new List<(string, JsonNode?)>();
         if (Read(message, _onqIn) is { } answer && (string?)answer["Mode"] == "RS" && _asked.Remove((string?)answer["RequestID"] ?? "", out var held))
         {
-            if (!await IsInstructionAsync(held.Sentence)) outputs.Add((_notOrder, Text(held.Sentence)));
-            else if (await AskedForAsync(answer, held.Tdo, held.Sentence, held.From) is { } asked) outputs.Add((_goal, StateOf(asked, held.Tdo)));
+            var isOrder = held.Meaning?.IsOrder ?? await IsInstructionAsync(held.Sentence);
+            Say(outputs, held.Meaning, held.Sentence, held.From, held.Tdo, isOrder);
+            if (!isOrder) { }
+            else if (await AskedForAsync(answer, held.Tdo, held.Sentence, held.From) is { } asked) { if (Understanding.GoalAsSaid(asked, held.Meaning) is { } wanted) outputs.Add((_goal, StateOf(wanted, held.Tdo))); }
             else
             {
                 outputs.Add((_nun, Text(ReasonOf(answer).TrimEnd('.') + ": " + held.Sentence)));
@@ -202,6 +213,14 @@ public sealed class InterpretationAim : PgmAim
             {
                 _readbackWaiting = false; _echoes = 1;
                 outputs.Add((_answer, Text(sentence)));
+                Say(outputs, new(OrderGoal.Answer(sentence) == true ? "confirm" : "disconfirm", [], []), sentence, from, tdo, false);
+                return Give(message, outputs);
+            }
+            // THE SENTENCE IS UNDERSTOOD BEFORE ANYTHING ACTS ON IT (PGM-FEN). A question or a statement is no order; neither is one that only forbids.
+            var meaning = await Understanding.OfAsync(_model, sentence);
+            if (meaning is { } m0 && (!m0.IsOrder || m0.OnlyForbids))
+            {
+                Say(outputs, meaning, sentence, from, tdo, false);
                 return Give(message, outputs);
             }
             var order = FixedOrders ? await OrderGoal.Of(_model, sentence, session) : null;
@@ -209,18 +228,19 @@ public sealed class InterpretationAim : PgmAim
             if (order is null && AsksDomainAccess)
             {
                 var id = NewId("onq");
-                _asked[id] = (tdo, sentence, from);
+                _asked[id] = (tdo, sentence, from, meaning);
                 var query = new JsonObject { ["Header"] = "MMC-ONQ-V2.5", ["Mode"] = "RQ" };
                 session.Stamp(query);
                 query["OntologyQueryID"] = id; query["OntologyQueryTime"] = Time(); query["Part"] = "ActionsAndProcessActions"; query["Query"] = sentence;
                 outputs.Add((_onqOut, query));
             }
-            else if (order is null) outputs.Add((_notOrder, Text(sentence)));
+            else if (order is null) Say(outputs, meaning, sentence, from, tdo, meaning?.IsOrder ?? Understanding.Guarded(new("", [], []), sentence).OnlyForbids);
             else
             {
+                Say(outputs, meaning, sentence, from, tdo, true);
                 var goal = (JsonObject)order.Goal.DeepClone();
                 if (from is not null && goal["Provenance"] is JsonObject provenance) provenance["SourceID"] = from;
-                outputs.Add((_goal, StateOf(goal, tdo)));
+                if (Understanding.GoalAsSaid(goal, meaning) is { } made) outputs.Add((_goal, StateOf(made, tdo)));
             }
         }
         return Give(message, outputs);

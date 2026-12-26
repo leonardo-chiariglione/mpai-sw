@@ -13,13 +13,31 @@
   "InternalTypes": [],
   "ExternalPorts": [
     {
-      "Name": "NotAnOrder",
+      "Name": "DialogueAct",
       "Direction": "Input",
-      "DataType": "OSD-BTO-V1.5",
-      "IsOptional": true,
+      "DataType": "MMC-TEE-V2.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "Propositions",
+      "Direction": "Input",
+      "DataType": "MMC-PRP-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "SemanticRelations",
+      "Direction": "Input",
+      "DataType": "MMC-SRD-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "SpeakerEntityState",
@@ -253,12 +271,36 @@
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "OSD-BTO-V1.5",
+        "DataType": "MMC-TEE-V2.5",
         "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "1PGM-PRC-V1.0-I01",
-        "DataType": "OSD-BTO-V1.5",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PRC-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PRC-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
         "PortNumber": 1
       }
     },

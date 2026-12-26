@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.Text.Json.Nodes;
 using AIF.Controller;
 using AIF.Store;
@@ -184,7 +184,9 @@ public sealed class DoorUseCase
         // runs the accepted Workflow (OrderWorkflow) and takes the "yes".
         string[] places = [Room, Doorway, Hall, Porch, Street];
         module = new AUserModule(repo, folder, HostPersona, [Door], places, places, JsonNode.Parse(File.ReadAllText(Path.Combine(repo, DoorKnowledge)))!.AsObject(),
-            JsonNode.Parse(File.ReadAllText(Path.Combine(repo, DoorRights)))!.AsArray(), model, new Voice(voice));
+            JsonNode.Parse(File.ReadAllText(Path.Combine(repo, DoorRights)))!.AsArray(), model, new Voice(voice),
+            // Interpretation in Context only interprets here: the orders of this use case are translated by Basic Knowledge
+            settingsMore: new JsonObject { ["1PGM-IIC-V1.0-I01"] = new JsonObject { [Mpai.Pgm.InterpretationAim.FixedOrdersSetting] = "0", [Mpai.Pgm.InterpretationAim.AsksDomainAccessSetting] = "0" } });
         api = module.Api;
         Say("Controller", $"the A-User Module {Module} runs on the Controller of this program (Basic Knowledge with {llm})");
         }
@@ -326,7 +328,7 @@ public sealed class DoorUseCase
     // the Responses of the M-Instance to Room. The interpreter writes them to the Module's Ports, in the order each device produced them.
     private Task WriteAsync(string dataType, JsonNode data)
     {
-        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V3.0" or "MMC-STT-V2.5" => room, _ => hearing };
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" or "MMC-TDO-V2.5" => command, "MMM-PAC-V3.0" or "MMC-STT-V2.5" => room, _ => hearing };
         device.Produce(dataType, data.ToJsonString());
         return Task.CompletedTask;
     }
@@ -395,6 +397,12 @@ public sealed class DoorUseCase
         if (DomainState() is { } domainState) await WriteAsync("MMC-STT-V2.5", domainState);   // the State as it is now, given to Domain Access at its Port
         await WriteAsync("PGM-HCM-V1.0", hc);
         await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text));
+        // the sentence as Text Descriptors, to Interpretation in Context: it gives the Dialogue Act and the Propositions Conversation works from
+        await WriteAsync("MMC-TDO-V2.5", new JsonObject
+        {
+            ["Header"] = "MMC-TDO-V2.5", ["TextDescriptorsObjectID"] = $"t-door-{commands}", ["MInstanceID"] = MI, ["UEnvironmentID"] = Human,
+            ["TextDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = text })
+        });
     }
 
     // A spoken command: recognised with Whisper (the ASR of the L3 of Automatic Speech Recognition) by the User Agent.

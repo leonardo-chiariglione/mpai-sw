@@ -3,7 +3,7 @@
   "AIMType":          "PGM-IIC-V1.0",
 
   "APIProfile":       "Basic",
-  "Description":      "Interpretation in Context: interprets each sentence once, in the context given by the Context Descriptors and the ontology of the domain. It gives the Entity State of who spoke (Goals, Intentions, Knowledge referring to Propositions), tells the answer to a read-back and a sentence that is not an order apart, and says what it has not understood.",
+  "Description":      "Interpretation in Context: interprets each sentence once, in the context given by the Context Descriptors and the ontology of the domain. It gives the Entity State of who spoke (Goals, Intentions, Knowledge referring to Propositions), gives the Dialogue Act of each sentence, its Propositions and the Semantic Relations between them, tells the answer to a read-back apart, and says what it has not understood.",
 
   "InternalTypes":   [ ],
 
@@ -13,8 +13,10 @@
                       {"Name": "OntologyResponse", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "SpeakerEntityState", "Direction": "Output", "DataType": "MMC-EST-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "NotUnderstood", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "PortNumber": 1},
-                      {"Name": "NotAnOrder", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "PortNumber": 2},
-                      {"Name": "Answer", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true, "PortNumber": 3},
+                      {"Name": "DialogueAct", "Direction": "Output", "DataType": "MMC-TEE-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Propositions", "Direction": "Output", "DataType": "MMC-PRP-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "SemanticRelations", "Direction": "Output", "DataType": "MMC-SRD-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Answer", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true, "PortNumber": 2},
                       {"Name": "ReadbackWords", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "OntologyRequest", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "ContextDescriptors", "Direction": "Input", "DataType": "PGM-CXD-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},

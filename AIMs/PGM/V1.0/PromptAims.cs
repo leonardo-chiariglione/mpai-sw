@@ -22,11 +22,11 @@ public sealed class IpdAim : PgmAim
 }
 
 // PGM-PCX-V1.0 - Prompt Contextualisation. From the Entity State of who spoke and the Context Descriptors it gives Prompt Planning and Formatting what the PC Prompt is made with: the Goal
-// (that of the Entity State, when there is one), the Personality and the Propositions about the context. It answers the Request of A-User Control when it has given them. It does not ask
+// (that of the Entity State, when there is one) and the Personality. It answers the Request of A-User Control when it has given them. It does not ask
 // the Interaction History: nothing here needs it yet.
 public sealed class PcxAim : PgmAim
 {
-    private readonly string _state, _request, _history, _context, _goal, _personality, _proposition, _response, _historyOut;
+    private readonly string _state, _request, _history, _context, _goal, _personality, _response, _historyOut;
     private JsonObject? _cxd, _speaker, _pending;
 
     // The Predicates of the two facts Prompt Planning and Formatting reads.
@@ -39,7 +39,7 @@ public sealed class PcxAim : PgmAim
     public PcxAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _state = In("MMC-EST-V2.5"); _request = In(Auc.Prc); _history = In("PGM-IHI-V1.0"); _context = In("PGM-CXD-V1.0");
-        _goal = Out("MMC-GOA-V2.5"); _personality = Out("PGM-PRS-V1.0"); _proposition = Out("PGM-PRP-V1.0"); _response = Out(Auc.Prc); _historyOut = Out("PGM-IHI-V1.0");
+        _goal = Out("MMC-GOA-V2.5"); _personality = Out("PGM-PRS-V1.0"); _response = Out(Auc.Prc); _historyOut = Out("PGM-IHI-V1.0");
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -52,17 +52,6 @@ public sealed class PcxAim : PgmAim
 
         var session = Session.Of(_pending);
         if (_speaker?["Goals"] is JsonArray { Count: > 0 } goals && goals[0] is JsonObject goal) outputs.Add((_goal, goal.DeepClone()));
-        var facts = new List<(string Subject, string Predicate, string Object)>();
-        if (CxtAim.WordsOf(_cxd) is { Length: > 0 } words) facts.Add(("the User", WasSaid, words));
-        if ((string?)_cxd["DescrMetadata"] is { Length: > 0 } described) facts.Add(("scene", IsDescribedAs, described));
-        if (facts.Count > 0)
-        {
-            var proposition = new JsonObject { ["Header"] = "PGM-PRP-V1.0" };
-            session.Stamp(proposition);
-            proposition["PropositionID"] = NewId("prp"); proposition["PropositionTime"] = Time();
-            proposition["Propositions"] = new JsonArray(facts.Select((f, i) => (JsonNode)new JsonObject { ["PropositionID"] = $"P{i + 1}", ["Kind"] = "contextual_fact", ["Subject"] = f.Subject, ["Predicate"] = f.Predicate, ["Object"] = f.Object }).ToArray());
-            outputs.Add((_proposition, proposition));
-        }
         var personality = new JsonObject { ["Header"] = "PGM-PRS-V1.0" };
         session.Stamp(personality);
         personality["PersonalityID"] = NewId("prs"); personality["PersonalityTime"] = Time(); personality["Tone"] = Tone;

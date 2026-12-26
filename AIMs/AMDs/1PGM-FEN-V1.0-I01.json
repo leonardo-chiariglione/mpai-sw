@@ -123,13 +123,31 @@
       "IsRemote": false
     },
     {
-      "Name": "NotAnOrder",
+      "Name": "DialogueAct",
       "Direction": "Output",
-      "DataType": "OSD-BTO-V1.5",
+      "DataType": "MMC-TEE-V2.5",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
-      "PortNumber": 1
+      "IsOptional": true
+    },
+    {
+      "Name": "Propositions",
+      "Direction": "Output",
+      "DataType": "MMC-PRP-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "SemanticRelations",
+      "Direction": "Output",
+      "DataType": "MMC-SRD-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "Answer",
@@ -139,7 +157,7 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
-      "PortNumber": 2
+      "PortNumber": 1
     },
     {
       "Name": "SpeakerEntityState",
@@ -189,7 +207,7 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
-      "PortNumber": 3
+      "PortNumber": 2
     },
     {
       "Name": "OntologyRequest",
@@ -240,12 +258,36 @@
     {
       "Output": {
         "AIMInstID": "1PGM-IIC-V1.0-I01",
-        "DataType": "OSD-BTO-V1.5",
-        "PortNumber": 2
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "",
-        "DataType": "OSD-BTO-V1.5",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-SRD-V2.5",
         "PortNumber": 1
       }
     },
@@ -253,12 +295,12 @@
       "Output": {
         "AIMInstID": "1PGM-IIC-V1.0-I01",
         "DataType": "OSD-BTO-V1.5",
-        "PortNumber": 3
+        "PortNumber": 2
       },
       "Input": {
         "AIMInstID": "",
         "DataType": "OSD-BTO-V1.5",
-        "PortNumber": 2
+        "PortNumber": 1
       }
     },
     {
@@ -450,7 +492,7 @@
       "Input": {
         "AIMInstID": "",
         "DataType": "OSD-BTO-V1.5",
-        "PortNumber": 3
+        "PortNumber": 2
       }
     },
     {

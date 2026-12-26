@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -53,6 +53,7 @@ public sealed class BodyDescriptorsObject
 
 public sealed class BodyDescriptorsDataItem
 {
+    public SimpleTime? Time { get; init; }     // frame time within the animation; required when the Body goes with speech
     public string? Data { get; init; }        // inline (here: the BVH skeleton text)
     public string? DataURI { get; init; }      // by reference
     public long? DataLength { get; init; }

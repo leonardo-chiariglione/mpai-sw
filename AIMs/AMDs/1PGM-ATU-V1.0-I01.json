@@ -381,12 +381,72 @@
     {
       "Output": {
         "AIMInstID": "1PGM-FEN-V1.0-I01",
-        "DataType": "OSD-BTO-V1.5",
+        "DataType": "MMC-TEE-V2.5",
         "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "1PGM-CNV-V1.0-I01",
-        "DataType": "OSD-BTO-V1.5",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
         "PortNumber": 1
       }
     },
@@ -394,7 +454,7 @@
       "Output": {
         "AIMInstID": "1PGM-FEN-V1.0-I01",
         "DataType": "OSD-BTO-V1.5",
-        "PortNumber": 2
+        "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "1PGM-ORD-V1.0-I01",
@@ -1198,7 +1258,7 @@
       "Output": {
         "AIMInstID": "1PGM-FEN-V1.0-I01",
         "DataType": "OSD-BTO-V1.5",
-        "PortNumber": 3
+        "PortNumber": 2
       },
       "Input": {
         "AIMInstID": "1PGM-APG-V1.0-I01",

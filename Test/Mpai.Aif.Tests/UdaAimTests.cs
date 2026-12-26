@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using AIF.Controller;
 using AIF.Store;
@@ -90,7 +90,7 @@ public class UdaAimTests
         var sentence = Tdo("sing me a song");
         var r = await Run(aim, (aim.InputKey("MMC-TDO-V2.5"), sentence));
         Assert.Null(Out(aim, r, "MMC-EST-V2.5"));
-        Assert.Equal("sing me a song", PgmAim.TextOf(Out(aim, r, "OSD-BTO-V1.5", 2)));
+        Assert.Equal("sing me a song", Understanding.SentenceOf(Out(aim, r, "MMC-TEE-V2.5")));
     }
 
     // ---- Planning

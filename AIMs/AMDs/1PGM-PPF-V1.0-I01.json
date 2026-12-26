@@ -21,22 +21,40 @@
       "IsOptional": true
     },
     {
-      "Name": "Proposition",
+      "Name": "Propositions",
       "Direction": "Input",
-      "DataType": "PGM-PRP-V1.0",
-      "IsOptional": true,
+      "DataType": "MMC-PRP-V2.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
-      "Name": "NotAnOrder",
+      "Name": "DialogueAct",
       "Direction": "Input",
-      "DataType": "OSD-BTO-V1.5",
-      "IsOptional": true,
+      "DataType": "MMC-TEE-V2.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "SemanticRelations",
+      "Direction": "Input",
+      "DataType": "MMC-SRD-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "ContextDescriptors",
+      "Direction": "Input",
+      "DataType": "PGM-CXD-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "Goal",

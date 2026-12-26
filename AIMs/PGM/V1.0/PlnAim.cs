@@ -28,7 +28,9 @@ public sealed class PlnAim : PgmAim
 
     private readonly string _goalIn, _stateIn, _rulesIn, _rightsIn, _obstacleIn, _execIn, _onqIn, _auc, _workflow, _nun, _onqOut, _aucOut;
     private readonly Planning _planner;
-    private JsonObject? _goal, _state;
+    private JsonObject? _goal, _state, _act, _relations;
+    private JsonArray? _propositions;
+    private readonly string _actIn, _propositionsIn, _relationsIn;
     public JsonObject? Rules { get; private set; }
     public JsonObject? Rights { get; private set; }
     public JsonObject? Obstacle { get; private set; }
@@ -40,6 +42,7 @@ public sealed class PlnAim : PgmAim
         _execIn = In("MMC-EXR-V2.5"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Pln);
         _workflow = Out("MMC-WKF-V2.5"); _nun = Out("OSD-BTO-V1.5"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Pln);
         _historyIn = In("PGM-IHI-V1.0"); _historyOut = Out("PGM-IHI-V1.0");
+        _actIn = In(Understanding.ActType); _propositionsIn = In(Understanding.PropositionType); _relationsIn = In(Understanding.RelationType);
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -47,10 +50,14 @@ public sealed class PlnAim : PgmAim
         var outputs = new List<(string, JsonNode?)>();
         if (Read(message, _auc) is { } rq && Auc.IsRequest(rq))
         {
-            if ((string?)rq["Instruction"] == "STP") (_goal, _recalling, _taught) = (null, null, null);
+            if ((string?)rq["Instruction"] == "STP") (_goal, _recalling, _taught, _act, _propositions, _relations) = (null, null, null, null, null, null);
             outputs.Add((_aucOut, Auc.Status(rq)));
         }
         if (Read(message, _goalIn) is { } state_ && state_["Goals"] is JsonArray { Count: > 0 } goals && goals[0] is JsonObject goal) _goal = (JsonObject)goal.DeepClone();
+        // what Interpretation in Context understood of the sentence: a new Dialogue Act takes the place of all of the previous one
+        if (Read(message, _actIn) is { } act) { _act = act; _propositions = null; _relations = null; }
+        if (message.Ports.TryGetValue(_propositionsIn, out var said) && JsonNode.Parse(said) is JsonArray propositions) _propositions = propositions;
+        if (Read(message, _relationsIn) is { } relations) _relations = relations;
         if (Read(message, _stateIn) is { } state) _state = state;
         if (Read(message, _rulesIn) is { } rules) Rules = rules;
         if (Read(message, _rightsIn) is { } rights) Rights = rights;
@@ -71,6 +78,12 @@ public sealed class PlnAim : PgmAim
             var (facts, me, human) = PlnAim.Facts(_state);
             Taught(facts, _taught ?? []);
             var session = Session.Of(_goal);
+            if (Understood(_goal) is { } why)
+            {
+                outputs.Add((_nun, Text(why)));
+                _goal = null; _taught = null;
+                return Done(Give(message, outputs));
+            }
             var planned = me is null ? new Planning.Result(null, "I do not know where I am", false, [], []) : _planner.Plan(_goal, facts, me, human ?? "my H-User");
             if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"DIAGPLN planned workflow={(planned.Workflow is null ? "none" : "yes")} reason=[{planned.Reason}] me=[{me}] human=[{human}] facts={facts.Count()}");
             if (planned.Workflow is null)
@@ -94,6 +107,19 @@ public sealed class PlnAim : PgmAim
             _taught = null;
         }
         return Done(Give(message, outputs));
+    }
+
+    // What the Dialogue Act and the Semantic Relations say of the Goal (PGM-PLN): no Workflow for what was no order, none when the sentence has a condition the Goal does not carry (no When
+    // and no If). The Goal is not modified. Returns why nothing can be planned, or null.
+    private string? Understood(JsonObject goal)
+    {
+        var sentence = Understanding.SentenceOf(_act);
+        if (Understanding.FunctionOf(_act) is { } function && function is not ("instruct" or "request" or "confirm" or "disconfirm"))
+            return "What you said was not an order, so I have done nothing: " + sentence;
+        var conditional = (_relations?["Relations"] as JsonArray ?? []).OfType<JsonObject>().Any(r => (string?)r["type"] == Understanding.Condition);
+        if (conditional && !(goal["Objectives"] as JsonArray ?? []).OfType<JsonObject>().Any(o => o["When"] is not null || o["If"] is not null))
+            return "I cannot yet check that condition, so I have done nothing: " + sentence;
+        return null;
     }
 
     private JsonObject HistoryRequest(Session session)

@@ -15,8 +15,8 @@ namespace Mpai.Pgm;
 // The language model is the AIM's configuration, not its code: the model name is a setting of the implementation.
 public sealed class BknAim : PgmAim
 {
-    // Where things are, as the PC Prompt says it: the fact about the scene among its Propositions.
-    private static string? SceneOf(JsonObject prompt) => (string?)(prompt["Propositions"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(f => (string?)f["Predicate"] == PcxAim.IsDescribedAs)?["Object"];
+    // Where things are, as the PC Prompt says it: what its scene context (the Context Descriptors) says of the scene.
+    private static string? SceneOf(JsonObject prompt) => (string?)prompt["SceneContext"]?["DescrMetadata"];
 
     public const string PersonaSetting = "Persona.ItemId";
 
@@ -160,7 +160,8 @@ public sealed class BknAim : PgmAim
             _grounding = _answers.GetValueOrDefault("PGM-KDA-V1.0");
             _pendingRequest = null; _pendingPrompt = null; _consulting = false; _answers.Clear();
             _lastPrompt = prompt;
-            if (LeavesInstructionsToTranslation && await OrderGoal.IsInstructionAsync(_model, (string?)prompt["Prompt"] ?? ""))
+// one that only forbids is answered here, for nothing else will
+            if (LeavesInstructionsToTranslation && !Forbids(prompt) && await OrderGoal.IsInstructionAsync(_model, (string?)prompt["Prompt"] ?? ""))
             {
                 var quiet = Auc.Make(Auc.Bkn, Auc.Response, Session.Of(request), Auc.IdOf(request));
                 quiet["Outcome"] = "achieved"; quiet["DeliberationState"] = "concluded"; quiet["ActionsOutcome"] = new JsonObject { ["Outcome"] = "not_requested", ["StepCount"] = 0 };
@@ -171,6 +172,10 @@ public sealed class BknAim : PgmAim
         return Give(message, outputs);
     }
 
+
+    // Whether all the sentence asks to be done it asks not to be done.
+    private static bool Forbids(JsonObject prompt) => (prompt["Propositions"] as JsonArray)?.OfType<JsonObject>().Where(p => (string?)p["Subject"] == "A-User").ToList() is { Count: > 0 } asked
+        && asked.All(p => ((string?)p["Predicate"])?.StartsWith("not ", StringComparison.Ordinal) == true);
 
     private OrderGoal.Order? _order;       // the order being planned, or planned last
     private readonly string _plnIn, _plnOut;

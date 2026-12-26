@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using Mpai.Core;
 using Mpai.Core.OSD;
 
@@ -40,8 +40,10 @@ public class AvatarSchemaTests
                 TransportFormats = new SpeechTransportFormats { FileFormat = SpeechFileFormat.Wav }
             }
         });
-        var face = new FaceDescriptorsObject { FaceDescriptorsObjectID = "face" };
-        var body = BodyDescriptorsObject.FromContent("HIERARCHY\nROOT Hips\n", "BVH");
+        // with speech, every face and body item carries its Time (PAF V1.6, 2026-12-25)
+        var time = SimpleTime.At(DateTimeOffset.UtcNow);
+        var face = new FaceDescriptorsObject { FaceDescriptorsObjectID = "face", FaceDescriptorsData = [new() { Time = time, Data = "x" }] };
+        var body = new BodyDescriptorsObject { BodyDescriptorsObjectID = "body", BodyDescriptorsData = [new() { Time = time, Data = "HIERARCHY\nROOT Hips\n" }], BodyDescriptorsQualifier = BodyDescriptorsQualifier.For("BVH") };
         var speaking = model.Speaking(speech, face, body);
 
         Expected.Match("avatar-schemas.json", new Dictionary<string, string>

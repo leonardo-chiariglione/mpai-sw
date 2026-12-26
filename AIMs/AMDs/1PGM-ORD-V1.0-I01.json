@@ -102,6 +102,33 @@
       "IsRemote": false
     },
     {
+      "Name": "DialogueAct",
+      "Direction": "Input",
+      "DataType": "MMC-TEE-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "Propositions",
+      "Direction": "Input",
+      "DataType": "MMC-PRP-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "SemanticRelations",
+      "Direction": "Input",
+      "DataType": "MMC-SRD-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
       "Name": "OntologyResponseForPLN",
       "Direction": "Input",
       "DataType": "MMC-ONQ-V2.5",
@@ -529,6 +556,42 @@
       "Input": {
         "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
         "PortNumber": 1
       }
     },

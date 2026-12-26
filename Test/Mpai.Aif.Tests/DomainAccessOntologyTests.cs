@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 
 using AIF.Controller;
 using Mpai.Pgm;
@@ -148,7 +148,7 @@ public class DomainAccessOntologyTests
     {
         var rig = new PgmRig(new StandInModel(), null, new Dictionary<string, string>
         {
-            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [InterpretationAim.AsksDomainAccessSetting] = "1"
+            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [InterpretationAim.AsksDomainAccessSetting] = "1", [InterpretationAim.FixedOrdersSetting] = "1"
         });
         rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());   // A-User Control has a Request of its own to form the words under
         await rig.RunAsync();
@@ -177,7 +177,7 @@ public class DomainAccessOntologyTests
     {
         var rig = await Said("where are you");
         Assert.DoesNotContain(rig.Seen, s => s.Aim == "1PGM-AUF-V1.0-I01" && s.Direction == "Input" && s.DataType == "OSD-BTO-V1.5");   // nothing is told as not understood
-        Assert.Contains(rig.Seen, s => s.Aim == "1PGM-IIC-V1.0-I01" && s.Direction == "Output" && s.DataType == "OSD-BTO-V1.5" && s.Verdict == "valid");
+        Assert.Contains(rig.Seen, s => s.Aim == "1PGM-IIC-V1.0-I01" && s.Direction == "Output" && s.DataType == "MMC-TEE-V2.5" && s.Verdict == "valid");
     }
 
     // WHAT AN ACTION NEEDS AND CHANGES (2026-12-17): the ontologies carry the Actions of their domain - the door of an apartment, the Secretary of a meeting, a taxi ride.
@@ -284,7 +284,7 @@ public class DomainAccessOntologyTests
     {
         var rig = new PgmRig(new StandInModel(), null, new Dictionary<string, string>
         {
-            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [InterpretationAim.AsksDomainAccessSetting] = "1", [BknAim.OrdersSetting] = BknAim.PlanOrders, [BknAim.InstructionsSetting] = "1", [ExeAim.ProcessesSetting] = "CreateMeeting"
+            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [InterpretationAim.AsksDomainAccessSetting] = "1", [InterpretationAim.FixedOrdersSetting] = "1", [BknAim.OrdersSetting] = BknAim.PlanOrders, [BknAim.InstructionsSetting] = "1", [ExeAim.ProcessesSetting] = "CreateMeeting"
         });
         ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = new JsonObject
         {

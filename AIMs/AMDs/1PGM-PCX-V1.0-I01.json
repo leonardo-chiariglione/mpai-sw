@@ -64,15 +64,6 @@
       "IsRemote": false
     },
     {
-      "Name": "Proposition",
-      "Direction": "Output",
-      "DataType": "PGM-PRP-V1.0",
-      "IsOptional": true,
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "AUCPRCResponse",
       "Direction": "Output",
       "DataType": "PGM-UCR-V1.0",

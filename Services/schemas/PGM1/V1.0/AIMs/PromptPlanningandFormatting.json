@@ -8,8 +8,10 @@
   "InternalTypes":   [ ],
 
   "ExternalPorts":   [{"Name": "SpeakerEntityState", "Direction": "Input", "DataType": "MMC-EST-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "Proposition",                   "Direction": "Input",  "DataType": "PGM-PRP-V1.0",  "IsOptional": true,                  "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "NotAnOrder", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Propositions", "Direction": "Input", "DataType": "MMC-PRP-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "DialogueAct", "Direction": "Input", "DataType": "MMC-TEE-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "SemanticRelations", "Direction": "Input", "DataType": "MMC-SRD-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "ContextDescriptors", "Direction": "Input", "DataType": "PGM-CXD-V1.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "Goal",                          "Direction": "Input",  "DataType": "MMC-GOA-V2.5",  "IsOptional": true,                  "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "Personality",                   "Direction": "Input",  "DataType": "PGM-PRS-V1.0",  "IsOptional": true,                  "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCPRCRequest",                 "Direction": "Input",  "DataType": "PGM-UCR-V1.0",  "IsOptional": true, "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false},
