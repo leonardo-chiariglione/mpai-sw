@@ -199,6 +199,26 @@ public static class World
             @"^(?:please )?(?:(?:turn|look)(?: and look)?(?: to(?:wards?)?| at)\s+(?:face\s+)?|turn(?=\s+(?:left|right|a?round)\b)\s+|face\s+)(?<t>.+?)(?:\s+please)?$");
         return !m.Success || System.Text.RegularExpressions.Regex.IsMatch(m.Groups["t"].Value, @",|;|\b(and|then)\b") ? null : System.Text.RegularExpressions.Regex.Replace(m.Groups["t"].Value, @"^(the|my)\s+", "");
     }
+    // STEPS (2026-12-26): "make two steps back", "step to the left": how many, and which way; null when the words are something else.
+    public static (int Count, string Way)? Paces(string order)
+    {
+        var words = order.Trim().TrimEnd('.', '!', '?').ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w != "please").ToArray();
+        if (words.Length == 0 || words[0] is not ("make" or "take" or "do" or "go" or "move" or "walk" or "step")) return null;
+        string[] counts = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+        var (count, way, paces) = (1, (string?)null, words[0] == "step");
+        foreach (var w in words.Skip(1))
+        {
+            if (Array.IndexOf(counts, w) is var i && i >= 0) count = i + 1;
+            else if (w is "a" or "an") count = 1;
+            else if (int.TryParse(w, out var n)) count = n;
+            else if (w is "step" or "steps" or "pace" or "paces") paces = true;
+            else if (w is "back" or "backward" or "backwards") way = "back";
+            else if (w is "forward" or "forwards" or "ahead") way = "forward";
+            else if (w is "left" or "right") way = w;
+            else if (w is not ("to" or "the" or "my" or "more" or "little" or "bit")) return null;
+        }
+        return way is not null && paces ? (Math.Clamp(count, 1, 20), way) : null;
+    }
     public static bool IsGoing(string order) => System.Text.RegularExpressions.Regex.IsMatch(BaseVerbs(order), @"\b(?:walk|stroll|go|head|return|come|move|take|teleport|drive|ride)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     // THE WAY ON FOOT from one place to another: through the doors. For each door, the point before it and the point after it (metres of the world), each with the M-Location it is in.

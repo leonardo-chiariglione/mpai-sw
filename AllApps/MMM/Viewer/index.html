@@ -1747,7 +1747,7 @@ async function thaliaSays(said, aUsers) {
 }
 // LEO UNDERSTANDS (2026-12-10, the user: "what follows should not be pre-cooked phrases but be decently understood"): the language model turns what is said into steps, done here in order.
 async function peteUnderstands(said, aUsers) {
-  const turned = turnSteps(said);
+  const turned = turnSteps(said) ?? paceSteps(said);
   if (turned) return turned;
   const out = getOutSteps(said);
   if (out) return out;
@@ -1767,7 +1767,9 @@ async function peteUnderstands(said, aUsers) {
   if (steps && /\b(board|aboard)\b|\b(get|hop|climb|step|sit)\s+(in|into|inside|on)\b.*\b(cav|car)\b/i.test(said) && /\b(cav|car)\b/i.test(said) && !/\b(and|then)\b|[,;.]\s*\w+\s+\w/i.test(said.replace(/^\s*\w+\s*,/, ''))) return [{ do: 'board_cav', target: '' }];
   if (['start_show', 'stop_show'].includes(steps?.[0]?.do) && !/\band\b|\bthen\b|screen|[,;.]\s*\w/i.test(said)) return [steps[0]];
   // the model adds screen steps to "start the show" and "let the show begin" (a full screen, a leaving of it): only words that speak of the screen ask for them
-  return walkedSteps(said, steps?.some(s => s.do === 'start_show' || s.do === 'stop_show') && !/screen/i.test(said) ? steps.filter(s => !screenStep(s)) : steps);
+  // NOBODY LEAVES ITS BODY OR THE SCREEN UNASKED (2026-12-26: "make two steps back" was answered "I am in my body. Out of full screen.")
+  const asked = steps?.filter(s => !(/_body$/.test(s.do) && !/\bbody\b/i.test(said) || /full_screen$/.test(s.do) && !/screen/i.test(said)));
+  return walkedSteps(said, asked?.some(s => s.do === 'start_show' || s.do === 'stop_show') && !/screen/i.test(said) ? asked.filter(s => !screenStep(s)) : asked);
 }
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; const whole = W?.buildings?.find(b => b.id === id && oneRoom(b)); return whole ? { b: whole, r: oneRoom(whole) } : null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
@@ -1950,6 +1952,42 @@ function turnSteps(said) {
   if (!m || /,|;|\b(and|then)\b/.test(m[1])) return null;
   return [{ do: 'turn', target: m[1].replace(/^(the|my)\s+/, '') }];
 }
+// STEPS (2026-12-26, the user: "Leo, make two steps back"): a few steps back, forward or aside, facing as one faces.
+const COUNTS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+function paceSteps(said) {
+  const w = String(said).toLowerCase().replace(/[.!?]+$/, '').trim().split(/\s+/).filter(x => x !== 'please');
+  if (!['make', 'take', 'do', 'go', 'move', 'walk', 'step'].includes(w[0])) return null;
+  let count = 1, way = null, paces = w[0] === 'step';
+  for (const x of w.slice(1)) {
+    if (COUNTS[x]) count = COUNTS[x]; else if (/^\d{1,2}$/.test(x)) count = +x; else if (/^(steps?|paces?)$/.test(x)) paces = true;
+    else if (/^backwards?$|^back$/.test(x)) way = 'back'; else if (/^(forwards?|ahead)$/.test(x)) way = 'forward'; else if (x === 'left' || x === 'right') way = x;
+    else if (!['to', 'the', 'my', 'more', 'little', 'bit'].includes(x)) return null;
+  }
+  return way && paces ? [{ do: 'paces', target: way, count: Math.max(1, Math.min(20, count)) }] : null;
+}
+async function paceStep(way, count) {
+  if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
+  if (client.aboard) return { ok: false, text: 'I am in a car.' };
+  if (client.seated) await standUp();
+  if (client.seated) return { ok: false, text: 'I could not stand up.' };
+  client.path = null; marker.visible = false;
+  const far = count * 0.7, x0 = client.x, y0 = client.y, gone = () => Math.hypot(client.x - x0, client.y - y0);
+  const said = `I have made ${count === 1 ? 'one step' : count + ' steps'} ${way === 'back' || way === 'forward' ? way : 'to the ' + way}.`;
+  if (way === 'back' || way === 'forward') {                      // as with the keys: walls, doors and bounds stop it
+    const key = way === 'back' ? 's' : 'w';
+    client.keys.add(key);
+    for (let i = 0; i < far / 2.2 * 40 + 30 && gone() < far - 0.05; i++) await pause(30);
+    client.keys.delete(key);
+  } else {
+    const a = (client.yaw + (way === 'left' ? 90 : -90)) * Math.PI / 180;
+    for (let d = 0.1; d <= far + 0.001; d += 0.1) {
+      const x = x0 - Math.sin(a) * d, y = y0 + Math.cos(a) * d;
+      if (blocked(x, y)) break;
+      client.x = x; client.y = y; await pause(45);
+    }
+  }
+  return gone() > far - 0.25 ? { ok: true, text: said } : { ok: false, text: 'Something is in the way.' };
+}
 function turnStep(target) {
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
   if (client.aboard) return { ok: false, text: 'I am in a car.' };
@@ -1992,6 +2030,7 @@ async function peteStep(step) {
   const target = String(step.target ?? '');
   if (step.do === 'get_out') return getOutStep(step);
   if (step.do === 'turn') return turnStep(target);
+  if (step.do === 'paces') return paceStep(target, step.count);
   const there = step.do === 'go_to_place' ? alreadyThere(target.toLowerCase()) : null;
   if (there) return { ok: true, text: there };
   if (step.walk) return walkStep(step);

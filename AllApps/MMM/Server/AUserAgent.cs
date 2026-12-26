@@ -218,6 +218,15 @@ public sealed partial class AUserAgent
             return;
         }
         turning = null;
+        // STEPS (2026-12-26): read back, and made on yes
+        if (pacing is { } steps && OrderGoal.Answer(text) is { } go)
+        {
+            pacing = null;
+            if (go) await PaceAsync(steps.Count, steps.Way); else Say("A-User", "All right: I will not.");
+            return;
+        }
+        pacing = null;
+        if (Mpai.Mmm.Client.World.Paces(text) is { } paced) { pacing = paced; Say("A-User", $"I will make {Paced(paced.Count, paced.Way)}. Shall I?"); return; }
         if (Mpai.Mmm.Client.World.Turning(text) is { } toward) { turning = toward; Say("A-User", $"I will {Turned(toward)}. Shall I?"); return; }
         // WHICH EVENT (2026-12-25): a question about the events of a building is asked of Domain Access by the A-User itself, and it says the answer
         if (Mpai.Mmm.Client.Spatial.EventsQuestion(text) is { } building)
@@ -558,6 +567,33 @@ public sealed partial class AUserAgent
         return info;
     }
     private string? Where() => (string?)m.InfoOf(User)?["Location"];
+
+    private (int Count, string Way)? pacing;
+    private static string Paced(int count, string way) => $"{(count == 1 ? "one step" : count + " steps")} {(way is "back" or "forward" ? way : "to the " + way)}";
+
+    // A few steps from where it stands, facing as it faces; in a room the walls stop it.
+    private async Task PaceAsync(int count, string way)
+    {
+        var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
+        if (Where() is not { } at || self is null) { Say("A-User", "I do not know where I am."); return; }
+        double x = (double)self["X"]!, y = (double)self["Y"]!, yaw = (double?)self["Yaw"] ?? 0;
+        var toward = (yaw + way switch { "back" => 180, "left" => 90, "right" => -90, _ => 0 }) * Math.PI / 180;
+        double px = x - Math.Sin(toward) * count * 0.7, py = y + Math.Cos(toward) * count * 0.7;
+        var world = World.Load(repo);
+        var room = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => (B: b, R: r))).FirstOrDefault(r => (string?)r.R["id"] == RoomOf(at));
+        if (room.R?["footprint"] is JsonArray f)
+        {
+            double cx = (double)room.B["x"]! + (double)room.R["x"]!, cy = (double)room.B["y"]! + (double)room.R["y"]!;
+            px = Math.Clamp(px, cx + (double)f[0]! + 0.35, cx + (double)f[2]! - 0.35);
+            py = Math.Clamp(py, cy + (double)f[1]! + 0.35, cy + (double)f[3]! - 0.35);
+        }
+        if (Math.Sqrt((px - x) * (px - x) + (py - y) * (py - y)) < 0.2) { Say("A-User", "Something is in the way."); return; }
+        var centre = World.CentreOf(world, at);
+        await MayWalkAsync(at);
+        var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: at, with: [DoorUseCase.Attitude($"SA-pace-{User}-{++made}", px - centre.X, py - centre.Y, yaw)]));
+        if (r.Http is >= 200 and < 300) Say("A-User", $"I have made {Paced(count, way)}.");
+        else Say("A-User", $"I could not move: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+    }
 
     private string? turning;
     private static string Turned(string what) => what is "left" or "right" or "around" or "round" ? $"turn {what}" : $"turn to the {what}";

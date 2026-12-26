@@ -16,6 +16,32 @@ public class TurnToTests
     [InlineData("turn to the door and open it", null)]
     public void TheWordsAreRead(string order, string? target) => Assert.Equal(target, Mpai.Mmm.Client.World.Turning(order));
 
+    [Theory]
+    [InlineData("make two steps back", 2, "back")]
+    [InlineData("Step back.", 1, "back")]
+    [InlineData("take 3 steps to the left", 3, "left")]
+    [InlineData("move a step forward please", 1, "forward")]
+    [InlineData("go back", 0, null)]
+    [InlineData("go back to the studio", 0, null)]
+    [InlineData("go forward with the meeting", 0, null)]
+    public void StepsAreRead(string order, int count, string? way) => Assert.Equal(way is null ? null : ((int, string)?)(count, way), Mpai.Mmm.Client.World.Paces(order) is { } p ? (p.Count, p.Way) : null);
+
+    [Fact]
+    public async Task AnAUserStepsBackOnYes()
+    {
+        await using var home = await ThreeOrdersTests.Home.OpenAsync(new ThreeOrdersTests.Translator(), doorOpen: false, leoOutside: false, annaInHall: true);
+        var pete = home.PeteAgent;
+        var from = pete.Since(0).LastOrDefault()?.N ?? 0;
+        var before = Mpai.Mmm.Server.AUserAgent.Placed(home.M, "Pete-Leo")!;
+        await pete.CommandAsync("Pete, make two steps back");
+        Assert.Contains(pete.Since(from), e => e.Text == "I will make 2 steps back. Shall I?");
+        await pete.CommandAsync("yes");
+        Assert.Contains(pete.Since(from), e => e.Text == "I have made 2 steps back.");
+        var after = Mpai.Mmm.Server.AUserAgent.Placed(home.M, "Pete-Leo")!;
+        Assert.Equal((string?)before["Location"], (string?)after["Location"]);
+        Assert.True(Math.Abs((double)before["X"]! - (double)after["X"]!) + Math.Abs((double)before["Y"]! - (double)after["Y"]!) > 0.5);
+    }
+
     [Fact]
     public async Task AnAUserTurnsToTheFrontDoorOnYes()
     {
