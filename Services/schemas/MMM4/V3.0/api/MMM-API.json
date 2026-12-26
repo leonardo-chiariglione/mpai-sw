@@ -6807,7 +6807,7 @@
     "properties": {
      "Header": {
       "type": "string",
-      "const": "MMC-BLF-V2.5"
+      "const": "MMC-PRP-V2.5"
      },
      "MInstanceID": {
       "type": "string"

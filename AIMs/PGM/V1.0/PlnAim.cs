@@ -8,12 +8,16 @@ using AIF.Controller;
 
 namespace Mpai.Pgm;
 
-// PGM-PLN-V1.0 - Planning. Composes the Workflow that reaches a Goal. The Goal comes from Basic Knowledge (BKN-PLN), the limits from A-User Control (AUC-PLN), the State from Domain
-// Access (Domain Request and Response); its knowledge of the Actions, of the space, of the others and of the Rules is its own data (the setting Planning.Knowledge). It performs no
-// Process Action: it composes, and A-User Control and the H-User agree.
+// PGM-PLN-V1.0 - Planning. Composes the Workflow that reaches a Goal of the Entity State of who gave the order, from the State, the Rules and the Rights; its knowledge of the Actions,
+// of the space and of the others is its own data (the setting Planning.Knowledge). It performs no Process Action: it composes, and others agree and execute.
 public sealed class PlnAim : PgmAim
 {
     public const string KnowledgeSetting = "Planning.Knowledge";
+    // INTERACTION HISTORY (2026-12-26): what the human taught and the A-User learned is history, not knowledge of the domain. Where one is kept, Planning reads it before it plans.
+    public bool KeepsHistory { get; init; }
+    private readonly string _historyIn, _historyOut;
+    private string? _recalling;
+    private List<JsonObject>? _taught;
     public const string AucPln = "PGM-UCN-V1.0", BknPln = "PGM-KPL-V1.0", Domain = "PGM-DOM-V1.0";
     private const string Mmm = "https://ontologies.mpai.community/MMM4/V3.0/mmm#";
     public const string At = Mmm + "at", OpenState = Mmm + "openState", Serves = Mmm + "serves";
@@ -22,79 +26,100 @@ public sealed class PlnAim : PgmAim
     // The context a place or an Item is in: a Doorway within the Room, a Room within the M-Instance.
     public const string Within = Mmm + "within", PlaceOf = Mmm + "placeOf";
 
-    private readonly string _aucIn, _bknIn, _domainIn, _aucOut, _bknOut, _domainOut, _actionOut;
+    private readonly string _goalIn, _stateIn, _rulesIn, _rightsIn, _obstacleIn, _execIn, _onqIn, _auc, _workflow, _nun, _onqOut, _aucOut;
     private readonly Planning _planner;
-    private JsonObject? _limits, _query;
-    private string _asked = "";
+    private JsonObject? _goal, _state;
+    public JsonObject? Rules { get; private set; }
+    public JsonObject? Rights { get; private set; }
+    public JsonObject? Obstacle { get; private set; }
 
     public PlnAim(string instanceId, AimPortReader ports, string knowledge) : base(instanceId, ports)
     {
         _planner = new Planning(knowledge);
-        _aucIn = In(AucPln); _bknIn = In(BknPln); _domainIn = In(Domain);
-        _aucOut = Out(AucPln); _bknOut = Out(BknPln); _domainOut = Out(Domain); _actionOut = Out("MMM-ACT-V3.0");
+        _goalIn = In("MMC-EST-V2.5"); _stateIn = In("MMC-STT-V2.5"); _rulesIn = In("MMM-RUL-V3.0"); _rightsIn = In("MMM-RGT-V3.0"); _obstacleIn = In("OSD-BTO-V1.5");
+        _execIn = In("MMC-EXR-V2.5"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Pln);
+        _workflow = Out("MMC-WKF-V2.5"); _nun = Out("OSD-BTO-V1.5"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Pln);
+        _historyIn = In("PGM-IHI-V1.0"); _historyOut = Out("PGM-IHI-V1.0");
     }
 
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
-        if (Read(message, _aucIn) is { } limits && (string?)limits["Mode"] == Auc.Request) _limits = limits;
-        if (Read(message, _bknIn) is { } query && (string?)query["Mode"] == Auc.Request && query["Goal"] is JsonObject) _query = query;
-
-        // Both are here: the State is asked of Domain Access.
-        if (_limits is not null && _query is not null && _asked.Length == 0)
+        if (Read(message, _auc) is { } rq && Auc.IsRequest(rq))
         {
-            var ask = new JsonObject { ["Header"] = Domain, ["Mode"] = "RQ" };
-            Session.Of(_limits).Stamp(ask);
-            ask["SourceAIM"] = "PGM-PLN-V1.0"; ask["Subject"] = "planning";
-            ask["QueryID"] = _asked = NewId("dom"); ask["QueryTime"] = Time();
-            outputs.Add((_domainOut, ask));
+            if ((string?)rq["Instruction"] == "STP") (_goal, _recalling, _taught) = (null, null, null);
+            outputs.Add((_aucOut, Auc.Status(rq)));
         }
+        if (Read(message, _goalIn) is { } state_ && state_["Goals"] is JsonArray { Count: > 0 } goals && goals[0] is JsonObject goal) _goal = (JsonObject)goal.DeepClone();
+        if (Read(message, _stateIn) is { } state) _state = state;
+        if (Read(message, _rulesIn) is { } rules) Rules = rules;
+        if (Read(message, _rightsIn) is { } rights) Rights = rights;
+        if (Read(message, _obstacleIn) is { } obstacle) Obstacle = obstacle;
 
-        if (Read(message, _domainIn) is { } domain && (string?)domain["Mode"] == Auc.Response && (string?)domain["RequestID"] == _asked && _limits is { } rq && _query is { } goalQuery)
+        if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"DIAGPLN goal={_goal is not null} state={_state is not null}");
+        if (_recalling is not null && Read(message, _historyIn) is { } history && (string?)history["Mode"] == "RS" && (string?)history["RequestID"] == _recalling)
         {
-            var goal = (JsonObject)goalQuery["Goal"]!;
-            var (facts, me, human) = Facts(domain["State"] as JsonObject);
-            var session = Session.Of(rq);
-            var planned = me is null ? new Planning.Result(null, "I do not know where I am", false, [], []) : _planner.Plan(goal, facts, me, human ?? "my H-User");
-
-            var rs = new JsonObject { ["Header"] = AucPln, ["Mode"] = "RS" };
-            session.Stamp(rs);
-            rs["AUCPLNID"] = NewId("aucpln"); rs["AUCPLNTime"] = Time(); rs["RequestID"] = (string?)rq["AUCPLNID"] ?? "";
-            rs["Outcome"] = planned.Workflow is null ? "not_achieved" : "achieved";
-            if (planned.Workflow is null) rs["Reason"] = new JsonObject { ["Code"] = "insufficient_context", ["Description"] = planned.Reason };
+            _recalling = null;
+            _taught = (history["Items"] as JsonArray ?? []).SelectMany(i => i?["Content"]?["Taught"] as JsonArray ?? []).OfType<JsonObject>().Select(t => (JsonObject)t.DeepClone()).ToList();
+        }
+        if (_goal is not null && _state is not null && KeepsHistory && _taught is null)
+        {
+            if (_recalling is null) outputs.Add((_historyOut, HistoryRequest(Session.Of(_goal))));
+        }
+        else if (_goal is not null && _state is not null)
+        {
+            var (facts, me, human) = PlnAim.Facts(_state);
+            Taught(facts, _taught ?? []);
+            var session = Session.Of(_goal);
+            var planned = me is null ? new Planning.Result(null, "I do not know where I am", false, [], []) : _planner.Plan(_goal, facts, me, human ?? "my H-User");
+            if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"DIAGPLN planned workflow={(planned.Workflow is null ? "none" : "yes")} reason=[{planned.Reason}] me=[{me}] human=[{human}] facts={facts.Count()}");
+            if (planned.Workflow is null)
+            {
+                var sought = string.Join(", ", (_goal["Objectives"] as JsonArray ?? []).Select(o => (string?)o?["Description"]).Where(d => d is { Length: > 0 }));
+                outputs.Add((_nun, Text((planned.Reason ?? "no Workflow reaches the Goal").TrimEnd('.') + ": " + sought)));
+            }
             else
             {
                 var workflow = new JsonObject { ["Header"] = "MMC-WKF-V2.5" };
                 session.Stamp(workflow);
-                workflow["WorkflowID"] = NewId("wkf"); workflow["WorkflowTime"] = Time(); workflow["GoalID"] = (string?)goal["GoalID"] ?? ""; workflow["ProcessID"] = me;
+                workflow["WorkflowID"] = NewId("wkf"); workflow["WorkflowTime"] = Time(); workflow["GoalID"] = (string?)_goal["GoalID"] ?? ""; workflow["ProcessID"] = me;
                 workflow["Rights"] = new JsonArray(planned.Rights.Select(r => (JsonNode)r).ToArray());
                 workflow["WDL"] = planned.Workflow;
                 workflow["DescrMetadata"] = string.Join("\n", planned.Lines);
-                if ((string?)goal["Language"] is { } language) workflow["Language"] = language;
-                if ((string?)goal["ReadBack"] is { } readBack) workflow["ReadBack"] = readBack;
-                rs["Workflow"] = workflow;
+                if ((string?)_goal["Language"] is { } language) workflow["Language"] = language;
+                if ((string?)_goal["ReadBack"] is { } readBack) workflow["ReadBack"] = readBack;
+                outputs.Add((_workflow, workflow));
             }
-            outputs.Add((_aucOut, rs));
-            // THE ACTIONS OF THE WORKFLOW go to A-User Formation, which forms their animation when A-User Control directs it to proceed (the Process Actions are the steps'
-            // own, built by the User Agent from the Workflow). In this slice the one Action A-User Formation animates: MM-Animate, a walk.
-            if (planned.Workflow?.Contains("MM-Animate", StringComparison.Ordinal) == true)
-                outputs.Add((_actionOut, new JsonObject { ["Header"] = "MMM-ACT-V3.0", ["Action"] = "MM-Animate" }));
-
-            var answer = new JsonObject { ["Header"] = BknPln, ["Mode"] = "RS" };
-            session.Stamp(answer);
-            answer["DialogID"] = (string?)goalQuery["DialogID"] ?? ""; answer["TurnIndex"] = (int?)goalQuery["TurnIndex"] ?? 0;
-            answer["QueryID"] = NewId("kpl"); answer["QueryTime"] = Time(); answer["RequestID"] = (string?)goalQuery["QueryID"] ?? "";
-            answer["Outcome"] = planned.Workflow is null ? "not_possible" : "planned";
-            if (planned.Reason is not null) answer["Reason"] = planned.Reason;
-            outputs.Add((_bknOut, answer));
-
-            _limits = _query = null; _asked = "";
+            _goal = null;
+            _taught = null;
         }
         return Done(Give(message, outputs));
     }
 
-    // The State of Domain Access as the facts Planning searches: where each is, which doors are open, and who serves whom (the one that is to act, and its H-User).
+    private JsonObject HistoryRequest(Session session)
+    {
+        var q = new JsonObject { ["Header"] = "PGM-IHI-V1.0", ["Mode"] = "RQ" };
+        session.Stamp(q);
+        q["SourceAIM"] = "PGM-PLN-V1.0"; q["Subject"] = "user";
+        q["ExchangeID"] = _recalling = NewId("ihi"); q["ExchangeTime"] = Time();
+        q["Read"] = new JsonArray(new JsonObject { ["Category"] = "Turns" });
+        return q;
+    }
+
+    // What was taught takes the place of what Planning would assume. The latest lesson that says where the bell is, or where ringing is done from, says where the bell is rung.
+    private static void Taught(List<string[]> facts, List<JsonObject> statements)
+    {
+        var (hall, doorstep) = (facts.FirstOrDefault(f => f[0] == "hall")?[1], facts.FirstOrDefault(f => f[0] == "doorstep")?[1]);
+        if (hall is null || doorstep is null) return;
+        var at = statements.Where(s => ((string?)s["Subject"], (string?)s["Relation"]) is ("Doorbell", "isAt") or ("RingTheBell", "doneFrom"))
+            .Select(s => (string?)s["Object"] switch { "Doorstep" or "Outside" => doorstep, "EntranceHall" or "Inside" => hall, _ => null }).LastOrDefault(p => p is not null);
+        if (at is null) return;
+        facts.RemoveAll(f => f[0] == "bellAt");
+        facts.Add(["bellAt", at, hall]);
+    }
+
     public const string ByDoor = "-ByDoor";      // the place by the door, inside: the id of the room behind the door and this
+
     public static (List<string[]> Facts, string? Me, string? Human) Facts(JsonObject? state)
     {
         var facts = new List<string[]>();

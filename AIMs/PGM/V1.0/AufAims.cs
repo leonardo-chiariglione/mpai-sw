@@ -41,11 +41,11 @@ public sealed class PsdAim : PgmAim
 // A Port carries one Message at a time: of the Actions the Port carries the first (in this slice Basic Knowledge gives at most one).
 public sealed class FrdAim : PgmAim
 {
-    private readonly string _request, _final, _text, _functions, _action, _actions, _response;
+    private readonly string _request, _final, _nun1, _nun2, _text, _functions, _action, _actions, _response;
 
     public FrdAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _request = In(Auc.Auf); _final = In("PGM-FRS-V1.0");
+        _request = In(Auc.Auf); _final = In("PGM-FRS-V1.0"); _nun1 = In("OSD-BTO-V1.5", 1); _nun2 = In("OSD-BTO-V1.5", 2);
         _text = Out("OSD-BTO-V1.5"); _functions = Out(Communicative.Header); _action = Out("MMM-ACT-V3.0"); _actions = Out("MMM-PAT-V3.0"); _response = Out(Auc.Auf);
     }
 
@@ -54,7 +54,9 @@ public sealed class FrdAim : PgmAim
         var outputs = new List<(string, JsonNode?)>();
         if (Read(message, _final) is { } fr)
         {
-            if (fr["Text"] is JsonObject text) outputs.Add((_text, text.DeepClone()));
+            // What was not understood is said to who gave the order: it is the Text, in place of one of the Final Response.
+            var notUnderstood = Read(message, _nun1) ?? Read(message, _nun2);
+            if ((notUnderstood ?? fr["Text"] as JsonObject) is { } text) outputs.Add((_text, text.DeepClone()));
             // The Communicative Functions, as a Communicative Functions Data Type for Behaviour Planning (a Level 0 Final Response has none).
             if (fr["CommunicativeFunctions"] is JsonArray { Count: > 0 } functions)
             {
@@ -224,7 +226,7 @@ public sealed class AufAim : PgmAim
     {
         (_psd, _frd, _bpl, _aog, _efd, _ebd, _voice, _avatarId) = (psd, frd, bpl, aog, efd, ebd, voice, avatarId);
         _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V3.0", 1); _actionIn3 = In("MMM-ACT-V3.0", 2);
-        _nun1 = In("MMC-NUN-V2.5", 1); _nun2 = In("MMC-NUN-V2.5", 2);   // what Translation and Planning did not understand: the H-User is told its Reason in the Portable Avatar
+        _nun1 = In("OSD-BTO-V1.5", 1); _nun2 = In("OSD-BTO-V1.5", 2);   // what Interpretation in Context and Planning did not understand: the H-User is told it
         _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V3.0");
     }
 
@@ -257,14 +259,15 @@ public sealed class AufAim : PgmAim
         return pat;
     }
     private (JsonObject? Pending, JsonObject? Last)? _walkHeld;
+    private (int Port, JsonObject Text)? _notUnderstood;
 
     public override async Task<Message> ProcessAsync(Message message)
     {
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq)) _pendingRequest = rq;
         if (Read(message, _final) is { } fr) _pendingFinal = fr;
-        // WHAT TRANSLATION OR PLANNING DID NOT UNDERSTAND (2026-12-17): its Reason is said to the H-User, as the words of the dialogue are (under the Request A-User Control gave last).
+        // WHAT WAS NOT UNDERSTOOD (Interpretation in Context, Planning) is said under the Request A-User Control gave last; Final Response Demultiplexing takes it.
         foreach (var nunKey in new[] { _nun1, _nun2 })
-            if (Read(message, nunKey) is { } notUnderstood && (string?)notUnderstood["Reason"] is { Length: > 0 } reason) _pendingFinal = Auc.Words(Session.Of(notUnderstood), reason);
+            if (Read(message, nunKey) is { } notUnderstood && TextOf(notUnderstood) is { Length: > 0 }) { _notUnderstood = (nunKey == _nun1 ? 1 : 2, notUnderstood); _pendingFinal = Auc.Words(Session.Of(notUnderstood), ""); }
         if (Read(message, _model) is { } m) _avatarModel = m;
         if (Read(message, _speechModel) is { } sm) _speechModelObject = sm;
         if (Read(message, _state) is { } st) _aUserState = st;
@@ -312,7 +315,8 @@ public sealed class AufAim : PgmAim
             Ports = With(_psd, (_psd.InputKey("MMC-EST-V2.5"), _aUserState), (_psd.InputKey(Auc.Auf), request))
         });
         // 2. Final Response Demultiplexing
-        var frd = await _frd.ProcessAsync(new Message { Ports = With(_frd, (_frd.InputKey(Auc.Auf), request), (_frd.InputKey("PGM-FRS-V1.0"), final)) });
+        var missed = _notUnderstood; _notUnderstood = null;
+        var frd = await _frd.ProcessAsync(new Message { Ports = With(_frd, (_frd.InputKey(Auc.Auf), request), (_frd.InputKey("PGM-FRS-V1.0"), final), (_frd.InputKey("OSD-BTO-V1.5", missed?.Port ?? 1), missed?.Text)) });
         var others = _processActionsGivenFor == finalId ? null : Take(frd, _frd, "MMM-PAT-V3.0");
         if (others is not null) _processActionsGivenFor = finalId;
         // N-56: the words of an MU-Actuate to a human (a Text Object With the Process Action, RQ8) become the Speech Object it renders: Text-To-Speech, the Speech Object's ID

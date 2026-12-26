@@ -14,11 +14,11 @@
     {
       "Name": "AcceptedWorkflow",
       "Direction": "Input",
-      "IsOptional": true,
       "DataType": "MMC-WKF-V2.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "ProcessActionResponse",
@@ -51,10 +51,10 @@
       "Name": "OntologyResponse",
       "Direction": "Input",
       "DataType": "MMC-ONQ-V2.5",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "Action",
@@ -67,7 +67,7 @@
     {
       "Name": "Words",
       "Direction": "Output",
-      "DataType": "PGM-FRS-V1.0",
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -92,10 +92,10 @@
       "Name": "AUCEXERequest",
       "Direction": "Input",
       "DataType": "PGM-UCE-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "AUCEXEResponse",

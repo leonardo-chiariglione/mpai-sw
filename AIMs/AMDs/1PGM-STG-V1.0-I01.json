@@ -14,29 +14,29 @@
     {
       "Name": "ContextDescriptors",
       "Direction": "Input",
-      "IsOptional": true,
       "DataType": "PGM-CXD-V1.0",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "ExecReport",
       "Direction": "Input",
       "DataType": "MMC-EXR-V2.5",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "OntologyResponse",
       "Direction": "Input",
       "DataType": "MMC-ONQ-V2.5",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "State",
@@ -49,7 +49,7 @@
     {
       "Name": "PlanObstacle",
       "Direction": "Output",
-      "DataType": "MMC-OBS-V2.5",
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -66,10 +66,10 @@
       "Name": "AUCSTGRequest",
       "Direction": "Input",
       "DataType": "PGM-UCG-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "AUCSTGResponse",

@@ -17,7 +17,9 @@
                       {"Name": "Workflow", "Direction": "Output", "DataType": "MMC-WKF-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "NotUnderstood", "Direction": "Output", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "OntologyRequest", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "AUCPLNRequest", "Direction": "Input", "DataType": "PGM-UCN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                       {"Name": "InteractionHistoryResponse", "Direction": "Input", "DataType": "PGM-IHI-V1.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "InteractionHistoryRequest", "Direction": "Output", "DataType": "PGM-IHI-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                     {"Name": "AUCPLNRequest", "Direction": "Input", "DataType": "PGM-UCN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "AUCPLNResponse", "Direction": "Output", "DataType": "PGM-UCN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [ ],

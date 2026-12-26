@@ -212,11 +212,14 @@ public sealed class CxtAim : PgmAim
     public static string? WordsOf(JsonObject cxd) => TextOf(cxd["RecognisedText"] as JsonObject);
 }
 
-// PGM-PRC-V1.0 - Prompt Creation. From the Context Descriptors and the Request of A-User Control it gives the PC Prompt for Basic Knowledge; to a query of Basic Knowledge it answers.
-public sealed class PrcAim : PgmAim
+// PGM-PPF-V1.0 - Prompt Planning and Formatting. From the Context Descriptors, the Request of A-User Control and what Prompt Contextualisation gives (Goal, Personality, Propositions)
+// it makes the PC Prompt for Basic Knowledge, once Prompt Contextualisation has answered; to a query of Basic Knowledge it answers.
+public sealed class PpfAim : PgmAim
 {
-    private readonly string _descriptors, _request, _historyIn, _query, _prompt, _queryOut, _response, _historyOut;
-    private JsonObject? _cxd, _pendingRequest;
+    private readonly string _request, _historyIn, _query, _prompt, _queryOut, _response, _historyOut, _state, _propositions, _notOrder, _goalIn, _personality, _contextualised;
+    private JsonObject? _speaker, _prp, _goal, _prs;
+    private bool _ready;
+    private JsonObject? _pendingRequest, _sentence;
     // The Process Actions A-User Control allows (the Actions of its AUC-PRC Request, from the Rights of the A-User's User - N-56): the Repertoire of the PC Prompt.
     private string[] _repertoire = ["Property Change", "MM-Animate"];
     private static JsonArray Repertoire(string[] allowed) => new(allowed.Select(a => (JsonNode)a).ToArray());
@@ -229,17 +232,24 @@ public sealed class PrcAim : PgmAim
     public const string MLocationsSetting = "Space.MLocations";
     public string[] MLocations { get; init; } = [];
 
-    public PrcAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
+    public PpfAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _descriptors = In("PGM-CXD-V1.0"); _request = In(Auc.Prc); _historyIn = In("PGM-IHI-V1.0"); _query = In("PGM-KPR-V1.0");
-        In("MMC-TDO-V2.5");   // the sentences that are not an order, from Translation (nothing is received yet)
+        _request = In(Auc.Prc); _historyIn = In("PGM-IHI-V1.0"); _query = In("PGM-KPR-V1.0");
+        _notOrder = In("OSD-BTO-V1.5");   // the sentence that is not an order, from Interpretation in Context
+        _state = In("MMC-EST-V2.5"); _propositions = In("PGM-PRP-V1.0"); _goalIn = In("MMC-GOA-V2.5"); _personality = In("PGM-PRS-V1.0");
+        _contextualised = In(Auc.Prc, 2); In("PGM-IHI-V1.0", 2);
         _prompt = Out("PGM-PCP-V1.0"); _queryOut = Out("PGM-KPR-V1.0"); _response = Out(Auc.Prc); _historyOut = Out("PGM-IHI-V1.0");
     }
 
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
-        if (Read(message, _descriptors) is { } cxd) _cxd = cxd;
+        if (Read(message, _notOrder) is { } sentence) _sentence = sentence;
+        if (Read(message, _state) is { } speaker) _speaker = speaker;
+        if (Read(message, _propositions) is { } prp) _prp = prp;
+        if (Read(message, _goalIn) is { } goal) _goal = goal;
+        if (Read(message, _personality) is { } prs) _prs = prs;
+        if (Read(message, _contextualised) is not null) _ready = true;
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq))
         {
             _pendingRequest = rq;
@@ -257,18 +267,25 @@ public sealed class PrcAim : PgmAim
             outputs.Add((_queryOut, answer));
         }
 
-        if (_cxd is not null && _pendingRequest is not null)
+        if (_pendingRequest is not null && _ready)
         {
-            var request = _pendingRequest; var context = _cxd;
-            _pendingRequest = null; _cxd = null;
+            var request = _pendingRequest;
+            _pendingRequest = null;
+            // The words that were said and the scene reach here as the Propositions of Prompt Contextualisation.
+            string? Fact(string predicate) => (string?)(_prp?["Propositions"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(f => (string?)f["Predicate"] == predicate)?["Object"];
             var session = Session.Of(request);
             var prompt = new JsonObject { ["Header"] = "PGM-PCP-V1.0" };
             session.Stamp(prompt);
             prompt["PCPromptID"] = NewId("pcp");
             prompt["PCPromptTime"] = Time();
             prompt["DialogID"] = (string?)request["RequestID"] ?? Auc.IdOf(request);
-            prompt["Prompt"] = CxtAim.WordsOf(context) ?? "";
-            prompt["SceneContext"] = context;
+            prompt["Prompt"] = Fact(PcxAim.WasSaid) ?? TextOf(_sentence) ?? "";
+            if (_speaker?["Intentions"] is JsonArray { Count: > 0 } intentions) prompt["Intent"] = intentions[0]!.DeepClone();
+            if (_prp?["Propositions"] is JsonArray propositions) prompt["Propositions"] = new JsonArray(propositions.OfType<JsonObject>().Select(f => { var link = (JsonObject)f.DeepClone(); link.Remove("PropositionID"); link.Remove("Kind"); return (JsonNode)link; }).ToArray());
+            if (_goal?["Objectives"] is JsonArray objectives)
+                prompt["GoalConstraints"] = new JsonArray(objectives.Select(o => (string?)o?["Description"]).Where(d => d is { Length: > 0 }).Select(d => (JsonNode)d!).ToArray());
+            if ((string?)_prs?["Tone"] is { } tone) prompt["ExpressiveConfiguration"] = new JsonObject { ["Personality"] = tone };
+            _sentence = null; _speaker = null; _prp = null; _goal = null; _prs = null; _ready = false;
             // The Action context: the Process Actions, the Items of the Space that may be Targets, and what the Persona can express with its body (the Functions and Behaviours
             // of its repertoire).
             prompt["ActionContext"] = new JsonObject

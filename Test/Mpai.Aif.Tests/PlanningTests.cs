@@ -86,7 +86,7 @@ public class PlanningTests(ITestOutputHelper output)
         output.WriteLine(r.Workflow ?? r.Reason);
         Assert.NotNull(r.Workflow);
         Assert.Equal([$"{Perform}MM-Animate At \"MeetingRoom-ByDoor\""], r.Lines);
-        Assert.Equal("go to the door of the meeting room", Mpai.Mmc.Rba.ReadbackAim.Describe(r.Lines[0]));
+        Assert.Equal("go to the door of the meeting room", Mpai.Pgm.ReadbackAim.Describe(r.Lines[0]));
     }
 
     // "GO TO THE SEAT", "GO TO THE DOOR" (2026-12-18, the user: "if I want to tell her go to the coffee machine, that action should also be defined: this is not sustainable"): one Action,

@@ -12,25 +12,19 @@
   "InternalTypes": [],
   "ExternalPorts": [
     {
-      "Name": "Intent",
+      "Name": "SpeakerEntityState",
       "Direction": "Input",
-      "DataType": "MMC-EIT-V2.5",
+      "DataType": "MMC-EST-V2.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
-    },
-    {
-      "Name": "Proposition",
-      "Direction": "Input",
-      "DataType": "PGM-PRP-V1.0",
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "AUCPRCRequest",
       "Direction": "Input",
       "DataType": "PGM-UCR-V1.0",
+      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -39,6 +33,7 @@
       "Name": "PRCInteractionHistoryResponse",
       "Direction": "Input",
       "DataType": "PGM-IHI-V1.0",
+      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -47,6 +42,7 @@
       "Name": "ContextDescriptors",
       "Direction": "Input",
       "DataType": "PGM-CXD-V1.0",
+      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -71,6 +67,7 @@
       "Name": "Proposition",
       "Direction": "Output",
       "DataType": "PGM-PRP-V1.0",
+      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false

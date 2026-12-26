@@ -148,7 +148,7 @@ public class DomainAccessOntologyTests
     {
         var rig = new PgmRig(new StandInModel(), null, new Dictionary<string, string>
         {
-            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1"
+            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [InterpretationAim.AsksDomainAccessSetting] = "1"
         });
         rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());   // A-User Control has a Request of its own to form the words under
         await rig.RunAsync();
@@ -163,9 +163,9 @@ public class DomainAccessOntologyTests
     public async Task An_order_of_no_known_step_is_asked_of_Domain_Access_and_the_H_User_is_told_what_is_not_understood()
     {
         var rig = await Said("go to the MMM room in the MPAI building");
-        Assert.Contains(rig.Seen, s => s.Aim == "1MMC-TRL-V2.5-I01" && s.Direction == "Output" && s.DataType == "MMC-ONQ-V2.5" && s.Verdict == "valid");
+        Assert.Contains(rig.Seen, s => s.Aim == "1PGM-IIC-V1.0-I01" && s.Direction == "Output" && s.DataType == "MMC-ONQ-V2.5" && s.Verdict == "valid");
         Assert.Contains(rig.Seen, s => s.Aim == "1PGM-DAC-V1.0-I01" && s.Direction == "Output" && s.DataType == "MMC-ONQ-V2.5" && s.Verdict == "valid");
-        Assert.Contains(rig.Seen, s => s.Aim == "1MMC-TRL-V2.5-I01" && s.Direction == "Output" && s.DataType == "MMC-NUN-V2.5" && s.Verdict == "valid");
+        Assert.Contains(rig.Seen, s => s.Aim == "1PGM-IIC-V1.0-I01" && s.Direction == "Output" && s.DataType == "OSD-BTO-V1.5" && s.Verdict == "valid");
         var told = rig.At("PAF-PAV-V1.6").Select(p => SpokenWordsOf((JsonObject)p)).Where(w => w is not null).ToList();
         Console.WriteLine("test: the A-User says: " + string.Join(" | ", told));
         Assert.Contains(told, w => w!.Contains("I do not know how to do that") && w.Contains("meeting room"));
@@ -176,8 +176,8 @@ public class DomainAccessOntologyTests
     public async Task A_sentence_that_asks_for_nothing_is_still_passed_on_to_be_answered()
     {
         var rig = await Said("where are you");
-        Assert.DoesNotContain(rig.Seen, s => s.DataType == "MMC-NUN-V2.5");
-        Assert.Contains(rig.Seen, s => s.Aim == "1MMC-TRL-V2.5-I01" && s.Direction == "Output" && s.DataType == "MMC-TDO-V2.5" && s.Verdict == "valid");
+        Assert.DoesNotContain(rig.Seen, s => s.Aim == "1PGM-AUF-V1.0-I01" && s.Direction == "Input" && s.DataType == "OSD-BTO-V1.5");   // nothing is told as not understood
+        Assert.Contains(rig.Seen, s => s.Aim == "1PGM-IIC-V1.0-I01" && s.Direction == "Output" && s.DataType == "OSD-BTO-V1.5" && s.Verdict == "valid");
     }
 
     // WHAT AN ACTION NEEDS AND CHANGES (2026-12-17): the ontologies carry the Actions of their domain - the door of an apartment, the Secretary of a meeting, a taxi ride.
@@ -284,7 +284,7 @@ public class DomainAccessOntologyTests
     {
         var rig = new PgmRig(new StandInModel(), null, new Dictionary<string, string>
         {
-            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1", [BknAim.OrdersSetting] = BknAim.PlanOrders, [BknAim.InstructionsSetting] = "1", [ExeAim.ProcessesSetting] = "CreateMeeting"
+            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [InterpretationAim.AsksDomainAccessSetting] = "1", [BknAim.OrdersSetting] = BknAim.PlanOrders, [BknAim.InstructionsSetting] = "1", [ExeAim.ProcessesSetting] = "CreateMeeting"
         });
         ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = new JsonObject
         {
@@ -296,7 +296,7 @@ public class DomainAccessOntologyTests
         rig.Write("string", JsonValue.Create("pete")!);
         rig.Write("MMC-TDO-V2.5", Tdo("Anna, send an MMM meeting notice to leonardo@cedeo.net, start time at 22 UTC for one hour, you will serve as secretary"), 1);
         await rig.RunAsync();
-        var rba = (Mpai.Mmc.Rba.ReadbackAim)rig.Aims["1MMC-RBA-V2.5-I01"];
+        var rba = (ReadbackAim)rig.Aims["1PGM-RBA-V1.0-I01"];
         Console.WriteLine("test: read back: " + rba.Said);
         Assert.Equal("I will create the meeting and send the notice to leonardo@cedeo.net. It starts at 2026-12-17T22:00:00Z. It lasts 1 hour(s). I will serve as Secretary. Shall I?", rba.Said.Trim());
         Assert.True(rba.Waiting);

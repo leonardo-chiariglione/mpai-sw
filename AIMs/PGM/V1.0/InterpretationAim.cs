@@ -5,23 +5,22 @@ using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 
 using AIF.Controller;
-using Mpai.Pgm;
 
-namespace Mpai.Mmc.Trl;
+namespace Mpai.Pgm;
 
-// MMC-TRL-V2.5 - Translation. Turns the sentence of the H-User into the Goal of an order (a Goal of MMC-GOA-V2.5, with the Source ID of whoever gave it in its Provenance). A sentence that is
-// not an order is passed on unchanged as a Text Descriptors Object (Not an Order: Prompt Creation and Basic Knowledge answer it as any other sentence); one that cannot be taken further is
-// Not Understood, with the reason. The language model is the one the A-User is given; the sentence is the Text Descriptors Object.
-public sealed class TranslationAim : PgmAim
+// PGM-IIC-V1.0 - Interpretation in Context. Interprets the sentence once, in the context in which it was said. An order is a Goal in the Entity State of who spoke (MMC-EST-V2.5, the
+// Source ID in the Goal's Provenance); a sentence that is not an order goes on as a Basic Text Object (Prompt Creation and Basic Knowledge answer it); one that cannot be taken
+// further is Not Understood: a Basic Text Object with the reason, a colon and the sentence. The sentence arrives as a Text Descriptors Object.
+public sealed class InterpretationAim : PgmAim
 {
     private readonly string _tdo, _sdo, _source, _cxd, _onqIn, _auc, _wordsIn, _goal, _nun, _notOrder, _answer, _onqOut, _aucOut;
     private readonly ILanguageModel _model;
 
-    public TranslationAim(string instanceId, AimPortReader ports, ILanguageModel model) : base(instanceId, ports)
+    public InterpretationAim(string instanceId, AimPortReader ports, ILanguageModel model) : base(instanceId, ports)
     {
         _model = model;
-        _tdo = In("MMC-TDO-V2.5"); _sdo = In("MMC-SDO-V2.5"); _source = In("string"); _cxd = In("PGM-CXD-V1.0"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Trl); _wordsIn = In("PGM-FRS-V1.0");
-        _goal = Out("MMC-GOA-V2.5"); _nun = Out("MMC-NUN-V2.5"); _notOrder = Out("MMC-TDO-V2.5", 1); _answer = Out("MMC-TDO-V2.5", 2); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Trl);
+        _tdo = In("MMC-TDO-V2.5"); _sdo = In("MMC-SDO-V2.5"); _source = In("string"); _cxd = In("PGM-CXD-V1.0"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Trl); _wordsIn = In("OSD-BTO-V1.5");
+        _goal = Out("MMC-EST-V2.5"); _nun = Out("OSD-BTO-V1.5", 1); _notOrder = Out("OSD-BTO-V1.5", 2); _answer = Out("OSD-BTO-V1.5", 3); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Trl);
     }
 
     // EVERY SENTENCE COMES HERE (2026-12-21). The User Agent does not tell a yes or a no from other words: its speech goes to Context Description and its sentence to Translation, like any other. Translation
@@ -162,20 +161,26 @@ public sealed class TranslationAim : PgmAim
         return resolved;
     }
 
+    // The Entity State of who gave the order: its Goals are the order.
+    private static JsonObject StateOf(JsonObject goal, JsonObject tdo)
+    {
+        var state = new JsonObject { ["Header"] = "MMC-EST-V2.5" };
+        foreach (var id in new[] { "MInstanceID", "UEnvironmentID" }) if ((string?)tdo[id] is { } v) state[id] = v;
+        state["EntityStateID"] = NewId("est");
+        state["Goals"] = new JsonArray(goal);
+        return state;
+    }
+
     public override async Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
         if (Read(message, _onqIn) is { } answer && (string?)answer["Mode"] == "RS" && _asked.Remove((string?)answer["RequestID"] ?? "", out var held))
         {
-            if (!await IsInstructionAsync(held.Sentence)) outputs.Add((_notOrder, held.Tdo));
-            else if (await AskedForAsync(answer, held.Tdo, held.Sentence, held.From) is { } asked) outputs.Add((_goal, asked));
+            if (!await IsInstructionAsync(held.Sentence)) outputs.Add((_notOrder, Text(held.Sentence)));
+            else if (await AskedForAsync(answer, held.Tdo, held.Sentence, held.From) is { } asked) outputs.Add((_goal, StateOf(asked, held.Tdo)));
             else
             {
-                var nun = new JsonObject { ["Header"] = "MMC-NUN-V2.5" };
-                Session.Of(held.Tdo).Stamp(nun);
-                nun["NotUnderstoodID"] = NewId("nun"); nun["NotUnderstoodTime"] = Time(); nun["From"] = "Translation";
-                nun["Sentence"] = held.Tdo.DeepClone(); nun["Reason"] = ReasonOf(answer);
-                outputs.Add((_nun, nun));
+                outputs.Add((_nun, Text(ReasonOf(answer).TrimEnd('.') + ": " + held.Sentence)));
             }
         }
         if (Read(message, _auc) is { } rq && Auc.IsRequest(rq)) outputs.Add((_aucOut, Auc.Status(rq)));
@@ -196,7 +201,7 @@ public sealed class TranslationAim : PgmAim
             if (_readbackWaiting && OrderGoal.Answer(sentence) is not null)
             {
                 _readbackWaiting = false; _echoes = 1;
-                outputs.Add((_answer, tdo));
+                outputs.Add((_answer, Text(sentence)));
                 return Give(message, outputs);
             }
             var order = FixedOrders ? await OrderGoal.Of(_model, sentence, session) : null;
@@ -210,12 +215,12 @@ public sealed class TranslationAim : PgmAim
                 query["OntologyQueryID"] = id; query["OntologyQueryTime"] = Time(); query["Part"] = "ActionsAndProcessActions"; query["Query"] = sentence;
                 outputs.Add((_onqOut, query));
             }
-            else if (order is null) outputs.Add((_notOrder, tdo));
+            else if (order is null) outputs.Add((_notOrder, Text(sentence)));
             else
             {
                 var goal = (JsonObject)order.Goal.DeepClone();
                 if (from is not null && goal["Provenance"] is JsonObject provenance) provenance["SourceID"] = from;
-                outputs.Add((_goal, goal));
+                outputs.Add((_goal, StateOf(goal, tdo)));
             }
         }
         return Give(message, outputs);

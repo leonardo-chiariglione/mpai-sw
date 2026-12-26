@@ -12,8 +12,8 @@ public sealed class PgmProvider : IAimProvider
 {
     public static readonly string[] Aims =
     [
-        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01",
-        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-WHR-V1.0-I01"
+        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-IPD-V1.0-I01", "1PGM-PCX-V1.0-I01", "1PGM-PPF-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01",
+        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-WHR-V1.0-I01", "1PGM-IIC-V1.0-I01", "1PGM-RBA-V1.0-I01"
     ];
 
     private readonly AmdStore _store;
@@ -58,7 +58,9 @@ public sealed class PgmProvider : IAimProvider
             },
             "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { KeepsHistory = settings.TryGetValue(CxtAim.HistorySetting, out var keeps) && keeps == "1", Asd = (AsdAim)Make("1PGM-ASD-V1.0-I01", settings) },
             "1PGM-ASD-V1.0-I01" => new AsdAim(aimName, Ports(aimName)),
-            "1PGM-PRC-V1.0-I01" => new PrcAim(aimName, Ports(aimName)) { Items = List(PrcAim.ItemsSetting) ?? ["doors", "window", "table", "lamp"], MLocations = List(PrcAim.MLocationsSetting) ?? [], PersonaBehaviours = behaviours ?? Communicative.Behaviours },
+            "1PGM-IPD-V1.0-I01" => new IpdAim(aimName, Ports(aimName)),
+            "1PGM-PCX-V1.0-I01" => new PcxAim(aimName, Ports(aimName)) { Tone = settings.TryGetValue(PcxAim.ToneSetting, out var tone) && tone.Length > 0 ? tone : "neutral" },
+            "1PGM-PPF-V1.0-I01" => new PpfAim(aimName, Ports(aimName)) { Items = List(PpfAim.ItemsSetting) ?? ["doors", "window", "table", "lamp"], MLocations = List(PpfAim.MLocationsSetting) ?? [], PersonaBehaviours = behaviours ?? Communicative.Behaviours },
             "1PGM-BKN-V1.0-I01" => new BknAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings), persona) { LevelDeclared = Number(BknAim.LevelSetting) ?? 1, PlansOrders = settings.TryGetValue(BknAim.OrdersSetting, out var po) && po == BknAim.PlanOrders,
                 LeavesInstructionsToTranslation = settings.TryGetValue(BknAim.InstructionsSetting, out var it) && it == "1" },
             "1PGM-DAC-V1.0-I01" => new DacAim(aimName, Ports(aimName))
@@ -70,7 +72,13 @@ public sealed class PgmProvider : IAimProvider
                 Ontologies = settings.TryGetValue(DacAim.OntologiesSetting, out var dof) && dof.Length > 0 ? OntologyIndex.Load(System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, dof)) : OntologyIndex.Empty
             },
             "1PGM-PLN-V1.0-I01" => new PlnAim(aimName, Ports(aimName), System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root,
-                settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))),
+                settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))) { KeepsHistory = settings.TryGetValue(CxtAim.HistorySetting, out var recalls) && recalls == "1" },
+            "1PGM-IIC-V1.0-I01" => new InterpretationAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings))
+            {
+                AsksDomainAccess = settings.TryGetValue(InterpretationAim.AsksDomainAccessSetting, out var asks) && asks == "1",
+                FixedOrders = !(settings.TryGetValue(InterpretationAim.FixedOrdersSetting, out var fixedOrders) && fixedOrders == "0")
+            },
+            "1PGM-RBA-V1.0-I01" => new ReadbackAim(aimName, Ports(aimName)),
             "1PGM-HRM-V1.0-I01" => new HrmAim(aimName, Ports(aimName)),
             "1PGM-WHR-V1.0-I01" => new WhrAim(aimName, Ports(aimName)),
             "1PGM-STG-V1.0-I01" => new StgAim(aimName, Ports(aimName)),

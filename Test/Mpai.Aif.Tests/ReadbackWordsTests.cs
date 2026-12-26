@@ -11,5 +11,5 @@ public class ReadbackWordsTests
     [InlineData("perform (MMM-PAT-V3.0) MM-Send Nil \"Hello.\" To \"Pete\"", "say \"Hello.\" to Pete")]
     [InlineData("offer Bell", "wait for the bell")]
     [InlineData("offer Opened", "wait for the door to open")]
-    public void AStepIsSaidInWords(string line, string words) => Assert.Equal(words, Mpai.Mmc.Rba.ReadbackAim.Describe(line));
+    public void AStepIsSaidInWords(string line, string words) => Assert.Equal(words, Mpai.Pgm.ReadbackAim.Describe(line));
 }

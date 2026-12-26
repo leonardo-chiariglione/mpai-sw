@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
 
 using AIF.Controller;
-using Mpai.Mmc.Trl;
+using Mpai.Pgm;
 using Mpai.Pgm;
 using Xunit.Abstractions;
 
@@ -24,8 +24,8 @@ public class SharedActionRealModelTests(ITestOutputHelper log)
                 File.Copy(Path.Combine(Repository.Root, "Services", "ontologies", domain, version, file), Path.Combine(Directory.CreateDirectory(Path.Combine(folder, domain, version)).FullName, file));
             var index = OntologyIndex.Load(folder);
             var rig = new PgmRig(new OllamaModel("llama3.2:3b"), null, new Dictionary<string, string>
-                { [DacAim.OntologiesSetting] = folder, [TranslationAim.AsksDomainAccessSetting] = "1", [TranslationAim.FixedOrdersSetting] = "0" });
-            var (trl, dac) = ((TranslationAim)rig.Aims["1MMC-TRL-V2.5-I01"], (DacAim)rig.Aims["1PGM-DAC-V1.0-I01"]);
+                { [DacAim.OntologiesSetting] = folder, [InterpretationAim.AsksDomainAccessSetting] = "1", [InterpretationAim.FixedOrdersSetting] = "0" });
+            var (trl, dac) = ((InterpretationAim)rig.Aims["1PGM-IIC-V1.0-I01"], (DacAim)rig.Aims["1PGM-DAC-V1.0-I01"]);
             var wrong = new List<string>();
             foreach (var (said, wanted) in new[] { ("I want to get out", "LetThePassengerOut"), ("let me out", "LetThePassengerOut"), ("drop me here", "LetThePassengerOut"), ("go to the taxi", "GoToAThing"), ("go to the coffee machine", "GoToAThing") })
             {
@@ -34,7 +34,7 @@ public class SharedActionRealModelTests(ITestOutputHelper log)
                 var asked = await trl.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [trl.InputKey("MMC-TDO-V2.5")] = tdo.ToJsonString() } });
                 var answered = await dac.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [dac.InputKey("MMC-ONQ-V2.5", 1)] = asked.Ports[trl.OutputKey("MMC-ONQ-V2.5")] } });
                 var made = await trl.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [trl.InputKey("MMC-ONQ-V2.5")] = answered.Ports[dac.OutputKey("MMC-ONQ-V2.5", 1)] } });
-                var goal = made.Ports.TryGetValue(trl.OutputKey("MMC-GOA-V2.5"), out var g) ? (string?)JsonNode.Parse(g)?["Objectives"]?[0]?["IntentPayload"] : null;
+                var goal = made.Ports.TryGetValue(trl.OutputKey("MMC-EST-V2.5"), out var g) ? (string?)JsonNode.Parse(g)?["Goals"]?[0]?["Objectives"]?[0]?["IntentPayload"] : null;
                 log.WriteLine($"{said} -> {goal ?? "no Goal"}");
                 if (goal?.Contains(wanted) != true) wrong.Add($"{said}: {goal ?? "no Goal"}");
             }

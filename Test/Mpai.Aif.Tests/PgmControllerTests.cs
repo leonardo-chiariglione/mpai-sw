@@ -21,17 +21,16 @@ public class PgmControllerTests : IDisposable
     private sealed class Provider : IAimProvider
     {
         private readonly PgmProvider _pgm; private readonly AmdStore _store;
-        private readonly Mpai.Providers.UdaMmcProvider _uda;
-        public Provider(AmdStore store, ILanguageModel model) { _store = store; _pgm = new PgmProvider(store, model); _uda = new Mpai.Providers.UdaMmcProvider(store, model); }
-        public bool CanCreate(string aimName) => _pgm.CanCreate(aimName) || _uda.CanCreate(aimName) || aimName == PgmRig.Pdx;
+        public Provider(AmdStore store, ILanguageModel model) { _store = store; _pgm = new PgmProvider(store, model); }
+        public bool CanCreate(string aimName) => _pgm.CanCreate(aimName) || aimName == PgmRig.Pdx;
         public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage) =>
-            aimName == PgmRig.Pdx ? new Mpai.Paf.Pdx.PdxAimProcessor(aimName, AimPortReader.Load(_store, aimName)) : _uda.CanCreate(aimName) ? _uda.Create(aimName, settings, storage) : _pgm.Make(aimName, settings);
+            aimName == PgmRig.Pdx ? new Mpai.Paf.Pdx.PdxAimProcessor(aimName, AimPortReader.Load(_store, aimName)) : _pgm.Make(aimName, settings);
     }
 
     private string Prepare()
     {
         Directory.CreateDirectory(_folder);
-        foreach (var aim in PgmRig.SliceAims.Append(PgmRig.Module).Concat(["1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"]))
+        foreach (var aim in PgmRig.SliceAims.Append(PgmRig.Module).Append("1PGM-PRC-V1.0-I01").Concat(["1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"]))
             File.Copy(Path.Combine(Repository.Amds, aim + ".json"), Path.Combine(_folder, aim + ".json"), overwrite: true);
         var settings = Path.Combine(_folder, "settings.json");
         File.WriteAllText(settings, "{}");

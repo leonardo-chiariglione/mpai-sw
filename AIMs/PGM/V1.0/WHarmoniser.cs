@@ -19,7 +19,7 @@ public sealed class WhrAim : PgmAim
 
     public WhrAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _basic = In(Words, 1); _readback = In(Words, 2); _execution = In(Words, 3); _action = In("MMM-ACT-V3.0"); _request = In("MMM-PAC-V3.0");
+        _basic = In(Words); _readback = In("OSD-BTO-V1.5", 1); _execution = In("OSD-BTO-V1.5", 2); _action = In("MMM-ACT-V3.0"); _request = In("MMM-PAC-V3.0");
         _out = Out(Words);
     }
 
@@ -30,7 +30,8 @@ public sealed class WhrAim : PgmAim
         foreach (var key in new[] { _basic, _readback, _execution })
         {
             source++;
-            if (Read(message, key) is { } sentence) _waiting.Add((sentence, source));
+            // What Read-back and Execution say arrives as a Basic Text Object; A-User Formation is given a Final Response.
+            if (Read(message, key) is { } sentence) _waiting.Add((source == 1 ? sentence : Auc.Words(Session.Of(sentence), TextOf(sentence) ?? ""), source));
         }
         if (_waiting.Count == 0) return Done(Give(message, []));
 

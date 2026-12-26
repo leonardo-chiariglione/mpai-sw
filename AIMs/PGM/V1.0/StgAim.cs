@@ -23,7 +23,7 @@ public sealed class StgAim : PgmAim
     public StgAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _cxd = In("PGM-CXD-V1.0"); _exec = In("MMC-EXR-V2.5"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Stg);
-        _state = Out("MMC-STT-V2.5"); _obstacle = Out("MMC-OBS-V2.5"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Stg);
+        _state = Out("MMC-STT-V2.5"); _obstacle = Out("OSD-BTO-V1.5"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Stg);
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -55,19 +55,11 @@ public sealed class StgAim : PgmAim
         }
         if (Read(message, _exec) is { } report)
         {
-            var session = Session.Of(report);
-            JsonObject Obstacle(string kind, string reason, string? paId)
-            {
-                var o = new JsonObject { ["Header"] = "MMC-OBS-V2.5" };
-                session.Stamp(o);
-                o["PlanObstacleID"] = NewId("obs"); o["PlanObstacleTime"] = Time(); o["Kind"] = kind; o["WorkflowID"] = (string?)report["WorkflowID"] ?? "";
-                if (paId is not null) o["ProcessActionID"] = paId;
-                o["Reason"] = reason;
-                return o;
-            }
+            // What is refused or missing, as a Basic Text Object: the kind, a colon and the reason.
+            static JsonObject Obstacle(string kind, string reason) => Text($"{kind}: {reason}");
             var refused = (report["Responses"] as JsonArray ?? []).OfType<JsonObject>().FirstOrDefault(r => (r["PAStatus"]?.ToJsonString() ?? "").Contains("refused", StringComparison.OrdinalIgnoreCase));
-            if (refused is not null) outputs.Add((_obstacle, Obstacle("Refused", "a Process Action was refused", ProcessActionKinds.IdOf(refused) ?? (string?)refused["ProcessActionID"])));
-            else if ((string?)report["End"]?["Status"] == "failed") outputs.Add((_obstacle, Obstacle("Missing", (string?)report["End"]?["Reason"] ?? "the Workflow failed", null)));
+            if (refused is not null) outputs.Add((_obstacle, Obstacle("Refused", $"the Process Action {ProcessActionKinds.IdOf(refused) ?? (string?)refused["ProcessActionID"]} was refused")));
+            else if ((string?)report["End"]?["Status"] == "failed") outputs.Add((_obstacle, Obstacle("Missing", (string?)report["End"]?["Reason"] ?? "the Workflow failed")));
         }
         return Done(Give(message, outputs));
     }

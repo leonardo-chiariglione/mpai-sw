@@ -1,11 +1,11 @@
 {
   "Identifier": {
     "ImplementerID": "1",
-    "ImplementationID": "MMC-TRL-V2.5-I01",
-    "AIMInstID": "1MMC-TRL-V2.5-I01"
+    "ImplementationID": "PGM-IIC-V1.0-I01",
+    "AIMInstID": "1PGM-IIC-V1.0-I01"
   },
   "Header": "AIF-AMM-V3.0",
-  "AIMType": "MMC-TRL-V2.5",
+  "AIMType": "PGM-IIC-V1.0",
   "APIProfile": "Basic",
   "OnDegraded": "Continue",
   "Description": "Translation",
@@ -15,81 +15,83 @@
       "Name": "TextDescriptors",
       "Direction": "Input",
       "DataType": "MMC-TDO-V2.5",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "SpeechDescriptors",
       "Direction": "Input",
       "DataType": "MMC-SDO-V2.5",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "SourceID",
       "Direction": "Input",
       "DataType": "string",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "OntologyResponse",
       "Direction": "Input",
       "DataType": "MMC-ONQ-V2.5",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
-      "Name": "Goal",
+      "Name": "SpeakerEntityState",
       "Direction": "Output",
-      "DataType": "MMC-GOA-V2.5",
+      "DataType": "MMC-EST-V2.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "NotUnderstood",
       "Direction": "Output",
-      "DataType": "MMC-NUN-V2.5",
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 1
     },
     {
       "Name": "NotAnOrder",
       "Direction": "Output",
-      "DataType": "MMC-TDO-V2.5",
-      "PortNumber": 1,
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 2
     },
     {
       "Name": "Answer",
       "Direction": "Output",
-      "DataType": "MMC-TDO-V2.5",
-      "PortNumber": 2,
-      "IsOptional": true,
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true,
+      "PortNumber": 3
     },
     {
       "Name": "ReadbackWords",
       "Direction": "Input",
-      "DataType": "PGM-FRS-V1.0",
-      "IsOptional": true,
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "OntologyRequest",
@@ -103,19 +105,19 @@
       "Name": "ContextDescriptors",
       "Direction": "Input",
       "DataType": "PGM-CXD-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "AUCTRLRequest",
       "Direction": "Input",
       "DataType": "PGM-UCT-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "AUCTRLResponse",
@@ -130,9 +132,9 @@
   "Topology": [],
   "Implementations": [
     {
-      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1MMC-TRL-V2.5-I01.json",
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-IIC-V1.0-I01.json",
       "MASPort": 443,
-      "BinaryName": "Mpai.Mmc.Trl",
+      "BinaryName": "Mpai.Pgm",
       "Architecture": "x86-64",
       "OperatingSystem": "Windows",
       "Version": "1.0",

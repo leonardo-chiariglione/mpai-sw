@@ -13,6 +13,23 @@
   "InternalTypes": [],
   "ExternalPorts": [
     {
+      "Name": "InteractionHistoryResponse",
+      "Direction": "Input",
+      "DataType": "PGM-IHI-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "InteractionHistoryRequest",
+      "Direction": "Output",
+      "DataType": "PGM-IHI-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
       "Name": "ExecReport",
       "Direction": "Input",
       "DataType": "MMC-EXR-V2.5",
@@ -24,7 +41,7 @@
     {
       "Name": "Answer",
       "Direction": "Input",
-      "DataType": "MMC-TDO-V2.5",
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
@@ -76,9 +93,9 @@
       "IsRemote": false
     },
     {
-      "Name": "Goal",
+      "Name": "SpeakerEntityState",
       "Direction": "Input",
-      "DataType": "MMC-GOA-V2.5",
+      "DataType": "MMC-EST-V2.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
@@ -163,20 +180,20 @@
     {
       "Name": "WordsOfRBA",
       "Direction": "Output",
-      "DataType": "PGM-FRS-V1.0",
-      "PortNumber": 1,
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 1
     },
     {
       "Name": "WordsOfEXE",
       "Direction": "Output",
-      "DataType": "PGM-FRS-V1.0",
-      "PortNumber": 2,
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 2
     },
     {
       "Name": "Action",
@@ -205,10 +222,11 @@
     {
       "Name": "NotUnderstood",
       "Direction": "Output",
-      "DataType": "MMC-NUN-V2.5",
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 3
     },
     {
       "Name": "OntologyRequestOfPLN",
@@ -290,15 +308,15 @@
     {
       "Identifier": {
         "ImplementerID": "1",
-        "ImplementationID": "MMC-PLN-V2.5-I01",
-        "AIMInstID": "1MMC-PLN-V2.5-I01"
+        "ImplementationID": "PGM-PLN-V1.0-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01"
       }
     },
     {
       "Identifier": {
         "ImplementerID": "1",
-        "ImplementationID": "MMC-RBA-V2.5-I01",
-        "AIMInstID": "1MMC-RBA-V2.5-I01"
+        "ImplementationID": "PGM-RBA-V1.0-I01",
+        "AIMInstID": "1PGM-RBA-V1.0-I01"
       }
     },
     {
@@ -313,6 +331,30 @@
     {
       "Output": {
         "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
         "DataType": "MMC-EXR-V2.5",
         "PortNumber": 1
       },
@@ -329,7 +371,7 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "MMC-EXR-V2.5",
         "PortNumber": 1
       }
@@ -337,12 +379,24 @@
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "MMC-TDO-V2.5",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
-        "DataType": "MMC-TDO-V2.5",
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       }
     },
@@ -360,25 +414,13 @@
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
-        "DataType": "PGM-FRS-V1.0",
-        "PortNumber": 1
-      },
-      "Input": {
-        "AIMInstID": "",
-        "DataType": "PGM-FRS-V1.0",
-        "PortNumber": 1
-      }
-    },
-    {
-      "Output": {
         "AIMInstID": "1PGM-EXE-V1.0-I01",
-        "DataType": "PGM-FRS-V1.0",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "",
-        "DataType": "PGM-FRS-V1.0",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 2
       }
     },
@@ -432,7 +474,7 @@
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
         "DataType": "MMC-WKF-V2.5",
         "PortNumber": 1
       },
@@ -449,7 +491,7 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "MMM-RUL-V3.0",
         "PortNumber": 1
       }
@@ -461,7 +503,7 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "MMM-RGT-V3.0",
         "PortNumber": 1
       }
@@ -481,12 +523,12 @@
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "MMC-GOA-V2.5",
+        "DataType": "MMC-EST-V2.5",
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
-        "DataType": "MMC-GOA-V2.5",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "MMC-EST-V2.5",
         "PortNumber": 1
       }
     },
@@ -497,7 +539,7 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "MMC-STT-V2.5",
         "PortNumber": 1
       }
@@ -505,30 +547,30 @@
     {
       "Output": {
         "AIMInstID": "1PGM-STG-V1.0-I01",
-        "DataType": "MMC-OBS-V2.5",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
-        "DataType": "MMC-OBS-V2.5",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "MMC-WKF-V2.5",
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
         "DataType": "MMC-WKF-V2.5",
         "PortNumber": 1
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
         "DataType": "MMC-WKF-V2.5",
         "PortNumber": 1
       },
@@ -540,36 +582,36 @@
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
-        "DataType": "MMC-NUN-V2.5",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "",
-        "DataType": "MMC-NUN-V2.5",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 3
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-ONQ-V2.5",
         "PortNumber": 1
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
-        "DataType": "MMC-ONQ-V2.5",
-        "PortNumber": 1
-      },
-      "Input": {
-        "AIMInstID": "",
-        "DataType": "MMC-ONQ-V2.5",
-        "PortNumber": 1
-      }
-    },
-    {
-      "Output": {
         "AIMInstID": "",
         "DataType": "MMC-ONQ-V2.5",
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "MMC-ONQ-V2.5",
         "PortNumber": 1
       }
@@ -600,7 +642,7 @@
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
         "DataType": "MMC-ONQ-V2.5",
         "PortNumber": 1
       },
@@ -617,7 +659,7 @@
         "PortNumber": 3
       },
       "Input": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
         "DataType": "MMC-ONQ-V2.5",
         "PortNumber": 1
       }
@@ -653,14 +695,14 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "PGM-UCN-V1.0",
         "PortNumber": 1
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-PLN-V2.5-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "PGM-UCN-V1.0",
         "PortNumber": 1
       },
@@ -701,14 +743,14 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
         "DataType": "PGM-UCA-V1.0",
         "PortNumber": 1
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-RBA-V2.5-I01",
+        "AIMInstID": "1PGM-RBA-V1.0-I01",
         "DataType": "PGM-UCA-V1.0",
         "PortNumber": 1
       },

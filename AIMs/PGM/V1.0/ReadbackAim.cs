@@ -5,11 +5,10 @@ using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 
 using AIF.Controller;
-using Mpai.Pgm;
 
-namespace Mpai.Mmc.Rba;
+namespace Mpai.Pgm;
 
-// MMC-RBA-V2.5 - Read-back & Acceptance. The Workflow Planning composed is read back to the H-User (an Action MM-Send with the words), and the H-User's answer (a Text Descriptors Object, Answer)
+// PGM-RBA-V1.0 - Read-back & Acceptance. The Workflow Planning composed is read back to the H-User (an Action MM-Send with the words), and the H-User's answer (a Text Descriptors Object, Answer)
 // is taken: a yes gives the Accepted Workflow, which Execution runs; a no is said back and the Workflow dropped; any other words leave the Workflow waiting (they are a new order for Translation).
 // It gives no Rights: the A-User has no control over its Rights.
 public sealed class ReadbackAim : PgmAim
@@ -22,11 +21,9 @@ public sealed class ReadbackAim : PgmAim
 
     public ReadbackAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _workflowIn = In("MMC-WKF-V2.5"); _answerIn = In("MMC-TDO-V2.5"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Rba);
-        _accepted = Out("MMC-WKF-V2.5"); _action = Out("MMM-ACT-V3.0"); _words = Out("PGM-FRS-V1.0"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Rba);
+        _workflowIn = In("MMC-WKF-V2.5"); _answerIn = In("OSD-BTO-V1.5"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Rba);
+        _accepted = Out("MMC-WKF-V2.5"); _action = Out("MMM-ACT-V3.0"); _words = Out("OSD-BTO-V1.5"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Rba);
     }
-
-    private static string TextOf(JsonObject tdo) => string.Concat((tdo["TextDescriptorsData"] as JsonArray ?? []).OfType<JsonObject>().Select(d => (string?)d["Data"]));
 
     // The Action of MMM-TEC V3.0 is the keyword of a Process Action and carries no words: what is said back is kept (Said) and the Action MM-Send is given.
     public string Said { get; private set; } = "";
@@ -37,7 +34,7 @@ public sealed class ReadbackAim : PgmAim
     private void SayBack(List<(string, JsonNode?)> outputs, JsonObject source, string words)
     {
         outputs.Add((_action, Say(words)));
-        outputs.Add((_words, Auc.Words(Session.Of(source), words)));
+        outputs.Add((_words, Text(words)));
     }
 
     // A STEP OF THE WORKFLOW IN WORDS (2026-12-17): the H-User is told what the A-User will do, not the lines of the Workflow Description Language.

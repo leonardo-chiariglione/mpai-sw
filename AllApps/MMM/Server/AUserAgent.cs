@@ -177,7 +177,10 @@ public sealed partial class AUserAgent
             var r = (JsonObject)q.DeepClone();
             r.Remove("Write"); r.Remove("Read");
             r["Mode"] = "RS"; r["RequestID"] = (string?)q["ExchangeID"]; r["ExchangeID"] = $"{(string?)q["ExchangeID"]}-rs";
-            if (q["Read"] is not null) r["Items"] = new JsonArray(turns.Select(t => (JsonNode)new JsonObject { ["Category"] = "Turns", ["Content"] = t.DeepClone() }).ToArray());
+            // What the human taught it is part of the history: read with the turns, before them.
+            if (q["Read"] is not null) r["Items"] = new JsonArray((Lessons?.Of(Human) ?? []).Select(l => (JsonNode)new JsonObject { ["Lesson"] = l.N, ["Taught"] = new JsonArray(l.Statements
+                    .Select(s => (JsonNode)new JsonObject { ["Subject"] = s.Subject, ["Relation"] = s.Relation, ["Object"] = s.Object }).ToArray()) })
+                .Concat(turns.Select(t => t.DeepClone())).Select(c => (JsonNode)new JsonObject { ["Category"] = "Turns", ["Content"] = c }).ToArray());
             device.Produce("PGM-IHI-V1.0", r.ToJsonString());
             return Task.CompletedTask;
         };

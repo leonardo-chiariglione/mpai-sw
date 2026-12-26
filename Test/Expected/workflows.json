@@ -33,7 +33,7 @@
   "Apps/MMC/MTS/MMC-MTS.orch": "Module 1MMC-MTS-V2.5-I01: 5 offers, 2 asks; every Port declared",
   "Apps/MMC/NPR/MMC-NPR.orch": "Module 1MMC-NPR-V2.5-I01: 3 offers, 1 asks; every Port declared",
   "Apps/MMC/TST/MMC-TST.orch": "Module 1MMC-TST-V2.5-I01: 3 offers, 2 asks; every Port declared",
-  "Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch": "Module 1PGM-ATU-V1.0-I01: 12 offers, 5 asks; every Port declared",
+  "Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch": "Module 1PGM-ATU-V1.0-I01: 14 offers, 6 asks; every Port declared",
   "Apps/NNW/NIR/NIR.orch": "Module 1NNW-NIR-V1.2-I01: 2 offers, 2 asks; every Port declared",
   "Apps/NNW/NTI/NTI.orch": "Module 1NNW-NTI-V1.2-I01: 5 offers, 2 asks; every Port declared",
   "Apps/NNW/PWI/PWI.orch": "Module 1NNW-PWI-V1.2-I01: 2 offers, 1 asks; every Port declared",

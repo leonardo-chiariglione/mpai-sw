@@ -34,7 +34,7 @@ public sealed class ExeAim : PgmAim
     public ExeAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _workflowIn = In("MMC-WKF-V2.5"); _responseIn = In("MMM-PAC-V3.0"); _eventIn = In("MMM-EVT-V3.0"); _contextIn = In("PGM-CXD-V1.0"); _onqIn = In("MMC-ONQ-V2.5"); _auc = In(Auc.Exe);
-        _action = Out("MMM-ACT-V3.0"); _request = Out("MMM-PAC-V3.0"); _words = Out("PGM-FRS-V1.0"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Exe);
+        _action = Out("MMM-ACT-V3.0"); _request = Out("MMM-PAC-V3.0"); _words = Out("OSD-BTO-V1.5"); _onqOut = Out("MMC-ONQ-V2.5"); _aucOut = Out(Auc.Exe);
     }
 
     // The steps of a Workflow that perform a Process Action (kind, and what follows it) or wait for an offer, up to a loop or a branch (Truncated).
@@ -143,7 +143,7 @@ public sealed class ExeAim : PgmAim
         if (kind is "MM-Animate" or "MM-Move" or "MU-Animate" or "MU-Move" or "MM-Send" or "MU-Send" or "UM-Send")
             outputs.Add((_action, new JsonObject { ["Header"] = "MMM-ACT-V3.0", ["Action"] = kind }));
         // the words of an MM-Send (the first text in quotes: Nil "Hello." To "Pete") go to A-User Formation, which forms the speech
-        if (kind == "MM-Send" && toProcess is null && Regex.Match(rest, "\"(?<w>[^\"]+)\"") is { Success: true } said) outputs.Add((_words, Auc.Words(_session, said.Groups["w"].Value.Replace("{Answer}", _answer ?? "", StringComparison.Ordinal))));
+        if (kind == "MM-Send" && toProcess is null && Regex.Match(rest, "\"(?<w>[^\"]+)\"") is { Success: true } said) outputs.Add((_words, Text(said.Groups["w"].Value.Replace("{Answer}", _answer ?? "", StringComparison.Ordinal))));
         // words are not waited for (no Process Action is requested for them): the next step follows
         if (kind == "MM-Send" && toProcess is null && _steps.Count > 0) Step(outputs);
     }

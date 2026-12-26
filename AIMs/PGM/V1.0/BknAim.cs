@@ -15,6 +15,9 @@ namespace Mpai.Pgm;
 // The language model is the AIM's configuration, not its code: the model name is a setting of the implementation.
 public sealed class BknAim : PgmAim
 {
+    // Where things are, as the PC Prompt says it: the fact about the scene among its Propositions.
+    private static string? SceneOf(JsonObject prompt) => (string?)(prompt["Propositions"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(f => (string?)f["Predicate"] == PcxAim.IsDescribedAs)?["Object"];
+
     public const string PersonaSetting = "Persona.ItemId";
 
     private readonly string _request, _prompt, _prcIn, _dacIn, _usrIn, _palIn, _final, _response, _prcOut, _dacOut, _usrOut, _palOut;
@@ -370,7 +373,7 @@ public sealed class BknAim : PgmAim
         var known = grounded ? (string?)_grounding?["Answer"]?["Text"] : null;
         // ONLY WHAT IS AROUND, OR NAMED (2026-12-08: with every room and door of the world listed, the instructions overflowed the model's context and it wrote without end).
         // When where the A-User is has been said (Space), the places and the Items are those it names and those the human names.
-        var surroundings = (string?)prompt["SceneContext"]?["DescrMetadata"] ?? "";
+        var surroundings = SceneOf(prompt) ?? "";
         bool Around(string id) => System.Text.RegularExpressions.Regex.IsMatch(surroundings, @"(?<![\w-])" + System.Text.RegularExpressions.Regex.Escape(id) + @"(?![\w-])");
         if (grounded && places.Any(Around))
         {
@@ -430,7 +433,7 @@ public sealed class BknAim : PgmAim
                     "one short sentence; to: where the human is, one of: " + string.Join(", ", humans) + "; what and at empty. This is not 'reply': 'reply' is said in the building. " : "") +
                 (places.Length > 0 ? "The places you can go to are: " + string.Join(", ", places) + "; to act on an item, first go to the place next to it. " : "") +
                 // where the A-User is and what is around it, as Context Description found it (Space)
-                ((string?)prompt["SceneContext"]?["DescrMetadata"] is { Length: > 0 } around ? "Where things are: " + around + " " : "") +
+                (SceneOf(prompt) is { Length: > 0 } around ? "Where things are: " + around + " " : "") +
                 (known is { Length: > 0 } ? "What is known of the building (name: what it is): " + known.Replace("\n", "; ") + ". " : "") +
                 (conditionEvent is not null
                     ? "The command is to be done only later, when this happens: " + conditionEvent + ". Do nothing now: worldActions, personaMoves" + (others.Length > 0 ? " and processActions" : "") + " stay empty, and 'reply' tells " +

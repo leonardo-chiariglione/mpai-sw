@@ -90,10 +90,12 @@ public sealed class Apartment : IAsyncDisposable
         var before = Agent.Since(0).Count;
         await Agent.CommandAsync(order);
         string? rangFrom = null;
+        var accepted = false;                                           // an order is read back and waits for the human's yes
         for (var i = 0; i < seconds * 2; i++)
         {
             await Task.Delay(500);
             var since = Agent.Since(0).Skip(before).ToList();
+            if (!accepted && since.Any(e => e.Who == "A-User" && e.Text.EndsWith("Shall I?", StringComparison.Ordinal))) { accepted = true; await Agent.CommandAsync("yes"); }
             if (rangFrom is null && since.Any(e => e.Who == "A-User" && e.Text.StartsWith("ringing the bell", StringComparison.Ordinal))) rangFrom = Where();
             // done: rung and nothing said for 8 s, or something said and then 75 s of nothing (a walk from the Square to the apartment takes some 40 s)
             if (rangFrom is not null && QuietFor(8)) break;
@@ -157,8 +159,17 @@ public class TeachingActsTests(ITestOutputHelper output)
             if (schema["properties"]?["statements"] is not null)       // the correction: translated as llama3.2:3b translated "The doorbell is on the doorstep, not in the hall."
             {
                 JsonObject S(string s, string r, string o) => new() { ["subject"] = s, ["relation"] = r, ["object"] = o };
+                if (user.Contains("inside, in the entrance hall", StringComparison.Ordinal))
+                    return Task.FromResult(new JsonObject { ["kind"] = "correction", ["statements"] = new JsonArray(S("Doorbell", "isAt", "EntranceHall")) }.ToJsonString());
                 var correction = user.Contains("The sentence: No", StringComparison.Ordinal) || user.Contains("doorstep", StringComparison.Ordinal);
                 return Task.FromResult(new JsonObject { ["kind"] = correction ? "correction" : "order", ["statements"] = correction ? new JsonArray(S("Doorbell", "isAt", "Doorstep"), S("Doorbell", "isNotAt", "EntranceHall")) : new JsonArray() }.ToJsonString());
+            }
+            if (schema["properties"]?["part1"] is not null)             // the order, part by part: labelled as llama3.2:3b labels these words
+            {
+                var labels = new JsonObject();
+                foreach (var line in user.Split('\n').Where(l => l.StartsWith("part", StringComparison.Ordinal)))
+                    labels[line[..line.IndexOf(':')]] = line.Contains("ring", StringComparison.OrdinalIgnoreCase) ? "ring_bell" : line.Contains("door", StringComparison.OrdinalIgnoreCase) ? "go_to_door" : "other";
+                return Task.FromResult(labels.ToJsonString());
             }
             lock (Systems) Systems.Add(system);
             var answer = new JsonObject { ["condition"] = "", ["sound"] = "", ["reply"] = "", ["worldActions"] = new JsonArray(), ["personaMoves"] = new JsonArray(), ["processActions"] = new JsonArray(), ["functions"] = new JsonArray() };
@@ -176,8 +187,10 @@ public class TeachingActsTests(ITestOutputHelper output)
         }
     }
 
+    // WHAT IS TAUGHT REACHES PLANNING through the Interaction History: an order is carried out as Planning plans it, from the doorstep; taught that the bell is rung inside, and after the
+    // world is opened again, the same order is carried out from the entrance hall.
     [Fact]
-    public async Task CorrectedOnceTheAUserRingsFromTheDoorstepAfterTheWorldIsOpenedAgain()
+    public async Task TaughtWhereTheBellIsTheAUserRingsFromThereAfterTheWorldIsOpenedAgain()
     {
         var taught = Path.Combine(Path.GetTempPath(), "mmm-n83-" + Guid.NewGuid().ToString("N"), "taught.json");
         var model = new StandIn();
@@ -187,22 +200,22 @@ public class TeachingActsTests(ITestOutputHelper output)
         {
             var (rang, _, said) = await world.OrderAsync(60);
             output.WriteLine("before: " + said);
-            Assert.Equal("Apt-Hall", rang);                                  // the mistake of M3349 2: rung from inside
-            var (_, kept) = await world.TeachAsync(["No: stay outside the door, there are no bells inside."]);
-            Assert.Contains("the doorbell is on the doorstep", kept);
+            Assert.Equal("Apt-Hall-Doorstep", rang);
+            await world.Agent.CommandAsync("No: the bell is rung inside, in the entrance hall.");
+            Assert.StartsWith("I understand: ", world.Agent.Since(0).Last(e => e.Who == "A-User").Text);
+            await world.Agent.CommandAsync("Yes.");
+            Assert.StartsWith("Kept as lesson", world.Agent.Since(0).Last(e => e.Who == "A-User").Text);
             await world.IntoTheLivingRoomAsync();
         }
         finally { state = await world.CloseAsync(); }
 
-        model.Systems.Clear();
         world = await Apartment.OpenAsync(model, taught, state);
         await using (world)
         {
             var (rang, end, said) = await world.OrderAsync(60);
             output.WriteLine("after: " + said);
-            Assert.Contains(model.Systems, s => s.Contains("Your human taught you: the doorbell is on the doorstep"));
-            Assert.Equal("Apt-Hall-Doorstep", rang);
-            Assert.Equal("Apt-Hall-Doorstep", end);
+            Assert.Equal("Apt-Hall", rang);
+            Assert.Equal("Apt-Hall", end);
         }
     }
 

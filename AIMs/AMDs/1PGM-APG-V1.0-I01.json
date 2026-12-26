@@ -45,22 +45,22 @@
     {
       "Name": "ReadbackWords",
       "Direction": "Input",
-      "DataType": "PGM-FRS-V1.0",
-      "PortNumber": 1,
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 1
     },
     {
       "Name": "ExecutionWords",
       "Direction": "Input",
-      "DataType": "PGM-FRS-V1.0",
-      "PortNumber": 2,
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 2
     },
     {
       "Name": "ExecutionAction",
@@ -176,22 +176,22 @@
     {
       "Name": "NotUnderstood",
       "Direction": "Input",
-      "DataType": "MMC-NUN-V2.5",
-      "PortNumber": 1,
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 3
     },
     {
       "Name": "NotUnderstoodByPlanning",
       "Direction": "Input",
-      "DataType": "MMC-NUN-V2.5",
-      "PortNumber": 2,
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 4
     },
     {
       "Name": "AUCHRMRequest",
@@ -275,6 +275,7 @@
     }
   ],
   "Topology": [
+    {"Output": {"AIMInstID": "1PGM-HRM-V1.0-I01", "DataType": "MMM-ACT-V3.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-AUF-V1.0-I01", "DataType": "MMM-ACT-V3.0", "PortNumber": 2}},
     {
       "Output": {
         "AIMInstID": "",
@@ -326,25 +327,25 @@
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "PGM-FRS-V1.0",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "1PGM-WHR-V1.0-I01",
-        "DataType": "PGM-FRS-V1.0",
-        "PortNumber": 2
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
       }
     },
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "PGM-FRS-V1.0",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 2
       },
       "Input": {
         "AIMInstID": "1PGM-WHR-V1.0-I01",
-        "DataType": "PGM-FRS-V1.0",
-        "PortNumber": 3
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 2
       }
     },
     {
@@ -357,18 +358,6 @@
         "AIMInstID": "",
         "DataType": "MMM-ACT-V3.0",
         "PortNumber": 1
-      }
-    },
-    {
-      "Output": {
-        "AIMInstID": "1PGM-HRM-V1.0-I01",
-        "DataType": "MMM-ACT-V3.0",
-        "PortNumber": 1
-      },
-      "Input": {
-        "AIMInstID": "1PGM-AUF-V1.0-I01",
-        "DataType": "MMM-ACT-V3.0",
-        "PortNumber": 2
       }
     },
     {
@@ -554,24 +543,24 @@
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "MMC-NUN-V2.5",
-        "PortNumber": 1
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 3
       },
       "Input": {
         "AIMInstID": "1PGM-AUF-V1.0-I01",
-        "DataType": "MMC-NUN-V2.5",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       }
     },
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "MMC-NUN-V2.5",
-        "PortNumber": 2
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 4
       },
       "Input": {
         "AIMInstID": "1PGM-AUF-V1.0-I01",
-        "DataType": "MMC-NUN-V2.5",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 2
       }
     },

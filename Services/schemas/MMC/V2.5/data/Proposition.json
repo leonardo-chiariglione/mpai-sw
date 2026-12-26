@@ -3,7 +3,7 @@
   "title":                "Proposition V2.5", "description":   "Structured representation of the belief content",
   "type":                 "object", "required": [ "Subject","PredicateCategory","PredicateClass","Object","Domain" ], "properties": {
 
-    "Header":             { "type": "string", "const": "MMC-BLF-V2.5" },
+    "Header":             { "type": "string", "const": "MMC-PRP-V2.5" },
     "MInstanceID":        { "type": "string" },
     "UEnvironmentID":     { "type": "string" },
     "PropositionID":      { "type": "string" },

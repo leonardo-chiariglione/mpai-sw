@@ -15,10 +15,10 @@ public class UdaAimTests
     private static AmdStore Scanned() { var s = new AmdStore(Repository.Amds); s.Scan(); return s; }
     private static AimPortReader Reader(string name) => AimPortReader.Load(Store, name);
 
-    private static Mpai.Mmc.Trl.TranslationAim Translation() => new("1MMC-TRL-V2.5-I01", Reader("1MMC-TRL-V2.5-I01"), new FakeModel());
-    private static Mpai.Mmc.Pln.PlanningAim Planning() => new("1MMC-PLN-V2.5-I01", Reader("1MMC-PLN-V2.5-I01"), Path.Combine(Repository.Root, "AIMs", "PGM", "V1.0", "Planning"));
+    private static InterpretationAim Translation() => new("1PGM-IIC-V1.0-I01", Reader("1PGM-IIC-V1.0-I01"), new FakeModel());
+    private static PlnAim Planning() => new("1PGM-PLN-V1.0-I01", Reader("1PGM-PLN-V1.0-I01"), Path.Combine(Repository.Root, "AIMs", "PGM", "V1.0", "Planning"));
     private static StgAim StateGeneration() => new("1PGM-STG-V1.0-I01", Reader("1PGM-STG-V1.0-I01")) { Initial = Home() };
-    private static Mpai.Mmc.Rba.ReadbackAim Readback() => new("1MMC-RBA-V2.5-I01", Reader("1MMC-RBA-V2.5-I01"));
+    private static ReadbackAim Readback() => new("1PGM-RBA-V1.0-I01", Reader("1PGM-RBA-V1.0-I01"));
     private static ExeAim Execution() => new("1PGM-EXE-V1.0-I01", Reader("1PGM-EXE-V1.0-I01"));
     private static HrmAim Harmoniser() => new("1PGM-HRM-V1.0-I01", Reader("1PGM-HRM-V1.0-I01"));
 
@@ -76,11 +76,11 @@ public class UdaAimTests
     {
         var aim = Translation();
         var r = await Run(aim, (aim.InputKey("MMC-TDO-V2.5"), Tdo("step outside and ring the bell")), (aim.InputKey("string"), JsonValue.Create("pete")!));
-        var goal = Out(aim, r, "MMC-GOA-V2.5")!;
+        var goal = (JsonObject)Out(aim, r, "MMC-EST-V2.5")!["Goals"]![0]!;
         Assert.Equal("MMC-GOA-V2.5", (string?)goal["Header"]);
         Assert.Equal(2, ((JsonArray)goal["Objectives"]!).Count);
         Assert.Equal("pete", (string?)goal["Provenance"]!["SourceID"]);
-        Assert.Null(Out(aim, r, "MMC-TDO-V2.5"));
+        Assert.Null(Out(aim, r, "OSD-BTO-V1.5", 2));
     }
 
     [Fact]
@@ -89,11 +89,13 @@ public class UdaAimTests
         var aim = Translation();
         var sentence = Tdo("sing me a song");
         var r = await Run(aim, (aim.InputKey("MMC-TDO-V2.5"), sentence));
-        Assert.Null(Out(aim, r, "MMC-GOA-V2.5"));
-        Assert.Equal(sentence.ToJsonString(), Out(aim, r, "MMC-TDO-V2.5")!.ToJsonString());
+        Assert.Null(Out(aim, r, "MMC-EST-V2.5"));
+        Assert.Equal("sing me a song", PgmAim.TextOf(Out(aim, r, "OSD-BTO-V1.5", 2)));
     }
 
     // ---- Planning
+
+    private static JsonObject Speaker(JsonObject goal) => new() { ["Header"] = "MMC-EST-V2.5", ["EntityStateID"] = "est-1", ["Goals"] = new JsonArray(goal.DeepClone()) };
 
     private static JsonObject Goal1() => (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Root, "AllApps", "MMM", "Planning", "goals", "order1.json")))!;
 
@@ -101,19 +103,19 @@ public class UdaAimTests
     public async Task PlanningComposesTheWorkflowOfAGoalFromTheState()
     {
         var aim = Planning();
-        var r = await Run(aim, (aim.InputKey("MMC-GOA-V2.5"), Goal1()), (aim.InputKey("MMC-STT-V2.5"), Home()));
+        var r = await Run(aim, (aim.InputKey("MMC-EST-V2.5"), Speaker(Goal1())), (aim.InputKey("MMC-STT-V2.5"), Home()));
         var workflow = Out(aim, r, "MMC-WKF-V2.5")!;
         Assert.Equal("MMC-WKF-V2.5", (string?)workflow["Header"]);
         Assert.Equal((string?)Goal1()["GoalID"], (string?)workflow["GoalID"]);
         Assert.Contains("MM-Animate", (string?)workflow["WDL"]);
-        Assert.Null(Out(aim, r, "MMC-NUN-V2.5"));
+        Assert.Null(Out(aim, r, "OSD-BTO-V1.5"));
     }
 
     [Fact]
     public async Task PlanningWaitsForTheStateAndThenComposes()
     {
         var aim = Planning();
-        var first = await Run(aim, (aim.InputKey("MMC-GOA-V2.5"), Goal1()));
+        var first = await Run(aim, (aim.InputKey("MMC-EST-V2.5"), Speaker(Goal1())));
         Assert.Empty(first.Where(p => p.Key != aim.OutputKey(Auc.Pln)));
         var second = await Run(aim, (aim.InputKey("MMC-STT-V2.5"), Home()));
         Assert.NotNull(Out(aim, second, "MMC-WKF-V2.5"));
@@ -124,9 +126,8 @@ public class UdaAimTests
     {
         var aim = Planning();
         var state = Home(); state["Relations"] = new JsonArray(Relation(Door, Mmm + "leadsInto", Hall));
-        var r = await Run(aim, (aim.InputKey("MMC-GOA-V2.5"), Goal1()), (aim.InputKey("MMC-STT-V2.5"), state));
-        var nun = Out(aim, r, "MMC-NUN-V2.5")!;
-        Assert.Equal("Planning", (string?)nun["From"]);
+        var r = await Run(aim, (aim.InputKey("MMC-EST-V2.5"), Speaker(Goal1())), (aim.InputKey("MMC-STT-V2.5"), state));
+        Assert.Contains(": ", PgmAim.TextOf(Out(aim, r, "OSD-BTO-V1.5")));
         Assert.Null(Out(aim, r, "MMC-WKF-V2.5"));
     }
 
@@ -153,14 +154,12 @@ public class UdaAimTests
         var aim = StateGeneration();
         var refused = await Run(aim, (aim.InputKey("MMC-EXR-V2.5"), new JsonObject { ["Header"] = "MMC-EXR-V2.5", ["WorkflowID"] = "w1",
             ["Responses"] = new JsonArray(new JsonObject { ["ProcessActionID"] = "pa-9", ["PAStatus"] = new JsonArray("refused") }) }));
-        Assert.Equal(("Refused", "pa-9"), (Kind(Out(aim, refused, "MMC-OBS-V2.5")!), (string?)Out(aim, refused, "MMC-OBS-V2.5")!["ProcessActionID"]));
+        Assert.Equal("Refused: the Process Action pa-9 was refused", PgmAim.TextOf(Out(aim, refused, "OSD-BTO-V1.5")));
         var failed = await Run(aim, (aim.InputKey("MMC-EXR-V2.5"), new JsonObject { ["Header"] = "MMC-EXR-V2.5", ["WorkflowID"] = "w1", ["End"] = new JsonObject { ["Status"] = "failed", ["Reason"] = "no door" } }));
-        Assert.Equal("Missing", Kind(Out(aim, failed, "MMC-OBS-V2.5")!));
+        Assert.Equal("Missing: no door", PgmAim.TextOf(Out(aim, failed, "OSD-BTO-V1.5")));
         var done = await Run(aim, (aim.InputKey("MMC-EXR-V2.5"), new JsonObject { ["Header"] = "MMC-EXR-V2.5", ["WorkflowID"] = "w1", ["End"] = new JsonObject { ["Status"] = "completed" } }));
-        Assert.Null(Out(aim, done, "MMC-OBS-V2.5"));
+        Assert.Null(Out(aim, done, "OSD-BTO-V1.5"));
     }
-
-    private static string Kind(JsonObject obstacle) => (string)obstacle["Kind"]!;
 
     // ---- Read-back & Acceptance
 
@@ -173,12 +172,12 @@ public class UdaAimTests
         var said = await Run(aim, (aim.InputKey("MMC-WKF-V2.5"), Workflow()));
         Assert.Equal("MM-Send", (string?)Out(aim, said, "MMM-ACT-V3.0")!["Action"]);
         Assert.Contains("walk to the door; open it", aim.Said);
-        Assert.Contains("walk to the door; open it", PgmAim.TextOf(Out(aim, said, "PGM-FRS-V1.0")!["Text"] as JsonObject));
+        Assert.Contains("walk to the door; open it", PgmAim.TextOf(Out(aim, said, "OSD-BTO-V1.5")));
         Assert.True(aim.Waiting);
-        var other = await Run(aim, (aim.InputKey("MMC-TDO-V2.5"), Tdo("what time is it")));
+        var other = await Run(aim, (aim.InputKey("OSD-BTO-V1.5"), PgmAim.Text("what time is it")));
         Assert.Empty(other);
         Assert.True(aim.Waiting);
-        var yes = await Run(aim, (aim.InputKey("MMC-TDO-V2.5"), Tdo("Yes.")));
+        var yes = await Run(aim, (aim.InputKey("OSD-BTO-V1.5"), PgmAim.Text("Yes.")));
         Assert.Equal("w1", (string?)Out(aim, yes, "MMC-WKF-V2.5")!["WorkflowID"]);
         Assert.False(aim.Waiting);
     }
@@ -188,7 +187,7 @@ public class UdaAimTests
     {
         var aim = Readback();
         await Run(aim, (aim.InputKey("MMC-WKF-V2.5"), Workflow()));
-        var no = await Run(aim, (aim.InputKey("MMC-TDO-V2.5"), Tdo("no")));
+        var no = await Run(aim, (aim.InputKey("OSD-BTO-V1.5"), PgmAim.Text("no")));
         Assert.Null(Out(aim, no, "MMC-WKF-V2.5"));
         Assert.Contains("will not", aim.Said);
         Assert.False(aim.Waiting);
@@ -217,7 +216,7 @@ public class UdaAimTests
         Assert.Empty(await Run(aim, (aim.InputKey("MMM-EVT-V3.0"), new JsonObject { ["Header"] = "MMM-EVT-V3.0", ["DescrMetadata"] = "a bell" })));
         var three = await Run(aim, (aim.InputKey("MMM-EVT-V3.0"), new JsonObject { ["Header"] = "MMM-EVT-V3.0", ["DescrMetadata"] = "The door Opened" }));
         Assert.Equal("MM-Send", (string?)Out(aim, three, "MMM-ACT-V3.0")!["Action"]);
-        Assert.Equal("Hello.", PgmAim.TextOf(Out(aim, three, "PGM-FRS-V1.0")!["Text"] as JsonObject));
+        Assert.Equal("Hello.", PgmAim.TextOf(Out(aim, three, "OSD-BTO-V1.5")));
         Assert.Null(Out(aim, three, "MMM-PAC-V3.0"));
         Assert.True(aim.Ended);
     }
@@ -277,15 +276,15 @@ public class UdaAimTests
         var trl = Translation(); var stg = StateGeneration(); var pln = Planning(); var rba = Readback(); var exe = Execution(); var hrm = Harmoniser();
         var cxd = new JsonObject { ["Header"] = "PGM-CXD-V1.0", ["MInstance"] = "mi", ["UEnvironment"] = "ue", ["SessionID"] = "s1" };
         // the sentence becomes a Goal; the Context gives the State; Planning composes
-        var goal = Out(trl, await Run(trl, (trl.InputKey("MMC-TDO-V2.5"), Tdo("step outside and ring the bell"))), "MMC-GOA-V2.5")!;
+        var speaker = Out(trl, await Run(trl, (trl.InputKey("MMC-TDO-V2.5"), Tdo("step outside and ring the bell"))), "MMC-EST-V2.5")!;
         var asked = Out(stg, await Run(stg, (stg.InputKey("PGM-CXD-V1.0"), cxd)), "MMC-ONQ-V2.5")!;
         var answer = new JsonObject { ["Header"] = "MMC-ONQ-V2.5", ["Mode"] = "RS", ["RequestID"] = (string?)asked["OntologyQueryID"], ["State"] = Home() };
         var state = Out(stg, await Run(stg, (stg.InputKey("MMC-ONQ-V2.5"), answer)), "MMC-STT-V2.5")!;
-        var workflow = Out(pln, await Run(pln, (pln.InputKey("MMC-GOA-V2.5"), goal), (pln.InputKey("MMC-STT-V2.5"), state)), "MMC-WKF-V2.5")!;
+        var workflow = Out(pln, await Run(pln, (pln.InputKey("MMC-EST-V2.5"), speaker), (pln.InputKey("MMC-STT-V2.5"), state)), "MMC-WKF-V2.5")!;
         // it is said back and accepted
         var said = Out(rba, await Run(rba, (rba.InputKey("MMC-WKF-V2.5"), workflow)), "MMM-ACT-V3.0")!;
         Assert.Equal("MM-Send", (string?)said["Action"]);
-        var accepted = Out(rba, await Run(rba, (rba.InputKey("MMC-TDO-V2.5"), Tdo("yes"))), "MMC-WKF-V2.5")!;
+        var accepted = Out(rba, await Run(rba, (rba.InputKey("OSD-BTO-V1.5"), PgmAim.Text("yes"))), "MMC-WKF-V2.5")!;
         // Execution gives its steps one at a time: the door is opened (a Process Action only), then the Persona goes out (a Process Action and the Action that animates it)
         var open = await Run(exe, (exe.InputKey("MMC-WKF-V2.5"), accepted));
         Assert.Equal("Property Change", (string?)Out(exe, open, "MMM-PAC-V3.0")!["DescrMetadata"]);

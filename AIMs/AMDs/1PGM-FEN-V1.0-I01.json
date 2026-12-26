@@ -15,11 +15,12 @@
     {
       "Name": "ReadbackWords",
       "Direction": "Input",
-      "DataType": "PGM-FRS-V1.0",
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 2
     },
     {
       "Name": "TextDescriptors",
@@ -82,7 +83,8 @@
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 1
     },
     {
       "Name": "SpeechObject",
@@ -123,35 +125,26 @@
     {
       "Name": "NotAnOrder",
       "Direction": "Output",
-      "DataType": "MMC-TDO-V2.5",
-      "PortNumber": 1,
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 1
     },
     {
       "Name": "Answer",
       "Direction": "Output",
-      "DataType": "MMC-TDO-V2.5",
-      "PortNumber": 2,
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 2
     },
     {
-      "Name": "Intent",
+      "Name": "SpeakerEntityState",
       "Direction": "Output",
-      "DataType": "MMC-EIT-V2.5",
-      "IsOptional": true,
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
-      "Name": "Proposition",
-      "Direction": "Output",
-      "DataType": "PGM-PRP-V1.0",
+      "DataType": "MMC-EST-V2.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
@@ -190,20 +183,13 @@
       "IsRemote": false
     },
     {
-      "Name": "Goal",
-      "Direction": "Output",
-      "DataType": "MMC-GOA-V2.5",
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "NotUnderstood",
       "Direction": "Output",
-      "DataType": "MMC-NUN-V2.5",
+      "DataType": "OSD-BTO-V1.5",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 3
     },
     {
       "Name": "OntologyRequest",
@@ -233,8 +219,8 @@
     {
       "Identifier": {
         "ImplementerID": "1",
-        "ImplementationID": "MMC-TRL-V2.5-I01",
-        "AIMInstID": "1MMC-TRL-V2.5-I01"
+        "ImplementationID": "PGM-IIC-V1.0-I01",
+        "AIMInstID": "1PGM-IIC-V1.0-I01"
       }
     }
   ],
@@ -246,33 +232,57 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
         "DataType": "PGM-CXD-V1.0",
         "PortNumber": 1
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
-        "DataType": "MMC-TDO-V2.5",
-        "PortNumber": 1
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 2
       },
       "Input": {
         "AIMInstID": "",
-        "DataType": "MMC-TDO-V2.5",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
-        "DataType": "MMC-TDO-V2.5",
-        "PortNumber": 2
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 3
       },
       "Input": {
         "AIMInstID": "",
-        "DataType": "MMC-TDO-V2.5",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
+        "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
       }
     },
     {
@@ -282,7 +292,7 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
         "DataType": "MMC-TDO-V2.5",
         "PortNumber": 1
       }
@@ -294,7 +304,7 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
         "DataType": "string",
         "PortNumber": 1
       }
@@ -308,18 +318,6 @@
       "Input": {
         "AIMInstID": "",
         "DataType": "PGM-CXD-V1.0",
-        "PortNumber": 1
-      }
-    },
-    {
-      "Output": {
-        "AIMInstID": "",
-        "DataType": "PGM-FRS-V1.0",
-        "PortNumber": 1
-      },
-      "Input": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
-        "DataType": "PGM-FRS-V1.0",
         "PortNumber": 1
       }
     },
@@ -445,31 +443,19 @@
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
-        "DataType": "MMC-GOA-V2.5",
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
         "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "",
-        "DataType": "MMC-GOA-V2.5",
-        "PortNumber": 1
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 3
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
-        "DataType": "MMC-NUN-V2.5",
-        "PortNumber": 1
-      },
-      "Input": {
-        "AIMInstID": "",
-        "DataType": "MMC-NUN-V2.5",
-        "PortNumber": 1
-      }
-    },
-    {
-      "Output": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
         "DataType": "MMC-ONQ-V2.5",
         "PortNumber": 1
       },
@@ -486,7 +472,7 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
         "DataType": "MMC-ONQ-V2.5",
         "PortNumber": 1
       }
@@ -498,14 +484,14 @@
         "PortNumber": 1
       },
       "Input": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
         "DataType": "PGM-UCT-V1.0",
         "PortNumber": 1
       }
     },
     {
       "Output": {
-        "AIMInstID": "1MMC-TRL-V2.5-I01",
+        "AIMInstID": "1PGM-IIC-V1.0-I01",
         "DataType": "PGM-UCT-V1.0",
         "PortNumber": 1
       },

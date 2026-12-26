@@ -24,22 +24,22 @@
     {
       "Name": "ReadbackWords",
       "Direction": "Input",
-      "DataType": "PGM-FRS-V1.0",
-      "PortNumber": 2,
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 1
     },
     {
       "Name": "ExecutionWords",
       "Direction": "Input",
-      "DataType": "PGM-FRS-V1.0",
-      "PortNumber": 3,
+      "DataType": "OSD-BTO-V1.5",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 2
     },
     {
       "Name": "HarmonisedAction",

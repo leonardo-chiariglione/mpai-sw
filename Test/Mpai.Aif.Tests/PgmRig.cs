@@ -17,7 +17,7 @@ internal sealed class PgmRig
 
     public static readonly string[] SliceAims =
     [
-        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1MMC-TRL-V2.5-I01", "1MMC-PLN-V2.5-I01", "1PGM-STG-V1.0-I01", "1MMC-RBA-V2.5-I01", "1PGM-EXE-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-WHR-V1.0-I01", Pdx
+        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-IPD-V1.0-I01", "1PGM-PCX-V1.0-I01", "1PGM-PPF-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1PGM-IIC-V1.0-I01", "1PGM-PLN-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-RBA-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-WHR-V1.0-I01", Pdx
     ];
 
     // ---- the schemas, by Header -----------------------------------------------------------------------------------------------------------------
@@ -76,7 +76,6 @@ internal sealed class PgmRig
         Store = new AmdStore(Repository.Amds);
         Store.Scan();
         var provider = new PgmProvider(Store, model, recogniser);
-        var uda = new Mpai.Providers.UdaMmcProvider(Store, model);
         settings ??= new Dictionary<string, string>();
         // PGM_ORDERS_PLAN=1: the orders go through Planning (Bkn.Orders=Plan), to try the door App on the path of the MMM A-User.
         if (Environment.GetEnvironmentVariable("PGM_ORDERS_PLAN") == "1") settings = new Dictionary<string, string>(settings) { [BknAim.OrdersSetting] = BknAim.PlanOrders };
@@ -84,7 +83,7 @@ internal sealed class PgmRig
         {
             Readers[aim] = AimPortReader.Load(Store, aim);
             Aims[aim] = aim == Pdx ? new Mpai.Paf.Pdx.PdxAimProcessor(aim, Readers[aim])
-                : uda.CanCreate(aim) ? uda.Create(aim, settings, null) : provider.Make(aim, settings);
+                : provider.Make(aim, settings);
         }
         _topology.AddRange(Connections(Module).Select(c => (c.From.Aim, c.From.DataType, c.To.Aim, (int?)c.From.Port, (int?)c.To.Port)));
     }
@@ -109,7 +108,7 @@ internal sealed class PgmRig
         return result;
     }
 
-    private static readonly string[] Nested = ["1PGM-FEN-V1.0-I01", "1PGM-CNV-V1.0-I01", "1PGM-ORD-V1.0-I01", "1PGM-APG-V1.0-I01"];
+    private static readonly string[] Nested = ["1PGM-FEN-V1.0-I01", "1PGM-CNV-V1.0-I01", "1PGM-ORD-V1.0-I01", "1PGM-APG-V1.0-I01", "1PGM-PRC-V1.0-I01"];
 
     // ---- the router -----------------------------------------------------------------------------------------------------------------------------
 

@@ -55,14 +55,14 @@ public class OrderThroughAtuTests
     public async Task TheOrderIsSaidBackToTheHUser()
     {
         var rig = await SaidBack();
-        var rba = (Mpai.Mmc.Rba.ReadbackAim)rig.Aims["1MMC-RBA-V2.5-I01"];
+        var rba = (ReadbackAim)rig.Aims["1PGM-RBA-V1.0-I01"];
         // the Goal carries the read-back in the language of the order (2026-12-17): in English it ends with the question of the vocabulary, "Shall I?"
         Assert.EndsWith("Shall I?", rba.Said.Trim());
         Assert.True(rba.Waiting);
         // the words of the read-back reach A-User Formation, which forms them into a Portable Avatar (speech) at the boundary
         Assert.NotEmpty(rig.At("PAF-PAV-V1.6"));
-        Assert.Contains(rig.Seen, s => s.Aim == "1MMC-RBA-V2.5-I01" && s.Direction == "Output" && s.DataType == "MMM-ACT-V3.0" && s.Verdict == "valid");
-        Assert.Contains(rig.Seen, s => s.Aim == "1MMC-PLN-V2.5-I01" && s.Direction == "Output" && s.DataType == "MMC-WKF-V2.5" && s.Verdict == "valid");
+        Assert.Contains(rig.Seen, s => s.Aim == "1PGM-RBA-V1.0-I01" && s.Direction == "Output" && s.DataType == "MMM-ACT-V3.0" && s.Verdict == "valid");
+        Assert.Contains(rig.Seen, s => s.Aim == "1PGM-PLN-V1.0-I01" && s.Direction == "Output" && s.DataType == "MMC-WKF-V2.5" && s.Verdict == "valid");
         Assert.DoesNotContain(rig.Seen, s => s.Verdict != "valid" && s.Direction != "");
     }
 
@@ -73,7 +73,7 @@ public class OrderThroughAtuTests
         rig.AnswerProcessActions = true;
         rig.Write("MMC-TDO-V2.5", Tdo("yes"), 1);
         await rig.RunAsync();
-        Assert.Contains(rig.Seen, s => s.Aim == "1MMC-RBA-V2.5-I01" && s.Direction == "Output" && s.DataType == "MMC-WKF-V2.5");
+        Assert.Contains(rig.Seen, s => s.Aim == "1PGM-RBA-V1.0-I01" && s.Direction == "Output" && s.DataType == "MMC-WKF-V2.5");
         // the door opens, the Persona goes out, the door closes behind it: each step is taken when the M-Instance has answered the one before
         var kinds = rig.At("MMM-PAC-V3.0").OfType<JsonObject>().Select(p => (string?)p["DescrMetadata"]).ToList();
         Assert.Equal(new[] { "Property Change", "MM-Animate", "Property Change" }, kinds);
@@ -93,16 +93,16 @@ public class OrderThroughAtuTests
         ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = Home();
         rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());
         await rig.RunAsync();
-        var trl = (Mpai.Mmc.Trl.TranslationAim)rig.Aims["1MMC-TRL-V2.5-I01"];
-        var rba = (Mpai.Mmc.Rba.ReadbackAim)rig.Aims["1MMC-RBA-V2.5-I01"];
+        var trl = (InterpretationAim)rig.Aims["1PGM-IIC-V1.0-I01"];
+        var rba = (ReadbackAim)rig.Aims["1PGM-RBA-V1.0-I01"];
         Assert.False(trl.ReadbackWaiting);
         rig.Write("MMC-TDO-V2.5", Tdo("yes"), 1);                // nothing was said back: no Answer
         await rig.RunAsync();
-        Assert.True(!rig.Seen.Any(s => s.Aim == "1MMC-RBA-V2.5-I01" && s.Direction == "Input" && s.DataType == "MMC-TDO-V2.5"), string.Join(" ; ", rig.Seen.Where(s => s.Aim == "1MMC-RBA-V2.5-I01" || s.DataType == "MMC-TDO-V2.5").Select(s => $"{s.Aim} {s.Direction} {s.DataType} {s.Verdict}")));
+        Assert.True(!rig.Seen.Any(s => s.Aim == "1PGM-RBA-V1.0-I01" && s.Direction == "Input" && s.DataType == "MMC-TDO-V2.5"), string.Join(" ; ", rig.Seen.Where(s => s.Aim == "1PGM-RBA-V1.0-I01" || s.DataType == "MMC-TDO-V2.5").Select(s => $"{s.Aim} {s.Direction} {s.DataType} {s.Verdict}")));
 
         var said = await SaidBack();
-        trl = (Mpai.Mmc.Trl.TranslationAim)said.Aims["1MMC-TRL-V2.5-I01"];
-        rba = (Mpai.Mmc.Rba.ReadbackAim)said.Aims["1MMC-RBA-V2.5-I01"];
+        trl = (InterpretationAim)said.Aims["1PGM-IIC-V1.0-I01"];
+        rba = (ReadbackAim)said.Aims["1PGM-RBA-V1.0-I01"];
         Assert.True(trl.ReadbackWaiting);                        // the words of Read-back & Acceptance reached Translation
         Assert.True(rba.Waiting);
         said.Write("MMC-TDO-V2.5", Tdo("yes"), 1);

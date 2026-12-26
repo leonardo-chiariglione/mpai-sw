@@ -3110,3 +3110,7 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 2026-12-26 - Interpretation in Context, Planning and Read-back and Acceptance are PGM modules (PGM-IIC, PGM-PLN, PGM-RBA; schemas in PGM1/V1.0/AIMs; the MMC/V2.5 files of the same names are removed). Not an order goes to Prompt Planning and Formatting; Not understood goes to Final Response Demultiplexing; Proposition is an output of Prompt Contextualisation. Deck figures and PGM web pages updated to match. The MKG graph still points at MMC/V2.5 Planning and ReadbackandAcceptance.
 
 2026-12-26 - Process Action V3.0 has a Metadata element, as Process has (schema and MMM-TEC V3.0 web page).
+
+2026-12-26 (night) - PGM-ATU: Planning (PGM-PLN) has InteractionHistoryResponse and InteractionHistoryRequest, and Order (PGM-ORD) passes them to the Autonomous User: what the H-User has taught the A-User is Interaction History, not domain knowledge. APA Generation: the Harmoniser gives the Actions it lets through to A-User Formation. Prompt Creation inputs are optional. Deck (slides 21, 24, 25, 58), web pages Autonomous User, Order, Planning, APA Generation, and seven PGM1/V1.0/AIMs schemas (upload pending).
+
+2026-12-26 - MMC V2.5: Proposition header is MMC-PRP-V2.5 (was MMC-BLF-V2.5), also in the MMM V3.0 API file; Discourse Structure Representation is V2.5 and now in Services/schemas. Both uploaded; the two data type pages and the MMC Data Types list link to services.mpai.community.

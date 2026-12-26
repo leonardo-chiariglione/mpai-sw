@@ -64,9 +64,9 @@ public sealed class CavHciAUser
         };
         var more = new JsonObject
         {
-            ["1MMC-TRL-V2.5-I01"] = new JsonObject { [Mpai.Mmc.Trl.TranslationAim.FixedOrdersSetting] = "0" },
+            ["1PGM-IIC-V1.0-I01"] = new JsonObject { [InterpretationAim.FixedOrdersSetting] = "0" },
             ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.OntologiesSetting] = Path.Combine(folder, "ontologies") },
-            ["1MMC-PLN-V2.5-I01"] = new JsonObject { [PlnAim.KnowledgeSetting] = Path.Combine(repo, "Services", "ontologies", "AUTO", "V0.1", "planning") }
+            ["1PGM-PLN-V1.0-I01"] = new JsonObject { [PlnAim.KnowledgeSetting] = Path.Combine(repo, "Services", "ontologies", "AUTO", "V0.1", "planning") }
         };
         module = new AUserModule(repo, folder, vehicle, [], [], [], knowledge, [], model, new SilentSynthesiser(), settingsMore: more);
     }

@@ -15,55 +15,64 @@
       "Name": "AUCBKNRequest",
       "Direction": "Input",
       "DataType": "PGM-UCK-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "PCPrompt",
       "Direction": "Input",
       "DataType": "PGM-PCP-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "BKNPRCResponse",
       "Direction": "Input",
       "DataType": "PGM-KPR-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "BKNDACResponse",
       "Direction": "Input",
       "DataType": "PGM-KDA-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "BKNUSRResponse",
       "Direction": "Input",
       "DataType": "PGM-KUS-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "BKNPALResponse",
       "Direction": "Input",
       "DataType": "PGM-KPA-V1.0",
-      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "BKNPLNResponse",
+      "Direction": "Input",
+      "DataType": "PGM-KPL-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "FinalResponse",
@@ -85,6 +94,14 @@
       "Name": "BKNPRCRequest",
       "Direction": "Output",
       "DataType": "PGM-KPR-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "BKNPLNRequest",
+      "Direction": "Output",
+      "DataType": "PGM-KPL-V1.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -114,23 +131,6 @@
       "IsRemote": false
     },
     {
-      "Name": "BKNPLNResponse",
-      "Direction": "Input",
-      "DataType": "PGM-KPL-V1.0",
-      "IsOptional": true,
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
-      "Name": "BKNPLNRequest",
-      "Direction": "Output",
-      "DataType": "PGM-KPL-V1.0",
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "Actions",
       "Direction": "Output",
       "DataType": "MMM-ACT-V3.0",
@@ -147,7 +147,8 @@
       "Protocol": "",
       "IsRemote": false,
       "IsOptional": true
-    }],
+    }
+  ],
   "SubAIMs": [],
   "Topology": [],
   "Implementations": [
