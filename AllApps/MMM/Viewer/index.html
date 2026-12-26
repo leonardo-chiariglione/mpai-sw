@@ -68,7 +68,7 @@
 <b>Summary (of what is said in the minute after your request)</b><div>"Summarise the meeting" - what is said in the next minute; it appears on your display when the minute is over<br>"Stop the summary" - it ends sooner<br>"Summarise the meeting in Greek" / "in French" / ...<br>"Summarise the meeting out loud" - spoken as well<br>"Hide the summary" - "stop reading"</div>
 <b>Your hand</b><div>"Raise my hand" - "lower my hand"</div>
 <b>Your microphone</b><div>"Mute me" - "unmute me"</div>
-<b>Your screen</b><div>"Share my screen" (choose what in the screen helper's window) - "stop sharing" - the convener: "let Anna share their screen", "stop Anna sharing"</div>
+<b>Your screen</b><div>"Share my screen" (choose what in Chrome's window; its bar can be hidden) - "stop sharing" - the convener: "let Anna share their screen", "stop Anna sharing"</div>
 <b>Her answers</b><div>Written, on your display. "Answer out loud" - she speaks them too; "answer in writing" - back to written only</div>
 <b>The meeting</b><div>"Close the meeting" (the convener only; she asks you to confirm: "yes" / "no")</div>
 <b>Done</b><div>"Thank you" / "back to the meeting" - or press Secretary again</div>
@@ -2162,22 +2162,7 @@ function barCommand(said) {
   if (/^go out( to the square)?$/.test(w)) { const b = document.getElementById('outBtn'); if (!b || b.hidden) return no('You are not in an apartment.'); b.click(); return ok('Going out to the Square.'); }
   if (/^((go|make it) )?(to )?full ?screen$/.test(w)) return setFullScreen(true).then(r => { if (watching) openScreenView(); return r; });   // as in MMM Show: what is watched takes the whole view (2026-12-24)
   if (/^(leave|exit|close|stop) (the )?full ?screen$/.test(w)) { closeScreenView(); return setFullScreen(false); }
-  if (!client.askSecretary) return null;                        // the rest is of a meeting: only from a seat in one
-  if (/^(raise|put up|lower|put down) my hand$/.test(w)) { const up = /^(raise|put up)/.test(w); sendTo('MPAI', `Hand-${client.name}-${Date.now()}`, up ? 'hand;up' : 'hand;down'); return ok(up ? 'Your hand is up.' : 'Your hand is down.'); }
-  const mic = w.match(/^(mute|unmute) (me|my microphone)$/) || w.match(/^(?:turn |switch |set |put )?(?:(?:my|the) )?microphone (?:to )?(on|off)$/) || w.match(/^(?:turn|switch|set|put) (on|off) (?:my |the )?microphone$/) || w.match(/^open (?:my |the )?(microphone)$/) || w.match(/^(close) (?:my |the )?microphone$/);
-  if (mic) {
-    const off = ['mute', 'off', 'close'].includes(mic[1]);
-    if (!off && press('micOpen')) return ok('Your microphone is open.');
-    if (!client.setMute) return no('Your microphone is not open: say or write "open microphone".');
-    client.setMute(off); return ok(off ? 'Your microphone is off.' : 'Your microphone is on.');
-  }
-  if (/^(share (my |the )?(screen|window)|edit (the |my )?slides)$/.test(w)) {
-    if (!document.getElementById('shareBtn')) return no(client.seatInfo?.convener === '1' ? 'You can share a screen once you have your seat.' : 'You can share a screen when the convener lets you.');
-    if (!sharing) startShare(w.startsWith('edit'));
-    return ok('Choose what to share.');
-  }
-  if (/^(stop sharing( my screen| the screen)?|stop the sharing|close (the )?screen)$/.test(w)) { if (!sharing) return no('You are not sharing a screen.'); stopShare(); return ok('Screen sharing stopped.'); }
-  return null;
+  return null;                                                   // the rest is the Secretary's to read (M3371): every way of asking is there, not here
 }
 function toSecretary(text) {
   if (!client.askSecretary) return { ok: false, text: 'The Secretary is in the meeting room: take a seat in a meeting to speak to her.' };
@@ -2633,42 +2618,15 @@ function shareButton() {
   // is at once in its editor (PowerPoint), and what it does shows on the walls as it does it. Coming back to the meeting is the sharer's: the floating room, or the window of the meeting.
   const e = document.createElement('button'); e.id = 'editBtn'; e.textContent = 'Edit slides'; e.classList.add('roomOnly'); e.title = 'Share the window of your slides and go to it: you edit, the room watches as you do';
   Object.assign(e.style, { order: 2, background: 'var(--panel)', color: 'inherit', border: '1px solid #5a8', borderRadius: '8px', padding: '0 14px', fontSize: '14px', lineHeight: '1.15', cursor: 'pointer' });
-  e.onclick = () => sharing ? (sharing.helper && sharing.own ? helperCall('/front', {}) : stopShare()) : startShare(true);      // while a window is shared through the helper, Edit slides goes to that window
+  e.onclick = () => sharing ? (stopShare()) : startShare(true);      // while a window is shared through the helper, Edit slides goes to that window
   document.getElementById('bar').appendChild(e);
 }
 const screenObject = (id, proto) => ({ Header: 'OSD-BVO-V1.5', MInstanceID: 'MI1', BasicVisualObjectID: id,
   BasicVisualObjectData: [{ DataURI: `${proto}://${location.host}/ws/v3.0/screen/${id}/watch` }],
   VisualQualifier: { Header: 'TFA-VIQ-V1.5', MInstanceID: 'MI1', VisualQualifierID: id + '-Q', SubTypes: {}, Formats: {}, Attributes: { Source: { Real: 'Raster' } } } });
 
-// THE SCREEN HELPER. The browser shows a bar of its own ("Stop sharing") when a page captures a screen, and a page cannot take it away. The Screen Helper is a small program on the sharer's machine
-// (AllApps/MMM/ScreenHelper): the sharer chooses in its window what to share, and it sends the picture to the M-Instance as the page would, with no browser capture at all. If it is running, the buttons
-// use it; if not, the browser's own capture is the way, bar included.
-const HELPER = 'http://127.0.0.1:7391';
-async function helperCall(path, body) {
-  try {
-    const r = await fetch(HELPER + path, { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined, headers: body ? { 'Content-Type': 'application/json' } : undefined, cache: 'no-store',
-                                           signal: AbortSignal.timeout(path === '/pick' ? 120000 : 1500) });
-    return r.ok ? await r.json() : null;
-  } catch { return null; }
-}
-async function startShareWithHelper(editing) {
-  const b = document.getElementById('shareBtn'), eb = document.getElementById('editBtn');
-  client.say['Screen sharing'] = 'Choose what to share in the window of the screen helper.';
-  const picked = await helperCall('/pick', { server: location.origin, edit: editing });
-  if (!picked?.ok) { client.say['Screen sharing'] = picked ? 'Nothing was chosen to share.' : 'The screen helper did not answer.'; return; }
-  const id = `Screen-${client.name}-${Date.now()}`, proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  const r = await act('locate/mm-add', client.name, { Nil: id, At: client.at, With: [screenObject(id, proto)] });
-  if (r.http !== 200) { await helperCall('/stop', {}); client.say['MMM'] = r.http === 403 ? 'You have no Right to share a screen here.' : r.http === 409 ? 'Somebody is sharing a screen already.' : `Cannot share a screen: ${r.http}`; return; }
-  const go = await helperCall('/share', { server: location.origin, token: client.token, id });
-  if (!go?.ok) { client.say['Screen sharing'] = 'The screen helper could not start: ' + (go?.error ?? 'no answer'); return; }
-  const timer = setInterval(async () => { const st = await helperCall('/status'); if (!st || !st.sharing) stopShare(); }, 1000);       // the sharer can stop it from the helper too
-  sharing = { id, helper: true, timer, own: picked.kind === 'window' };
-  b.textContent = 'Close screen'; b.style.borderColor = '#e55'; if (eb && picked.kind !== 'window') { eb.disabled = true; eb.style.opacity = '0.5'; }      // a window shared: Edit slides takes you to it
-  client.say['Screen sharing'] = 'You are sharing: ' + (picked.title ?? '');
-}
+// SHARING IS THE BROWSER'S (M3371, 2026-12-26: "forget the .bat ... just use chrome with the possibility to hide"): Chrome asks which screen or window, and its sharing bar has Hide.
 async function startShare(editing = false) {
-  if ((await helperCall('/status'))?.helper) return startShareWithHelper(editing);
-  client.say['Screen sharing'] = 'The screen helper is not running: the browser shares, and shows its own "Stop sharing" bar. Start Run-ScreenHelper.cmd to share without it.';
   const b = document.getElementById('shareBtn'), eb = document.getElementById('editBtn');
   let share;
   // the picker opens on the Windows (to edit slides) or on the whole screens (to share). The Screen Unit captures and compresses (video, and sound if it is shared).
@@ -2706,8 +2664,7 @@ async function startShare(editing = false) {
 function stopShare() {
   if (!sharing) return;
   clearInterval(sharing.timer);
-  if (sharing.helper) helperCall('/stop', {});
-  else { try { sharing.ws.close(); } catch { } try { sharing.share.close(); } catch { } }
+  { try { sharing.ws.close(); } catch { } try { sharing.share.close(); } catch { } }
   sharing = null;
   const b = document.getElementById('shareBtn'); if (b) { b.textContent = 'Share screen'; b.style.borderColor = '#5a8'; }
   const eb = document.getElementById('editBtn'); if (eb) { eb.disabled = false; eb.style.opacity = ''; }
@@ -3617,13 +3574,13 @@ function startSecretary() {
   client.askSecretaryByName = (t, a) => {
     if (!secretaryOn) return null;
     client.passOn = { text: t, a };
-    sendTo(secTo(), `Ask-${client.name}-${Date.now()}`, 'askn:' + t.replace(/\b(mike|mic)\b/gi, 'microphone'));
+    sendTo(secTo(), `Ask-${client.name}-${Date.now()}`, 'askn:' + t);
     return { ok: true, text: `${a.Name}: ...` };
   };
   client.askSecretary = t => {
     if (!secretaryOn) return { ok: false, text: 'The Secretary is off.' };
     // "mike" and "mic" are the microphone (2026-12-17: "mute my mike" was not understood)
-    sendTo(secTo(), `Ask-${client.name}-${Date.now()}`, 'ask:' + t.replace(/\b(mike|mic)\b/gi, 'microphone'));
+    sendTo(secTo(), `Ask-${client.name}-${Date.now()}`, 'ask:' + t);
     return { ok: true, text: 'Secretary: ...' };
   };
   b.onclick = () => { if (!secretaryOn) { client.say['Secretary'] = 'The Secretary is off: say or write "Secretary on".'; return; } set(!open); };
@@ -3642,7 +3599,11 @@ function startSecretary() {
     if (d.Summary) client.summary?.ask(d.Summary.Language, d.Summary.Form);
     if (d.Display === 'Hide') client.summary?.hide();
     if (d.Display === 'StopReading') client.summary?.stop();
-    if (d.Microphone) client.setMute?.(d.Microphone === 'Off');
+    if (d.Microphone) { if (client.setMute) client.setMute(d.Microphone === 'Off'); else if (d.Microphone === 'On') document.getElementById('micOpen')?.click(); }
+    if (d.View === 'Exit') document.getElementById('exitBtn')?.click();
+    if (d.View === 'LeaveBody' || d.View === 'ReturnBody') window.mmmGhost?.(d.View === 'LeaveBody');
+    if (d.View === 'FullScreen') setFullScreen(true);
+    if (d.View === 'Window') { closeScreenView(); setFullScreen(false); }
     if (d.Screen === 'Stop') stopShare();
     if (d.Screen === 'Edit' && !sharing) startShare(true);
     if (d.Screen === 'Share' && !sharing) startShare(false);       // by voice: through the screen helper, which asks what to share; without it the browser wants a click (Share screen)

@@ -168,12 +168,14 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     public int SummaryWindow { get; init; } = SummaryWindowMs;
     private readonly Dictionary<string, (long Until, string? ButtonId, string Language, string Mode)> summaryWindow = new();
     private int roomPending;                                                    // speech of the room sent to the ASR Service and not yet recognised
-    private bool Transcribing { get { if (TranscribeAlways) return true; lock (summaryWindow) return summaryWindow.Count > 0; } }
+    private bool Transcribing { get { if (TranscribeAlways) return true; lock (summaryStarted) if (summaryStarted.Count > 0) return true; lock (summaryWindow) return summaryWindow.Count > 0; } }
     // Everything said in the room is transcribed, whether or not a summary is open: for a machine that can afford continuous minutes, and for the tests of the way from the
     // voice to the minutes. Off by default (the author, 2026-11-19).
     public bool TranscribeAlways { get; init; }
     private readonly List<string> hands = [];
     private readonly HashSet<string> sharers = [];      // the participants the convener has let show a screen
+    private readonly HashSet<string> muted = [];        // who has asked for its microphone off
+    private bool Sharer(string user) { lock (sharers) return sharers.Contains(user); }
     private readonly Dictionary<string, long> handSpoken = new();
     public IReadOnlyList<string> HandsUp { get { lock (hands) return hands.ToList(); } }
 
@@ -502,6 +504,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                 else if (text.StartsWith("askn:", StringComparison.Ordinal))        // A REQUEST TO THE SECRETARY BY HER OWN NAME (2026-12-17, Anna): the requests of the meeting are hers to do; anything else goes back, passed on to her as the person's A-User
                 {
                     var asked = text[5..].Trim();
+                    if (from != convener) continue;                                          // by its own name only the chair calls it (M3371)
                     if (Plain(asked) is null && Interpret is null) await Reply(from, "", null, null, null, pass: true);
                     else { lock (byName) byName.Add(from); lock (dialogueAsked) dialogueAsked.Enqueue((from, asked)); }      // not of the list: the language model understands it; if it is no request of the meeting, it is passed back
                 }
@@ -627,7 +630,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (!said.Success) return null;
         static string Heard(string name) => System.Text.RegularExpressions.Regex.Replace(name.ToLowerInvariant(), @"(.)\1+", "$1");     // speech recognition writes Ana for Anna
         var name = Heard(said.Groups[1].Value); var rest = said.Groups[2].Value.Trim();
-        if (name == Heard(Meeting.Secretary) || name == Heard(secId)) return rest;
+        if (name == Heard(Meeting.Secretary)) return rest;
+        if (name == Heard(secId)) return speaker == convener ? rest : null;          // by its own name only the chair calls it (M3371)
         var human = m.HumanOf(speaker) ?? speaker;
         return m.AUsers().Any(a => Heard(a.User) == name && m.HumanOf(a.User) == human) && Plain(rest) is not null ? rest : null;
     }
@@ -692,29 +696,6 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     private static readonly string[] Yes = ["yes", "yeah", "yep", "sure", "confirm", "do it", "go ahead", "please do", "ok", "okay"], No = ["no", "nope", "don't", "do not", "cancel", "stop", "never mind"];
     private static bool Says(string words, string[] any) => any.Any(a => System.Text.RegularExpressions.Regex.IsMatch(words, @"\b" + System.Text.RegularExpressions.Regex.Escape(a) + @"\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
 
-    // THE COMMANDS OF THE LIST, AS SAID (2026-11-12). The language model took "share my screen" for a yes; what a participant reads in the list of commands and says as it is
-    // written is therefore carried out at once, the same way every time, without the model ("please", "Secretary" and the punctuation do not count). Anything else - a summary in
-    // a language, two requests at once - goes to the Voice Command Interface. Not in the standard: a convention of this implementation.
-    private static readonly (string Pattern, Func<JsonObject> Request)[] PlainCommands =
-    [
-        (@"^(raise|put up) my hands?$", () => new JsonObject { ["Hand"] = "Raise" }),
-        (@"^(lower my hands?|put my hands? down|lower it)$", () => new JsonObject { ["Hand"] = "Lower" }),
-        (@"^(mute me|mute my (microphone|mike|mic)|(turn|switch|set|put) (off )?(my|the) (microphone|mike|mic)( off| to off)?|(microphone|mike|mic) off)$", () => new JsonObject { ["Microphone"] = "Off" }),
-        (@"^(unmute me|unmute my (microphone|mike|mic)|(turn|switch|set|put) on (my|the) (microphone|mike|mic)|(turn|switch|set|put) (my|the) (microphone|mike|mic) (to )?on|(microphone|mike|mic) on)$", () => new JsonObject { ["Microphone"] = "On" }),
-        (@"^share (my |the )?(screen|window)$", () => new JsonObject { ["Screen"] = "Share" }),
-        (@"^edit (the |my )?slides$", () => new JsonObject { ["Screen"] = "Edit" }),
-        (@"^close (my |the )?(microphone|mike|mic)$", () => new JsonObject { ["Microphone"] = "Off" }),
-        (@"^open (my |the )?(microphone|mike|mic)$", () => new JsonObject { ["Microphone"] = "On" }),
-        (@"^(stop sharing( my screen| the screen)?|stop the sharing)$", () => new JsonObject { ["Screen"] = "Stop" }),
-        (@"^(summari[sz]e the meeting|make a summary|a summary)$", () => new JsonObject { ["Summary"] = new JsonObject() }),
-        (@"^(hide the summary|take the summary away)$", () => new JsonObject { ["Display"] = "Hide" }),
-        (@"^(stop reading|stop reading it)$", () => new JsonObject { ["Display"] = "StopReading" }),
-        (@"^(answer out loud|answer by voice|speak your answers)$", () => new JsonObject { ["Answers"] = "Spoken" }),
-        (@"^(answer in writing|write your answers)$", () => new JsonObject { ["Answers"] = "Written" }),
-        (@"^((close|end|adjourn)( the)? meeting|(the )?meeting is (closed|adjourned)|i (close|declare) the meeting( closed)?)$", () => new JsonObject { ["CloseMeeting"] = true }),
-        (@"^(thank you|thanks|that is all|that's all|back to the meeting|goodbye)$", () => new JsonObject { ["ReturnToMeeting"] = true }),
-    ];
-
     // THE RUNNING SUMMARY (the author, 2026-11-12). "Summarise the meeting" starts it: from then on, as the meeting goes on, the Secretary makes the summary of what has
     // been said since the request and sends it again whenever something new has been said - to the one that asked, in its language, and to the other participants,
     // each in its own, written (Summary-Latest-<User>: the display of each shows it). "Stop the summary", or the end of the meeting, stops it, after a last update.
@@ -749,6 +730,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             return;
         }
         lock (summaryStarted) { summaryStarted[user] = (minutes.Count, language, mode == "spoken" ? "spoken" : "written"); summarySent.Remove(user); summaryFrom.Remove(user); }
+        if (buttonId is null) return;                                              // asked in words: it goes on until stopped or until the meeting ends (M3371)
         lock (summaryWindow) summaryWindow[user] = (Environment.TickCount64 + SummaryWindow, buttonId, language, mode);
     }
 
@@ -826,14 +808,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     private readonly Dictionary<string, (int From, string Language, string Form)> summaryStarted = new();   // a summary asked by voice and not yet stopped: from which line of the minutes
     private readonly Dictionary<string, int> summaryFrom = new();                                          // stopped: the summary being made starts at that line
 
-    private static JsonObject? Plain(string words)
-    {
-        var w = System.Text.RegularExpressions.Regex.Replace(words.ToLowerInvariant(), @"[^\p{L}\p{N}' ]+", " ");
-        w = System.Text.RegularExpressions.Regex.Replace(w, @"\b(please|secretary|now|can you|could you)\b", " ");
-        w = System.Text.RegularExpressions.Regex.Replace(w, @"\s+", " ").Trim();
-        foreach (var (pattern, request) in PlainCommands) if (System.Text.RegularExpressions.Regex.IsMatch(w, pattern)) return request();
-        return null;
-    }
+    private static JsonObject? Plain(string words) => SecretaryRequests.Read(words);
 
     // The convener lets a participant show a screen, or takes it back: MPAI gives or withdraws the Right, and tells the participant.
     private async Task SetSharing(string who, bool grant)
@@ -842,17 +817,6 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         await building.PerformAsync("Rights Change", Uc2.C(who, with: [Meeting.SharePA(who), grant ? Meant(right) : right]));
         lock (sharers) { if (grant) sharers.Add(who); else sharers.Remove(who); }
         await Say(building, $"Sharing-for-{who}", who, grant ? "granted" : "revoked");
-    }
-
-    // "Let X share their screen" and "stop X sharing": the name said, and whether it is let. Null when the words ask neither.
-    private static (string Name, bool Grant)? SharingAsked(string words)
-    {
-        var w = System.Text.RegularExpressions.Regex.Replace(words.ToLowerInvariant(), @"[^\p{L}\p{N}' -]+", " ");
-        w = System.Text.RegularExpressions.Regex.Replace(w, @"\s+", " ").Trim();
-        var let = System.Text.RegularExpressions.Regex.Match(w, @"\blet (.+?) (share|show) (their|his|her|a|the) screen( please)?$");
-        if (let.Success) return (let.Groups[1].Value, true);
-        var stop = System.Text.RegularExpressions.Regex.Match(w, @"\bstop (.+?) (from )?(sharing|showing)( (their|his|her|the) screen)?( please)?$");
-        return stop.Success && stop.Groups[1].Value is not ("the" or "my") ? (stop.Groups[1].Value, false) : null;
     }
 
     private async Task Dialogue(string user, string words)
@@ -880,7 +844,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             if (!await FinishSummary(user, "OK. The summary is stopped; it stays on your display.")) await Reply(user, "OK. No summary is running: say \"summarise the meeting\" to start one.", null, pref);
             return;
         }
-        if (SharingAsked(words) is { } asked)                                  // the convener lets a participant show a screen, by name
+        if (SecretaryRequests.Sharing(words) is { } asked)                                 // the convener lets a participant show a screen, by name
         {
             if (user != convener) { await Reply(user, "Only the convener lets a participant share a screen.", null, pref); return; }
             var named = seatOf.Keys.FirstOrDefault(u => u != secId && string.Equals(u, asked.Name, StringComparison.OrdinalIgnoreCase));
@@ -914,15 +878,37 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             pref.Language = language; pref.Form = form;
             // THE SUMMARY IS OF WHAT IS SAID FROM NOW (the author, 2026-11-12): until the participant says "stop the summary", or the meeting ends.
             OpenWindow(user, language, form, null);
-            say.Add($"I am summarising what is said in the next {SummaryWindow / 1000} seconds: the summary appears on your display. Say \"stop the summary\" to end it sooner.");
+            say.Add("I am summarising what is said from now on: the summary appears on your display. Say \"stop the summary\" to end it.");
         }
         if (rq["Display"] is JsonValue d) { ui["Display"] = d.GetValue<string>(); say.Add("Done."); }
-        if (rq["Hand"] is JsonValue h) { var up = h.GetValue<string>() == "Raise"; await SetHand(user, up, ""); say.Add(up ? "Your hand is up." : "Your hand is down."); }
-        if (rq["Microphone"] is JsonValue mic) { ui["Microphone"] = mic.GetValue<string>(); say.Add(mic.GetValue<string>() == "Off" ? "Your microphone is off." : "Your microphone is on."); }
+        if (rq["Hand"] is JsonValue h)
+        {
+            var up = h.GetValue<string>() == "Raise"; bool is_; lock (hands) is_ = hands.Contains(user);
+            if (is_ == up) say.Add(up ? "Your hand is already up." : "Your hand is already down.");          // nothing would change (M3371)
+            else { await SetHand(user, up, ""); say.Add(up ? "Your hand is up." : "Your hand is down."); }
+        }
+        if (rq["LowerHandOf"] is JsonValue other)
+        {
+            static string Said(string n) => System.Text.RegularExpressions.Regex.Replace(n.ToLowerInvariant(), @"(.)\1+", "$1");
+            var name = other.GetValue<string>(); var shown = char.ToUpperInvariant(name[0]) + name[1..];
+            var who = seatOf.Keys.FirstOrDefault(u => u != secId && Said(u.Split('-')[0]) == Said(name));
+            bool is_ = false; if (who is not null) lock (hands) is_ = hands.Contains(who);
+            if (user != convener) say.Add("Only the convener lowers another participant's hand.");
+            else if (who is null) say.Add($"I see no {shown} at the table.");
+            else if (!is_) say.Add($"{shown}'s hand is already down.");
+            else { await SetHand(who, false, " (by the convener)"); say.Add($"{shown}'s hand is down."); }
+        }
+        if (rq["Microphone"] is JsonValue mic)
+        {
+            var off = mic.GetValue<string>() == "Off"; bool changes = off ? muted.Add(user) : muted.Remove(user);
+            ui["Microphone"] = mic.GetValue<string>(); say.Add((changes ? "Your microphone is " : "Your microphone is already ") + (off ? "off." : "on."));
+        }
+        if (rq["View"] is JsonValue view) { ui["View"] = view.GetValue<string>(); say.Add("Done."); }
         if (rq["Screen"] is JsonValue sc)
         {
             if (sc.GetValue<string>() == "Stop") { ui["Screen"] = "Stop"; say.Add("Screen sharing stopped."); }
-            else { ui["Screen"] = sc.GetValue<string>() == "Edit" ? "Edit" : "Share"; say.Add("Choose what to share in the window of the screen helper."); }     // the client starts it: with the screen helper no click in the browser is needed
+            else if (user != convener && !Sharer(user)) say.Add("You can share a screen when the convener lets you.");
+            else { ui["Screen"] = sc.GetValue<string>() == "Edit" ? "Edit" : "Share"; say.Add("Choose what to share."); }      // the browser starts it
         }
         if (rq["CloseMeeting"] is JsonValue cm && cm.GetValue<bool>())
         {

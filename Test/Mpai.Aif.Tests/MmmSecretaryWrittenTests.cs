@@ -147,6 +147,21 @@ public class MmmSecretaryWrittenTests
         Assert.True((bool?)r["Pass"]);
         services.Interpret = null;
 
+        // M3371 (2026-12-26): a participant shares only when let; what would change nothing is said to be so; only the chair lowers another participant's hand
+        r = await Write(bruno, "share my screen");
+        Assert.Equal("OK. You can share a screen when the convener lets you.", (string?)r["Say"]);
+        r = await Write(bruno, "switch mike off");
+        Assert.Equal("OK. Your microphone is off.", (string?)r["Say"]);
+        r = await Write(bruno, "switch me off");
+        Assert.Equal("OK. Your microphone is already off.", (string?)r["Say"]);
+        await Write(bruno, "put my hand up");
+        r = await Write(bruno, "raise my hand");
+        Assert.Equal("OK. Your hand is already up.", (string?)r["Say"]);
+        r = await Write(bruno, "lower Anna's hand");
+        Assert.Equal("OK. Only the convener lowers another participant's hand.", (string?)r["Say"]);
+        r = await Write(anna, "lower Bruno's hand");
+        Assert.Equal("OK. Bruno's hand is down.", (string?)r["Say"]);
+        Assert.DoesNotContain("Bruno", services.HandsUp);
         r = await Write(bruno, "raise my hand");                                                        // another participant, its own answers
         Assert.Equal("OK. Your hand is up.", (string?)r["Say"]);
         Assert.Contains("Bruno", services.HandsUp);
