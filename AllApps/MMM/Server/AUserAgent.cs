@@ -378,11 +378,11 @@ public sealed partial class AUserAgent
         // WHERE IT IS (2026-12-08): the position of its Persona, given before the command, and the geometry as it is now (doors open or closed) to Domain Access.
         if (DomainState() is { } domainState) await WriteAsync("MMC-STT-V2.5", domainState);   // the State of the domain, as it is now, at the Port of Domain Access
         await GiveMeetingAsync();      // in a meeting room: its State and Knowledge (AUserMeeting.cs)
-        if (m.InfoOf(User) is { } info && info["X"] is not null)
+        if (m.InfoOf(User) is { } info && info["X"] is not null && Placed(m, User) is { } placed)
         {
             await WriteAsync("OSD-LOC-V1.5", GeometryOf());
             await TellAttitudeAsync(info);      // before the command, should the Persona have just moved
-            var at = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"At: {(double)info["X"]!} {(double)info["Y"]!}");
+            var at = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"At: {(double)placed["X"]!} {(double)placed["Y"]!}");
             await WriteAsync("OSD-BVO-V1.5", new JsonObject { ["Header"] = "OSD-BVO-V1.5", ["BasicVisualObjectID"] = $"at-{User}-{++made}", ["DescrMetadata"] = at });
             await Task.Delay(300);
         }
@@ -508,7 +508,7 @@ public sealed partial class AUserAgent
         if (inFront || said.Contains("looking at me") || said.Contains("facing me"))
         {
             var human = m.HumanOf(User) is { } h && h.EndsWith("-human", StringComparison.Ordinal) ? h[..^6] : null;
-            if (human is not null && m.InfoOf(human) is { } info && info["X"] is not null)
+            if (human is not null && Placed(m, human) is { } info && info["X"] is not null)
             {
                 (double X, double Y) At(JsonObject q) => ((double)target.Building["x"]! + (double)target.Room["x"]! + (double)q["x"]!, (double)target.Building["y"]! + (double)target.Room["y"]! + (double)q["y"]!);
                 if (inFront && info["Yaw"] is { } looking)
@@ -536,6 +536,15 @@ public sealed partial class AUserAgent
             .Any(r => (string?)r["kind"] == "meeting" && r["seats"] is JsonArray seats && seats.Any(q => (string?)q?["id"] == place));
 
     // Where the A-User's Persona is: the M-Location it stands in.
+    // WHERE IT IS, IN METRES OF THE WORLD (2026-12-26, "where are you" asked of Pete in the Library: "I am outside the Apartment"): the M-Instance keeps the position of a Persona from the
+    // middle of the M-Location it is in, and the geometry, the doors and the seats are in metres of the world.
+    public static JsonObject? Placed(MInstance m, string user)
+    {
+        if (m.InfoOf(user) is not { } info) return null;
+        var thing = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(x => (string?)x["ID"] == (string?)info["Persona"]);
+        if (thing is not null && info["X"] is not null) { info["X"] = (double)thing["X"]!; info["Y"] = (double)thing["Y"]!; }
+        return info;
+    }
     private string? Where() => (string?)m.InfoOf(User)?["Location"];
     // The building that is not public (an apartment) the place is in, if any.
     private string? HomeOf(string place)
@@ -587,7 +596,7 @@ public sealed partial class AUserAgent
         var world = World.Load(repo);
         var rooms = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>().Select(r => (B: b, R: r))).ToList();
         var found = rooms.FirstOrDefault(x => (string?)x.R["door"]?["id"] == doorId);
-        if (found.R is null || Where() is not { } at || m.InfoOf(User) is not { } info || info["X"] is null) return;
+        if (found.R is null || Where() is not { } at || Placed(m, User) is not { } info || info["X"] is null) return;
         var door = (JsonObject)found.R["door"]!;
         double dx = (double)door["x"]!, dy = (double)door["y"]!;
         if (Math.Sqrt(Math.Pow((double)info["X"]! - dx, 2) + Math.Pow((double)info["Y"]! - dy, 2)) <= 1.8) return;
@@ -1033,7 +1042,7 @@ public sealed partial class AUserAgent
     // WHO RINGS OR KNOCKS TURNS TO THE DOOR (2026-12-08): on a doorstep, its Persona is animated where it stands, facing the front door (the bell is beside it).
     private async Task TurnToDoorAsync()
     {
-        if (Where() is not { } at || !at.EndsWith("-Doorstep", StringComparison.Ordinal) || m.InfoOf(User) is not { } info || info["X"] is null) return;
+        if (Where() is not { } at || !at.EndsWith("-Doorstep", StringComparison.Ordinal) || Placed(m, User) is not { } info || info["X"] is null) return;
         var room = at[..^"-Doorstep".Length];
         var door = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).FirstOrDefault(r => (string?)r["id"] == room)?["door"];
         if (door is null) return;
@@ -1046,7 +1055,7 @@ public sealed partial class AUserAgent
     // The room behind the front door (a door from the Square) nearest to the A-User's Persona: where a doorbell sounds.
     private string? BehindNearestFrontDoor()
     {
-        var info = m.InfoOf(User); if (info?["X"] is null) return null;
+        var info = Placed(m, User); if (info?["X"] is null) return null;
         double x = (double)info["X"]!, y = (double)info["Y"]!;
         var world = World.Load(repo);
         return world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
