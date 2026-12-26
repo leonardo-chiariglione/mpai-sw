@@ -17,7 +17,7 @@ public class ReadBackLanguagesTests(ITestOutputHelper output)
         _ = (bellOrder, bellReadBack, greeting);
         await using var home = await ThreeOrdersTests.Home.OpenAsync(new PlanningTests.Scripted(), doorOpen: false, leoOutside: false, annaInHall: false);
         var leo = home.PeteAgent;
-        var from = leo.Since(0).Count;
+        var from = leo.Since(0).LastOrDefault()?.N ?? 0;
         await leo.CommandAsync(order);
         var question = OrderVocabulary.Reply(language, "Question");
         string? said = null;

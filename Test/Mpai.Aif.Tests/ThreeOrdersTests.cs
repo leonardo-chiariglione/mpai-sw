@@ -130,7 +130,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         }
     }
 
-    private static async Task<bool> Until(AUserAgent a, int from, Func<string, bool> said, int seconds)
+    private static async Task<bool> Until(AUserAgent a, long from, Func<string, bool> said, int seconds)
     {
         for (var i = 0; i < seconds * 4; i++)
         {
@@ -140,9 +140,9 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         return false;
     }
 
-    private static string Lines(AUserAgent a, string name) => string.Join("\n", a.Since(0).Where(e => e.Who == "A-User" && !e.Text.StartsWith("I am ready", StringComparison.Ordinal)).Select(e => $"{e.Seq:0000000} {name}: {e.Text}"));
+    private static string Lines(AUserAgent a, string name) => string.Join("\n", a.Since(0).Where(e => e.Who == "A-User" && !e.Text.StartsWith("I am ready", StringComparison.Ordinal)).Select(e => $"{e.Seq:D14} {name}: {e.Text}"));
     private static IEnumerable<string> Conversation(Home h) =>
-        (Lines(h.AnnaAgent, "Anna") + "\n" + Lines(h.PeteAgent, "Pete")).Split('\n').Where(l => l.Length > 0).OrderBy(l => l, StringComparer.Ordinal).Select(l => l[8..]);
+        (Lines(h.AnnaAgent, "Anna") + "\n" + Lines(h.PeteAgent, "Pete")).Split('\n').Where(l => l.Length > 0).OrderBy(l => l, StringComparer.Ordinal).Select(l => l[15..]);
 
     private async Task<bool> RunAsync(ILanguageModel model, bool doorOpen, bool leoOutside, bool annaInHall)
     {
@@ -150,7 +150,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         // each order is said back and runs when its human says yes (PGM-AUA 4.4)
         async Task<bool> Order(AUserAgent a, string order)
         {
-            var from = a.Since(0).Count;
+            var from = a.Since(0).LastOrDefault()?.N ?? 0;      // the numbers of the messages are not their count (2026-12-26)
             Console.WriteLine($"=== {a.User}: order given at {DateTime.Now:HH:mm:ss}");
             await a.CommandAsync(order);
             if (!await Until(a, from, t => t.EndsWith("?", StringComparison.Ordinal), 90)) { Console.WriteLine($"=== {a.User}: no read-back with a question within 90 s"); return false; }
