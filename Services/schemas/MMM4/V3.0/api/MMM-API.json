@@ -9202,10 +9202,6 @@
      "MInstanceID",
      "MEnvironmentID",
      "CapabilitiesID",
-     "WalletID",
-     "ItemCapabilities",
-     "MInstanceCapabilities",
-     "ProcessCapabilities",
      "DataXMData"
     ],
     "properties": {
@@ -9257,17 +9253,32 @@
     "properties": {
      "Processes": {
       "type": "array",
-      "description": "Processes with the Rights they hold.",
+      "description": "Processes, identified by ID or by Metadata, with the Rights they hold.",
       "items": {
        "type": "object",
        "additionalProperties": false,
        "required": [
-        "ProcessID",
         "Rights"
+       ],
+       "anyOf": [
+        {
+         "required": [
+          "ProcessID"
+         ]
+        },
+        {
+         "required": [
+          "Metadata"
+         ]
+        }
        ],
        "properties": {
         "ProcessID": {
          "type": "string"
+        },
+        "Metadata": {
+         "type": "object",
+         "description": "Metadata of the Processes."
         },
         "Rights": {
          "$ref": "#/components/schemas/MMM4_V30_Rights"
@@ -9361,15 +9372,12 @@
     "additionalProperties": false,
     "required": [
      "HumanID",
-     "SupportedApps",
      "Actions",
      "ProcessMetadata",
      "Processes",
      "ItemsTypes",
      "ItemMetadata",
      "ItemQualifiers",
-     "TransactionInfo",
-     "CapabilityChange",
      "MInstances"
     ],
     "properties": {
@@ -15311,6 +15319,14 @@
             "properties": {
              "ProcessAction": {
               "$ref": "#/components/schemas/MMM4_V30_ProcessAction"
+             },
+             "Status": {
+              "type": "string",
+              "enum": [
+               "Model",
+               "Final"
+              ],
+              "default": "Model"
              }
             }
            },
@@ -15799,6 +15815,10 @@
       ],
       "description": "Process type."
      },
+     "Metadata": {
+      "type": "object",
+      "description": "Metadata of the Process."
+     },
      "InRights": {
       "type": "array",
       "items": {
@@ -15978,6 +15998,10 @@
        ]
       }
      },
+     "Metadata": {
+      "type": "object",
+      "description": "Metadata of the Process Action."
+     },
      "DataXMData": {
       "$ref": "#/components/schemas/PTF_V10_DataExchangeMetadata"
      },
@@ -16086,6 +16110,10 @@
         }
        ]
       }
+     },
+     "Metadata": {
+      "type": "object",
+      "description": "Metadata of the Process Action."
      },
      "DescrMetadata": {
       "type": "string",
@@ -18133,6 +18161,14 @@
             "properties": {
              "ProcessAction": {
               "$ref": "#/components/schemas/MMM4_V30_ProcessAction"
+             },
+             "Status": {
+              "type": "string",
+              "enum": [
+               "Model",
+               "Final"
+              ],
+              "default": "Model"
              }
             }
            },
@@ -18457,6 +18493,14 @@
             "properties": {
              "ProcessAction": {
               "$ref": "#/components/schemas/MMM4_V30_ProcessAction_InDEM"
+             },
+             "Status": {
+              "type": "string",
+              "enum": [
+               "Model",
+               "Final"
+              ],
+              "default": "Model"
              }
             }
            },
@@ -31512,6 +31556,37 @@
       "type": "string",
       "maxLength": 2048,
       "description": "Human-readable descriptive metadata of the Portable Avatar (plain text, max 2048 characters)."
+     }
+    },
+    "if": {
+     "required": [
+      "SPOOrSPOID"
+     ]
+    },
+    "then": {
+     "properties": {
+      "FaceDescriptorsObject": {
+       "properties": {
+        "FaceDescriptorsData": {
+         "items": {
+          "required": [
+           "Time"
+          ]
+         }
+        }
+       }
+      },
+      "BodyDescriptorsObject": {
+       "properties": {
+        "BodyDescriptorsData": {
+         "items": {
+          "required": [
+           "Time"
+          ]
+         }
+        }
+       }
+      }
      }
     }
    },

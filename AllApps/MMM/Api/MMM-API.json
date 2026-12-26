@@ -6807,7 +6807,7 @@
     "properties": {
      "Header": {
       "type": "string",
-      "const": "MMC-BLF-V2.5"
+      "const": "MMC-PRP-V2.5"
      },
      "MInstanceID": {
       "type": "string"
@@ -9202,10 +9202,6 @@
      "MInstanceID",
      "MEnvironmentID",
      "CapabilitiesID",
-     "WalletID",
-     "ItemCapabilities",
-     "MInstanceCapabilities",
-     "ProcessCapabilities",
      "DataXMData"
     ],
     "properties": {
@@ -9257,17 +9253,32 @@
     "properties": {
      "Processes": {
       "type": "array",
-      "description": "Processes with the Rights they hold.",
+      "description": "Processes, identified by ID or by Metadata, with the Rights they hold.",
       "items": {
        "type": "object",
        "additionalProperties": false,
        "required": [
-        "ProcessID",
         "Rights"
+       ],
+       "anyOf": [
+        {
+         "required": [
+          "ProcessID"
+         ]
+        },
+        {
+         "required": [
+          "Metadata"
+         ]
+        }
        ],
        "properties": {
         "ProcessID": {
          "type": "string"
+        },
+        "Metadata": {
+         "type": "object",
+         "description": "Metadata of the Processes."
         },
         "Rights": {
          "$ref": "#/components/schemas/MMM4_V30_Rights"
@@ -9361,15 +9372,12 @@
     "additionalProperties": false,
     "required": [
      "HumanID",
-     "SupportedApps",
      "Actions",
      "ProcessMetadata",
      "Processes",
      "ItemsTypes",
      "ItemMetadata",
      "ItemQualifiers",
-     "TransactionInfo",
-     "CapabilityChange",
      "MInstances"
     ],
     "properties": {
@@ -15311,6 +15319,14 @@
             "properties": {
              "ProcessAction": {
               "$ref": "#/components/schemas/MMM4_V30_ProcessAction"
+             },
+             "Status": {
+              "type": "string",
+              "enum": [
+               "Model",
+               "Final"
+              ],
+              "default": "Model"
              }
             }
            },
@@ -15799,6 +15815,10 @@
       ],
       "description": "Process type."
      },
+     "Metadata": {
+      "type": "object",
+      "description": "Metadata of the Process."
+     },
      "InRights": {
       "type": "array",
       "items": {
@@ -15978,6 +15998,10 @@
        ]
       }
      },
+     "Metadata": {
+      "type": "object",
+      "description": "Metadata of the Process Action."
+     },
      "DataXMData": {
       "$ref": "#/components/schemas/PTF_V10_DataExchangeMetadata"
      },
@@ -16086,6 +16110,10 @@
         }
        ]
       }
+     },
+     "Metadata": {
+      "type": "object",
+      "description": "Metadata of the Process Action."
      },
      "DescrMetadata": {
       "type": "string",
@@ -18133,6 +18161,14 @@
             "properties": {
              "ProcessAction": {
               "$ref": "#/components/schemas/MMM4_V30_ProcessAction"
+             },
+             "Status": {
+              "type": "string",
+              "enum": [
+               "Model",
+               "Final"
+              ],
+              "default": "Model"
              }
             }
            },
@@ -18457,6 +18493,14 @@
             "properties": {
              "ProcessAction": {
               "$ref": "#/components/schemas/MMM4_V30_ProcessAction_InDEM"
+             },
+             "Status": {
+              "type": "string",
+              "enum": [
+               "Model",
+               "Final"
+              ],
+              "default": "Model"
              }
             }
            },
@@ -26688,128 +26732,6 @@
         }
        }
       }
-     },
-     {
-      "if": {
-       "required": [
-        "SpatialQualifier"
-       ],
-       "properties": {
-        "SpatialQualifier": {
-         "required": [
-          "Attributes"
-         ],
-         "properties": {
-          "Attributes": {
-           "required": [
-            "Euler"
-           ],
-           "properties": {
-            "Euler": {
-             "required": [
-              "Order"
-             ],
-             "properties": {
-              "Order": {
-               "enum": [
-                "XYX",
-                "XZX",
-                "YXY",
-                "YZY",
-                "ZXZ",
-                "ZYZ"
-               ]
-              }
-             }
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "then": {
-       "properties": {
-        "Orientation": {
-         "if": {
-          "minItems": 3,
-          "maxItems": 3
-         },
-         "then": {
-          "prefixItems": [
-           true,
-           {
-            "minimum": 0,
-            "maximum": 180
-           },
-           true
-          ]
-         }
-        }
-       }
-      }
-     },
-     {
-      "if": {
-       "required": [
-        "SpatialQualifier"
-       ],
-       "properties": {
-        "SpatialQualifier": {
-         "not": {
-          "required": [
-           "Attributes"
-          ],
-          "properties": {
-           "Attributes": {
-            "required": [
-             "Euler"
-            ],
-            "properties": {
-             "Euler": {
-              "required": [
-               "Order"
-              ],
-              "properties": {
-               "Order": {
-                "enum": [
-                 "XYX",
-                 "XZX",
-                 "YXY",
-                 "YZY",
-                 "ZXZ",
-                 "ZYZ"
-                ]
-               }
-              }
-             }
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "then": {
-       "properties": {
-        "Orientation": {
-         "if": {
-          "minItems": 3,
-          "maxItems": 3
-         },
-         "then": {
-          "prefixItems": [
-           true,
-           {
-            "minimum": -90,
-            "maximum": 90
-           },
-           true
-          ]
-         }
-        }
-       }
-      }
      }
     ],
     "properties": {
@@ -26862,21 +26784,15 @@
         "prefixItems": [
          {
           "type": "number",
-          "exclusiveMinimum": -180,
-          "maximum": 180,
-          "description": "α: by default (ISO 8855) the yaw, about Z, in degrees."
+          "description": "α: by default (ISO 8855) the yaw, about Z, in degrees, read modulo 360."
          },
          {
           "type": "number",
-          "minimum": -90,
-          "maximum": 180,
-          "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees, in [−90, 90]. For an order with the same axis first and last (XYX, XZX, YXY, YZY, ZXZ, ZYZ) the Qualifier states, the middle angle is in [0, 180]."
+          "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees, read modulo 360."
          },
          {
           "type": "number",
-          "exclusiveMinimum": -180,
-          "maximum": 180,
-          "description": "γ: by default (ISO 8855) the roll, about X″, in degrees."
+          "description": "γ: by default (ISO 8855) the roll, about X″, in degrees, read modulo 360."
          }
         ]
        },
@@ -26890,7 +26806,7 @@
         }
        }
       ],
-      "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, α and γ in (−180, 180], β in [−90, 90]; a quaternion has unit length and w ≥ 0, and an Orientation of four numbers requires a Spatial Qualifier that states the Order and the Convention of the quaternion: there is no default for them. The Spatial Qualifier of the data that carry it states another representation, order or convention. The number of the values agrees with the OrientationFormat of a Qualifier carried by this Orientation (three: EulerAngles; four: Quaternion). The range of β is checked here when the Qualifier is in this Orientation; when it is in the Spatial Attitude that carries it, it is checked there."
+      "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, each angle read modulo 360 (560, 200 and −160 are the same angle); a quaternion has unit length and w ≥ 0, and an Orientation of four numbers requires a Spatial Qualifier that states the Order and the Convention of the quaternion: there is no default for them. The Spatial Qualifier of the data that carry it states another representation, order or convention. The number of the values agrees with the OrientationFormat of a Qualifier carried by this Orientation (three: EulerAngles; four: Quaternion)."
      },
      "OrientAccuracy": {
       "type": "array",
@@ -27029,128 +26945,6 @@
         }
        }
       }
-     },
-     {
-      "if": {
-       "required": [
-        "SpatialQualifier"
-       ],
-       "properties": {
-        "SpatialQualifier": {
-         "required": [
-          "Attributes"
-         ],
-         "properties": {
-          "Attributes": {
-           "required": [
-            "Euler"
-           ],
-           "properties": {
-            "Euler": {
-             "required": [
-              "Order"
-             ],
-             "properties": {
-              "Order": {
-               "enum": [
-                "XYX",
-                "XZX",
-                "YXY",
-                "YZY",
-                "ZXZ",
-                "ZYZ"
-               ]
-              }
-             }
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "then": {
-       "properties": {
-        "Orientation": {
-         "if": {
-          "minItems": 3,
-          "maxItems": 3
-         },
-         "then": {
-          "prefixItems": [
-           true,
-           {
-            "minimum": 0,
-            "maximum": 180
-           },
-           true
-          ]
-         }
-        }
-       }
-      }
-     },
-     {
-      "if": {
-       "required": [
-        "SpatialQualifier"
-       ],
-       "properties": {
-        "SpatialQualifier": {
-         "not": {
-          "required": [
-           "Attributes"
-          ],
-          "properties": {
-           "Attributes": {
-            "required": [
-             "Euler"
-            ],
-            "properties": {
-             "Euler": {
-              "required": [
-               "Order"
-              ],
-              "properties": {
-               "Order": {
-                "enum": [
-                 "XYX",
-                 "XZX",
-                 "YXY",
-                 "YZY",
-                 "ZXZ",
-                 "ZYZ"
-                ]
-               }
-              }
-             }
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "then": {
-       "properties": {
-        "Orientation": {
-         "if": {
-          "minItems": 3,
-          "maxItems": 3
-         },
-         "then": {
-          "prefixItems": [
-           true,
-           {
-            "minimum": -90,
-            "maximum": 90
-           },
-           true
-          ]
-         }
-        }
-       }
-      }
      }
     ],
     "properties": {
@@ -27203,21 +26997,15 @@
         "prefixItems": [
          {
           "type": "number",
-          "exclusiveMinimum": -180,
-          "maximum": 180,
-          "description": "α: by default (ISO 8855) the yaw, about Z, in degrees."
+          "description": "α: by default (ISO 8855) the yaw, about Z, in degrees, read modulo 360."
          },
          {
           "type": "number",
-          "minimum": -90,
-          "maximum": 180,
-          "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees, in [−90, 90]. For an order with the same axis first and last (XYX, XZX, YXY, YZY, ZXZ, ZYZ) the Qualifier states, the middle angle is in [0, 180]."
+          "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees, read modulo 360."
          },
          {
           "type": "number",
-          "exclusiveMinimum": -180,
-          "maximum": 180,
-          "description": "γ: by default (ISO 8855) the roll, about X″, in degrees."
+          "description": "γ: by default (ISO 8855) the roll, about X″, in degrees, read modulo 360."
          }
         ]
        },
@@ -27231,7 +27019,7 @@
         }
        }
       ],
-      "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, α and γ in (−180, 180], β in [−90, 90]; a quaternion has unit length and w ≥ 0, and an Orientation of four numbers requires a Spatial Qualifier that states the Order and the Convention of the quaternion: there is no default for them. The Spatial Qualifier of the data that carry it states another representation, order or convention. The number of the values agrees with the OrientationFormat of a Qualifier carried by this Orientation (three: EulerAngles; four: Quaternion). The range of β is checked here when the Qualifier is in this Orientation; when it is in the Spatial Attitude that carries it, it is checked there."
+      "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, each angle read modulo 360 (560, 200 and −160 are the same angle); a quaternion has unit length and w ≥ 0, and an Orientation of four numbers requires a Spatial Qualifier that states the Order and the Convention of the quaternion: there is no default for them. The Spatial Qualifier of the data that carry it states another representation, order or convention. The number of the values agrees with the OrientationFormat of a Qualifier carried by this Orientation (three: EulerAngles; four: Quaternion)."
      },
      "OrientAccuracy": {
       "type": "array",
@@ -29010,152 +28798,6 @@
      },
      {
       "if": {
-       "required": [
-        "SpatialQualifier"
-       ],
-       "properties": {
-        "Orientation": {
-         "not": {
-          "required": [
-           "SpatialQualifier"
-          ]
-         }
-        },
-        "SpatialQualifier": {
-         "required": [
-          "Attributes"
-         ],
-         "properties": {
-          "Attributes": {
-           "required": [
-            "Euler"
-           ],
-           "properties": {
-            "Euler": {
-             "required": [
-              "Order"
-             ],
-             "properties": {
-              "Order": {
-               "enum": [
-                "XYX",
-                "XZX",
-                "YXY",
-                "YZY",
-                "ZXZ",
-                "ZYZ"
-               ]
-              }
-             }
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "then": {
-       "properties": {
-        "Orientation": {
-         "properties": {
-          "Orientation": {
-           "if": {
-            "minItems": 3,
-            "maxItems": 3
-           },
-           "then": {
-            "prefixItems": [
-             true,
-             {
-              "minimum": 0,
-              "maximum": 180
-             },
-             true
-            ]
-           }
-          }
-         }
-        }
-       }
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "Orientation": {
-         "not": {
-          "required": [
-           "SpatialQualifier"
-          ]
-         }
-        }
-       },
-       "not": {
-        "required": [
-         "SpatialQualifier"
-        ],
-        "properties": {
-         "SpatialQualifier": {
-          "required": [
-           "Attributes"
-          ],
-          "properties": {
-           "Attributes": {
-            "required": [
-             "Euler"
-            ],
-            "properties": {
-             "Euler": {
-              "required": [
-               "Order"
-              ],
-              "properties": {
-               "Order": {
-                "enum": [
-                 "XYX",
-                 "XZX",
-                 "YXY",
-                 "YZY",
-                 "ZXZ",
-                 "ZYZ"
-                ]
-               }
-              }
-             }
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "then": {
-       "properties": {
-        "Orientation": {
-         "properties": {
-          "Orientation": {
-           "if": {
-            "minItems": 3,
-            "maxItems": 3
-           },
-           "then": {
-            "prefixItems": [
-             true,
-             {
-              "minimum": -90,
-              "maximum": 90
-             },
-             true
-            ]
-           }
-          }
-         }
-        }
-       }
-      }
-     },
-     {
-      "if": {
        "properties": {
         "Orientation": {
          "properties": {
@@ -29393,152 +29035,6 @@
           "Orientation": {
            "minItems": 3,
            "maxItems": 3
-          }
-         }
-        }
-       }
-      }
-     },
-     {
-      "if": {
-       "required": [
-        "SpatialQualifier"
-       ],
-       "properties": {
-        "Orientation": {
-         "not": {
-          "required": [
-           "SpatialQualifier"
-          ]
-         }
-        },
-        "SpatialQualifier": {
-         "required": [
-          "Attributes"
-         ],
-         "properties": {
-          "Attributes": {
-           "required": [
-            "Euler"
-           ],
-           "properties": {
-            "Euler": {
-             "required": [
-              "Order"
-             ],
-             "properties": {
-              "Order": {
-               "enum": [
-                "XYX",
-                "XZX",
-                "YXY",
-                "YZY",
-                "ZXZ",
-                "ZYZ"
-               ]
-              }
-             }
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "then": {
-       "properties": {
-        "Orientation": {
-         "properties": {
-          "Orientation": {
-           "if": {
-            "minItems": 3,
-            "maxItems": 3
-           },
-           "then": {
-            "prefixItems": [
-             true,
-             {
-              "minimum": 0,
-              "maximum": 180
-             },
-             true
-            ]
-           }
-          }
-         }
-        }
-       }
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "Orientation": {
-         "not": {
-          "required": [
-           "SpatialQualifier"
-          ]
-         }
-        }
-       },
-       "not": {
-        "required": [
-         "SpatialQualifier"
-        ],
-        "properties": {
-         "SpatialQualifier": {
-          "required": [
-           "Attributes"
-          ],
-          "properties": {
-           "Attributes": {
-            "required": [
-             "Euler"
-            ],
-            "properties": {
-             "Euler": {
-              "required": [
-               "Order"
-              ],
-              "properties": {
-               "Order": {
-                "enum": [
-                 "XYX",
-                 "XZX",
-                 "YXY",
-                 "YZY",
-                 "ZXZ",
-                 "ZYZ"
-                ]
-               }
-              }
-             }
-            }
-           }
-          }
-         }
-        }
-       }
-      },
-      "then": {
-       "properties": {
-        "Orientation": {
-         "properties": {
-          "Orientation": {
-           "if": {
-            "minItems": 3,
-            "maxItems": 3
-           },
-           "then": {
-            "prefixItems": [
-             true,
-             {
-              "minimum": -90,
-              "maximum": 90
-             },
-             true
-            ]
-           }
           }
          }
         }
@@ -32060,6 +31556,37 @@
       "type": "string",
       "maxLength": 2048,
       "description": "Human-readable descriptive metadata of the Portable Avatar (plain text, max 2048 characters)."
+     }
+    },
+    "if": {
+     "required": [
+      "SPOOrSPOID"
+     ]
+    },
+    "then": {
+     "properties": {
+      "FaceDescriptorsObject": {
+       "properties": {
+        "FaceDescriptorsData": {
+         "items": {
+          "required": [
+           "Time"
+          ]
+         }
+        }
+       }
+      },
+      "BodyDescriptorsObject": {
+       "properties": {
+        "BodyDescriptorsData": {
+         "items": {
+          "required": [
+           "Time"
+          ]
+         }
+        }
+       }
+      }
      }
     }
    },
