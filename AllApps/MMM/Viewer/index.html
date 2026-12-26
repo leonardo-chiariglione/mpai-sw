@@ -2047,6 +2047,7 @@ async function deskUnderstand(said) {
   const isH = n => !!client.hName && plain(n) === plain(client.hName);
   const joint = jointOrder(t, n => !!named(n) || isH(n));
   if (joint) {
+    paired = null;                                           // each is told by name: nothing is passed on from one to the other
     const said1 = [];
     for (const n of [...joint.names].sort((a, b) => isH(a) - isH(b))) said1.push(await deskUnderstand(`${n}, ${joint.rest}`));      // the person's own last: its answer stays in view
     return { ok: said1.every(r => r?.ok), text: said1.map(r => r?.text).filter(Boolean).join(' ') };
