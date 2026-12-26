@@ -675,7 +675,7 @@ public sealed class MInstance
                             w = [wf[0] + (wt[0] - wf[0]) * f, wf[1] + (wt[1] - wf[1]) * f];
                             // A WALKER LOOKS WHERE IT GOES (2026-12-26, the user: "your eyes look at the place where the avatar goes": it walked backwards, then looking at a wall): whatever the
                             // Request says it faces, that is how it stands on arriving, not while walking.
-                            if (Math.Abs(wt[0] - wf[0]) + Math.Abs(wt[1] - wf[1]) > 1e-6) walkingYaw = Math.Atan2(-(wt[0] - wf[0]), wt[1] - wf[1]) * 180 / Math.PI;
+                            if (Math.Abs(wt[0] - wf[0]) + Math.Abs(wt[1] - wf[1]) > 1e-6) walkingYaw = Heading(wt[0] - wf[0], wt[1] - wf[1]);
                         }
                     }
                     var o = new JsonObject
@@ -1264,7 +1264,7 @@ public sealed class MInstance
             var dx = to[0] - path[^2][0]; var dy = to[1] - path[^2][1];
             // facing the way the Request says (a Spatial Attitude: who turns to the bell), else the way it walked its last stretch (zero north, positive west)
             var turned = (double?)with.FirstOrDefault(i => Header(i) == "OSD-OSA-V1.5")?["Orientation"]?["Orientation"]?[0];
-            var yaw = turned ?? (Math.Abs(dx) + Math.Abs(dy) > 1e-6 ? Math.Atan2(-dx, dy) * 180 / Math.PI : YawOf(it) ?? 0);
+            var yaw = turned ?? (Math.Abs(dx) + Math.Abs(dy) > 1e-6 ? Heading(dx, dy) : YawOf(it) ?? 0);
             it.SpatialAttitude = new JsonObject
             {
                 ["Position"] = new JsonObject { ["CartPosition"] = new JsonArray(offX, offY, 0.0) },
@@ -1342,7 +1342,7 @@ public sealed class MInstance
         for (var k = 0; k < lengths.Length; k++)
         {
             var (a, b) = (path[k], path[k + 1]);
-            var yaw = Math.Atan2(-(b[0] - a[0]), b[1] - a[1]) * 180 / Math.PI;
+            var yaw = Heading(b[0] - a[0], b[1] - a[1]);
             if (left <= lengths[k] || k == lengths.Length - 1)
             {
                 var f = lengths[k] < 1e-9 ? 1 : Math.Clamp(left / lengths[k], 0, 1);
@@ -1351,6 +1351,13 @@ public sealed class MInstance
             left -= lengths[k];
         }
         return (path[^1], 0);
+    }
+
+    // The yaw of who moves by (dx east, dy north): zero north, positive to the west, above -180 and at most 180 as OSD-OSA requires (2026-12-26: due south came out as -180 and was refused).
+    public static double Heading(double dx, double dy)
+    {
+        var yaw = Math.Atan2(-dx, dy) * 180 / Math.PI;
+        return yaw <= -180 + 1e-9 ? 180 : yaw;
     }
 
     // Where an Item is now, in metres in the M-Environment (the centre of an M-Location).

@@ -647,7 +647,7 @@ public sealed partial class AUserAgent
             var centre = World.CentreOf(world, location);
             var attitude = DoorUseCase.Attitude($"SA-go-{User}-{++made}", point is { } p ? p.X - centre.X : 0, point is { } q ? q.Y - centre.Y : 0, 0);
             var (tx, ty) = point ?? (centre.X, centre.Y);
-            if (onFoot && before is var (bx, by) && Math.Abs(tx - bx) + Math.Abs(ty - by) > 0.05) heading = Math.Atan2(-(tx - bx), ty - by) * 180 / Math.PI;
+            if (onFoot && before is var (bx, by) && Math.Abs(tx - bx) + Math.Abs(ty - by) > 0.05) heading = MInstance.Heading(tx - bx, ty - by);
             if (onFoot) attitude["Orientation"]!["Orientation"] = new JsonArray(heading, 0.0, 0.0);
             before = (tx, ty);
             MmmClient.Result r;
