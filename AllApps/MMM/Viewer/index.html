@@ -1923,9 +1923,21 @@ async function getOutStep(step) {
   }
   return step.walk ? walkStep({ do: 'go_outside' }) : goOutside();
 }
+// ALREADY THERE (2026-12-26, the user: "i expected it to say it wasd there"; "not just mine, any"): an order to go or walk to the room, building or desk where one already is, is answered so.
+function alreadyThere(wanted) {
+  if (!W || client.aboard || /\b(in front of|outside)\b/.test(wanted)) return null;
+  const desk = lifeSeat(LIFE.desk);
+  if (/\bdesk\b/.test(wanted) && desk) return client.seated && client.loc === desk.id ? 'I am already at my desk.' : null;
+  const p = placeIn(W, wanted), here = roomOf(client.at);
+  if (p.none || p.which) return null;
+  const there = p.kind === 'room' ? here?.r.id === p.id : p.kind === 'building' ? here?.b.id === p.id : p.kind === 'environment' && client.loc === p.id;
+  return there ? `I am already in the ${p.name}.` : null;
+}
 async function peteStep(step) {
   const target = String(step.target ?? '');
   if (step.do === 'get_out') return getOutStep(step);
+  const there = step.do === 'go_to_place' ? alreadyThere(target.toLowerCase()) : null;
+  if (there) return { ok: true, text: there };
   if (step.walk) return walkStep(step);
   switch (step.do) {
     case 'go_to_place': if (step.ride) return { ok: false, text: 'I cannot go there by CAV on one order yet: call the CAV and tell it where to take you.' };

@@ -86,7 +86,9 @@ public sealed class PlnAim : PgmAim
             }
             var planned = me is null ? new Planning.Result(null, "I do not know where I am", false, [], []) : _planner.Plan(_goal, facts, me, human ?? "my H-User");
             if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"DIAGPLN planned workflow={(planned.Workflow is null ? "none" : "yes")} reason=[{planned.Reason}] me=[{me}] human=[{human}] facts={facts.Count()}");
-            if (planned.Workflow is null)
+            if (planned.Workflow is not null && (string?)_goal["Language"] is null or "en" && AlreadyThere(_goal, planned.Lines, facts, me!) is { } there)
+                outputs.Add((_nun, Text(there)));
+            else if (planned.Workflow is null)
             {
                 var sought = string.Join(", ", (_goal["Objectives"] as JsonArray ?? []).Select(o => (string?)o?["Description"]).Where(d => d is { Length: > 0 }));
                 outputs.Add((_nun, Text((planned.Reason ?? "no Workflow reaches the Goal").TrimEnd('.') + ": " + sought)));
@@ -142,6 +144,27 @@ public sealed class PlnAim : PgmAim
         if (at is null) return;
         facts.RemoveAll(f => f[0] == "bellAt");
         facts.Add(["bellAt", at, hall]);
+    }
+
+    // ALREADY THERE (2026-12-26, the user: "i expected it to say it wasd there"; "you say pete, but you mean any User"): an order to go to a place in which the A-User's Persona is,
+    // as Domain Access says (the Persona within the M-Location, directly or through what holds it), is answered at once: there is nothing to ask a yes for.
+    public static string? AlreadyThere(JsonObject goal, IReadOnlyList<string> lines, IEnumerable<string[]> facts, string me)
+    {
+        if (goal["Objectives"] is not JsonArray { Count: 1 } || lines.Count == 0) return null;
+        var last = System.Text.RegularExpressions.Regex.Match(lines[^1], "MM-(Animate|Move) At \"([^\"]+)\"");
+        if (!last.Success) return null;
+        var target = last.Groups[2].Value;
+        var within = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var f in facts) if (f[0] == "within") within[f[1]] = f[2];
+        var at = within.Keys.FirstOrDefault(k => k.StartsWith(me + "-", StringComparison.Ordinal) && k.EndsWith("Persona", StringComparison.Ordinal));
+        for (var i = 0; at is not null && i < 8; i++, at = within.GetValueOrDefault(at))
+            if (at == target)
+            {
+                var name = ReadbackAim.Describe(lines[^1]);
+                name = name.StartsWith("go to ", StringComparison.Ordinal) ? name[6..] : target;
+                return $"I am already {(name.StartsWith("the door", StringComparison.Ordinal) ? "at" : "in")} {name}.";
+            }
+        return null;
     }
 
     public const string ByDoor = "-ByDoor";      // the place by the door, inside: the id of the room behind the door and this
