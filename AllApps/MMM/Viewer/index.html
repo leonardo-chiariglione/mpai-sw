@@ -1494,6 +1494,8 @@ async function createMeeting(who) {
 }
 // WHERE IS IT? (2026-12-10, the user: "you should not teach them what is Atrium, you should teach them to consult spatial information"). No place is named in this program: what was said is
 // compared with the names the spatial information of the world gives to its buildings, rooms, square, taxi rank and environments. The best match is the place; equal matches are asked about.
+// A BUILDING WITH NO ROOMS IS ONE ROOM (2026-12-26: "walk to the library" was answered "there is no way into it" - the Library and the Cafe have only their door from the street)
+const oneRoom = b => !b.rooms?.length && b.doors?.[0] ? { id: b.id, name: b.name, x: 0, y: 0, door: b.doors[0] } : null;
 function placeIn(world, said) {
   const NOISE = new Set(['the', 'of', 'to', 'my', 'a', 'an', 'in', 'at', 'on', 'go', 'walk', 'come', 'move', 'take', 'bring', 'seat', 'sit', 'me', 'and', 'there', 'down', 'building', 'please']);
   const words = t => String(t ?? '').toLowerCase().replace(/[\u2019']s\b/g, '').split(/[^a-z0-9]+/).map(w => w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w).filter(w => w && !NOISE.has(w));
@@ -1510,7 +1512,7 @@ function placeIn(world, said) {
   for (const b of world.buildings ?? []) {
     if (b.home && b.id !== LIFE.building) continue;          // a home is somebody's: "my studio" is the one of the person's own home (2026-12-16: with 33 villas, 34 studios were offered)
     for (const r of b.rooms ?? []) consider('room', r.id, r.name, { building: b, room: r });
-    if (words(b.name).every(w => wanted.has(w))) found.push({ kind: 'building', id: b.id, name: b.name, building: b, room: b.rooms?.[0], score: 500 });   // the building named, no room of it: its first room
+    if (words(b.name).every(w => wanted.has(w))) found.push({ kind: 'building', id: b.id, name: b.name, building: b, room: b.rooms?.[0] ?? oneRoom(b), score: 500 });   // the building named, no room of it: its first room
   }
   const best = Math.max(0, ...found.map(f => f.score)), at = found.filter(f => f.score === best);
   return !at.length ? { none: true } : at.length === 1 ? at[0] : { which: at.map(f => f.name) };
@@ -1764,7 +1766,7 @@ async function peteUnderstands(said, aUsers) {
   // the model adds screen steps to "start the show" and "let the show begin" (a full screen, a leaving of it): only words that speak of the screen ask for them
   return walkedSteps(said, steps?.some(s => s.do === 'start_show' || s.do === 'stop_show') && !/screen/i.test(said) ? steps.filter(s => !screenStep(s)) : steps);
 }
-const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; return null; };
+const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; const whole = W?.buildings?.find(b => b.id === id && oneRoom(b)); return whole ? { b: whole, r: oneRoom(whole) } : null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
   const through = [];
   for (let r = room; r?.door && through.length < 8; r = building.rooms.find(x => x.id === r.door.from)) through.unshift(r.door);
