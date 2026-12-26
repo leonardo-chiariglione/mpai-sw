@@ -26,6 +26,36 @@ public class KeepCompanySceneTests
     }
 
     [Fact]
+    public async Task ANoByItselfOnlyRejects()
+    {
+        var m = new Mpai.Mmm.MInstance(Repository.Schemas);
+        Mpai.Mmm.Server.DoorUseCase.Setup(m);
+        await using var app = Mpai.Mmm.Server.MmmServer.Build(m, "http://127.0.0.1:0");
+        await app.StartAsync();
+        using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
+        var places = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Room"] = "Room", ["Doorway"] = "Doorway", ["Hall"] = "Hall" };
+        var doors = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Door"] = "Door" };
+        var agent = new Mpai.Mmm.Server.AUserAgent(m, http, "Host", "HostPersona", places, doors, new Model(), new SilentSynthesiser(), Repository.Root) { Lessons = new Mpai.Mmm.Server.Lessons(null) };
+        try
+        {
+            agent.Start();
+            string Said() => string.Join(" | ", agent.Since(0).Select(e => $"{e.Who}: {e.Text}"));
+            for (var i = 0; i < 200 && !agent.Ready; i++) await Task.Delay(100);
+            Assert.True(agent.Ready, "not ready: " + Said());
+            await agent.CommandAsync("Entertain the visitor while I am getting there.");
+            for (var i = 0; i < 100 && !Said().Contains("Shall I?", StringComparison.Ordinal); i++) await Task.Delay(200);
+            var from = agent.Since(0).Count();
+            await agent.CommandAsync("no");
+            await Task.Delay(5000);
+            var after = string.Join(" | ", agent.Since(0).Skip(from).Select(e => $"{e.Who}: {e.Text}"));
+            Assert.DoesNotContain("keep this", after);
+            Assert.DoesNotContain("correction", after);
+            Assert.Contains("will not", after);
+        }
+        finally { agent.Stop(); await Task.Delay(500); }
+    }
+
+    [Fact]
     public async Task WhatTheVisitorSaysIsAnsweredUntilTheHumanArrives()
     {
         var m = new Mpai.Mmm.MInstance(Repository.Schemas);

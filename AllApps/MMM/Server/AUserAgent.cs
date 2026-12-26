@@ -332,7 +332,8 @@ public sealed partial class AUserAgent
             }
             if (Vocabulary.Refuses(text)) { pending = null; Say("A-User", "I have not kept it."); return true; }
         }
-        else if (!Vocabulary.MayBeCorrection(text)) return false;
+        // A NO BY ITSELF ONLY REJECTS (2026-12-26, the user: "a no in response to shall i should always say that the response is reject. different meaning can be attached if there are additional words")
+        else if (OrderGoal.Answer(text) == false || !Vocabulary.MayBeCorrection(text)) return false;
 
         vocabulary ??= Vocabulary.Load(repo);
         var did = string.Join(" | ", Since(0).Where(e => e.Who == "A-User").TakeLast(3).Select(e => e.Text));
