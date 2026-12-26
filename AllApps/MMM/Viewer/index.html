@@ -1843,7 +1843,23 @@ async function stopShow() {
 }
 // TO WALK IS TO BE SEEN ON THE WAY (2026-12-26, the user: "if the verb is go, then it is teleporting. if i say walk to the apartment, that is clearly different"): the Persona goes there on its own
 // legs, along the path a click would give it, through the doors. Which goings are walked is read from the words said: the verb of each of them.
+// THE FORMS OF A VERB (2026-12-26: "walks" was not read as "walk"): by rule from the base form, the exceptions listed; an order is read with each form made the base one (as World.BaseVerbs).
+const ORDER_VERBS = ['walk', 'stroll', 'go', 'head', 'return', 'come', 'move', 'take', 'teleport', 'drive', 'ride', 'accompany', 'escort', 'follow', 'sit', 'stand'];
+const IRREGULAR = { go: ['went', 'gone'], come: ['came'], take: ['took', 'taken'], drive: ['drove', 'driven'], ride: ['rode', 'ridden'], sit: ['sat'], stand: ['stood'], begin: ['began', 'begun'], forget: ['forgot', 'forgotten'], forbid: ['forbade', 'forbidden'], upset: ['upset'], quit: ['quit'] };
+const STRESSED = 'abet abhor acquit admit allot befit begin commit compel concur confer control deter defer emit enrol equip excel expel forbid forget incur infer occur omit patrol permit prefer propel rebel recur refer regret remit repel submit transfer transmit unplug unzip upset outfit'.split(' '), BRITISH_DOUBLE = 'travel cancel label signal model level dial fuel quarrel marvel counsel tunnel'.split(' ');
+function formsOf(v) {
+  const vowel = c => 'aeiou'.includes(c), last = v.at(-1), before = v.at(-2), consonantY = last === 'y' && !vowel(before);
+  const doubled = STRESSED.includes(v) || !vowel(last) && !'wxy'.includes(last) && vowel(before) && [...v.replace('qu', 'q')].filter(vowel).length === 1 ? v + last : v.endsWith('ic') ? v + 'k' : v;
+  return [consonantY ? v.slice(0, -1) + 'ies' : 'sxzo'.includes(last) || /(ch|sh)$/.test(v) ? v + 'es' : v + 's',
+    v.endsWith('ie') ? v.slice(0, -2) + 'ying' : last === 'e' && before !== 'e' ? v.slice(0, -1) + 'ing' : doubled + 'ing',
+    ...(IRREGULAR[v] ?? [last === 'e' ? v + 'd' : consonantY ? v.slice(0, -1) + 'ied' : doubled + 'ed']), ...(BRITISH_DOUBLE.includes(v) ? [v + last + 'ing', v + last + 'ed'] : [])];
+}
+function baseVerbs(text) {
+  const base = new Map(ORDER_VERBS.flatMap(v => formsOf(v).map(f => [f, v])));
+  return String(text).replace(/\b[A-Za-z]+\b/g, w => base.get(w.toLowerCase()) ?? w);
+}
 function walkedSteps(said, steps) {
+  said = baseVerbs(said);
   const afoot = /\b(walk|stroll)\b|\bon foot\b/i, riding = /\bby\s+((a|the|my)\s+)?(cav|car|taxi|cab)\b/i;      // the means, if the words say one (2026-12-26)
   if (!steps || !(afoot.test(said) || riding.test(said))) return steps;
   const goings = steps.filter(s => ['go_to_place', 'go_outside', 'go_to_someone'].includes(s.do));
@@ -1997,6 +2013,7 @@ function toSecretary(text) {
   if (!client.askSecretary) return { ok: false, text: 'The Secretary is in the meeting room: take a seat in a meeting to speak to her.' };
   return client.askSecretary(text);
 }
+let paired = null;           // two A-Users told to go together: the first one's yes or no is the other's too
 let heldName = null;                                        // a name said alone, waiting for what follows it
 // AN ORDER TO SEVERAL IS EACH ONE'S ORDER (2026-12-26, the user: "anna and Leo, go to the library"): the names at its head, however they are joined; whatever follows is a command each of them carries out, as if told alone.
 function jointOrder(text, isName) {
@@ -2035,6 +2052,14 @@ async function deskUnderstand(said) {
     return { ok: said1.every(r => r?.ok), text: said1.map(r => r?.text).filter(Boolean).join(' ') };
   }
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
+  // ONE USER IN ANOTHER'S COMPANY (2026-12-26, the user: "Yes, bring them along"; "go together with should do the same"): each of the two is told to walk there; the one addressed last, so that its answer stays in view
+  const company = m && (named(m[1]) || isH(m[1])) ? companyOrder(m[2]) : null, other = company && named(company.who);
+  if (other && other !== named(m[1])) {
+    const second = await deskUnderstand(`${other.Name}, walk to ${company.place}`), first = await deskUnderstand(`${m[1]}, walk to ${company.place}`);
+    const lead = named(m[1]);
+    paired = lead && first?.ok && second?.ok ? { user: lead.User, other: other.User } : null;
+    return { ok: !!(first?.ok && second?.ok), text: [second?.text, first?.text].filter(Boolean).join(' ') };
+  }
   if (client.askSecretary && /full ?screen$/i.test(t)) { const full = barCommand(t); if (full) return full; }      // in a meeting, with no name too
   // THE SCREEN AND THE SHOW NEED NO NAME (2026-12-22, 2026-12-23): "go full screen" and "start the show" are for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
   const addressed = m && (named(m[1]) || /^(thalia|taxi|taxy|cab|cav)$/i.test(m[1]) || /^secretar/i.test(m[1]) || (client.hName && plain(m[1]) === plain(client.hName)));
@@ -2105,10 +2130,17 @@ async function deskUnderstand(said) {
 // TO ACCOMPANY IS TO GO ON FOOT, BOTH (2026-12-26, the user: "anna, accompany leo to the library. accompaniment means that leo will be moving on foot"): the A-User is told to walk there,
 // and the person's own Persona sets off on foot when the person says yes to it.
 let accompanying = null;      // { user, place }: asked, not yet said yes to
+// IN SOMEBODY'S COMPANY (2026-12-26): "accompany Pete to the library", "... while Pete walks to the library", "go together with Pete to the library", "walk to the library with Pete". Who and where; it is on foot.
+function companyOrder(text) {
+  const s = baseVerbs(text).trim().replace(/[.!?]+$/, '').replace(/\s+(?:on|by)\s+foot$/i, '');
+  const after = s.match(/^(?:please\s+)?(?:walk|go|come)\s+(?:together\s+)?to\s+(.+?)\s*,?\s+(?:together\s+|along\s+)?with\s+(\w+)$/i);
+  if (after) return { who: after[2], place: after[1] };
+  const m = s.match(/^(?:please\s+)?(?:accompany|escort|(?:walk|go|come)(?:\s+together)?(?:\s+along)?\s+with|walk)\s+(\w+)\s*,?\s*(?:(?:while|as|when)\s+(?:\w+\s+)?(?:(?:is|are)\s+)?(?:walk|go)\s+)?(?:(?:on\s+foot)\s+)?(?:to\s+)?(.+)$/i);
+  return m ? { who: m[1], place: m[2] } : null;
+}
 function accompaniment(text, hName) {
-  const me = ['me', 'us', hName].filter(Boolean).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  const m = text.trim().match(new RegExp(`^(?:please\\s+)?(?:(?:accompany|escort)\\s+(?:${me})|walk\\s+(?:with\\s+)?(?:${me})|(?:go|come)\\s+with\\s+(?:${me}))\\s+(?:to\\s+)?(.+?)[.!]?$`, 'i'));
-  return m ? m[1] : null;
+  const c = companyOrder(text);
+  return c && ['me', 'us', (hName ?? '').toLowerCase()].includes(c.who.toLowerCase()) ? c.place : null;
 }
 async function toAUser(a, text) {
   deskTo = a.User; aUserPanel(a);
@@ -2117,6 +2149,11 @@ async function toAUser(a, text) {
   else if (accompanying?.user === a.User) {
     if (/^(yes|ok|okay|sure|go ahead|do it)\b/i.test(text.trim())) peteStep({ do: 'go_to_place', target: accompanying.place, walk: true }).then(r => { if (!r?.ok) deskShows('', `${client.hName}: ${r?.text ?? 'I could not walk there.'}`, '#ff9b8f'); });
     accompanying = null;
+  }
+  if (paired && [paired.user, paired.other].includes(a.User)) {
+    if (paired.user === a.User && /^(yes|ok|okay|sure|go ahead|do it|no|don'?t|do not|stop|cancel)\b/i.test(text.trim()))
+      await fetch('auser/command?a=' + encodeURIComponent(paired.other), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: text }).catch(() => null);
+    paired = null;
   }
   const sent = await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: text }).catch(() => null);
   // THE WORLD SAYS IF IT DID NOT TAKE THE ORDER (2026-12-16: "Leo is working on it" stayed on the screen for an A-User that was not in the world)

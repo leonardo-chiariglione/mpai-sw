@@ -155,13 +155,44 @@ public static class World
     // foot, i am expressing the means, or go by cav"): "Foot", "Ride", or null - no means said: the Persona is there at once. With more goings in one order, the one that names the place.
     public static string? Means(string order, string place)
     {
+        order = BaseVerbs(order);
         const System.Text.RegularExpressions.RegexOptions i = System.Text.RegularExpressions.RegexOptions.IgnoreCase;
         var goings = System.Text.RegularExpressions.Regex.Split(order, @"\b(?:and|then)\b|[,;.]", i).Where(IsGoing).ToList();
         var said = goings.LastOrDefault(c => place.Length > 0 && c.Contains(place, StringComparison.OrdinalIgnoreCase)) ?? goings.LastOrDefault() ?? "";
         return System.Text.RegularExpressions.Regex.IsMatch(said, @"\bby\s+(?:(?:a|the|my|our|your)\s+)?(?:cav|car|taxi|cab)\b|\bdrive\b|\bride\b", i) ? "Ride"
              : System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(?:walk|stroll)\b|\bon foot\b", i) ? "Foot" : null;
     }
-    public static bool IsGoing(string order) => System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(?:walk|stroll|go|head|return|come|move|take|teleport|drive|ride)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    // THE FORMS OF AN ENGLISH VERB (2026-12-26, the user: "you do not record verb conjugation in english ... the rules to derive the other three forms are trivial for regular verbs"):
+    // from the base form, the third person (-s), the past and past participle (-ed) and the -ing form by rule; the exceptions are listed. An order is read with each form made the base one.
+    public static readonly string[] OrderVerbs = ["walk", "stroll", "go", "head", "return", "come", "move", "take", "teleport", "drive", "ride", "accompany", "escort", "follow", "sit", "stand"];
+    private static readonly Dictionary<string, string[]> Irregular = new()
+    {
+        ["go"] = ["went", "gone"], ["come"] = ["came"], ["take"] = ["took", "taken"], ["drive"] = ["drove", "driven"], ["ride"] = ["rode", "ridden"], ["sit"] = ["sat"], ["stand"] = ["stood"], ["begin"] = ["began", "begun"], ["forget"] = ["forgot", "forgotten"], ["forbid"] = ["forbade", "forbidden"],
+        ["upset"] = ["upset"], ["quit"] = ["quit"]
+    };
+    // SPELLING DOES NOT SHOW THE STRESS (the user: "do it now. if we happen to use it we will spend hours chasing it"): the longer verbs stressed at the end, which double their last consonant
+    // (prefer - preferred), and those British English doubles whatever the stress (travel - travelled; the American form is read too), are listed.
+    private static readonly HashSet<string> Stressed = [.. "abet abhor acquit admit allot befit begin commit compel concur confer control deter defer emit enrol equip excel expel forbid forget incur infer occur omit patrol permit prefer propel rebel recur refer regret remit repel submit transfer transmit unplug unzip upset outfit".Split(' ')];
+    private static readonly HashSet<string> BritishDouble = [.. "travel cancel label signal model level dial fuel quarrel marvel counsel tunnel".Split(' ')];
+    public static IEnumerable<string> FormsOf(string verb)
+    {
+        static bool Vowel(char c) => "aeiou".Contains(c);
+        var (last, before) = (verb[^1], verb[^2]);
+        var consonantY = last == 'y' && !Vowel(before);
+        // a last consonant after one vowel is doubled (sit - sitting), in a word of one syllable
+        // (the u of qu is no vowel: quit - quitting); a final c takes a k (panic - panicked)
+        var doubled = Stressed.Contains(verb) || !Vowel(last) && !"wxy".Contains(last) && Vowel(before) && verb.Replace("qu", "q").Count(Vowel) == 1 ? verb + last
+                    : verb.EndsWith("ic") ? verb + "k" : verb;
+        yield return consonantY ? verb[..^1] + "ies" : "sxzo".Contains(last) || verb.EndsWith("ch") || verb.EndsWith("sh") ? verb + "es" : verb + "s";
+        yield return verb.EndsWith("ie") ? verb[..^2] + "ying" : last == 'e' && before != 'e' ? verb[..^1] + "ing" : doubled + "ing";
+        if (Irregular.TryGetValue(verb, out var own)) foreach (var f in own) yield return f;
+        else yield return last == 'e' ? verb + "d" : consonantY ? verb[..^1] + "ied" : doubled + "ed";
+        if (BritishDouble.Contains(verb)) { yield return verb + last + "ing"; yield return verb + last + "ed"; }
+    }
+    private static readonly Dictionary<string, string> BaseOf = OrderVerbs.SelectMany(v => FormsOf(v).Select(f => (f, v))).GroupBy(x => x.f).ToDictionary(g => g.Key, g => g.First().v, StringComparer.OrdinalIgnoreCase);
+    public static string BaseVerbs(string order) => System.Text.RegularExpressions.Regex.Replace(order, @"\b[A-Za-z]+\b", w => BaseOf.GetValueOrDefault(w.Value) ?? w.Value);
+
+    public static bool IsGoing(string order) => System.Text.RegularExpressions.Regex.IsMatch(BaseVerbs(order), @"\b(?:walk|stroll|go|head|return|come|move|take|teleport|drive|ride)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     // THE WAY ON FOOT from one place to another: through the doors. For each door, the point before it and the point after it (metres of the world), each with the M-Location it is in.
     public static List<(string Door, string Location, double X, double Y)> Way(JsonObject world, string from, string to)
