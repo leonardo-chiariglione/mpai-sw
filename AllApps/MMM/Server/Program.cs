@@ -312,7 +312,7 @@ app.MapPost("/viewer/auser/speak", async (HttpContext ctx) =>           // 16 kH
     if (text.Length > 0) await a.CommandAsync(text);
     return Results.Text(text);
 });
-app.MapGet("/viewer/auser/log", (HttpContext ctx, int? since) => AUserOfCaller(ctx) is { } a
+app.MapGet("/viewer/auser/log", (HttpContext ctx, long? since) => AUserOfCaller(ctx) is { } a
     ? Results.Json(new { ready = a.Ready, entries = a.Since(since ?? 0), speech = aUserEars?.Available == true })
     : Results.Json(new { ready = false, entries = Array.Empty<object>(), speech = false }));
 app.MapGet("/viewer/auser/speech/{id}", (HttpContext ctx, string id) => AUserOfCaller(ctx)?.SpeechOf(id) is { } wav ? Results.Bytes(wav, "audio/wav") : Results.NotFound());

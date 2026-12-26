@@ -43,10 +43,12 @@ public sealed partial class AUserAgent
 
     // WHAT THE HUMAN IS TOLD: the A-User's words and how its commands go, numbered, for the page (it asks for those after the last it has).
     // Seq is the order of what is said among all the A-Users: the page, which asks each A-User separately, shows the lines in that order (2026-12-08).
-    public sealed record Entry(int N, long Seq, string Time, string Who, string Text, string? Speech);
-    private static long spoken_;
+    public sealed record Entry(long N, long Seq, string Time, string Who, string Text, string? Speech);
+    // THE NUMBERS NEVER GO BACK (2026-12-26, "Pete is working on it" for ever): a page asks for what is after the last number it has; an A-User started anew, or a world started anew,
+    // that numbered from 1 again was never heard. They start from the time and only grow.
+    private static long spoken_ = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     private readonly List<Entry> log = [];
-    public IReadOnlyList<Entry> Since(int n) { lock (log) return log.Where(e => e.N > n).ToList(); }
+    public IReadOnlyList<Entry> Since(long n) { lock (log) return log.Where(e => e.N > n).ToList(); }
     public volatile bool Ready;
     // EVERY REPLY OF AN A-USER CAN BE HEARD (2026-12-07: "I did not hear anything from Leo"): one that A-User Formation gave no speech for is given its words to be spoken.
     private readonly ConcurrentDictionary<string, string> toSpeak = new();
@@ -83,7 +85,7 @@ public sealed partial class AUserAgent
             var item = $"said-{User}-{speech}-{DateTime.UtcNow:yyyyMMddHHmmssfff}";
             _ = ActuateAsync(speech, item, new JsonObject { ["Header"] = "OSD-BSO-V1.5", ["BasicSpeechObjectID"] = item, ["DescrMetadata"] = text });
         }
-        lock (log) { log.Add(new Entry(log.Count + 1, Interlocked.Increment(ref spoken_), DateTime.Now.ToString("HH:mm:ss"), who, text, speech)); if (log.Count > 400) log.RemoveRange(0, 100); }
+        lock (log) { var next = Interlocked.Increment(ref spoken_); log.Add(new Entry(next, next, DateTime.Now.ToString("HH:mm:ss"), who, text, speech)); if (log.Count > 400) log.RemoveRange(0, 100); }
         Console.WriteLine($"A-User {User} - {who}: {text}");
         if (who == "A-User" && text.TrimEnd().EndsWith('?') && reaccepting) { reaccepting = false; asking = true; _ = Task.Run(() => GiveAsync("yes")); }      // an order the human accepted before and the A-User remembers is read back again, and the human's earlier yes is its answer
         else if (who == "A-User" && text.TrimEnd().EndsWith('?')) asking = true;      // what was said back ends in a question: the human's yes or no answers it; other lines (e.g. "this one comes next") do not cancel it, the answer does
