@@ -5651,6 +5651,16 @@
       "required": [
        "Knows"
       ]
+     },
+     {
+      "required": [
+       "Says"
+      ]
+     },
+     {
+      "required": [
+       "Converses"
+      ]
      }
     ],
     "properties": {
@@ -5699,6 +5709,38 @@
        }
       }
      },
+     "Says": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "Words",
+       "To"
+      ],
+      "description": "These words are to be said to a Process.",
+      "properties": {
+       "Words": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+       },
+       "To": {
+        "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Field"
+       }
+      }
+     },
+     "Converses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "With"
+      ],
+      "description": "A conversation is to be held with a Process: what it asks is answered, and it is asked.",
+      "properties": {
+       "With": {
+        "$ref": "#/components/schemas/MMM4_V30_BasicEvent__Field"
+       }
+      }
+     },
      "By": {
       "type": "string",
       "enum": [
@@ -5721,6 +5763,10 @@
      "If": {
       "$ref": "#/components/schemas/MMM4_V30_BasicEvent",
       "description": "The Objective exists only if this Event happens."
+     },
+     "Until": {
+      "$ref": "#/components/schemas/MMM4_V30_BasicEvent",
+      "description": "The Objective is pursued until this Event happens."
      },
      "Within": {
       "type": "number",

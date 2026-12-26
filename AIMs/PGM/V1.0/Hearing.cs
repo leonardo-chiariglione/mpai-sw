@@ -8,6 +8,7 @@ namespace Mpai.Pgm;
 // command does not include: nothing said by others makes a Process Action, other than telling the human.
 public static class OthersSpeech
 {
+    public const string Company = "*company*";      // before the name of who speaks: it is said to an A-User that keeps it company
     // The Constraint (and the description of a Speech Object) that says who said what: "Said by Leo: I am Leo."
     public const string SaidBy = "Said by ";
     public const string MayNot = "I may not do that.", WillReport = "I will report and let you know.", Will = "I will.";

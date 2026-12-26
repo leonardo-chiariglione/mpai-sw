@@ -119,7 +119,7 @@ public sealed class PlnAim : PgmAim
         if (Understanding.FunctionOf(_act) is { } function && function is not ("instruct" or "request" or "confirm" or "disconfirm"))
             return "What you said was not an order, so I have done nothing: " + sentence;
         var conditional = (_relations?["Relations"] as JsonArray ?? []).OfType<JsonObject>().Any(r => (string?)r["type"] == Understanding.Condition);
-        if (conditional && !(goal["Objectives"] as JsonArray ?? []).OfType<JsonObject>().Any(o => o["When"] is not null || o["If"] is not null))
+        if (conditional && !(goal["Objectives"] as JsonArray ?? []).OfType<JsonObject>().Any(o => o["When"] is not null || o["If"] is not null || o["Until"] is not null))
             return "I cannot yet check that condition, so I have done nothing: " + sentence;
         return null;
     }

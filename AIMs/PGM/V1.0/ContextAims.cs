@@ -76,7 +76,7 @@ public sealed class CxtAim : PgmAim
         if (Read(message, _speech) is { } others && (string?)others["DescrMetadata"] is { } who && who.StartsWith(OthersSpeech.SaidBy, StringComparison.Ordinal))
         {
             if (_lastRequest is null) return Give(message, []);
-            var kept = KeepsHistory ? HistoryRequest(Session.Of(_lastRequest), who[OthersSpeech.SaidBy.Length..], false) : null;
+            var kept = KeepsHistory ? HistoryRequest(Session.Of(_lastRequest), who[OthersSpeech.SaidBy.Length..].Replace(OthersSpeech.Company, ""), false) : null;
             var heardResponse = Auc.Make(Auc.Cxt, Auc.Response, Session.Of(_lastRequest), Auc.IdOf(_lastRequest));
             heardResponse["Outcome"] = "achieved";
             heardResponse["GoalUnderstood"] = new JsonObject { ["Objective"] = "What was said to the A-User", ["Constraints"] = new JsonArray((JsonNode)who) };

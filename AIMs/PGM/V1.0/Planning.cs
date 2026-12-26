@@ -116,6 +116,15 @@ public sealed class Planning
                 continue;
             }
 
+            // A CONVERSATION UNTIL AN EVENT (MMC-GOA Converses, Until): it is opened, and the Workflow waits for the event; what is heard meanwhile is answered as it comes
+            if (objective["Converses"] is not null)
+            {
+                if (objective["Until"] is not JsonObject end || EventOf(end) is not { } ended) return No($"I do not know until when: {what}");
+                lines.AddRange(Texts(ended["Wait"]).Select(l => l.Replace("?hall", here.GetValueOrDefault("?hall") ?? "?hall")));
+                waits = true;
+                continue;
+            }
+
             if (objective["Await"] is JsonObject awaited)
             {
                 if (EventOf(awaited) is not { } expected) return No($"I do not know what to wait for: {what}");
@@ -161,7 +170,7 @@ public sealed class Planning
         lines = lines.Select(l => l.Replace("?name", me.Split('-')[0])).ToList();
         if (lines.Count == 0) lines.Add("prompt \"It is already so.\"");
         // AN ORDER FOR EVERY TIME (When with Persistence Always) goes round again.
-        else if (waits && objectives.Any(o => (string?)o["Persistence"] == "Always" && o["When"] is not null)) lines = ["loop until Stop:", .. lines, "<"];
+        else if (waits && objectives.Any(o => (string?)o["Persistence"] == "Every time" && o["When"] is not null)) lines = ["loop until Stop:", .. lines, "<"];
         var workflow = Header + "\n" + (needs.Count > 0 ? "needs " + string.Join(", ", needs) + "\n" : "") + "on Start:\n"
             + string.Join("\n", Indented(lines)) + "\n";
         return new Result(workflow, null, waits, lines.Where(l => l != "<").ToList(), needs.ToList());

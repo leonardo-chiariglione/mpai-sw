@@ -53,7 +53,7 @@ public static class OrderVocabulary
     // WHAT THE A-USER SAYS ABOUT AN ORDER (2026-12-13, N-86): the area Replies of each file - one sentence per step (Steps), how the steps are joined (Comma, And), the sentence
     // (Now, When, EveryTime), the Question, and the short replies (Accepted, Refused, AlreadySo, Cannot). A language that lacks one gets English, and a test fails for it.
     public static readonly string[] ReplyKeys = ["Comma", "And", "Now", "When", "EveryTime", "Question", "Accepted", "Refused", "AlreadySo", "Cannot"];
-    public static readonly string[] StepKeys = ["stand_outside", "ring_bell", "wait_for_door", "tell_identity_if_asked", "open_door", "ask_who", "report_visitor", "greet_visitor"];
+    public static readonly string[] StepKeys = ["stand_outside", "ring_bell", "wait_for_door", "tell_identity_if_asked", "open_door", "ask_who", "report_visitor", "greet_visitor", "keep_company"];
 
     public static string Reply(string? language, string key) => ReplyIn(language, f => f[key]) ?? key;
     public static string StepSentence(string? language, string step) => ReplyIn(language, f => f["Steps"]?[step]) ?? step;

@@ -74,7 +74,8 @@
       "open_door": "open the door",
       "ask_who": "ask the visitor who it is",
       "report_visitor": "tell you who it is",
-      "greet_visitor": "say \"{greeting}\" to the visitor"
+      "greet_visitor": "say \"{greeting}\" to the visitor",
+      "keep_company": "keep the visitor company until you arrive"
     },
     "Comma": ", ",
     "And": " and ",

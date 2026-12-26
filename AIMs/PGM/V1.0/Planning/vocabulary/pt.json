@@ -53,7 +53,8 @@
       "open_door": "abrir a porta",
       "ask_who": "perguntar ao visitante quem é",
       "report_visitor": "dizer-lhe quem é",
-      "greet_visitor": "dizer «{greeting}» ao visitante"
+      "greet_visitor": "dizer «{greeting}» ao visitante",
+      "keep_company": "fazer companhia ao visitante até você chegar"
     },
     "Comma": ", ",
     "And": " e ",

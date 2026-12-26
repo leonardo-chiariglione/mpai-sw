@@ -3122,3 +3122,7 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 ## 2026-12-26 Angles read modulo 360 (the user: "yes, change the schema, all three modulo 360")
 - Schemas changed: OSD/V1.5/data/Orientation.json, OSD/V1.5/data/SpatialAttitude.json (yaw, pitch, roll and the middle angle: no range), MMM4/V3.0/api/MMM-API.json. TFA SpatialQualifier unchanged (its limit is a longitude). This takes back the ranges of 2026-11-11.
 - Web, to change: OSD Orientation (page 38085) and OSD Spatial Attitude (page 36837): the angle ranges become "degrees, read modulo 360".
+
+## 2026-12-26 Goal (MMC V2.5): a conversation, and until when ("entertain the visitor while I am getting there")
+- Schema changed: MMC/V2.5/data/Goal.json - Converses {With}: a conversation held with a Process (what it asks is answered, and it is asked); Until (a Basic Event): the Objective is pursued until it happens; Says {Words, To}: already written by the software for a greeting, missing from the schema.
+- Web, to change: the MMC V2.5 Goal page: the text for Converses, Until and Says.

@@ -34,6 +34,19 @@
       "Assume": []
     },
     {
+      "Name": "arrived",
+      "ItemType": "Persona",
+      "Fact": [
+        "arrived",
+        "H-User"
+      ],
+      "Wait": [
+        "perform (MMM-PAT-V3.0) MM-Send Nil \"Please make yourself at home. How are you today?\" To \"?hall\"",
+        "offer HumanArrived (MMM-EVT-V3.0) from device \"HumanArrived\""
+      ],
+      "Assume": []
+    },
+    {
       "Name": "asked",
       "ItemType": "IdentityQuestion",
       "Open": [

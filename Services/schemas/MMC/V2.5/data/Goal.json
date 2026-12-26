@@ -28,7 +28,7 @@
 
   "$defs":                  {
 
-    "Objective":            { "type": "object", "additionalProperties": false, "required": [ "ObjectiveID" ], "anyOf": [ { "required": [ "ActionType" ] }, { "required": [ "States" ] }, { "required": [ "Happens" ] }, { "required": [ "Await" ] }, { "required": [ "Knows" ] } ], "properties": {
+    "Objective":            { "type": "object", "additionalProperties": false, "required": [ "ObjectiveID" ], "anyOf": [ { "required": [ "ActionType" ] }, { "required": [ "States" ] }, { "required": [ "Happens" ] }, { "required": [ "Await" ] }, { "required": [ "Knows" ] }, { "required": [ "Says" ] }, { "required": [ "Converses" ] } ], "properties": {
       "ObjectiveID":        { "type": "string" },
       "Of":                 { "type": "string", "description": "The Process that is to reach the Objective." },
       "States":             { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/State" }, "description": "All of these are to be the case." },
@@ -39,10 +39,17 @@
         "About":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/Field" },
         "What":             { "type": "string", "format": "uri" } } },
 
+      "Says":               { "type": "object", "additionalProperties": false, "required": [ "Words", "To" ], "description": "These words are to be said to a Process.", "properties": {
+        "Words":            { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "To":               { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/Field" } } },
+      "Converses":          { "type": "object", "additionalProperties": false, "required": [ "With" ], "description": "A conversation is to be held with a Process: what it asks is answered, and it is asked.", "properties": {
+        "With":             { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/Field" } } },
+
       "By":                 { "type": "string", "enum": [ "Asking", "Telling" ], "description": "The way, only when the order names it." },
       "After":              { "type": "array", "items": { "type": "string" }, "description": "Objectives to be reached before this one." },
       "When":               { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json", "description": "The Objective is pursued from when this Event happens." },
       "If":                 { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json", "description": "The Objective exists only if this Event happens." },
+      "Until":              { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json", "description": "The Objective is pursued until this Event happens." },
       "Within":             { "type": "number", "minimum": 0, "description": "Seconds to wait for the Event of When, Await or If." },
       "Persistence":        { "type": "string", "enum": [ "Once", "Every time" ] },
       "Maintain":           { "type": "boolean", "description": "The States are to stay so after being reached." },

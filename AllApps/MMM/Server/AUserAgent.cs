@@ -706,6 +706,7 @@ public sealed partial class AUserAgent
                             meeting = true;
                             if (!Audible((string?)t["At"])) continue;      // said where it cannot be heard
                             Say("Heard",words[OthersSpeech.SaidBy.Length..]);
+                            if (InCompany) words = OthersSpeech.SaidBy + OthersSpeech.Company + words[OthersSpeech.SaidBy.Length..];
                             if (Publish("voice", words[OthersSpeech.SaidBy.Length..])) continue;
                             // the words are also an Event of the Module: the answer an Execution waits for ("offer Answer"), whose words fill {Answer} in what it says next
                             await WriteAsync("MMM-EVT-V3.0", new JsonObject { ["Header"] = "MMM-EVT-V3.0", ["MInstanceID"] = m.ID, ["EventID"] = $"evt-{User}-{++made}", ["Offer"] = "Answer", ["DescrMetadata"] = words[OthersSpeech.SaidBy.Length..] is var said && said.IndexOf(": ", StringComparison.Ordinal) is var colon and >= 0 ? said[(colon + 2)..] : words[OthersSpeech.SaidBy.Length..] });      // a workflow is waiting: it has it, not the Module
@@ -780,6 +781,7 @@ public sealed partial class AUserAgent
                 // THE ACCEPTED WORKFLOW IS RUN BY EXECUTION IN THE MODULE (2026-12-17): the User Agent no longer runs its steps itself (two runs of one Workflow did the door twice and failed the walk);
                 // it performs the Process Actions the Harmoniser lets through, and is at work while it does.
                 Active();
+                KeepCompany(data);
                 break;
             case "PAF-PAV-V1.6":
                 avatars[(string?)data["PortableAvatarID"] ?? ""] = data;

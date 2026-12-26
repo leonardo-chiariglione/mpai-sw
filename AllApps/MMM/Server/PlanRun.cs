@@ -25,6 +25,33 @@ public sealed partial class AUserAgent
     };
     private OrderWorkflow? orderWorkflow;
 
+    // THE VISITOR IS KEPT COMPANY UNTIL THE H-USER ARRIVES (2026-12-26, "entertain the visitor while I am getting there"): while the accepted Workflow waits for it, what others say is
+    // marked for the Module, which answers it all; when the H-User's Persona is in the home, the Event the Workflow waits for is given.
+    private CancellationTokenSource? company;
+    private bool InCompany => company is { IsCancellationRequested: false };
+    private void KeepCompany(JsonObject workflow)
+    {
+        if (((string?)workflow["WDL"])?.Contains("offer HumanArrived", StringComparison.Ordinal) != true) return;
+        company?.Cancel();
+        var mine = company = CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                while (!HumanIsHome()) await Task.Delay(1000, mine.Token);
+                mine.Cancel();
+                await WriteAsync("MMM-EVT-V3.0", new JsonObject { ["Header"] = "MMM-EVT-V3.0", ["MInstanceID"] = m.ID, ["EventID"] = $"evt-{User}-{++made}", ["Offer"] = "HumanArrived", ["DescrMetadata"] = "my human is here" });
+                Say("A-User", "You are here: I leave you with your visitor.");
+            }
+            catch (OperationCanceledException) { }
+        });
+    }
+
+    // Whether the H-User's Persona is inside the home this A-User is in (not on its doorstep).
+    private bool HumanIsHome() =>
+        m.HumanProcessOf(User) is { } human && (string?)m.InfoOf(human)?["Location"] is { } there && Where() is { } here
+        && !there.EndsWith("-Doorstep", StringComparison.Ordinal) && HomeOf(RoomOf(there)) is { } home && home == HomeOf(RoomOf(here));
+
     // THE ID OF THE H-USER in the M-Instance (the User's Process ID, not the name it is called): the Source ID of what it says to this A-User (2026-12-21).
     private string HUserId() => m.HumanProcessOf(User) ?? "my H-User";
 
@@ -34,7 +61,7 @@ public sealed partial class AUserAgent
 
     // True when a Workflow is running and takes what was heard.
     private bool Publish(string kind, string words) => Orders.Publish(kind, words);
-    private void StopWorkflows() => orderWorkflow?.Stop();
+    private void StopWorkflows() { orderWorkflow?.Stop(); company?.Cancel(); company = null; }
     private void RegisterEvents(DeviceRegistry devices) => Orders.Register(devices);
     private void RunPlan(JsonObject data) => Orders.Run(data);
 

@@ -11,7 +11,7 @@ namespace Mpai.Pgm;
 // was asked. The model cannot add a step nor reword the order. The places are not named here: ?frontDoor and ?home are those of the State Planning reads.
 public static class OrderGoal
 {
-    private static readonly string[] Steps = ["stand_outside", "go_to_door", "ring_bell", "wait_for_door", "tell_identity_if_asked", "open_door", "ask_who", "report_visitor", "greet_visitor", "other"];
+    private static readonly string[] Steps = ["stand_outside", "go_to_door", "ring_bell", "wait_for_door", "tell_identity_if_asked", "open_door", "ask_who", "report_visitor", "greet_visitor", "keep_company", "other"];
 
     // Language: that of the order (OrderVocabulary.LanguageOf), in which the A-User answers. Greeting: the words of the greeting, when one is asked.
     public sealed record Order(JsonObject Goal, bool OnBell, bool EveryTime, IReadOnlyList<string> Asked, string Language = "en", string Greeting = "Hello.");
@@ -55,6 +55,7 @@ public static class OrderGoal
             + "ask_who: ask or find out who the visitor is; "
             + "report_visitor: tell ME, who gives the order, something about the visitor (the part says 'tell me' or 'let me know': 'tell me its name' is report_visitor); "
             + "greet_visitor: say a greeting or a welcome to the visitor (hello, hi, welcome, good morning, bonjour, ciao ...); "
+            + "keep_company: entertain the visitor, keep the visitor company, chat or talk with the visitor (also while or until I get there); "
             + "wait_for_bell: when or if the bell rings, somebody rings or somebody comes; "
             + "only_a_condition: a part that asks nothing by itself, such as 'if you are asked' or 'if they want it'; "
             + "other: anything that is none of these (cooking, singing, fetching, any other task). "
@@ -76,6 +77,8 @@ public static class OrderGoal
             if (said[i] == "tell_identity_if_asked" && !Regex.IsMatch(part, @"\byou(r|rs)?\b")) said[i] = "report_visitor";
             // a greeting is known by its words (any language of the list), whatever the model made of it
             if (said[i] != "report_visitor" && Greeting(parts[i]) is not null) said[i] = "greet_visitor";
+            // "ENTERTAIN THE VISITOR WHILE I AM GETTING THERE" (2026-12-26): "entertain means asking or answering questions"; known by its words, whatever the model made of it
+            if (Regex.IsMatch(part, @"\bentertain\b|\bkeep\b.*\bcompany\b|\b(chat|talk|speak)\b.*\b(with|to)\b.*\b(visitor|guest)\b")) said[i] = "keep_company";
             if (said[i] == "wait_for_door" && !Regex.IsMatch(part, @"\bopen")) said[i] = "stand_outside";
             // "walk to the door" (2026-12-18, the user: Anna left the room): the door is walked up to, on this side of it; going out needs the words out, outside, leave, exit or the doorstep
             if (said[i] is "stand_outside" or "other" && Regex.IsMatch(part, @"\b(go|walk|come|move|head|get|step)\b[^.]*\b(to|toward|towards|up to|next to)\b[^.]*\bdoor\b|\b(next to|beside|near|approach)\b[^.]*\bdoor\b")
@@ -143,13 +146,18 @@ public static class OrderGoal
                 case "open_door": Add("open the door")["States"] = new JsonArray(new JsonObject { ["Subject"] = "?frontDoor", ["Relation"] = Mmm + "openState", ["Object"] = "Open" }); break;
                 case "ask_who": Add("ask the visitor who it is")["Knows"] = Knows(new JsonObject { ["Label"] = "?me" }, new JsonObject { ["Label"] = "Visitor" }); break;
                 case "greet_visitor": Add("greet the visitor")["Says"] = new JsonObject { ["Words"] = greeting, ["To"] = new JsonObject { ["Label"] = "Visitor" } }; break;
+                case "keep_company":
+                    var company = Add("keep the visitor company until you arrive");
+                    company["Converses"] = new JsonObject { ["With"] = new JsonObject { ["Label"] = "Visitor" } };
+                    company["Until"] = Event("arrived", "MM-Move", Item("Persona"));
+                    break;
                 case "report_visitor": Add("tell you who it is")["Knows"] = Knows(new JsonObject { ["Label"] = "H-User" }, new JsonObject { ["Label"] = "Visitor" }); break;
             }
         if (onBell && objectives.Count > 0)
         {
             var first = (JsonObject)objectives[0]!;
             first["When"] = Event("bell", "MM-Add", Item("DoorbellSound"));
-            first["Persistence"] = everyTime ? "Always" : "Once";
+            first["Persistence"] = everyTime ? "Every time" : "Once";
         }
         var goal = new JsonObject { ["Header"] = "MMC-GOA-V2.5" };
         session.Stamp(goal);

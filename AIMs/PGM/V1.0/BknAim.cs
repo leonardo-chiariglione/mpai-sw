@@ -202,6 +202,8 @@ public sealed class BknAim : PgmAim
     private string? _asker;      // somebody whose request was reported to the human, and waits for the answer
     private int _answered;       // how many times others were answered since the human's last command: two A-Users do not talk for ever
 
+    private int _company;        // the things a visitor kept company has said
+
     private async Task<List<(string, JsonNode?)>> AnswerOther(JsonObject request, string line)
     {
         var session = Session.Of(request);
@@ -213,14 +215,35 @@ public sealed class BknAim : PgmAim
         response["Outcome"] = "achieved";
         response["DeliberationState"] = "concluded";
         response["ActionsOutcome"] = new JsonObject { ["Outcome"] = "not_requested", ["StepCount"] = 0 };
-        if (said.Length == 0 || OthersSpeech.IsStock(said) || _answered >= 2) return [(_response, response)];
+        // the User Agent marks what is said to an A-User that keeps somebody company (a Workflow that waits for the human runs)
+        var company = speaker.StartsWith(OthersSpeech.Company, StringComparison.Ordinal);
+        if (company) speaker = speaker[OthersSpeech.Company.Length..];
+        _company = company ? _company + 1 : 0;
+        company &= _company <= 40;      // no conversation is for ever
+        if (said.Length == 0 || OthersSpeech.IsStock(said) || !company && _answered >= 2) return [(_response, response)];
         _answered++;
         // THE SPEAKER IS NOT RECOGNISED as a human recognises somebody known (2026-12-07): its human is told what was said, by the visitor (when the command is about one) or by somebody,
         // never under a name the A-User did not recognise.
         var whom = System.Text.RegularExpressions.Regex.IsMatch(order, @"\bvisitor\b|\b(?:when|if)\b[^,]*\b(?:bell|rings?|knocks?)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? "The visitor" : "Somebody";
 
         string reply, report = "";
-        switch (OthersSpeech.Classify(order, said))
+        // THE VISITOR IS KEPT COMPANY (2026-12-26): what it says is answered, a question or not, and it is asked in turn
+        if (company && OthersSpeech.Classify(order, said) != OthersSpeech.Kind.Against)
+        {
+            var me = _persona.Split('-')[0];
+            if (OthersSpeech.AsksWho(said)) reply = "I am " + me + ".";
+            else
+                try
+                {
+                    var answer = new JsonObject { ["type"] = "object", ["additionalProperties"] = false, ["required"] = new JsonArray("reply"), ["properties"] = new JsonObject { ["reply"] = new JsonObject { ["type"] = "string" } } };
+                    var host = "You are " + me + ", an assistant. Your human asked you to keep a visitor company until your human arrives. The visitor says something to you. 'reply' is one or two short friendly sentences. " +
+                               "Answer a question from what you know: your human is on the way here. If you do not know, say that you do not know. Say nothing else about your human and promise nothing. " +
+                               (_company % 2 == 0 ? "End with one simple friendly question to the visitor." : "Do not ask a question.");
+                    reply = (string?)(JsonNode.Parse(await _model.AnswerAsync(host, said, answer)) as JsonObject)?["reply"] ?? "";
+                }
+                catch (Exception) { reply = ""; }
+        }
+        else switch (OthersSpeech.Classify(order, said))
         {
             case OthersSpeech.Kind.Against: reply = OthersSpeech.MayNot; break;
             case OthersSpeech.Kind.Outside: reply = OthersSpeech.WillReport; report = whom + " asks: " + said; _asker = speaker; break;
