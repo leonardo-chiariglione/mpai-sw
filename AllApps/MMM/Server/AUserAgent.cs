@@ -244,7 +244,20 @@ public sealed partial class AUserAgent
             return;
         }
         // ALREADY AT THE DOOR (2026-12-26, the user: "anna WAS already close to the door. why did she not say so?"): within reach of it, going to it would change nothing
-        if (Mpai.Mmm.Client.World.ToDoor(text) is { } at && DoorSaid(at) is { } there && Reach(there)) { Say("A-User", $"I am already at the {at}."); return; }
+        if (nearing is { } asked_ && OrderGoal.Answer(text) is { } come)
+        {
+            nearing = null;
+            if (come) await NearAsync(asked_); else Say("A-User", "All right: I will not.");
+            return;
+        }
+        nearing = null;
+        // Within reach of it already, that is said. A door, and "go to" somebody, are the Module's when farther; the rest is read back and done here.
+        if (Mpai.Mmm.Client.World.ToThing(text) is { } to && Object(to.What) is { } it)
+        {
+            var named = to.What == "me" ? "you" : it.Person ? char.ToUpper(to.What[0]) + to.What[1..] : "the " + to.What;
+            if (it.Within) { Say("A-User", $"I am already {(it.Door ? "at" : "close to")} {named}."); return; }
+            if (!it.Door && (to.Near || !it.Person)) { nearing = (it, named, to.OnFoot); Say("A-User", $"I will {(to.OnFoot ? "walk" : "go")} close to {named}. Shall I?"); return; }
+        }
         if (Mpai.Mmm.Client.World.Turning(text) is { } toward)
         {
             // what would change nothing is not asked: it is so (2026-12-26, the user: "it should have said that it was already turned to the door")
@@ -613,9 +626,65 @@ public sealed partial class AUserAgent
         return pool.OrderBy(d => Math.Pow((double)d["x"]! - x, 2) + Math.Pow((double)d["y"]! - y, 2)).FirstOrDefault();
     }
 
-    private bool Reach(JsonObject door) =>
-        m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona) is { } self
-        && Math.Sqrt(Math.Pow((double)self["X"]! - (double)door["x"]!, 2) + Math.Pow((double)self["Y"]! - (double)door["y"]!, 2)) <= 1.8;
+    private sealed record Seen(double X, double Y, string Place, double Stand, bool Within, bool Door, bool Person);
+    private (Seen It, string Named, bool OnFoot)? nearing;
+
+    // Something of the world by the words for it: a door, a car, a person, or another Item it knows of; null when nothing answers to them.
+    private Seen? Object(string what)
+    {
+        var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
+        if (things.FirstOrDefault(t => (string?)t["ID"] == Persona) is not { } self) return null;
+        double x = (double)self["X"]!, y = (double)self["Y"]!;
+        double Far(JsonNode t, string px, string py) => Math.Sqrt(Math.Pow((double)t[px]! - x, 2) + Math.Pow((double)t[py]! - y, 2));
+        if (System.Text.RegularExpressions.Regex.IsMatch(what, @"\bdoor\b"))
+            return DoorSaid(what) is { } d ? new Seen((double)d["x"]!, (double)d["y"]!, "", 1.2, Far(d, "x", "y") <= 1.8, true, false) : null;
+        if (what is "desk" or "chair" or "seat") return SeatSaid(what, x, y);
+        var car = what is "car" or "cav" or "taxi" or "vehicle";
+        var found = things.Where(t => (string?)t["ID"] != Persona && (string?)t["At"] is not null).Where(t => (string?)t["Kind"] switch
+        {
+            "Persona" => what == "me" ? (string?)t["Holder"] is { } h && User.EndsWith("-" + h, StringComparison.Ordinal) : string.Equals(((string?)t["Holder"])?.Split('-')[0], what, StringComparison.OrdinalIgnoreCase),
+            "Location" or "Speech" or "Audio" or "Door" => false,       // what is heard has no place to go to; a door is above
+            var kind => car ? System.Text.RegularExpressions.Regex.IsMatch((string)t["ID"]!, what == "taxi" ? @"^Taxi-\d+$" : @"^(Taxi-\d+|CAV-My.+-Vehicle)$")
+                            : string.Equals((string?)t["ID"], what, StringComparison.OrdinalIgnoreCase) || string.Equals(System.Text.RegularExpressions.Regex.Replace(kind ?? "", "(?<=[a-z])(?=[A-Z])", " "), what, StringComparison.OrdinalIgnoreCase)
+        }).OrderBy(t => Far(t, "X", "Y")).FirstOrDefault();
+        if (found is null) return null;
+        var person = (string?)found["Kind"] == "Persona";
+        return new Seen((double)found["X"]!, (double)found["Y"]!, RoomOf((string)found["At"]!), car ? 2.6 : 1.2, Far(found, "X", "Y") <= (car ? 3.2 : 1.8), false, person);
+    }
+
+    // A seat (the nearest one of the place one is in), or the desk (the seat at it, one's person's own).
+    private Seen? SeatSaid(string what, double x, double y)
+    {
+        var rooms = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => (B: b, R: r))).ToList();
+        var mine = Where() is { } at ? RoomOf(at) : "";
+        var building = rooms.FirstOrDefault(r => (string?)r.R["id"] == mine).B;
+        var seats = rooms.Where(r => what == "desk" ? building is null || r.B == building : (string?)r.R["id"] == mine)
+            .SelectMany(r => (r.R["seats"] as JsonArray ?? []).OfType<JsonObject>().Where(s => what != "desk" || (bool?)s["own"] == true)
+            .Select(s => (Room: (string)r.R["id"]!, X: (double)r.B["x"]! + (double)r.R["x"]! + (double)s["x"]!, Y: (double)r.B["y"]! + (double)r.R["y"]! + (double)s["y"]!))).ToList();
+        if (seats.Count == 0) return null;
+        var near = seats.OrderBy(s => Math.Pow(s.X - x, 2) + Math.Pow(s.Y - y, 2)).First();
+        return new Seen(near.X, near.Y, near.Room, 0.9, Math.Sqrt(Math.Pow(near.X - x, 2) + Math.Pow(near.Y - y, 2)) <= 1.5, false, false);
+    }
+
+    // Up to it, from the side one is on: on foot, or there at once.
+    private async Task NearAsync((Seen It, string Named, bool OnFoot) asked)
+    {
+        var (it, named, onFoot) = asked;
+        var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
+        if (self is null || Where() is null) { Say("A-User", "I do not know where I am."); return; }
+        double dx = (double)self["X"]! - it.X, dy = (double)self["Y"]! - it.Y, far = Math.Max(0.01, Math.Sqrt(dx * dx + dy * dy));
+        double px = it.X + dx / far * it.Stand, py = it.Y + dy / far * it.Stand;
+        var centre = World.CentreOf(World.Load(repo), it.Place);
+        var yaw = MInstance.Heading(it.X - px, it.Y - py);
+        if (onFoot) await WalkAsync(it.Place, px - centre.X, py - centre.Y, yaw);
+        else
+        {
+            await MayWalkAsync(it.Place);
+            var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: it.Place, with: [DoorUseCase.Attitude($"SA-near-{User}-{++made}", px - centre.X, py - centre.Y, yaw)]));
+            if (r.Http is < 200 or >= 300) { Say("A-User", $"I could not go close to {named}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return; }
+        }
+        Say("A-User", $"I am close to {named}.");
+    }
 
     private async Task CloseAsync(JsonObject door)
     {
@@ -674,6 +743,7 @@ public sealed partial class AUserAgent
             {
                 if (DoorSaid(what) is { } said) point = ((double)said["x"]!, (double)said["y"]!);
             }
+            else if (Object(what) is { } seen) point = (seen.X, seen.Y);
             else if (things.FirstOrDefault(t => (string?)t["ID"] != Persona && (string?)t["Kind"] == "Persona" && string.Equals(((string?)t["Holder"])?.Split('-')[0], what, StringComparison.OrdinalIgnoreCase)) is { } someone)
                 point = ((double)someone["X"]!, (double)someone["Y"]!);
             else if (rooms.FirstOrDefault(r => string.Equals((string?)r.R["name"], what, StringComparison.OrdinalIgnoreCase) || string.Equals((string?)r.B["name"], what, StringComparison.OrdinalIgnoreCase)) is { R: not null } found && found.R["door"] is JsonObject door)

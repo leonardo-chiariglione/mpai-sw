@@ -1747,7 +1747,7 @@ async function thaliaSays(said, aUsers) {
 }
 // LEO UNDERSTANDS (2026-12-10, the user: "what follows should not be pre-cooked phrases but be decently understood"): the language model turns what is said into steps, done here in order.
 async function peteUnderstands(said, aUsers) {
-  const turned = turnSteps(said) ?? paceSteps(said) ?? doorSteps(said) ?? toDoorSteps(said);
+  const turned = turnSteps(said) ?? paceSteps(said) ?? doorSteps(said) ?? toThingSteps(said);
   if (turned) return turned;
   const out = getOutSteps(said);
   if (out) return out;
@@ -2001,23 +2001,51 @@ function doorSaid(target) {                                     // the door the 
   const pool = named.length ? named : /\b(front|entrance)\b/.test(target) ? [here, doors].map(l => l.filter(d => d.from === 'MVS')).find(l => l.length) : target === 'door' ? (here.some(d => d.from === 'MVS') ? here.filter(d => d.from === 'MVS') : here.length ? here : doors) : [];      // where there is a front door, "the door" is that one
   return [...(pool ?? [])].sort((a, b) => far(a) - far(b))[0];
 }
-// TO THE DOOR (2026-12-26): within reach of it already, that is said; else one walks there, or with "go" is there at once.
-function toDoorSteps(said) {
-  const m = String(said).toLowerCase().replace(/[.!?]+$/, '').trim().match(/^(?:please )?(go|walk|come|move|step|get) (?:up to|next to|to|towards?|by) (?:the |my )?((?:[a-z]+ ){0,2}door)(?: please)?$/);
-  return m ? [{ do: 'to_door', target: m[2], walk: m[1] === 'walk' || m[1] === 'step' }] : null;
+// TO SOMETHING (2026-12-26, the user: "it should not be just for the door but any object"): a door, a car, a person, another thing of the world, or a building by its front. Within reach of
+// it already, that is said; else one walks there, or with "go" is there at once. A room or a building one is told to go "to" is left to the reading of places (null).
+function thingSaid(what, near) {
+  if (!W) return null;
+  if (/\bdoor\b/.test(what)) { const d = doorSaid(what); return d ? { door: d, x: d.x, y: d.y, reach: 1.8 } : null; }
+  if (/^(desk|chair|seat)$/.test(what)) {                       // the nearest seat of the room one is in; the desk is the seat at it, one's own
+    const seats = (W.buildings ?? []).flatMap(b => (b.rooms ?? []).flatMap(r => (r.seats ?? []).filter(s => what === 'desk' ? s.own && b.id === LIFE.building : r.id === roomOf(client.at)?.r.id)
+      .map(s => ({ room: r.id, x: b.x + r.x + s.x, y: b.y + r.y + s.y }))));
+    const s = seats.sort((a, b) => far(a) - far(b))[0];
+    return s ? { seat: s.room, x: s.x, y: s.y, reach: 1.5, stand: 0.9 } : null;
+  }
+  const car = /^(car|cav|taxi|vehicle)$/.test(what);
+  const t = (client.things ?? []).filter(t => t.ID !== client.persona && Number.isFinite(t.X) && !['Location', 'Speech', 'Audio', 'Door'].includes(t.Kind) && (t.Kind === 'Persona' ? String(t.Holder ?? '').toLowerCase().split('-')[0] === what
+      : car ? isRide(t.ID) && (what !== 'taxi' || /^Taxi-/.test(t.ID)) : String(t.ID).toLowerCase() === what || String(t.Kind ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase() === what)).sort((a, b) => far({ x: a.X, y: a.Y }) - far({ x: b.X, y: b.Y }))[0];
+  if (t) return { thing: t, x: t.X, y: t.Y, reach: car ? 3.2 : 1.8, stand: car ? 2.6 : 1.2, person: t.Kind === 'Persona' };
+  if (!near) return null;
+  const p = placeIn(W, what), front = p.building && p.room && doorsOut(p.building, p.room)[0];
+  if (!front) return null;
+  const [x, y] = beforeDoor(front);
+  return { front: true, x, y, reach: 2.5 };
 }
-async function toDoorStep(target, walk) {
-  if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
-  const d = doorSaid(target);
-  if (!d) return { ok: false, text: `I see no ${target}.` };
-  if (!client.aboard && far(d) <= 1.8) return { ok: true, text: `I am already at the ${target}.` };
+function toThingSteps(said) {
+  const m = String(said).toLowerCase().replace(/[.!?]+$/, '').trim().match(/^(?:please )?(?:(go|walk|come|move|step|get|stand|stay) (?:(?:(?:close|closer|near|nearer|next|up|over|right) to|near|beside|close by)|(to|towards?))|approach|(?:stand|stay) by) (?:the |my )?([a-z][a-z0-9' -]*?)(?: please)?$/);
+  if (!m || /\b(and|then|to|by)\b/.test(m[3]) || !thingSaid(m[3], !m[2])) return null;
+  return [{ do: 'to_thing', target: m[3], walk: m[1] === 'walk' || m[1] === 'step' }];
+}
+async function toThingStep(target, walk) {
+  const it = thingSaid(target, true);
+  if (!it) return { ok: false, text: `I see nothing called ${target}.` };
+  const named = it.person ? target.charAt(0).toUpperCase() + target.slice(1) : 'the ' + target;
+  if (!client.aboard && far(it) <= it.reach) return { ok: true, text: `I am already ${it.door ? 'at' : 'close to'} ${named}.` };
   await leaveRide();
-  const here = d.from === client.at || d.to === client.at, place = here ? client.at : d.to;
-  const [ox, oy] = origin[place] ?? [d.x, d.y], from = here ? [client.x, client.y] : [ox, oy], k = 1.2 / (Math.hypot(from[0] - d.x, from[1] - d.y) || 1);
-  const x = d.x + (from[0] - d.x) * k, y = d.y + (from[1] - d.y) * k;
-  if (walk) return walkPoint(x, y, `I have walked to the ${target}.`);
-  const mv = await moveTo(place, ox, oy, x, y, (Math.atan2(-(d.x - x), d.y - y) * 180 / Math.PI + 360) % 360);
-  return mv.http === 200 ? { ok: true, text: `I am at the ${target}.` } : { ok: false, text: `I could not go to the ${target}: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  if (it.front) {
+    if (walk) return walkPoint(it.x, it.y, `I have walked to ${named}.`);
+    const [ox, oy] = origin['MVS'] ?? [0, 0], mv = await moveTo('MVS', ox, oy, it.x, it.y, client.yaw);
+    return mv.http === 200 ? { ok: true, text: `I am close to ${named}.` } : { ok: false, text: `I could not go there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  }
+  let place, from, stand = it.stand ?? 1.2;
+  if (it.door) { const here = it.door.from === client.at || it.door.to === client.at; place = here ? client.at : it.door.to; from = here ? [client.x, client.y] : origin[place] ?? [it.x, it.y]; }
+  else { place = it.seat ?? roomOf(it.thing.At)?.r.id ?? it.thing.At ?? 'MVS'; from = place === client.at ? [client.x, client.y] : origin[place] ?? [client.x, client.y]; }
+  const [ox, oy] = origin[place] ?? [it.x, it.y], k = stand / (Math.hypot(from[0] - it.x, from[1] - it.y) || 1);
+  const x = it.x + (from[0] - it.x) * k, y = it.y + (from[1] - it.y) * k;
+  if (walk) return walkPoint(x, y, `I have walked to ${named}.`);
+  const mv = await moveTo(place, ox, oy, x, y, (Math.atan2(-(it.x - x), it.y - y) * 180 / Math.PI + 360) % 360);
+  return mv.http === 200 ? { ok: true, text: `I am ${it.door ? 'at' : 'close to'} ${named}.` } : { ok: false, text: `I could not go to ${named}: ${mv.body?.paStatus?.detail ?? mv.http}.` };
 }
 async function doorStep(target, open) {
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
@@ -2047,7 +2075,8 @@ function turnStep(target) {
     const front = /\b(front|entrance)\b/.test(target);
     const pool = named.length ? named : front ? [here, doors].map(l => l.filter(d => d.from === 'MVS')).find(l => l.length) : here.length ? here : doors;
     point = near(pool ?? []);
-  } else {
+  } else if (thingSaid(target, false)) { point = thingSaid(target, false); }
+  else {
     const thing = (client.things ?? []).find(t => t.ID !== client.persona && Number.isFinite(t.X) && (String(t.Holder ?? '').toLowerCase().split('-')[0] === target && t.Kind === 'Persona' || String(t.ID).toLowerCase() === target))
       ?? (/^(car|cav|taxi|cab)$/.test(target) ? (client.things ?? []).find(t => isRide(t.ID)) : null);
     if (thing) point = { x: thing.X, y: thing.Y };
@@ -2078,7 +2107,7 @@ async function peteStep(step) {
   if (step.do === 'turn') return turnStep(target);
   if (step.do === 'paces') return paceStep(target, step.count);
   if (step.do === 'door') return doorStep(target, step.open);
-  if (step.do === 'to_door') return toDoorStep(target, step.walk);
+  if (step.do === 'to_thing') return toThingStep(target, step.walk);
   const there = step.do === 'go_to_place' ? alreadyThere(target.toLowerCase()) : null;
   if (there) return { ok: true, text: there };
   if (step.walk) return walkStep(step);

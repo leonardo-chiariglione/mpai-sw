@@ -42,6 +42,26 @@ public class TurnToTests
         Assert.True(Math.Abs((double)before["X"]! - (double)after["X"]!) + Math.Abs((double)before["Y"]! - (double)after["Y"]!) > 0.5);
     }
 
+    [Theory]
+    [InlineData("come close to the door", "door")]
+    [InlineData("walk to the door", "door")]
+    [InlineData("get closer to the front door", "front door")]
+    [InlineData("move near the door", "door")]
+    [InlineData("come over to the door", "door")]
+    [InlineData("approach the entrance door", "entrance door")]
+    [InlineData("stand next to the door", "door")]
+    [InlineData("come close to Anna", "anna")]
+    [InlineData("go near the car", "car")]
+    [InlineData("stand by the gate", "gate")]
+    [InlineData("go by car", null)]
+    [InlineData("come close to the chair", "chair")]
+    [InlineData("go near the traffic light", "traffic light")]
+    [InlineData("go to the door and open it", null)]
+    [InlineData("close the door", null)]
+    [InlineData("go out", null)]
+    [InlineData("stand in front of the door", null)]
+    public void TheWaysOfGoingToSomethingAreRead(string order, string? what) => Assert.Equal(what, Mpai.Mmm.Client.World.ToThing(order)?.What);
+
     [Fact]
     public async Task AnAUserClosesTheDoorOnYesAndSaysWhenItIsClosed()
     {
@@ -54,12 +74,29 @@ public class TurnToTests
         Assert.Contains(anna.Since(from), e => e.Text.EndsWith("door: closed", StringComparison.Ordinal));
         // having closed it she stands within reach of it: going to it would change nothing
         var close = anna.Since(0)[^1].N;
-        await anna.CommandAsync("Anna, walk to the door");
+        await anna.CommandAsync("Anna, come close to the door");
         Assert.Contains(anna.Since(close), e => e.Text == "I am already at the door.");
         var again = anna.Since(0)[^1].N;
         await anna.CommandAsync("Anna, close the front door");
         Assert.Contains(anna.Since(again), e => e.Text == "The front door is already closed.");
         Assert.False(home.DoorIsOpen);
+    }
+
+    [Fact]
+    public async Task AnAUserComesCloseToAPersonOnceAndThenIsAlreadyThere()
+    {
+        await using var home = await ThreeOrdersTests.Home.OpenAsync(new ThreeOrdersTests.Translator(), doorOpen: false, leoOutside: false, annaInHall: false);
+        var pete = home.PeteAgent;
+        var from = pete.Since(0).LastOrDefault()?.N ?? 0;
+        await pete.CommandAsync("Pete, come close to Anna");
+        if (pete.Since(from).Any(e => e.Text.EndsWith("Shall I?", StringComparison.Ordinal)))
+        {
+            await pete.CommandAsync("yes");
+            Assert.Contains(pete.Since(from), e => e.Text == "I am close to Anna.");
+        }
+        var again = pete.Since(0)[^1].N;
+        await pete.CommandAsync("Pete, come close to Anna");
+        Assert.Contains(pete.Since(again), e => e.Text == "I am already close to Anna.");
     }
 
     [Fact]

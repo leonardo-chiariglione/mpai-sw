@@ -225,12 +225,13 @@ public static class World
         var m = System.Text.RegularExpressions.Regex.Match(order.Trim().TrimEnd('.', '!', '?').ToLowerInvariant(), @"^(?:please )?(?<verb>open|close|shut) (?:the |my )?(?<door>(?:[a-z]+ ){0,2}door)(?: please)?$");
         return m.Success ? (m.Groups["door"].Value, m.Groups["verb"].Value == "open") : null;
     }
-    // TO GO TO A DOOR, said alone (2026-12-26): which door; null when the words are something else or say more ("go out", "go to the door and open it").
-    public static string? ToDoor(string order)
+    // TO GO TO SOMETHING, said alone (2026-12-26, the user: "it should not be just for the door but any object"): what, whether the words say close to it (and not only "to"),
+    // and whether on foot; null when the words are something else or say more ("go out", "go to the door and open it", "go by car").
+    public static (string What, bool Near, bool OnFoot)? ToThing(string order)
     {
-        var m = System.Text.RegularExpressions.Regex.Match(order.Trim().TrimEnd('.', '!', '?').ToLowerInvariant(),
-            @"^(?:please )?(?:go|walk|come|move|step|get) (?:up to|next to|to|towards?|by) (?:the |my )?(?<door>(?:[a-z]+ ){0,2}door)(?: please)?$");
-        return m.Success ? m.Groups["door"].Value : null;
+        var m = System.Text.RegularExpressions.Regex.Match(order.Trim().TrimEnd('.', '!', '?').ToLowerInvariant(), @"^(?:please )?(?:(?<verb>go|walk|come|move|step|get|stand|stay) (?:(?<near>(?:close|closer|near|nearer|next|up|over|right) to|near|beside|close by)|(?<to>to|towards?))|(?<verb>approach)|(?<verb>stand|stay) (?<near>by)) (?:the |my )?(?<what>[a-z][a-z0-9' -]*?)(?: please)?$");
+        return !m.Success || System.Text.RegularExpressions.Regex.IsMatch(m.Groups["what"].Value, @"\b(and|then|to|by)\b") ? null
+             : (m.Groups["what"].Value, !m.Groups["to"].Success, m.Groups["verb"].Value is "walk" or "step");
     }
     public static bool IsGoing(string order) => System.Text.RegularExpressions.Regex.IsMatch(BaseVerbs(order), @"\b(?:walk|stroll|go|head|return|come|move|take|teleport|drive|ride)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
