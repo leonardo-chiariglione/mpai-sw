@@ -49,6 +49,9 @@ public static class Space
         foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())
         {
             var rooms = (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+            // A BUILDING WITH NO ROOMS IS ONE ROOM (2026-12-26, "Pete, walk to the library": "I do not know how to" - the Library and the Cafe were left out of the geometry)
+            if (rooms.Count == 0 && (b["doors"] as JsonArray)?.FirstOrDefault() is JsonObject only)
+                rooms.Add(new JsonObject { ["id"] = (string)b["id"]!, ["name"] = (string?)b["name"] ?? (string)b["id"]!, ["x"] = 0.0, ["y"] = 0.0, ["footprint"] = b["footprint"]!.DeepClone(), ["height"] = b["height"]?.DeepClone(), ["public"] = b["public"]?.DeepClone(), ["door"] = only.DeepClone() });
             if (rooms.Count == 0) continue;
             var home = (bool?)b["public"] != true && rooms.All(r => (bool?)r["public"] != true);
             var places = new List<JsonObject>();

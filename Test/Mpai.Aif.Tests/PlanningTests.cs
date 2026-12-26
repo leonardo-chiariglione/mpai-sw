@@ -114,6 +114,8 @@ public class PlanningTests(ITestOutputHelper output)
     [InlineData("studio in the apartment", "Apt-Studio")]
     [InlineData("the living room", "Apt-Living")]
     [InlineData("door", "Apt-Hall-ByDoor")]
+    [InlineData("library", "Library")]        // a building with no rooms is a place too (2026-12-26)
+    [InlineData("the cafe", "Cafe")]
     public void GoToARoomOfTheHomeByThePlacesOfTheGeometry(string thing, string place)
     {
         var world = (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Root, "AllApps", "MMM", "Viewer", "world", "world.json")))!;
