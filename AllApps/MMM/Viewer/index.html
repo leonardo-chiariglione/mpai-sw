@@ -2194,6 +2194,28 @@ function jointOrder(text, isName) {
   if (names.length < 2 || !rest) return null;
   return { names: names.map(n => n.name), rest };
 }
+// A NEW SUBJECT IS A NEW ORDER (2026-12-26, the user: "hiatus is a separating gap because the two propositions have different subject, verb, and object"): "Leo, leave the apartment and Pete, ring the
+// bell" is two orders. A name after "and" (or "then", or a comma) begins one only when a verb follows it: "accompany Pete and Leo to the library" stays one. After a "when" or an "if", a name
+// without its comma belongs to the condition ("when the bell rings and Pete answers"). Null when the sentence has one subject.
+const SUBJECT_VERBS = [...ORDER_VERBS, 'open', 'close', 'shut', 'turn', 'face', 'look', 'make', 'step', 'leave', 'exit', 'enter', 'get', 'ring', 'knock', 'wait', 'tell', 'ask', 'say', 'answer', 'entertain', 'stay', 'approach', 'raise', 'lower', 'greet', 'welcome'];
+function newSubjects(text, isName) {
+  const verbs = new Set(SUBJECT_VERBS.flatMap(v => [v, ...formsOf(v)]));
+  const starts = [0], cut = /\s*(?:[,;.]\s*(?:and then |and |then )?|\s(?:and then|then|and)\s)\s*/gi;
+  const first = text.match(/^(\w+)\b/);
+  if (!first || !isName(first[1])) return null;
+  for (let m; (m = cut.exec(text)); ) {
+    const at = m.index + m[0].length;
+    let rest = text.slice(at), name = rest.match(/^(\w+)\b/);
+    if (!name || !isName(name[1])) continue;
+    if (text.slice(starts.at(-1), m.index).split(/[^A-Za-z]+/).every(w => !w || w.toLowerCase() === 'and' || isName(w))) continue;      // still the names at the head
+    for (let n; (n = rest.match(/^(\w+)(?:\s*,\s*and\s+|\s+and\s+|\s*&\s*|\s*,\s*|\s+)(?=(\w+))/)) && isName(n[1]) && isName(n[2]); ) rest = rest.slice(n[0].length);
+    const next = rest.match(/^\w+(\s*[,:])?\s+(?:please\s+)?(\w+)/);
+    if (!next || !verbs.has(next[2].toLowerCase())) continue;
+    if (!next[1] && /\b(when|whenever|if|once|as soon|every time|while|after|before|until)\b/i.test(text.slice(starts.at(-1), m.index))) continue;
+    starts.push(at);
+  }
+  return starts.length < 2 ? null : starts.map((s, i) => text.slice(s, starts[i + 1]).replace(/(?:\s*[,;.]|\s+(?:and then|then|and))+\s*$/i, ''));
+}
 // what is still to be shown of several orders: the lines already written are not written again
 function severalSaid(all) {
   const text = all.filter(r => !r?.silent).map(r => r?.text).filter(Boolean).join(' ');
@@ -2220,6 +2242,14 @@ async function deskUnderstand(said) {
   heldName = null;
   notePlace(t);
   const isH = n => !!client.hName && plain(n) === plain(client.hName);
+  // one after the other, as said; the names inside a sentence are taken only as written, not as nearly heard
+  const subjects = newSubjects(t, n => aUsers.some(a => plain(a.Name) === plain(n)) || isH(n));
+  if (subjects) {
+    paired = null;
+    const each = [];
+    for (const s of subjects) each.push(await deskUnderstand(s));
+    return severalSaid(each);
+  }
   const joint = jointOrder(t, n => !!named(n) || isH(n));
   if (joint) {
     paired = null;                                           // each is told by name: nothing is passed on from one to the other
