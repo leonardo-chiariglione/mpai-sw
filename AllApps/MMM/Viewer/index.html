@@ -2024,6 +2024,11 @@ function jointOrder(text, isName) {
   if (names.length < 2 || !rest) return null;
   return { names: names.map(n => n.name), rest };
 }
+// what is still to be shown of several orders: the lines already written are not written again
+function severalSaid(all) {
+  const text = all.filter(r => !r?.silent).map(r => r?.text).filter(Boolean).join(' ');
+  return { ok: all.every(r => r?.ok), silent: !text, text };
+}
 async function deskUnderstand(said) {
   let t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').replace(/^["'“‘](\w+)["'”’]/, '$1');   // a name in quotes is the name
   const low = t.toLowerCase();
@@ -2050,7 +2055,7 @@ async function deskUnderstand(said) {
     paired = null;                                           // each is told by name: nothing is passed on from one to the other
     const said1 = [];
     for (const n of [...joint.names].sort((a, b) => isH(a) - isH(b))) said1.push(await deskUnderstand(`${n}, ${joint.rest}`));      // the person's own last: its answer stays in view
-    return { ok: said1.every(r => r?.ok), text: said1.map(r => r?.text).filter(Boolean).join(' ') };
+    return severalSaid(said1);
   }
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
   // ONE USER IN ANOTHER'S COMPANY (2026-12-26, the user: "Yes, bring them along"; "go together with should do the same"): each of the two is told to walk there; the one addressed last, so that its answer stays in view
@@ -2059,7 +2064,7 @@ async function deskUnderstand(said) {
     const second = await deskUnderstand(`${other.Name}, walk to ${company.place}`), first = await deskUnderstand(`${m[1]}, walk to ${company.place}`);
     const lead = named(m[1]);
     paired = lead && first?.ok && second?.ok ? { user: lead.User, other: other.User } : null;
-    return { ok: !!(first?.ok && second?.ok), text: [second?.text, first?.text].filter(Boolean).join(' ') };
+    return severalSaid([second, first]);
   }
   if (client.askSecretary && /full ?screen$/i.test(t)) { const full = barCommand(t); if (full) return full; }      // in a meeting, with no name too
   // THE SCREEN AND THE SHOW NEED NO NAME (2026-12-22, 2026-12-23): "go full screen" and "start the show" are for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
@@ -2156,10 +2161,14 @@ async function toAUser(a, text) {
       await fetch('auser/command?a=' + encodeURIComponent(paired.other), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: text }).catch(() => null);
     paired = null;
   }
+  // "... IS WORKING ON IT" IS WRITTEN BEFORE THE A-USER IS TOLD (2026-12-26, two named at once: "the different order in the two responses"): written after, it came below an answer already given
+  const working = `${a.Name} is working on it...`;
+  deskShows('', working);
   const sent = await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: text }).catch(() => null);
   // THE WORLD SAYS IF IT DID NOT TAKE THE ORDER (2026-12-16: "Leo is working on it" stayed on the screen for an A-User that was not in the world)
+  if (!sent?.ok) deskLines = deskLines.filter(l => l.line !== working);
   if (!sent?.ok) return { ok: false, text: `${a.Name} did not take the order: ${a.Location ? 'the world did not answer.' : `${a.Name} is not in the world yet.`}` };
-  return { ok: true, text: `${a.Name} is working on it...` };       // until the A-User's answer, which then takes its place
+  return { ok: true, silent: true, text: working };                 // already shown; the A-User's answers follow it
 }
 // LINKING A DEVICE TO THE ACCOUNT (2026-11-26). Thalia - or another program acting for the person - asked to be linked and shows a code; opened with ?link=<request>, after the person
 // entered with its password, this panel shows the device and the code: approved, the device is given a key of its own and enters as the person without the password. The panel
@@ -3419,7 +3428,7 @@ function startSecretary() {
   };
   b.onclick = () => { if (!secretaryOn) { client.say['Secretary'] = 'The Secretary is off: say or write "Secretary on".'; return; } set(!open); };
   const say = reply => {
-    if (reply.Pass) { const p = client.passOn; client.passOn = null; if (p) toAUser(p.a, p.text).then(r => deskShows('', r.text, r.ok ? '#9fd28c' : '#f8b')); return; }
+    if (reply.Pass) { const p = client.passOn; client.passOn = null; if (p) toAUser(p.a, p.text).then(r => r.silent || deskShows('', r.text, r.ok ? '#9fd28c' : '#f8b')); return; }
     if (reply.Written && reply.Say) { deskLines = deskLines.filter(l => l.line !== 'Secretary: ...'); deskShows('Secretary', reply.Say); }      // in The Response, with its source (2026-12-12); her answer takes the place of the dots
     if (reply.Speech && (!inThalia || thaliaAloud)) {      // in Thalia with Text chosen she is written only, as the A-Users are
       if (speaking) { try { speaking.onended = null; speaking.stop(); } catch { } }
