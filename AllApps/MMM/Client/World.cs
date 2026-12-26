@@ -192,6 +192,13 @@ public static class World
     private static readonly Dictionary<string, string> BaseOf = OrderVerbs.SelectMany(v => FormsOf(v).Select(f => (f, v))).GroupBy(x => x.f).ToDictionary(g => g.Key, g => g.First().v, StringComparer.OrdinalIgnoreCase);
     public static string BaseVerbs(string order) => System.Text.RegularExpressions.Regex.Replace(order, @"\b[A-Za-z]+\b", w => BaseOf.GetValueOrDefault(w.Value) ?? w.Value);
 
+    // TO TURN IS NOT TO GO (2026-12-26): what "turn to", "face", "look at" name, or "left", "right", "around"; null when the words are something else.
+    public static string? Turning(string order)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(order.Trim().TrimEnd('.', '!', '?').ToLowerInvariant(),
+            @"^(?:please )?(?:(?:turn|look)(?: and look)?(?: to(?:wards?)?| at)\s+(?:face\s+)?|turn(?=\s+(?:left|right|a?round)\b)\s+|face\s+)(?<t>.+?)(?:\s+please)?$");
+        return !m.Success || System.Text.RegularExpressions.Regex.IsMatch(m.Groups["t"].Value, @",|;|\b(and|then)\b") ? null : System.Text.RegularExpressions.Regex.Replace(m.Groups["t"].Value, @"^(the|my)\s+", "");
+    }
     public static bool IsGoing(string order) => System.Text.RegularExpressions.Regex.IsMatch(BaseVerbs(order), @"\b(?:walk|stroll|go|head|return|come|move|take|teleport|drive|ride)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     // THE WAY ON FOOT from one place to another: through the doors. For each door, the point before it and the point after it (metres of the world), each with the M-Location it is in.

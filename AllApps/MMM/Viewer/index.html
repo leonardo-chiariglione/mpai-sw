@@ -1747,6 +1747,8 @@ async function thaliaSays(said, aUsers) {
 }
 // LEO UNDERSTANDS (2026-12-10, the user: "what follows should not be pre-cooked phrases but be decently understood"): the language model turns what is said into steps, done here in order.
 async function peteUnderstands(said, aUsers) {
+  const turned = turnSteps(said);
+  if (turned) return turned;
   const out = getOutSteps(said);
   if (out) return out;
   // A HOME IS SOMEBODY'S (2026-12-19, the user: Philip said "go to my villa" and the answer was that no such name is known): the places offered are those of the world, and of the homes only the person's
@@ -1940,6 +1942,42 @@ async function getOutStep(step) {
   }
   return step.walk ? walkStep({ do: 'go_outside' }) : goOutside();
 }
+// TO TURN IS NOT TO GO (2026-12-26, the user: "leo, turn to the door" was answered "I find no place of that name"): "turn to", "face", "look at" a door, a person, a thing or a place, and
+// "turn left / right / around", turn where one stands. Understood here, without the language model.
+function turnSteps(said) {
+  const s = String(said).toLowerCase().replace(/[.!?]+$/, '').trim();
+  const m = s.match(/^(?:please )?(?:(?:turn|look)(?: and look)?(?: to(?:wards?)?| at)\s+(?:face\s+)?|turn(?=\s+(?:left|right|a?round)\b)\s+|face\s+)(.+?)(?:\s+please)?$/);
+  if (!m || /,|;|\b(and|then)\b/.test(m[1])) return null;
+  return [{ do: 'turn', target: m[1].replace(/^(the|my)\s+/, '') }];
+}
+function turnStep(target) {
+  if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
+  if (client.aboard) return { ok: false, text: 'I am in a car.' };
+  const done = yaw => { client.yaw = (yaw + 720) % 360; client.path = null; marker.visible = false; return { ok: true, text: /^(left|right|a?round)$/.test(target) ? `I turn ${target}.` : `I am facing the ${target}.` }; };
+  if (target === 'left') return done(client.yaw + 90);
+  if (target === 'right') return done(client.yaw - 90);
+  if (/^a?round$/.test(target)) return done(client.yaw + 180);
+  const near = list => [...list].sort((a, b) => Math.hypot(a.x - client.x, a.y - client.y) - Math.hypot(b.x - client.x, b.y - client.y))[0];
+  let point = null;
+  if (/\bdoor\b/.test(target)) {
+    const named = doors.filter(d => d.name && d.name.toLowerCase().replace(/^the /, '') === target);
+    const here = doors.filter(d => d.from === client.at || d.to === client.at);
+    const front = /\b(front|entrance)\b/.test(target);
+    const pool = named.length ? named : front ? [here, doors].map(l => l.filter(d => d.from === 'MVS')).find(l => l.length) : here.length ? here : doors;
+    point = near(pool ?? []);
+  } else {
+    const thing = (client.things ?? []).find(t => t.ID !== client.persona && Number.isFinite(t.X) && (String(t.Holder ?? '').toLowerCase().split('-')[0] === target && t.Kind === 'Persona' || String(t.ID).toLowerCase() === target))
+      ?? (/^(car|cav|taxi|cab)$/.test(target) ? (client.things ?? []).find(t => isRide(t.ID)) : null);
+    if (thing) point = { x: thing.X, y: thing.Y };
+    else {
+      const p = placeIn(W, target);
+      const front = p.building && p.room && doorsOut(p.building, p.room)[0];
+      if (front) point = front;
+      else if (p.kind === 'square') { const [x, y] = origin['MVS'] ?? [0, 0]; point = { x, y }; }
+    }
+  }
+  return point ? done(Math.atan2(-(point.x - client.x), point.y - client.y) * 180 / Math.PI) : { ok: false, text: `I see nothing called ${target} to turn to.` };
+}
 // ALREADY THERE (2026-12-26, the user: "i expected it to say it wasd there"; "not just mine, any"): an order to go or walk to the room, building or desk where one already is, is answered so.
 function alreadyThere(wanted) {
   if (!W || client.aboard || /\b(in front of|outside)\b/.test(wanted)) return null;
@@ -1953,6 +1991,7 @@ function alreadyThere(wanted) {
 async function peteStep(step) {
   const target = String(step.target ?? '');
   if (step.do === 'get_out') return getOutStep(step);
+  if (step.do === 'turn') return turnStep(target);
   const there = step.do === 'go_to_place' ? alreadyThere(target.toLowerCase()) : null;
   if (there) return { ok: true, text: there };
   if (step.walk) return walkStep(step);

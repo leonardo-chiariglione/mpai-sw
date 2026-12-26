@@ -210,6 +210,15 @@ public sealed partial class AUserAgent
         // an order is addressed by name ("Pete, leave the apartment ..."): the name of this A-User is not part of the order
         if (System.Text.RegularExpressions.Regex.Match(text, "^" + System.Text.RegularExpressions.Regex.Escape(User.Split('-')[0]) + @"\s*[,:]\s+(?<order>.+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Singleline) is { Success: true } addressed)
             text = addressed.Groups["order"].Value;
+        // TO TURN (2026-12-26): read back as every order to an A-User is, and done on yes
+        if (turning is { } asked && OrderGoal.Answer(text) is { } yes)
+        {
+            turning = null;
+            if (yes) await TurnAsync(asked); else Say("A-User", "All right: I will not.");
+            return;
+        }
+        turning = null;
+        if (Mpai.Mmm.Client.World.Turning(text) is { } toward) { turning = toward; Say("A-User", $"I will {Turned(toward)}. Shall I?"); return; }
         // WHICH EVENT (2026-12-25): a question about the events of a building is asked of Domain Access by the A-User itself, and it says the answer
         if (Mpai.Mmm.Client.Spatial.EventsQuestion(text) is { } building)
         {
@@ -549,6 +558,47 @@ public sealed partial class AUserAgent
         return info;
     }
     private string? Where() => (string?)m.InfoOf(User)?["Location"];
+
+    private string? turning;
+    private static string Turned(string what) => what is "left" or "right" or "around" or "round" ? $"turn {what}" : $"turn to the {what}";
+
+    // The Persona turns where it stands: by a quarter or a half, or to a door, a person, or a place by its front door.
+    private async Task TurnAsync(string what)
+    {
+        var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
+        if (Where() is not { } at || things.FirstOrDefault(t => (string?)t["ID"] == Persona) is not { } self) { Say("A-User", "I do not know where I am."); return; }
+        double x = (double)self["X"]!, y = (double)self["Y"]!;
+        var yaw = what switch { "left" => (double?)self["Yaw"] + 90, "right" => (double?)self["Yaw"] - 90, "around" or "round" => (double?)self["Yaw"] + 180, _ => null };
+        var world = World.Load(repo);
+        if (yaw is null)
+        {
+            (double X, double Y)? point = null;
+            var rooms = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => (B: b, R: r))).ToList();
+            (double X, double Y)? Nearest(IEnumerable<JsonObject> list) => list.Select(d => ((double X, double Y)?)((double)d["x"]!, (double)d["y"]!))
+                .OrderBy(p => Math.Pow(p!.Value.X - x, 2) + Math.Pow(p.Value.Y - y, 2)).FirstOrDefault();
+            if (System.Text.RegularExpressions.Regex.IsMatch(what, @"\bdoor\b"))
+            {
+                var all = rooms.Select(r => r.R["door"]).OfType<JsonObject>().ToList();
+                var mine = RoomOf(at).Replace("-Doorstep", "");
+                var here = all.Where(d => (string?)d["from"] == mine || (string?)d["to"] == mine).ToList();
+                var named = all.Where(d => NameOfDoor((string)d["id"]!) == "the " + what).ToList();
+                var front = System.Text.RegularExpressions.Regex.IsMatch(what, @"\b(front|entrance)\b");
+                point = Nearest(named.Count > 0 ? named : front ? (here.Any(d => (string?)d["from"] == "MVS") ? here : all).Where(d => (string?)d["from"] == "MVS") : here.Count > 0 ? here : all);
+            }
+            else if (things.FirstOrDefault(t => (string?)t["ID"] != Persona && (string?)t["Kind"] == "Persona" && string.Equals(((string?)t["Holder"])?.Split('-')[0], what, StringComparison.OrdinalIgnoreCase)) is { } someone)
+                point = ((double)someone["X"]!, (double)someone["Y"]!);
+            else if (rooms.FirstOrDefault(r => string.Equals((string?)r.R["name"], what, StringComparison.OrdinalIgnoreCase) || string.Equals((string?)r.B["name"], what, StringComparison.OrdinalIgnoreCase)) is { R: not null } found && found.R["door"] is JsonObject door)
+                point = ((double)door["x"]!, (double)door["y"]!);
+            if (point is var (px, py)) yaw = MInstance.Heading(px - x, py - y);
+        }
+        if (yaw is not { } heading) { Say("A-User", $"I see nothing called {what} to turn to."); return; }
+        heading = ((heading % 360) + 540) % 360 - 180;
+        var centre = World.CentreOf(world, at);
+        await MayWalkAsync(at);
+        var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: at, with: [DoorUseCase.Attitude($"SA-turn-{User}-{++made}", x - centre.X, y - centre.Y, heading)]));
+        if (r.Http is >= 200 and < 300) Say("A-User", what is "left" or "right" or "around" or "round" ? $"I have turned {what}." : $"I am facing the {what}.");
+        else Say("A-User", $"I could not turn: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+    }
     // The building that is not public (an apartment) the place is in, if any.
     private string? HomeOf(string place)
     {
