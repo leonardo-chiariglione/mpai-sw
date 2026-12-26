@@ -643,7 +643,6 @@ public sealed partial class AUserAgent
             await MayWalkAsync(location);
             var centre = World.CentreOf(world, location);
             var attitude = DoorUseCase.Attitude($"SA-go-{User}-{++made}", point is { } p ? p.X - centre.X : 0, point is { } q ? q.Y - centre.Y : 0, 0);
-            if (point is null) attitude.Remove("Orientation");
             MmmClient.Result r;
             if (onFoot)
             {
