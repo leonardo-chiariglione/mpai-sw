@@ -99,6 +99,27 @@ public class TurnToTests
         Assert.Contains(pete.Since(again), e => e.Text == "I am already close to Anna.");
     }
 
+    [Theory]
+    [InlineData("leave the apartment and turn to the door", 2)]
+    [InlineData("make two steps back, then turn left", 2)]
+    [InlineData("when the bell rings, open the door and ask who it is", 1)]
+    public void JoinedOrdersAreReadOneByOne(string order, int parts) => Assert.Equal(parts, Mpai.Mmm.Client.World.Parts(order).Count);
+
+    [Fact]
+    public async Task AnAUserDoesJoinedOrdersOneAfterTheOther()
+    {
+        await using var home = await ThreeOrdersTests.Home.OpenAsync(new ThreeOrdersTests.Translator(), doorOpen: false, leoOutside: false, annaInHall: false);
+        var pete = home.PeteAgent;
+        var from = pete.Since(0).LastOrDefault()?.N ?? 0;
+        bool Said(string s) => pete.Since(from).Any(e => e.Text.StartsWith(s, StringComparison.Ordinal));
+        async Task Until(string s) { for (var i = 0; i < 100 && !Said(s); i++) await Task.Delay(200); Assert.True(Said(s), s + " | " + string.Join(" / ", pete.Since(from).Select(e => e.Text))); }
+        await pete.CommandAsync("Pete, make one step back and turn left");
+        await Until("I will make");
+        Assert.False(Said("I will turn"));
+        await pete.CommandAsync("yes");
+        await Until("I will turn");
+    }
+
     [Fact]
     public async Task AnAUserTurnsToTheFrontDoorOnYes()
     {

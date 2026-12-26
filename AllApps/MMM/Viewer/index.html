@@ -1751,6 +1751,21 @@ async function peteUnderstands(said, aUsers) {
   if (turned) return turned;
   const out = getOutSteps(said);
   if (out) return out;
+  // ORDERS JOINED IN ONE SENTENCE (2026-12-26, the user: "Leo did not turn to the door"): when one of them is read here, each is read by itself; the others stay together, for the language model
+  const parts = /\b(when|whenever|if|once|as soon|every time|while|after|before|until)\b/i.test(said) ? []
+    : String(said).replace(/[.!?]+$/, '').split(/\s*(?:[,;.]\s*(?:and then |and |then )?|\s(?:and then|then|and)\s)\s*/i).filter(Boolean);
+  const read = p => turnSteps(p) ?? paceSteps(p) ?? doorSteps(p) ?? toThingSteps(p);
+  if (parts.length > 1 && parts.some(read)) {
+    const all = [], rest = [];
+    const others = async () => { if (!rest.length) return true; const s = await peteUnderstands(rest.splice(0).join(' and '), aUsers); if (s) all.push(...s); return !!s; };
+    for (const p of parts) {
+      const own = read(p) ?? getOutSteps(p);
+      if (!own) { rest.push(p); continue; }
+      if (!await others()) return null;
+      all.push(...own);
+    }
+    return await others() ? all : null;
+  }
   // A HOME IS SOMEBODY'S (2026-12-19, the user: Philip said "go to my villa" and the answer was that no such name is known): the places offered are those of the world, and of the homes only the person's
   // own - as placeIn finds only that one - and the language model is told which it is, so that "my villa" or "my home" is that one and not the first villa of the list.
   const own = W?.buildings?.find(b => b.home && b.id === LIFE.building);

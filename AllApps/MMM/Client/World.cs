@@ -233,6 +233,13 @@ public static class World
         return !m.Success || System.Text.RegularExpressions.Regex.IsMatch(m.Groups["what"].Value, @"\b(and|then|to|by)\b") ? null
              : (m.Groups["what"].Value, !m.Groups["to"].Success, m.Groups["verb"].Value is "walk" or "step");
     }
+    // ORDERS JOINED IN ONE SENTENCE (2026-12-26, the user: "Leo did not turn to the door"): the orders of "leave the apartment and turn to the door", one by one. A sentence that speaks
+    // of a time or a condition is one order, whole.
+    public static List<string> Parts(string order) =>
+        System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(when|whenever|if|once|as soon|every time|while|after|before|until)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? [order]
+        : System.Text.RegularExpressions.Regex.Split(order.Trim().TrimEnd('.', '!', '?'), @"\s*(?:[,;.]\s*(?:and then |and |then )?|\s(?:and then|then|and)\s)\s*", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+            .Where(p => p.Length > 0).ToList();
+
     public static bool IsGoing(string order) => System.Text.RegularExpressions.Regex.IsMatch(BaseVerbs(order), @"\b(?:walk|stroll|go|head|return|come|move|take|teleport|drive|ride)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     // THE WAY ON FOOT from one place to another: through the doors. For each door, the point before it and the point after it (metres of the world), each with the M-Location it is in.

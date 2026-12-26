@@ -202,19 +202,77 @@ public sealed partial class AUserAgent
     }
 
     // The human's command: the Human Command (PGM-HCM, instruct) and its words (a Basic Text Object).
-    public async Task CommandAsync(string text)
+    public Task CommandAsync(string text) => CommandAsync(text, false);
+
+    private Queue<string> joined = new();                  // the orders of one sentence still to be taken
+    private int following;
+
+    // An order this A-User reads and does itself, not the Module.
+    private bool Own(string order) =>
+        Mpai.Mmm.Client.World.Paces(order) is not null || Mpai.Mmm.Client.World.DoorChange(order) is { Open: false }
+        || Mpai.Mmm.Client.World.Turning(order) is { } toward && Toward(toward).Heading is not null
+        || Mpai.Mmm.Client.World.ToThing(order) is { Near: true } to && Object(to.What) is not null;
+
+    // Joined orders, when one of them is this A-User's own: each is taken when the one before is done. The others stay together, as said.
+    private string First(string text)
+    {
+        var parts = Mpai.Mmm.Client.World.Parts(text);
+        if (parts.Count < 2 || !parts.Any(Own)) return text;
+        var orders_ = new List<(string Text, bool Own)>();
+        foreach (var p in parts)
+            if (!Own(p) && orders_.Count > 0 && !orders_[^1].Own) orders_[^1] = (orders_[^1].Text + " and " + p, false);
+            else orders_.Add((p, Own(p)));
+        joined = new Queue<string>(orders_.Skip(1).Select(o => o.Text));
+        return orders_[0].Text;
+    }
+
+    private void Follow()
+    {
+        if (joined.Count == 0 || Interlocked.Exchange(ref following, 1) == 1) return;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                while (!stop.IsCancellationRequested && joined.Count > 0)
+                {
+                    await Task.Delay(500);
+                    if (turning is not null || pacing is not null || closing is not null || nearing is not null || !Idle) continue;
+                    if (joined.TryDequeue(out var next)) await CommandAsync(next, true);
+                }
+            }
+            catch (Exception e) { joined.Clear(); Say("A-User", $"I could not take that order: {e.Message}"); }
+            finally { Volatile.Write(ref following, 0); }
+        });
+    }
+
+    private async Task CommandAsync(string text, bool part)
     {
         if (string.IsNullOrWhiteSpace(text)) return;
         text = text.Trim();
-        Say("You", text);
+        if (!part) Say("You", text);
         // an order is addressed by name ("Pete, leave the apartment ..."): the name of this A-User is not part of the order
         if (System.Text.RegularExpressions.Regex.Match(text, "^" + System.Text.RegularExpressions.Regex.Escape(User.Split('-')[0]) + @"\s*[,:]\s+(?<order>.+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Singleline) is { Success: true } addressed)
             text = addressed.Groups["order"].Value;
+        if (OrderGoal.Answer(text) == false || System.Text.RegularExpressions.Regex.IsMatch(text, @"^(?:please )?(?:stop|cancel)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) joined.Clear();
+        else if (!part && OrderGoal.Answer(text) is null && !ForLater(text)) { joined.Clear(); text = First(text); }
+        try { await TakeAsync(text); }
+        finally { Follow(); }
+    }
+
+    private async Task Doing(Func<Task> act)
+    {
+        Interlocked.Increment(ref performing);
+        try { await act(); }
+        finally { Interlocked.Decrement(ref performing); Active(); }
+    }
+
+    private async Task TakeAsync(string text)
+    {
         // TO TURN (2026-12-26): read back as every order to an A-User is, and done on yes
         if (turning is { } asked && OrderGoal.Answer(text) is { } yes)
         {
             turning = null;
-            if (yes) await TurnAsync(asked); else Say("A-User", "All right: I will not.");
+            if (yes) await Doing(() => TurnAsync(asked)); else Say("A-User", "All right: I will not.");
             return;
         }
         turning = null;
@@ -222,7 +280,7 @@ public sealed partial class AUserAgent
         if (pacing is { } steps && OrderGoal.Answer(text) is { } go)
         {
             pacing = null;
-            if (go) await PaceAsync(steps.Count, steps.Way); else Say("A-User", "All right: I will not.");
+            if (go) await Doing(() => PaceAsync(steps.Count, steps.Way)); else Say("A-User", "All right: I will not.");
             return;
         }
         pacing = null;
@@ -231,7 +289,7 @@ public sealed partial class AUserAgent
         if (closing is { } shutting && OrderGoal.Answer(text) is { } shut)
         {
             closing = null;
-            if (shut) await CloseAsync(shutting); else Say("A-User", "All right: I will not.");
+            if (shut) await Doing(() => CloseAsync(shutting)); else Say("A-User", "All right: I will not.");
             return;
         }
         closing = null;
@@ -247,7 +305,7 @@ public sealed partial class AUserAgent
         if (nearing is { } asked_ && OrderGoal.Answer(text) is { } come)
         {
             nearing = null;
-            if (come) await NearAsync(asked_); else Say("A-User", "All right: I will not.");
+            if (come) await Doing(() => NearAsync(asked_)); else Say("A-User", "All right: I will not.");
             return;
         }
         nearing = null;
