@@ -54,5 +54,10 @@ public class TurnToTests
         await pete.CommandAsync("yes");
         Assert.Contains(pete.Since(from), e => e.Text == "I am facing the front door.");
         Assert.Equal(at, home.Where("Pete-Leo"));
+        // asked again, nothing would change: it is said so, and nothing is asked
+        var again = pete.Since(0)[^1].N;
+        await pete.CommandAsync("Pete, turn to the front door");
+        Assert.Contains(pete.Since(again), e => e.Text == "I am already facing the front door.");
+        Assert.DoesNotContain(pete.Since(again), e => e.Text.EndsWith("Shall I?", StringComparison.Ordinal));
     }
 }

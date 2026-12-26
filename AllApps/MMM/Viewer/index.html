@@ -1802,6 +1802,8 @@ async function goToSomeone(name) {
   const a = (me?.AUsers ?? []).find(a => a.Name.toLowerCase() === String(name).trim().toLowerCase());
   if (!a) return { ok: false, text: `I do not know where ${name || 'that person'} is.` };
   if (!a.Location) return { ok: false, text: `${a.Name} is nowhere in the world now.` };
+  const them = (client.things ?? []).find(t => t.Holder === a.User && t.Kind === 'Persona');
+  if (them && roomOf(a.Location)?.r.id === roomOf(client.at)?.r.id && Math.hypot(them.X - client.x, them.Y - client.y) < 1.6) return { ok: true, text: `I am already with ${a.Name}.` };
   await leaveRide();
   const there = roomOf(a.Location);
   if (there) {
@@ -2014,7 +2016,9 @@ function turnStep(target) {
       else if (p.kind === 'square') { const [x, y] = origin['MVS'] ?? [0, 0]; point = { x, y }; }
     }
   }
-  return point ? done(Math.atan2(-(point.x - client.x), point.y - client.y) * 180 / Math.PI) : { ok: false, text: `I see nothing called ${target} to turn to.` };
+  if (!point) return { ok: false, text: `I see nothing called ${target} to turn to.` };
+  const yaw = Math.atan2(-(point.x - client.x), point.y - client.y) * 180 / Math.PI;
+  return Math.abs(((yaw - client.yaw) % 360 + 540) % 360 - 180) < 20 ? { ok: true, text: `I am already facing the ${target}.` } : done(yaw);
 }
 // ALREADY THERE (2026-12-26, the user: "i expected it to say it wasd there"; "not just mine, any"): an order to go or walk to the room, building or desk where one already is, is answered so.
 function alreadyThere(wanted) {
@@ -2043,12 +2047,12 @@ async function peteStep(step) {
     case 'call_cav': return callMyCav();
     case 'board_cav': return client.boardMine ? client.boardMine() : { ok: false, text: 'The CAVs are not ready yet.' };
     case 'leave_body': return window.mmmGhost(true) ? { ok: true, text: 'You are out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. Say: return to your body.' } : { ok: true, text: 'You are out of your body already.' };      // the H-User's own: it is done, nothing is said back
-    case 'return_body': return window.mmmGhost(false) ? { ok: true, text: 'You are back in your body.' } : { ok: true, text: 'You are in your body.' };
-    case 'stand_up': if (client.seated) await standUp(); return { ok: !client.seated, text: client.seated ? 'I could not stand up.' : 'I am standing.' };
+    case 'return_body': return window.mmmGhost(false) ? { ok: true, text: 'You are back in your body.' } : { ok: true, text: 'I am already in my body.' };
+    case 'stand_up': { if (!client.seated) return { ok: true, text: 'I am already standing.' }; await standUp(); return { ok: !client.seated, text: client.seated ? 'I could not stand up.' : 'I am standing.' }; }
     case 'full_screen': case 'leave_full_screen': return setFullScreen(step.do === 'full_screen');
     case 'start_show': return startShow();
     case 'stop_show': return stopShow();
-    case 'sit': if (client.seated) return { ok: true, text: 'I am sitting.' };
+    case 'sit': if (client.seated) return { ok: true, text: 'I am already sitting.' };
       if (client.at === lifeSeat(LIFE.desk)?.room) return takeMe('desk');
       if (client.at === 'MeetingRoom') return toMeeting();
       // THE SEATS OF THE THEATRE ARE IN THE AUDITORIUM (2026-12-22: told "go to the Theatre and sit there", Leo stayed standing in the foyer): from the foyer or the auditorium one goes on to a free seat
@@ -3225,7 +3229,7 @@ function startTaxi() {
   // "GET ON BOARD MY CAV" (2026-12-25: there was no such step, and Leo made up a walk to the Apartment and to Anna): the person's own CAV is called, the person goes out to it, gives it the
   // Right to carry its Persona, and is at its door and in the driver's seat - what speaking to it and touching its door did.
   client.boardMine = async () => {
-    if (client.aboard) return { ok: true, text: 'I am on board.' };
+    if (client.aboard) return { ok: true, text: 'I am already on board.' };
     client.say['CAV'] = 'Calling your CAV.';
     const called = await callMyCav(); if (!called.ok) return called;
     if (roomOf(client.at)) { const out = await goOutside(); if (!out.ok) return out; }
@@ -4000,6 +4004,7 @@ const showMode = () => inTheatre() && !!client.showFull;      // the split view 
 // and in MMM meeting. In Thalia the App is given the whole window by Thalia (a browser gives full screen only to a key press or a click, and a command understood later is neither); in the
 // auditorium of the Theatre it is also the split view of the show. "Leave full screen" or Esc comes back.
 async function setFullScreen(on) {
+  const was = !!client.full;
   client.showFull = on && inTheatre();
   client.full = on;
   if (inThalia) tellThalia({ type: 'mmm-screen', full: on });
@@ -4007,6 +4012,7 @@ async function setFullScreen(on) {
     try { if (on) await document.documentElement.requestFullscreen(); else if (document.fullscreenElement) await document.exitFullscreen(); }
     catch { if (!client.showFull) return { ok: false, text: 'The browser gives full screen only to a key press: press F11.' }; }
   }
+  if (was === on) return { ok: true, text: on ? 'I am already in full screen.' : 'I am already out of full screen.' };
   return { ok: true, text: on ? 'Full screen. To come back, say or write "leave full screen", or press Esc.' : 'Out of full screen.' };
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && client?.full) setFullScreen(false); });

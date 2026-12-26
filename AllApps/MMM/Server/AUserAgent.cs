@@ -227,7 +227,15 @@ public sealed partial class AUserAgent
         }
         pacing = null;
         if (Mpai.Mmm.Client.World.Paces(text) is { } paced) { pacing = paced; Say("A-User", $"I will make {Paced(paced.Count, paced.Way)}. Shall I?"); return; }
-        if (Mpai.Mmm.Client.World.Turning(text) is { } toward) { turning = toward; Say("A-User", $"I will {Turned(toward)}. Shall I?"); return; }
+        if (Mpai.Mmm.Client.World.Turning(text) is { } toward)
+        {
+            // what would change nothing is not asked: it is so (2026-12-26, the user: "it should have said that it was already turned to the door")
+            var (heading, facing, _, _) = Toward(toward);
+            if (heading is null) Say("A-User", $"I see nothing called {toward} to turn to.");
+            else if (toward is not ("left" or "right" or "around" or "round") && Math.Abs(((heading.Value - facing) % 360 + 540) % 360 - 180) < 20) Say("A-User", $"I am already facing the {toward}.");
+            else { turning = toward; Say("A-User", $"I will {Turned(toward)}. Shall I?"); }
+            return;
+        }
         // WHICH EVENT (2026-12-25): a question about the events of a building is asked of Domain Access by the A-User itself, and it says the answer
         if (Mpai.Mmm.Client.Spatial.EventsQuestion(text) is { } building)
         {
@@ -599,10 +607,11 @@ public sealed partial class AUserAgent
     private static string Turned(string what) => what is "left" or "right" or "around" or "round" ? $"turn {what}" : $"turn to the {what}";
 
     // The Persona turns where it stands: by a quarter or a half, or to a door, a person, or a place by its front door.
-    private async Task TurnAsync(string what)
+    // The way the Persona would face to do it (null: nothing of that name is seen), the way it faces now, and where it stands.
+    private (double? Heading, double Facing, double X, double Y) Toward(string what)
     {
         var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
-        if (Where() is not { } at || things.FirstOrDefault(t => (string?)t["ID"] == Persona) is not { } self) { Say("A-User", "I do not know where I am."); return; }
+        if (Where() is not { } at || things.FirstOrDefault(t => (string?)t["ID"] == Persona) is not { } self) return (null, 0, 0, 0);
         double x = (double)self["X"]!, y = (double)self["Y"]!;
         var yaw = what switch { "left" => (double?)self["Yaw"] + 90, "right" => (double?)self["Yaw"] - 90, "around" or "round" => (double?)self["Yaw"] + 180, _ => null };
         var world = World.Load(repo);
@@ -627,7 +636,14 @@ public sealed partial class AUserAgent
                 point = ((double)door["x"]!, (double)door["y"]!);
             if (point is var (px, py)) yaw = MInstance.Heading(px - x, py - y);
         }
-        if (yaw is not { } heading) { Say("A-User", $"I see nothing called {what} to turn to."); return; }
+        return (yaw, (double?)self["Yaw"] ?? 0, x, y);
+    }
+
+    private async Task TurnAsync(string what)
+    {
+        var (yaw, _, x, y) = Toward(what);
+        if (Where() is not { } at || yaw is not { } heading) { Say("A-User", $"I see nothing called {what} to turn to."); return; }
+        var world = World.Load(repo);
         heading = ((heading % 360) + 540) % 360 - 180;
         var centre = World.CentreOf(world, at);
         await MayWalkAsync(at);
