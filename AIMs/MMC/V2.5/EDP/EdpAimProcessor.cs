@@ -609,6 +609,7 @@ public sealed class EdpAimProcessor : IAimProcessor
             var label = gen ?? cat;
             if (!string.IsNullOrWhiteSpace(label)) parts.Add($"{label} ({modality})");
         }
+        Add(eps.TextPersonalStatus?.TextEmotion?.Category, eps.TextPersonalStatus?.TextEmotion?.GeneralAdjectival, "words");          // typed words carry only this and the attitude
         Add(eps.TextPersonalStatus?.TextSocialAttitude?.Category, eps.TextPersonalStatus?.TextSocialAttitude?.GeneralAdjectival, "words");
         Add(eps.SpeechPersonalStatus?.SpeechEmotion?.Category, eps.SpeechPersonalStatus?.SpeechEmotion?.GeneralAdjectival, "voice");
         Add(eps.FacePersonalStatus?.FaceEmotion?.Category, eps.FacePersonalStatus?.FaceEmotion?.GeneralAdjectival, "face");

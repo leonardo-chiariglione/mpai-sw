@@ -15,7 +15,7 @@ static class ThlWeb
     private const string EmailCookie = "thl_email", ProfileCookie = "thl_profile", PrefsCookie = "thl_prefs";
     // THE APPS OF MPAI AS A SERVICE THAT A BROWSER DOES NOT RUN YET: their client is a window or a program of their own (AllApps\THL\Core\OwnClients.cs). They are in the table, as in
     // every Thalia, and their card says so. CAO is the CAV taxi: its client is the MMM world, which a browser opens.
-    private static readonly string[] NotYet = ["CAS", "CPS", "LTP", "AUA"];
+    private static readonly string[] NotYet = ["CAS", "LTP", "AUA"];
     // THE AVATAR APPS (2026-12-20): the Avatar Conference Server and the Avatar Conference App run in a browser through the conference server this host starts (AbvConference.cs)
     private static readonly string[] AbvApps = ["AVS", "VCA"];
     private static readonly string[] AlsoListed = [.. NotYet, "CAO", .. AbvApps];

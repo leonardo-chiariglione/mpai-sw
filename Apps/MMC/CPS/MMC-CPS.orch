@@ -1,5 +1,5 @@
 # =============================================================================
-#  MMC-CPS.orch - Conversation with Personal Status (MPAI-MMC V2.5)
+#  MMC-CPS.orch - Converse with Emotion (the App of MMC-CPS, Conversation with Personal Status, MPAI-MMC V2.5)
 #  Workflow Description Language v0.3, AIF V3.0
 #
 #  One Controller, one Module. The User Agent offers the Controller data identified by
@@ -19,16 +19,19 @@ on Start:
 
     ask Controller to start
 
-    prompt "Conversation with Personal Status: talk with me, and I will answer taking into account how you feel, from your face, your voice and your words."
+    say (OSD-BTO-V1.5:2) "Welcome. Speak, or type and press Enter: I will answer taking into account how you feel, from your face, your voice and your words." give (PAF-PAV-V1.6)
 
     loop until Stop:
 
-        acquire Face (OSD-BVO-V1.5)
+        acquire Face (OSD-BVO-V1.5) = { "VisualQualifier": { "Attributes": { "VisualObjectType": "Face" } } }
 
         acquire UserAudio (OSD-BAO-V1.5) via VAD
              or UserText  (OSD-BTO-V1.5)
 
-        offer Face (OSD-BVO-V1.5:1)
+        # without a camera, or where it is not allowed, the turn goes on from the voice or the words alone
+        branch on Face {
+            offer Face (OSD-BVO-V1.5:1)
+        }
         branch on UserText {
             offer UserText (OSD-BTO-V1.5:1)
             offer MediaSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "InputMedia": "Text" }
@@ -36,7 +39,7 @@ on Start:
             offer UserAudio (OSD-BAO-V1.5:1)
             offer MediaSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "InputMedia": "Speech" }
         }
-        offer MachineID (string:1) = "Conversation with Personal Status"
+        offer MachineID (string:1) = "Converse with Emotion"
 
         ask   MachinePortableAvatar (PAF-PAV-V1.6)
         present MachinePortableAvatar
