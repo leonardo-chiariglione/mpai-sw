@@ -1522,7 +1522,16 @@ function placeIn(world, said) {
 }
 // TO GO SOMEWHERE IS TO BE THERE (2026-12-26, the user: "I said go to the studio which means teleporting"): who is in a car leaves it - the Right to carry the Persona is taken back and the car
 // is told - and is then moved; nobody is asked to get out first.
+// WHERE I SIT IS THE WORLD'S (2026-12-27): a page loaded again knows nothing of it, and reads it from the Vehicle Item of my CAV
+function aboardByWorld() {
+  if (client.aboard) return;
+  const mine = `CAV-My${String(client.name ?? '').replace(/[^\p{L}\p{N}]/gu, '')}-Vehicle`, car = (client.things ?? []).find(t => t.ID === mine);
+  if (!car?.Properties?.Passengers?.includes(`"${client.persona}"`)) return;
+  if (Math.hypot(car.X - client.x, car.Y - client.y) > 1.2) return;      // got out since
+  client.aboard = { taxi: mine, driver: mine.replace(/-Vehicle$/, '') };
+}
 async function leaveRide() {
+  aboardByWorld();
   if (!client.aboard) return;
   await takeBackRight(client.aboard.driver);
   await alight();
@@ -3398,6 +3407,7 @@ function startTaxi() {
   // "GET ON BOARD MY CAV" (2026-12-25: there was no such step, and Leo made up a walk to the Apartment and to Anna): the person's own CAV is called, the person goes out to it, gives it the
   // Right to carry its Persona, and is at its door and in the driver's seat - what speaking to it and touching its door did.
   client.boardMine = async () => {
+    aboardByWorld();
     if (client.aboard) return { ok: true, text: 'I am already on board.' };
     client.say['CAV'] = 'Calling your CAV.';
     const called = await callMyCav(); if (!called.ok) return called;

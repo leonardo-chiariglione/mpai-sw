@@ -84,6 +84,12 @@ public static class Taxis
     {
         ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = taxi, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "Occupancy", ["Value"] = value })
     };
+    // WHO SITS WHERE IS THE WORLD'S (2026-12-27, the user: "the Item placement service knows that i am sitting on the cav. this cannot be undone"): a property of the Vehicle Item, written by
+    // the CAV that carries them: [{"User","Persona","Seat":[x,y]}]. A CAV program started again, a page loaded again and an A-User read it; none works it out again.
+    public static JsonObject Passengers(string vehicle, string value) => new()
+    {
+        ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = vehicle, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "Passengers", ["Value"] = value })
+    };
     public static JsonObject Message(string id, string text) => new()
     {
         ["Header"] = "MMM-MSG-V3.0", ["MInstanceID"] = "MI1", ["MessageID"] = id, ["MessageData"] = new JsonArray(new JsonObject { ["MessageData"] = text })

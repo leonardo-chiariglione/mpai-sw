@@ -234,17 +234,22 @@ async Task<bool> OutsideCameraSees(string user)
 async Task<(string Persona, string Loc, (double X, double Y) Seat)?> OwnerAboard(string user)
 {
     if (!Theirs(user)) return null;
-    var here = latest ?? Pose(sim); var o = origins[LocOf(here)];
+    var here = await VehicleNow() ?? latest ?? Pose(sim); var o = origins[LocOf(here)];
     var r = await process.PerformAsync("MM-Capture", Uc2.C(at: LocOf(here), with: new JsonObject
     {
         ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-inside", ["CartPosition"] = new JsonArray(here.X - o.X, here.Y - o.Y, 1.2), ["Orientation"] = new JsonArray(here.Yaw, 0.0, 0.0)
     }));
-    var seats = new[] { Taxis.FrontSeat, Taxis.FrontRightSeat, Taxis.Seat, Taxis.RearLeftSeat }.Select(q => Taxis.Beside(here.X, here.Y, here.Yaw, q)).ToArray();
+    var offsets = new[] { Taxis.FrontSeat, Taxis.FrontRightSeat, Taxis.Seat, Taxis.RearLeftSeat };
+    var seats = offsets.Select(q => Taxis.Beside(here.X, here.Y, here.Yaw, q)).ToArray();
     var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>() ?? [];
     foreach (var t in things.Where(t => (string?)t["Kind"] == "Persona" && ((string?)t["ID"])?.StartsWith(user, StringComparison.OrdinalIgnoreCase) == true))
         if (t["X"] is { } x && t["Y"] is { } y)
-            foreach (var (q, offset) in seats.Zip(new[] { Taxis.FrontSeat, Taxis.FrontRightSeat, Taxis.Seat, Taxis.RearLeftSeat }))
-                if (Math.Sqrt(Math.Pow((double)x - (q.X - o.X), 2) + Math.Pow((double)y - (q.Y - o.Y), 2)) <= 0.4) return ((string)t["ID"]!, LocOf(here), offset);
+        {
+            // within 0.9 m of a seat it is on board (narrowed to 0.4 on 2026-12-27, the owner on its seat was asked to get in): the nearest seat is its own
+            double Far(int n) => Math.Sqrt(Math.Pow((double)x - (seats[n].X - o.X), 2) + Math.Pow((double)y - (seats[n].Y - o.Y), 2));
+            var near = Enumerable.Range(0, seats.Length).MinBy(Far);
+            if (Far(near) <= 0.9) return ((string)t["ID"]!, LocOf(here), offsets[near]);
+        }
     return null;
 }
 if (asTaxi)
@@ -502,6 +507,27 @@ try
         }
         catch (Exception e) { Console.WriteLine($"The HCI A-User did not start ({e.Message}): the dialogue of the CAV answers alone."); hci = null; }
     }
+// Who the world says is on board when this program starts: taken as it is. One recorded that has since got out stands away from the car, and is not taken.
+async Task TakeWhoIsOnBoard()
+{
+    var here = await VehicleNow() ?? latest ?? Pose(sim); var at = LocOf(here); var o = origins[at];
+    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: at, with: new JsonObject
+    {
+        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-aboard", ["CartPosition"] = new JsonArray(here.X - o.X, here.Y - o.Y, 1.2), ["Orientation"] = new JsonArray(here.Yaw, 0.0, 0.0)
+    }));
+    var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().ToList() ?? [];
+    if ((string?)things.FirstOrDefault(t => (string?)t["ID"] == vehicle)?["Properties"]?["Passengers"] is not { Length: > 0 } kept) return;
+    foreach (var one in (JsonNode.Parse(kept) as JsonArray ?? []).OfType<JsonObject>())
+    {
+        var (user, persona) = ((string?)one["User"], (string?)one["Persona"]);
+        if (user is null || persona is null || one["Seat"] is not JsonArray { Count: 2 } s) continue;
+        if (things.FirstOrDefault(t => (string?)t["ID"] == persona) is not { } t || t["X"] is not { } x || t["Y"] is not { } y
+            || Math.Sqrt(Math.Pow((double)x - (here.X - o.X), 2) + Math.Pow((double)y - (here.Y - o.Y), 2)) > 1.2) continue;
+        ride.Board(user, new Rider(persona, (string?)t["At"] ?? at, ((double)s[0]!, (double)s[1]!)));
+        Console.WriteLine($"  {persona} is on board, as the world has it");
+    }
+}
+    if (listen) await TakeWhoIsOnBoard();
     var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async rider =>
     {   // the passenger on board is moved onto its seat by the CAV, under the Right its User gave it (2026-12-10)
         // where the vehicle IS (2026-12-12: from the start of the route it put Philip at the north end of Rank Street, behind the taxis): its Item, as the M-Instance has it
@@ -606,6 +632,7 @@ finally
             var r = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: LocOf(spot), with: Attitude(spot, rider.Persona + "-out")));
             Console.WriteLine($"  {user} did not get out: {rider.Persona} set down beside the door ({r.Http})");
         }
+        ride.Riders.Clear(); await ride.Keep(process, vehicle);
         await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));
     }
     if (asTaxi)
@@ -821,7 +848,7 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
     var paid = new HashSet<string>();                                              // the passengers that paid the fare
     Task<bool> TakeAboard(string who, (string Persona, string Loc, (double X, double Y) Seat) inside)
     {   // the owner was on board when this program started: it is the passenger, with no word about a door
-        if (!ride.Riders.ContainsKey(who)) { ride.Board(who, new Rider(inside.Persona, inside.Loc, inside.Seat)); Console.WriteLine($"  {inside.Persona} was on board when the CAV started: its words are the passenger's"); }
+        if (!ride.Riders.ContainsKey(who)) { ride.Board(who, new Rider(inside.Persona, inside.Loc, inside.Seat)); _ = ride.Keep(process, vehicle); Console.WriteLine($"  {inside.Persona} was on board when the CAV started: its words are the passenger's"); }
         return Task.FromResult(true);
     }
     while (!stop.IsCancellationRequested && !cabin.Finished.IsCompleted)
@@ -888,6 +915,7 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                         continue;
                     }
                     var rider = new Rider(persona, at, place); ride.Board(from, rider);
+                    await ride.Keep(process, vehicle);
                     await seat(rider);
                     var r = await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));
                     Console.WriteLine($"  {from}: {persona} is on board; the door is closed ({r.Http})");
@@ -895,7 +923,7 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                     await ride.Tell(process, from, new JsonObject { ["Say"] = wanted is null ? "Welcome aboard. Where would you like to go?" : "Welcome aboard." });
                     if (wanted is not null) cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium"));
                 }
-                else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) ride.Riders.TryRemove(from, out _);
+                else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) { if (ride.Riders.TryRemove(from, out _)) await ride.Keep(process, vehicle); }
                 // WHAT THE PASSENGER ON BOARD SAYS TO THE CAV IN WRITING (2026-12-10, "Taxi, ..."; 2026-12-07 it took only a destination): the CAV hears it as the passenger's words
                 else if (words.Length > 0 && ride.Riders.ContainsKey(from))
                 {
@@ -1101,6 +1129,13 @@ sealed class Ride
     public readonly System.Collections.Concurrent.ConcurrentDictionary<string, Rider> Riders = new(StringComparer.OrdinalIgnoreCase);     // the passengers on board, by User
     public volatile bool Boarded;                      // somebody has got on: the drive may start
     public void Board(string user, Rider rider) { Riders[user] = rider; Boarded = true; }
+    // who sits where, written on the Vehicle Item at every change
+    public async Task Keep(MmmClient process, string vehicle)
+    {
+        var list = new JsonArray(Riders.Select(r => (JsonNode)new JsonObject { ["User"] = r.Key, ["Persona"] = r.Value.Persona, ["Seat"] = new JsonArray(r.Value.Seat.X, r.Value.Seat.Y) }).ToArray());
+        var r0 = await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.Passengers(vehicle, list.ToJsonString())]));
+        if (r0.Http != 200) Console.WriteLine($"  who is on board could not be written on {vehicle}: {r0.Http} {r0.Response.PaStatus?.Detail}");
+    }
     // the seat a User has, else the first free one; none when all are taken
     public (double X, double Y)? SeatFor(string user, bool personal, bool owner)
     {

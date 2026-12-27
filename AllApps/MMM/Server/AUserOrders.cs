@@ -129,7 +129,7 @@ public sealed partial class AUserAgent
     private string Who(string target) => string.Equals(target, HName, StringComparison.OrdinalIgnoreCase) ? "me" : Spot(target);
 
     // What this A-User does itself and not its Module: with its body, a door to close, and going to a thing or a person it sees.
-    private bool Own(OrderReader.Said p) => BoardingSaid(p.Words) || aboard is not null && (p.Action is "leave" || MeansOf(p.Action) is not null || p.Action is "go to") || p.Action switch
+    private bool Own(OrderReader.Said p) => BoardingSaid(p.Words) || (aboard ??= CarriedBy()) is not null && (p.Action is "leave" || MeansOf(p.Action) is not null || p.Action is "go to") || p.Action switch
     {
         "wait" => p.Target.Length == 0 && !Regex.IsMatch(p.Words, @"\b(until|till|while|for (?!a\b))", RegexOptions.IgnoreCase),
         "stop" or "sit" or "sit in" or "stand up" or "close" or "turn to" or "turn left" or "turn right" or "turn around" or "stand between" or "stand behind" => true,

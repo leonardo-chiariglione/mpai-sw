@@ -10,6 +10,13 @@ public sealed partial class AUserAgent
 {
     private string? aboard;      // the CAV Process carrying this A-User
 
+    // the CAV this A-User is on, as the world has it: a world or an A-User started again remembers nothing of it
+    private string? CarriedBy()
+    {
+        var owner = (m.HumanOf(User) ?? "").Replace("-human", "");
+        return m.Get(PersonalCavs.VehicleOf(owner))?.Properties.GetValueOrDefault("Passengers") is { } kept && kept.ToString().Contains($"\"{Persona}\"", StringComparison.Ordinal) ? "CAV-" + PersonalCavs.Who(owner) : null;
+    }
+
     private static bool BoardingSaid(string words) =>
         Regex.IsMatch(words, @"\b(board|aboard)\b|\b(get|hop|climb|step|sit)\b[^,.;]*\b(in|into|inside|on)\b[^,.;]*\b(cav|car)\b", RegexOptions.IgnoreCase)
         && Regex.IsMatch(words, @"\b(cav|car)\b", RegexOptions.IgnoreCase)
