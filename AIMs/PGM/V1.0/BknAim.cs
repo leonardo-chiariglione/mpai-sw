@@ -204,7 +204,8 @@ public sealed class BknAim : PgmAim
     }
 
     private string? _asker;      // somebody whose request was reported to the human, and waits for the answer
-    private int _answered;       // how many times others were answered since the human's last command: two A-Users do not talk for ever
+    private int _answered;       // how many ANSWERS were given to others since the human's last command: two A-Users do not talk for ever
+    private const int MostAnswers = 20;
 
     private int _company;        // the things a visitor kept company has said
 
@@ -224,8 +225,7 @@ public sealed class BknAim : PgmAim
         if (company) speaker = speaker[OthersSpeech.Company.Length..];
         _company = company ? _company + 1 : 0;
         company &= _company <= 40;      // no conversation is for ever
-        if (said.Length == 0 || OthersSpeech.IsStock(said) || !company && _answered >= 2) return [(_response, response)];
-        _answered++;
+        if (said.Length == 0 || OthersSpeech.IsStock(said) || !company && _answered >= MostAnswers) return [(_response, response)];
         // THE SPEAKER IS NOT RECOGNISED as a human recognises somebody known (2026-12-07): its human is told what was said, by the visitor (when the command is about one) or by somebody,
         // never under a name the A-User did not recognise.
         var whom = System.Text.RegularExpressions.Regex.IsMatch(order, @"\bvisitor\b|\b(?:when|if)\b[^,]*\b(?:bell|rings?|knocks?)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? "The visitor" : "Somebody";
@@ -273,6 +273,8 @@ public sealed class BknAim : PgmAim
                 break;
         }
 
+        // an answer is counted when one is given, not for every thing heard (2026-12-27: Pete had heard two things and ignored "How are you today?")
+        if (reply.Length > 0) _answered++;
         var fr = new JsonObject { ["Header"] = "PGM-FRS-V1.0" };
         session.Stamp(fr);
         fr["FinalResponseID"] = NewId("frs");

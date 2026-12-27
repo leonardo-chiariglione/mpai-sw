@@ -21,6 +21,8 @@ public static class OthersSpeech
     {
         var o = order.ToLowerInvariant();
         var s = said.ToLowerInvariant().Replace('’', '\'');
+        // a courtesy asks for nothing to be done (2026-12-27: "Please make yourself at home. How are you today?" is talk)
+        s = Regex.Replace(s, @"\b(?:please )?(?:make yourself (?:at home|comfortable)|feel free|be my guest)\b", "");
         // not to do, or not to tell, something: against, when the order asks for it
         foreach (Match no in Regex.Matches(s, @"\b(?:do not|don't|dont|never|stop)\s+(\w+?)(?:ing)?\b"))
             if (Regex.IsMatch(o, @"\b" + no.Groups[1].Value)) return Kind.Against;
@@ -36,5 +38,6 @@ public static class OthersSpeech
     public static bool AsksWho(string said) => Regex.IsMatch(said, @"\bwho are you\b|\bwho is (?:it|there|this)\b|\byour (?:name|identity)\b", RegexOptions.IgnoreCase);
 
     // What an A-User says by this rule is not answered again.
-    public static bool IsStock(string said) => said.Trim() is MayNot or WillReport or Will || said.StartsWith("All right: when ", System.StringComparison.Ordinal);
+    public static bool IsStock(string said) => said.Trim() is MayNot or WillReport or Will || said.StartsWith("All right: when ", System.StringComparison.Ordinal)
+        || said.Trim().EndsWith("Shall I?", System.StringComparison.Ordinal);      // asked of its own human, not of whoever hears it
 }
