@@ -52,6 +52,8 @@
   #over .box { background:#161b22; border:1px solid var(--line); border-radius:10px; padding:18px 22px; width:min(720px,92vw); max-height:86vh; display:flex; flex-direction:column; gap:10px; color:#e6edf3; }
   #overMinutes { white-space:pre-wrap; overflow:auto; max-height:56vh; background:#0d1117; padding:10px; border-radius:6px; margin:0; }
   @media (max-width:520px) { #view { right:0; bottom:46% } #side { top:54%; width:auto; left:0; border-left:0; border-top:1px solid var(--line); } }
+  #subs { position: absolute; left: 8%; right: 8%; bottom: 40px; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+  #subs div { background: rgba(0,0,0,.78); color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 19px; text-align: center; }
 </style>
 <script type="importmap">
 { "imports": { "three": "./lib/three/three.module.js", "three/addons/": "./lib/three/addons/" } }
@@ -65,7 +67,7 @@
   <div id="err"></div>
 </div>
 <div id="app">
-  <div id="view"><div id="status"></div></div>
+  <div id="view"><div id="status"></div><div id="subs" aria-live="polite"></div></div>
   <div id="side">
     <div id="chair" style="display:none"><h2>Organiser</h2>
       <div id="invite" style="border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px"><b>Invite participants</b>
@@ -84,7 +86,7 @@
 </div>
 <div id="over"><div class="box"><h2 id="overText" style="margin:0"></h2><pre id="overMinutes"></pre><div><a id="overFile" href="api/minutes" download style="display:none">Download the minutes</a> <span id="overNote"></span></div></div></div>
 <script src="mpai-units.js"></script>
-<script type="module" src="app.js?v=21"></script>
+<script type="module" src="app.js?v=22"></script>
 </body>
 </html>
 

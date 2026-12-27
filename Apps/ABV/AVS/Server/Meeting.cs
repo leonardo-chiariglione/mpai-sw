@@ -51,6 +51,7 @@ public sealed class Meeting : IDisposable
     private readonly List<Participant> participants = [];
     private readonly List<string> minutes = [];
     private readonly Whisper whisper;
+    private readonly Subtitles subtitles;
     private readonly string root;
     private readonly AimModule avs;
     public IReadOnlyList<AvatarInfo> Avatars { get; }
@@ -68,6 +69,7 @@ public sealed class Meeting : IDisposable
         avs = new AimModule(root, AvsAim, new Dictionary<string, string>(), Make, [PdxAim, PmxAim]);
         Avatars = avatars;
         this.whisper = whisper;
+        subtitles = new Subtitles(root);
         // The secretary is there from the start: a pure avatar, seated by the server.
         var secretary = new Participant { Id = SecretaryId, Avatar = SecretaryAvatar, Seat = SecretarySeat, Secretary = true };
         secretary.Vct = new AimModule(root, VctAim, new Dictionary<string, string>(), Make);
@@ -136,6 +138,7 @@ public sealed class Meeting : IDisposable
     public void Dispose()
     {
         avs.Dispose();
+        subtitles.Dispose();
         List<Participant> all; lock (gate) all = participants.ToList();
         foreach (var p in all) { p.Vct?.Dispose(); p.Vcr?.Dispose(); }
     }
@@ -205,6 +208,7 @@ public sealed class Meeting : IDisposable
             who.Vct = new AimModule(root, VctAim, new Dictionary<string, string>(), Make);
             who.Vcr = new AimModule(root, VcrAim, new Dictionary<string, string>(), Make);
             participants.Add(who);
+            if (who.Lang != "auto" && participants.Any(x => !x.Secretary && x.Lang != "auto" && x.Lang != who.Lang)) _ = subtitles.Start();      // two languages at the table
             Introduce(who);
             foreach (var q in participants.Where(p => p != who)) Take(who, q.Introduced!);      // the newcomer's VCR learns who is there
             Deliver(who.Introduced!);                                                           // and everybody's, who has come
@@ -330,7 +334,20 @@ public sealed class Meeting : IDisposable
         var text = await whisper.TranscribeAsync(pcm, who.Lang);
         if (text.Length < 2) return;
         AddMinute($"{who.Id}: {text}");
+        _ = Subtitle(who, text);
         await Broadcast(new JsonObject { ["t"] = "minutes", ["text"] = MinutesText() });
+    }
+
+    // Each listener who speaks another language is given what was said in its own; one translation for each language.
+    private async Task Subtitle(Participant who, string text)
+    {
+        if (who.Lang == "auto") return;
+        foreach (var listeners in Humans().Where(c => c != who && c.Lang != "auto" && c.Lang != who.Lang).GroupBy(c => c.Lang))
+        {
+            var words = await subtitles.TranslateAsync(text, who.Lang, listeners.Key);
+            var message = new JsonObject { ["t"] = "subtitle", ["from"] = who.Id, ["text"] = words ?? text, ["lang"] = words is null ? who.Lang : listeners.Key, ["translated"] = words is not null };
+            foreach (var c in listeners) await SendText(c, message.DeepClone());
+        }
     }
 
     public void AddMinute(string line) { lock (gate) { if (SecretaryOn && !Ended) minutes.Add(line); } }

@@ -464,6 +464,7 @@ function start(name, avatar, withMic) {
       else if (withMic) startMic().catch(e => { console.warn('microphone', e); status('no microphone: ' + e.message); });
     } else if (m.t === 'scene') onScene(m);
     else if (m.t === 'chat') log(m.from, m.text);
+    else if (m.t === 'subtitle') subtitle(m);
     else if (m.t === 'minutes') { const el = $('minutes'); const stick = el.scrollTop + el.clientHeight >= el.scrollHeight - 8; typingUntil = Math.max(performance.now(), typingUntil) + Math.min(6000, Math.max(0, m.text.length - el.textContent.length) * 45); el.textContent = m.text; if (stick) el.scrollTop = 1e9; }
     else if (m.t === 'secretary') { const b = $('secBtn'); if (b) b.textContent = m.on ? 'Secretary: on' : 'Secretary: off'; }
     else if (m.t === 'removed') { conferenceOver = true; ended(m.text, null); }
@@ -521,6 +522,15 @@ function ended(text, m) {
     const a = $('overFile'); a.href = at(m.file || '/api/minutes'); a.style.display = '';
     $('overNote').textContent = iAmChair ? 'The minutes are also kept in your Downloads folder (MPAI ABV).' : '';
   } else { $('overMinutes').textContent = ''; $('overFile').style.display = 'none'; $('overNote').textContent = ''; }
+}
+// TRANSLATED SUBTITLES: what somebody who speaks another language has said, in mine, at the foot of the room; a line stays 10 seconds (longer when it is long). Where it could
+// not be translated it is shown as it was said, with the language.
+function subtitle(m) {
+  const box = $('subs'), line = document.createElement('div'), who = document.createElement('b');
+  who.textContent = m.from + (m.translated ? '' : ' (' + m.lang + ', not translated)') + ': ';
+  line.append(who, document.createTextNode(m.text)); line.lang = m.lang; box.append(line);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => line.remove(), Math.max(10000, m.text.length * 90));
 }
 function sendChat() { const v = $('chatIn').value.trim(); if (v && ws?.readyState === 1) { ws.send(JSON.stringify({ t: 'chat', text: v })); $('chatIn').value = ''; } }
 $('chatBtn').onclick = sendChat;
