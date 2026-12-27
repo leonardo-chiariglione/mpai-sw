@@ -1054,37 +1054,23 @@ public sealed class MasServer
         JsonNode? body = null;
         try { body = await JsonNode.ParseAsync(ctx.Request.Body); } catch (System.Text.Json.JsonException) { }
         string F(string name) => (string?)body?[name] ?? "";
-        if (segs[1] == "Decide") { await Decide(ctx, body); return; }
         // WHAT WAS TURNED DOWN, WHEN AND WHY (2026-12-08: an invited person could not enter and the log said nothing). Never a password or a code.
         void Refused(string why) => Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} {segs[1]} refused for '{new string(F("Email").Where(c => !char.IsControl(c)).Take(254).ToArray())}': {why}");
-        // A REGISTRATION OF SOMEBODY NOT YET ON THE LIST (2026-12-15): not turned down. It is kept (registration-requests.txt, beside the list of invited people) for whoever invites people,
-        // no code is sent and no account is made; the person is told a message will confirm the registration. Everything else for such an email is refused as before.
-        // 2026-12-16: the person proves the email first, with a code sent to it, as an invited person does; only when the code comes back is the request kept and the notice sent to whoever
-        // invites people, and the person is thanked. The account made by the code cannot be used (every route checks the list) until the person is enabled.
-        if (segs[1] is "Register" or "Confirm" && !Invited(F("Email")))
+        // REGISTRATION (2026-12-27, the user: "a user inserts email and password, receives confirmations code, enters confirmation code. the user is registered"): the right code puts the
+        // email on the list and the person is in - nobody approves. The list stays the record of who is registered (the MMM reads it too). An email not yet on it may only register: the
+        // codes sent to such emails stay limited (once a minute each, 30 an hour in all), so that the page cannot fill somebody's mailbox.
+        var newcomer = !Invited(F("Email"));
+        if (newcomer && accounts.Proven(F("Email"))) { Admit(F("Email")); newcomer = false; }          // proved the email before this rule, and was waiting
+        if (newcomer && segs[1] == "Register")
         {
             var asked = F("Email").Trim();
             if (asked.Length is < 3 or > 254 || !asked.Contains('@') || asked.Any(char.IsControl))
             { await Write(ctx, 400, "application/json", Json(new { Ok = false, Message = "Write a valid email address." })); return; }
-            const string thanks = "Thank you for your registration. You will receive further confirmation.";
-            if (segs[1] == "Confirm")
-            {
-                var conf = accounts.Confirm(asked, F("Code"));
-                if (!conf.Ok) { Refused(conf.Message); await Write(ctx, 400, "application/json", Json(new { conf.Ok, conf.Message })); return; }
-                KeepRequest(asked);
-                Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} Register confirmed by '{asked}', not on the list: kept for the invitations.");
-                await Write(ctx, 200, "application/json", Json(new { Ok = true, Pending = true, Message = thanks }));
-                return;
-            }
-            if (accounts.Exists(asked)) { await Write(ctx, 200, "application/json", Json(new { Ok = true, Pending = true, Message = thanks })); return; }
             if (!MayAskCode(asked)) { await Write(ctx, 429, "application/json", Json(new { Ok = false, Message = "A code was sent a moment ago: look for it in your email, or try again in a minute." })); return; }
-            var rr = Mailed(() => accounts.Register(asked, F("Password")), true);
-            await Write(ctx, rr.Ok ? 200 : 400, "application/json", Json(new { rr.Ok, rr.Message }));
-            return;
         }
-        if (segs[1] is "Register" or "Confirm" or "Login" or "Recover" or "Reset" or "AskUnlock" && !Invited(F("Email")))
+        if (newcomer && segs[1] is "Login" or "Recover" or "Reset" or "AskUnlock")
         {
-            Refused("this email is not on the list of invited people.");
+            Refused("this email is not registered.");
             await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "This email is not registered. Choose \"I have no account\" to register." }));
             return;
         }
@@ -1102,7 +1088,7 @@ public sealed class MasServer
         switch (segs[1])
         {
             case "Register": r = Mailed(() => accounts.Register(F("Email"), F("Password")), true); break;
-            case "Confirm": r = accounts.Confirm(F("Email"), F("Code")); break;
+            case "Confirm": r = accounts.Confirm(F("Email"), F("Code")); if (r.Ok) Admit(F("Email")); break;
             case "Recover": r = Mailed(() => accounts.Recover(F("Email")), false); break;
             case "Reset": r = accounts.Reset(F("Email"), F("Code"), F("Password")); break;
             case "AskUnlock": r = Mailed(() => accounts.AskUnlock(F("Email"), guesser), false); break;
@@ -1127,7 +1113,7 @@ public sealed class MasServer
     // N-74: a Controller session (an App's run) only for a person signed in; see MasServerConfig.RequireSession.
     public bool RequireSession { get; init; }
 
-    // INVITED PEOPLE ONLY (THL Web, 2026-12-04): where a list of emails is given (one per line; read each time, so that it can be changed while the Service runs), only they
+    // THE REGISTERED PEOPLE (THL Web, 2026-12-04; open registration 2026-12-27): where a list of emails is given (one per line; read each time, so that it can be changed while the Service runs), only they
     // register, sign in, recover a password and are served; a session of anybody else counts as none. No list: everybody, as before.
     public string? AllowedEmailsFile { get; init; }
     private bool Invited(string email)
@@ -1153,101 +1139,17 @@ public sealed class MasServer
             return true;
         }
     }
-    // The mailbox of the Service (the one of the codes), used to tell whoever invites people that somebody asked to register. The addresses to tell are in registration-notify.txt, one per
-    // line, beside the list of invited people (not in the repository, as the list is not).
-    public IMailSender? Mailer { get; init; }
-    private void KeepRequest(string email)
+    // puts an email on the list of the registered, once; its code has been proved
+    private void Admit(string email)
     {
-        if (AllowedEmailsFile is not { Length: > 0 } list) return;
-        try
-        {
-            var folder = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(list)) ?? ".";
-            var file = System.IO.Path.Combine(folder, "registration-requests.txt");
-            lock (requestsLock)
-            {
-                var have = System.IO.File.Exists(file) ? System.IO.File.ReadAllLines(file) : Array.Empty<string>();
-                if (have.Length >= 5000 || have.Any(l => l.Split('\t').Last().Trim().Equals(email, StringComparison.OrdinalIgnoreCase))) return;     // once each; a flood does not fill the disk
-                System.IO.File.AppendAllText(file, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}\t{email}{Environment.NewLine}");
-            }
-            var tell = System.IO.Path.Combine(folder, "registration-notify.txt");
-            if (Mailer is not null && System.IO.File.Exists(tell))
-                foreach (var to in System.IO.File.ReadAllLines(tell).Select(l => l.Trim()).Where(l => l.Contains('@') && !l.Any(char.IsControl)).Take(5))
-                {
-                    var target = to;
-                    _ = Task.Run(() =>
-                    {
-                        try { Mailer.Send(target, "Thalia: a registration to decide", $"{email} asked to register at Thalia on {DateTime.Now:yyyy-MM-dd HH:mm}. The person proved the email with a code, but the email is not on the list of invited people, so it cannot sign in yet.\n\nTo decide, open this link and press Yes (the person is enabled and told by email) or No (nothing happens):\n{PublicUrl}/decide?t={MakeDecisionToken(email)}\n\nThe link is valid for 30 days. Opening it changes nothing until you press a button."); }
-                        catch (Exception e) { Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} the notice of a registration could not be sent: {e.GetBaseException().Message}"); }
-                    });
-                }
-        }
-        catch (System.IO.IOException) { }
-    }
-    // THE DECISION OF A REGISTRATION (2026-12-15): the notice carries a link whose token (the email and its expiry, signed with a key kept beside the list) lets whoever holds it enable that one
-    // email, or not. The page of the link only shows the question; the Yes and the No are a POST, so that a program that opens the links of a mail changes nothing.
-    private static string PublicUrl => (Environment.GetEnvironmentVariable("THALIA_PUBLIC_URL") is { Length: > 0 } u ? u : "https://thalia.mpai.community:4443").TrimEnd('/');
-    private static string B64(byte[] b) => Convert.ToBase64String(b).TrimEnd('=').Replace('+', '-').Replace('/', '_');
-    private static byte[] UnB64(string s) { s = s.Replace('-', '+').Replace('_', '/'); return Convert.FromBase64String(s + new string('=', (4 - s.Length % 4) % 4)); }
-    private byte[] DecisionKey()
-    {
-        var file = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(AllowedEmailsFile!)) ?? ".", "registration-secret.key");
+        if (AllowedEmailsFile is not { Length: > 0 } file) return;
         lock (requestsLock)
         {
-            if (System.IO.File.Exists(file)) return Convert.FromBase64String(System.IO.File.ReadAllText(file).Trim());
-            var k = System.Security.Cryptography.RandomNumberGenerator.GetBytes(32);
-            System.IO.File.WriteAllText(file, Convert.ToBase64String(k));
-            return k;
+            if (Invited(email)) return;
+            var text = System.IO.File.Exists(file) ? System.IO.File.ReadAllText(file) : "";
+            System.IO.File.AppendAllText(file, (text.Length > 0 && !text.EndsWith('\n') ? Environment.NewLine : "") + email.Trim() + Environment.NewLine);
         }
-    }
-    private string MakeDecisionToken(string email)
-    {
-        var payload = B64(System.Text.Encoding.UTF8.GetBytes(email + "\t" + DateTimeOffset.UtcNow.AddDays(30).ToUnixTimeSeconds()));
-        return payload + "." + B64(System.Security.Cryptography.HMACSHA256.HashData(DecisionKey(), System.Text.Encoding.UTF8.GetBytes(payload)));
-    }
-    private string? EmailOfDecisionToken(string token)
-    {
-        try
-        {
-            if (AllowedEmailsFile is not { Length: > 0 }) return null;
-            var parts = token.Split('.'); if (parts.Length != 2) return null;
-            var want = System.Security.Cryptography.HMACSHA256.HashData(DecisionKey(), System.Text.Encoding.UTF8.GetBytes(parts[0]));
-            if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(want, UnB64(parts[1]))) return null;
-            var fields = System.Text.Encoding.UTF8.GetString(UnB64(parts[0])).Split('\t');
-            return fields.Length == 2 && long.TryParse(fields[1], out var exp) && DateTimeOffset.UtcNow.ToUnixTimeSeconds() <= exp ? fields[0] : null;
-        }
-        catch (FormatException) { return null; }
-    }
-    private async Task Decide(HttpContext ctx, JsonNode? body)
-    {
-        static string Json(object o) => System.Text.Json.JsonSerializer.Serialize(o);
-        var email = EmailOfDecisionToken((string?)body?["Token"] ?? "");
-        if (email is null) { await Write(ctx, 400, "application/json", Json(new { Ok = false, Message = "This link is not valid, or it has expired." })); return; }
-        var decision = ((string?)body?["Decision"] ?? "").ToLowerInvariant();
-        var enabled = Invited(email);
-        if (decision.Length == 0) { await Write(ctx, 200, "application/json", Json(new { Ok = true, Email = email, Enabled = enabled, Message = enabled ? "This email is already enabled." : "This email asked to register." })); return; }
-        var folder = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(AllowedEmailsFile!)) ?? ".";
-        if (decision == "no")
-        {
-            lock (requestsLock) System.IO.File.AppendAllText(System.IO.Path.Combine(folder, "registration-decided.txt"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}\t{email}\tno{Environment.NewLine}");
-            Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} registration of '{email}' not enabled.");
-            await Write(ctx, 200, "application/json", Json(new { Ok = true, Email = email, Enabled = enabled, Message = "Not enabled. Nothing was sent." })); return;
-        }
-        if (decision != "yes") { await Write(ctx, 400, "application/json", Json(new { Ok = false, Message = "Say Yes or No." })); return; }
-        if (enabled) { await Write(ctx, 200, "application/json", Json(new { Ok = true, Email = email, Enabled = true, Message = "Already enabled. Nothing more was sent." })); return; }
-        lock (requestsLock)
-        {
-            var text = System.IO.File.Exists(AllowedEmailsFile!) ? System.IO.File.ReadAllText(AllowedEmailsFile!) : "";
-            System.IO.File.AppendAllText(AllowedEmailsFile!, (text.Length > 0 && !text.EndsWith('\n') ? Environment.NewLine : "") + email + Environment.NewLine);
-            System.IO.File.AppendAllText(System.IO.Path.Combine(folder, "registration-decided.txt"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}\t{email}\tyes{Environment.NewLine}");
-        }
-        Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} registration of '{email}' enabled.");
-        var sent = "The person was told by email.";
-        var made = Accounts?.Exists(email) == true;       // the person gave the code already: the account is there, only the list was missing
-        try { Mailer?.Send(email, "Your registration to Thalia is confirmed", made
-            ? $"Your registration to Thalia, the demo service of AI-based applications based on MPAI standards, is confirmed.\n\nOpen {PublicUrl} and sign in with this email address and the password you chose."
-            : $"Your registration to Thalia, the demo service of AI-based applications based on MPAI standards, is confirmed.\n\nOpen {PublicUrl}, choose \"I have no account\", and register with this email address and a password. A code is sent to this address; give it back and your account is made."); }
-        catch (Exception e) { sent = "The email to the person could not be sent: " + e.GetBaseException().Message; }
-        await Write(ctx, 200, "application/json", Json(new { Ok = true, Email = email, Enabled = true, Message = "Enabled. " + sent }));
+        Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} '{email.Trim()}' is registered.");
     }
     private ThaliaAccounts.Session? SessionFor(HttpContext ctx)
     {

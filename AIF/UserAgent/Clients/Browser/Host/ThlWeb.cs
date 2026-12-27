@@ -748,51 +748,21 @@ static class ThlWeb
                     var r = await Ask(ctx, HttpMethod.Delete, "Private/" + Uri.EscapeDataString(appName) + (key.Length > 0 ? "/" + Uri.EscapeDataString(key) : ""), session: mine);
                     return Results.Json(new { ok = r.Status == 200, text = Said(r, r.Status == 200 ? "Deleted." : "Not deleted.") });
                 }
-                case "decide":
-                {
-                    // the Yes or the No of a registration, from the link of the notice (the token says which email and is signed by the Service)
-                    var r = await Ask(ctx, HttpMethod.Post, "Account/Decide", new JsonObject { ["Token"] = (string?)given["Token"] ?? "", ["Decision"] = (string?)given["Decision"] ?? "" });
-                    var j = r.Body as JsonObject;
-                    return Results.Json(new { ok = r.Status == 200, text = Said(r, "Not done."), email = (string?)j?["Email"], enabled = (bool?)j?["Enabled"] == true });
-                }
                 case "register" or "confirm" or "recover" or "reset" or "askunlock" or "unlock":
                 {
                     var route = step switch { "register" => "Register", "confirm" => "Confirm", "recover" => "Recover", "reset" => "Reset", "askunlock" => "AskUnlock", _ => "Unlock" };
                     var r = await Ask(ctx, HttpMethod.Post, "Account/" + route, new JsonObject { ["Email"] = F("Email"), ["Code"] = F("Code"), ["Password"] = password });
                     var text = Said(r, r.Status == 200 ? "Done." : "Not done.");
-                    // an email not yet on the list of invited people: after its code the registration is kept by the Service and a message will confirm it (the person is thanked, not signed in)
-                    var waits = step is "register" or "confirm" && r.Status == 200 && r.Body is JsonObject pb && (bool?)pb["Pending"] == true;
-                    if (waits) return Results.Json(new { ok = true, text, pending = true });
                     // a registration confirmed, or a new password set: the person is signed in with it at once
                     if (r.Status == 200 && step is "confirm" or "reset" && password.Length > 0)
                     {
                         var after = await SignIn(ctx, F("Email"), password);
                         return Results.Json(new { ok = after.Ok, text = after.Ok ? text : text + " " + after.Text, wait = after.Wait });
                     }
-                    return Results.Json(new { ok = r.Status == 200, text, pending = false });
+                    return Results.Json(new { ok = r.Status == 200, text });
                 }
                 default: return Results.NotFound();
             }
-        });
-
-        // THE PAGE OF THE DECISION (the link of the notice of a registration): it only asks; the buttons POST to /api/account/decide
-        app.MapGet("/decide", (HttpContext ctx) =>
-        {
-            ctx.Response.Headers.CacheControl = "no-store";
-            return Results.Content(@"<!doctype html><html lang=""en""><head><meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width,initial-scale=1""><title>Thalia: a registration to decide</title>
-<style>body{font:17px system-ui,Segoe UI,sans-serif;max-width:560px;margin:12vh auto;padding:0 18px;color:#000}button{font:inherit;padding:10px 26px;margin-right:12px;border-radius:8px;border:1px solid #5b6273;cursor:pointer}#yes{background:#08752b;color:#fff;border-color:#08752b}</style></head>
-<body><h2>Thalia: a registration to decide</h2><p id=""q"">...</p><p id=""b"" hidden><button id=""yes"">Yes, enable</button><button id=""no"">No</button></p>
-<script>
-const t = new URLSearchParams(location.search).get('t') || '', q = document.getElementById('q'), b = document.getElementById('b');
-const ask = async d => (await fetch('/api/account/decide', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ Token: t, Decision: d }) })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
-(async () => {
-  const r = await ask('');
-  if (!r.ok) { q.textContent = r.text; return; }
-  if (r.enabled) { q.textContent = r.email + ' is already enabled.'; return; }
-  q.textContent = r.email + ' asked to register at Thalia. Enable this email? If you press Yes, the person is told by email.'; b.hidden = false;
-  for (const [id, d] of [['yes', 'yes'], ['no', 'no']]) document.getElementById(id).onclick = async () => { b.hidden = true; q.textContent = '...'; const x = await ask(d); q.textContent = x.text; };
-})();
-</script></body></html>", "text/html; charset=utf-8");
         });
 
         app.MapGet("/api/account/private", async Task<IResult> (HttpContext ctx) =>

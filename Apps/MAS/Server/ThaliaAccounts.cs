@@ -51,6 +51,8 @@ public sealed class ThaliaAccounts
     private static bool LooksLikeEmail(string e) => e.Length is > 3 and < 255 && e.IndexOf('@') is > 0 and var at && at < e.Length - 3 && e.IndexOf('.', at) > at + 1 && !e.Any(char.IsWhiteSpace);
 
     public bool Exists(string email) => accounts.Find(email) is not null;
+    // an account whose email was proved with its code
+    public bool Proven(string email) => accounts.Find(Normal(email)) is { Verified: true };
 
     // ---- registration, with the code sent to the email ------------------------------------------------------------------------------------------------------------------
     public (bool Ok, string Message) Register(string email, string password)

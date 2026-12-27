@@ -489,7 +489,6 @@ internal static class Program
             Accounts  = new ThaliaAccounts(Path.Combine(accountsRoot, "accounts.json"), sender),
             Private   = new PrivateStorage(Path.Combine(accountsRoot, "private")),
             AllowedEmailsFile = config.AllowedEmailsFile,
-            Mailer    = sender,
             Mmm      = new MmmDoor(config.MmmLinkFile is { Length: > 0 } link ? link : MmmDoor.DefaultLinkFile, config.MmmAddress),
             // THE MMM CONFERENCE OF THE DISTRIBUTED THALIA (N-72): handed to the Thalia of this machine over loopback; the invitations sent by the same mailbox, replies to the chair
             Conference = new ConferenceRelay(conferenceDesk, sender, mailbox is not null),
