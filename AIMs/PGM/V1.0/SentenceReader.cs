@@ -675,7 +675,11 @@ public sealed class SentenceReader
                 return negative ? One(verb, said: verb) : verb is "go" or "walk" or "return" && next is not null ? [] : null;
             }
             var stands = verb is "stand" or "stay" or "get";
-            if (rest[0].Low is "out" or "off" or "outside" or "outdoors" && (rest.Count == 1 || rest[1].Low == "of" || rest[1].Low == "from"))
+            // GET ON and GET OFF mean the same of anything one can be on - a car, a chair, a stage (2026-12-27, the user: "super general verbs with universal meaning")
+            if (verb is "get" or "hop" or "climb" or "step" && rest.Count > 1 && rest[0].Low is "on" or "onto" or "off" && rest[1].Low is not ("with" or "to" or "it" or "board" or "of" or "from"))
+                return rest[0].Low == "off" ? Out(false, rest.Skip(1).ToList()) : Go("get on", rest[1..], "get on");
+            if (rest[0].Low is "out" or "off" or "outside" or "outdoors" && (rest.Count == 1 || rest[1].Low == "of" || rest[1].Low == "from"
+                || rest[0].Low == "out" && rest.Count <= 3 && rest[^1].Low is "cav" or "car" or "taxi" or "cab" or "vehicle"))
             {
                 var what = rest.Skip(1).Where(x => x.Low is not ("of" or "from")).ToList();
                 if (rest[0].Low == "outside" && what.Count > 0) return Go("stand in front of", what, "stand in front of");

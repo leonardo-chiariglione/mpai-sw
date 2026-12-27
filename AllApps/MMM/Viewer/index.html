@@ -1952,7 +1952,7 @@ async function walkStep(step) {
 }
 // GETTING OUT (2026-12-26, the user: "lets also resolve Leo's inability to get out of the car (and, i guess, from any closed place)"): said of a car, a room or a building, it is understood here,
 // without the language model. Null when the words are something else ("leave my body", "exit full screen", "get out of the car and go home").
-const CAR_WORDS = /^(car|cav|taxi|cab|vehicle)$/;
+const CAR_WORDS = /^(car|cav|taxi|cab|vehicle)$/, SEATS = /^(seat|chair|armchair|sofa|couch|bench|stool)$/;
 async function getOutStep(step) {
   const target = step.target;
   if (client.aboard) {
@@ -2148,8 +2148,15 @@ async function stepsOf(p, aUsers) {
   if (a === 'stand behind' || a === 'stand between') return [{ do: 'beside', how: a.slice(6), target: String(p.target).toLowerCase() }];
   if (a === 'leave' || a === 'walk out of') {
     if (spot === 'body') return [{ do: 'leave_body' }];
+    if (SEATS.test(spot)) return [{ do: 'stand_up' }];
     const known = !spot || spot === 'here' || CAR_WORDS.test(spot) || /^(room|building|house|home|villa)$/.test(spot) || (W && !placeIn(W, spot).none);
     if (known) return [{ do: 'get_out', target: spot, walk }];
+  }
+  // GET ON anything (2026-12-27): a car is boarded, a seat is sat on, a place is gone to
+  if (a === 'get on') {
+    if (/^(cav|car|vehicle)$/.test(spot)) return [{ do: 'board_cav' }];
+    if (SEATS.test(spot)) return [{ do: 'sit' }];
+    if (W && !placeIn(W, spot).none) return [{ do: 'go_to_place', target: place }];
   }
   if (a === 'turn to') return [{ do: 'turn', target: spot }];
   if (/^turn (left|right|around)$/.test(a)) return [{ do: 'turn', target: a.slice(5) }];
