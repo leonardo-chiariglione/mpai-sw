@@ -70,6 +70,8 @@ public static class Taxis
     // The seat of the owner of a personal CAV (2026-12-18, the user: "I want to sit at the driver's seat, not in the back seat"): the driver's seat, at the front on the left (the wheel is on the left, as the
     // CAV drives on the right); the taxi's seat is the rear one on the right.
     public static readonly (double X, double Y) FrontSeat = (-0.42, 0.15);
+    // The other seats (2026-12-27, the user: one passenger "is gratuitous limit"): beside the driver's, and behind it.
+    public static readonly (double X, double Y) FrontRightSeat = (0.42, 0.15), RearLeftSeat = (-0.42, -0.75);
     public static (double X, double Y) Beside(double x, double y, double yawDegrees, (double X, double Y) offset)
     {
         var a = yawDegrees * Math.PI / 180;

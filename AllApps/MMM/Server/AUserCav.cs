@@ -1,0 +1,65 @@
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using Mpai.Mmm.Client;
+
+namespace Mpai.Mmm.Server;
+
+// AN A-USER BOARDS THE CAV AS ITS HUMAN DOES (2026-12-27, the user: "why not. this is not specific of H-Users"): the CAV of its human is called, the A-User goes to its door, gives the CAV
+// Process the Right to carry its Persona, asks for the door and says it is aboard; the CAV moves the Persona onto a free seat.
+public sealed partial class AUserAgent
+{
+    private string? aboard;      // the CAV Process carrying this A-User
+
+    private static bool BoardingSaid(string words) =>
+        Regex.IsMatch(words, @"\b(board|aboard)\b|\b(get|hop|climb|step|sit)\b[^,.;]*\b(in|into|inside|on)\b[^,.;]*\b(cav|car)\b", RegexOptions.IgnoreCase)
+        && Regex.IsMatch(words, @"\b(cav|car)\b", RegexOptions.IgnoreCase)
+        && !Regex.IsMatch(words, @"\b(taxi|cab|back|rear|beside|near|behind|next|not|don't|proving)\b|in front of|\bget out\b", RegexOptions.IgnoreCase);
+
+    private async Task BoardAsync()
+    {
+        var owner = (m.HumanOf(User) ?? "").Replace("-human", "");
+        var vehicle = PersonalCavs.VehicleOf(owner); var driver = "CAV-" + PersonalCavs.Who(owner);
+        var called = CallCav?.Invoke(owner);
+        if (called is null || (string?)called["state"] == "none") { Say("A-User", (string?)called?["text"] ?? "There is no CAV to call here."); return; }
+        var starting = m.Get(vehicle) is null;
+        for (var i = 0; i < 360 && m.Get(vehicle) is null; i++) await Task.Delay(250);
+        if (starting && m.Get(vehicle) is not null) await Task.Delay(3000);      // its Process listens a moment after its vehicle is there
+        JsonObject? Car() => m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == vehicle);
+        if (Car() is not { } car || (string?)car["At"] is not { } place) { Say("A-User", "I do not see the CAV."); return; }
+        double x = (double)car["X"]!, y = (double)car["Y"]!, yaw = (double?)car["Yaw"] ?? 0;
+        bool Seated()
+        {
+            if (Placed(m, User) is not { } me0 || me0["X"] is null) return false;
+            return new[] { Taxis.FrontRightSeat, Taxis.Seat, Taxis.RearLeftSeat }.Select(q => Taxis.Beside(x, y, yaw, q))
+                .Any(s => Math.Sqrt(Math.Pow((double)me0["X"]! - s.X, 2) + Math.Pow((double)me0["Y"]! - s.Y, 2)) <= 0.35);
+        }
+        if (Seated()) { aboard = driver; Say("A-User", "I am already on board."); return; }
+        if (!await ToPlaceAsync(place, false)) return;
+        var door = Taxis.Beside(x, y, yaw, Taxis.Door); var centre = World.CentreOf(World.Load(repo), place);
+        await MayWalkAsync(place);
+        await me.PerformAsync("MM-Move", Uc2.C(Persona, to: place, with: [DoorUseCase.Attitude($"SA-own-{User}-{++made}", door.X - centre.X, door.Y - centre.Y, yaw > 180 ? yaw - 360 : yaw)]));
+        var stamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var given = await me.PerformAsync("Rights Change", Uc2.C(driver, with: [Taxis.RidePA(Persona), Uc2.Rights($"Ride-Give-{Persona}-{driver}-{stamp}", "May", "Granted", Taxis.RideID(Persona))]));
+        if (given.Http is < 200 or >= 300) { Say("A-User", "The CAV could not be given the Right to carry me."); return; }
+        async Task Tell(string what, string words) { var id = $"Taxi-{what}-{User}-{stamp}"; await me.PerformAsync("MM-Send", Uc2.C(id, to: driver, with: [Taxis.Message(id, words)])); }
+        await Tell("Door", "open the door");
+        for (var i = 0; i < 40 && (string?)m.Get(vehicle)?.Properties.GetValueOrDefault("OpenState") != "Open"; i++) await Task.Delay(250);
+        if ((string?)m.Get(vehicle)?.Properties.GetValueOrDefault("OpenState") != "Open") { Say("A-User", "The CAV did not open its door."); return; }
+        await Tell("Aboard", $"aboard {Persona} {Where()}");
+        for (var i = 0; i < 40 && !Seated(); i++) await Task.Delay(250);
+        if (!Seated()) { Say("A-User", "I could not get on board: all its seats may be taken."); return; }
+        aboard = driver;
+        Did("I am on board the CAV.");
+    }
+
+    // Before going anywhere else: the CAV is told, and the Right to carry the Persona is taken back.
+    private async Task LeaveCavAsync()
+    {
+        if (aboard is not { } driver) return;
+        aboard = null;
+        var stamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        await me.PerformAsync("Rights Change", Uc2.C(driver, with: [Taxis.RidePA(Persona), Uc2.Rights($"Ride-Take-{Persona}-{driver}-{stamp}", "May Not", "Granted", Taxis.RideID(Persona))]));
+        var id = $"Taxi-Out-{User}-{stamp}";
+        await me.PerformAsync("MM-Send", Uc2.C(id, to: driver, with: [Taxis.Message(id, "out")]));
+    }
+}

@@ -129,7 +129,7 @@ public sealed partial class AUserAgent
     private string Who(string target) => string.Equals(target, HName, StringComparison.OrdinalIgnoreCase) ? "me" : Spot(target);
 
     // What this A-User does itself and not its Module: with its body, a door to close, and going to a thing or a person it sees.
-    private bool Own(OrderReader.Said p) => p.Action switch
+    private bool Own(OrderReader.Said p) => BoardingSaid(p.Words) || aboard is not null && (p.Action is "leave" || MeansOf(p.Action) is not null || p.Action is "go to") || p.Action switch
     {
         "wait" => p.Target.Length == 0 && !Regex.IsMatch(p.Words, @"\b(until|till|while|for (?!a\b))", RegexOptions.IgnoreCase),
         "stop" or "sit" or "sit in" or "stand up" or "close" or "turn to" or "turn left" or "turn right" or "turn around" or "stand between" or "stand behind" => true,
@@ -208,6 +208,14 @@ public sealed partial class AUserAgent
     private async Task<bool> OwnAsync(OrderReader.Said p)
     {
         var (action, target) = (p.Action, Who(p.Target));
+        if (BoardingSaid(p.Words)) { Propose("get on board the CAV", BoardAsync); return true; }
+        if (aboard is not null && (action is "leave" or "go to" || MeansOf(action) is not null))
+        {
+            // out of the car first; what else was ordered is then the Module's or its own, as always
+            await LeaveCavAsync();
+            if (action == "leave") { Say("A-User", "I am out of the car."); return true; }
+            if (!Own(p)) return false;
+        }
         var shown = target == "me" ? "you" : m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().Any(t => (string?)t["Kind"] == "Persona" && string.Equals(((string?)t["Holder"])?.Split('-')[0], p.Target, StringComparison.OrdinalIgnoreCase)) ? p.Target : "the " + target;
         switch (action)
         {

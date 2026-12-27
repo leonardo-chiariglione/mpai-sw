@@ -403,6 +403,8 @@ public sealed partial class AUserAgent
 
     // The Building Service's grant of a seat (user, persona, seat): the host gives it.
     public Func<string, string, string, Task<bool>>? GrantSeat { get; set; }
+    // The CAV of a human, called (PersonalCavs): the host gives it.
+    public Func<string, JsonObject?>? CallCav { get; set; }
 
     // A WAITING ORDER SURVIVES A RESTART OF THE WORLD (2026-12-07: "MMM is an intermittently persistent world"). An order for later ("when the bell rings, ...") is kept in a file
     // with the world; the A-User that starts again is given it again; once it has acted on what it waited for, the file goes - unless the order is for every time.
@@ -1229,6 +1231,7 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
     public string? OrdersFolder { get; set; }      // where the A-Users' waiting orders are kept, with the world's state
     public Lessons? Lessons { get; set; }          // what the humans taught their A-Users, kept with the world's state (N-82)
     // The Building Service's grant of a seat, given by the host to each A-User's agent.
+    public Func<string, JsonObject?>? CallCav { get; set; }
     public Func<string, string, string, Task<bool>>? GrantSeat { get; set; }
 
     private readonly ConcurrentDictionary<string, AUserAgent> agents = new(StringComparer.Ordinal);
@@ -1245,7 +1248,7 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
             if (persona is null || m.InfoOf(aUser)?["Location"] is null) return null;
             // the voice follows the Persona: a male one speaks with the male voice
             var speaks = m.Get(persona)?.Model?.Contains("_Male_", StringComparison.Ordinal) == true && MaleVoice is not null ? MaleVoice : voice;
-            var a = new AUserAgent(m, inside, aUser, persona, places, doors, model, speaks, repo) { GrantSeat = GrantSeat, Lessons = Lessons, Reader = m.HumanOf(aUser) is { } human ? ReaderOf(human) : null, OrderFile = OrdersFolder is null ? null : Path.Combine(OrdersFolder, aUser + ".txt") };
+            var a = new AUserAgent(m, inside, aUser, persona, places, doors, model, speaks, repo) { GrantSeat = GrantSeat, CallCav = CallCav, Lessons = Lessons, Reader = m.HumanOf(aUser) is { } human ? ReaderOf(human) : null, OrderFile = OrdersFolder is null ? null : Path.Combine(OrdersFolder, aUser + ".txt") };
             agents[aUser] = a;
             a.Start();
             return a;

@@ -451,6 +451,7 @@ if (m.RequireCredentials)
     aUsers.Lessons = new Lessons(taught);
     thaliaModel = new OllamaModel(llm) { KeepAlive = "30m" }; thaliaVoice = summary;
     aUsers.GrantSeat = async (user, persona, seat) => seatsGiver is not null && await seatsGiver.GrantSeatAsync(user, persona, seat);
+    aUsers.CallCav = owner => personalCavs?.Call(owner);      // an A-User boards its human's CAV (2026-12-27)
     _ = Task.Run(() => aUsers.KeepAsync(app.Lifetime.ApplicationStopping));
     // WHEN THE PEOPLE LEAVE (2026-12-09, the user): the A-Users of a human not heard from for --hibernate-after minutes (default 10) hibernate; with --idle-exit <minutes> the world ends when
     // no human has been heard from for that long and no A-User is awake (it is started again by the next press of an App). A meeting's world (Run-Meeting) is given neither: its convener ends it.

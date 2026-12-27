@@ -1503,7 +1503,8 @@ function placeIn(world, said) {
   const words = t => String(t ?? '').toLowerCase().replace(/[\u2019']s\b/g, '').split(/[^a-z0-9]+/).map(w => w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w).filter(w => w && !NOISE.has(w));
   const wanted = new Set(words(said)), found = [];
   const consider = (kind, id, name, more) => {
-    const own = words(name), hits = own.filter(w => wanted.has(w)).length + 0, by = wanted.has(String(id).toLowerCase()) ? 1 : 0;
+    // the word "CAV" alone names no place: it is a car, not the CAV Proving Ground (2026-12-27)
+    const own = words(name), matched = own.filter(w => wanted.has(w)), hits = matched.every(w => w === 'cav') ? 0 : matched.length, by = wanted.has(String(id).toLowerCase()) ? 1 : 0;
     const of = words(more?.building?.name).filter(w => wanted.has(w)).length;
     if (hits || by) found.push({ kind, id, name, ...more, score: (hits === own.length || by ? 1000 : 0) + hits * 10 + of });
     return of;
@@ -1765,6 +1766,8 @@ async function modelSteps(said, aUsers) {
     const i = steps.map(s => s.do).lastIndexOf('go_to_place');
     if (i >= 0) steps.splice(i + 1, 0, { do: 'sit', target: '' });
   }
+  // nor does the language model send anybody to the Proving Ground for having said "CAV": only words that speak of it do (2026-12-27)
+  if (steps && !/\b(proving|ground|test)\w*/i.test(said)) for (let i = steps.length - 1; i >= 0; i--) if (steps[i].do === 'go_to_place' && /proving ground/i.test(steps[i].target ?? '')) steps.splice(i, 1);
   // ONE THING SAID IS ONE STEP FOR THE SHOW (2026-12-23: "stop the show" was understood as that and four more steps nobody asked for, so nothing was done)
   // GETTING ON BOARD IS ONE STEP (2026-12-25: "get on board my CAV" came back as five other steps): the step does the calling and the going out itself
   if (steps && /\b(board|aboard)\b|\b(get|hop|climb|step|sit)\s+(in|into|inside|on)\b.*\b(cav|car)\b/i.test(said) && /\b(cav|car)\b/i.test(said) && !/\b(and|then)\b|[,;.]\s*\w+\s+\w/i.test(said.replace(/^\s*\w+\s*,/, ''))) return [{ do: 'board_cav', target: '' }];
@@ -2098,6 +2101,9 @@ async function stepsOf(p, aUsers) {
   if (/^turn (left|right|around)$/.test(a)) return [{ do: 'turn', target: a.slice(5) }];
   const paces = a.match(/^make (\d+) steps? (\w+)$/); if (paces) return [{ do: 'paces', target: paces[2], count: +paces[1] }];
   if ((a === 'open' || a === 'close') && /\bdoor$/.test(spot)) return [{ do: 'door', target: spot, open: a === 'open' }];
+  // "THE CAV" IS ONE'S OWN (2026-12-27, the user: "sit on the front seat of the CAV" was taken for the CAV Proving Ground - "a gross unjustified misreading"): to sit in a car is to be on board one's own,
+  // whatever words name the seat; a taxi is another matter.
+  if (/^sit( in)?$/.test(a) && /\b(cav|car)\b/.test(spot) && !/\b(taxi|cab|proving|back|rear|beside|near|behind|next)\b|in front of/.test(spot)) return [{ do: 'board_cav' }];
   if (a === 'sit') return [{ do: 'sit' }];
   if (a === 'sit in') return /^(seat|chair)$/.test(spot) || alreadyThere(spot) ? [{ do: 'sit' }] : [{ do: 'go_to_place', target: spot }, { do: 'sit' }];
   if (a === 'stand up') return [{ do: 'stand_up' }];
