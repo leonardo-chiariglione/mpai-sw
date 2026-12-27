@@ -213,7 +213,7 @@ public sealed partial class AUserAgent
         {
             // out of the car first; what else was ordered is then the Module's or its own, as always
             await LeaveCavAsync();
-            if (action == "leave") { Say("A-User", "I am out of the car."); return true; }
+            if (action == "leave") { Say("A-User", "I am out of the CAV."); return true; }
             if (!Own(p)) return false;
         }
         var shown = target == "me" ? "you" : m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().Any(t => (string?)t["Kind"] == "Persona" && string.Equals(((string?)t["Holder"])?.Split('-')[0], p.Target, StringComparison.OrdinalIgnoreCase)) ? p.Target : "the " + target;
@@ -270,7 +270,7 @@ public sealed partial class AUserAgent
                 Propose($"{(foot ? "walk" : "go")} {(near ? "close to" : "to")} {shown}", () => NearAsync((it, shown, foot)));
                 return true;
         }
-        if (Regex.Match(action, @"^make (\d+) steps? (\w+)$") is { Success: true } pace)
+        if (Regex.Match(action, @"^make (\d+) steps? (back|forward|left|right|(?:away from|towards) .+)$") is { Success: true } pace)
         {
             var (count, way) = (int.Parse(pace.Groups[1].Value), pace.Groups[2].Value);
             Propose($"make {Paced(count, way)}", () => PaceAsync(count, way));

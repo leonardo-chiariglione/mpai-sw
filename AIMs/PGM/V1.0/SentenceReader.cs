@@ -531,7 +531,13 @@ public sealed class SentenceReader
     {
         if (verb is not ("make" or "take" or "do" or "go" or "move" or "walk" or "step")) return null;
         var (count, way, paces) = (1, (string?)null, verb == "step");
-        foreach (var x in w.Select(x => x.Low))
+        // "three steps away from the door", "two steps towards Anna": the way is said by a thing (2026-12-27)
+        var all = w.Select(x => x.Low).ToList();
+        var from = all.FindIndex(x => x is "towards" or "toward"); var link = "towards";
+        var head = from;
+        if (from < 0 && (from = all.IndexOf("from")) > 0) { link = "away from"; head = all[from - 1] is "away" or "back" ? from - 1 : from; }
+        var thing = from < 0 ? "" : string.Join(" ", all.Skip(from + 1).Where(x => x is not ("the" or "my" or "your" or "please")));
+        foreach (var x in from < 0 || thing.Length == 0 ? all : all.Take(head))
         {
             if (Array.IndexOf(Counts, x) is var i and >= 0) count = i + 1;
             else if (x is "a" or "an") count = 1;
@@ -543,6 +549,7 @@ public sealed class SentenceReader
             else if (x is not ("to" or "the" or "my" or "your" or "more" or "little" or "bit" or "please")) return null;
         }
         count = Math.Clamp(count, 1, 20);
+        if (thing.Length > 0) way = $"{link} {thing}";
         return way is not null && paces ? $"make {count} step{(count == 1 ? "" : "s")} {way}" : null;
     }
 

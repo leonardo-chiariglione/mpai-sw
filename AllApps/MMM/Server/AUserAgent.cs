@@ -600,7 +600,7 @@ public sealed partial class AUserAgent
         else Say("A-User", $"I could not close {NameOfDoor(id)}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
-    private static string Paced(int count, string way) => $"{(count == 1 ? "one step" : count + " steps")} {(way is "back" or "forward" ? way : "to the " + way)}";
+    private static string Paced(int count, string way) => $"{(count == 1 ? "one step" : count + " steps")} {(way is "back" or "forward" ? way : way.StartsWith("away from ") ? "away from it" : way.StartsWith("towards ") ? "towards it" : "to the " + way)}";
 
     // A few steps from where it stands, facing as it faces; in a room the walls stop it.
     private async Task PaceAsync(int count, string way)
@@ -608,6 +608,13 @@ public sealed partial class AUserAgent
         var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
         if (Where() is not { } at || self is null) { Say("A-User", "I do not know where I am."); return; }
         double x = (double)self["X"]!, y = (double)self["Y"]!, yaw = (double?)self["Yaw"] ?? 0;
+        // away from, or towards, a thing: it faces the way it goes
+        var by = System.Text.RegularExpressions.Regex.Match(way, "^(away from|towards) (.+)$");
+        if (by.Success)
+        {
+            if (Toward(by.Groups[2].Value).Heading is not { } heading) { Say("A-User", $"I find no {by.Groups[2].Value} here."); return; }
+            yaw = (heading + (by.Groups[1].Value == "towards" ? 0 : 180) + 360) % 360;
+        }
         var toward = (yaw + way switch { "back" => 180, "left" => 90, "right" => -90, _ => 0 }) * Math.PI / 180;
         double px = x - Math.Sin(toward) * count * 0.7, py = y + Math.Cos(toward) * count * 0.7;
         var world = World.Load(repo);

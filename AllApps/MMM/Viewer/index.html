@@ -1555,7 +1555,7 @@ async function leaveRide() {
   aboardByWorld();
   if (!client.aboard) return;
   await takeBackRight(client.aboard.driver);
-  await alight();
+  await alight(true);
 }
 async function takeMe(wanted, stand = false) {      // stand: told not to sit (M3369 H4)
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
@@ -1846,7 +1846,7 @@ async function moveTo(place, ox, oy, x, y, yaw) {
   return mv;
 }
 async function goOutside() {
-  if (client.aboard) { await leaveRide(); if (!roomOf(client.at)) return { ok: true, text: 'I am out of the car.' }; }
+  if (client.aboard) { const out = outOfCar(); await leaveRide(); if (!roomOf(client.at)) return { ok: true, text: out }; }
   const here = roomOf(client.at);
   if (!here) return { ok: true, text: 'I am already outside.' };
   const through = await openWayTo(here.b, here.r), front = through[0];
@@ -1953,10 +1953,11 @@ async function walkStep(step) {
 // GETTING OUT (2026-12-26, the user: "lets also resolve Leo's inability to get out of the car (and, i guess, from any closed place)"): said of a car, a room or a building, it is understood here,
 // without the language model. Null when the words are something else ("leave my body", "exit full screen", "get out of the car and go home").
 const CAR_WORDS = /^(car|cav|taxi|cab|vehicle)$/, SEATS = /^(seat|chair|armchair|sofa|couch|bench|stool)$/;
+const outOfCar = () => `I am out of ${/^CAV-My/.test(client.aboard?.taxi ?? '') ? 'my CAV' : 'the taxi'}.`;      // said before leaving it
 async function getOutStep(step) {
   const target = step.target;
   if (client.aboard) {
-    if (!target || target === 'here' || CAR_WORDS.test(target)) { await leaveRide(); return { ok: !client.aboard, text: 'I am out of the car.' }; }
+    if (!target || target === 'here' || CAR_WORDS.test(target)) { const out = outOfCar(); await leaveRide(); return { ok: !client.aboard, text: out }; }
     return { ok: false, text: 'I am in a car, not there.' };
   }
   if (CAR_WORDS.test(target)) return { ok: true, text: 'I am not in a car.' };
@@ -1983,8 +1984,18 @@ async function paceStep(way, count) {
   if (client.seated) return { ok: false, text: 'I could not stand up.' };
   client.path = null; marker.visible = false;
   const far = count * 0.7, x0 = client.x, y0 = client.y, gone = () => Math.hypot(client.x - x0, client.y - y0);
-  const said = `I have made ${count === 1 ? 'one step' : count + ' steps'} ${way === 'back' || way === 'forward' ? way : 'to the ' + way}.`;
-  if (way === 'back' || way === 'forward') {                      // as with the keys: walls, doors and bounds stop it
+  const by = way.match(/^(away from|towards) (.+)$/), it = by && thingSaid(by[2], false);      // away from, or towards, a thing
+  if (by && !it) return { ok: false, text: `I find no ${by[2]} here.` };
+  const said = `I have made ${count === 1 ? 'one step' : count + ' steps'} ${by ? by[1] + ' it' : way === 'back' || way === 'forward' ? way : 'to the ' + way}.`;
+  if (by) {
+    const sign = by[1] === 'towards' ? 1 : -1, dx = sign * (it.x - client.x), dy = sign * (it.y - client.y), a = Math.atan2(-dx, dy);
+    client.yaw = (a * 180 / Math.PI + 360) % 360;
+    for (let d = 0.1; d <= far + 0.001; d += 0.1) {
+      const x = x0 - Math.sin(a) * d, y = y0 + Math.cos(a) * d;
+      if (blocked(x, y)) break;
+      client.x = x; client.y = y; await pause(45);
+    }
+  } else if (way === 'back' || way === 'forward') {                      // as with the keys: walls, doors and bounds stop it
     const key = way === 'back' ? 's' : 'w';
     client.keys.add(key);
     for (let i = 0; i < far / 2.2 * 40 + 30 && gone() < far - 0.05; i++) await pause(30);
@@ -2160,7 +2171,7 @@ async function stepsOf(p, aUsers) {
   }
   if (a === 'turn to') return [{ do: 'turn', target: spot }];
   if (/^turn (left|right|around)$/.test(a)) return [{ do: 'turn', target: a.slice(5) }];
-  const paces = a.match(/^make (\d+) steps? (\w+)$/); if (paces) return [{ do: 'paces', target: paces[2], count: +paces[1] }];
+  const paces = a.match(/^make (\d+) steps? (back|forward|left|right|(?:away from|towards) .+)$/); if (paces) return [{ do: 'paces', target: paces[2], count: +paces[1] }];
   if ((a === 'open' || a === 'close') && /\bdoor$/.test(spot)) return [{ do: 'door', target: spot, open: a === 'open' }];
   // "THE CAV" IS ONE'S OWN (2026-12-27, the user: "sit on the front seat of the CAV" was taken for the CAV Proving Ground - "a gross unjustified misreading"): to sit in a car is to be on board one's own,
   // whatever words name the seat; a taxi is another matter.
@@ -3687,7 +3698,7 @@ async function board(taxiId, driver) {
   client.say[taxiId] = `You are in ${taxiId}. Say where you want to go.`;
 }
 // A TOUCH ON THE DOOR (2026-12-10): in, when the CAV has said to get on; out, when it has arrived. True when the click was on that taxi.
-async function alight() { client.mayAlight = null; await getOut(); client.endTaxi?.(); }
+async function alight(quiet) { client.mayAlight = null; await getOut(quiet); client.endTaxi?.(); }
 function touchTaxi(e) {
   const wanted = client.aboard ? client.mayAlight : client.mayBoard?.taxi;
   const object = wanted && drawn.get(wanted)?.object; if (!object) return false;
@@ -3698,13 +3709,14 @@ function touchTaxi(e) {
   else { const m = client.mayBoard; client.mayBoard = null; board(m.taxi, m.driver); }
   return true;
 }
-async function getOut() {
+// quiet: an order made it get out, and the answer to the order says so (2026-12-27: "You got out of the taxi" was said too, of one's own CAV)
+async function getOut(quiet) {
   const a = client.aboard; if (!a) return;
   const taxi = (client.things ?? []).find(t => t.ID === a.taxi);
   client.aboard = null;
   if (taxi) { const [dx, dy] = besideTaxi(taxi, doorOf(seatOf(a.taxi))); Object.assign(client, { x: dx, y: dy, sent: '' }); await sendPose(); }
   await sendTo(a.driver, `Taxi-Out-${client.name}-${Date.now()}`, 'out');
-  client.say['User'] = 'You got out of the taxi.';
+  if (quiet !== true) client.say['User'] = `You are out of ${/^CAV-My/.test(a.taxi) ? 'your CAV' : 'the taxi'}.`;
 }
 
 function startSecretary() {

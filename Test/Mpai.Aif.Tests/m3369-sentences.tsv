@@ -171,3 +171,7 @@ C7a	-		Leo, get off the chair.	instruct	Leo: leave > chair
 C7a	-		Leo, get on the CAV.	instruct	Leo: get on > CAV	
 C7a	-		Anna, get on the stage.	instruct	Anna: get on > stage	
 C7a	-		Pete, get off the bench.	instruct	Pete: leave > bench	
+D6	-		Leo walks three steps away from the door	instruct	Leo: make 3 steps away from door	
+D6	-		Leo, walk 3 steps away from the door.	instruct	Leo: make 3 steps away from door	
+D6	-		Anna, take two steps towards the door.	instruct	Anna: make 2 steps towards door	
+D6	-		Pete, make a step back from the desk.	instruct	Pete: make 1 step away from desk	
