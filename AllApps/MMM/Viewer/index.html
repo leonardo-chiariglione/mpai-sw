@@ -317,15 +317,34 @@ const doorParts = { leaf: new THREE.MeshStandardMaterial({ color: 0xf2c230, roug
 function taxiDoor(g, open) {
   let d = g.userData.door;
   if (!d) {
-    d = new THREE.Group(); const hinge = new THREE.Group(); hinge.position.set(-0.9, 0, -0.15); d.add(hinge);
-    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.66, 0.95), doorParts.leaf); leaf.position.set(-0.025, 0.73, -0.475); hinge.add(leaf);
-    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.38, 0.8), doorParts.glass); glass.position.set(-0.025, 1.25, -0.43); hinge.add(glass);
-    const hole = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.66, 0.92), doorParts.hole); hole.position.set(-0.905, 0.73, -0.625); d.add(hole);
+    // AN OPEN DOOR LOOKS LIKE ONE (2026-12-27, the user: "there is a black something. If it is meant to be a door, it is badly drafted"): it was a black slab for the opening and two boxes for the leaf.
+    // Now: the doorway shows the inside of the car - a sill, a seat - and the leaf is a door panel of the car's own colour, with a framed window and a handle.
+    let paint = doorParts.leaf; g.traverse(o => { if (o.isMesh && (o.material?.name === 'carbody' || o.material?.name === 'yellow')) paint = o.material; });
+    // a flat shape drawn in (z, y) of the car - z along it, y up - standing at x, t thick
+    const panel = (pts, x, t, mat) => { const sh = new THREE.Shape(); pts(sh); const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 10 }), mat);
+      m.rotation.y = -Math.PI / 2; m.position.x = x; return m; };
+    const box = (z0, y0, z1, y1, r) => sh => { sh.moveTo(z0 + r, y0); sh.lineTo(z1 - r, y0); sh.quadraticCurveTo(z1, y0, z1, y0 + r); sh.lineTo(z1, y1 - r); sh.quadraticCurveTo(z1, y1, z1 - r, y1);
+      sh.lineTo(z0 + r, y1); sh.quadraticCurveTo(z0, y1, z0, y1 - r); sh.lineTo(z0, y0 + r); sh.quadraticCurveTo(z0, y0, z0 + r, y0); };
+    const flat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
+    d = new THREE.Group();
+    d.add(panel(box(-1.06, 0.42, -0.17, 1.05, 0.12), -0.900, 0.008, flat(0x5b5f66)));            // the inside, seen through the doorway
+    d.add(panel(box(-0.98, 0.60, -0.34, 0.73, 0.05), -0.910, 0.012, flat(0xb9a58c)));            // the seat
+    d.add(panel(box(-1.00, 0.70, -0.82, 1.02, 0.07), -0.912, 0.012, flat(0xa8947b)));            // its back
+    d.add(panel(box(-1.06, 0.40, -0.17, 0.46, 0.02), -0.912, 0.020, flat(0x2f3136)));            // the sill
+    const hinge = new THREE.Group(); hinge.position.set(-0.93, 0, -0.15); d.add(hinge);
+    // the leaf, in the hinge's frame: from 0 at the hinge to -0.92 at the back
+    hinge.add(panel(sh => { sh.moveTo(0, 0.44); sh.lineTo(-0.66, 0.44); sh.quadraticCurveTo(-0.70, 0.70, -0.92, 0.74); sh.lineTo(-0.92, 1.0); sh.lineTo(0, 1.0); sh.lineTo(0, 0.44); }, 0, 0.045, paint));
+    const frame = panel(sh => { sh.moveTo(0, 1.0); sh.lineTo(-0.90, 1.0); sh.quadraticCurveTo(-0.88, 1.40, -0.60, 1.42); sh.lineTo(-0.26, 1.42); sh.lineTo(0, 1.02); sh.lineTo(0, 1.0);
+      const w = new THREE.Path(); w.moveTo(-0.08, 1.05); w.lineTo(-0.84, 1.05); w.quadraticCurveTo(-0.83, 1.35, -0.60, 1.36); w.lineTo(-0.30, 1.36); w.lineTo(-0.08, 1.05); sh.holes.push(w); }, -0.005, 0.035, paint);
+    hinge.add(frame);
+    hinge.add(panel(sh => { sh.moveTo(-0.08, 1.05); sh.lineTo(-0.84, 1.05); sh.quadraticCurveTo(-0.83, 1.35, -0.60, 1.36); sh.lineTo(-0.30, 1.36); sh.lineTo(-0.08, 1.05); }, -0.015, 0.008,
+      new THREE.MeshStandardMaterial({ color: 0x9fc0d8, roughness: 0.1, transparent: true, opacity: 0.35 })));
+    hinge.add(panel(box(-0.84, 0.88, -0.68, 0.93, 0.02), -0.045, 0.012, doorParts.seam));        // the handle
     d.userData.hinge = hinge; g.add(d); g.userData.door = d;
-    g.userData.seam = taxiSides(g); d.userData.hinge = hinge;
+    g.userData.seam = taxiSides(g);
   }
   if (g.userData.seam) g.userData.seam.visible = !open;
-  d.visible = open; d.userData.hinge.rotation.y = open ? 70 * Math.PI / 180 : 0;
+  d.visible = open; d.userData.hinge.rotation.y = open ? 62 * Math.PI / 180 : 0;
 }
 // THE SIDES OF THE TAXI AS ON A PHOTOGRAPH OF ONE (2026-12-10, the user: show the doors as that photo does): a roof of the body's colour; on each side two windows in black
 // frames, parted by a dark pillar; the shut lines of two doors under them, the rear one curving round the wheel; a handle at the back of each door.
@@ -1473,7 +1492,7 @@ function deskPanel() {
         if (/ is created/.test(text) && client.seatInfo) askSeat().then(seat => { if (seat) client.seatInfo = { ...client.seatInfo, ...seat }; }).catch(() => { });
       }
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
-      if (e.data?.type === 'mmm-medium') { thaliaAloud = e.data.voice === true; if (thaliaAloud) listenInPane(); else ear?.close(); }
+      if (e.data?.type === 'mmm-medium') { thaliaAloud = e.data.voice === true; if (thaliaAloud) { listenInPane(); if (client.setMute) client.setMute(false); else client.openMic?.(); } else { ear?.close(); client.setMute?.(true); } }
     });
     tellThalia({ type: 'mmm-ready' });
   }
@@ -1742,6 +1761,11 @@ async function toTaxiCav(words) {
   if (!client.aboard) {                                          // beside a taxi: the CAV asks the fare, then to get on (the person touches its door), and then does what was said
     if (!client.hail) return { ok: false, text: 'The taxis are not ready yet.' };
     return client.hail(words);
+  }
+  // my CAV's program may have to be started again (after a restart of the world): it is asked for, and I am told that it takes a minute to answer
+  if (/^CAV-My/.test(client.aboard.driver)) {
+    const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
+    if (r?.state === 'coming') client.say['User'] = 'Your CAV is starting: it answers in about a minute.';
   }
   const sent = await sendTo(client.aboard.driver, `Taxi-Say-${client.name}-${Date.now()}`, words);
   return sent.http === 200 ? { ok: true, silent: true } : { ok: false, text: 'The taxi did not hear you.' };      // nothing is shown until the CAV's own answer comes (2026-12-18, the user: there should be no "Taxi: ...")
@@ -3107,11 +3131,9 @@ function offerMic() {
   if (client.micOn || new URLSearchParams(location.search).get('mic') === 'off') return;
   const open = () => { client.micOn = true; microphone(); };
   if (!inThalia) return open();
-  if (document.getElementById('micOpen')) return;
-  const b = document.createElement('button'); b.id = 'micOpen'; b.textContent = 'Open microphone';
-  Object.assign(b.style, { order: 4, background: 'var(--panel)', color: 'inherit', border: '1px solid #5a8', borderRadius: '8px', padding: '0 14px', fontSize: '14px', cursor: 'pointer' });
-  b.onclick = () => { b.remove(); open(); };
-  document.getElementById('bar').appendChild(b);
+  // NO MICROPHONE BUTTON IN THALIA (2026-12-27, the user: "there should be no open microphone. audio is controlled in the right pane"): the microphone is wanted here; it opens when Voice is chosen
+  client.openMic = open;
+  if (thaliaAloud) open();
 }
 async function microphone() {
   const micParam = new URLSearchParams(location.search).get('mic'), tone = micParam === 'tone';   // &mic=tone: a test tone in bursts instead of a microphone (for trying the room without people); &mic=<label>: the microphone Thalia chose (2026-12-17: it was not used)
@@ -3126,7 +3148,7 @@ async function microphone() {
   };
   micBtn.onclick = () => setMute(!client.muted);
   client.setMute = setMute;
-  document.getElementById('bar').appendChild(micBtn);
+  if (!inThalia) document.getElementById('bar').appendChild(micBtn);
   // HOLD TO TALK: a participant who keeps the microphone off (people in the same room hear each other) holds this button while speaking; on release the microphone is as it was.
   const talk = document.createElement('button'); talk.id = 'talkBtn'; talk.textContent = 'Hold to talk';
   talk.title = 'Keep your microphone off and hold this button while you speak: only then is your voice sent.';
@@ -3136,7 +3158,7 @@ async function microphone() {
   const release = () => { if (before === null) return; setMute(before); before = null; talk.style.background = 'var(--panel)'; talk.textContent = 'Hold to talk'; };
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) talk.addEventListener(ev, release);
   talk.oncontextmenu = e => e.preventDefault();
-  document.getElementById('bar').appendChild(talk);
+  if (!inThalia) document.getElementById('bar').appendChild(talk);
   const RATE = 16000, THRESHOLD = 0.02, HANG = 0.7 * RATE, PRE = 0.2 * RATE;
   let pre = [], current = null, silent = 0, n = 0;
   const level = f => Math.sqrt(f.reduce((s, v) => s + v * v, 0) / f.length);
@@ -3705,7 +3727,7 @@ function startSecretary() {
     if (d.Summary) client.summary?.ask(d.Summary.Language, d.Summary.Form);
     if (d.Display === 'Hide') client.summary?.hide();
     if (d.Display === 'StopReading') client.summary?.stop();
-    if (d.Microphone) { if (client.setMute) client.setMute(d.Microphone === 'Off'); else if (d.Microphone === 'On') document.getElementById('micOpen')?.click(); }
+    if (d.Microphone) { if (client.setMute) client.setMute(d.Microphone === 'Off'); else if (d.Microphone === 'On') client.openMic?.(); }
     if (d.View === 'Exit') document.getElementById('exitBtn')?.click();
     if (d.View === 'LeaveBody' || d.View === 'ReturnBody') window.mmmGhost?.(d.View === 'LeaveBody');
     if (d.View === 'FullScreen') setFullScreen(true);

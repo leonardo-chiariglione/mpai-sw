@@ -855,7 +855,11 @@ static string Passenger(string root, string text, string voice)
 // The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
 static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<Rider, Task> seat, CancellationToken stop, CavHciAUser? hci = null, Func<string, Task<(string Persona, string Loc, (double X, double Y) Seat)?>>? aboardNow = null, Func<string, Task>? letOff = null)
 {
-    var seen = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
+    // WHAT IS SAID WHILE THE CAV STARTS IS HEARD (2026-12-27, "cav does not understand": "let me off", given to a program that was still loading, was taken as already heard): an order
+    // (Taxi-Say-<user>-<when>) no older than a minute before this program started is not marked as heard
+    var since = new DateTimeOffset(System.Diagnostics.Process.GetCurrentProcess().StartTime).ToUnixTimeMilliseconds() - 60_000;
+    var seen = (await process.InboxAsync()).Select(m => m.ID)
+        .Where(id => !(id.StartsWith("Taxi-Say-", StringComparison.Ordinal) && long.TryParse(id[(id.LastIndexOf('-') + 1)..], out var at) && at >= since)).ToHashSet();
     ride.Seen = seen;
     var told = 0; var heardSpeech = 0; DateTime? waitingSince = null;
     var paid = new HashSet<string>();                                              // the passengers that paid the fare
