@@ -27,6 +27,6 @@ public sealed class WalkFacingTests
         await app.StopAsync();
         double dx = (double)b["X"]! - (double)a["X"]!, dy = (double)b["Y"]! - (double)a["Y"]!;
         Assert.True(dx != 0 || dy != 0, $"not walking from {from}");
-        Assert.Equal(Math.Atan2(-dx, dy) * 180 / Math.PI, (double)b["Yaw"]!, 0);
+        Assert.Equal(0, ((Math.Atan2(-dx, dy) * 180 / Math.PI - (double)b["Yaw"]!) % 360 + 540) % 360 - 180, 0);      // as angles: -180 is 180
     }
 }

@@ -47,6 +47,29 @@ public sealed class InterpretationAim : PgmAim
     public bool FixedOrders { get; init; } = true;
     private readonly Dictionary<string, (JsonObject Tdo, string Sentence, string? From, Understanding.Result? Meaning)> _asked = new();
 
+    // THE RULES FIRST (M3369, 2026-12-27): the sentence is read by the rules, held in SentenceReader and the same for every User; the language model is asked only for one they do not read.
+    // WHO CAN BE SPOKEN TO is part of the context: Context Descriptors with "Users: Leo, Anna, Pete; To: Pete" in their DescrMetadata (To: who is spoken to when the sentence names nobody).
+    // With them the Module interprets for all the Users - each Proposition has its Subject - and makes no Goal: that is for the Module of the A-User told.
+    public const string UsersMark = "Users: ", ToMark = "; To: ";
+    private readonly SentenceReader _reader = new();
+    private (IReadOnlyList<string> Users, string To)? _users;
+
+    private static (IReadOnlyList<string>, string)? UsersIn(JsonObject cxd)
+    {
+        if ((string?)cxd["DescrMetadata"] is not { } said || !said.StartsWith(UsersMark, StringComparison.Ordinal)) return null;
+        var at = said.IndexOf(ToMark, StringComparison.Ordinal);
+        return (said[UsersMark.Length..(at < 0 ? said.Length : at)].Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries), at < 0 ? "" : said[(at + ToMark.Length)..].Trim());
+    }
+
+    private async Task<Understanding.Result?> MeaningAsync(string sentence, string? from)
+    {
+        var (users, to) = _users ?? ([], "A-User");
+        if (_reader.Read(sentence, new(users, from ?? "speaker", to)) is { } read) return read;
+        if (await Understanding.OfAsync(_model, sentence) is not { } asked) return null;
+        // the model is told of no names: what it says is asked is asked of who is spoken to
+        return _users is null ? asked : asked with { To = to.Length > 0 ? [to] : [], Propositions = asked.Propositions.Select(p => p.IsAction ? p with { Subject = to, Words = $"{p.Predicate} {p.Object}".Trim() } : p).ToList() };
+    }
+
     private Task<bool> IsInstructionAsync(string sentence) => OrderGoal.IsInstructionAsync(_model, sentence);
 
     // The three Data of the sentence, given together with what is made of it. With no analysis from the model the Dialogue Act says only whether it is an order.
@@ -152,6 +175,14 @@ public sealed class InterpretationAim : PgmAim
         return string.Join(" ", sentences.Where(t => !t.Contains('\u0001')));
     }
 
+    // A GOING IS SAID BACK AS IT WAS ORDERED (M3369 F2, C1, C2): where, and on foot when that was said. Null when the order is anything else.
+    private static string? GoingSaidBack(Understanding.Result? meaning)
+    {
+        if (meaning?.Propositions.Where(p => p.IsAction && !p.Negative).ToList() is not [{ Predicate: "go to" or "walk to" or "walk out of", Words.Length: > 0 } going]) return null;
+        var words = System.Text.RegularExpressions.Regex.Replace(going.Words, @"\b(my|me|your)\b", x => x.Value.ToLowerInvariant() switch { "my" => "your", "me" => "you", _ => "my" }, System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        return $"I will {words}. Shall I?";
+    }
+
     // Set where the User Agent keeps the Interaction History.
     public bool ResolvesThere { get; set; }
     private JsonObject? _context;
@@ -188,7 +219,7 @@ public sealed class InterpretationAim : PgmAim
             var isOrder = held.Meaning?.IsOrder ?? await IsInstructionAsync(held.Sentence);
             Say(outputs, held.Meaning, held.Sentence, held.From, held.Tdo, isOrder);
             if (!isOrder) { }
-            else if (await AskedForAsync(answer, held.Tdo, held.Sentence, held.From) is { } asked) { if (Understanding.GoalAsSaid(asked, held.Meaning) is { } wanted) outputs.Add((_goal, StateOf(wanted, held.Tdo))); }
+            else if (await AskedForAsync(answer, held.Tdo, held.Sentence, held.From) is { } asked) { if (Understanding.GoalAsSaid(asked, held.Meaning) is { } wanted) { if (((string?)wanted["ReadBack"])?.StartsWith("I will go to ", StringComparison.Ordinal) == true && GoingSaidBack(held.Meaning) is { } back) wanted["ReadBack"] = back; outputs.Add((_goal, StateOf(wanted, held.Tdo))); } }
             else
             {
                 outputs.Add((_nun, Text(ReasonOf(answer).TrimEnd('.') + ": " + held.Sentence)));
@@ -198,7 +229,7 @@ public sealed class InterpretationAim : PgmAim
         if (Read(message, _wordsIn) is not null) { if (_echoes > 0) _echoes--; else _readbackWaiting = true; }
         var from = message.Ports.TryGetValue(_source, out var raw) && !string.IsNullOrWhiteSpace(raw) ? (JsonNode.Parse(raw) is JsonValue v && v.TryGetValue<string>(out var s) ? s : raw) : null;
         // A SENTENCE THAT SAYS "there" (2026-12-25) waits for the Context Descriptors of its own words, in which Context Description says where that is; Translation alone resolves it (M3367).
-        if (Read(message, _cxd) is { } cxd) _context = cxd;
+        if (Read(message, _cxd) is { } cxd) { if (UsersIn(cxd) is { } users) _users = users; else _context = cxd; }
         var tdo = Read(message, _tdo);
         if (ResolvesThere && tdo is not null && TextOf(tdo) is { } words && CxtAim.SaysThere(words)) { _waiting = (tdo, from); tdo = null; }
         if (_waiting is { } held2 && _context is not null && CxtAim.WordsOf(_context) == TextOf(held2.Tdo))
@@ -217,8 +248,8 @@ public sealed class InterpretationAim : PgmAim
                 return Give(message, outputs);
             }
             // THE SENTENCE IS UNDERSTOOD BEFORE ANYTHING ACTS ON IT (PGM-FEN). A question or a statement is no order; neither is one that only forbids.
-            var meaning = await Understanding.OfAsync(_model, sentence);
-            if (meaning is { } m0 && (!m0.IsOrder || m0.OnlyForbids))
+            var meaning = await MeaningAsync(sentence, from);
+            if (_users is not null || meaning is { } m0 && (!m0.IsOrder || m0.OnlyForbids || m0.OnlyHolds))
             {
                 Say(outputs, meaning, sentence, from, tdo, false);
                 return Give(message, outputs);

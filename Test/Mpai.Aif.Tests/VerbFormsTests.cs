@@ -28,7 +28,7 @@ public sealed class VerbFormsTests
     [InlineData("quit", "quits quitting quit")]
     [InlineData("panic", "panics panicking panicked")]
     [InlineData("travel", "travels traveling traveled travelling travelled")]
-    public void EachFormIsDerived(string verb, string forms) => Assert.Equal(forms.Split(' '), World.FormsOf(verb));
+    public void EachFormIsDerived(string verb, string forms) => Assert.Equal(forms.Split(' '), Mpai.Pgm.EnglishVerbs.FormsOf(verb));
 
     [Theory]
     [InlineData("accompany pete while he walks to the library", "Foot")]
@@ -37,7 +37,9 @@ public sealed class VerbFormsTests
     [InlineData("Pete drives to the library", "Ride")]
     public void TheMeansIsReadFromAnyForm(string order, string? means)
     {
-        Assert.True(World.IsGoing(order));
-        Assert.Equal(means, World.Means(order, "library"));
+        var going = new Mpai.Pgm.SentenceReader().Read(order, new(["Anna", "Pete"], "Leo", "Anna"))!.Propositions.Last();
+        Assert.Contains("library", going.Object);
+        if (going.IsAction) Assert.Equal(means switch { "Foot" => "walk to", "Ride" => "ride to", _ => "go to" }, going.Predicate);
+        else Assert.StartsWith("walking", going.Object);       // "Pete is walking to the library" says what Pete does and orders nothing
     }
 }

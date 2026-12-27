@@ -1525,7 +1525,7 @@ async function leaveRide() {
   await takeBackRight(client.aboard.driver);
   await alight();
 }
-async function takeMe(wanted) {
+async function takeMe(wanted, stand = false) {      // stand: told not to sit (M3369 H4)
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
   const desk = lifeSeat(LIFE.desk);                             // the person's own seat: its desk
   let p = /\bdesk\b/.test(wanted) && desk ? { kind: 'desk' } : placeIn(W, wanted);
@@ -1548,7 +1548,7 @@ async function takeMe(wanted) {
     const taken = (px, py) => (client.things ?? []).some(t => t.ID !== client.persona && Number.isFinite(t.X) && Number.isFinite(t.Y) && reach(t) > 0 && Math.hypot(t.X - px, t.Y - py) < reach(t));
     let x = bx, y = by;
     for (const k of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) { const px = front.axis === 'x' ? bx : bx + k * 1.2, py = front.axis === 'x' ? by + k * 1.2 : by; if (!taken(px, py)) { x = px; y = py; break; } }
-    const yaw = front.axis === 'x' ? (front.outside < 0 ? 90 : 270) : (front.outside < 0 ? 180 : 0);
+    const yaw = front.axis === 'x' ? (front.outside < 0 ? 270 : 90) : (front.outside < 0 ? 0 : 180);      // facing the door (M3369 D2; it stood with its back to it)
     const mv = await moveTo('MVS', ox, oy, x, y, yaw);
     return mv.http === 200 ? { ok: true, text: `I am in front of the ${p.building.name}.` } : { ok: false, text: `I could not go there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
   }
@@ -1557,7 +1557,7 @@ async function takeMe(wanted) {
   // AN ENVIRONMENT OUTSIDE THE CITY IS REACHED BY TAXI, AND THE TAXI IS TOLD BY THE PERSON: no further than the rank
   if (p.kind === 'environment') { const r = await toTaxiRank(); return r.ok ? { ok: true, text: `you are at the taxi rank. Say: Taxi, take me to the ${p.name}.` } : r; }
   if (p.kind !== 'desk' && !p.room) return { ok: false, text: `I find the ${p.name}, but no way into it.` };
-  if (p.kind === 'desk' || (desk && p.room.id === desk.room)) {
+  if (p.kind === 'desk' || (desk && p.room.id === desk.room && !stand)) {
     for (const d of doors.filter(d => d.id.startsWith(LIFE.prefix))) await setDoor(d, true);
     if (client.seated) await standUp();
     client.path = null; marker.visible = false;
@@ -1746,26 +1746,9 @@ async function thaliaSays(said, aUsers) {
   return { ok: true, text: 'Thalia: ' + r.reply };
 }
 // LEO UNDERSTANDS (2026-12-10, the user: "what follows should not be pre-cooked phrases but be decently understood"): the language model turns what is said into steps, done here in order.
-async function peteUnderstands(said, aUsers) {
-  const turned = turnSteps(said) ?? paceSteps(said) ?? doorSteps(said) ?? toThingSteps(said);
-  if (turned) return turned;
-  const out = getOutSteps(said);
-  if (out) return out;
-  // ORDERS JOINED IN ONE SENTENCE (2026-12-26, the user: "Leo did not turn to the door"): when one of them is read here, each is read by itself; the others stay together, for the language model
-  const parts = /\b(when|whenever|if|once|as soon|every time|while|after|before|until)\b/i.test(said) ? []
-    : String(said).replace(/[.!?]+$/, '').split(/\s*(?:[,;.]\s*(?:and then |and |then )?|\s(?:and then|then|and)\s)\s*/i).filter(Boolean);
-  const read = p => turnSteps(p) ?? paceSteps(p) ?? doorSteps(p) ?? toThingSteps(p);
-  if (parts.length > 1 && parts.some(read)) {
-    const all = [], rest = [];
-    const others = async () => { if (!rest.length) return true; const s = await peteUnderstands(rest.splice(0).join(' and '), aUsers); if (s) all.push(...s); return !!s; };
-    for (const p of parts) {
-      const own = read(p) ?? getOutSteps(p);
-      if (!own) { rest.push(p); continue; }
-      if (!await others()) return null;
-      all.push(...own);
-    }
-    return await others() ? all : null;
-  }
+// WHAT IS SAID IS READ BY INTERPRETATION IN CONTEXT (M3369, 2026-12-27; OrderReader.cs): here its Propositions for the person's own User become the steps below. The language model is asked only for
+// what is none of them (a meeting, the show, the screen, the CAV called).
+async function modelSteps(said, aUsers) {
   // A HOME IS SOMEBODY'S (2026-12-19, the user: Philip said "go to my villa" and the answer was that no such name is known): the places offered are those of the world, and of the homes only the person's
   // own - as placeIn finds only that one - and the language model is told which it is, so that "my villa" or "my home" is that one and not the first villa of the list.
   const own = W?.buildings?.find(b => b.home && b.id === LIFE.building);
@@ -1784,7 +1767,7 @@ async function peteUnderstands(said, aUsers) {
   // the model adds screen steps to "start the show" and "let the show begin" (a full screen, a leaving of it): only words that speak of the screen ask for them
   // NOBODY LEAVES ITS BODY OR THE SCREEN UNASKED (2026-12-26: "make two steps back" was answered "I am in my body. Out of full screen.")
   const asked = steps?.filter(s => !(/_body$/.test(s.do) && !/\bbody\b/i.test(said) || /full_screen$/.test(s.do) && !/screen/i.test(said)));
-  return walkedSteps(said, asked?.some(s => s.do === 'start_show' || s.do === 'stop_show') && !/screen/i.test(said) ? asked.filter(s => !screenStep(s)) : asked);
+  return asked?.some(s => s.do === 'start_show' || s.do === 'stop_show') && !/screen/i.test(said) ? asked.filter(s => !screenStep(s)) : asked;
 }
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; const whole = W?.buildings?.find(b => b.id === id && oneRoom(b)); return whole ? { b: whole, r: oneRoom(whole) } : null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
@@ -1864,30 +1847,6 @@ async function stopShow() {
 }
 // TO WALK IS TO BE SEEN ON THE WAY (2026-12-26, the user: "if the verb is go, then it is teleporting. if i say walk to the apartment, that is clearly different"): the Persona goes there on its own
 // legs, along the path a click would give it, through the doors. Which goings are walked is read from the words said: the verb of each of them.
-// THE FORMS OF A VERB (2026-12-26: "walks" was not read as "walk"): by rule from the base form, the exceptions listed; an order is read with each form made the base one (as World.BaseVerbs).
-const ORDER_VERBS = ['walk', 'stroll', 'go', 'head', 'return', 'come', 'move', 'take', 'teleport', 'drive', 'ride', 'accompany', 'escort', 'follow', 'sit', 'stand'];
-const IRREGULAR = { go: ['went', 'gone'], come: ['came'], take: ['took', 'taken'], drive: ['drove', 'driven'], ride: ['rode', 'ridden'], sit: ['sat'], stand: ['stood'], begin: ['began', 'begun'], forget: ['forgot', 'forgotten'], forbid: ['forbade', 'forbidden'], upset: ['upset'], quit: ['quit'] };
-const STRESSED = 'abet abhor acquit admit allot befit begin commit compel concur confer control deter defer emit enrol equip excel expel forbid forget incur infer occur omit patrol permit prefer propel rebel recur refer regret remit repel submit transfer transmit unplug unzip upset outfit'.split(' '), BRITISH_DOUBLE = 'travel cancel label signal model level dial fuel quarrel marvel counsel tunnel'.split(' ');
-function formsOf(v) {
-  const vowel = c => 'aeiou'.includes(c), last = v.at(-1), before = v.at(-2), consonantY = last === 'y' && !vowel(before);
-  const doubled = STRESSED.includes(v) || !vowel(last) && !'wxy'.includes(last) && vowel(before) && [...v.replace('qu', 'q')].filter(vowel).length === 1 ? v + last : v.endsWith('ic') ? v + 'k' : v;
-  return [consonantY ? v.slice(0, -1) + 'ies' : 'sxzo'.includes(last) || /(ch|sh)$/.test(v) ? v + 'es' : v + 's',
-    v.endsWith('ie') ? v.slice(0, -2) + 'ying' : last === 'e' && before !== 'e' ? v.slice(0, -1) + 'ing' : doubled + 'ing',
-    ...(IRREGULAR[v] ?? [last === 'e' ? v + 'd' : consonantY ? v.slice(0, -1) + 'ied' : doubled + 'ed']), ...(BRITISH_DOUBLE.includes(v) ? [v + last + 'ing', v + last + 'ed'] : [])];
-}
-function baseVerbs(text) {
-  const base = new Map(ORDER_VERBS.flatMap(v => formsOf(v).map(f => [f, v])));
-  return String(text).replace(/\b[A-Za-z]+\b/g, w => base.get(w.toLowerCase()) ?? w);
-}
-function walkedSteps(said, steps) {
-  said = baseVerbs(said);
-  const afoot = /\b(walk|stroll)\b|\bon foot\b/i, riding = /\bby\s+((a|the|my)\s+)?(cav|car|taxi|cab)\b/i;      // the means, if the words say one (2026-12-26)
-  if (!steps || !(afoot.test(said) || riding.test(said))) return steps;
-  const goings = steps.filter(s => ['go_to_place', 'go_outside', 'go_to_someone'].includes(s.do));
-  const moving = said.split(/\b(?:and|then)\b|[,;.]/i).filter(c => /\b(walk|go|head|return|come|move|take|teleport)\b/i.test(c));
-  goings.forEach((s, i) => { const words = moving.length === goings.length ? moving[i] : said; s.ride = riding.test(words); s.walk = !s.ride && afoot.test(words); });
-  return steps;
-}
 async function walkPoint(x, y, arrived) {
   await leaveRide();                                              // nobody walks from the seat of a car
   if (client.seated) await standUp();
@@ -1932,14 +1891,6 @@ async function walkStep(step) {
 // GETTING OUT (2026-12-26, the user: "lets also resolve Leo's inability to get out of the car (and, i guess, from any closed place)"): said of a car, a room or a building, it is understood here,
 // without the language model. Null when the words are something else ("leave my body", "exit full screen", "get out of the car and go home").
 const CAR_WORDS = /^(car|cav|taxi|cab|vehicle)$/;
-function getOutSteps(said) {
-  const m = String(said).toLowerCase().replace(/[.!?]+$/, '').trim()
-    .match(/^(?:please )?(?:(?:get|step|climb|hop|come|go|walk)\s+(?:out|off)(?:\s+of)?|leave|exit|alight(?:\s+from)?)(?:\s+(?:the|my|this|that|your))?(?:\s+([a-z][a-z' -]*?))?(?:\s+please)?$/);
-  if (!m) return null;
-  const target = m[1] ?? '';
-  const known = !target || target === 'here' || CAR_WORDS.test(target) || /^(room|building|house|home|villa)$/.test(target) || (W && !placeIn(W, target).none);
-  return known ? [{ do: 'get_out', target, walk: /\bwalk\b/i.test(said) }] : null;
-}
 async function getOutStep(step) {
   const target = step.target;
   if (client.aboard) {
@@ -1963,25 +1914,6 @@ async function getOutStep(step) {
 }
 // TO TURN IS NOT TO GO (2026-12-26, the user: "leo, turn to the door" was answered "I find no place of that name"): "turn to", "face", "look at" a door, a person, a thing or a place, and
 // "turn left / right / around", turn where one stands. Understood here, without the language model.
-function turnSteps(said) {
-  const s = String(said).toLowerCase().replace(/[.!?]+$/, '').trim();
-  const m = s.match(/^(?:please )?(?:(?:turn|look)(?: and look)?(?: to(?:wards?)?| at)\s+(?:face\s+)?|turn(?=\s+(?:left|right|a?round)\b)\s+|face\s+)(.+?)(?:\s+please)?$/);
-  if (!m || /,|;|\b(and|then)\b/.test(m[1])) return null;
-  return [{ do: 'turn', target: m[1].replace(/^(the|my)\s+/, '') }];
-}
-// STEPS (2026-12-26, the user: "Leo, make two steps back"): a few steps back, forward or aside, facing as one faces.
-const COUNTS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
-function paceSteps(said) {
-  const w = String(said).toLowerCase().replace(/[.!?]+$/, '').trim().split(/\s+/).filter(x => x !== 'please');
-  if (!['make', 'take', 'do', 'go', 'move', 'walk', 'step'].includes(w[0])) return null;
-  let count = 1, way = null, paces = w[0] === 'step';
-  for (const x of w.slice(1)) {
-    if (COUNTS[x]) count = COUNTS[x]; else if (/^\d{1,2}$/.test(x)) count = +x; else if (/^(steps?|paces?)$/.test(x)) paces = true;
-    else if (/^backwards?$|^back$/.test(x)) way = 'back'; else if (/^(forwards?|ahead)$/.test(x)) way = 'forward'; else if (x === 'left' || x === 'right') way = x;
-    else if (!['to', 'the', 'my', 'more', 'little', 'bit'].includes(x)) return null;
-  }
-  return way && paces ? [{ do: 'paces', target: way, count: Math.max(1, Math.min(20, count)) }] : null;
-}
 async function paceStep(way, count) {
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
   if (client.aboard) return { ok: false, text: 'I am in a car.' };
@@ -2006,14 +1938,10 @@ async function paceStep(way, count) {
   return gone() > far - 0.25 ? { ok: true, text: said } : { ok: false, text: 'Something is in the way.' };
 }
 // A DOOR TO OPEN OR CLOSE (2026-12-26): one walks within reach of it and opens or closes it; what is already so is said.
-function doorSteps(said) {
-  const m = String(said).toLowerCase().replace(/[.!?]+$/, '').trim().match(/^(?:please )?(open|close|shut) (?:the |my )?((?:[a-z]+ ){0,2}door)(?: please)?$/);
-  return m ? [{ do: 'door', target: m[2], open: m[1] === 'open' }] : null;
-}
 const far = d => Math.hypot(d.x - client.x, d.y - client.y);
 function doorSaid(target) {                                     // the door the words name; where there is a front door, "the door" is that one
   const named = doors.filter(d => d.name && d.name.toLowerCase().replace(/^the /, '') === target), here = doors.filter(d => d.from === client.at || d.to === client.at);
-  const pool = named.length ? named : /\b(front|entrance)\b/.test(target) ? [here, doors].map(l => l.filter(d => d.from === 'MVS')).find(l => l.length) : target === 'door' ? (here.some(d => d.from === 'MVS') ? here.filter(d => d.from === 'MVS') : here.length ? here : doors) : [];      // where there is a front door, "the door" is that one
+  const pool = named.length ? named : /\b(front|entrance)\b/.test(target) ? [here, doors].map(l => l.filter(d => d.from === 'MVS')).find(l => l.length) : target === 'door' ? (here.some(d => d.from === 'MVS') ? here.filter(d => d.from === 'MVS') : here.some(d => d.to === client.at) ? here.filter(d => d.to === client.at) : here.length ? here : doors) : [];      // where there is a front door, "the door" is that one; in a room, the room's own
   return [...(pool ?? [])].sort((a, b) => far(a) - far(b))[0];
 }
 // TO SOMETHING (2026-12-26, the user: "it should not be just for the door but any object"): a door, a car, a person, another thing of the world, or a building by its front. Within reach of
@@ -2036,11 +1964,6 @@ function thingSaid(what, near) {
   if (!front) return null;
   const [x, y] = beforeDoor(front);
   return { front: true, x, y, reach: 2.5 };
-}
-function toThingSteps(said) {
-  const m = String(said).toLowerCase().replace(/[.!?]+$/, '').trim().match(/^(?:please )?(?:(go|walk|come|move|step|get|stand|stay) (?:(?:(?:close|closer|near|nearer|next|up|over|right) to|near|beside|close by)|(to|towards?))|approach|(?:stand|stay) by) (?:the |my )?([a-z][a-z0-9' -]*?)(?: please)?$/);
-  if (!m || /\b(and|then|to|by)\b/.test(m[3]) || !thingSaid(m[3], !m[2])) return null;
-  return [{ do: 'to_thing', target: m[3], walk: m[1] === 'walk' || m[1] === 'step' }];
 }
 async function toThingStep(target, walk) {
   const it = thingSaid(target, true);
@@ -2075,21 +1998,18 @@ async function doorStep(target, open) {
   const r = await setDoor(d, open);
   return r.http === 200 ? { ok: true, text: `I have ${open ? 'opened' : 'closed'} the ${target}.` } : { ok: false, text: r.http === 403 ? `I have no Right to ${open ? 'open' : 'close'} the ${target}.` : `I could not ${open ? 'open' : 'close'} the ${target}.` };
 }
+const shownAs = target => (client.things ?? []).some(t => t.Kind === 'Persona' && String(t.Holder ?? '').toLowerCase().split('-')[0] === target) ? target.charAt(0).toUpperCase() + target.slice(1) : 'the ' + target;
 function turnStep(target) {
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
   if (client.aboard) return { ok: false, text: 'I am in a car.' };
-  const done = yaw => { client.yaw = (yaw + 720) % 360; client.path = null; marker.visible = false; return { ok: true, text: /^(left|right|a?round)$/.test(target) ? `I turn ${target}.` : `I am facing the ${target}.` }; };
+  const done = yaw => { client.yaw = (yaw + 720) % 360; client.path = null; marker.visible = false; return { ok: true, text: /^(left|right|a?round)$/.test(target) ? `I turn ${target}.` : `I am facing ${shownAs(target)}.` }; };
   if (target === 'left') return done(client.yaw + 90);
   if (target === 'right') return done(client.yaw - 90);
   if (/^a?round$/.test(target)) return done(client.yaw + 180);
   const near = list => [...list].sort((a, b) => Math.hypot(a.x - client.x, a.y - client.y) - Math.hypot(b.x - client.x, b.y - client.y))[0];
   let point = null;
   if (/\bdoor\b/.test(target)) {
-    const named = doors.filter(d => d.name && d.name.toLowerCase().replace(/^the /, '') === target);
-    const here = doors.filter(d => d.from === client.at || d.to === client.at);
-    const front = /\b(front|entrance)\b/.test(target);
-    const pool = named.length ? named : front ? [here, doors].map(l => l.filter(d => d.from === 'MVS')).find(l => l.length) : here.length ? here : doors;
-    point = near(pool ?? []);
+    point = doorSaid(target);
   } else if (thingSaid(target, false)) { point = thingSaid(target, false); }
   else {
     const thing = (client.things ?? []).find(t => t.ID !== client.persona && Number.isFinite(t.X) && (String(t.Holder ?? '').toLowerCase().split('-')[0] === target && t.Kind === 'Persona' || String(t.ID).toLowerCase() === target))
@@ -2104,7 +2024,7 @@ function turnStep(target) {
   }
   if (!point) return { ok: false, text: `I see nothing called ${target} to turn to.` };
   const yaw = Math.atan2(-(point.x - client.x), point.y - client.y) * 180 / Math.PI;
-  return Math.abs(((yaw - client.yaw) % 360 + 540) % 360 - 180) < 20 ? { ok: true, text: `I am already facing the ${target}.` } : done(yaw);
+  return Math.abs(((yaw - client.yaw) % 360 + 540) % 360 - 180) < 20 ? { ok: true, text: `I am already facing ${shownAs(target)}.` } : done(yaw);
 }
 // ALREADY THERE (2026-12-26, the user: "i expected it to say it wasd there"; "not just mine, any"): an order to go or walk to the room, building or desk where one already is, is answered so.
 function alreadyThere(wanted) {
@@ -2116,6 +2036,154 @@ function alreadyThere(wanted) {
   const there = p.kind === 'room' ? here?.r.id === p.id : p.kind === 'building' ? here?.b.id === p.id : p.kind === 'environment' && client.loc === p.id;
   return there ? `I am already in the ${p.name}.` : null;
 }
+// BESIDE A THING (M3369 D2, D3): a vehicle and a person have a front, where they face; a thing with none has as its front the side towards the person who speaks - this person. Between two persons is half-way.
+async function besideStep(how, target) {
+  if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
+  const heading = (dx, dy) => (Math.atan2(-dx, dy) * 180 / Math.PI + 360) % 360, persona = n => (client.things ?? []).find(t => t.Kind === 'Persona' && String(t.Holder ?? '').toLowerCase().split('-')[0] === n.trim());
+  let place, x, y, yaw, named = shownAs(target);
+  if (how === 'between') {
+    const two = target.split(' and ').map(persona);
+    if (two.length !== 2 || two.some(t => !t)) return { ok: false, text: `I do not see ${target} here.` };
+    [x, y] = [(two[0].X + two[1].X) / 2, (two[0].Y + two[1].Y) / 2]; yaw = heading(-(two[1].Y - two[0].Y), two[1].X - two[0].X); place = roomOf(two[0].At)?.r.id ?? two[0].At;
+    named = target.replace(/\b[a-z]/g, c => c.toUpperCase()).replace(' And ', ' and ');
+  } else {
+    let it, front, stand;
+    if (target === 'table') {                                       // the table of a meeting room is what its seats are round
+      const here = roomOf(client.at), seats = here?.r.kind === 'meeting' ? here.r.seats ?? [] : [];
+      if (seats.length < 4) return { ok: false, text: 'I see no table here.' };
+      const mean = k => seats.reduce((a, q) => a + q[k], 0) / seats.length, [mx, my] = [mean('x'), mean('y')];
+      it = { x: here.b.x + here.r.x + mx, y: here.b.y + here.r.y + my }; place = here.r.id; stand = Math.max(...seats.map(q => Math.hypot(q.x - mx, q.y - my))) + 0.8;
+    } else {
+      it = thingSaid(target, false);
+      if (!it || it.door) return { ok: false, text: `I see nothing called ${target}.` };
+      place = it.seat ?? roomOf(it.thing.At)?.r.id ?? it.thing.At ?? 'MVS'; stand = (it.stand ?? 1.2) + 0.4;
+      if (it.thing && (it.person || isRide(it.thing.ID))) { const a = (it.thing.Yaw ?? 0) * Math.PI / 180; front = [-Math.sin(a), Math.cos(a)]; }
+    }
+    if (!front) { const d = Math.hypot(client.x - it.x, client.y - it.y); front = d < 0.05 ? [0, -1] : [(client.x - it.x) / d, (client.y - it.y) / d]; }
+    if (how === 'behind') front = front.map(v => -v);
+    [x, y] = [it.x + front[0] * stand, it.y + front[1] * stand]; yaw = heading(-front[0], -front[1]);
+  }
+  await leaveRide();
+  const [ox, oy] = origin[place] ?? [0, 0], mv = await moveTo(place, ox, oy, x, y, yaw);
+  return mv.http === 200 ? { ok: true, text: `I am ${how} ${named}.` } : { ok: false, text: `I could not go there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+}
+// THE STEPS OF THE PERSON'S OWN USER for one Proposition of what was said.
+async function stepsOf(p, aUsers) {
+  const spot = String(p.target ?? '').replace(/^\S+'s\s+/, '').toLowerCase(), a = p.action, walk = /^walk/.test(a), someone = aUsers.find(u => u.Name.toLowerCase() === spot);
+  const place = spot === 'home' || (/^(villa|house)$/.test(spot) && /'s /.test(p.target)) ? (W?.buildings?.find(b => b.home && b.id === LIFE.building)?.name ?? spot).toLowerCase() : spot;
+  if (/^(go|walk|ride) to$/.test(a)) {
+    if (spot === 'body') return [{ do: 'return_body' }];
+    if (someone) return [{ do: 'go_to_someone', target: someone.Name, walk }];
+    if (!a.startsWith('ride') && thingSaid(spot, false) && spot !== 'desk') return [{ do: 'to_thing', target: spot, walk }];
+    return [{ do: 'go_to_place', target: place, walk, ride: a.startsWith('ride') }];
+  }
+  if (/^(go|walk) close to$/.test(a)) return [{ do: 'to_thing', target: spot, walk }];
+  if (a === 'stand in front of') {
+    const door = /\bdoor$/.test(spot) ? doorSaid(spot) : null, of = door && W?.buildings?.find(b => (b.rooms ?? []).some(r => r.door?.id === door.id) || (b.doors ?? []).some(d => d.id === door.id));
+    if (door) return door.from === 'MVS' && of ? [{ do: 'go_to_place', target: `in front of ${of.name.toLowerCase()}` }] : [{ do: 'to_thing', target: spot }];
+    return spot === 'table' || thingSaid(spot, false) ? [{ do: 'beside', how: 'in front of', target: spot }] : [{ do: 'go_to_place', target: `in front of ${place}` }];
+  }
+  if (a === 'stand behind' || a === 'stand between') return [{ do: 'beside', how: a.slice(6), target: String(p.target).toLowerCase() }];
+  if (a === 'leave' || a === 'walk out of') {
+    if (spot === 'body') return [{ do: 'leave_body' }];
+    const known = !spot || spot === 'here' || CAR_WORDS.test(spot) || /^(room|building|house|home|villa)$/.test(spot) || (W && !placeIn(W, spot).none);
+    if (known) return [{ do: 'get_out', target: spot, walk }];
+  }
+  if (a === 'turn to') return [{ do: 'turn', target: spot }];
+  if (/^turn (left|right|around)$/.test(a)) return [{ do: 'turn', target: a.slice(5) }];
+  const paces = a.match(/^make (\d+) steps? (\w+)$/); if (paces) return [{ do: 'paces', target: paces[2], count: +paces[1] }];
+  if ((a === 'open' || a === 'close') && /\bdoor$/.test(spot)) return [{ do: 'door', target: spot, open: a === 'open' }];
+  if (a === 'sit') return [{ do: 'sit' }];
+  if (a === 'sit in') return /^(seat|chair)$/.test(spot) || alreadyThere(spot) ? [{ do: 'sit' }] : [{ do: 'go_to_place', target: spot }, { do: 'sit' }];
+  if (a === 'stand up') return [{ do: 'stand_up' }];
+  if (a === 'stop' && !spot) return [{ do: 'stop' }];
+  return modelSteps(p.words, aUsers);
+}
+// A QUESTION IS ANSWERED, NOT CARRIED OUT (H1): what this page knows - where its User is, whether a door is open.
+function ownAnswer(r) {
+  const p = r.propositions[0], here = roomOf(client.at);
+  if (p?.action === 'where' && p.user === client.hName) return client.aboard ? 'I am in a car.' : here ? `I am in the ${here.r.name}.` : 'I am outside, in the Metaverse Square.';
+  const door = p && /\bdoor$/i.test(p.user) ? doorSaid(p.user.toLowerCase()) : null;
+  if (door && /^(open|closed|shut)$/.test(p.action)) return `The ${p.user.toLowerCase()} is ${door.open ? 'open' : 'closed'}.`;
+  return 'I cannot answer that yet, and I have done nothing.';
+}
+// The order in which things are done is the one the relations say (B1, B4), whatever the order in which they are said.
+function inOrder(r, user) {
+  const mine = r.propositions.map((p, at) => ({ ...p, at })).filter(p => p.isAction && p.user === user);
+  for (let n = 0; n < mine.length; n++) for (const l of r.relations.filter(l => l.type === 'Temporal-Before')) {
+    const a = mine.findIndex(p => p.at === l.first), b = mine.findIndex(p => p.at === l.second);
+    if (a > b && b >= 0) mine.splice(b, 0, mine.splice(a, 1)[0]);
+  }
+  return mine;
+}
+let halted = 0, ownWaiting = null;
+// WHAT CAN BE WAITED FOR: the bell or a knock (a sound put at the door), and a door opening or closing.
+function eventSaid(p) {
+  const all = `${p?.user ?? ''} ${p?.action ?? ''} ${p?.words ?? ''}`.toLowerCase();
+  if (/\bknock/.test(all)) return { sound: 'knock', said: 'somebody knocks' };
+  if (/\b(bell|doorbell|ring|rings)\b/.test(all)) return { sound: 'bell', said: 'the bell rings' };
+  const door = /\bdoor$/i.test(p?.user ?? '') && all.match(/\b(open|opens|opened|closed|closes|shut|shuts)\b/);
+  if (door) return { door: p.user.toLowerCase(), open: door[1].startsWith('open'), said: `the ${p.user.toLowerCase()} ${door[1].startsWith('open') ? 'opens' : 'closes'}` };
+  return null;
+}
+// True once it happens after now: a sound that was there already does not count, nor a door that is so already.
+function watchFor(event) {
+  if (event.sound) {
+    const sounds = () => (client.things ?? []).filter(x => x.Kind === 'Audio' && (event.sound === 'knock' ? /^knock/i : /^(bell|sound)/i).test(String(x.ID))).map(x => x.ID);
+    const old = new Set(sounds());
+    return () => sounds().some(id => !old.has(id));
+  }
+  let was = !!doorSaid(event.door)?.open;
+  return () => { const is = !!doorSaid(event.door)?.open, now = is === event.open && was !== event.open; was = is; return now; };
+}
+async function checkWaiting() {
+  if (!ownWaiting || !ownWaiting.happened()) return;
+  const { r, aUsers } = ownWaiting; ownWaiting = null;
+  const done = await ownOrder(r, aUsers);
+  if (done?.text && !done.silent) deskShows('', done.text, done.ok ? '#9fd28c' : '#ff9b8f');
+}
+async function ownOrder(r, aUsers) {
+  const own = t => ({ text: `${client.hName}: ${t}` });
+  if (!['instruct', 'request'].includes(r.function) && !(r.function === 'disconfirm' && r.propositions.length)) return { ok: true, ...own(/Question$/.test(r.function) ? ownAnswer(r) : r.function === 'inform' ? 'That is not an order: I have done nothing.' : 'I had asked nothing.') };
+  const mine = inOrder(r, client.hName), todo = mine.filter(p => !p.negative);
+  // WHEN SOMETHING HAPPENS (B2, 2026-12-27, the user: "it used to work"): what is said before the condition's action is done now, the rest waits for what happens
+  const at = mine.findIndex(p => r.relations.some(l => l.type === 'Condition' && l.second === p.at));
+  if (at >= 0) {
+    const cause = r.propositions[r.relations.find(l => l.type === 'Condition' && l.second === mine[at].at).first], event = eventSaid(cause);
+    if (!event) return { ok: false, ...own('I cannot wait for that: I can wait for the bell, a knock, or a door to open or close. I have done nothing.') };
+    const before = mine.slice(0, at).filter(p => !p.negative), later = mine.slice(at).filter(p => !p.negative);
+    const now = before.length ? await ownOrder({ function: 'instruct', propositions: before, relations: [] }, aUsers) : null;
+    if (now && !now.ok) return now;
+    ownWaiting = { event, happened: watchFor(event), r: { function: 'instruct', propositions: later, relations: [] }, aUsers };
+    const will = `When ${event.said}, I will ${later.map(p => p.words.replace(/\bit\b/i, 'it')).join(', then ')}.`;
+    return { ok: true, ...own([now ? now.text.replace(`${client.hName}: `, '') : '', will].filter(Boolean).join(' ')) };
+  }
+  if (todo.some(p => p.action === 'stop')) ownWaiting = null;
+  if (!todo.length) return { ok: true, ...own(`I will not ${mine.map(p => p.words.replace(/^do not /, '')).join(' or ')}.`) };
+  if (!todo.some(p => p.action === 'stop')) deskShows('', `${client.hName}: ...`, '#9fd28c');
+  const done = [], turn = ++halted;
+  for (const p of todo) {
+    const steps = await stepsOf(p, aUsers);
+    if (!steps) return { ok: false, ...own([...done, 'I cannot understand now: the language model does not answer.'].join(' ')) };
+    const wanted = steps.filter(s => s.do !== 'cannot' || steps.length === 1);
+    if (!wanted.length) return { ok: false, ...own([...done, 'I did not understand: please say it another way.'].join(' ')) };
+    for (const step of wanted) {
+      if (step.do === 'go_to_place' && mine.some(q => q.negative && /^sit/.test(q.action))) step.stand = true;
+      if (step.do === 'sit' && client.seated && done.length) continue;      // the going has seated it: at its desk
+      // in the order asked; the first that cannot be done ends it
+      const x = await Promise.race([peteStep(step), new Promise(res => setTimeout(() => res({ ok: false, text: 'the world did not finish the move.' }), step.walk ? 310000 : 20000))]);
+      if (turn !== halted) return { ok: true, silent: true };      // stopped, or given another order (F4)
+      // LEO ANSWERS FOR ITSELF (2026-12-10, the user: "if I command Leo, Thalia has no role to play")
+      const words = String(x?.text ?? '').replace(new RegExp(`^(Thalia|${client.hName}): `), '')
+        .replace(/I could not take you there/i, 'I could not go there').replace(/You could not be taken there/i, 'I could not go there')
+        .replace(/\byou are\b/gi, 'I am').replace(/\byour\b/gi, 'my').replace(/\byou have\b/gi, 'I have').replace(/\byou\b/gi, 'I');
+      done.push(words.charAt(0).toUpperCase() + words.slice(1));
+      if (!x?.ok) return { ok: false, ...own(done.join(' ')) };
+    }
+  }
+  if (client.seated && mine.some(q => q.negative && /^sit/.test(q.action))) { await standUp(); done.push('I am standing.'); }
+  return { ok: true, ...own(done.join(' ')) };
+}
 async function peteStep(step) {
   const target = String(step.target ?? '');
   if (step.do === 'get_out') return getOutStep(step);
@@ -2123,12 +2191,14 @@ async function peteStep(step) {
   if (step.do === 'paces') return paceStep(target, step.count);
   if (step.do === 'door') return doorStep(target, step.open);
   if (step.do === 'to_thing') return toThingStep(target, step.walk);
+  if (step.do === 'beside') return besideStep(step.how, target);
+  if (step.do === 'say') return { ok: true, text: target };
   const there = step.do === 'go_to_place' ? alreadyThere(target.toLowerCase()) : null;
   if (there) return { ok: true, text: there };
   if (step.walk) return walkStep(step);
   switch (step.do) {
-    case 'go_to_place': if (step.ride) return { ok: false, text: 'I cannot go there by CAV on one order yet: call the CAV and tell it where to take you.' };
-      return takeMe(target.toLowerCase());
+    case 'go_to_place': if (step.ride) return { ok: false, text: 'I cannot go there by CAV on one order yet: call the CAV and tell it where to go.' };
+      return takeMe(target.toLowerCase(), step.stand);
     case 'go_outside': return goOutside();
     case 'go_to_someone': return goToSomeone(target);
     case 'create_meeting': return createMeeting(client.hName);
@@ -2136,6 +2206,7 @@ async function peteStep(step) {
     case 'board_cav': return client.boardMine ? client.boardMine() : { ok: false, text: 'The CAVs are not ready yet.' };
     case 'leave_body': return window.mmmGhost(true) ? { ok: true, text: 'You are out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. Say: return to your body.' } : { ok: true, text: 'You are out of your body already.' };      // the H-User's own: it is done, nothing is said back
     case 'return_body': return window.mmmGhost(false) ? { ok: true, text: 'You are back in your body.' } : { ok: true, text: 'I am already in my body.' };
+    case 'stop': client.path = null; marker.visible = false; return { ok: true, text: 'I have stopped.' };
     case 'stand_up': { if (!client.seated) return { ok: true, text: 'I am already standing.' }; await standUp(); return { ok: !client.seated, text: client.seated ? 'I could not stand up.' : 'I am standing.' }; }
     case 'full_screen': case 'leave_full_screen': return setFullScreen(step.do === 'full_screen');
     case 'start_show': return startShow();
@@ -2168,39 +2239,9 @@ function toSecretary(text) {
   if (!client.askSecretary) return { ok: false, text: 'The Secretary is in the meeting room: take a seat in a meeting to speak to her.' };
   return client.askSecretary(text);
 }
-let paired = null;           // two A-Users told to go together: the first one's yes or no is the other's too
+let paired = null;           // A-Users told to go together: the first one's yes or no is the others' too
+let lastTold = null;                                        // the A-User last told something: a yes or a no with no name is for it
 let heldName = null;                                        // a name said alone, waiting for what follows it
-// AN ORDER TO SEVERAL IS EACH ONE'S ORDER (2026-12-26, the user: "anna and Leo, go to the library"): the names at its head, however they are joined; whatever follows is a command each of them carries out, as if told alone.
-function jointOrder(text, isName) {
-  const names = []; let rest = text;
-  for (let m; (m = rest.match(/^(\w+)(\s*,\s*and\s+|\s+and\s+|\s*&\s*|\s*[,:]\s*|\s+)/i)) && isName(m[1]); ) { names.push({ name: m[1], by: m[2] }); rest = rest.slice(m[0].length); }
-  const last = rest.match(/^(\w+)\s*[,:]?\s+/);
-  if (last && isName(last[1])) { names.push({ name: last[1], by: '' }); rest = rest.slice(last[0].length); }
-  if (names.length < 2 || !rest) return null;
-  return { names: names.map(n => n.name), rest };
-}
-// A NEW SUBJECT IS A NEW ORDER (2026-12-26, the user: "hiatus is a separating gap because the two propositions have different subject, verb, and object"): "Leo, leave the apartment and Pete, ring the
-// bell" is two orders. A name after "and" (or "then", or a comma) begins one only when a verb follows it: "accompany Pete and Leo to the library" stays one. After a "when" or an "if", a name
-// without its comma belongs to the condition ("when the bell rings and Pete answers"). Null when the sentence has one subject.
-const SUBJECT_VERBS = [...ORDER_VERBS, 'open', 'close', 'shut', 'turn', 'face', 'look', 'make', 'step', 'leave', 'exit', 'enter', 'get', 'ring', 'knock', 'wait', 'tell', 'ask', 'say', 'answer', 'entertain', 'stay', 'approach', 'raise', 'lower', 'greet', 'welcome'];
-function newSubjects(text, isName) {
-  const verbs = new Set(SUBJECT_VERBS.flatMap(v => [v, ...formsOf(v)]));
-  const starts = [0], cut = /\s*(?:[,;.]\s*(?:and then |and |then )?|\s(?:and then|then|and)\s)\s*/gi;
-  const first = text.match(/^(\w+)\b/);
-  if (!first || !isName(first[1])) return null;
-  for (let m; (m = cut.exec(text)); ) {
-    const at = m.index + m[0].length;
-    let rest = text.slice(at), name = rest.match(/^(\w+)\b/);
-    if (!name || !isName(name[1])) continue;
-    if (text.slice(starts.at(-1), m.index).split(/[^A-Za-z]+/).every(w => !w || w.toLowerCase() === 'and' || isName(w))) continue;      // still the names at the head
-    for (let n; (n = rest.match(/^(\w+)(?:\s*,\s*and\s+|\s+and\s+|\s*&\s*|\s*,\s*|\s+)(?=(\w+))/)) && isName(n[1]) && isName(n[2]); ) rest = rest.slice(n[0].length);
-    const next = rest.match(/^\w+(\s*[,:])?\s+(?:please\s+)?(\w+)/);
-    if (!next || !verbs.has(next[2].toLowerCase())) continue;
-    if (!next[1] && /\b(when|whenever|if|once|as soon|every time|while|after|before|until)\b/i.test(text.slice(starts.at(-1), m.index))) continue;
-    starts.push(at);
-  }
-  return starts.length < 2 ? null : starts.map((s, i) => text.slice(s, starts[i + 1]).replace(/(?:\s*[,;.]|\s+(?:and then|then|and))+\s*$/i, ''));
-}
 // what is still to be shown of several orders: the lines already written are not written again
 function severalSaid(all) {
   const text = all.filter(r => !r?.silent).map(r => r?.text).filter(Boolean).join(' ');
@@ -2226,35 +2267,16 @@ async function deskUnderstand(said) {
   if (heldName && Date.now() < heldName.until && !named(t.split(/[\s,:]/)[0])) t = `${heldName.name}, ${t}`;
   heldName = null;
   notePlace(t);
-  const isH = n => !!client.hName && plain(n) === plain(client.hName);
-  // one after the other, as said; the names inside a sentence are taken only as written, not as nearly heard
-  const subjects = newSubjects(t, n => aUsers.some(a => plain(a.Name) === plain(n)) || isH(n));
-  if (subjects) {
-    paired = null;
-    const each = [];
-    for (const s of subjects) each.push(await deskUnderstand(s));
-    return severalSaid(each);
-  }
-  const joint = jointOrder(t, n => !!named(n) || isH(n));
-  if (joint) {
-    paired = null;                                           // each is told by name: nothing is passed on from one to the other
-    const said1 = [];
-    for (const n of [...joint.names].sort((a, b) => isH(a) - isH(b))) said1.push(await deskUnderstand(`${n}, ${joint.rest}`));      // the person's own last: its answer stays in view
-    return severalSaid(said1);
-  }
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
-  // ONE USER IN ANOTHER'S COMPANY (2026-12-26, the user: "Yes, bring them along"; "go together with should do the same"): each of the two is told to walk there; the one addressed last, so that its answer stays in view
-  const company = m && (named(m[1]) || isH(m[1])) ? companyOrder(m[2]) : null, other = company && named(company.who);
-  if (other && other !== named(m[1])) {
-    const second = await deskUnderstand(`${other.Name}, walk to ${company.place}`), first = await deskUnderstand(`${m[1]}, walk to ${company.place}`);
-    const lead = named(m[1]);
-    paired = lead && first?.ok && second?.ok ? { user: lead.User, other: other.User } : null;
-    return severalSaid([second, first]);
-  }
   if (client.askSecretary && /full ?screen$/i.test(t)) { const full = barCommand(t); if (full) return full; }      // in a meeting, with no name too
   // THE SCREEN AND THE SHOW NEED NO NAME (2026-12-22, 2026-12-23): "go full screen" and "start the show" are for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
   const addressed = m && (named(m[1]) || /^(thalia|taxi|taxy|cab|cav)$/i.test(m[1]) || /^secretar/i.test(m[1]) || (client.hName && plain(m[1]) === plain(client.hName)));
-  if (!addressed) { const steps = await peteUnderstands(t, aUsers); if (steps?.length && steps.every(screenStep)) return setFullScreen(steps.at(-1).do === 'full_screen');
+  // WHO IS TOLD WHAT is read by Interpretation in Context; what is for Thalia, a CAV or the Secretary is theirs to read
+  const others = m && /^(thalia|taxi|taxy|cab|cav|secretar\w*|(th?|d)a+h?l+[iy]+a+h?|italia)$/i.test(m[1]) && !named(m[1]);
+  const r = others ? null : await understand(t);
+  if (!others && !r) return { ok: false, text: 'I cannot understand now: the world did not answer.' };
+  if (r && !r.to.length && lastTold && ['confirm', 'disconfirm'].includes(r.function)) { const a = aUsers.find(x => x.User === lastTold); if (a) return toAUser(a, t, r); }
+  if (!addressed && !r?.to.length) { const steps = await modelSteps(t, aUsers); if (steps?.length && steps.every(screenStep)) return setFullScreen(steps.at(-1).do === 'full_screen');
     if (steps?.length === 1 && steps[0].do === 'start_show') return startShow();
     if (steps?.length === 1 && steps[0].do === 'stop_show') return stopShow(); }
   // WHICH EVENT (2026-12-25): a question about a show, asked of nobody, of Thalia or of the person's own User, is asked of Domain Access for the person. The CAV and the A-Users ask it themselves.
@@ -2264,7 +2286,7 @@ async function deskUnderstand(said) {
   }
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
-  if (!m) return { ok: false, text: heard };
+  if (!m || (r && !r.to.length)) return { ok: false, text: heard };
   if (client.seated && client.askSecretary && (/^secretar/i.test(m[1]) || named(m[1]) || m[1] === secTo())) { const bar = barCommand(m[2]); if (bar) return bar; }
   if (/^(taxi|taxy|cab|cav)$/i.test(m[1])) return toTaxiCav(m[2]);             // the CAV is addressed by itself, as an A-User is
   // THE SECRETARY IS ADDRESSED BY HER NAME (2026-12-17, the user: the same interaction as MMM Life, the first word and a comma is who it is for): in a meeting room, "Secretary, raise my hand"; her answer comes in The Response
@@ -2285,27 +2307,8 @@ async function deskUnderstand(said) {
     if (/\b(start|begin|convene|call|open|organi[sz]e|create|set up|new)\b.*\b(meeting|conference)\b/.test(asked)) return createMeeting('Thalia');
     return thaliaSays(m[2], aUsers);                              // anything else: a dialogue with her
   }
-  // THE H-USER BY ITS NAME (2026-12-09, the user): "Leo, go to my studio and sit there" - the person's own User, named at registration, is told where to go; the same as asking Thalia to take it
-  if (client.hName && plain(m[1]) === plain(client.hName)) {
-    deskShows('', `${client.hName}: ...`, '#9fd28c');
-    const steps = await peteUnderstands(m[2], aUsers);
-    if (!steps) return { ok: false, text: `${client.hName}: I cannot understand now: the language model does not answer.` };
-    const wanted = steps.filter(s => s.do !== 'cannot' || steps.length === 1);
-    if (!wanted.length) return { ok: false, text: `${client.hName}: I did not understand: please say it another way.` };
-    const done = [];
-    for (const step of wanted) {                       // in the order asked; the first that cannot be done ends it
-      const r = await Promise.race([peteStep(step), new Promise(res => setTimeout(() => res({ ok: false, text: 'the world did not finish the move.' }), step.walk ? 310000 : 20000))]);
-      // LEO ANSWERS FOR ITSELF (2026-12-10, the user: "if I command Leo, Thalia has no role to play")
-      const own = String(r?.text ?? '').replace(/^(Thalia|${client.hName}): /, '')
-        .replace(/I could not take you there/i, 'I could not go there').replace(/You could not be taken there/i, 'I could not go there')
-        .replace(/\byou are\b/gi, 'I am').replace(/\byour\b/gi, 'my').replace(/\byou have\b/gi, 'I have').replace(/\byou\b/gi, 'I');
-      done.push(own.charAt(0).toUpperCase() + own.slice(1));
-      if (!r?.ok) return { ok: false, text: `${client.hName}: ${done.join(' ')}` };
-    }
-    return { ok: true, text: `${client.hName}: ${done.join(' ')}` };
-  }
-  {
-    const a = named(m[1]); if (!a) return { ok: false, text: heard };
+  const a = named(m[1]);
+  if (a) {
     if (talk) {                                                   // "Leo, talk to me by voice"
       const mode = /^(text|writ)/.test(talk[1]) ? 'text' : 'voice';
       try { localStorage.setItem('mmm-talk-' + a.User, mode); } catch { }
@@ -2314,37 +2317,44 @@ async function deskUnderstand(said) {
     }
     // the Secretary of the meeting I am in, called by her name: her meeting requests first (the Secretary answers; if it is none, the words come back to her as A-User)
     if (client.askSecretaryByName && a.User === secTo()) { const r = client.askSecretaryByName(m[2], a); if (r) return r; }
-    return toAUser(a, m[2]);
   }
+  return tell(t, r, aUsers);
 }
-// everything else is for the A-User itself: what happens is its doing
-// TO ACCOMPANY IS TO GO ON FOOT, BOTH (2026-12-26, the user: "anna, accompany leo to the library. accompaniment means that leo will be moving on foot"): the A-User is told to walk there,
-// and the person's own Persona sets off on foot when the person says yes to it.
-let accompanying = null;      // { user, place }: asked, not yet said yes to
-// IN SOMEBODY'S COMPANY (2026-12-26): "accompany Pete to the library", "... while Pete walks to the library", "go together with Pete to the library", "walk to the library with Pete". Who and where; it is on foot.
-function companyOrder(text) {
-  const s = baseVerbs(text).trim().replace(/[.!?]+$/, '').replace(/\s+(?:on|by)\s+foot$/i, '');
-  const after = s.match(/^(?:please\s+)?(?:walk|go|come)\s+(?:together\s+)?to\s+(.+?)\s*,?\s+(?:together\s+|along\s+)?with\s+(\w+)$/i);
-  if (after) return { who: after[2], place: after[1] };
-  const m = s.match(/^(?:please\s+)?(?:accompany|escort|(?:walk|go|come)(?:\s+together)?(?:\s+along)?\s+with|walk)\s+(\w+)\s*,?\s*(?:(?:while|as|when)\s+(?:\w+\s+)?(?:(?:is|are)\s+)?(?:walk|go)\s+)?(?:(?:on\s+foot)\s+)?(?:to\s+)?(.+)$/i);
-  return m ? { who: m[1], place: m[2] } : null;
-}
-function accompaniment(text, hName) {
-  const c = companyOrder(text);
-  return c && ['me', 'us', (hName ?? '').toLowerCase()].includes(c.who.toLowerCase()) ? c.place : null;
-}
-async function toAUser(a, text) {
-  deskTo = a.User; aUserPanel(a);
-  const place = accompaniment(text, client.hName);
-  if (place) { accompanying = { user: a.User, place }; text = `walk to ${place}`; }
-  else if (accompanying?.user === a.User) {
-    if (/^(yes|ok|okay|sure|go ahead|do it)\b/i.test(text.trim())) peteStep({ do: 'go_to_place', target: accompanying.place, walk: true }).then(r => { if (!r?.ok) deskShows('', `${client.hName}: ${r?.text ?? 'I could not walk there.'}`, '#ff9b8f'); });
-    accompanying = null;
+const me_ = () => fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(me => me?.AUsers ?? []).catch(() => []);
+const understand = said => fetch('understand', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, name: client.hName ?? '' }) }).then(x => x.ok ? x.json() : null).catch(() => null);
+// EACH USER IS GIVEN WHAT IS FOR IT (M3369 A1 to A6): the A-Users the sentence, of which each takes its own part; the person's own User its Propositions, carried out at once (F1). In the order in which
+// they are named; an order shared by all is given to the person's own last, so that its answer stays in view.
+async function tell(t, r, aUsers) {
+  const actions = r.propositions.filter(p => p.isAction), names = [...new Set([...actions.map(p => p.user), ...(actions.length ? [] : r.to)])];
+  const linked = r.relations.some(l => l.type === 'Temporal-Before' && r.propositions[l.first].user !== r.propositions[l.second].user);
+  if (!linked) names.sort((a, b) => (a === client.hName) - (b === client.hName));
+  // TOGETHER (B3, C6): who goes along sets off when the one told has said yes
+  const along = r.relations.filter(l => l.type === 'Synchrony' && r.propositions[l.second].isAction), lead = along.length ? r.propositions[along[0].first].user : null;
+  const isYes = r.function === 'confirm' || r.function === 'disconfirm', all = [];
+  if (!isYes) { paired = null; accompanying = null; }
+  for (const n of names) {
+    const a = aUsers.find(x => x.Name === n);
+    if (n === client.hName) {
+      if (lead && lead !== n && along.some(l => r.propositions[l.second].user === n)) { accompanying = { user: aUsers.find(x => x.Name === lead)?.User, reading: r }; continue; }
+      all.push(await ownOrder(r, aUsers));
+    } else if (a) all.push(await toAUser(a, t, r, names));
   }
-  if (paired && [paired.user, paired.other].includes(a.User)) {
-    if (paired.user === a.User && /^(yes|ok|okay|sure|go ahead|do it|no|don'?t|do not|stop|cancel)\b/i.test(text.trim()))
-      await fetch('auser/command?a=' + encodeURIComponent(paired.other), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: text }).catch(() => null);
-    paired = null;
+  if (lead && lead !== client.hName) paired = { user: aUsers.find(x => x.Name === lead)?.User, others: along.map(l => aUsers.find(x => x.Name === r.propositions[l.second].user)?.User).filter(Boolean) };
+  return all.length ? severalSaid(all) : { ok: false, text: 'I did not understand who that is for.' };
+}
+// TO ACCOMPANY IS TO GO ON FOOT, BOTH (2026-12-26): the A-User is told to walk there, and the person's own Persona sets off on foot when the person says yes to it.
+let accompanying = null;      // { user, reading }: asked, not yet said yes to
+async function toAUser(a, text, r, told = []) {
+  deskTo = a.User; lastTold = a.User; aUserPanel(a);
+  const yes = r.function === 'confirm', no = r.function === 'disconfirm' && !r.propositions.length;
+  if (accompanying?.user === a.User && (yes || no)) {
+    const { reading } = accompanying; accompanying = null;
+    if (yes) me_().then(aUsers => ownOrder(reading, aUsers)).then(x => { if (!x?.ok) deskShows('', x?.text ?? `${client.hName}: I could not walk there.`, '#ff9b8f'); });
+  }
+  if (paired?.user === a.User && (yes || no)) {
+    const others = paired.others; paired = null;
+    for (const o of others.filter(o => !told.some(n => o.startsWith(n + '-'))))
+      await fetch('auser/command?a=' + encodeURIComponent(o), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: yes ? 'yes' : 'no' }).catch(() => null);
   }
   // "... IS WORKING ON IT" IS WRITTEN BEFORE THE A-USER IS TOLD (2026-12-26, two named at once: "the different order in the two responses"): written after, it came below an answer already given
   const working = `${a.Name} is working on it...`;
@@ -3122,7 +3132,7 @@ async function captureView() {   // MM-Capture: the Things of the M-Location tha
     if (me) { const o = origin[client.at] ?? [0, 0]; Object.assign(client, { x: me.X, y: me.Y, yaw: ((me.Yaw ?? 0) + 360) % 360, loc: client.at, ox: o[0], oy: o[1] }); }
     else { const places = ['MVS', ...envs.keys()]; client.at = places[(places.indexOf(client.at) + 1) % places.length]; }   // carried into another M-Location: looked for there
   }
-  if (r.http === 200 && scene) { client.things = scene.Things; if (W) { doorsAsSeen(scene.Things); conditionsAsSeen(scene.Things); } for (const t of scene.Things) if (t.Kind === 'Speech') hear(t); { const sc = scene.Things.find(t => t.Kind === 'Screen' && (t.Holder !== client.name || sharing) && t.Streaming); watchScreen(sc?.ID ?? null, sc?.Holder === client.name); } }
+  if (r.http === 200 && scene) { client.things = scene.Things; if (W) { doorsAsSeen(scene.Things); conditionsAsSeen(scene.Things); checkWaiting(); } for (const t of scene.Things) if (t.Kind === 'Speech') hear(t); { const sc = scene.Things.find(t => t.Kind === 'Screen' && (t.Holder !== client.name || sharing) && t.Streaming); watchScreen(sc?.ID ?? null, sc?.Holder === client.name); } }
   // THE MEETING IS OVER ONLY IN ITS BUILDING (2026-12-22, the user: "this is wrong" - Leo went from the Theatre to the studio and was put out in the Square): a view of the Theatre, refused because
   // Leo had left it while it was asked, was taken for the rights of a meeting. It is so only when the view refused is of where the person still is, and that is a place of the meeting's building.
   else if (W && r.http === 403 && client.loc !== 'MVS' && client.at === asked && roomOf(asked) && roomOf(asked).b === roomOf('MeetingRoom')?.b) meetingOver();   // the rights of the meeting are gone

@@ -246,7 +246,7 @@ public sealed class PpfAim : PgmAim
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
-        if (Read(message, _actIn) is { } act && !(_pendingRequest is null && Understanding.FunctionOf(act) is "confirm" or "disconfirm")) { _act = act; _prp = null; }
+        if (Read(message, _actIn) is { } act && !(_pendingRequest is null && Understanding.FunctionOf(act) is "confirm" or "disconfirm" && OrderGoal.Answer(Understanding.SentenceOf(act) ?? "") is not null)) { _act = act; _prp = null; }
         Read(message, _relationsIn);
         if (Read(message, _sceneIn) is { } scene) _scene = scene;
         if (Read(message, _state) is { } speaker) _speaker = speaker;
@@ -287,8 +287,8 @@ public sealed class PpfAim : PgmAim
             var links = Understanding.Bodies(_prp).Select(p => (JsonNode)new JsonObject
                 {
                     ["Subject"] = (string?)p.Body["Subject"],
-                    ["Predicate"] = (string?)p.Body["PredicateCategory"] == "Action" ? (string?)p.Body["Object"] : "is",
-                    ["Object"] = (string?)p.Body["PredicateCategory"] == "Action" ? "" : (string?)p.Body["Object"]
+                    ["Predicate"] = ((string?)p.Body["Polarity"] == "negative" ? "not " : "") + ((string?)p.Body["PredicateCategory"] == "Action" ? (string?)p.Body["Object"] : "is"),
+                    ["Object"] = (string?)p.Body["PredicateCategory"] == "Action" ? (string?)p.Body["Target"] ?? "" : (string?)p.Body["Object"]
                 }).ToArray();
             if (_scene is not null) prompt["SceneContext"] = _scene.DeepClone();
             if (links.Length > 0) prompt["Propositions"] = new JsonArray(links);

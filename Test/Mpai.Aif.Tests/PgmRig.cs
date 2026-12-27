@@ -26,8 +26,6 @@ internal sealed class PgmRig
     {
         var all = AIF.Metadata.PublishedSchemas.At(Repository.Schemas);
         var map = new Dictionary<string, Json.Schema.JsonSchema>();
-        foreach (var (header, file) in new[] { ("MMC-TEE-V2.5", "TimeEventExpression.json"), ("MMC-SRD-V2.5", "SemanticRelationsInDiscourse.json") })
-            map[header] = Json.Schema.JsonSchema.FromText(File.ReadAllText(Path.Combine(Repository.Root, "Test", "Mpai.Aif.Tests", "schemas-mmc", file)));
         foreach (var (path, schema) in all)
         {
             // the Data Types, not the wrappers; and the Process Actions of MMM-TEC (actions\, N-56: the Process Actions a Rights names)

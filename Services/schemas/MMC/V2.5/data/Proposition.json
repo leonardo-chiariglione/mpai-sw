@@ -1,7 +1,7 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
   "$id":                  "https://services.mpai.community/schemas/MMC/V2.5/data/Proposition.json",
   "title":                "Proposition V2.5", "description":   "Structured representation of the belief content",
-  "type":                 "object", "required": [ "Subject","PredicateCategory","PredicateClass","Object","Domain" ], "properties": {
+  "type":                 "object", "properties": {
 
     "Header":             { "type": "string", "const": "MMC-PRP-V2.5" },
     "MInstanceID":        { "type": "string" },
@@ -9,7 +9,7 @@
     "PropositionID":      { "type": "string" },
     "PropositionTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
-    "Proposition":        { "description": "Structured representation of the belief content", "type": "object", "properties": {
+    "Proposition":        { "description": "Structured representation of the belief content", "type": "object", "required": [ "Subject","PredicateCategory","PredicateClass","Object","Domain" ], "properties": {
       "Subject":          { "type": "string", "description": "Entity or concept the belief refers to" },
 
       "SubjectType":      { "type": "string", "enum": [ "PhysicalObject","Entity","Concept" ] },
@@ -25,6 +25,11 @@
       "Object":           { "type": "string", "description": "Value or entity linked to the subject via the predicate" },
 
       "ObjectType":       { "type": "string", "enum": [ "Value","Entity","Concept" ] },
+
+      "Target":           { "type": "string", "description": "Item an action is applied to" },
+
+      "Polarity":         { "type": "string", "enum": [ "positive","negative" ],
+                            "description": "Polarity as in ISO 24617-1: a negative action is not to be carried out" },
 
       "Domain":           { "type": "string", "enum": [ "PhysicalWorld","SocialContext","Self","OtherEntity","Task" ],
                             "$comment": "Link to ontology: https://services.mpai.community/schemas/ontology/Domains" },

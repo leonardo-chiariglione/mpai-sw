@@ -266,6 +266,23 @@ app.MapPost("/viewer/thalia/ask", async (HttpContext ctx) =>
     }
     catch (Exception e) { Console.WriteLine("Thalia: " + e.Message); return Results.Json(new { action = "none", reply = "I could not answer: " + e.Message }); }
 });
+// WHAT IS SAID IN MMM LIFE IS READ ONCE, FOR EVERY USER (M3369, 2026-12-27): the sentence goes to Interpretation in Context (PGM-IIC); the page is given who is told what, in which order, and carries out
+// what is for the person's own User; the A-Users are given the sentence and carry out what is for them.
+app.MapPost("/viewer/understand", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    if (aUsers is null || m.HumanOf(caller) is not { } human) return Results.StatusCode(503);
+    var asked = await System.Text.Json.Nodes.JsonNode.ParseAsync(ctx.Request.Body) as System.Text.Json.Nodes.JsonObject;
+    var hName = (string?)asked?["name"] ?? "";
+    try
+    {
+        var read = await aUsers.ReaderOf(human).ReadAsync((string?)asked?["said"] ?? "", hName, m.AUsersOf(human).Select(u => u.Split('-')[0]).Append(hName).Where(n => n.Length > 0));
+        return read is null ? Results.StatusCode(503) : Results.Json(new { function = read.Function, to = read.To,
+            propositions = read.Propositions.Select(x => new { user = x.User, isAction = x.IsAction, action = x.Action, target = x.Target, negative = x.Negative, words = x.Words }),
+            relations = read.Relations.Select(x => new { type = x.Type, first = x.First, second = x.Second }) });
+    }
+    catch (Exception e) { Console.WriteLine("Interpretation in Context: " + e.Message); return Results.StatusCode(503); }
+});
 // PETE UNDERSTANDS (2026-12-10): what the human says to its H-User becomes the steps the H-User takes; the page performs them.
 app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
 {

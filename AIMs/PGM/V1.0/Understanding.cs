@@ -12,18 +12,28 @@ namespace Mpai.Pgm;
 // asked not to be done is never done.
 public static class Understanding
 {
+    public const string Instruct = "instruct", Request = "request", Nobody = "A-User";      // Nobody: no User is named, whoever receives the sentence
     public const string ActType = "MMC-TEE-V2.5", PropositionType = "MMC-PRP-V2.5", RelationType = "MMC-SRD-V2.5";
-    public const string Condition = "Condition", Before = "Temporal-Before", Not = "not ";
+    public const string Condition = "Condition", Before = "Temporal-Before", Overlap = "Synchrony";
 
     public static readonly string[] Functions = ["instruct", "request", "inform", "propositionalQuestion", "setQuestion", "checkQuestion", "confirm", "disconfirm", "initialGreeting", "thanking"];
 
-    public sealed record Said(string Subject, bool IsAction, string Predicate, string Object, bool Negative);
+    // An action: Predicate is what is done (with where it leads or how: "go to", "walk to", "close"), Object the Item it is applied to (the Target of the Proposition).
+    // Words: the order in words, said by itself, with what points replaced by what it points to. With: who goes along (read here, not given).
+    public sealed record Said(string Subject, bool IsAction, string Predicate, string Object, bool Negative)
+    {
+        public string Words { get; init; } = "";
+        internal IReadOnlyList<string> With { get; init; } = [];
+    }
     public sealed record Link(string Type, int First, int Second);
     public sealed record Result(string Function, IReadOnlyList<Said> Propositions, IReadOnlyList<Link> Relations)
     {
+        public IReadOnlyList<string> To { get; init; } = [];      // who is spoken to; empty when it is not known here
         public bool IsOrder => Function is "instruct" or "request";
         // All it asks to be done, it asks not to be done.
         public bool OnlyForbids => Propositions.Any(p => p.IsAction) && Propositions.Where(p => p.IsAction).All(p => p.Negative);
+        // To stop and to wait for nothing in particular: there is nothing to plan and no action to make.
+        public bool OnlyHolds => Propositions.Any(p => p.IsAction) && Propositions.Where(p => p.IsAction).All(p => p.Predicate is "stop" or "wait" && p.Object.Length == 0);
     }
 
     private const string System_ =
@@ -94,36 +104,39 @@ public static class Understanding
         var dimension = Dimensions.GetValueOrDefault(r.Function, "Task");
         var ids = r.Propositions.Select((_, i) => PgmAim.NewId("prp") + "-P" + (i + 1)).ToList();
         var propositions = new JsonArray();
-        JsonObject One(string id, JsonObject body)
+        JsonObject One(string id, JsonObject body, string words)
         {
             var p = new JsonObject { ["Header"] = PropositionType, ["PropositionID"] = id, ["Proposition"] = body };
+            if (words.Length > 0) p["DescrMetadata"] = words;
             foreach (var key in new[] { "MInstanceID", "UEnvironmentID" }) if ((string?)tdo[key] is { } v) p[key] = v;
             return p;
         }
         for (var i = 0; i < r.Propositions.Count; i++)
         {
             var s = r.Propositions[i];
-            var what = s.IsAction ? $"{s.Predicate} {s.Object}".Trim() : s.Object;
             var body = new JsonObject
             {
                 ["Subject"] = s.Subject, ["PredicateCategory"] = s.IsAction ? "Action" : "State", ["PredicateClass"] = s.IsAction ? "performs" : "is",
-                ["Object"] = s.Negative ? Not + what : what, ["Domain"] = s.IsAction ? "Task" : "PhysicalWorld"
+                ["Object"] = s.IsAction ? s.Predicate : s.Object, ["Polarity"] = s.Negative ? "negative" : "positive", ["Domain"] = s.IsAction ? "Task" : "PhysicalWorld"
             };
-            propositions.Add(One(ids[i], body));
+            if (s.IsAction && s.Object.Length > 0) body["Target"] = s.Object;
+            propositions.Add(One(ids[i], body, s.Words));
         }
 
+        string[] to = r.To.Count > 0 ? [.. r.To] : ["A-User"];
         var act = new JsonObject
         {
             ["Header"] = ActType, ["TimeEventExpressionID"] = PgmAim.NewId("dac"),
-            ["Participants"] = new JsonArray(new JsonObject { ["id"] = from ?? "speaker", ["role"] = "speaker" }, new JsonObject { ["id"] = "A-User", ["role"] = "addressee", ["type"] = "agent" }),
+            ["Participants"] = new JsonArray(new JsonObject { ["id"] = from ?? "speaker", ["role"] = "speaker" }),
             ["FunctionalSegments"] = new JsonArray(new JsonObject { ["id"] = "fs1", ["source"] = from ?? "speaker", ["modality"] = "text", ["text"] = sentence }),
             ["CommunicativeFunctions"] = new JsonArray(new JsonObject { ["id"] = r.Function, ["label"] = r.Function, ["dimension"] = dimension }),
             ["DialogueActs"] = new JsonArray(new JsonObject
             {
-                ["id"] = "da1", ["segmentRef"] = "fs1", ["senderRef"] = from ?? "speaker", ["addresseeRefs"] = new JsonArray("A-User"), ["functionRef"] = r.Function, ["dimension"] = dimension,
+                ["id"] = "da1", ["segmentRef"] = "fs1", ["senderRef"] = from ?? "speaker", ["addresseeRefs"] = new JsonArray(to.Select(x => (JsonNode)x).ToArray()), ["functionRef"] = r.Function, ["dimension"] = dimension,
                 ["semanticContent"] = new JsonObject { ["PropositionRefs"] = new JsonArray(ids.Select(x => (JsonNode)x).ToArray()) }
             })
         };
+        foreach (var x in to) ((JsonArray)act["Participants"]!).Add((JsonNode)new JsonObject { ["id"] = x, ["role"] = "addressee", ["type"] = "agent" });
         if ((string?)tdo["MInstanceID"] is { } mi) act["MInstanceID"] = mi;
 
         JsonObject? relations = r.Relations.Count == 0 ? null : new JsonObject
@@ -159,7 +172,7 @@ public static class Understanding
     {
         if (meaning is null || goal["Objectives"] is not JsonArray { Count: > 0 } all) return goal;
         var objectives = all.OfType<JsonObject>().ToList();
-        string Words(Said s) => $"{s.Predicate} {s.Object}";
+        string Words(Said s) => $"{s.Predicate.Split(' ')[0]} {s.Object.Split(' ')[^1]}".Trim();      // the verb, and the noun of what it is done to
         foreach (var s in meaning.Propositions.Where(p => p.IsAction && p.Negative))
             if (ObjectiveOf(Words(s), objectives) is { } forbidden) objectives.Remove(forbidden);
         if (objectives.Count == 0) return null;

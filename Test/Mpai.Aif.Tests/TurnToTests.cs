@@ -4,17 +4,20 @@ namespace Mpai.Aif.Tests;
 [Collection("AUserHost")]
 public class TurnToTests
 {
+    // The one order the sentence gives to Pete, as Interpretation in Context reads it (M3369).
+    private static Mpai.Pgm.Understanding.Said? Only(string order) => new Mpai.Pgm.SentenceReader().Read(order, new(["Leo", "Anna", "Pete"], "Leo", "Pete")) is { } r && r.Propositions.Count(p => p.IsAction) == 1 ? r.Propositions.First(p => p.IsAction) : null;
+
     [Theory]
     [InlineData("turn to the door", "door")]
     [InlineData("Turn towards the front door.", "front door")]
-    [InlineData("face Anna", "anna")]
+    [InlineData("face Anna", "Anna")]
     [InlineData("look at the car", "car")]
     [InlineData("turn around", "around")]
     [InlineData("turn to the left please", "left")]
     [InlineData("turn on the microphone", null)]
     [InlineData("go to the door", null)]
     [InlineData("turn to the door and open it", null)]
-    public void TheWordsAreRead(string order, string? target) => Assert.Equal(target, Mpai.Mmm.Client.World.Turning(order));
+    public void TheWordsAreRead(string order, string? target) => Assert.Equal(target, Only(order) is { } p && System.Text.RegularExpressions.Regex.IsMatch(p.Predicate, "^turn (to|left|right|around)$") ? p.Predicate == "turn to" ? p.Object : p.Predicate[5..] : null);
 
     [Theory]
     [InlineData("make two steps back", 2, "back")]
@@ -24,7 +27,7 @@ public class TurnToTests
     [InlineData("go back", 0, null)]
     [InlineData("go back to the studio", 0, null)]
     [InlineData("go forward with the meeting", 0, null)]
-    public void StepsAreRead(string order, int count, string? way) => Assert.Equal(way is null ? null : ((int, string)?)(count, way), Mpai.Mmm.Client.World.Paces(order) is { } p ? (p.Count, p.Way) : null);
+    public void StepsAreRead(string order, int count, string? way) => Assert.Equal(way is null ? null : $"make {count} step{(count == 1 ? "" : "s")} {way}", Only(order)?.Predicate is { } p && p.StartsWith("make ", StringComparison.Ordinal) ? p : null);
 
     [Fact]
     public async Task AnAUserStepsBackOnYes()
@@ -50,7 +53,7 @@ public class TurnToTests
     [InlineData("come over to the door", "door")]
     [InlineData("approach the entrance door", "entrance door")]
     [InlineData("stand next to the door", "door")]
-    [InlineData("come close to Anna", "anna")]
+    [InlineData("come close to Anna", "Anna")]
     [InlineData("go near the car", "car")]
     [InlineData("stand by the gate", "gate")]
     [InlineData("go by car", null)]
@@ -60,7 +63,7 @@ public class TurnToTests
     [InlineData("close the door", null)]
     [InlineData("go out", null)]
     [InlineData("stand in front of the door", null)]
-    public void TheWaysOfGoingToSomethingAreRead(string order, string? what) => Assert.Equal(what, Mpai.Mmm.Client.World.ToThing(order)?.What);
+    public void TheWaysOfGoingToSomethingAreRead(string order, string? what) => Assert.Equal(what, Only(order) is { } p && p.Predicate is "go to" or "walk to" or "go close to" or "walk close to" ? p.Object : null);
 
     [Fact]
     public async Task AnAUserClosesTheDoorOnYesAndSaysWhenItIsClosed()
@@ -103,7 +106,7 @@ public class TurnToTests
     [InlineData("leave the apartment and turn to the door", 2)]
     [InlineData("make two steps back, then turn left", 2)]
     [InlineData("when the bell rings, open the door and ask who it is", 1)]
-    public void JoinedOrdersAreReadOneByOne(string order, int parts) => Assert.Equal(parts, Mpai.Mmm.Client.World.Parts(order).Count);
+    public void JoinedOrdersAreReadOneByOne(string order, int parts) => Assert.Equal(parts, new Mpai.Pgm.SentenceReader().Read(order, new([], "Leo", "Pete"))!.Relations.Count(l => l.Type == Mpai.Pgm.Understanding.Before) + (parts == 1 ? 0 : 1));
 
     [Fact]
     public async Task AnAUserDoesJoinedOrdersOneAfterTheOther()

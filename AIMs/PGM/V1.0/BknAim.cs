@@ -124,7 +124,7 @@ public sealed class BknAim : PgmAim
             return Give(message, outputs);
         }
         // TRANSLATION (PGM-AUA 4.4): an order made of steps Planning knows is a Goal, given to Planning; A-User Control is told that it is to be planned.
-        if (PlansOrders && !_consulting && _pendingRequest is { } fresh && _pendingPrompt is { } asked && (string?)fresh["Exchange"]?["Phase"] == "new"
+        if (PlansOrders && !_consulting && _pendingRequest is { } fresh && _pendingPrompt is { } asked && !AsksNothing(asked) && (string?)fresh["Exchange"]?["Phase"] == "new"
             && await OrderGoal.Of(_model, (string?)asked["Prompt"] ?? "", Session.Of(fresh)) is { } found)
         {
             _order = found;
@@ -161,7 +161,7 @@ public sealed class BknAim : PgmAim
             _pendingRequest = null; _pendingPrompt = null; _consulting = false; _answers.Clear();
             _lastPrompt = prompt;
 // one that only forbids is answered here, for nothing else will
-            if (LeavesInstructionsToTranslation && !Forbids(prompt) && await OrderGoal.IsInstructionAsync(_model, (string?)prompt["Prompt"] ?? ""))
+            if (LeavesInstructionsToTranslation && !AsksNothing(prompt) && !Forbids(prompt) && await OrderGoal.IsInstructionAsync(_model, (string?)prompt["Prompt"] ?? ""))
             {
                 var quiet = Auc.Make(Auc.Bkn, Auc.Response, Session.Of(request), Auc.IdOf(request));
                 quiet["Outcome"] = "achieved"; quiet["DeliberationState"] = "concluded"; quiet["ActionsOutcome"] = new JsonObject { ["Outcome"] = "not_requested", ["StepCount"] = 0 };
@@ -172,6 +172,10 @@ public sealed class BknAim : PgmAim
         return Give(message, outputs);
     }
 
+
+    // A QUESTION IS ANSWERED, NOT CARRIED OUT (M3369 H1, 2026-12-27: "is the door open?" was taken for an opening, and nothing was said): when no Proposition of the sentence is an action, there is
+    // nothing to act on, nor to plan. The same for "stop" and "wait a moment".
+    private static bool AsksNothing(JsonObject prompt) => prompt["Propositions"] is JsonArray { Count: > 0 } said && said.OfType<JsonObject>().All(p => (string?)p["Predicate"] is "is" or "not is" || (string?)p["Predicate"] is "stop" or "wait" && ((string?)p["Object"] ?? "").Length == 0);
 
     // Whether all the sentence asks to be done it asks not to be done.
     private static bool Forbids(JsonObject prompt) => (prompt["Propositions"] as JsonArray)?.OfType<JsonObject>().Where(p => (string?)p["Subject"] == "A-User").ToList() is { Count: > 0 } asked
@@ -398,6 +402,7 @@ public sealed class BknAim : PgmAim
         var grounded = groundedItems.Length > 0 || groundedPlaces.Length > 0;
         var items = (grounded ? groundedItems : Strings(context?["Items"])).Concat(referents).Distinct().ToArray();
         var places = grounded ? groundedPlaces : Strings(context?["MLocations"]);
+        var nothingToDo = AsksNothing(prompt);
         var known = grounded ? (string?)_grounding?["Answer"]?["Text"] : null;
         // ONLY WHAT IS AROUND, OR NAMED (2026-12-08: with every room and door of the world listed, the instructions overflowed the model's context and it wrote without end).
         // When where the A-User is has been said (Space), the places and the Items are those it names and those the human names.
@@ -450,6 +455,7 @@ public sealed class BknAim : PgmAim
             var system =
                 "You are the A-User, an autonomous assistant of a responsible human in a metaverse building. " +
                 "'reply' is what you say aloud to the human: one or two short natural sentences, never a command name. " +
+                (nothingToDo ? "What the human says asks for no action (a question, a statement, or to stop or wait): answer it, from what you know of where you are, in 'reply', which is never empty; everything else stays empty. " : "") +
                 (items.Length == 0 && places.Length > 0
                     ? "You cannot change items of the building: worldActions stays empty. "
                     : "If the human asks you to change an item of the building (for instance to open the doors, to let somebody in - which is opening the door -, or to switch on the lamp), add one entry to worldActions: verb 'Property Change', target the item, " +
@@ -501,6 +507,12 @@ public sealed class BknAim : PgmAim
             var raw = await _model.AnswerAsync(system, said, Schema(allowed, level, functions, items.Concat(places).ToArray(), personaBehaviours, false, items, places, others, sounds, humans));
             var json = JsonNode.Parse(raw) as JsonObject ?? throw new InvalidOperationException("the model did not give a JSON object");
             reply = (string?)json["reply"] ?? "";
+            if (nothingToDo && reply.Trim().Length == 0)      // it made an action of it: asked for the answer alone
+            {
+                var only = new JsonObject { ["type"] = "object", ["additionalProperties"] = false, ["required"] = new JsonArray("reply"), ["properties"] = new JsonObject { ["reply"] = new JsonObject { ["type"] = "string", ["minLength"] = 2 } } };
+                reply = (string?)(JsonNode.Parse(await _model.AnswerAsync("You are the A-User of a human in a metaverse building. The human says something that is no order. Answer in one short sentence, from what you know. "
+                    + "When you do not know, say so. What you know: " + (surroundings.Length > 0 ? surroundings : known ?? "nothing."), said, only)) as JsonObject)?["reply"] ?? "";
+            }
             foreach (var a in json["worldActions"] as JsonArray ?? [])
                 // NO ITEMS, NO CHANGE (2026-11-27): an A-User that knows places and no Items (the A-Users of the world) changes nothing; the model named the place it went to
                 if (a is JsonObject o && (string?)o["verb"] is { } v && allowed.Contains(v) && !(items.Length == 0 && places.Length > 0) && Known((string?)o["target"], items) is { Length: > 0 } t)
@@ -525,7 +537,7 @@ public sealed class BknAim : PgmAim
             // chose is kept only when the words of the command ask for it - a change of an Item (open, close, lock, unlock, switch, let in), a walk (go, walk, come, answer, or the walk
             // to an Item changed), a sound played (play, music), words told to the human (tell, let me know, inform), something said aloud (say, greet, welcome). A thing the words
             // forbid ("do not open the door") is not asked.
-            var asked = Asked(said);
+            var asked = nothingToDo ? default : Asked(said);
             if (!asked.Change) worldActions.Clear();
             otherActions.RemoveAll(a => a.Verb == "MM-Add" && !asked.Play || a.Verb == "MU-Actuate" && !asked.Tell);
             // A WALK TO WHERE AN ASKED SOUND IS MADE IS PART OF MAKING IT (N-83, 2026-12-09: "ring the bell at the front door" - the model went to the place outside the front door to

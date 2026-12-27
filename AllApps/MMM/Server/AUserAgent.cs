@@ -190,7 +190,7 @@ public sealed partial class AUserAgent
     }
 
     // The A-User is no more: its workflow ends, and its On Stop asks the Controller to stop the Module.
-    public void Stop() { if (Lessons is not null) Lessons.Changed -= Teach; stop.Cancel(); }
+    public void Stop() { ownReader?.Dispose(); if (Lessons is not null) Lessons.Changed -= Teach; stop.Cancel(); }
 
     // What the User Agent gives the Module goes to the device the workflow streams it from: the command and its words to Command, a sound heard to Hearing, a Response of the
     // M-Instance to Room. The interpreter writes them to the Module's Ports in the order each device produced them.
@@ -201,163 +201,8 @@ public sealed partial class AUserAgent
         return Task.CompletedTask;
     }
 
-    // The human's command: the Human Command (PGM-HCM, instruct) and its words (a Basic Text Object).
-    public Task CommandAsync(string text) => CommandAsync(text, false);
-
-    private Queue<string> joined = new();                  // the orders of one sentence still to be taken
-    private int following;
-
-    // An order this A-User reads and does itself, not the Module.
-    private bool Own(string order) =>
-        Mpai.Mmm.Client.World.Paces(order) is not null || Mpai.Mmm.Client.World.DoorChange(order) is { Open: false }
-        || Mpai.Mmm.Client.World.Turning(order) is { } toward && Toward(toward).Heading is not null
-        || Mpai.Mmm.Client.World.ToThing(order) is { Near: true } to && Object(to.What) is not null;
-
-    // Joined orders, when one of them is this A-User's own: each is taken when the one before is done. The others stay together, as said.
-    private string First(string text)
-    {
-        var parts = Mpai.Mmm.Client.World.Parts(text);
-        if (parts.Count < 2 || !parts.Any(Own)) return text;
-        var orders_ = new List<(string Text, bool Own)>();
-        foreach (var p in parts)
-            if (!Own(p) && orders_.Count > 0 && !orders_[^1].Own) orders_[^1] = (orders_[^1].Text + " and " + p, false);
-            else orders_.Add((p, Own(p)));
-        joined = new Queue<string>(orders_.Skip(1).Select(o => o.Text));
-        return orders_[0].Text;
-    }
-
-    private void Follow()
-    {
-        if (joined.Count == 0 || Interlocked.Exchange(ref following, 1) == 1) return;
-        _ = Task.Run(async () =>
-        {
-            try
-            {
-                while (!stop.IsCancellationRequested && joined.Count > 0)
-                {
-                    await Task.Delay(500);
-                    if (turning is not null || pacing is not null || closing is not null || nearing is not null || !Idle) continue;
-                    if (joined.TryDequeue(out var next)) await CommandAsync(next, true);
-                }
-            }
-            catch (Exception e) { joined.Clear(); Say("A-User", $"I could not take that order: {e.Message}"); }
-            finally { Volatile.Write(ref following, 0); }
-        });
-    }
-
-    private async Task CommandAsync(string text, bool part)
-    {
-        if (string.IsNullOrWhiteSpace(text)) return;
-        text = text.Trim();
-        if (!part) Say("You", text);
-        // an order is addressed by name ("Pete, leave the apartment ..."): the name of this A-User is not part of the order
-        if (System.Text.RegularExpressions.Regex.Match(text, "^" + System.Text.RegularExpressions.Regex.Escape(User.Split('-')[0]) + @"\s*[,:]\s+(?<order>.+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Singleline) is { Success: true } addressed)
-            text = addressed.Groups["order"].Value;
-        if (OrderGoal.Answer(text) == false || System.Text.RegularExpressions.Regex.IsMatch(text, @"^(?:please )?(?:stop|cancel)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) joined.Clear();
-        else if (!part && OrderGoal.Answer(text) is null && !ForLater(text)) { joined.Clear(); text = First(text); }
-        try { await TakeAsync(text); }
-        finally { Follow(); }
-    }
-
-    private async Task Doing(Func<Task> act)
-    {
-        Interlocked.Increment(ref performing);
-        try { await act(); }
-        finally { Interlocked.Decrement(ref performing); Active(); }
-    }
-
-    private async Task TakeAsync(string text)
-    {
-        // TO TURN (2026-12-26): read back as every order to an A-User is, and done on yes
-        if (turning is { } asked && OrderGoal.Answer(text) is { } yes)
-        {
-            turning = null;
-            if (yes) await Doing(() => TurnAsync(asked)); else Say("A-User", "All right: I will not.");
-            return;
-        }
-        turning = null;
-        // STEPS (2026-12-26): read back, and made on yes
-        if (pacing is { } steps && OrderGoal.Answer(text) is { } go)
-        {
-            pacing = null;
-            if (go) await Doing(() => PaceAsync(steps.Count, steps.Way)); else Say("A-User", "All right: I will not.");
-            return;
-        }
-        pacing = null;
-        if (Mpai.Mmm.Client.World.Paces(text) is { } paced) { pacing = paced; Say("A-User", $"I will make {Paced(paced.Count, paced.Way)}. Shall I?"); return; }
-        // A DOOR TO CLOSE (2026-12-26): read back, and closed on yes. "Open the door" is the Module's (it can be taught); closing had no step of its own.
-        if (closing is { } shutting && OrderGoal.Answer(text) is { } shut)
-        {
-            closing = null;
-            if (shut) await Doing(() => CloseAsync(shutting)); else Say("A-User", "All right: I will not.");
-            return;
-        }
-        closing = null;
-        if (Mpai.Mmm.Client.World.DoorChange(text) is { Open: false } change)
-        {
-            var door = DoorSaid(change.Door);
-            if (door is null) Say("A-User", $"I see no {change.Door}.");
-            else if (!IsOpen((string)door["id"]!)) Say("A-User", $"The {change.Door} is already closed.");
-            else { closing = door; Say("A-User", $"I will close the {change.Door}. Shall I?"); }
-            return;
-        }
-        // ALREADY AT THE DOOR (2026-12-26, the user: "anna WAS already close to the door. why did she not say so?"): within reach of it, going to it would change nothing
-        if (nearing is { } asked_ && OrderGoal.Answer(text) is { } come)
-        {
-            nearing = null;
-            if (come) await Doing(() => NearAsync(asked_)); else Say("A-User", "All right: I will not.");
-            return;
-        }
-        nearing = null;
-        // Within reach of it already, that is said. A door, and "go to" somebody, are the Module's when farther; the rest is read back and done here.
-        if (Mpai.Mmm.Client.World.ToThing(text) is { } to && Object(to.What) is { } it)
-        {
-            var named = to.What == "me" ? "you" : it.Person ? char.ToUpper(to.What[0]) + to.What[1..] : "the " + to.What;
-            if (it.Within) { Say("A-User", $"I am already {(it.Door ? "at" : "close to")} {named}."); return; }
-            if (!it.Door && (to.Near || !it.Person)) { nearing = (it, named, to.OnFoot); Say("A-User", $"I will {(to.OnFoot ? "walk" : "go")} close to {named}. Shall I?"); return; }
-        }
-        if (Mpai.Mmm.Client.World.Turning(text) is { } toward)
-        {
-            // what would change nothing is not asked: it is so (2026-12-26, the user: "it should have said that it was already turned to the door")
-            var (heading, facing, _, _) = Toward(toward);
-            if (heading is null) Say("A-User", $"I see nothing called {toward} to turn to.");
-            else if (toward is not ("left" or "right" or "around" or "round") && Math.Abs(((heading.Value - facing) % 360 + 540) % 360 - 180) < 20) Say("A-User", $"I am already facing the {toward}.");
-            else { turning = toward; Say("A-User", $"I will {Turned(toward)}. Shall I?"); }
-            return;
-        }
-        // WHICH EVENT (2026-12-25): a question about the events of a building is asked of Domain Access by the A-User itself, and it says the answer
-        if (Mpai.Mmm.Client.Spatial.EventsQuestion(text) is { } building)
-        {
-            Say("A-User", await Mpai.Mmm.Client.SpatialServices.AskAsync(inside, m, User, "events " + building) ?? "Nobody answers about the events now.");
-            return;
-        }
-        // A CORRECTION IS NOT AN ORDER (N-82, Teaching.cs): it is translated, said back and kept only if accepted.
-        try { if (await TaughtAsync(text)) return; }
-        catch (Exception e) { pending = null; Say("A-User", $"I could not take that as a correction ({e.Message}). Nothing is kept."); return; }
-        // ONE ORDER AT A TIME (2026-12-08: an order given while the last was being worked out replaced it, and the actions of both came out mixed). While the A-User is at work the
-        // next order waits; "stop" drops what is in hand and what waits.
-        if (System.Text.RegularExpressions.Regex.IsMatch(text, @"^(?:please )?(?:stop|stop it|cancel|cancel that)[.!]*$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { await StopOrderAsync(); return; }
-        // the yes or no to what the A-User said it would do does not wait behind the order it answers
-        if (OrderGoal.Answer(text) is not null) { await GiveAsync(text); return; }      // (2026-12-17: not held back while the waiting orders are given: the yes to an order given from the queue waited behind that very order, for five minutes)
-        lock (orders)
-        {
-            if (pumping || !Idle) { if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"A-User {User} [busy] pumping={pumping} thinking={thinking} performing={performing} accepted={acceptedOf}/{commands} quiet={Environment.TickCount64 - Interlocked.Read(ref active)} ms"); orders.Enqueue(text); Say("A-User", "I am still on your last order; this one comes next."); Pump(); return; }
-            pumping = true;
-        }
-        try { await ObeyAsync(text); }
-        finally { lock (orders) { pumping = false; if (orders.Count > 0) Pump(); } }
-    }
-
     private async Task ObeyAsync(string text)
     {
-        // TO SIT IS THE A-USER'S OWN DOING (2026-12-07: "what happens is their doing"; until then the human's page moved the Persona for it). A command for later ("when ...") goes to the Module.
-        if (System.Text.RegularExpressions.Regex.IsMatch(text, @"\bsits?\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
-            && !System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(when|if|once|as soon)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
-        {
-            try { await SitAsync(text.ToLowerInvariant()); }
-            catch (Exception e) { Say("A-User", $"I could not sit: {e.Message}"); }
-            return;
-        }
         if (ForLater(text)) Keep(text);
         await GiveAsync(text);
     }
@@ -397,7 +242,7 @@ public sealed partial class AUserAgent
         if (OrderFile is not null && File.Exists(OrderFile)) { File.Delete(OrderFile); File.Delete(OrderFile + Accepted); }
         // NOTHING OF THE OLD ORDER SURVIVES (2026-12-08: told to stop, the Module still opened a door and rang, and then did nothing with the next order): a fresh Module.
         acceptedOf = commands; Interlocked.Exchange(ref active, 0);
-        lastCommand = ""; m.WithdrawRequested(User);
+        lastCommand = lastOrder = ""; m.WithdrawRequested(User);
         Say("A-User", "I have stopped.");
         StartModule();
         return Task.CompletedTask;
@@ -454,7 +299,7 @@ public sealed partial class AUserAgent
 
         vocabulary ??= Vocabulary.Load(repo);
         var did = string.Join(" | ", Since(0).Where(e => e.Who == "A-User").TakeLast(3).Select(e => e.Text));
-        var (correction, statements) = await vocabulary.TranslateAsync(model, said, lastCommand, did);
+        var (correction, statements) = await vocabulary.TranslateAsync(model, said, (lastOrder.Length > 0 ? lastOrder : lastCommand), did);
         if (!correction)
         {
             if (pending is not null) { pending = null; Say("A-User", "I have not kept what you were correcting."); }
@@ -466,7 +311,7 @@ public sealed partial class AUserAgent
             Console.WriteLine($"A-User {User}: does not fit the ontology: {said}");
             return true;
         }
-        pending = (said, lastCommand, did, statements);
+        pending = (said, (lastOrder.Length > 0 ? lastOrder : lastCommand), did, statements);
         Say("A-User", $"I understand: {vocabulary.Say(statements)}. Shall I keep this? Say yes, or say it in other words.");
         return true;
     }
@@ -481,12 +326,10 @@ public sealed partial class AUserAgent
     // (THE WORD RULE "THE FRONT DOOR IS OUTSIDE" of 2026-12-07, MeansDoorstep, is removed - N-83, 2026-12-09: without it the A-User went to the doorstep for every order it was made for,
     // from the living room and from the Square, and rang from there; the place outside the front door is now in the geometry and the Domain Knowledge it is given.)
     private string lastCommand = "";
-    private string lastGoing = "";      // the last order that says to go: its words say the means (a "yes" that follows does not)
-
     private async Task GiveAsync(string text)
     {
         lastCommand = text;
-        if (World.IsGoing(text)) lastGoing = text;
+        if (goingsOf.TryRemove(text, out var said)) goings = said;      // a "yes" that follows says no going: the means stay those of the order
         Active();
         var hc = new JsonObject
         {
@@ -645,6 +488,7 @@ public sealed partial class AUserAgent
         var pa = $"PA-Sit-{Persona}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
         var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(Mpai.Mmm.Client.Meeting.LocationOfSeat(id))));
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw > 180 ? yaw - 360 : yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
+        if (r.Http is >= 200 and < 300 && IsSeatOfAMeetingRoom(id)) lastSeat = id;
         if (r.Http is >= 200 and < 300) Did($"I am sitting in the {name}."); else Say("A-User", $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
         return r.Http is >= 200 and < 300;
     }
@@ -665,7 +509,6 @@ public sealed partial class AUserAgent
     }
     private string? Where() => (string?)m.InfoOf(User)?["Location"];
 
-    private JsonObject? closing;
     private bool IsOpen(string door) => (string?)m.Get(door)?.Properties.GetValueOrDefault("OpenState") != "Closed";
 
     // The door the words name: by its name; "front" or "entrance" the one from outside; else the nearest of the place one is in.
@@ -680,12 +523,11 @@ public sealed partial class AUserAgent
         var named = all.Where(d => NameOfDoor((string)d["id"]!) == "the " + what).ToList();
         var front = System.Text.RegularExpressions.Regex.IsMatch(what, @"\b(front|entrance)\b");
         var pool = named.Count > 0 ? named : front ? (here.Any(d => (string?)d["from"] == "MVS") ? here : all).Where(d => (string?)d["from"] == "MVS").ToList()
-                 : what == "door" ? (here.Any(d => (string?)d["from"] == "MVS") ? here.Where(d => (string?)d["from"] == "MVS").ToList() : here.Count > 0 ? here : all) : [];      // where there is a front door, "the door" is that one
+                 : what == "door" ? (here.Any(d => (string?)d["from"] == "MVS") ? here.Where(d => (string?)d["from"] == "MVS").ToList() : here.Any(d => (string?)d["to"] == mine) ? here.Where(d => (string?)d["to"] == mine).ToList() : here.Count > 0 ? here : all) : [];      // where there is a front door, "the door" is that one; in a room, the room's own
         return pool.OrderBy(d => Math.Pow((double)d["x"]! - x, 2) + Math.Pow((double)d["y"]! - y, 2)).FirstOrDefault();
     }
 
     private sealed record Seen(double X, double Y, string Place, double Stand, bool Within, bool Door, bool Person);
-    private (Seen It, string Named, bool OnFoot)? nearing;
 
     // Something of the world by the words for it: a door, a car, a person, or another Item it knows of; null when nothing answers to them.
     private Seen? Object(string what)
@@ -728,6 +570,8 @@ public sealed partial class AUserAgent
     private async Task NearAsync((Seen It, string Named, bool OnFoot) asked)
     {
         var (it, named, onFoot) = asked;
+        if (it.Door) { it = it with { Place = RoomOf(Where() ?? "") }; }
+        else if (!await ToPlaceAsync(it.Place, onFoot)) return;
         var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
         if (self is null || Where() is null) { Say("A-User", "I do not know where I am."); return; }
         double dx = (double)self["X"]! - it.X, dy = (double)self["Y"]! - it.Y, far = Math.Max(0.01, Math.Sqrt(dx * dx + dy * dy));
@@ -741,7 +585,7 @@ public sealed partial class AUserAgent
             var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: it.Place, with: [DoorUseCase.Attitude($"SA-near-{User}-{++made}", px - centre.X, py - centre.Y, yaw)]));
             if (r.Http is < 200 or >= 300) { Say("A-User", $"I could not go close to {named}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return; }
         }
-        Say("A-User", $"I am close to {named}.");
+        Say("A-User", $"I am {(it.Door ? "at" : "close to")} {named}.");
     }
 
     private async Task CloseAsync(JsonObject door)
@@ -754,7 +598,6 @@ public sealed partial class AUserAgent
         else Say("A-User", $"I could not close {NameOfDoor(id)}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
-    private (int Count, string Way)? pacing;
     private static string Paced(int count, string way) => $"{(count == 1 ? "one step" : count + " steps")} {(way is "back" or "forward" ? way : "to the " + way)}";
 
     // A few steps from where it stands, facing as it faces; in a room the walls stop it.
@@ -780,9 +623,6 @@ public sealed partial class AUserAgent
         if (r.Http is >= 200 and < 300) Say("A-User", $"I have made {Paced(count, way)}.");
         else Say("A-User", $"I could not move: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
-
-    private string? turning;
-    private static string Turned(string what) => what is "left" or "right" or "around" or "round" ? $"turn {what}" : $"turn to the {what}";
 
     // The Persona turns where it stands: by a quarter or a half, or to a door, a person, or a place by its front door.
     // The way the Persona would face to do it (null: nothing of that name is seen), the way it faces now, and where it stands.
@@ -811,7 +651,7 @@ public sealed partial class AUserAgent
         return (yaw, (double?)self["Yaw"] ?? 0, x, y);
     }
 
-    private async Task TurnAsync(string what)
+    private async Task TurnAsync(string what, string shown)
     {
         var (yaw, _, x, y) = Toward(what);
         if (Where() is not { } at || yaw is not { } heading) { Say("A-User", $"I see nothing called {what} to turn to."); return; }
@@ -820,7 +660,7 @@ public sealed partial class AUserAgent
         var centre = World.CentreOf(world, at);
         await MayWalkAsync(at);
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: at, with: [DoorUseCase.Attitude($"SA-turn-{User}-{++made}", x - centre.X, y - centre.Y, heading)]));
-        if (r.Http is >= 200 and < 300) Say("A-User", what is "left" or "right" or "around" or "round" ? $"I have turned {what}." : $"I am facing the {what}.");
+        if (r.Http is >= 200 and < 300) Say("A-User", what is "left" or "right" or "around" or "round" ? $"I have turned {what}." : $"I am facing {shown}.");
         else Say("A-User", $"I could not turn: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
     // The building that is not public (an apartment) the place is in, if any.
@@ -1127,7 +967,7 @@ public sealed partial class AUserAgent
                 // ON FOOT, BY A RIDE, OR THERE AT ONCE (2026-12-26): as the words of the order say
                 if (at is not null && Of("NilItem") is null && Where() is { } from && from != at)
                 {
-                    var means = World.Means(lastGoing, NameOfPlace(at).Replace("the ", ""));
+                    var means = MeansTo(NameOfPlace(at).Replace("the ", ""));
                     if (means == "Ride") { Say("A-User", "I cannot go by CAV yet"); await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                     await AnswerAsync(pac, rq, await GoAsync(from, at, means == "Foot", avatar), "InsRights");
                     return;
@@ -1398,7 +1238,7 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
             if (persona is null || m.InfoOf(aUser)?["Location"] is null) return null;
             // the voice follows the Persona: a male one speaks with the male voice
             var speaks = m.Get(persona)?.Model?.Contains("_Male_", StringComparison.Ordinal) == true && MaleVoice is not null ? MaleVoice : voice;
-            var a = new AUserAgent(m, inside, aUser, persona, places, doors, model, speaks, repo) { GrantSeat = GrantSeat, Lessons = Lessons, OrderFile = OrdersFolder is null ? null : Path.Combine(OrdersFolder, aUser + ".txt") };
+            var a = new AUserAgent(m, inside, aUser, persona, places, doors, model, speaks, repo) { GrantSeat = GrantSeat, Lessons = Lessons, Reader = m.HumanOf(aUser) is { } human ? ReaderOf(human) : null, OrderFile = OrdersFolder is null ? null : Path.Combine(OrdersFolder, aUser + ".txt") };
             agents[aUser] = a;
             a.Start();
             return a;
@@ -1427,6 +1267,10 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
         }
     }
     public bool Any => !agents.IsEmpty;
+
+    // Interpretation in Context for what a human says to its Users, whichever: one for each human, made when it first says something.
+    private readonly Dictionary<string, OrderReader> readers = new(StringComparer.Ordinal);
+    public OrderReader ReaderOf(string human) { lock (readers) return readers.TryGetValue(human, out var r) ? r : readers[human] = new OrderReader(repo, model); }
     public IEnumerable<string> Running => agents.Keys;
 
     // Only the end of an A-User is kept watch on here: an A-User that is no more has its agent stopped.

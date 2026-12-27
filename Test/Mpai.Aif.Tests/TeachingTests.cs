@@ -107,6 +107,8 @@ public class TeachingTests
             // an order is not asked about
             await agent.CommandAsync("Go to the hall.");
             Assert.Equal(0, model.Translations);
+            // its answer comes when the Module has it: waited for, so that it does not fall among the answers below (2026-12-27)
+            for (var i = 0; i < 100 && !agent.Since(0).Any(e => e.Text.StartsWith("I do not know", StringComparison.Ordinal)); i++) await Task.Delay(100);
 
             await agent.CommandAsync(Correction);
             Assert.Contains("I understand: the doorbell is not to be found inside the apartment; a visitor waits on the doorstep", Last());

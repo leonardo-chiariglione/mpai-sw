@@ -3126,3 +3126,11 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 ## 2026-12-26 Goal (MMC V2.5): a conversation, and until when ("entertain the visitor while I am getting there")
 - Schema changed: MMC/V2.5/data/Goal.json - Converses {With}: a conversation held with a Process (what it asks is answered, and it is asked); Until (a Basic Event): the Objective is pursued until it happens; Says {Words, To}: already written by the software for a greeting, missing from the schema.
 - Web, to change: the MMC V2.5 Goal page: the text for Converses, Until and Says.
+
+## 2026-12-27 Proposition (MMC V2.5): Polarity and Target (M3368; permission of 2026-12-26 written in Night/TODO.md, N-102)
+- Schema changed: MMC/V2.5/data/Proposition.json - inside Proposition: Target (string, "Item an action is applied to") and Polarity ("positive" or "negative", as in ISO 24617-1). Both optional; nothing else changed.
+- Web, to change: the MMC V2.5 Proposition page: the rows for Target and Polarity.
+- Schema changed (2026-12-27, "yes"): the requirement of Subject, PredicateCategory, PredicateClass, Object and Domain moved inside Proposition, where they are defined.
+- Schemas added to the repository (2026-12-27, "yes"): MMC/V2.5/data/TimeEventExpression.json and SemanticRelationsInDiscourse.json, as published on schemas.mpai.community, with the addresses written as services.mpai.community/schemas like the others. The test copies are removed.
+- How the software writes them (PGM-IIC): for an action, Object is what is done ("go to", "walk to", "close"), Target what it is done to ("library"), Subject the User told; for a state, Object is what is said of the Subject. DescrMetadata: the order in words. Relation types used: Condition, Temporal-Before, Synchrony ("while", "together with", "until"; the name of ISO 24617-8, chosen 2026-12-27).
+- Interpretation in Context can be told who can be spoken to: Context Descriptors with "Users: Leo, Anna, Pete; To: Pete" in DescrMetadata (a convention of the software; the PGM web page and the Context Descriptors schema have no element for it).

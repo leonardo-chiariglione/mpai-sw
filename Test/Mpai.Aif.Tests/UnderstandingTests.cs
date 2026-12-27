@@ -60,7 +60,8 @@ public class UnderstandingTests
         Assert.Equal("valid", PgmRig.Check(Act(h)));
         var propositions = (JsonArray)h.Out[h.Aim.OutputKey(Understanding.PropositionType)];
         Assert.Equal(2, propositions.Count);
-        Assert.Equal("ring bell", (string?)propositions[0]!["Proposition"]!["Object"]);
+        Assert.Equal(("ring", "bell"), ((string?)propositions[0]!["Proposition"]!["Object"], (string?)propositions[0]!["Proposition"]!["Target"]));
+        Assert.All(propositions, p => Assert.Equal("positive", (string?)p!["Proposition"]!["Polarity"]));
         Assert.Equal("valid", PgmRig.Check(h.Out[h.Aim.OutputKey(Understanding.RelationType)]));
     }
 
@@ -83,7 +84,7 @@ public class UnderstandingTests
         var verb = sentence.Contains("open") ? "open" : "ring";
         var h = await Heard(new Analyst("instruct", new JsonArray(Said(true, "A-User", verb, "door"))), sentence);
         Assert.False(HasGoal(h));
-        Assert.StartsWith("not ", (string?)((JsonArray)h.Out[h.Aim.OutputKey(Understanding.PropositionType)])[0]!["Proposition"]!["Object"]);
+        Assert.Equal("negative", (string?)((JsonArray)h.Out[h.Aim.OutputKey(Understanding.PropositionType)])[0]!["Proposition"]!["Polarity"]);
     }
 
     [Fact]
@@ -93,7 +94,7 @@ public class UnderstandingTests
         said["negative"] = true;
         var h = await Heard(new Analyst("instruct", new JsonArray(said)), "open the door");
         Assert.True(HasGoal(h));
-        Assert.Equal("open door", (string?)((JsonArray)h.Out[h.Aim.OutputKey(Understanding.PropositionType)])[0]!["Proposition"]!["Object"]);
+        Assert.Equal("positive", (string?)((JsonArray)h.Out[h.Aim.OutputKey(Understanding.PropositionType)])[0]!["Proposition"]!["Polarity"]);
     }
 
     private static PlnAim Pln() => new("1PGM-PLN-V1.0-I01", Reader("1PGM-PLN-V1.0-I01"), Path.Combine(Repository.Root, "AIMs", "PGM", "V1.0", "Planning"));

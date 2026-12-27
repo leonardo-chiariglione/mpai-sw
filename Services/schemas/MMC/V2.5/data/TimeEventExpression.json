@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/MMC/V2.5/data/TimeEventExpression.json",
+  "$id":                          "https://services.mpai.community/schemas/MMC/V2.5/data/TimeEventExpression.json",
   "title":                        "Time-Event-Expression V2.5",
   "type":                         "object",
  																		"required": [ "Header", "Participants", "FunctionalSegments", "CommunicativeFunctions", "DialogueActs" ],
@@ -14,7 +14,7 @@
     "MInstanceID":                { "type": "string" },
     "MEnvironmentID":             { "type": "string" },
     "TimeEventExpressionID":    	{ "type": "string" },
-    "TimeEventExpressionTime":  	{ "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "TimeEventExpressionTime":  	{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "Participants":               { "type": "array", "uniqueItems": true, "items": { "type": "object", "required": [ "id","role" ], "properties": {
                                     "id":       { "type": "string" },
@@ -81,6 +81,6 @@
                                                        "origin":    { "type": "string" },
                                                        "timestamp": { "type": "string", "format": "date-time" } } } } } },
 
-    "DataXMData":     						{ "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":     						{ "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":  						{ "type": "string", "maxLength": 2048 } } }
 

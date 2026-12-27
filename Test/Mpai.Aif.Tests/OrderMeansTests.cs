@@ -16,7 +16,8 @@ public sealed class OrderMeansTests(ITestOutputHelper output)
     [InlineData("come to the studio", "studio", null)]
     [InlineData("walk to the library and then go to the studio", "studio", null)]
     [InlineData("walk to the library and then go to the studio", "library", "Foot")]
-    public void TheWordsSayTheMeans(string order, string place, string? means) => Assert.Equal(means, World.Means(order, place));
+    public void TheWordsSayTheMeans(string order, string place, string? means) => Assert.Equal(means switch { "Foot" => "walk to", "Ride" => "ride to", _ => "go to" },
+        new Mpai.Pgm.SentenceReader().Read(order, new([], "Leo", "Pete"))!.Propositions.Single(p => p.Object == place).Predicate);
 
     [Theory]
     [InlineData("Apt-Studio", "Library")]

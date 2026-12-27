@@ -1,0 +1,164 @@
+Rule	Said to	Said before	Sentence	Dialogue act	Propositions	Relations
+A1a	-		Leo, go to the library.	instruct	Leo: go to > library	
+A1b	-		Pete, go to the library.	instruct	Pete: go to > library	
+A2a	-		Anna and Leo, go to the library.	instruct	Anna: go to > library; Leo: go to > library	
+A2b	-		Anna and Pete, yes.	confirm	@Anna,Pete	
+A3a	-		Leo, turn to the door and Pete, ring the bell.	instruct	Leo: turn to > door; Pete: ring > bell	1<2
+A3b	-		Leo, leave the apartment and Pete rings the bell.	instruct	Leo: leave > apartment; Pete: ring > bell	1<2
+A4a	-		Anna, accompany Pete and Leo to the library.	instruct	Anna: walk to > library; Pete: walk to > library; Leo: walk to > library	1=2,1=3
+A4b	-		Anna, stand between Leo and Pete.	instruct	Anna: stand between > Leo and Pete	
+A5a	-		Leo, leave the apartment and turn to the door.	instruct	Leo: leave > apartment; Leo: turn to > door	1<2
+A6a	-		Leo, go to the library and Pete to the studio.	instruct	Leo: go to > library; Pete: go to > studio	1<2
+B1a	-		Pete, go to my studio and sit there.	instruct	Pete: go to > Leo's studio; Pete: sit in > Leo's studio	1<2
+B1b	-		Pete, leave the apartment and stand in front of the entrance door.	instruct	Pete: leave > apartment; Pete: stand in front of > entrance door	1<2
+B2a	-		Anna, when the bell rings, open the door, ask the visitor who it is, and tell me its identity.	instruct	~bell: rings; Anna: open > entrance door; Anna: ask > visitor; Anna: tell > Leo	1?2,2<3,3<4
+B2b	-		Pete, ring the bell, wait for the door to open, and if you are asked, tell your identity.	instruct	Pete: ring > bell; Pete: wait for > entrance door; ~Pete: asked; Pete: tell > Pete's identity	1<2,2<4,3?4
+B3a	-		Anna, accompany Pete while he walks to the library.	instruct	Anna: walk to > library; Pete: walk to > library	1=2
+B3b	-		Anna, go to the library together with Leo.	instruct	Anna: walk to > library; Leo: walk to > library	1=2
+B4a	-		Pete, before you ring the bell, close the door.	instruct	Pete: ring > bell; Pete: close > entrance door	2<1
+B4b	-		Pete, sit down after you enter the studio.	instruct	Pete: sit; Pete: go to > studio	2<1
+B5a	-		Anna, entertain the visitor while I am coming.	instruct	Anna: entertain > visitor; ~Leo: coming	1=2
+C1a	-		Pete, go to the library.	instruct	Pete: go to > library	
+C1b	-		Pete, return to the studio.	instruct	Pete: go to > studio	
+C2a	-		Pete, walk to the library.	instruct	Pete: walk to > library	
+C2b	-		Leo, go on foot to the library.	instruct	Leo: walk to > library	
+C3a	-		Leo, go to the library by CAV.	instruct	Leo: ride to > library	
+C4a	-		Leo, walk to the library and then go to the studio.	instruct	Leo: walk to > library; Leo: go to > studio	1<2
+C5a	-		Anna, come here.	instruct	Anna: go to > Leo	
+C5b	-		Anna, come to my studio.	instruct	Anna: go to > Leo's studio	
+C6a	-		Anna, accompany Leo to the library.	instruct	Anna: walk to > library; Leo: walk to > library	1=2
+C7a	-		Leo, get out of the car.	instruct	Leo: leave > car	
+C7b	-		Leo, leave the apartment.	instruct	Leo: leave > apartment	
+C8a	-		Pete, leave the apartment.	instruct	Pete: leave > apartment	
+C8b	-		Pete, stand in front of the entrance door.	instruct	Pete: stand in front of > entrance door	
+D1a	-		Anna, come close to the door.	instruct	Anna: go close to > door	
+D1b	-		Leo, go near the car.	instruct	Leo: go close to > car	
+D2a	-		Pete, stand in front of the entrance door.	instruct	Pete: stand in front of > entrance door	
+D2b	-		Leo, stand in front of the car.	instruct	Leo: stand in front of > car	
+D3a	-		Leo, stand in front of the table.	instruct	Leo: stand in front of > table	
+D3b	-		Leo, stand behind the table.	instruct	Leo: stand behind > table	
+D4a	-		Pete, turn to the door.	instruct	Pete: turn to > door	
+D4b	-		Anna, close the door.	instruct	Anna: close > door	
+D4d	-		Anna, when the bell rings, open the door.	instruct	~bell: rings; Anna: open > entrance door	1?2
+D5a	-		Leo, turn to the door.	instruct	Leo: turn to > door	
+D5b	-		Leo, turn around.	instruct	Leo: turn around	
+D6a	-		Leo, make two steps back.	instruct	Leo: make 2 steps back	
+E1a	-		Anna, go to the door.	instruct	Anna: go to > door	
+E1b	-		Pete, sit down.	instruct	Pete: sit	
+E1c	-		Anna, close the door.	instruct	Anna: close > door	
+F1a	-		Leo, sit down.	instruct	Leo: sit	
+F2a	-		Pete, go to the library.	instruct	Pete: go to > library	
+F2b	Pete		yes	confirm	@Pete	
+F3a	Pete		no	disconfirm	@Pete	
+F3b	Pete	Pete, go to the library.	no, I said the studio	disconfirm	Pete: go to > studio	
+F4a	-		Anna, stop.	instruct	Anna: stop	
+G1a	-		Pete, go to my studio.	instruct	Pete: go to > Leo's studio	
+G1b	-		Anna, come close to me.	instruct	Anna: go close to > Leo	
+G2b	-		Leo, go near the car and turn to it.	instruct	Leo: go close to > car; Leo: turn to > car	1<2
+H1a	-		Pete, where are you?	setQuestion	~Pete: where	
+H1b	-		Anna, are you waiting for my response?	propositionalQuestion	~Anna: waiting for Leo's response	
+H2a	-		Anna, forget lesson 1.	instruct	Anna: forget > lesson 1	
+H3a	-		The prime minister said today that the talks will go on until Friday.	inform	@	
+H4a	-		Leo, go to the studio and don't sit.	instruct	Leo: go to > studio; Leo: not sit	1<2
+H4b	-		Pete, leave without closing the door.	instruct	Pete: leave; Pete: not close > door	
+H5a	Pete		Can you ring the bell?	request	Pete: ring > bell	
+H5b	Pete		Is the door open?	propositionalQuestion	~door: open	
+H5c	Pete		The bell is rung inside.	inform	~bell: rung inside	
+I1a	-		Pete walks to the library	instruct	Pete: walk to > library	
+I1b	-		Anna please sit down	instruct	Anna: sit	
+I2a	-		Anna, come to mu studio	instruct	Anna: go to > Leo's studio	
+I2b	-		Anna, return tom your seat in the MMM room	instruct	Anna: go to > Anna's seat in the MMM room	
+A1v	-		Leo go to the library	instruct	Leo: go to > library	
+A1v	-		Pete: go to the library	instruct	Pete: go to > library	
+A2v	-		Anna, Pete and Leo, go to the library.	instruct	Anna: go to > library; Pete: go to > library; Leo: go to > library	
+A2v	-		Anna and Pete go to the library and sit down	instruct	Anna: go to > library; Anna: sit; Pete: go to > library; Pete: sit	1<2,3<4
+A2v	-		Anna and Pete, no.	disconfirm	@Anna,Pete	
+A3v	-		Leo, turn to the door, Pete, ring the bell	instruct	Leo: turn to > door; Pete: ring > bell	1<2
+A3v	-		Leo turn to the door then Pete ring the bell	instruct	Leo: turn to > door; Pete: ring > bell	1<2
+A3v	-		Pete, ring the bell and Anna, open the door and Leo, sit down	instruct	Pete: ring > bell; Anna: open > door; Leo: sit	1<2,2<3
+A3v	-		Leo, go to the library and sit down, and Pete, go to the studio and sit there	instruct	Leo: go to > library; Leo: sit; Pete: go to > studio; Pete: sit in > studio	1<2,2<3,3<4
+A4v	-		Anna, go to Pete and Leo.	instruct	Anna: go to > Pete and Leo	
+A4v	-		Anna, turn to Pete and sit down.	instruct	Anna: turn to > Pete; Anna: sit	1<2
+A5v	-		Pete, go to the studio, turn to the door, then sit down.	instruct	Pete: go to > studio; Pete: turn to > door; Pete: sit	1<2,2<3
+A6v	-		Leo, walk to the library, Pete to the studio and Anna to the cafe.	instruct	Leo: walk to > library; Pete: walk to > studio; Anna: walk to > cafe	1<2,2<3
+B1v	-		Pete, go to my studio, then sit there	instruct	Pete: go to > Leo's studio; Pete: sit in > Leo's studio	1<2
+B1v	-		Pete go to my studio and then sit down	instruct	Pete: go to > Leo's studio; Pete: sit	1<2
+B2v	-		Anna, if the bell rings open the door	instruct	~bell: rings; Anna: open > entrance door	1?2
+B2v	-		Anna, open the door when the bell rings.	instruct	Anna: open > entrance door; ~bell: rings	2?1
+B2v	-		Anna, when the bell rings and Pete answers, open the door.	instruct	~bell: rings; ~Pete: answers; Anna: open > entrance door	1?3,2?3
+B2v	-		Pete, if Anna is in the studio, go to the library.	instruct	~Anna: in the studio; Pete: go to > library	1?2
+B3v	-		Pete, walk to the library with Leo	instruct	Pete: walk to > library; Leo: walk to > library	1=2
+B3v	-		Leo, go with Anna to the studio.	instruct	Leo: walk to > studio; Anna: walk to > studio	1=2
+B4v	-		Pete, close the door before you ring the bell.	instruct	Pete: close > entrance door; Pete: ring > bell	1<2
+B4v	-		Leo, after you turn to the door, sit down.	instruct	Leo: turn to > door; Leo: sit	1<2
+B5v	-		Anna, keep the visitor company until I arrive	instruct	Anna: entertain > visitor; ~Leo: arrive	1=2
+C1v	-		Pete, enter the studio	instruct	Pete: go to > studio	
+C1v	-		Leo, go back to the library	instruct	Leo: go to > library	
+C2v	-		Pete, return to the studio on foot	instruct	Pete: walk to > studio	
+C2v	-		Pete, walk out of the apartment	instruct	Pete: walk out of > apartment	
+C3v	-		Leo, go by car to the library	instruct	Leo: ride to > library	
+C3v	-		Pete, drive to the library	instruct	Pete: ride to > library	
+C4v	-		Leo, go to the studio and walk to the library	instruct	Leo: go to > studio; Leo: walk to > library	1<2
+C5v	-		Pete, come to me	instruct	Pete: go to > Leo	
+C5v	-		Pete, come over here please	instruct	Pete: go to > Leo	
+C6v	-		Pete, walk with Anna to the studio	instruct	Pete: walk to > studio; Anna: walk to > studio	1=2
+C6v	-		Anna, escort me to the library	instruct	Anna: walk to > library; Leo: walk to > library	1=2
+C7v	-		Leo, get out	instruct	Leo: leave	
+C7v	-		Pete, go out of the studio	instruct	Pete: leave > studio	
+C7v	-		Leo, go outside	instruct	Leo: leave	
+D1v	-		Anna, stand by the door	instruct	Anna: go close to > door	
+D1v	-		Pete, approach the car	instruct	Pete: go close to > car	
+D1v	-		Pete, walk close to the door	instruct	Pete: walk close to > door	
+D2v	-		Leo, go in front of the apartment	instruct	Leo: stand in front of > apartment	
+D4v	-		Anna, open the entrance door	instruct	Anna: open > entrance door	
+D5v	-		Pete, look at Anna	instruct	Pete: turn to > Anna	
+D5v	-		Leo, face the car	instruct	Leo: turn to > car	
+D5v	-		Leo, turn left	instruct	Leo: turn left	
+D5v	-		Leo, turn on the microphone	instruct	Leo: turn on > microphone	
+D6v	-		Leo, step to the left	instruct	Leo: make 1 step left	
+D6v	-		Pete, take 3 steps forward and turn right	instruct	Pete: make 3 steps forward; Pete: turn right	1<2
+E1v	-		Pete, stand up	instruct	Pete: stand up	
+F2v	-		Pete, yes	confirm	@Pete	
+F2v	Pete		ok	confirm	@Pete	
+F3v	Pete	Pete, walk to the library.	no, the studio	disconfirm	Pete: walk to > studio	
+F3v	Pete	Pete, go to the library.	no, go to the cafe	disconfirm	Pete: go to > cafe	
+F4v	-		Anna and Pete, stop	instruct	Anna: stop; Pete: stop	
+G1v	-		Anna, turn to me	instruct	Anna: turn to > Leo	
+G2v	-		Anna, go to Pete and turn to him	instruct	Anna: go to > Pete; Anna: turn to > Pete	1<2
+G2v	-	Pete, go to the library.	Anna, go there	instruct	Anna: go to > library	
+G2v	-		Pete, go to the door and open it	instruct	Pete: go to > door; Pete: open > door	1<2
+H1v	-		Pete, is the bell ringing?	propositionalQuestion	~bell: ringing	
+H1v	-		Anna, who is at the door?	setQuestion	~who: at the door	
+H1v	-		Pete, do you see the car?	propositionalQuestion	~Pete: see the car	
+H4v	-		Pete, do not open the door.	instruct	Pete: not open > door	
+H4v	-		Anna, never open the door	instruct	Anna: not open > door	
+H4v	-		Leo, don't go to the studio, go to the library.	instruct	Leo: not go to > studio; Leo: go to > library	1<2
+H5v	-		Pete, could you please go to the library?	request	Pete: go to > library	
+H5v	-		Pete, I want you to sit down	request	Pete: sit	
+H5v	-		Pete, the door is closed	inform	~door: closed	
+H5v	-		Pete, would you walk to the studio and sit there	request	Pete: walk to > studio; Pete: sit in > studio	1<2
+I1v	-		Pete is walking to the library	inform	~Pete: walking to the library	
+I1v	-		Anna closes the door	instruct	Anna: close > door	
+I1v	-		Please, Anna, sit down	instruct	Anna: sit	
+I2v	-		Pete, go to teh library	instruct	Pete: go to > library	
+I2v	-		Ana, walk to the library	instruct	Anna: walk to > library	
+I2v	-		Pete, wlak to the library	instruct	Pete: walk to > library	
+X368	Pete		Go and ring the bell.	instruct	Pete: go to > bell; Pete: ring > bell	1<2
+X368	Pete		If Anna is there, say hello.	instruct	~Anna: there; Pete: say > hello	1?2
+X368	Pete		Do not open the door.	instruct	Pete: not open > door	
+F3v	Pete	Pete, go to the library.	no, the bell is outside	disconfirm	@Pete	
+F3v	Pete		No, you should ring the bell from the doorstep	disconfirm	@Pete	
+F3v	-		Pete, no: stay outside the door, there are no bells inside.	disconfirm	@Pete	
+H5v	-		Pete, the doorbell is not inside	inform	~doorbell: not inside	
+D5v	-		Pete, turn towards Leo and wave	instruct	Pete: turn to > Leo; Pete: wave	1<2
+H4v	-		Pete, don't move	instruct	Pete: not move	
+A2v	-		Pete and Anna, walk together to the library	instruct	Pete: walk to > library; Anna: walk to > library	
+C7v	-		Leo, step out of the car	instruct	Leo: leave > car	
+B1v	-		Pete, walk to the door, open it, and go out	instruct	Pete: walk to > door; Pete: open > door; Pete: leave	1<2,2<3
+H4v	-		Leo, do not walk, go to the library by car	instruct	Leo: not walk; Leo: ride to > library	1<2
+A1v	-		Go to the library, Pete.	instruct	Pete: go to > library	
+A2v	-		Go to the library, Anna and Pete.	instruct	Anna: go to > library; Pete: go to > library	
+A1v	-		Pete, wait for Anna.	instruct	Pete: wait for > Anna	
+F4v	-		Pete, stop walking.	instruct	Pete: stop	
+F4v	-		Stop, Pete.	instruct	Pete: stop	
+F4v	-		Pete, stop, wait a moment.	instruct	Pete: stop; Pete: wait	1<2

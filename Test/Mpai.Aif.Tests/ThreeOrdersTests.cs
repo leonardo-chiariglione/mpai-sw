@@ -44,6 +44,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         public MInstance M = null!;
         private WebApplication app = null!;
         private HttpClient http = null!;
+        private MeetingServices services = null!;
         public AUserAgent AnnaAgent = null!, PeteAgent = null!;
 
         private static JsonObject Profile(string user, string choice, JsonObject? account = null)
@@ -65,7 +66,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
             a.app = MmmServer.Build(a.M, "http://127.0.0.1:0");
             await a.app.StartAsync();
             a.http = new HttpClient { BaseAddress = new Uri(a.app.Urls.First()) };
-            var services = new MeetingServices(a.http, a.M);
+            var services = a.services = new MeetingServices(a.http, a.M);
             await services.StartAsync();
             var account = new JsonObject { ["AccountLevel"] = "Participant", ["Credential"] = "secret-1", ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = "Leo", ["LastName"] = "Rossi", ["Organisation"] = "MPAI", ["Email"] = "pete@example.com" }) };
             var h = await new MmmClient(a.http, Human).PerformAsync("Register", new Complements { With = [Profile(Leo, "Female_Adult_01", account)] });
@@ -95,13 +96,13 @@ public class ThreeOrdersTests(ITestOutputHelper output)
 
         private AUserAgent Agent(string user, ILanguageModel model)
         {
-            var agent = new AUserAgent(M, http, user, $"{user}-Persona", AUserAgents.PlacesOf(Repository.Root), AUserAgents.DoorsOf(Repository.Root), model, new SilentSynthesiser(), Repository.Root);
+            var agent = new AUserAgent(M, http, user, $"{user}-Persona", AUserAgents.PlacesOf(Repository.Root), AUserAgents.DoorsOf(Repository.Root), model, new SilentSynthesiser(), Repository.Root) { GrantSeat = services.GrantSeatAsync };
             agent.Start();
             return agent;
         }
 
         // The human puts an A-User's Persona somewhere before the test begins.
-        private async Task PlaceAsync(string user, string place)
+        public async Task PlaceAsync(string user, string place)
         {
             var pete = new MmmClient(http, Leo, M.TokenOf(Leo));
             Assert.Equal(200, (await pete.PerformAsync("Rights Change", Uc2.C(user, with: [World.DoorPA(user, place), Uc2.Rights($"Req-{user}-Move-{place}", "May", "Granted", World.DoorID(user, place))]))).Http);
@@ -109,6 +110,9 @@ public class ThreeOrdersTests(ITestOutputHelper output)
             Assert.True(moved.Http == 200, $"{user} to {place}: {moved.Http} {moved.Response.PaStatus.Code} {moved.Response.PaStatus.Detail}");
             M.WithdrawRequested(user);
         }
+
+        // The person's own Persona, in a place of its home.
+        public async Task LeoAsync(string place) => Assert.Equal(200, (await new MmmClient(http, Leo, M.TokenOf(Leo)).PerformAsync("MM-Move", Uc2.C($"{Leo}-Persona", to: place, with: Uc2.SpatialAttitude($"SA-Leo-{place}", 1, 1)))).Http);
 
         private Task DoorAsync(bool open)
         {
