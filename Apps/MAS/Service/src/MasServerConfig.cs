@@ -163,6 +163,10 @@ public sealed class MasServerConfig
     // Invited people only (THL Web): a file with one email per line; only they register, sign in and are served. None: everybody.
     public string? AllowedEmailsFile { get; init; }
 
+    // ABNORMAL USE (2026-12-27): a person who runs Apps more than this in a day is written to the log, and AlertEmail, where given, is told by email.
+    public int RunsPerDayAlert { get; init; } = 100;
+    public string? AlertEmail { get; init; }
+
     // THE FIRST ANSWER WARM (WarmUp.cs). Before accepting anyone, each Module
     // answers a few canned turns, so that loading the language model, starting the
     // voices and the first run of each model happen here and not at a person's

@@ -898,8 +898,12 @@ public sealed class MInstance
         // ONE PASSWORD (2026-12-03): an email that has an account - of Thalia or of this world - enters with that account's password.
         var email = profile["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>()?.Trim();
         if (RequireCredentials && Shared is not null && secret is not null && email is { Length: > 0 }
-            && Shared.Find(email) is { } known && !Mpai.Accounts.AccountList.Verifies(secret, known.Hash))
-            return Fail(403, service, "InsRights", "this email has an account already: give its password");
+            && Shared.Find(email) is { } known)
+        {
+            if (delays.Wait(email) is { } wait) return TooSoon(service, wait);
+            if (!Mpai.Accounts.AccountList.Verifies(secret, known.Hash)) { delays.Wrong(email); return Fail(403, service, "InsRights", "this email has an account already: give its password"); }
+            delays.Right(email);
+        }
 
         // A Persona a Service manifests itself with (a performer, the meeting's Secretary) is not to be had by registering.
         foreach (var p in profile["PersonalProfile"]?["Processes"]?.AsArray() ?? [])
@@ -1905,6 +1909,10 @@ public sealed class MInstance
         lock (gate) return credentials.Count(c => AccountEmail(c.Key) is { } email && Shared.Add(email, c.Value, DateTimeOffset.UtcNow));
     }
 
+    // wrong passwords make an account wait longer and longer (PasswordDelays)
+    private readonly Mpai.Accounts.PasswordDelays delays = new();
+    private static Outcome TooSoon(string service, TimeSpan wait) => Fail(429, service, "InsRights", $"too many wrong passwords: try again in {Math.Ceiling(wait.TotalSeconds)} seconds");
+
     private bool Verifies(string human, string secret)
     {
         if (Shared is not null && AccountEmail(human) is { } email && Shared.Find(email) is { } account) return Mpai.Accounts.AccountList.Verifies(secret, account.Hash);
@@ -1964,7 +1972,13 @@ public sealed class MInstance
         if (secret is not null)
         {
             if (!credentials.ContainsKey(human) && (AccountEmail(human) is not { } known || Shared?.Find(known) is null)) credentials[human] = HashOf(secret);
-            else if (!Verifies(human, secret)) return Fail(403, service, "InsRights", "these are not the credentials of the Account");
+            else
+            {
+                var who = AccountEmail(human) ?? human;
+                if (delays.Wait(who) is { } wait) return TooSoon(service, wait);
+                if (!Verifies(human, secret)) { delays.Wrong(who); return Fail(403, service, "InsRights", "these are not the credentials of the Account"); }
+                delays.Right(who);
+            }
         }
         var users = processes.Values.Where(p => p.Kind == "User" && p.HumanID == human).ToList();
         if (items.GetValueOrDefault($"Account-{human}") is { Body: { } account } && IsManagerEmail(account["Email"]?.GetValue<string>()))

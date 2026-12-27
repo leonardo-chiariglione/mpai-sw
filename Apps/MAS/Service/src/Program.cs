@@ -487,6 +487,8 @@ internal static class Program
             // THALIA'S ACCOUNTS AND THE PERSON'S PRIVATE STORAGE (N-66): kept beside the Service's data, outside the gallery, so ForgetOnClose does not touch them. No mail is sent
             // unless a mailbox is configured: without one the codes are written to the outbox folder.
             Accounts  = new ThaliaAccounts(Path.Combine(accountsRoot, "accounts.json"), sender),
+            Runs      = new RunCounts(Path.Combine(accountsRoot, "runs.json"), config.RunsPerDayAlert, config.AlertEmail is { Length: > 0 } alert
+                ? (who, count) => sender.Send(alert, "Thalia: unusual use of an account", $"The account {who} has run Apps {count} times today.") : null),
             Private   = new PrivateStorage(Path.Combine(accountsRoot, "private")),
             AllowedEmailsFile = config.AllowedEmailsFile,
             Mmm      = new MmmDoor(config.MmmLinkFile is { Length: > 0 } link ? link : MmmDoor.DefaultLinkFile, config.MmmAddress),

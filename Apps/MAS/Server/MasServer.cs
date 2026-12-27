@@ -506,6 +506,7 @@ public sealed class MasServer
         }
         var id = Guid.NewGuid().ToString();
         var sci = new Sci { Id = id, Client = ctx.Request.Headers["MPAI-Client"].ToString(), Person = person?.Email };
+        if (person is not null) Runs?.Note(person.Email);
         sci.Credentials = new BoutCredentials(new PtfIssuer(id, sci.Key, id));
         // The Trust Anchor of the SCI (PTF-TRA), over the TLS of this request: with it the RCA verifies the Bouts the SCI gives on output Ports.
         var response = new JsonObject { ["id"] = id, ["anchor"] = new TrustAnchorKey(id, sci.Key, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddYears(10)).Object() };
@@ -1013,6 +1014,9 @@ public sealed class MasServer
     // ---- THALIA'S ACCOUNTS (N-66) ---------------------------------------------------------------------------------------------------------------------------------------------
     // The accounts of the people who use Thalia, and their private storage; none unless the Service is given them.
     public ThaliaAccounts? Accounts { get; init; }
+
+    // how much each account runs (RunCounts); none unless the Service is given it
+    public RunCounts? Runs { get; init; }
     public PrivateStorage? Private { get; init; }
 
     // POST /Account/Register {Email, Password}; /Account/Confirm {Email, Code}; /Account/Login {Email, Password} -> {Token}; /Account/Logout (MPAI-Session);
