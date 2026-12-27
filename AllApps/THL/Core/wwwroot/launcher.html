@@ -76,17 +76,26 @@
   .pinfo h4 { margin:4px 0 6px; font-size:13px; color:var(--accent); font-weight:600; }
   .pinfo p { margin:0 0 10px; } .pinfo .warning { color:var(--warn); font-weight:600; }
   .pinfo ol { margin:0; padding-left:20px; } .pinfo li { margin:0 0 5px; }
-  .picker { display:grid; grid-template-columns:max-content max-content; background:var(--panel); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(10px); }
+  /* M3374 (2026-12-27): the categories, the card of the category, its Apps; the first screen is About Thalia beside the sign-in */
+  .pcat { width:clamp(280px, 24vw, 400px); padding:12px 18px; border-right:1px solid var(--line); line-height:1.5; } .pcat[hidden] { display:none; } .pcat h3 { margin:0 0 8px; } .pcat p { margin:0 0 10px; }
+  /* ONE SIZE FOR EVERY CARD (2026-12-27, the user: "vitally important the size of the fonts in the cards should always be the same"): About Thalia, sign-in, category and App */
+  .pcat, .pabout, .aboutcard .desc, .signpage .card .desc, .pdetail .card .desc { font-size:17px; line-height:1.5; color:var(--ink); }
+  .pcat h3, .aboutcard > b, .signpage .card > b, .pdetail .card .head h3 { font-size:24px; }
+  /* and nothing in a card is grey or smaller (2026-12-27, the user: "why do you use grey?") */
+  .pdetail .card :is(.head .id, .label, .status, details, .desc:not(.warning)), .signpage .card :is(label, .desc) { font-size:17px; color:var(--ink); }
+  .content:has(.signpage) { width:min(1580px, 100%); }
+  .signpage { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; } .signpage > .card:first-child { flex:0 0 auto; width:620px; max-width:100%; } .signpage > .card:last-child { flex:0 1 420px; }
+  .picker { display:grid; grid-template-columns:max-content max-content max-content; background:var(--panel); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(10px); }
   /* THE TYPES AND THE RUN CARD SIDE BY SIDE (2026-12-20, the user: more Types make the table long): the table of Types and their Apps has no height or width of its own and grows as long as it needs;
      the card of the App chosen (Run) is on its right, at the top of the page, in a larger type */
-  .content:has(.pickrow) { width:min(1240px, 100%); }
+  .content:has(.pickrow) { width:min(1580px, 100%); }
   .pickrow { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; }
   .pickrow > .picker { flex:0 0 auto; max-width:100%; }
-  .pickrow > .pdetail { flex:1 1 420px; min-width:min(420px, 100%); }
+  .pickrow > .pdetail { flex:1 1 390px; min-width:min(390px, 100%); }
   .pickrow > .pdetail:not(:empty) { margin-top:0; }
   .pdetail .card { font-size:17px; gap:12px; padding:18px; }
   .pdetail .head img { width:52px; height:52px; } .pdetail .head h3 { font-size:24px; } .pdetail .head .id { font-size:14px; }
-  .pdetail .desc { font-size:17px; line-height:1.5; } .pdetail .label { font-size:16px; } .pdetail .status { font-size:16px; }
+  .pdetail .desc { font-size:17px; line-height:1.5; } .pdetail .label { font-size:16px; } .pdetail .status { font-size:16px; white-space:nowrap; }
   .pdetail button.act, .pdetail a.btn { font-size:16px; padding:8px 18px; } .pdetail button.act.go:not(:disabled) { font-size:19px; padding:9px 34px; }
   .pdetail details { font-size:15px; }
   .ptypes { border-right:1px solid var(--line); padding:10px; display:flex; flex-direction:column; gap:4px; background:linear-gradient(180deg,#f4f7ff,#ffffff); }
@@ -99,7 +108,7 @@
   .ptype.on { background:var(--accent); color:var(--on); box-shadow:0 2px 8px rgba(0,51,179,.35); }
   .ptype.on .pi { background:rgba(255,255,255,.22); } .ptype.on .pn { background:rgba(255,255,255,.25); color:var(--on); }
   .papps { padding:10px 0; }
-  .pabout { padding:10px 22px; max-width:640px; line-height:1.55; }
+  .pabout { padding:10px 22px; width:620px; line-height:1.5; }
   .pabout p { margin:0 0 10px; }
   .papp { padding:7px 14px; cursor:pointer; color:var(--ink); }
   .papp:hover { background:#d6e0ff; } .papp.on { background:var(--accent); color:var(--on); font-weight:600; }
@@ -469,35 +478,65 @@ const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', AS
   CPP: 'Finance', TMA: 'Television', LIFE: 'Metaverse', MEET: 'Metaverse', SHOW: 'Metaverse', SDR: 'Metaverse', MALL: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text', NNT: 'Watermarking' };
 // ABOUT THALIA (2026-12-15), THL Web only: a Type of its own, first in the list, whose panel says what Thalia is instead of listing Apps; the same words are over the sign-in card.
 const ABOUT_THALIA = 'About Thalia';
-// THE WORDS OF THALIA'S FIRST SCREEN (2026-12-19, the user, with the bold words of Welcome to Thalia.docx): a paragraph is a list of pieces - plain text, {b} bold, {a, href} a link
-const ABOUT_THALIA_TEXT = [
-  ['Welcome to Thalia, a ', { b: 'demo service' }, ' of AI-based applications based on MPAI standards (', { a: 'https://mpai.community/standards/', href: 'https://mpai.community/standards/' }, ').'],
-  ['The ', { b: 'purpose' }, ' of Thalia is to show that it is possible to implement AI-based applications in a variety of domains using MPAI standard components.'],
-  ['There is ', { b: 'no intention' }, ' to claim that the quality of MPAI applications is any better as quality depends on the specific technologies used by an implementation.'],
-  ['Thalia runs on a ', { b: 'limited-capability server' }, ' that supports one user at a time. When there are concurrent users, the experience may be limited.'],
-  [{ b: 'Comments' }, ' to the Thalia demo service should be sent to Secretariat (', { a: 'secretariat@mpai.community', href: 'mailto:secretariat@mpai.community' }, ').'],
-  [{ b: 'Devices' }, ': Thalia gives its Apps the microphone, the camera and the screen you choose under Devices. Your choice goes with each App when you Run it; a device that is not there when an App starts is replaced by the one your computer uses by default.'],
-  [{ b: 'Register' }, ' to access Thalia. You will receive a confirmation of your registration.']];
-// BOLD WORDS IN AN APP'S TEXTS (2026-12-19, Welcome to Thalia.docx): in what an app.json says, **these** are shown in bold; nothing else is markup
+// THE WORDS OF THALIA'S FIRST SCREEN AND OF EACH CATEGORY (M3374, "Thalia instructions", 2026-12-27): **bold**, *italic*, a blank line between paragraphs, web and mail addresses are links
+const ABOUT_THALIA_TEXT = "Welcome to Thalia, a **demo service** of 27 AI-based applications based on MPAI standards (https://mpai.community/standards/).\n\nMPAI standards are **component-based**, in the sense that applications can be built by integrating components called AI Modules (AIM). MPAI AIMs currently numbering 294 specified by 14 standards.\n\nThe **software** implementing the applications has more than 300,000 lines and will shortly be released as open source with a BSD 3-Clause licence. Non-MPAI code (there is a limited amount of it) may have a different licence.\n\nThe **purpose** of Thalia is to show that MPAI standard AIMs can indeed be used to develop AI-based applications for a variety of domains.\n\nNote that there is **no intention** to claim that the *quality* of MPAI applications is better than the quality of existing AI applications. Quality of an application depends on the specific technologies used.\n\nThe 26 applications are organized in 13 **categories**. Each category may include one or more that one **application.**\n\nAll applications have a uniform **template**. A main element of the template is **Thalia** represented as an avatar with which you can have a **natural language** dialogue.\n\nThalia runs on a 32 GB RAM and 16 GB VRAM **server.** Single users are well served, but experience may degrade in case of heavy concurrent users.\n\n**Comments** to the Thalia demo service should be sent to Secretariat (secretariat@mpai.community).\n\n**Devices**: Thalia gives its Apps the microphone, the camera and the screen you choose under Devices. Your choice goes with each App when you Run it; a device that is not there when an App starts, is replaced by the one your computer uses by default.\n\n**Register** to access Thalia. You will receive an email with a confirmation code.";
+const TYPE_TEXT = {
+  Access: "This category includes two applications:\n• **Registration**\n• **Qualification**.\n\nBoth are performed capturing face and speech and computing **descriptors**. Descriptors captured at registration are stored for 24 hours to enable you to qualify in applications that need it. After 24 hours descriptors are deleted and you will need to register again.\n\nAccess uses AIMs from Object and Scene Descriptors (OSD V1.5), Portable Avatar (PAF V1.6), and Multimodal Conversation (MMC-V2.5).",
+  Audio: "This **category** includes three applications:\n• Audio Recording Preservation\n• Enhanced Audioconference Experience\n• Audio Scene Management\n\nThe **first two** applications are use cases of the CAE-USC V2.5 standard. The **third** one is an implementation of the recently approved CAE-ASM V1.0 standard.",
+  Automobile: "This category intends to collect applications of the Connected Autonomous Vehicle CAE-TEC V2.0 standard. Currently it hosts Human-CAV Interaction, the part of the CAE-TEC V2.0 standard that enables a human to **issue** commands and **converse** with a Connected Autonomous Vehicle.",
+  Avatar: "This category collects applications characterised by the role of **avatars**. Currently, it includes two applications that implement the **avatar conference system** specified by the Portable Avatar (PAV V1.6) standard. The system includes 1) an **avatar conference server** that is used to create and manage a conference, 2) a **user terminal** that captures a participant and converts them to a speaking avatar and renders the virtual conference created by the avatar conference server, and 3) a **virtual meeting secretary** directly connected to the avatar conference server.",
+  Conversation: "This category collects applications specified as **use cases** of the Multimodal Conversation (MMM V2.5) standard providing standard technologies that aim to make **conversation with a machine** as natural as a conversation with a human as possible.\n\nCurrently, three applications are available: Converse with emotion, Say it in a language and Talk to your avatar.",
+  Finance: "This category collects applications specified as **use cases** of the Compression and Understanding of Industrial Data (MPAI-CUI) standard. Currently the **Company Performance Prediction** use case is implemented.",
+  Health: "This category collects applications related to **health**. It currently implements the **Health Secure Platform** (HSP V1-1) standard that enables End Users to acquire and convert health data to a form that includes a **licence**, through which the End User retains **full control** of who processes their health data, how, when, and for what purpose. The platform offers **Health Front End** for End user and **Health Back End**. The platform is secure thanks to adoption of the Process Instance Trust Framework (PTF-V1.0) standard.",
+  Metaverse: "This category collects applications that implements **situations** that may arise in a **metaverse** instance implemented according to the MPAI Metaverse Model (MMM-TEC-V3.0) standard. **You are registered** to the metaverse based on the same credentials provided at the time you registered with Thalia. You will obtain **one H-User** (a process controlled by you), **two A-Users** (processes that act on your behalf in the metaverse with autonomy), **a villa**, and **a connected autonomous vehicle**.\n\nThe currently considered situations are called **MMM Life** (everyday life in the metaverse), **MMM Mall** (shopping in the metaverse), **MMM meeting** (H-Users holding MPAI meetings), **MMM rides** (driving around the metaverse with your or a taxi CAV), and **MMM show** (watching a show).\n\nMMM rides and MMM show are two examples MPAI standard integration. **In the first** a CAV implementation drives in the metaverse. **In the second** you can watch an example show of the Live Theatrical Performance (XRV-LTP-V1.0) standard.",
+  Search: "This category collects **search applications**. Currently there is one such application that lets you ask questions **about the content of a picture**.",
+  Speech: "This category collects applications whose scope is **enhanced speech**. Currently three applications are available: Add Emotion to Speech, Speak Model with Emotion, and Speech Restoration System. The first adds a specified emotion to an emotion-less speech. The second copies the emotion of another speech. The third restores the missing parts of the speech by synthesising them from the available text using a network trained with speech samples of the same speaker.",
+  Television: "This category collects applications whose scope is **television**. It currently includes the **Television Media Analysis** application specified by the OSD-V1.5 standard. It **analyses** the content of a television program, **extracts** the speakers and **displays** what they say. Eventually it provides a list of **events** in the program.",
+  Text: "This category collects applications whose main feature is the **processing and use of text**. It currently contains the **Read** **Newspapers** application.",
+  Watermarking: "This category collects applications whose focus is the use of neural **network watermarking**. The currently implemented application allows you to measure the **performance** of a neural network using the methodology specified by the **Neural Network Traceability** (NNT-V1.2) standard.",
+};
+// BOLD AND ITALIC WORDS IN THE TEXTS: in what an app.json says, **these** are bold and *these* italic; web and mail addresses become links; nothing else is markup
 function withBold(el, text) {
   el.textContent = '';
-  String(text).split('**').forEach((piece, k) => { if (!piece) return; if (k % 2) { const b = document.createElement('b'); b.textContent = piece; el.appendChild(b); } else el.appendChild(document.createTextNode(piece)); });
+  String(text).split(/(\*\*[^*]+\*\*|\*[^*\n]+\*|https?:\/\/[^\s)]*[^\s).,]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/).forEach((piece, k) => {
+    if (!piece) return;
+    if (!(k % 2)) { el.appendChild(document.createTextNode(piece)); return; }
+    let x;
+    if (piece.startsWith('**')) { x = document.createElement('b'); x.textContent = piece.slice(2, -2); }
+    else if (piece.startsWith('*')) { x = document.createElement('i'); x.textContent = piece.slice(1, -1); }
+    else { const web = piece.startsWith('http'); x = document.createElement('a'); x.textContent = piece; x.style.color = 'var(--accent)'; x.href = web ? piece : 'mailto:' + piece; if (web) { x.target = '_blank'; x.rel = 'noopener'; } }
+    el.appendChild(x);
+  });
 }
-function thaliaParagraph(parts, className = '') {
-  const p = document.createElement('p'); if (className) p.className = className;
-  for (const x of parts) {
-    if (typeof x === 'string') p.appendChild(document.createTextNode(x));
-    else if (x.b) { const b = document.createElement('b'); b.textContent = x.b; p.appendChild(b); }
-    else { const a = document.createElement('a'); a.textContent = x.a; a.href = x.href; a.style.color = 'var(--accent)'; if (!x.href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; } p.appendChild(a); }
-  }
-  return p;
+function paragraphs(box, text, className = '') {
+  for (const t of String(text).split('\n\n')) { const p = document.createElement('p'); if (className) p.className = className; p.style.whiteSpace = 'pre-line'; withBold(p, t); box.appendChild(p); }
 }
 function aboutThaliaCard() {
-  const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '520px';
-  c.innerHTML = '<b style="font-size:19px"></b>'; c.firstChild.textContent = ABOUT_THALIA;
-  for (const t of ABOUT_THALIA_TEXT) c.appendChild(thaliaParagraph(t, 'desc'));
+  const c = document.createElement('section'); c.className = 'card aboutcard';
+  c.innerHTML = '<b></b>'; c.firstChild.textContent = ABOUT_THALIA;
+  paragraphs(c, ABOUT_THALIA_TEXT, 'desc');
   return c;
 }
+
+// THE WIDTH OF ABOUT THALIA (2026-12-27, the user: "give the card a width such that the text fills the column"): the narrowest at which all its text is in the column, from its top to the foot of the
+// window; a wider screen or a lower one gives another width. Worked out again only when the window or the place of the text changes.
+function fitAbout() {
+  const column = document.querySelector('.content'); if (!column) return;
+  for (const el of document.querySelectorAll('.signpage > .aboutcard, .pabout')) {
+    if (!el.offsetParent) continue;
+    const foot = column.getBoundingClientRect().bottom - 18, top = el.getBoundingClientRect().top + column.scrollTop;
+    const beside = el.classList.contains('pabout') ? el.parentElement.parentElement.querySelector('.ptypes').offsetWidth + 4 : el.nextElementSibling.offsetWidth + 14;
+    const widest = Math.max(360, column.clientWidth - 48 - beside), key = `${widest}/${Math.round(foot - top)}`;
+    if (el.dataset.fit === key) continue;
+    el.dataset.fit = key;
+    let low = Math.min(420, widest), high = widest;
+    const tooTall = w => { el.style.width = w + 'px'; return el.getBoundingClientRect().height > foot - top; };
+    if (!tooTall(low)) continue;
+    while (high - low > 8) { const middle = (low + high) >> 1; if (tooTall(middle)) low = middle; else high = middle; }
+    el.style.width = high + 'px';
+  }
+}
+setInterval(fitAbout, 400); addEventListener('resize', fitAbout);
 // THE LIST OF TYPES, MADE TO LOOK LIKE ONE (2026-12-19, the user: "a little spartan"): a picture, the name and how many Apps it holds, in a tile
 const TYPE_ICON = { [ABOUT_THALIA]: 'ℹ️', Access: '🔑', Audio: '🎧', Automobile: '🚗', Avatar: '👥', Conversation: '💬', Finance: '📈', Health: '❤️', Metaverse: '🌐', Performance: '🎭', Search: '🔎', Speech: '🎙️', Television: '📺', Text: '📰', Watermarking: '💧' };
 const TYPE_ORDER = ['Access', 'Audio', 'Automobile', 'Avatar', 'Conversation', 'Finance', 'Health', 'Metaverse', 'Performance', 'Search', 'Speech', 'Television', 'Text', 'Watermarking', 'Other'];
@@ -514,14 +553,16 @@ function typePicker(items) {
   const box = document.createElement('div'); box.className = 'picker';
   const left = document.createElement('div'); left.className = 'ptypes';
   const right = document.createElement('div'); right.className = 'papps';
+  const about = document.createElement('div'); about.className = 'pcat';
   const detail = document.createElement('div'); detail.className = 'pdetail';
   const open = (i, b) => { pickedApp = i.id; right.querySelectorAll('.papp').forEach(x => x.classList.toggle('on', x === b)); detail.innerHTML = ''; detail.appendChild(i.card()); const col = document.querySelector('.content'), under = detail.getBoundingClientRect().bottom - col.getBoundingClientRect().bottom; if (under > 0) col.scrollTop += under + 8; };
   const show = t => {
     pickedType = t;
     if (pickedApp && typeOf(pickedApp) !== t) { pickedApp = null; detail.innerHTML = ''; }          // the card of an App belongs to its own category (2026-12-19, the user: Register for access stayed under About Thalia)
     left.querySelectorAll('.ptype').forEach(d => d.classList.toggle('on', d.dataset.t === t));
-    right.innerHTML = '';
-    if (t === ABOUT_THALIA) { const a = document.createElement('div'); a.className = 'pabout'; for (const x of ABOUT_THALIA_TEXT) a.appendChild(thaliaParagraph(x)); right.appendChild(a); return; }
+    right.innerHTML = ''; about.innerHTML = ''; about.hidden = !TYPE_TEXT[t];
+    if (TYPE_TEXT[t]) { about.innerHTML = '<h3></h3>'; about.firstChild.textContent = `${TYPE_ICON[t] ?? ''} ${t}`; paragraphs(about, TYPE_TEXT[t]); }
+    if (t === ABOUT_THALIA) { const a = document.createElement('div'); a.className = 'pabout'; paragraphs(a, ABOUT_THALIA_TEXT); right.appendChild(a); return; }
     for (const i of items.filter(i => typeOf(i.id) === t).sort((x, y) => x.name.localeCompare(y.name))) {
       const b = document.createElement('div'); b.className = 'papp'; b.textContent = i.name; b.title = i.id;
       b.classList.toggle('on', i.id === pickedApp); b.onclick = () => open(i, b); b.onmouseenter = () => explain(i.id); right.appendChild(b);
@@ -572,7 +613,7 @@ function typePicker(items) {
   addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
   addEventListener('pointerdown', e => { if (!box.contains(e.target) && !info.contains(e.target)) hide(); });
   const watch = setInterval(() => { if (!box.isConnected) { info.remove(); clearInterval(watch); } }, 500);
-  box.append(left, right); document.body.appendChild(info);           // fixed in the page, not inside the blurred picker
+  about.hidden = true; box.append(left, about, right); document.body.appendChild(info);           // fixed in the page, not inside the blurred picker
   if (catalogue && catalogue.web && (!pickedType || pickedType === ABOUT_THALIA)) show(ABOUT_THALIA);        // THL Web opens on About Thalia
   else if (pickedType && items.some(i => typeOf(i.id) === pickedType)) show(pickedType);
   const again = shownApp;                                                  // a panel that is open stays open when Thalia redraws; one that has gone does not come back
@@ -587,7 +628,7 @@ function appCard(id, sides, ws) {
     const card = document.createElement('section'); card.className = 'card';
     card.innerHTML = `<div class="head"><img alt="" src="${a.icon}"><div><h3></h3><div class="id"></div></div></div><p class="desc"></p>`;
     card.querySelector('h3').textContent = a.name;
-    card.querySelector('.id').textContent = `${id} - Module ${a.module || '?'}`;
+    card.querySelector('.id').textContent = a.module ? `${id} - Module ${a.module}` : '';
     withBold(card.querySelector('.desc'), a.description); card.querySelector('.desc').style.whiteSpace = 'pre-line';      // paragraphs of an App's description
     const warnOf = Object.values(sides).map(s => s && s.warning).find(Boolean) || a.warning;
     if (warnOf) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '⚠ ' + warnOf; card.querySelector('.desc').after(w); }
@@ -1316,7 +1357,7 @@ function signInView() {
   $('#machine').textContent = `${catalogue.web ? 'Thalia: the demo Apps' : 'Thalia: the Apps'} of MPAI as a Service at ${new URL(catalogue.mas).hostname}`;
   signCard = signCard || signInCard(catalogue.account.email || '');
   const v = $('#view');
-  if (signCard.parentElement !== v) { v.innerHTML = ''; if (catalogue.web) v.appendChild(aboutThaliaCard()); v.appendChild(signCard); }      // drawn once: what is being typed stays
+  if (signCard.parentElement !== v) { v.innerHTML = ''; if (catalogue.web) { const two = document.createElement('div'); two.className = 'signpage'; two.append(aboutThaliaCard(), signCard); v.appendChild(two); } else v.appendChild(signCard); }      // drawn once: what is being typed stays
 }
 function signInCard(knownEmail) {
   const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '520px';
@@ -1331,7 +1372,7 @@ function signInCard(knownEmail) {
       unlock: ['Come in earlier', 'After too many wrong passwords this computer waits. A code sent to your email ends the waiting.', 'Use the code']
     }[mode];
     const needsEmail = ['signin', 'register', 'recover'].includes(mode), needsCode = ['confirm', 'reset', 'unlock'].includes(mode), needsPass = ['signin', 'register', 'reset'].includes(mode);
-    c.innerHTML = `<b style="font-size:19px">${T[0]}</b><span class="desc">${T[1]}</span>
+    c.innerHTML = `<b>${T[0]}</b><span class="desc">${T[1]}</span>
       ${needsEmail ? fieldHtml('siMail', 'Email', 'email') : ''}${needsCode ? fieldHtml('siCode', 'Code', 'text', 'six digits') : ''}
       ${needsPass ? fieldHtml('siPass', mode === 'signin' ? 'Password' : 'Password (at least 8 characters)', 'password') : ''}
       <div style="display:flex;gap:8px;align-items:center;margin-top:4px"><button class="act go">${T[2]}</button></div><div class="out desc"></div>
