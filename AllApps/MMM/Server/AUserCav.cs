@@ -19,11 +19,17 @@ public sealed partial class AUserAgent
     {
         var owner = (m.HumanOf(User) ?? "").Replace("-human", "");
         var vehicle = PersonalCavs.VehicleOf(owner); var driver = "CAV-" + PersonalCavs.Who(owner);
-        var called = CallCav?.Invoke(owner);
-        if (called is null || (string?)called["state"] == "none") { Say("A-User", (string?)called?["text"] ?? "There is no CAV to call here."); return; }
-        var starting = m.Get(vehicle) is null;
-        for (var i = 0; i < 360 && m.Get(vehicle) is null; i++) await Task.Delay(250);
-        if (starting && m.Get(vehicle) is not null) await Task.Delay(3000);      // its Process listens a moment after its vehicle is there
+        // its Process takes about a minute to listen once started, and what is sent to it before is not heard: it is asked until it says it is ready, as the page asks
+        var started = DateTime.MinValue;
+        for (var i = 0; ; i++)
+        {
+            var called = CallCav?.Invoke(owner);
+            if (called is null || (string?)called["state"] == "none") { Say("A-User", (string?)called?["text"] ?? "There is no CAV to call here."); return; }
+            if ((string?)called["state"] == "coming" && started == DateTime.MinValue) { started = DateTime.UtcNow; Say("A-User", "I am calling the CAV."); }
+            if ((string?)called["state"] == "ready" && (started == DateTime.MinValue || DateTime.UtcNow - started > TimeSpan.FromSeconds(50))) break;
+            if (i >= 60) { Say("A-User", "The CAV did not come."); return; }
+            await Task.Delay(3000);
+        }
         JsonObject? Car() => m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == vehicle);
         if (Car() is not { } car || (string?)car["At"] is not { } place) { Say("A-User", "I do not see the CAV."); return; }
         double x = (double)car["X"]!, y = (double)car["Y"]!, yaw = (double?)car["Yaw"] ?? 0;

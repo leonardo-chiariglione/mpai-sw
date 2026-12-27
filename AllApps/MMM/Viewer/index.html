@@ -2183,7 +2183,7 @@ async function ownOrder(r, aUsers) {
       if (step.do === 'go_to_place' && mine.some(q => q.negative && /^sit/.test(q.action))) step.stand = true;
       if (step.do === 'sit' && client.seated && done.length) continue;      // the going has seated it: at its desk
       // in the order asked; the first that cannot be done ends it
-      const x = await Promise.race([peteStep(step), new Promise(res => setTimeout(() => res({ ok: false, text: 'the world did not finish the move.' }), step.walk ? 310000 : 20000))]);
+      const x = await Promise.race([peteStep(step), new Promise(res => setTimeout(() => res({ ok: false, text: 'the world did not finish the move.' }), step.walk ? 310000 : /^(board_cav|call_cav)$/.test(step.do) ? 270000 : 20000))]);      // a CAV takes about a minute to come (2026-12-27)
       if (turn !== halted) return { ok: true, silent: true };      // stopped, or given another order (F4)
       // LEO ANSWERS FOR ITSELF (2026-12-10, the user: "if I command Leo, Thalia has no role to play")
       const words = String(x?.text ?? '').replace(new RegExp(`^(Thalia|${client.hName}): `), '')
