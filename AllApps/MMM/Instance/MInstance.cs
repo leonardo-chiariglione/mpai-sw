@@ -402,7 +402,7 @@ public sealed class MInstance
         lock (gate)
         {
             if (!items.TryGetValue(itemId, out var it)) return false;
-            return it.Holder == process || it.Public || HeardBy(process, it) || SoundHeardBy(process, it) || SeenBy(process, it) || (inboxes.GetValueOrDefault(process)?.Contains(itemId) ?? false)
+            return it.Holder == process || it.Public || HeardBy(process, it) || HeardThroughADoor(process, it) || SoundHeardBy(process, it) || SeenBy(process, it) || (inboxes.GetValueOrDefault(process)?.Contains(itemId) ?? false)
                    || (holdings.GetValueOrDefault(process) ?? []).Any(r => r == itemId)
                    // ...a Right that allows something on it: not one that withdraws a Right (May Not), and not one whose period is over
                    || Live(process).Any(b => Entries(b).Where(e => e.Verb != "May Not").SelectMany(e => e.PAs)
@@ -501,6 +501,37 @@ public sealed class MInstance
         if (!items.Values.Any(i => i.Holder == process && i.DataType != ScreenHeader && InRoom(i.Location))) return false;
         return !Live(process).SelectMany(Entries).Where(e => e.Verb == "May Not")
                          .SelectMany(e => e.PAs).Any(t => t.Target is not null && InRoom(t.Target));
+    }
+
+    // where an Item says it stands, when its Spatial Attitude says so
+    private static double[]? Spot(Item it) =>
+        it.SpatialAttitude?["Position"]?["CartPosition"] is JsonArray a && a.Count >= 3
+        && a[0] is not null && a[1] is not null && (a[0]!.GetValue<double>() != 0 || a[1]!.GetValue<double>() != 0)
+        ? [a[0]!.GetValue<double>(), a[1]!.GetValue<double>()] : null;
+
+    // A VOICE IS HEARD THROUGH AN OPEN DOOR (2026-12-27, the user: "throught the open door. if it is closed i hear nothing"): what is said on one side of an open door is heard by whoever
+    // has its Persona on the other side. On a side that is a public place of no building - the Square - speaker or listener is within a few steps of the door.
+    private const double DoorEarshot = 5;                             // metres
+    private bool HeardThroughADoor(string process, Item speech)
+    {
+        if (speech.DataType != "OSD-BSO-V1.5" || speech.Location is null) return false;
+        bool At(string? l, string where) { for (var d = 0; l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == where) return true; return false; }
+        double[] Where(Item it, int depth = 0)
+        {
+            var own = it.Place ?? Spot(it) ?? [0, 0];
+            if (depth >= 8 || it.Location is not { } l || !items.TryGetValue(l, out var parent)) return own;
+            var p = Where(parent, depth + 1);
+            return [p[0] + own[0], p[1] + own[1]];
+        }
+        var personae = items.Values.Where(i => i.Holder == process && i.DataType == "OSD-3DO-V1.5" && i.Kind is null).ToList();
+        foreach (var door in items.Values.Where(d => d.Kind == "Door" && d.Location is not null && d.Leads is not null && (string?)d.Properties.GetValueOrDefault("OpenState") == "Open"))
+        {
+            var at = Where(door);
+            bool Near(Item it, string side) => !(items.GetValueOrDefault(side) is { Public: true, Location: null }) || Math.Sqrt(Math.Pow(Where(it)[0] - at[0], 2) + Math.Pow(Where(it)[1] - at[1], 2)) <= DoorEarshot;
+            foreach (var (here, there) in new[] { (door.Location!, door.Leads!), (door.Leads!, door.Location!) })
+                if (At(speech.Location, there) && Near(speech, there) && personae.Any(i => At(i.Location, here) && Near(i, here))) return true;
+        }
+        return false;
     }
 
     // A Speech Object is heard by whoever has an Item in the Room around the seat it was placed at - its User's Persona seated in it - unless a Right bars it from the
@@ -629,10 +660,6 @@ public sealed class MInstance
         {
             // Where an Item stands within its Location when its Spatial Attitude says so
             // (x east and y north of its Position, in metres - the axes of space: x east, y north, z up); an Item without, stands at the Location's centre.
-            double[]? Spot(Item it) =>
-                it.SpatialAttitude?["Position"]?["CartPosition"] is JsonArray a && a.Count >= 3
-                && a[0] is not null && a[1] is not null && (a[0]!.GetValue<double>() != 0 || a[1]!.GetValue<double>() != 0)
-                    ? [a[0]!.GetValue<double>(), a[1]!.GetValue<double>()] : null;
             double[] Where(Item it, int depth = 0)
             {
                 var own = it.Place ?? Spot(it) ?? [0, 0];
@@ -1218,7 +1245,9 @@ public sealed class MInstance
             return false;
         }
         var heardSince = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - 60_000;   // a Speech Object is heard while it lasts: what was said more than a minute ago is not returned
-        var scene = things.Where(t => Inside(t) && Knows(source, (string)t["ID"]!) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
+        // ...and what is said on the other side of an open door
+        bool ThroughADoor(JsonObject t) => (string?)t["Kind"] == "Speech" && items.TryGetValue((string)t["ID"]!, out var said) && HeardThroughADoor(source, said);
+        var scene = things.Where(t => (Inside(t) || ThroughADoor(t)) && Knows(source, (string)t["ID"]!) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
         var item = new JsonObject
         {
             ["ItemName"] = $"Scene-{c.At}", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID,
