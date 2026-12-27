@@ -65,7 +65,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         items.Add(new JsonObject
         {
             ["ItemID"] = "Routes",
-            ["Text"] = "Asked for a place, the car proposes the Routes to it with the time each takes, and moves only when the passenger agrees. Only the Routes that differ are proposed: where one Route is the best by every criterion, it is the only one. A Route can be asked for as: " + string.Join(", ", judged.Select(RouteCriteria.Said))
+            ["Text"] = "Asked for a place, the car drives there at once, without asking the passenger to choose or to agree: by the Route the passenger names (the quickest, the shortest, ...), else by the quickest. It says where it is going. A Route can be asked for as: " + string.Join(", ", judged.Select(RouteCriteria.Said))
                 + (notJudged.Count > 0 ? ". The map has no data to tell which Route is: " + string.Join(", ", notJudged.Select(RouteCriteria.Said)) : "") + "."
         });
         items.Add(new JsonObject { ["ItemID"] = "Commands", ["Text"] = "On the way the passenger may ask the car to stop, to wait (suspend) and to go on (resume), or to go to another place." });
@@ -75,7 +75,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         {
             ["ItemID"] = AgreeItem, ["Name"] = "yes", ["Synonyms"] = new JsonArray("yeah", "yes please", "ok", "okay", "sure", "agreed", "all right"),
             ["Reference"] = "HCIMessage.RouteCommand:Execute", ["Source"] = AmsTypes.Hci,
-            ["Text"] = "When the car has proposed Routes, the passenger agrees by saying yes: the car then drives the first Route, or the one the passenger chose."
+            ["Text"] = "Yes: agreement to what the car said."
         });
         return new JsonObject
         {
@@ -115,7 +115,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         {
             ["ItemID"] = id, ["Name"] = $"the {ordinal} route", ["Synonyms"] = new JsonArray(synonyms.Select(x => (JsonNode)x).ToArray()),
             ["Reference"] = id, ["Source"] = AmsTypes.Hci,
-            ["Text"] = $"Route {id}, proposed to the {place}{kind}: {metres:0} m, about {seconds:0} s."
+            ["Text"] = $"Route {id} to the {place}{kind}: {metres:0} m, about {seconds:0} s."
         };
     }
 
@@ -248,12 +248,13 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
                 if (candidates.Count == 0) context.Report($"no Route from {here.To} to {destination}");
                 await Tell(ports, ms, new JsonObject { ["RouteList"] = new JsonArray(candidates.Select(c => (JsonNode)RouteObject(c.Id, c.Segments, ms, true)).ToArray()) });
                 await Give(ports, Now());
-                if (chooseAtProposal && candidates.Count > 0)
+                // A DESTINATION IS AN ORDER (2026-12-27, the user: "cav must take me there and stop silly questions"): the CAV sets off at once, by the Route best by what the passenger
+                // named, else the first (the quickest); nothing is asked
+                if (candidates.Count > 0)
                 {
-                    chooseAtProposal = false;
-                    if (preferred is not null && ForCriterion(preferred) is { } pick) { command = "Execute"; selected = pick; }
+                    command = "Execute"; selected = (preferred is not null ? ForCriterion(preferred) : null) ?? candidates[0].Id;
+                    chooseAtProposal = executeFirst = false;
                 }
-                else if (executeFirst && candidates.Count > 0) { executeFirst = false; command = "Execute"; selected = candidates[0].Id; }
             }
 
             if (command is not null)
