@@ -1608,7 +1608,7 @@ async function toTheShow(info) {
 // "call my CAV": its Process starts and its vehicle waits in front of the Apartment). The person walks up to it and speaks to it: "CAV, take me out for a ride" (the CAV opens its door to its
 // owner when the owner's Persona is near it). The dialogue about the route, the stops, the battery and the views is the CAV's (HCI, an A-User): it is not made here.
 // IN ITS OWN CAV (2026-12-18, the user: "make sure that you save the driver's seat in the CAV. I do not want to spend another hour in the future"): the Persona that is in the CAV of its User is put
-// in the driver's seat and its driver is made ready - when it is pressed in Self-drive, and also whenever the page finds the Persona already inside it (after the world or the CAV's program was
+// in the driver's seat and its driver is made ready - when it is pressed in MMM rides, and also whenever the page finds the Persona already inside it (after the world or the CAV's program was
 // restarted, the page loaded again), so that nobody has to do anything to be seated again. Once at a time.
 let seating = false;
 async function seatInMyCav(say) {
@@ -1628,7 +1628,7 @@ async function seatInMyCav(say) {
       }
       say('You are in the driver\'s seat. Starting the CAV\'s driver: it is ready in about a minute.');
       const r = await callMyCav();
-      if (!r.ok) { say(`MMM self-drive: ${r.text}`); return; }
+      if (!r.ok) { say(`MMM rides: ${r.text}`); return; }
       const given = await act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') });
       if (given.http !== 200) { say(`The CAV could not be given the Right to carry you (${given.http}).`); return; }
       await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
@@ -1637,13 +1637,13 @@ async function seatInMyCav(say) {
 }
 async function selfDriveNow(info) {
   // The world is persistent (2026-12-18, the user: "I am no longer in the meeting room"): the Persona stays where the world has it; only the CAV is called. The person walks out to it.
-  const say = t => { client.say['MMM self-drive'] = t; };
+  const say = t => { client.say['MMM rides'] = t; };
   await pause(1500);
   if (client.aboard) { await seatInMyCav(say); return; }
   say('Calling your CAV: it comes to the front of your home in about a minute.');
   const r = await callMyCav();
   const inside = !!roomOf(client.at);
-  say(r.ok ? `Your CAV is in front of your home. ${inside ? 'When you want to ride, walk out of the building and' : 'Walk'} up to it and say "CAV, take me out for a ride".` : `MMM self-drive: ${r.text}`);
+  say(r.ok ? `Your CAV is in front of your home. ${inside ? 'When you want to ride, walk out of the building and' : 'Walk'} up to it and say "CAV, take me out for a ride".` : `MMM rides: ${r.text}`);
 }
 // BUSINESS MEETING (2026-12-16), the App's two modes by who presses it: the MMM Chair is asked for the meeting to create (title, guests, the time it starts) and then, like everybody else, is
 // taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
@@ -2126,10 +2126,11 @@ function eventSaid(p) {
   if (door) return { door: p.user.toLowerCase(), open: door[1].startsWith('open'), said: `the ${p.user.toLowerCase()} ${door[1].startsWith('open') ? 'opens' : 'closes'}` };
   return null;
 }
+// LEO HEARS WHERE IT IS (2026-12-27, the user: "Leo should not notice a ring from another room unless the apartment is wired to do that"): a sound counts only in the room Leo is in; no wiring yet.
 // True once it happens after now: a sound that was there already does not count, nor a door that is so already.
 function watchFor(event) {
   if (event.sound) {
-    const sounds = () => (client.things ?? []).filter(x => x.Kind === 'Audio' && (event.sound === 'knock' ? /^knock/i : /^(bell|sound)/i).test(String(x.ID))).map(x => x.ID);
+    const sounds = () => (client.things ?? []).filter(x => x.Kind === 'Audio' && x.At === client.at && (event.sound === 'knock' ? /^knock/i : /^(bell|sound)/i).test(String(x.ID))).map(x => x.ID);
     const old = new Set(sounds());
     return () => sounds().some(id => !old.has(id));
   }
@@ -3387,7 +3388,7 @@ function startTaxi() {
     if (!driver || client.aboard) return;
     client.aboard = { taxi: taxi.ID, driver };
     client.say['User'] = `You are in ${taxi.ID}.`;
-    // inside the CAV of its own User: the driver's seat and its driver are made ready here, with no need to press Self-drive (the world or the CAV's program may have been restarted)
+    // inside the CAV of its own User: the driver's seat and its driver are made ready here, with no need to press MMM rides (the world or the CAV's program may have been restarted)
     if (/^CAV-My.+-Vehicle$/.test(taxi.ID)) seatInMyCav(t => { client.say['CAV'] = t; });
     await listenTo(taxi.ID, driver);
   })();
