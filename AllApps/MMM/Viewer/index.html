@@ -1172,6 +1172,22 @@ function aUserPanelsColumn() {
   return c;
 }
 function aUserMode(user) { try { return localStorage.getItem('mmm-talk-' + user) || 'both'; } catch { return 'both'; } }
+// WHAT IS SAID IS HEARD, AND SHOWN, IN THE ORDER IN WHICH IT WAS SAID (2026-12-27: Anna's "the visitor says: I am Pete" was heard before Pete said it): the A-Users are asked together,
+// and their lines are taken by their running number, one for all of them
+const aUserBoxes = [];
+let aUserNews = Promise.resolve(), aUserSaying = Promise.resolve();
+function pollAUsers() {
+  return aUserNews = aUserNews.then(async () => {
+    const got = await Promise.all(aUserBoxes.map(async box => ({ box, lines: await box.ask() })));
+    for (const { box, e } of got.flatMap(g => (g.lines ?? []).map(e => ({ box: g.box, e }))).sort((x, y) => x.e.seq - y.e.seq)) box.show(e);
+    for (const g of got) if (g.lines) g.box.heard = true;      // what was said before the page came is not spoken again
+  }).catch(e => console.error(e));
+}
+setInterval(() => { if (aUserBoxes.length) pollAUsers(); }, 1500);
+// the voices are fetched one after another, so that a short one does not overtake a long one
+function sayInTurn(address, auth) {
+  aUserSaying = aUserSaying.then(() => fetch(address, { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) playAloud(URL.createObjectURL(b), true); })).catch(() => { });
+}
 function aUserPanel(a = null) {
   const key = a?.User ?? '';
   if (aUserPanels[key]) return aUserPanels[key];
@@ -1184,7 +1200,6 @@ function aUserPanel(a = null) {
     <div style="display:flex;gap:6px"><input class="auText" placeholder="Tell ${esc(a ? a.Name : 'it')} what to do" style="flex:1;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit">
     <button class="auSend" style="cursor:pointer;padding:0 10px;border-radius:6px">Send</button><button class="auTalk" style="cursor:pointer;padding:0 10px;border-radius:6px;touch-action:none;user-select:none" hidden>Hold to speak</button></div></div>`;
   aUserPanelsColumn().appendChild(p);
-  let heardBefore = false;
   const $p = s => p.querySelector(s), logEl = $p('.auLog');
   for (const ev of ['keydown', 'keyup', 'keypress']) p.addEventListener(ev, e => e.stopPropagation());     // the keys typed here do not walk the H-User's Persona
   $p('.auHide').onclick = () => { const b = $p('.auBody'); b.hidden = !b.hidden; $p('.auHide').textContent = b.hidden ? '+' : '-'; };
@@ -1216,22 +1231,28 @@ function aUserPanel(a = null) {
     $p('.auMode').textContent = mode === 'voice' ? 'voice' : mode === 'text' ? 'text' : '';
   };
   let since = 0;
-  const poll = async () => {
-    const r = await fetch('auser/log?since=' + since + qa, { headers: auth, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-    if (!r) return;
-    $p('.auState').textContent = r.ready ? 'ready' : 'getting ready...';
-    speechOn = !!r.speech; setMode(aUserMode(a?.User ?? 'A'));
-    for (const e of r.entries) {
+  // this A-User's box in the news of all of them: how its news is asked for, and how one line of it is shown
+  const box = { heard: false,
+    ask: async () => {
+      const r = await fetch('auser/log?since=' + since + qa, { headers: auth, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!r) return null;
+      $p('.auState').textContent = r.ready ? 'ready' : 'getting ready...';
+      speechOn = !!r.speech; setMode(aUserMode(a?.User ?? 'A'));
+      return r.entries;
+    },
+    show: e => {
+      const heardBefore = box.heard;
       // two polls may be under way at once (the timer, and the one after a command): a line already shown is not shown again (2026-12-08)
-      if (e.n <= since) continue;
+      if (e.n <= since) return;
       since = e.n;
       // THE WINDOW SHOWS THE RESPONSE TO THE LAST COMMAND (2026-12-07), and nothing before one is given; the commands themselves are brought back with the arrows.
       if (e.who === 'You') { commands.push(e.text); at = commands.length; logEl.textContent = ''; } else if (commands.length) logEl.textContent = e.text;
       if (client.oneWindow && heardBefore && e.who !== 'You') deskShows((a?.Name ?? 'A-User') + (e.who === 'Heard' ? ' hears' : ''), e.text, undefined, e.seq);
-      if (heardBefore && e.speech) fetch('auser/speech/' + encodeURIComponent(e.speech) + qs, { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) playAloud(URL.createObjectURL(b), true); });
-    }
-  };
-  poll().then(() => heardBefore = true); setInterval(poll, 1500);
+      if (heardBefore && e.speech) sayInTurn('auser/speech/' + encodeURIComponent(e.speech) + qs, auth);
+    } };
+  aUserBoxes.push(box);
+  const poll = pollAUsers;
+  poll();
   return aUserPanels[key] = { setMode, element: p };
 }
 
