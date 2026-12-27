@@ -5,6 +5,14 @@
 	admin off
 	auto_https disable_redirects          # the redirect must name port 4443: it is written below
 	storage file_system {$CADDY_DATA}
+	# THE LOG HAS A SIZE LIMIT (2026-12-27): 20 MB a file, five old files kept (compressed), none older than 30 days
+	log default {
+		output file {$CADDY_DATA}/../logs/front-server.log {
+			roll_size 20MiB
+			roll_keep 5
+			roll_keep_for 720h
+		}
+	}
 }
 
 # 4443 here too: for a router that forwards its port 4443 unchanged
@@ -14,6 +22,16 @@ thalia.mpai.community:443, thalia.mpai.community:4443 {
 		path /viewer /viewer/* /api/v3.0/* /api/v2.2/* /api/link/* /ws/* /door/* /join /join/*
 	}
 	handle @mmm {
+		# THE MMM IS BEHIND THALIA (2026-12-27): only for a person signed in to Thalia (the same check as the conference). The one exception is the way in of the screen helper of a sharer,
+		# a program with no Thalia sign-in: the world checks its own token there.
+		@signin not path_regexp ^/ws/v3\.0/screen/[^/]+$
+		forward_auth @signin 127.0.0.1:{$THL_PORT} {
+			uri /api/abv/check
+			@out status 401
+			handle_response @out {
+				respond "Register with Thalia or sign in first, then open your invitation again: https://thalia.mpai.community:4443" 401
+			}
+		}
 		reverse_proxy 127.0.0.1:7099 {
 			# the world believes these on a connection of this machine: never passed on from outside
 			header_up -Tailscale-User-Login
