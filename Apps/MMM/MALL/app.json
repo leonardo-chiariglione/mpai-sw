@@ -1,0 +1,27 @@
+{
+    "Name": "MMM mall",
+    "Description": "MMM mall takes you into the MMM world and to its **eyewear shop**, south of the Square. **Anna**, the salesclerk, and **Pete**, the manager, are both **A-Users**: you talk to them about glasses, try a pair on, look at yourself from a distance, see it in a different light and discuss the price.",
+    "WhatItDoes": "MMM mall takes you into the MMM world and to its **eyewear shop**, south of the Square. **Anna**, the salesclerk, and **Pete**, the manager, are both **A-Users**: you talk to them about glasses, try a pair on, look at yourself from a distance, see it in a different light and discuss the price. It is a trial of how well a virtual clerk can hold a dialogue: nothing is really sold.",
+    "Manual": [
+        "Press **Run**, then **Start**: Thalia enters the MMM for you. The first time may take up to a minute, and if you are new to the MMM you are asked to register.",
+        "Say or write **\"Leo, go to the mall\"**, with the name of your H-User in place of Leo. Anna greets you; inside the shop you speak without a name.",
+        "Anna and Pete are **seen** in the shop when your own two A-Users have those names; otherwise you only hear them.",
+        "Tell Anna what you want the glasses for, what your eyes and your face are like, and how much you want to spend.",
+        "Ask to **see** the pairs and to **try one on**; ask to see yourself **from a distance**, or in the **afternoon light**.",
+        "Ask about the **price** and about a **discount**. A lower price is for the manager, Pete, to decide.",
+        "Say **\"I'll take it\"** or **\"I'll leave it\"**.",
+        "To leave, say where you want to go, for example **\"Leo, go home\"**.",
+        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write."
+    ],
+    "Icon": "icon.svg",
+    "Version": "1.0",
+    "Standard": "MPAI-MMM V3.0",
+    "UseCase": "TEC",
+    "NoModule": true,
+    "ComesWithThalia": true,
+    "Keywords": ["metaverse", "mall", "shop", "eyewear", "glasses", "MMM"],
+    "Categories": ["Metaverse"],
+    "Languages": ["en"],
+    "Asks": ["a microphone, to speak to the salesclerk"],
+    "Keeps": "The MMM world goes on from its last run."
+}

@@ -1045,6 +1045,7 @@ async function enterWithAccount() {
   if (q.get('go') === 'life') await myMmmLife(info);      // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
   else if (q.get('go') === 'meet') meetNow(info);         // BUSINESS MEETING (2026-12-16): the MMM Chair is asked for the meeting to create, then everybody is taken to the meeting room
   else if (q.get('go') === 'show') showNow(info);         // MMM SHOW (2026-12-16): the Theatre; nobody is moved until they ask
+  else if (q.get('go') === 'mall') mallNow();             // MMM MALL (2026-12-27): the eyewear shop; nobody is moved until they ask
   else if (q.get('go') === 'selfdrive') selfDriveNow(info);   // MMM SELF-DRIVE (2026-12-18): out of the apartment, and the person's own CAV is called
   if (q.get('link') || q.has('devices')) linkPanel(q.get('link'));
 }
@@ -1589,6 +1590,10 @@ async function takeMe(wanted, stand = false) {      // stand: told not to sit (M
 function showNow(info) {
   client.say['MMM show'] = String(client.at ?? '').startsWith('Theatre-') ? 'You are in the Theatre. Say or write "start the show" when you are ready.'
     : `You are where you were. Say or write "${client.hName || 'Leo'}, go to the Theatre" first.`;
+}
+// inside the shop the greeting comes by itself (mallFrame)
+function mallNow() {
+  if (client.at !== 'Mall') client.say['MMM mall'] = `You are where you were. Say or write "${client.hName || 'Leo'}, go to the mall".`;
 }
 async function toTheShow(info) {
   const th = W?.buildings?.find(b => b.id === 'Theatre'), aud = th?.rooms?.find(r => r.kind === 'auditorium');
