@@ -1513,7 +1513,7 @@ function placeIn(world, said) {
   for (const b of world.buildings ?? []) {
     if (b.home && b.id !== LIFE.building) continue;          // a home is somebody's: "my studio" is the one of the person's own home (2026-12-16: with 33 villas, 34 studios were offered)
     for (const r of b.rooms ?? []) consider('room', r.id, r.name, { building: b, room: r });
-    if (words(b.name).every(w => wanted.has(w))) found.push({ kind: 'building', id: b.id, name: b.name, building: b, room: b.rooms?.[0] ?? oneRoom(b), score: 500 });   // the building named, no room of it: its first room
+    if (words(b.name).every(w => wanted.has(w)) || wanted.has(String(b.id).toLowerCase())) found.push({ kind: 'building', id: b.id, name: b.name, building: b, room: b.rooms?.[0] ?? oneRoom(b), score: 500 });   // the building named, no room of it: its first room
   }
   const best = Math.max(0, ...found.map(f => f.score)), at = found.filter(f => f.score === best);
   return !at.length ? { none: true } : at.length === 1 ? at[0] : { which: at.map(f => f.name) };
@@ -2248,8 +2248,80 @@ function severalSaid(all) {
   const text = all.filter(r => !r?.silent).map(r => r?.text).filter(Boolean).join(' ');
   return { ok: all.every(r => r?.ok), silent: !text, text };
 }
+// MMM MALL (M3373): the eyewear shop. Inside it, what is said is for the salesclerk and the manager (mall/say); what happens in the shop - the pairs on the counter, the pair one
+// wears, the look from a distance, the light - is drawn here. To go away, say where to go: "go to the library", "go out".
+const MALL_PAIRS = { Alba: { lens: 0x8a8a8a, frame: 0xc0c4c8, r: 0.028 }, Bora: { lens: 0x8b5a2b, frame: 0x3a2314, r: 0.038 }, Cima: { lens: 0xff8c1a, frame: 0x111111, r: 0.042 }, Duna: { lens: 0x3a7d44, frame: 0x5a3a1a, r: 0.033 } };
+const MALL_LIGHT = { daylight: 0xffffff, warm: 0xffcf96, cool: 0xbcd4ff };
+const mallShop = { in: false, far: false, wearing: null, glasses: null, counter: new THREE.Group(), light: null };
+function mallGlasses(name) {
+  const c = MALL_PAIRS[name], g = new THREE.Group(), frame = new THREE.MeshStandardMaterial({ color: c.frame }), lens = new THREE.MeshStandardMaterial({ color: c.lens, transparent: true, opacity: 0.75, side: THREE.DoubleSide });
+  for (const side of [-1, 1]) {
+    const x = side * (c.r + 0.008);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(c.r, 0.005, 8, 24), frame), glass = new THREE.Mesh(new THREE.CircleGeometry(c.r, 24), lens), arm = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.006, 0.11), frame);
+    rim.position.x = glass.position.x = x; arm.position.set(x + side * c.r, 0, -0.055); g.add(rim, glass, arm);
+  }
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.005, 0.005), frame));
+  return g;
+}
+function mallShow(names) {
+  mallShop.counter.clear();
+  names.forEach((name, i) => {
+    const g = mallGlasses(name); g.scale.setScalar(2.2); g.position.set(1.35 - i * 0.9, 1.11, 27.15); mallShop.counter.add(g);
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const d = c.getContext('2d');
+    d.fillStyle = '#1d2128'; d.fillRect(0, 0, 256, 64); d.fillStyle = '#fff'; d.font = '40px sans-serif'; d.textAlign = 'center'; d.fillText(name, 128, 46);
+    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) })); tag.scale.set(0.36, 0.09, 1); tag.position.set(g.position.x, 1.36, 27.15); mallShop.counter.add(tag);
+  });
+  if (!mallShop.counter.parent) scene.add(mallShop.counter);
+}
+function mallDo(a) {
+  if (a.kind === 'show') mallShow(a.items);
+  if (a.kind === 'wear') { mallShop.glasses?.removeFromParent(); mallShop.wearing = a.item; mallShop.glasses = mallGlasses(a.item); scene.add(mallShop.glasses); }
+  if (a.kind === 'takeoff') { mallShop.glasses?.removeFromParent(); mallShop.wearing = mallShop.glasses = null; }
+  if (a.kind === 'view') mallShop.far = a.item === 'far';
+  if (a.kind === 'light') mallShop.light = a;
+}
+async function mallSay(said) {
+  const r = await fetch('mall/say', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: said }).then(x => x.ok ? x.json() : null).catch(() => null);
+  if (!r) return { ok: false, text: 'The shop does not answer: the world did not answer.' };
+  if (said) deskShows(client.hName ?? 'You', said);
+  for (const a of r.acts) mallDo(a);
+  for (const l of r.lines) { deskShows(l.who, l.text); if (l.wav) playAloud(URL.createObjectURL(new Blob([Uint8Array.from(atob(l.wav), c => c.charCodeAt(0))], { type: 'audio/wav' })), true); }
+  return { ok: true, silent: true };
+}
+// what leaves the shop, and what is for Thalia or the Secretary, is read as everywhere else
+const forTheShop = said => !/^\W*(thalia|secretary)\b/i.test(said) && !/^\W*(?:[a-z]+\s*[,:]\s*)?(please\s+)?(go|walk|teleport|drive|run|take me)\b.*\b(to|into|home|out|outside)\b/i.test(said) && !/\b(leave|exit|get out of) (the )?(mall|shop|store)\b/i.test(said);
+function mallFrame() {
+  const inside = !!(W && client && client.at === 'Mall');
+  if (inside !== mallShop.in) {
+    mallShop.in = inside;
+    if (inside) { mallShop.was = { sky: hemi.color.getHex(), ground: hemi.groundColor.getHex(), hemi: hemi.intensity, sun: sun.intensity }; mallSay(''); }
+    else {
+      mallShop.counter.clear(); mallDo({ kind: 'takeoff' }); mallShop.far = false; mallShop.light = null;
+      hemi.color.setHex(mallShop.was.sky); hemi.groundColor.setHex(mallShop.was.ground); hemi.intensity = mallShop.was.hemi; sun.intensity = mallShop.was.sun;
+    }
+  }
+  if (!inside) return;
+  if (mallShop.light) {
+    const l = mallShop.light; hemi.color.setHex(MALL_LIGHT[l.spectrum] ?? 0xffffff); hemi.groundColor.setScalar(l.walls * 0.6); hemi.intensity = mallShop.was.hemi * l.intensity; sun.intensity = mallShop.was.sun * l.intensity; sun.color.setHex(MALL_LIGHT[l.spectrum] ?? 0xffffff);
+  }
+  const me = drawn.get(client.persona)?.object;
+  if (!me) return;
+  const yaw = client.yaw * Math.PI / 180, ahead = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+  if (mallShop.far) {      // the buyer looks at its own Persona from a distance
+    me.visible = true; me.position.set(client.x, 0, -client.y); me.rotation.y = Math.PI + yaw;
+    camera.position.set(client.x, 1.55, -client.y).addScaledVector(ahead, 1.9); camera.lookAt(client.x, 1.45, -client.y);
+  }
+  if (mallShop.glasses) {
+    mallShop.glasses.visible = mallShop.far;
+    const head = new THREE.Vector3(); let bone = null; me.traverse(o => { if (!bone && o.isBone && /head$/i.test(o.name)) bone = o; });
+    if (bone) { me.updateMatrixWorld(true); bone.getWorldPosition(head); head.y += 0.07; } else head.set(client.x, 1.64, -client.y);
+    mallShop.glasses.scale.setScalar(0.78); mallShop.glasses.position.copy(head).addScaledVector(ahead, 0.11); mallShop.glasses.rotation.y = Math.PI + yaw;
+  }
+}
+
 async function deskUnderstand(said) {
   let t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').replace(/^["'“‘](\w+)["'”’]/, '$1');   // a name in quotes is the name
+  if (W && client?.at === 'Mall' && forTheShop(said.trim())) return mallSay(said.trim());
   const low = t.toLowerCase();
   // A WORLD THAT DOES NOT ANSWER IS SAID TO BE SO (2026-12-08: with the world stopped, the page said that no A-User was registered).
   const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -4367,7 +4439,7 @@ renderer.setAnimationLoop(() => {
   if (W && client) for (const d of doors) d.leaf.visible = d.id !== 'Theatre-StageSteps' && (!!d.locked || !d.open || d.from !== 'MVS' && Math.hypot(client.x - d.x, client.y - d.y) > 2);      // the steps to the stage are an opening of the proscenium, never a leaf (only the Rights keep the audience off the stage)      // one rule (2026-12-03): every door is seen; it opens as one comes to it, unless it is closed or closed to this User, and closes behind
   if (W && client) for (const d of doors) if (d.label) d.label.visible = d.id !== 'Theatre-StageSteps' && (d.from === client.at && client.at !== 'MVS' || d.to === client.at && d.from !== 'MVS') && (client.at === 'Atrium' || d.id === 'MeetingRoom-door' || Math.hypot(client.x - d.x, client.y - d.y) < 22);   // the doors of the place it is in: in the atrium all of them, elsewhere those within 22 m (13 m hid them; all of them piled up), and the MMM meeting room's always (2026-12-03)   // the names of the buildings are for whoever is outside
   if (W && client) environmentFollows(dt);
-  if (client) drive(dt); else controls.update(); if (!showFrame(dt)) { renderer.render(scene, camera); labels.render(scene, camera); }
+  if (client) drive(dt); else controls.update(); mallFrame(); if (!showFrame(dt)) { renderer.render(scene, camera); labels.render(scene, camera); }
 });
 await refresh(); setInterval(refresh, 500);
 window.viewerReady = true;

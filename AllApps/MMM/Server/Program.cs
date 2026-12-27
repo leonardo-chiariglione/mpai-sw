@@ -299,6 +299,23 @@ app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
     }
     catch (Exception e) { Console.WriteLine("H-User command: " + e.Message); return Results.StatusCode(503); }
 });
+// MMM MALL (M3373): what a visitor says in the eyewear shop (nothing: the visitor has just come in). Anna and Pete, when the visitor has A-Users of those names, come to the shop.
+Mpai.Mmm.Server.Mall? mall = null;
+app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    var said = (await new StreamReader(ctx.Request.Body).ReadToEndAsync()).Trim();
+    try
+    {
+        mall ??= new Mpai.Mmm.Server.Mall(repo, thaliaModel, thaliaVoice);
+        if (said.Length == 0 && m.HumanOf(caller) is { } human)
+            foreach (var aUser in m.AUsersOf(human))
+                if (aUsers?.Of(aUser) is { } agent && aUser.Split('-')[0] is "Anna" or "Pete")
+                    _ = aUser.StartsWith("Anna", StringComparison.Ordinal) ? agent.AttendAsync("Mall", 0, -2.4, 0) : agent.AttendAsync("Mall", 2.8, -2.4, 0);
+        return Results.Content((await mall.HeardAsync(caller, said)).ToJsonString(), "application/json");
+    }
+    catch (Exception e) { Console.WriteLine("Mall: " + e.Message); return Results.StatusCode(503); }
+});
 // WHICH EVENT, asked for the person (by their own User, as Leo): Domain Access passes it to whoever manages the events
 app.MapPost("/viewer/events", async (HttpContext ctx) =>
 {

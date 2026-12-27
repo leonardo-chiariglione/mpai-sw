@@ -1,0 +1,9 @@
+{
+  "Shop": "MMM mall - eyewear",
+  "Pairs": [
+    { "Name": "Alba", "Frame": "Light metal, narrow", "Lenses": "Grey, polarised", "GoodFor": "Driving, narrow faces", "Price": 120, "Lowest": 105, "Colour": "grey", "Polarised": true, "Width": "narrow", "Uses": ["driving", "town"] },
+    { "Name": "Bora", "Frame": "Acetate, wide", "Lenses": "Brown, not polarised", "GoodFor": "Town, wide faces", "Price": 90, "Lowest": 80, "Colour": "brown", "Polarised": false, "Width": "wide", "Uses": ["town"] },
+    { "Name": "Cima", "Frame": "Wraparound, sporty", "Lenses": "Orange, polarised", "GoodFor": "Cycling, dull days", "Price": 140, "Lowest": 125, "Colour": "orange", "Polarised": true, "Width": "wide", "Uses": ["sport", "driving"] },
+    { "Name": "Duna", "Frame": "Acetate, round", "Lenses": "Green, gradient", "GoodFor": "Reading outdoors, fashion", "Price": 110, "Lowest": 95, "Colour": "green", "Polarised": false, "Width": "narrow", "Uses": ["reading", "town"] }
+  ]
+}

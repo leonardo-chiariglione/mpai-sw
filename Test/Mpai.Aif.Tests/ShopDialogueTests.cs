@@ -1,0 +1,124 @@
+using System.Text.RegularExpressions;
+using Mpai.Mmc.Edp;
+using Mpai.Pgm;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace Mpai.Aif.Tests;
+
+// The MMM mall (M3373): the Salesclerk and the Manager, both A-Users.
+public class ShopDialogueTests(ITestOutputHelper output)
+{
+    private static string Root()
+    {
+        var d = new DirectoryInfo(AppContext.BaseDirectory);
+        while (d is not null && !File.Exists(Path.Combine(d.FullName, "AllApps", "MMM", "Mall", "shop.json"))) d = d.Parent;
+        return d!.FullName;
+    }
+    private static List<ShopDialogue.Pair> Pairs() => ShopDialogue.PairsOf(File.ReadAllText(Path.Combine(Root(), "AllApps", "MMM", "Mall", "shop.json")));
+
+    private static string Text(ShopDialogue.Turn t) => string.Join(" ", t.Lines.Select(l => $"{l.Who}: {l.Text}"));
+    private static string Acts(ShopDialogue.Turn t) => string.Join(" ", t.Acts.Select(a => a.Kind + (a.Item is null ? "" : "=" + a.Item) + (a.Items is null ? "" : "=" + string.Join("+", a.Items)) + (a.Price == 0 ? "" : "@" + a.Price)));
+
+    // The sample conversation of M3373, with no language model.
+    [Fact]
+    public async Task TheSampleConversationOfM3373()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        Assert.Contains("virtual salesclerk", Text(shop.Greet(s)));
+        async Task Say(string said, string words, string acts = "")
+        {
+            var t = await shop.HeardAsync(said, s);
+            output.WriteLine($"{said}\n    {Text(t)}   [{Acts(t)}]");
+            Assert.Matches(words, Text(t));
+            Assert.Equal(acts, Acts(t));
+        }
+        await Say("I need sunglasses. My eyes get tired.", "drive");
+        await Say("Mostly driving, in the afternoon.", "Alba.*Cima", "show=Alba+Cima");
+        await Say("Let me try the first one.", "Alba on you", "wear=Alba");
+        await Say("I want to see myself from over there.", "distance", "view=far");
+        await Say("They look a bit small on me.", "narrow frame.*wider", "show=Alba+Cima");
+        await Say("Do they protect from ultraviolet light?", "do not have that information");
+        await Say("Can I change the light in here?", "may now change", "grant");
+        await Say("Make it like a late afternoon.", "There you are", "light");
+        await Say("Good, I like the first ones. Can you give me 20% off?", "regular purchases");
+        await Say("Then I think I will leave it.", "Before you go.*Pete", "manager");
+        await Say("I drive every day, two hours. Can you do a better price?", "Pete: For a new customer I can do Alba at 105");
+        await Say("Agreed. I will take them.", "Alba is yours for 105", "sell=Alba@105");
+    }
+
+    // The same things said in other ways.
+    [Theory]
+    [InlineData("I am looking for some shades", "What will you mostly use them for", "")]
+    [InlineData("What would you recommend for cycling?", "Cima", "show=Cima")]
+    [InlineData("Have you got anything with brown lenses?", "Bora", "show=Bora")]
+    [InlineData("I have a narrow face, what suits me?", "Alba.*Duna", "show=Alba+Duna")]
+    [InlineData("Show me something polarised under 130", "Alba", "show=Alba")]
+    [InlineData("Could I try Duna?", "Duna on you", "show=Duna wear=Duna")]
+    [InlineData("How much are they?", "Alba is 120.*Bora is 90", "")]
+    [InlineData("That is too expensive for me", "regular purchases", "")]
+    [InlineData("Is there a reduction if I take them?", "regular purchases", "")]
+    [InlineData("May I speak to whoever is in charge here?", "Pete", "manager")]
+    [InlineData("Anna, could you call your boss?", "Pete", "manager")]
+    [InlineData("Is there a warranty?", "do not have that information", "")]
+    [InlineData("I'd like to see how it looks in daylight", "There you are", "grant light")]
+    [InlineData("Make the walls less reflective", "There you are", "grant light")]
+    [InlineData("I'll think about it", "Before you go", "manager")]
+    [InlineData("Are you a real person?", "virtual", "")]
+    [InlineData("I'll leave it, it is too expensive", "regular purchases.*Before you go", "manager")]
+    public async Task OtherWaysOfSayingIt(string said, string words, string acts)
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        var t = await shop.HeardAsync(said, s);
+        output.WriteLine($"{said}\n    {Text(t)}   [{Acts(t)}]");
+        Assert.Matches(words, Text(t));
+        Assert.Equal(acts, Acts(t));
+    }
+
+    [Fact]
+    public async Task ItRemembersAndDoesNotInsist()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("show me something for town", s);
+        await shop.HeardAsync("try the second one", s);
+        Assert.Equal("Bora", s.Worn);
+        await shop.HeardAsync("now the green ones, let me try them", s);
+        Assert.Equal("Duna", s.Worn);
+        await shop.HeardAsync("put on the pair I had before", s);
+        Assert.Equal("Bora", s.Worn);
+        Assert.Contains("Bora and Duna", Text(await shop.HeardAsync("which ones have I tried?", s)));
+        await shop.HeardAsync("I don't like them", s);
+        Assert.Contains("will not insist", Text(await shop.HeardAsync("no, these are not my style either", s)));
+        Assert.False(s.Sold);
+    }
+
+    [Fact]
+    public void AnInventedPriceOrPromiseIsNotSaid()
+    {
+        var shop = new ShopDialogue(Pairs());
+        Assert.False(shop.Kept("I can give you 15% off."));
+        Assert.False(shop.Kept("They block all UV rays."));
+        Assert.False(shop.Kept("Yours for 75."));
+        Assert.True(shop.Kept("Alba is 120 and it is light."));
+    }
+
+    // Open conversation, with the language model of this machine (run on its own: it needs Ollama).
+    [Fact]
+    public async Task OpenConversationWithOllama()
+    {
+        var model = new OllamaModel(Environment.GetEnvironmentVariable("SHOP_MODEL") ?? "llama3.2:3b");
+        var shop = new ShopDialogue(Pairs(), model.AnswerAsync);
+        var s = new ShopDialogue.State();
+        shop.Greet(s);
+        foreach (var said in new[] { "My partner says my old ones make me look like a policeman.", "I am going to Norway next month, would that change anything?", "Which of the two would you choose yourself?" })
+        {
+            var t = await shop.HeardAsync(said, s);
+            output.WriteLine($"{said}\n    {Text(t)}");
+            Assert.NotEmpty(t.Lines);
+            Assert.All(t.Lines, l => Assert.True(shop.Kept(l.Text)));
+        }
+    }
+}

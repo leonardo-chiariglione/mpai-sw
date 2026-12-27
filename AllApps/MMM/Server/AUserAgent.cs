@@ -729,7 +729,14 @@ public sealed partial class AUserAgent
         await WalkAsync(side, px - cx, py - cy, Math.Atan2(-(dx - px), dy - py) * 180 / Math.PI);
     }
 
-    private async Task WalkAsync(string place, double x, double y, double yaw)
+    // AT ITS POST (M3373, the MMM mall): the A-User is placed where its role is, without walking there.
+    public async Task AttendAsync(string place, double x, double y, double yaw)
+    {
+        try { await WalkAsync(place, x, y, yaw, reported: false); }
+        catch (Exception e) { Console.WriteLine($"A-User {User}: not at {place}: {e.Message}"); }
+    }
+
+    private async Task WalkAsync(string place, double x, double y, double yaw, bool reported = true)
     {
         foreach (var shut in m.ClosedBetween(Where(), place))
         {
@@ -740,7 +747,7 @@ public sealed partial class AUserAgent
         await MayWalkAsync(place);
         var stream = new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["MInstanceID"] = m.ID, ["PortableAvatarID"] = $"pav-walk-{User}-{++made}" };
         var r = await me.PerformAsync("MM-Animate", Uc2.C(Persona, at: place, with: [stream, DoorUseCase.Attitude($"SA-walk-{User}-{made}", x, y, yaw)]));
-        if (r.Http is >= 200 and < 300) { if (Since(0).LastOrDefault()?.Text != "going to the door") Did("going to the door"); await AnimatedAsync(Persona); }
+        if (r.Http is >= 200 and < 300) { if (reported && Since(0).LastOrDefault()?.Text != "going to the door") Did("going to the door"); await AnimatedAsync(Persona); }
         else Say("A-User", $"I could not go to the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
