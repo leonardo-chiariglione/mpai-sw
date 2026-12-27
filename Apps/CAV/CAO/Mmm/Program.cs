@@ -534,7 +534,7 @@ async Task TakeWhoIsOnBoard()
         if (!ride.Riders.TryGetValue(user, out var rider)) return;
         if (!await StopTheCav()) { await ride.Tell(process, user, new JsonObject { ["Say"] = "I cannot stop here." }); return; }
         await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
-        var here = await VehicleNow() ?? latest ?? Pose(sim); var door = Taxis.Beside(here.X, here.Y, here.Yaw, Taxis.Door); var spot = (door.X, door.Y, here.Yaw);
+        var here = await VehicleNow() ?? latest ?? Pose(sim); var door = Taxis.Beside(here.X, here.Y, here.Yaw, Taxis.DoorOf(rider.Seat)); var spot = (door.X, door.Y, here.Yaw);
         ride.Riders.TryRemove(user, out _);            // no longer carried: the mover leaves it where it is put
         var r = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: LocOf(spot), with: Attitude(spot, rider.Persona + "-off")));
         Console.WriteLine($"  {user} is let off: {rider.Persona} set down beside the door ({r.Http})");
@@ -641,7 +641,7 @@ finally
         for (var i = 0; i < 600 && !ride.Riders.IsEmpty; i++) { await ride.Read(process); await Task.Delay(200); }
         foreach (var (user, rider) in ride.Riders)
         {
-            var door = Taxis.Beside(here.X, here.Y, here.Yaw, Taxis.Door); var spot = (door.X, door.Y, here.Yaw);
+            var door = Taxis.Beside(here.X, here.Y, here.Yaw, Taxis.DoorOf(rider.Seat)); var spot = (door.X, door.Y, here.Yaw);
             var r = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: LocOf(spot), with: Attitude(spot, rider.Persona + "-out")));
             Console.WriteLine($"  {user} did not get out: {rider.Persona} set down beside the door ({r.Http})");
         }

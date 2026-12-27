@@ -72,6 +72,9 @@ public static class Taxis
     public static readonly (double X, double Y) FrontSeat = (-0.42, 0.15);
     // The other seats (2026-12-27, the user: one passenger "is gratuitous limit"): beside the driver's, and behind it.
     public static readonly (double X, double Y) FrontRightSeat = (0.42, 0.15), RearLeftSeat = (-0.42, -0.75);
+    // THE DOOR OF A SEAT (2026-12-27, the user: "I was sitting on the left-hand side of the front seat, but the representation is me leaving the right-hand side of the back seat"): a passenger
+    // gets in and out by the door beside its seat.
+    public static (double X, double Y) DoorOf((double X, double Y) seat) => (seat.X < 0 ? -Door.X : Door.X, seat.Y - 0.05);
     public static (double X, double Y) Beside(double x, double y, double yawDegrees, (double X, double Y) offset)
     {
         var a = yawDegrees * Math.PI / 180;

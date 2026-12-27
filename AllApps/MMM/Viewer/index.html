@@ -314,7 +314,7 @@ async function objectOf(t) {
 // THE DOOR OF A TAXI (2026-11-28): the rear door on the right, the kerb side - the taxi's Item Property OpenState. Open, the leaf swings out on its front hinge and the opening shows;
 // closed, the body of the model is the door. In the frame of the model (it faces +z; its right side is -x; the rear door from z = -0.34 to -1.30).
 const doorParts = { leaf: new THREE.MeshStandardMaterial({ color: 0xf2c230, roughness: 0.5 }), glass: new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.2 }), hole: new THREE.MeshBasicMaterial({ color: 0x0b0b0d }), seam: new THREE.MeshBasicMaterial({ color: 0x2b2b2e }), handle: new THREE.MeshStandardMaterial({ color: 0x8d8a78, roughness: 0.3, metalness: 0.7 }) };
-function taxiDoor(g, open) {
+function taxiDoor(g, open, seat) {
   let d = g.userData.door;
   if (!d) {
     // AN OPEN DOOR LOOKS LIKE ONE (2026-12-27, the user: "there is a black something. If it is meant to be a door, it is badly drafted"): it was a black slab for the opening and two boxes for the leaf.
@@ -343,7 +343,9 @@ function taxiDoor(g, open) {
     d.userData.hinge = hinge; g.add(d); g.userData.door = d;
     g.userData.seam = taxiSides(g);
   }
-  if (g.userData.seam) g.userData.seam.visible = !open;
+  if (g.userData.seam) g.userData.seam.visible = !(open && (!seat || (seat[0] > 0 && seat[1] < -0.3)));
+  // the door beside the seat: drawn for the rear one on the right, mirrored for the left, moved forward for a front seat
+  d.scale.x = seat && seat[0] < 0 ? -1 : 1; d.position.z = seat && seat[1] > -0.3 ? 0.92 : 0;
   d.visible = open; d.userData.hinge.rotation.y = open ? 62 * Math.PI / 180 : 0;
 }
 // THE SIDES OF THE TAXI AS ON A PHOTOGRAPH OF ONE (2026-12-10, the user: show the doors as that photo does): a roof of the body's colour; on each side two windows in black
@@ -1787,7 +1789,12 @@ async function thaliaSays(said, aUsers) {
 // LEO UNDERSTANDS (2026-12-10, the user: "what follows should not be pre-cooked phrases but be decently understood"): the language model turns what is said into steps, done here in order.
 // WHAT IS SAID IS READ BY INTERPRETATION IN CONTEXT (M3369, 2026-12-27; OrderReader.cs): here its Propositions for the person's own User become the steps below. The language model is asked only for
 // what is none of them (a meeting, the show, the screen, the CAV called).
+// OUT OF THE BODY ONLY WHEN ASKED (2026-12-27, the user: "I did not ask Leo to leave its body"): the language model may not choose it for words that name neither the body nor flying
 async function modelSteps(said, aUsers) {
+  const steps = await modelStepsRead(said, aUsers);
+  return steps?.map(s => /_body$/.test(s.do) && !/\b(body|fly|flying)\b/i.test(said) ? { do: 'cannot', target: said } : s);
+}
+async function modelStepsRead(said, aUsers) {
   // A HOME IS SOMEBODY'S (2026-12-19, the user: Philip said "go to my villa" and the answer was that no such name is known): the places offered are those of the world, and of the homes only the person's
   // own - as placeIn finds only that one - and the language model is told which it is, so that "my villa" or "my home" is that one and not the first villa of the list.
   const own = W?.buildings?.find(b => b.home && b.id === LIFE.building);
@@ -3620,6 +3627,7 @@ const TAXI_SEAT = [0.42, -0.75], TAXI_DOOR = [1.5, -0.8];
 // THE SEAT OF A RIDE (2026-12-18, the user: the windscreen was far and the rear window was beside the rider): a taxi's passenger sits at the rear right; the owner of a personal CAV, in the driver's seat - the seat the CAV puts it on (Taxis.FrontSeat).
 const TAXI_FRONT_SEAT = [-0.42, 0.15];     // the driver's seat (the CAV drives on the right, so the wheel is on the left: west of the centre of a car that faces north)
 const seatOf = id => /^CAV-My.+-Vehicle$/.test(id) ? TAXI_FRONT_SEAT : TAXI_SEAT;
+const doorOf = ([x, y]) => [x < 0 ? -TAXI_DOOR[0] : TAXI_DOOR[0], y - 0.05];      // a passenger gets in and out by the door beside its seat
 // A RIDE (2026-12-12): a taxi of the rank, or the CAV of a person (Apps\CAV\CAO\Mmm --personal: its vehicle CAV-My<name>-Vehicle, driven by the Process CAV-My<name>) - the same door, seat and dialogue.
 const isRide = id => /^Taxi-\d+$/.test(id) || /^CAV-My.+-Vehicle$/.test(id);
 const taxiSeen = new Map();      // taxi -> { now: [x, y], was: [x, y] }, as the refreshes of the viewer found it
@@ -3639,7 +3647,7 @@ const takeBackRight = driver => act('rights/rights-change', client.name, { Nil: 
 async function board(taxiId, driver) {
   const taxi = () => (client.things ?? []).find(t => t.ID === taxiId);
   if (!taxi()) return;
-  const [dx, dy] = besideTaxi(taxi(), TAXI_DOOR);                             // the person touched the door: it is brought to it, without walking
+  const [dx, dy] = besideTaxi(taxi(), doorOf(seatOf(taxiId)));                             // the person touched the door: it is brought to it, without walking
   client.path = null; marker.visible = false;
   const [tx, ty] = [taxi().X, taxi().Y];
   Object.assign(client, { x: dx, y: dy, yaw: (Math.atan2(-(tx - dx), ty - dy) * 180 / Math.PI + 360) % 360, sent: '' });
@@ -3669,7 +3677,7 @@ async function getOut() {
   const a = client.aboard; if (!a) return;
   const taxi = (client.things ?? []).find(t => t.ID === a.taxi);
   client.aboard = null;
-  if (taxi) { const [dx, dy] = besideTaxi(taxi, TAXI_DOOR); Object.assign(client, { x: dx, y: dy, sent: '' }); await sendPose(); }
+  if (taxi) { const [dx, dy] = besideTaxi(taxi, doorOf(seatOf(a.taxi))); Object.assign(client, { x: dx, y: dy, sent: '' }); await sendPose(); }
   await sendTo(a.driver, `Taxi-Out-${client.name}-${Date.now()}`, 'out');
   client.say['User'] = 'You got out of the taxi.';
 }
@@ -3932,7 +3940,7 @@ if (client) {
   }
   ghostBtn.addEventListener('click', e => { toggleGhost(); ghostBtn.blur(); });
   window.mmmGhost = want => { if (!!client.ghost === want) return false; toggleGhost(); return true; };      // "Leo, leave your body" / "Leo, return to your body" (2026-12-18)
-  addEventListener('keydown', e => { if (e.key.toLowerCase() === 'g' && !e.repeat && !/input|textarea/i.test(e.target.tagName)) toggleGhost(); });
+  addEventListener('keydown', e => { if (e.key.toLowerCase() === 'g' && client.ghost && !e.repeat && !/input|textarea/i.test(e.target.tagName)) toggleGhost(); });
   join();
 }
 // CLICK TO GO THERE. A click on the floor - or on a wall (to the floor before it) or a door (through it) - walks the Persona to that point, round the walls, through the doors; a drag turns the
@@ -4144,7 +4152,7 @@ async function refresh() {
     }
     d.target.set(t.X, (t.Z ?? 0) + (isRoom ? 0.06 : 0), -t.Y);
     d.yaw = t.Yaw ?? null;
-    if (W && d.shape === 'object' && isRide(t.ID)) taxiDoor(d.object, t.Properties?.OpenState === 'Open');
+    if (W && d.shape === 'object' && isRide(t.ID)) taxiDoor(d.object, t.Properties?.OpenState === 'Open', seatOf(t.ID));
     if (t.Kind === 'Persona' && W) { d.real = { x: d.target.x, y: d.target.y, z: d.target.z, yaw: d.yaw }; d.seat = /-S\d+$/.test(t.At ?? '') ? seatInfoOf(t.At) : null; } else { d.seat = null; }      // where it is, and where it is drawn while you look at the screen
     if (t.Kind === 'Persona' && t.At) {
       const at = state.Things.find(x => x.ID === t.At);
