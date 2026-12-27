@@ -40,6 +40,11 @@ public sealed class ThaliaAccounts
     private readonly Dictionary<string, (string Email, string CodeHash, DateTimeOffset Until)> unlocking = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, Guessing> guessers = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, Session> sessions = new(StringComparer.Ordinal);
+    // WRONG PASSWORDS ARE ALSO COUNTED FOR EACH ACCOUNT (2026-12-27, the security analysis): counted by sender only, somebody with many addresses could go on guessing one account. From the
+    // tenth wrong password in a row, whoever sends it, the account takes one try an hour; the right password, or a new one chosen by email, clears the count.
+    public const int MaxWrongForAccount = 10;
+    public static readonly TimeSpan AccountLockFor = TimeSpan.FromHours(1);
+    private readonly ConcurrentDictionary<string, Guessing> guessed = new(StringComparer.Ordinal);
 
     // file: where the accounts are kept (JSON: email, salted hash, when made); null keeps them in memory (tests).
     public ThaliaAccounts(string? file, IMailSender mail, Func<DateTimeOffset>? clock = null)
@@ -92,6 +97,8 @@ public sealed class ThaliaAccounts
         var t = now();
         if (guessers.TryGetValue(guesser, out var g) && t < g.NotBefore)
             return (null, g.Wrong >= MaxWrong ? "Too many wrong passwords from here: try again later, or ask for a code by email to come in earlier." : "Wait before trying again.", g.NotBefore - t);
+        if (guessed.TryGetValue(email, out var a) && t < a.NotBefore)
+            return (null, "Too many wrong passwords for this account: try again later, or choose a new password by email.", a.NotBefore - t);
         var account = accounts.Find(email);
         var right = account is not null && Verifies(password, account.Hash);
         if (!right)
@@ -99,10 +106,12 @@ public sealed class ThaliaAccounts
             var wrong = (g?.Wrong ?? 0) + 1;
             var wait = wrong >= MaxWrong ? LockFor : TimeSpan.FromSeconds(Math.Pow(2, wrong - 1));
             guessers[guesser] = new Guessing(wrong, t + wait);
+            var often = (a?.Wrong ?? 0) + 1;
+            guessed[email] = new Guessing(often, often >= MaxWrongForAccount ? t + AccountLockFor : t);
             return (null, "The email or the password is not right.", wait);
         }
         if (!account!.Verified) return (null, "This email is not confirmed yet: ask for a code to give a new password, and the code confirms it.", null);
-        guessers.TryRemove(guesser, out _);
+        guessers.TryRemove(guesser, out _); guessed.TryRemove(email, out _);
         var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
         sessions[token] = new Session(email, guesser, t + SessionFor);
         return (token, "Welcome.", null);
@@ -165,6 +174,7 @@ public sealed class ThaliaAccounts
             if (!recovering.TryGetValue(email, out var r) || now() > r.Until || !Verifies(code, r.CodeHash)) return (false, "This is not the code that was sent.");
             recovering.Remove(email);
             accounts.Prove(email, HashOf(password), now());
+            guessed.TryRemove(email, out _);
         }
         foreach (var s in sessions.Where(s => s.Value.Email == email).Select(s => s.Key).ToList()) sessions.TryRemove(s, out _);     // a new password ends the sessions of the old
         return (true, "The new password is set.");

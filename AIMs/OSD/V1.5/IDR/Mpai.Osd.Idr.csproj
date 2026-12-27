@@ -13,4 +13,7 @@
     <ProjectReference Include="..\..\..\PAF\V1.6\FIR\Mpai.Paf.Fir.csproj" />
     <ProjectReference Include="..\..\..\MMC\V2.5\SIR\Mpai.Mmc.Sir.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\NoTiff.cs" Link="NoTiff.cs" />
+  </ItemGroup>
 </Project>

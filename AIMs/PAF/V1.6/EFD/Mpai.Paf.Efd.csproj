@@ -11,4 +11,7 @@
     <ProjectReference Include="..\..\..\OSD\V1.5\VisualScene\Mpai.Osd.VisualScene.csproj" />
     <ProjectReference Include="..\FIR\Mpai.Paf.Fir.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\NoTiff.cs" Link="NoTiff.cs" />
+  </ItemGroup>
 </Project>
