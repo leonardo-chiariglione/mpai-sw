@@ -528,6 +528,19 @@ async Task TakeWhoIsOnBoard()
     }
 }
     if (listen) await TakeWhoIsOnBoard();
+    // LET ME OFF IS AN ORDER (2026-12-27, the user: "I said let me off. i assume that i should be out of the cav"): the car stops, the door opens, the passenger is set down beside it
+    async Task LetOff(string user)
+    {
+        if (!ride.Riders.TryGetValue(user, out var rider)) return;
+        if (!await StopTheCav()) { await ride.Tell(process, user, new JsonObject { ["Say"] = "I cannot stop here." }); return; }
+        await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
+        var here = await VehicleNow() ?? latest ?? Pose(sim); var door = Taxis.Beside(here.X, here.Y, here.Yaw, Taxis.Door); var spot = (door.X, door.Y, here.Yaw);
+        ride.Riders.TryRemove(user, out _);            // no longer carried: the mover leaves it where it is put
+        var r = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: LocOf(spot), with: Attitude(spot, rider.Persona + "-off")));
+        Console.WriteLine($"  {user} is let off: {rider.Persona} set down beside the door ({r.Http})");
+        await ride.Keep(process, vehicle);
+        await ride.Tell(process, user, new JsonObject { ["Say"] = "You are out of the car.", ["LetOff"] = true });
+    }
     var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async rider =>
     {   // the passenger on board is moved onto its seat by the CAV, under the Right its User gave it (2026-12-10)
         // where the vehicle IS (2026-12-12: from the start of the route it put Philip at the north end of Rank Street, behind the taxis): its Item, as the M-Instance has it
@@ -535,7 +548,7 @@ async Task TakeWhoIsOnBoard()
         var r = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: LocOf(spot), with: Attitude(spot, rider.Persona + "-seat")));
         if (r.Http == 200) rider.Loc = LocOf(spot);
         Console.WriteLine($"  {rider.Persona} moved onto its seat ({r.Http})");
-    }, moving.Token, hci, personal ? (async user => await OwnerAboard(user)) : null)) : Task.CompletedTask;
+    }, moving.Token, hci, personal ? (async user => await OwnerAboard(user)) : null, LetOff)) : Task.CompletedTask;
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
@@ -840,7 +853,7 @@ static string Passenger(string root, string text, string voice)
 // GETTING IN (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the passenger's User also sends Messages in words - "open the door", then
 // "aboard <its Persona> <the M-Location it is in>" once its Persona sits in the taxi and it has given this Process the Right to move it for the ride, and "out" when it has got out.
 // The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
-static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<Rider, Task> seat, CancellationToken stop, CavHciAUser? hci = null, Func<string, Task<(string Persona, string Loc, (double X, double Y) Seat)?>>? aboardNow = null)
+static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<Rider, Task> seat, CancellationToken stop, CavHciAUser? hci = null, Func<string, Task<(string Persona, string Loc, (double X, double Y) Seat)?>>? aboardNow = null, Func<string, Task>? letOff = null)
 {
     var seen = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
     ride.Seen = seen;
@@ -898,6 +911,13 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                         await ride.Tell(process, from, new JsonObject { ["Say"] = $"I see you, {CallName.Of(from)}. The door is open: please get in.", ["GetIn"] = true });
                     }
                     else await ride.Tell(process, from, new JsonObject { ["Say"] = "I do not see you: please come in front of me." });
+                    continue;
+                }
+                if (letOff is not null && ride.Riders.ContainsKey(from) && System.Text.RegularExpressions.Regex.IsMatch(words, @"\b(let|get|drop) me (off|out)\b|\bdrop me here\b|\bget (off|out)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                    && !System.Text.RegularExpressions.Regex.IsMatch(words, @"\b(at|when|after|near|not|don't)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                {
+                    Console.WriteLine($"  {from}: {words} - let off");
+                    await letOff(from);
                     continue;
                 }
                 if (words.Equals("open the door", StringComparison.OrdinalIgnoreCase))

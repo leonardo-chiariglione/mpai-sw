@@ -3463,6 +3463,8 @@ function startTaxi() {
           if (!reply) continue;
           if (reply.Fare && !client.aboard) payFare(taxiId, driver);
           if (reply.GetIn && !client.aboard) letTaxiCarry(taxiId, driver);
+          // LET OFF (2026-12-27): the car has put me beside its door; I am there, and see from there
+          if (reply.LetOff) { client.aboard ??= { taxi: taxiId, driver }; takeBackRight(driver).then(alight); }
           if (reply.Arrived) { takeBackRight(driver); client.mayAlight = taxiId; client.say[taxiId] = `Touch the door of ${taxiId} to get out.`; setTimeout(() => { if (client.mayAlight) alight(); }, 110000); }      // the CAV sets down who stays two minutes
           if (reply.Say) deskShows(n.t.ID, reply.Say);                  // in The Response, with its source: no card over the scene (2026-12-12)
           if (reply.Speech) pcmSource(reply.Speech).start();
