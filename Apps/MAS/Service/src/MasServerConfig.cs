@@ -165,7 +165,7 @@ public sealed class MasServerConfig
 
     // ABNORMAL USE (2026-12-27): a person who runs Apps more than this in a day is written to the log, and AlertEmail, where given, is told by email.
     public int RunsPerDayAlert { get; init; } = 100;
-    public string? AlertEmail { get; init; }
+    public string? AlertEmail { get; init; }     // or, so that it is in no file of the repository, a line in alert-email.txt beside the accounts
 
     // THE FIRST ANSWER WARM (WarmUp.cs). Before accepting anyone, each Module
     // answers a few canned turns, so that loading the language model, starting the

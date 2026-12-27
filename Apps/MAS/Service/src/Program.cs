@@ -61,6 +61,14 @@ internal static class Program
         return [.. found];
     }
 
+    // who is told of unusual use: the configuration's AlertEmail, or the line in alert-email.txt beside the accounts
+    private static string? AlertAddress(MasServerConfig config, string accountsRoot)
+    {
+        if (config.AlertEmail is { Length: > 0 } set) return set;
+        var file = Path.Combine(accountsRoot, "alert-email.txt");
+        return File.Exists(file) && File.ReadAllText(file).Trim() is { Length: > 0 } line ? line : null;
+    }
+
     private static async Task<int> Main(string[] args)
     {
         // "approve <config>": the Store's approval of what this Service deploys (below).
@@ -487,7 +495,7 @@ internal static class Program
             // THALIA'S ACCOUNTS AND THE PERSON'S PRIVATE STORAGE (N-66): kept beside the Service's data, outside the gallery, so ForgetOnClose does not touch them. No mail is sent
             // unless a mailbox is configured: without one the codes are written to the outbox folder.
             Accounts  = new ThaliaAccounts(Path.Combine(accountsRoot, "accounts.json"), sender),
-            Runs      = new RunCounts(Path.Combine(accountsRoot, "runs.json"), config.RunsPerDayAlert, config.AlertEmail is { Length: > 0 } alert
+            Runs      = new RunCounts(Path.Combine(accountsRoot, "runs.json"), config.RunsPerDayAlert, AlertAddress(config, accountsRoot) is { } alert
                 ? (who, count) => sender.Send(alert, "Thalia: unusual use of an account", $"The account {who} has run Apps {count} times today.") : null),
             Private   = new PrivateStorage(Path.Combine(accountsRoot, "private")),
             AllowedEmailsFile = config.AllowedEmailsFile,
