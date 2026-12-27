@@ -1245,9 +1245,12 @@ public sealed class MInstance
             return false;
         }
         var heardSince = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - 60_000;   // a Speech Object is heard while it lasts: what was said more than a minute ago is not returned
+        // A DOOR IS A DOOR FROM WHEREVER IT IS LOOKED AT (2026-12-27): whoever is in a building is told of all its doors, also those the Square holds, as the front door
+        bool DoorOfIt(JsonObject t) => (string?)t["Kind"] == "Door" && items.TryGetValue((string)t["ID"]!, out var door) && door.Leads is { } into && TopOf(into) == TopOf(c.At!);
+        string TopOf(string l) { for (var d = 0; d < 8 && items.GetValueOrDefault(l)?.Location is { } up; d++) l = up; return l; }
         // ...and what is said on the other side of an open door
         bool ThroughADoor(JsonObject t) => (string?)t["Kind"] == "Speech" && items.TryGetValue((string)t["ID"]!, out var said) && HeardThroughADoor(source, said);
-        var scene = things.Where(t => (Inside(t) || ThroughADoor(t)) && Knows(source, (string)t["ID"]!) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
+        var scene = things.Where(t => (Inside(t) || ThroughADoor(t) || DoorOfIt(t)) && Knows(source, (string)t["ID"]!) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
         var item = new JsonObject
         {
             ["ItemName"] = $"Scene-{c.At}", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID,
