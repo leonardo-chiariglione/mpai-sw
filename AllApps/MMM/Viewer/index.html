@@ -1817,6 +1817,21 @@ async function modelStepsRead(said, aUsers) {
   const asked = steps?.filter(s => !(/_body$/.test(s.do) && !/\bbody\b/i.test(said) || /full_screen$/.test(s.do) && !/screen/i.test(said)));
   return asked?.some(s => s.do === 'start_show' || s.do === 'stop_show') && !/screen/i.test(said) ? asked.filter(s => !screenStep(s)) : asked;
 }
+// WHERE, IN WORDS (2026-12-27, the user: "the coordinates are useless to me. it should say the closest object"): the room, if in one, and the closest object - a car, a person, a door,
+// the taxi rank; with none of these within 15 m, the closest building (measured to its walls)
+function exactPlace(own) {
+  const x = client.x ?? 0, y = client.y ?? 0, room = roomOf(client.at), who = own ? 'I am' : 'You are', my = own ? 'my' : 'your';
+  if (client.aboard) return `${who} in ${/^CAV-My/.test(client.aboard.taxi) ? `${my} CAV` : client.aboard.taxi}.`;
+  const to = (name, ox, oy) => ({ name, d: Math.hypot(x - ox, y - oy) });
+  const things = (client.things ?? []).filter(t => t.X != null && (isRide(t.ID) || t.Kind === 'Persona' && !t.ID.startsWith(`${client.name}-`)))
+    .map(t => to(isRide(t.ID) ? (t.ID === `CAV-My${client.name}-Vehicle` ? `${my} CAV` : /^Taxi-/.test(t.ID) ? t.ID.replace('-', ' ') : 'a CAV') : t.ID.replace(/-Persona$/, ''), t.X, t.Y));
+  const doors = (W?.buildings ?? []).flatMap(b => (b.rooms ?? []).filter(r => r.door).map(r => to(`the door "${r.door.name}"`, r.door.x, r.door.y)));
+  const rank = W?.city?.taxiRank ? [to('the taxi rank', W.city.taxiRank.x, W.city.taxiRank.y)] : [];
+  let near = [...things, ...doors, ...rank].sort((a, b) => a.d - b.d)[0];
+  if (!near || near.d > 15) near = (W?.buildings ?? []).map(b => { const [w, s, e, n] = b.footprint ?? [0, 0, 0, 0]; return { name: b.name, d: Math.hypot(Math.max(b.x + w - x, 0, x - b.x - e), Math.max(b.y + s - y, 0, y - b.y - n)) }; }).sort((a, b) => a.d - b.d)[0] ?? near;
+  const where = room?.r ? `in ${room.r.name ?? room.r.id}, ` : '';
+  return near ? `${who} ${where}${near.d < 1.5 ? 'next to' : `${Math.round(near.d)} m from`} ${near.name}.` : `${who} ${where || `at ${client.at}`}.`;
+}
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; const whole = W?.buildings?.find(b => b.id === id && oneRoom(b)); return whole ? { b: whole, r: oneRoom(whole) } : null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
   const through = [];
@@ -2152,8 +2167,8 @@ async function stepsOf(p, aUsers) {
 }
 // A QUESTION IS ANSWERED, NOT CARRIED OUT (H1): what this page knows - where its User is, whether a door is open.
 function ownAnswer(r) {
-  const p = r.propositions[0], here = roomOf(client.at);
-  if (p?.action === 'where' && p.user === client.hName) return client.aboard ? 'I am in a car.' : here ? `I am in the ${here.r.name}.` : 'I am outside, in the Metaverse Square.';
+  const p = r.propositions[0];
+  if (p?.action === 'where' && p.user === client.hName) return exactPlace(true);
   const door = p && /\bdoor$/i.test(p.user) ? doorSaid(p.user.toLowerCase()) : null;
   if (door && /^(open|closed|shut)$/.test(p.action)) return `The ${p.user.toLowerCase()} is ${door.open ? 'open' : 'closed'}.`;
   return 'I cannot answer that yet, and I have done nothing.';
@@ -2408,6 +2423,9 @@ async function deskUnderstand(said) {
     const about = await fetch('events', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: addressed ? m[2] : t }).catch(() => null);
     if (about?.status === 200) return { ok: true, text: `${addressed ? m[1] + ': ' : ''}${await about.text()}` };
   }
+  // WHERE ARE YOU (2026-12-27): asked of my own User, or "where am I" asked of Thalia or of nobody, is answered from where the M-Instance has it
+  const own = addressed && client.hName && plain(m[1]) === plain(client.hName);
+  if (own && /\b(where are you|your (exact )?(position|location))\b/i.test(m[2]) || (!addressed || /^thalia$/i.test(m[1])) && /\b(where am i|my (exact )?(position|location))\b/i.test(addressed ? m[2] : t)) return { ok: true, text: (own ? `${client.hName}: ` : '') + exactPlace(own) };
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m || (r && !r.to.length)) return { ok: false, text: heard };
@@ -3494,7 +3512,8 @@ function startTaxi() {
           if (reply.GetIn && !client.aboard) letTaxiCarry(taxiId, driver);
           // LET OFF (2026-12-27): the car has put me beside its door; I am there, and see from there
           if (reply.LetOff) { client.aboard ??= { taxi: taxiId, driver }; takeBackRight(driver).then(alight); }
-          if (reply.Arrived) { takeBackRight(driver); client.mayAlight = taxiId; client.say[taxiId] = `Touch the door of ${taxiId} to get out.`; setTimeout(() => { if (client.mayAlight) alight(); }, 110000); }      // the CAV sets down who stays two minutes
+          if (reply.Arrived && /^CAV-My.+-Vehicle$/.test(taxiId)) { client.aboard ??= { taxi: taxiId, driver }; takeBackRight(driver).then(alight); }      // my own CAV: arriving is getting out (2026-12-27, the user: "i should have got off")
+          else if (reply.Arrived) { takeBackRight(driver); client.mayAlight = taxiId; client.say[taxiId] = `Touch the door of ${taxiId} to get out.`; setTimeout(() => { if (client.mayAlight) alight(); }, 110000); }      // the CAV sets down who stays two minutes
           if (reply.Say) deskShows(n.t.ID, reply.Say);                  // in The Response, with its source: no card over the scene (2026-12-12)
           if (reply.Speech) pcmSource(reply.Speech).start();
         }

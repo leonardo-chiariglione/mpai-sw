@@ -162,3 +162,5 @@ A1v	-		Pete, wait for Anna.	instruct	Pete: wait for > Anna
 F4v	-		Pete, stop walking.	instruct	Pete: stop	
 F4v	-		Stop, Pete.	instruct	Pete: stop	
 F4v	-		Pete, stop, wait a moment.	instruct	Pete: stop; Pete: wait	1<2
+H1w	-		Leo, I want to know your exact position.	setQuestion	~Leo: where	
+H1w	-		Pete, I want to know where you are.	setQuestion	~Pete: where	

@@ -164,6 +164,16 @@ public sealed class SentenceReader
             (function, t) = ("request", asked);
         }
         else if (Regex.IsMatch(plain, @"^i(?: would|'d)? (?:want|need|like) you to ") && rest.FindIndex(x => x.Low == "to") is var from and > 0) (function, t) = ("request", rest[(from + 1)..]);
+        // "I WANT TO KNOW ..." asks a question (2026-12-27): what follows is the question, or what is asked about
+        else if (Regex.IsMatch(plain, @"^i(?: would|'d)? (?:want|need|wish|like) to know\b") && rest.FindIndex(x => x.Low == "know") is var known and >= 0 && known + 1 < rest.Count)
+        {
+            var what = rest[(known + 1)..];
+            // one's position, and "where you are", are the question "where are you"
+            if (Regex.IsMatch(string.Join(" ", what.Where(x => x.Mark == 0).Select(x => x.Low)), @"^(your (exact |precise |current )?(position|location)|where you are( exactly| now)?)$"))
+                return Question("setQuestion", [new("where"), new("are"), new("you")], to, context);
+            if (what[0].Low is "if" or "whether" && what.Count > 1) return Question("propositionalQuestion", what[1..], to, context);
+            return Question("setQuestion", Asking.Contains(what[0].Low) ? what : [new("what"), new("is"), .. what], to, context);
+        }
         else if (Regex.IsMatch(plain, @"^i (?:want|need|wish|would like)\b")) return null;      // what one wants done is asked for, but of whom and how is not in the grammar
         else if (Asking.Contains(rest[0].Low)) return Question("setQuestion", rest, to, context);
         else if (rest[0].Low == "when" && rest.Count > 1 && Auxiliaries.Contains(rest[1].Low)) return Question("setQuestion", rest, to, context);
