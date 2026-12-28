@@ -302,7 +302,7 @@ app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
 // MMM MALL (M3373): what a visitor says in the eyewear shop (nothing: the visitor has just come in). Anna, when the visitor has an A-User of that name, comes to the shop; Pete,
 // the manager, comes only when called (2026-12-28: "the manager should not be seen together with anna").
 Mpai.Mmm.Server.Mall? mall = null;
-const string shopService = "MallShop";
+const string shopService = "MallShop", clerkUser = "Anna-MallShop", managerUser = "Pete-MallShop";
 // A PAIR SENT TO AN ADDRESS IN THE UNIVERSE (2026-12-28): the shop renders it there as an R-Item, an MU-Actuate whose U-Location is the address
 void Deliver(string buyer, string pair, string address)
 {
@@ -318,8 +318,7 @@ app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
     try
     {
         mall ??= new Mpai.Mmm.Server.Mall(repo, thaliaModel, thaliaVoice);
-        var human = m.HumanOf(caller);
-        var staff = human is null ? [] : m.AUsersOf(human).Where(a => a.Split('-')[0] is "Anna" or "Pete").ToList();
+        List<string> staff = [clerkUser, managerUser];
         if (said.Length == 0)
             foreach (var aUser in staff)
                 if (aUsers?.Of(aUser) is { } agent)
@@ -336,7 +335,15 @@ app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
 });
 // THE SALE IS A TRANSACTION (M3373; 2026-12-28): the buyer's User pays MV$ to the shop; the shop takes what the M-Instance has as paid, once each.
 var taken = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
-void OpenShop() { m.AddService(shopService); m.OpenWallet(shopService, 0m); }
+void OpenShop()
+{
+    m.AddService(shopService, legalPerson: MInstance.MallCo); m.OpenWallet(shopService, 0m);
+    // the salesclerk and the manager are the mall service's A-Users, not a visitor's (2026-12-28)
+    m.AddAUser(clerkUser, MInstance.MallCo, clerkUser + "-Persona", "catalogue/Medical_Female_01.glb", "Mall");
+    m.AddAUser(managerUser, MInstance.MallCo, managerUser + "-Persona", "catalogue/Medical_Male_01.glb", "MVS");
+    foreach (var (user, persona) in m.AUsers())       // a visitor's Anna or Pete left at the mall by earlier visits goes back to the Square
+        if (m.HumanOf(user) is not null && user.Split('-')[0] is "Anna" or "Pete" && (string?)m.InfoOf(user)?["Location"] == "Mall") m.MoveOut(persona, "MVS");
+}
 if (m.Get("Mall") is not null) OpenShop();
 app.MapPost("/viewer/mall/paid", async (HttpContext ctx, string id) =>
 {

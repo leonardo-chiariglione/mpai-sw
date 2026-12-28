@@ -266,6 +266,26 @@ public class ShopDialogueTests(ITestOutputHelper output)
         Assert.Equal("show=Alba", Acts(await shop.HeardAsync("show me the one before", s)));
     }
 
+    // 2026-12-28: every Process reports to a physical or a legal person, and the mall's salesclerk is the mall's, not a visitor's
+    [Fact]
+    public void EveryProcessReportsToAPerson()
+    {
+        var m = new Mpai.Mmm.MInstance(Repository.Schemas);
+        m.AddService("MallShop", legalPerson: Mpai.Mmm.MInstance.MallCo);
+        m.AddService("TaxiService");
+        m.AddService("Secretary-of-a-meeting");
+        m.AddAUser("Anna-MallShop", Mpai.Mmm.MInstance.MallCo, "Anna-MallShop-Persona", "catalogue/Medical_Female_01.glb", "MVS");
+        Assert.Equal("MMMMallCo", m.ReportsTo("MallShop"));
+        Assert.Equal("MMMTaxiCo", m.ReportsTo("TaxiService"));
+        Assert.Equal("MPAI", m.ReportsTo("Secretary-of-a-meeting"));
+        Assert.Equal("MMMMallCo", m.ReportsTo("Anna-MallShop"));
+        Assert.Null(m.HumanOf("Anna-MallShop"));
+        var again = new Mpai.Mmm.MInstance(Repository.Schemas);
+        again.RestoreState(m.SaveState());
+        Assert.Equal("MMMMallCo", again.ReportsTo("Anna-MallShop"));
+        Assert.True(again.IsAUser("Anna-MallShop"));
+    }
+
     // the MMM carries the delivery out: the shop renders the pair at the address
     [Fact]
     public void TheShopRendersThePairAtTheAddress()

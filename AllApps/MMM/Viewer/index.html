@@ -4020,7 +4020,7 @@ function renderEars() {
   if (key === renderEars.key) return; renderEars.key = key;
   let box = document.getElementById('ears');
   if (!box) { box = document.createElement('div'); box.id = 'ears'; box.style.marginTop = '6px'; document.getElementById('panel').appendChild(box); }
-  box.replaceChildren(...owners.map(o => { const l = document.createElement('label'), c = document.createElement('input'); l.style.display = 'block'; c.type = 'checkbox'; c.checked = wantsFrom(o); c.onchange = () => wants.set(o, c.checked); l.append(c, ' hear ' + o);
+  box.replaceChildren(...owners.map(o => { const l = document.createElement('label'), c = document.createElement('input'); l.style.display = 'block'; c.type = 'checkbox'; c.checked = wantsFrom(o); c.onchange = () => wants.set(o, c.checked); l.append(c, ' hear ' + o.replace(/-MallShop$/, ''));
     if (client.seatInfo?.convener === '1' && !['Secretary', 'Reception'].includes(o)) { const g = document.createElement('input'); g.type = 'checkbox'; g.checked = sharers.has(o); g.onchange = () => { g.checked ? sharers.add(o) : sharers.delete(o); sendTo('MPAI', `Share-${o}-${Date.now()}`, `share;${g.checked ? 'grant' : 'revoke'};user=${o}`); }; l.append('  ', g, ' may share'); }
     return l; }));
 }
@@ -4328,7 +4328,7 @@ async function refresh() {
     d.object.visible = t.Perceptible !== false && (t.Kind !== 'Persona' || !!t.At) && !hidden.has(t.ID) && !(client && t.ID === client.persona && !client.ghost);   // you do not see your own Persona from inside it - out of its body, you do
     const l = d.object.userData.label;
     if (l) l.visible = d.object.visible && (!W || !client || t.Kind !== 'Persona' || !t.At || t.At.replace(/-S\d+$/, '') === client.at);   // in the world, the name of a Persona is shown only in the place you are in, not through the walls
-    if (l) l.element.textContent = t.Kind === 'Persona' ? `${client?.hands?.has(t.Holder) ? '\u270B ' : ''}${W ? (t.Holder ?? t.ID) : t.ID}${t.Animation ? ' (animated)' : ''}` : `${t.ID}${t.Holder ? ' - ' + t.Holder : ''}${t.Public ? ' (open)' : ''}`;
+    if (l) l.element.textContent = t.Kind === 'Persona' ? `${client?.hands?.has(t.Holder) ? '\u270B ' : ''}${W ? String(t.Holder ?? t.ID).replace(/-MallShop$/, '') : t.ID}${t.Animation ? ' (animated)' : ''}` : `${t.ID}${t.Holder ? ' - ' + t.Holder : ''}${t.Public ? ' (open)' : ''}`;
   }
   for (const [id, d] of drawn) if (!seen.has(id)) { d.object.visible = false; if (d.object.userData.label) d.object.userData.label.visible = false; }
 }

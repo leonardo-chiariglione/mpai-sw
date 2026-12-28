@@ -59,6 +59,7 @@ public sealed class MInstance
         public required string ID { get; init; }
         public required string Kind { get; init; }   // Human, User, Service
         public string? HumanID { get; init; }
+        public string? LegalPerson { get; set; }      // the legal person the Process reports to, when it is not a human (ReportsTo)
         public string? Token { get; set; }
         public bool Autonomous { get; set; }         // an A-User: commanded by its human with words, it acts with autonomy (2026-11-27); else the H-User, driven by its human directly
     }
@@ -78,6 +79,33 @@ public sealed class MInstance
     public const int HUsersPerHuman = 1, AUsersPerHuman = 2;      // two A-Users for a Participant or an Officer (2026-12-05; one before)
     // THE MANAGER MAY HAVE ANY NUMBER OF A-USERS (2026-12-01, "MMM Life": Anna, Leo, ...), each registered with its own name and Persona; the other humans one, as before.
     public static int AUsersAllowed(string? level) => level == Manager ? int.MaxValue : AUsersPerHuman;
+
+    // EVERY PROCESS REPORTS TO A PERSON, PHYSICAL OR LEGAL (2026-12-28): a human's Users report to the human; the services of the M-Instance report to MPAI, the taxis
+    // to MMM Taxi Co., the mall's service and its salesclerk and manager to MMM Mall Co. A legal person is not a Process: it is who answers for its Processes.
+    public const string MpaiItself = "MPAI", TaxiCo = "MMMTaxiCo", MallCo = "MMMMallCo";
+    public static readonly IReadOnlyDictionary<string, string> LegalPersons = new Dictionary<string, string> { [MpaiItself] = "MPAI", [TaxiCo] = "MMM Taxi Co.", [MallCo] = "MMM Mall Co." };
+    public string? ReportsTo(string process)
+    {
+        lock (gate)
+        {
+            if (processes.GetValueOrDefault(process) is not { } p) return null;
+            if (p.LegalPerson is { } legal) return legal;
+            if (p.Kind == "Service") return p.ID == "TaxiService" ? TaxiCo : MpaiItself;
+            return p.HumanID == "TaxiDriver-human" ? TaxiCo : p.HumanID ?? (p.Kind == "Human" ? p.ID : null);
+        }
+    }
+
+    // An A-User of a legal person: its Persona is the one given, at the M-Location given. One already there (kept from the last run) stays as it is.
+    public void AddAUser(string id, string legalPerson, string personaId, string model, string location)
+    {
+        if (!LegalPersons.ContainsKey(legalPerson)) throw new ArgumentException($"no legal person {legalPerson}");
+        lock (gate)
+        {
+            if (!processes.ContainsKey(id)) processes[id] = new Process { ID = id, Kind = "User", Autonomous = true, Token = NewToken() };
+            processes[id].LegalPerson = legalPerson;
+            if (!items.ContainsKey(personaId)) items[personaId] = new Item { ID = personaId, DataType = "OSD-3DO-V1.5", Holder = id, Model = model, Location = location };
+        }
+    }
 
     // The A-User of a human, if it has deployed one (the first, for a human with several).
     public string? AUserOf(string human) { lock (gate) return processes.Values.FirstOrDefault(p => p.Kind == "User" && p.HumanID == human && p.Autonomous)?.ID; }
@@ -227,11 +255,11 @@ public sealed class MInstance
 
     // A Service Process (a Process of the M-Instance that is not a human's User: a meeting service, a machine that takes part), with a token, and
     // the Persona it manifests itself with, if any.
-    public string AddService(string id, string? personaId = null, string? model = null)
+    public string AddService(string id, string? personaId = null, string? model = null, string? legalPerson = null)
     {
         lock (gate)
         {
-            var proc = new Process { ID = id, Kind = "Service", Token = NewToken() };
+            var proc = new Process { ID = id, Kind = "Service", Token = NewToken(), LegalPerson = legalPerson };
             processes[id] = proc;
             if (personaId is not null)
                 items[personaId] = new Item { ID = personaId, DataType = "OSD-3DO-V1.5", Holder = id, Model = model };
@@ -2319,7 +2347,7 @@ public sealed class MInstance
             {
                 ["Kept"] = "The state of an M-Instance between its runs", ["Version"] = 1, ["MInstanceID"] = ID, ["Saved"] = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"),
                 ["Items"] = System.Text.Json.JsonSerializer.SerializeToNode(kept, StateJson),
-                ["Processes"] = new JsonArray(processes.Values.Where(p => p.Kind != "Service").Select(p => (JsonNode)new JsonObject { ["ID"] = p.ID, ["Kind"] = p.Kind, ["HumanID"] = p.HumanID, ["Autonomous"] = p.Autonomous ? true : null, ["Token"] = p.Token }).ToArray()),
+                ["Processes"] = new JsonArray(processes.Values.Where(p => p.Kind != "Service").Select(p => (JsonNode)new JsonObject { ["ID"] = p.ID, ["Kind"] = p.Kind, ["HumanID"] = p.HumanID, ["LegalPerson"] = p.LegalPerson, ["Autonomous"] = p.Autonomous ? true : null, ["Token"] = p.Token }).ToArray()),
                 ["Holdings"] = System.Text.Json.JsonSerializer.SerializeToNode(holdings),
                 ["Inboxes"] = System.Text.Json.JsonSerializer.SerializeToNode(inboxes.Where(kv => processes.GetValueOrDefault(kv.Key)?.Kind != "Service").ToDictionary(kv => kv.Key, kv => kv.Value)),
                 ["Models"] = System.Text.Json.JsonSerializer.SerializeToNode(models),
@@ -2360,7 +2388,7 @@ public sealed class MInstance
             var users = 0;
             foreach (var p in (state["Processes"] as JsonArray ?? []).OfType<JsonObject>())
                 if ((string?)p["ID"] is { } id && !processes.ContainsKey(id))
-                { processes[id] = new Process { ID = id, Kind = (string?)p["Kind"] ?? "User", HumanID = (string?)p["HumanID"], Autonomous = (bool?)p["Autonomous"] ?? false, Token = (string?)p["Token"] }; users++; }
+                { processes[id] = new Process { ID = id, Kind = (string?)p["Kind"] ?? "User", HumanID = (string?)p["HumanID"], LegalPerson = (string?)p["LegalPerson"], Autonomous = (bool?)p["Autonomous"] ?? false, Token = (string?)p["Token"] }; users++; }
             foreach (var (k, v) in state["Holdings"]?.Deserialize<Dictionary<string, List<string>>>() ?? []) holdings[k] = v;
             // A WITHDRAWAL THAT NO LONGER SAYS OF WHICH SEAT (2026-12-23): until now one name, PA-Sit-<Persona>, was the right to sit at whatever seat was last taken, so a "May Not" left from a
             // meeting came to mean a seat of the Theatre and took the sight of the Theatre away. Such withdrawals are of meetings long closed and their seat cannot be told: they are not kept.
