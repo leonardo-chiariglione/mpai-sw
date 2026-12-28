@@ -233,7 +233,8 @@ public sealed class ShopDialogue
         if (buys || wants || again || agrees || Has(t, @"^\W*(agreed|deal)\b"))
         {
             var p = named?.Name ?? s.Worn ?? s.Talked;
-            if (p is null) { s.AskedWhich = true; b.Sell(s.Shown.Count > 1 ? $"With pleasure. Which one: {string.Join(" or ", s.Shown.Select(n => $"{n} at {Of(n).Price}"))}?" : "With pleasure. Which pair would you like?"); return true; }
+            if (p is null && s.Shown.Count == 0) { s.AskedWhich = true; Show(b, Pairs, $"With pleasure. These are our pairs: {string.Join("; ", Pairs.Select(Describe))}."); return true; }
+            if (p is null) { s.AskedWhich = true; b.Sell($"With pleasure. Which one: {string.Join(" or ", s.Shown.Select(n => $"{n} at {Of(n).Price}"))}?"); return true; }
             if (s.Sold) { b.Sell("They are already yours."); return true; }
             var price = s.Offered && s.OfferedFor == p ? s.Offer : Of(p).Price;
             // a pair is sold when it is paid (M3373: "the Buyer makes the Transaction")
@@ -263,7 +264,8 @@ public sealed class ShopDialogue
         if (Has(t, @"\b(try|wear|put (on|them|it)|have a go|let me have)\b") && !Has(t, @"\b(light|wall|lighting)\b"))
         {
             var p = named ?? (s.Shown.Count == 1 ? Of(s.Shown[0]) : null);
-            if (p is null) b.Sell(s.Shown.Count == 0 ? "I will gladly. What do you mostly need them for?" : $"Which one: {And(s.Shown)}?");
+            if (p is null && s.Shown.Count == 0) Show(b, Pairs, $"Gladly. These are our pairs: {And(Pairs.Select(p => p.Name))}. Which one would you like to try?");
+            else if (p is null) b.Sell($"Which one: {And(s.Shown)}?");
             else Wear(b, p);
             return true;
         }
@@ -301,7 +303,7 @@ public sealed class ShopDialogue
         // lenses against glare are the polarised ones (2026-12-28: "with antiglare lenses" was answered "I do not know")
         var glare = Has(t, @"\b(anti[- ]?(glare|reflex|reflective|reflection)|glare[- ]?(free|proof)|(no|without|less|against|cuts?|reduc\w+|stops?|block\w*)( the)? glare)\b");
         var kind = glare || Has(t, @"\bpolari[sz]ed\b") || colour.Success || face is not null || limit.Success || Has(t, @"\b(metal|acetate|round|wraparound|sporty|cheap\w*)\b");
-        var asks = Has(t, @"\b(show|see|have|got|any|which|what|recommend|suggest|advise|other|another|more|need|want|looking for|like|prefer|something)\b") || Has(t, @"^\W*(and |but )?with\b");
+        var asks = Has(t, @"\b(show|see|have|got|any|which|what|recommend|suggest|advise|other|another|more|need|want|looking for|like|prefer|something|(would|will) do)\b") || Has(t, @"^\W*(and |but )?with\b");
         if (use is not null || (kind && asks) || most is not null)
         {
             s.Use = use ?? s.Use;
@@ -330,10 +332,10 @@ public sealed class ShopDialogue
             return true;
         }
         if (Has(t, @"\b(eyes?|glare|tired|squint|sun hurts|too much sun)\b")) { s.AskedUse = true; b.Sell("Does that happen mostly when you drive, or at other times?"); return true; }
-        if (Has(t, @"\b(sun ?glasses|glasses|shades|pair)\b") && Has(t, @"\b(need|want|looking|buy|get|find|would like|i'd like)\b") && s.Shown.Count == 0) { s.AskedUse = true; b.Sell("With pleasure. What will you mostly use them for: driving, sport, reading, or walking in town?"); return true; }
+        if (Has(t, @"\b(sun ?glasses|glasses|shades|pair)\b") && Has(t, @"\b(need|want|looking|buy|get|find|would like|i'd like)\b") && !Has(t, @"\b(show|see)\b") && s.Shown.Count == 0) { s.AskedUse = true; b.Sell("With pleasure. What will you mostly use them for: driving, sport, reading, or walking in town?"); return true; }
         if (Has(t, @"\b(show|what do you have|what have you got|see (some|your|the|more|others)|other (ones|pairs)|all of them|everything)\b"))
         {
-            if (s.Shown.Count == 0 && s.Use is null && !s.AskedUse) { s.AskedUse = true; b.Sell("Of course. So that I show you the right ones: what will you mostly use them for?"); return true; }
+            if (s.Talked is { } meant && Has(t, @"\b(it|that one|this one)\b")) { Show(b, [Of(meant)], $"Here is {Describe(Of(meant))}."); return true; }
             var list = Has(t, @"\b(all|everything)\b") ? Pairs.ToList() : Pairs.Where(p => !s.Shown.Contains(p.Name)).ToList();
             if (list.Count == 0) list = Pairs.ToList();
             Show(b, list, $"Here are {And(list.Select(p => p.Name))}.");

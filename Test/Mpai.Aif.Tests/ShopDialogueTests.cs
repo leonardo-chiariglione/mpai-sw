@@ -189,6 +189,20 @@ public class ShopDialogueTests(ITestOutputHelper output)
         Assert.Contains("Bora is 90: make a transaction", Text(await shop.HeardAsync("the second", s)));
     }
 
+    // 2026-12-28: one who asks to see pairs is shown them, not asked what they are for
+    [Fact]
+    public async Task WhoAsksToSeeIsShownNotQuestioned()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        var first = await shop.HeardAsync("Hi, i would like to buy sunglasses", s);
+        Assert.Equal("show=Alba+Bora+Cima+Duna", Acts(first));
+        Assert.Equal("show=Bora", Acts(await shop.HeardAsync("a cheap model would do", s)));
+        Assert.Contains("Here is Bora", Text(await shop.HeardAsync("show it", s)));
+        foreach (var said in new[] { "show me your glasses", "I am looking for sunglasses, show me some", "can I try some?" })
+            Assert.StartsWith("show=", Acts(await shop.HeardAsync(said, new ShopDialogue.State())));
+    }
+
     [Fact]
     public void AnInventedPriceOrPromiseIsNotSaid()
     {
