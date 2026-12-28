@@ -63,6 +63,7 @@ public static class Spatial
         // a passenger: the Vehicle Item names who it carries (Taxis.Passengers); one that has left without its CAV writing it is no longer where the Vehicle is
         on ??= (string?)things.FirstOrDefault(t => t["Properties"]?["Passengers"]?.ToString().Contains($"\"{id}\"", StringComparison.Ordinal) == true
                                                    && Math.Sqrt(Math.Pow(Number(t["X"]) - Number(drawn["X"]), 2) + Math.Pow(Number(t["Y"]) - Number(drawn["Y"]), 2)) <= 1.4)?["ID"];
+        on ??= CarAround(things, drawn);
         return new JsonObject
         {
             ["Item"] = id, ["In"] = at, ["On"] = on, ["Moving"] = (bool?)drawn["Walking"] == true,
@@ -129,6 +130,11 @@ public static class Spatial
         return $"{subject} {(both.Length > 0 ? both : "in the open")}.";
     }
 
+    // A PERSONA WITHIN A CAR'S BODY IS ON THAT CAR (2026-12-28: "MMM Item PoV must say that i am in the taxi"): the seats are within 0.9 m of the middle of the car, its doors are 1.5 m from it
+    private static string? CarAround(List<JsonObject> things, JsonObject drawn) => (string?)drawn["Kind"] != "Persona" ? null : (string?)things.FirstOrDefault(t =>
+        (string?)t["ID"] is { } car && System.Text.RegularExpressions.Regex.IsMatch(car, @"^(Taxi-\d+|CAV-.+-Vehicle)$")
+        && Math.Sqrt(Math.Pow(Number(t["X"]) - Number(drawn["X"]), 2) + Math.Pow(Number(t["Y"]) - Number(drawn["Y"]), 2)) <= 1.0)?["ID"];
+
     // MMM Item PoV: where an Item is.
     public static JsonObject? Item(MInstance m, string asker, string id)
     {
@@ -138,6 +144,7 @@ public static class Spatial
         for (var d = 0; at is not null && d < 8 && m.Get(at) is { } l && l.DataType != "MMM-LOC"; d++, at = l.Location) on ??= l.ID;
         var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
         var drawn = things.FirstOrDefault(t => (string?)t["ID"] == (on ?? id));
+        if (on is null && drawn is not null && (on = CarAround(things, drawn)) is not null) drawn = things.FirstOrDefault(t => (string?)t["ID"] == on);
         var answer = new JsonObject { ["Item"] = id, ["In"] = at, ["On"] = on, ["Was"] = item.LastLocation };
         if (on is null && drawn is not null) { answer["X"] = drawn["X"]?.DeepClone(); answer["Y"] = drawn["Y"]?.DeepClone(); }   // carried: no position that goes stale
         return answer;

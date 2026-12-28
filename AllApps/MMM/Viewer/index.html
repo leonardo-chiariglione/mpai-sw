@@ -3623,6 +3623,8 @@ function startTaxi() {
           if (!reply) continue;
           if (reply.Fare && !client.aboard) payFare(taxiId, driver);
           if (reply.GetIn && !client.aboard) letTaxiCarry(taxiId, driver);
+          // the CAV finds its passenger already on board, as MMM Item PoV has it: it is given the Right to carry it
+          if (reply.Aboard) { client.aboard = { taxi: taxiId, driver }; client.mayBoard = null; act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') }); }
           // LET OFF (2026-12-27): the car has put me beside its door; I am there, and see from there
           if (reply.LetOff) { client.aboard ??= { taxi: taxiId, driver }; takeBackRight(driver).then(alight); }
           if (reply.Arrived && /^CAV-My.+-Vehicle$/.test(taxiId)) { client.aboard ??= { taxi: taxiId, driver }; takeBackRight(driver).then(alight); }      // my own CAV: arriving is getting out (2026-12-27, the user: "i should have got off")

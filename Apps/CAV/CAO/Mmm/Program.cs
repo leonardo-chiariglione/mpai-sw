@@ -233,7 +233,7 @@ async Task<bool> OutsideCameraSees(string user)
 // started again, and the new program has no passenger. The owner's Persona within 0.9 m of a seat of the vehicle is on board: its words are the passenger's, no door is opened and no "get in" said.
 async Task<(string Persona, string Loc, (double X, double Y) Seat)?> OwnerAboard(string user)
 {
-    if (!Theirs(user)) return null;
+    if (personal && !Theirs(user)) return null;
     var here = await VehicleNow() ?? latest ?? Pose(sim); var o = origins[LocOf(here)];
     var r = await process.PerformAsync("MM-Capture", Uc2.C(at: LocOf(here), with: new JsonObject
     {
@@ -548,7 +548,7 @@ async Task TakeWhoIsOnBoard()
         var r = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: LocOf(spot), with: Attitude(spot, rider.Persona + "-seat")));
         if (r.Http == 200) rider.Loc = LocOf(spot);
         Console.WriteLine($"  {rider.Persona} moved onto its seat ({r.Http})");
-    }, moving.Token, hci, personal ? (async user => await OwnerAboard(user)) : null, LetOff)) : Task.CompletedTask;
+    }, moving.Token, hci, async user => await OwnerAboard(user), LetOff)) : Task.CompletedTask;
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
@@ -910,6 +910,13 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                     await ride.Tell(process, from, new JsonObject { ["Say"] = answer });
                     Console.WriteLine($"  {from}: {words} - Domain Access: {answer}");
                     continue;
+                }
+                // ALREADY ON A SEAT OF THE TAXI (2026-12-28, "MMM Item PoV must say that i am in the taxi": one left on its seat was asked to get on): it is a passenger, and is told so
+                if (recognise is null && !ride.Riders.ContainsKey(from) && !words.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) && !words.Equals("out", StringComparison.OrdinalIgnoreCase)
+                    && aboardNow is not null && await aboardNow(from) is { } seated && await TakeAboard(from, seated))
+                {
+                    await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));
+                    await ride.Tell(process, from, new JsonObject { ["Say"] = "You are on board.", ["Aboard"] = true });
                 }
                 // THE PERSONAL CAV (2026-12-12): its owner speaks to it from outside; its outside camera must see the owner's Persona near it before the door opens
                 if (recognise is not null && !ride.Riders.ContainsKey(from) && words.Length > 0 && !words.Equals("open the door", StringComparison.OrdinalIgnoreCase)
