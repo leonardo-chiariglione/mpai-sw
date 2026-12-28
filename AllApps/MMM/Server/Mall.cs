@@ -45,7 +45,7 @@ public sealed class Mall(string repo, ILanguageModel? model, SummaryServices? vo
             var acts = new JsonArray(t.Acts.Select(a => (JsonNode)new JsonObject
             {
                 ["kind"] = a.Kind, ["item"] = a.Item, ["items"] = a.Items is null ? null : new JsonArray(a.Items.Select(i => (JsonNode)i).ToArray()),
-                ["price"] = a.Price, ["intensity"] = a.Intensity, ["spectrum"] = a.Spectrum, ["walls"] = a.Walls,
+                ["price"] = a.Price, ["intensity"] = a.Intensity, ["spectrum"] = a.Spectrum, ["walls"] = a.Walls, ["to"] = a.To,
             }).ToArray());
             return new JsonObject { ["lines"] = lines, ["acts"] = acts };
         }

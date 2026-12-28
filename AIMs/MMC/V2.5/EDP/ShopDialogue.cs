@@ -18,7 +18,7 @@ public sealed class ShopDialogue
     public sealed record Pair(string Name, string Frame, string Lenses, string GoodFor, int Price, int Lowest, string Colour, bool Polarised, string Width, string[] Uses);
     public sealed record Line(string Who, string Text);
     // What happens in the shop: show (Items), wear / takeoff (Item), view ("far"/"near"), grant, light (Intensity, Spectrum, Walls), manager, sell (Item, Price).
-    public sealed record Act(string Kind, string? Item = null, string[]? Items = null, int Price = 0, double? Intensity = null, string? Spectrum = null, double? Walls = null);
+    public sealed record Act(string Kind, string? Item = null, string[]? Items = null, int Price = 0, double? Intensity = null, string? Spectrum = null, double? Walls = null, string? To = null);
     public sealed record Turn(IReadOnlyList<Line> Lines, IReadOnlyList<Act> Acts);
 
     public sealed class State
@@ -26,7 +26,7 @@ public sealed class ShopDialogue
         public bool Greeted, ManagerThere, Sold, Granted, Offered, AskedUse;
         public string? Use, Worn, Before, Talked;
         public int Refusals, Offer, Bargains, Received, Price;
-        public string? Due, OfferedFor;
+        public string? Due, OfferedFor, SentTo;
         public bool AskedWhich;
         public double Intensity = 1.0, Walls = 0.5;
         public string Spectrum = "daylight";
@@ -58,7 +58,7 @@ public sealed class ShopDialogue
         s.Greeted = true;
         s.Said.Add(new Line(Buyer, said.Trim()));
         if (to.Success && to.Groups[1].Value.Equals("pete", StringComparison.OrdinalIgnoreCase) && !s.ManagerThere) CallManager(t);
-        if (!Read(text.ToLowerInvariant().Replace('’', '\''), t)) await AskModel(text, t);
+        if (!Sending(text, t) && !Read(text.ToLowerInvariant().Replace('’', '\''), t)) await AskModel(text, t);
         return t.Done();
     }
 
@@ -73,6 +73,34 @@ public sealed class ShopDialogue
         else if (s.Received < s.Price) t.Sell($"I have received {s.Received}. {s.Due} is {s.Price}: {s.Price - s.Received} more and it is yours.");
         else { s.Sold = true; t.Acts.Add(new Act("sell", s.Due, Price: s.Price)); t.Sell($"Thank you. {s.Due} is yours for {s.Price}."); }
         return t.Done();
+    }
+
+    // SENDING THE PAIR BOUGHT TO AN ADDRESS IN THE UNIVERSE (2026-12-28: "send the Bora sunglasses to this universe address..."): only a pair that is paid leaves the shop.
+    // The address is kept as it is said.
+    private bool Sending(string text, Build b)
+    {
+        var order = Regex.Match(text, @"^\W*(?:please\s+|(?:can|could|will|would) you\s+(?:please\s+)?)?(?:send|ship|deliver|mail)\s+(.+)$", RegexOptions.IgnoreCase);
+        if (!order.Success) return false;
+        var parts = Regex.Split(order.Groups[1].Value, @"\bto\b", RegexOptions.IgnoreCase);
+        var what = parts[0].ToLowerInvariant();
+        var named = Pairs.FirstOrDefault(p => Has(what, $@"\b{p.Name.ToLowerInvariant()}\b"));
+        if (named is null && !Has(what, @"\b(it|them|these|glasses|sunglasses|pair|model|purchase)\b")) return false;
+        var address = parts.Length < 2 ? "" : string.Join("to", parts[1..]);
+        address = Regex.Replace(address.Trim(), @"^(?:(?:this|the|my|following)\s+)*(?:(?:universe|real[- ]world)\s+)?(?:address\b)?\s*(?:is\b)?[\s:,]*", "", RegexOptions.IgnoreCase).Trim().TrimEnd('.', '!', '?').Trim();
+        var s = b.S;
+        var pair = named?.Name ?? s.Due;
+        if (!s.Sold) b.Sell(pair is null ? "There is no paid pair to send yet. Which pair would you like?" : $"{pair} is not paid yet: make a transaction of {(s.Due == pair ? s.Price : Of(pair).Price)} to MMM mall, then I can send it.");
+        else if (pair != s.Due) b.Sell($"The pair you bought is {s.Due}, not {pair}.");
+        else if (s.SentTo is not null) b.Sell($"{s.Due} has already been sent to {s.SentTo}.");
+        else if (address.Length == 0) b.Sell($"To which address shall I send {s.Due}? Say: send it to, and the address.");
+        else
+        {
+            s.SentTo = address;
+            if (s.Worn == s.Due) s.Worn = null;
+            b.Acts.Add(new Act("send", s.Due, To: address));
+            b.Sell($"Thank you. {s.Due} is on its way to {address}.");
+        }
+        return true;
     }
 
     private sealed class Build(State s)

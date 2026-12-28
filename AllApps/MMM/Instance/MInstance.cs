@@ -239,6 +239,12 @@ public sealed class MInstance
         }
     }
 
+    // A thing of a Service, placed nowhere in the M-Instance until it is rendered somewhere (a pair a shop has sold, sent to an address in the Universe).
+    public void AddThing(string id, string holder)
+    {
+        lock (gate) items[id] = new Item { ID = id, DataType = "OSD-3DO-V1.5", Kind = "Object", Holder = holder };
+    }
+
     // The Messages in the inbox of a Process, with who sent each (the Process that owns the Message Item).
     public IReadOnlyList<(string ID, string From)> InboxWithSenders(string process)
     {

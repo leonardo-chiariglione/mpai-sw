@@ -2419,6 +2419,10 @@ function mallDo(a) {
   if (a.kind === 'takeoff') { mallShop.glasses?.removeFromParent(); mallShop.wearing = mallShop.glasses = null; }
   if (a.kind === 'view') window.mmmGhost?.(a.item === 'far');      // "from over there" is out of the body: the same view, steered the same way
   if (a.kind === 'light') mallShop.light = a;
+  if (a.kind === 'send') {      // the pair has left the shop: it is neither worn nor on the counter
+    if (mallShop.wearing === a.item) mallDo({ kind: 'takeoff' });
+    for (const o of mallShop.counter.children.filter(o => o.userData.pair === a.item)) mallShop.counter.remove(o);
+  }
 }
 async function mallSay(said) {
   const r = await fetch('mall/say', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: said }).then(x => x.ok ? x.json() : null).catch(() => null);
@@ -2434,6 +2438,13 @@ function shopAnswers(r) {
 // "LEO, MAKE A TRANSACTION OF 96 TO MMM MALL" (2026-12-28): the order is the User's, and it is carried out at once, from its Wallet to the shop's; the shop then says what it has received
 // Only a plain order moves money: not "do not pay", not a question, not what is only said of a payment.
 const mallPayment = said => (x => x && Number(x[2]))(said.match(/^(?:please\s+)?(make\s+(?:a\s+|the\s+)?(?:transaction|payment)|pay|transfer)\b\D*?(\d+)\D*\b(?:mall|shop|store)\b[^?]*$/i));
+// "LEO, SEND THE BORA SUNGLASSES TO ..." (2026-12-28): the order is the User's, which passes it to the shop, where the pair is
+const mallSending = said => /^(?:please\s+)?(?:send|ship|deliver|mail)\b.*\b(glasses|sunglasses|pair|model|it|them|purchase|alba|bora|cima|duna)\b/i.test(said);
+async function sendFromMall(said, order) {
+  deskShows(client.hName, said);
+  const r = await fetch('mall/say', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: order }).then(x => x.ok ? x.json() : null).catch(() => null);
+  return r ? shopAnswers(r) : { ok: false, text: 'The shop does not answer.' };
+}
 async function payMall(said, amount) {
   deskShows(client.hName, said);
   const txId = `Sale-${client.name}-${Date.now()}`;
@@ -2527,6 +2538,7 @@ async function deskUnderstand(said) {
   const own = addressed && client.hName && plain(m[1]) === plain(client.hName);
   if (own && /\b(where are you|your (exact )?(position|location))\b/i.test(m[2]) || (!addressed || /^thalia$/i.test(m[1])) && /\b(where am i|my (exact )?(position|location))\b/i.test(addressed ? m[2] : t)) return { ok: true, text: (own ? `${client.hName}: ` : '') + await exactPlace(own) };
   if (own && mallPayment(m[2])) return payMall(said.trim(), mallPayment(m[2]));
+  if (own && mallSending(m[2])) return sendFromMall(said.trim(), m[2]);
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m || (r && !r.to.length)) return { ok: false, text: heard };

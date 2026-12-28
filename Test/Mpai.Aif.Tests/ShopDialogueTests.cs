@@ -218,6 +218,36 @@ public class ShopDialogueTests(ITestOutputHelper output)
         Assert.Equal(acts, Acts(await shop.HeardAsync(said, s)));
     }
 
+    // 2026-12-28: the pair bought is sent to the address said, once, and only when it is paid
+    [Fact]
+    public async Task ThePaidPairIsSentToTheAddress()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("show me your glasses", s);
+        await shop.HeardAsync("I will take the Bora", s);
+        Assert.Contains("not paid yet", Text(await shop.HeardAsync("send the Bora sunglasses to 12 Rose Street, Turin", s)));
+        shop.Paid(90, s);
+        Assert.Contains("To which address", Text(await shop.HeardAsync("send me the Bora", s)));
+        Assert.Contains("not Alba", Text(await shop.HeardAsync("send the Alba to 12 Rose Street", s)));
+        var sent = await shop.HeardAsync("send the Bora sunglasses to this universe address: 12 Rose Street, Turin.", s);
+        Assert.Equal("send", Assert.Single(sent.Acts).Kind);
+        Assert.Equal("12 Rose Street, Turin", sent.Acts[0].To);
+        Assert.Contains("already been sent", Text(await shop.HeardAsync("send it to 1 Main Road", s)));
+    }
+
+    // the MMM carries the delivery out: the shop renders the pair at the address
+    [Fact]
+    public void TheShopRendersThePairAtTheAddress()
+    {
+        var m = new Mpai.Mmm.MInstance(Repository.Schemas);
+        m.AddService("MallShop");
+        m.AddThing("Pair-Bora", "MallShop");
+        var done = m.Perform("MallShop", new Mpai.Mmm.ProcessActionRequest { SourceProcessID = "MallShop", Action = "MU-Actuate", Complements = new Mpai.Mmm.Complements { Nil = "Pair-Bora", At = "12 Rose Street, Turin" } });
+        Assert.Equal(201, done.Http);
+        Assert.Equal("12 Rose Street, Turin", m.Get("RItem-Pair-Bora")?.Location);
+    }
+
     [Fact]
     public void AnInventedPriceOrPromiseIsNotSaid()
     {

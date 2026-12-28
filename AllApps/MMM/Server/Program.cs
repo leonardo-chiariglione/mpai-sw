@@ -302,6 +302,15 @@ app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
 // MMM MALL (M3373): what a visitor says in the eyewear shop (nothing: the visitor has just come in). Anna, when the visitor has an A-User of that name, comes to the shop; Pete,
 // the manager, comes only when called (2026-12-28: "the manager should not be seen together with anna").
 Mpai.Mmm.Server.Mall? mall = null;
+const string shopService = "MallShop";
+// A PAIR SENT TO AN ADDRESS IN THE UNIVERSE (2026-12-28): the shop renders it there as an R-Item, an MU-Actuate whose U-Location is the address
+void Deliver(string buyer, string pair, string address)
+{
+    var thing = $"Pair-{pair}-{buyer}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
+    m.AddThing(thing, shopService);
+    var done = m.Perform(shopService, new ProcessActionRequest { SourceProcessID = shopService, Action = "MU-Actuate", Complements = new Complements { Nil = thing, At = address } });
+    if (done.Http >= 400) throw new InvalidOperationException($"{pair} could not be sent: {done.Response.PaStatus.Code}");
+}
 app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
@@ -316,6 +325,8 @@ app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
                 if (aUsers?.Of(aUser) is { } agent)
                     _ = aUser.StartsWith("Anna", StringComparison.Ordinal) ? agent.AttendAsync("Mall", 0, -2.4, 0) : agent.WithdrawAsync("Mall", "MVS", 0, -40, 0);      // behind the shop, out of sight
         var answer = await mall.HeardAsync(caller, said);
+        foreach (var sent in answer["acts"]!.AsArray().Where(a => (string?)a!["kind"] == "send"))
+            Deliver(caller, (string)sent!["item"]!, (string)sent["to"]!);
         if (answer["acts"]!.AsArray().Any(a => (string?)a!["kind"] == "manager"))
             foreach (var aUser in staff.Where(a => a.StartsWith("Pete", StringComparison.Ordinal)))
                 if (aUsers?.Of(aUser) is { } agent) _ = agent.AttendAsync("Mall", 2.8, -2.4, 0);
@@ -324,7 +335,6 @@ app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
     catch (Exception e) { Console.WriteLine("Mall: " + e.Message); return Results.StatusCode(503); }
 });
 // THE SALE IS A TRANSACTION (M3373; 2026-12-28): the buyer's User pays MV$ to the shop; the shop takes what the M-Instance has as paid, once each.
-const string shopService = "MallShop";
 var taken = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
 void OpenShop() { m.AddService(shopService); m.OpenWallet(shopService, 0m); }
 if (m.Get("Mall") is not null) OpenShop();
