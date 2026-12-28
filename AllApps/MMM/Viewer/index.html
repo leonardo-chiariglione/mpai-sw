@@ -1693,14 +1693,10 @@ async function seatInMyCav(say) {
   } finally { seating = false; }
 }
 async function selfDriveNow(info) {
-  // The world is persistent (2026-12-18, the user: "I am no longer in the meeting room"): the Persona stays where the world has it; only the CAV is called. The person walks out to it.
-  const say = t => { client.say['MMM rides'] = t; };
+  // NOTHING IS CALLED THAT WAS NOT ASKED FOR (2026-12-28: "i never asked to cav to come"; RULES.md W31): the world opens where the Persona was left. The CAV comes when its User asks for it.
+  // One who is already aboard is put back in the driver's seat, as before.
   await pause(1500);
-  if (client.aboard) { await seatInMyCav(say); return; }
-  say('Calling your CAV: it comes to the front of your home in about a minute.');
-  const r = await callMyCav();
-  const inside = !!roomOf(client.at);
-  say(r.ok ? `Your CAV is in front of your home. ${inside ? 'When you want to ride, walk out of the building and' : 'Walk'} up to it and say "CAV, take me out for a ride".` : `MMM rides: ${r.text}`);
+  if (client.aboard) await seatInMyCav(t => { client.say['MMM rides'] = t; });
 }
 // BUSINESS MEETING (2026-12-16), the App's two modes by who presses it: the MMM Chair is asked for the meeting to create (title, guests, the time it starts) and then, like everybody else, is
 // taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
@@ -1774,6 +1770,15 @@ function placeLookedAt() {
   return best;
 }
 const THERE = /\b((?:take|drive|bring)\s+(?:me|us)|go|drive)((?:\s+\w+){0,2}?)\s+(?:over\s+)?there\b/i;
+// "CAV, ..." when one is not in it: one's own car is called; told only to come, it waits outside; told anything else, its User gets on and the car does it.
+async function toMyCav(words) {
+  if (client.aboard) return toTaxiCav(words);
+  if (!client.boardMine) return { ok: false, text: 'The CAVs are not ready yet.' };
+  client.say['CAV'] = 'Your car is being called: it takes about a minute.';
+  if (/^\s*(please\s+)?(come( here| to me| to the door)?|pick me up)\s*(please)?\s*[.!]*$/i.test(words)) return callMyCav();
+  const on = await client.boardMine(); if (!on.ok) return on;
+  return toTaxiCav(words);
+}
 async function toTaxiCav(words) {
   if (THERE.test(words)) {
     const place = lastPlace ?? placeLookedAt();
@@ -1899,7 +1904,7 @@ async function callMyCav() {
     const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
     if (!r || r.state === 'none') return { ok: false, text: r?.text ?? 'Nobody answers for the CAVs.' };
     if (r.state === 'coming' && !started) started = Date.now();      // its Process was just started: the vehicle is there, but the Process takes about a minute to listen
-    if (r.state === 'ready' && (!started || Date.now() - started > 50000)) return { ok: true, text: 'Your CAV is in front of your home: go out and say "CAV, take me out for a ride".' };
+    if (r.state === 'ready' && (!started || Date.now() - started > 50000)) return { ok: true, text: 'Your car is waiting outside your front door.' };
     await pause(3000);
   }
   return { ok: false, text: 'Your CAV did not come.' };
@@ -2490,7 +2495,8 @@ async function deskUnderstand(said) {
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m || (r && !r.to.length)) return { ok: false, text: heard };
   if (client.seated && client.askSecretary && (/^secretar/i.test(m[1]) || named(m[1]) || m[1] === secTo())) { const bar = barCommand(m[2]); if (bar) return bar; }
-  if (/^(taxi|taxy|cab|cav)$/i.test(m[1])) return toTaxiCav(m[2]);             // the CAV is addressed by itself, as an A-User is
+  if (/^cav$/i.test(m[1])) return toMyCav(m[2]);                               // "CAV" is one's own car: asked for, it comes (2026-12-28)
+  if (/^(taxi|taxy|cab)$/i.test(m[1])) return toTaxiCav(m[2]);                 // the taxi is addressed by itself, as an A-User is
   // THE SECRETARY IS ADDRESSED BY HER NAME (2026-12-17, the user: the same interaction as MMM Life, the first word and a comma is who it is for): in a meeting room, "Secretary, raise my hand"; her answer comes in The Response
   if (/^secretar(y|ie|io|ia)$/i.test(m[1])) return toSecretary(m[2]);
   const talk = m[2].toLowerCase().match(/^(?:talk|speak|answer|write|chat)(?: to me)? (?:in|by|with) (text|writing|voice|speech)$/);
