@@ -372,7 +372,10 @@ function taxiSides(g) {
       for (const row of grid) for (const p of row) pos.push(p.x, p.y, p.z);
       for (let r = 0; r < grid.length - 1; r++) for (let k = 0; k < N; k++) { const a = r * (N + 1) + k, b = a + 1, c = a + N + 1, e = c + 1; idx.push(a, b, c, b, e, c); }
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-      g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.15, metalness: 0.3, side: THREE.DoubleSide })));
+      // BLACK FROM OUTSIDE, GLASS FROM INSIDE (2026-12-28: from inside, the four windows were black boards). The patch's front face looks to -x: outwards on the left of the model, inwards on the other.
+      const [out, inside] = s < 0 ? [THREE.FrontSide, THREE.BackSide] : [THREE.BackSide, THREE.FrontSide];
+      g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.15, metalness: 0.3, side: out })));
+      g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x9fc0d8, roughness: 0.1, transparent: true, opacity: 0.12, depthWrite: false, side: inside })));
       const first = grid[0], last = grid[grid.length - 1];
       tube([...first, ...grid.slice(1).map(r => r[N]), ...[...last].reverse().slice(1), ...grid.slice(0, -1).reverse().map(r => r[0])], g, 0.013);
     }
