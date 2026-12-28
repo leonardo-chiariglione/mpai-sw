@@ -2397,12 +2397,21 @@ function mallGlasses(name) {
 function mallShow(names) {
   mallShop.counter.clear();
   names.forEach((name, i) => {
-    const g = mallGlasses(name); g.scale.setScalar(2.2); g.position.set(1.35 - i * 0.9, 1.11, 27.15); mallShop.counter.add(g);
+    const g = mallGlasses(name); g.scale.setScalar(2.2); g.position.set(1.35 - i * 0.9, 1.11, 27.15); g.userData.pair = name; mallShop.counter.add(g);
     const c = document.createElement('canvas'); c.width = 256; c.height = 64; const d = c.getContext('2d');
     d.fillStyle = '#1d2128'; d.fillRect(0, 0, 256, 64); d.fillStyle = '#fff'; d.font = '40px sans-serif'; d.textAlign = 'center'; d.fillText(name, 128, 46);
-    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) })); tag.scale.set(0.36, 0.09, 1); tag.position.set(g.position.x, 1.36, 27.15); mallShop.counter.add(tag);
+    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) })); tag.scale.set(0.36, 0.09, 1); tag.position.set(g.position.x, 1.36, 27.15); tag.userData.pair = name; mallShop.counter.add(tag);
   });
   if (!mallShop.counter.parent) scene.add(mallShop.counter);
+}
+// THE PAIR WORN IS SEEN TO BE WORN (2026-12-28: "Here is Alba on you" and nothing changed): it is no longer on the counter, and what is seen through one's own eyes takes
+// the colour of its lenses. From a distance it is seen on the Persona, in its own colours.
+let mallTint = null;
+function mallLenses(name) {
+  if (!name) { mallTint?.remove(); mallTint = null; return; }
+  if (!mallTint) { mallTint = document.createElement('div'); mallTint.style.cssText = 'position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply'; document.body.prepend(mallTint); }      // above the world, below the panels
+  const c = new THREE.Color(MALL_PAIRS[name].lens).lerp(new THREE.Color(0xffffff), 0.35);
+  mallTint.style.background = '#' + c.getHexString();
 }
 function mallDo(a) {
   if (a.kind === 'show') mallShow(a.items);
@@ -2427,7 +2436,7 @@ function mallFrame() {
     mallShop.in = inside;
     if (inside) { mallShop.was = { sky: hemi.color.getHex(), ground: hemi.groundColor.getHex(), hemi: hemi.intensity, sun: sun.intensity }; mallSay(''); }
     else {
-      mallShop.counter.clear(); mallDo({ kind: 'takeoff' }); mallShop.far = false; mallShop.light = null;
+      mallShop.counter.clear(); mallDo({ kind: 'takeoff' }); mallLenses(null); mallShop.far = false; mallShop.light = null;
       hemi.color.setHex(mallShop.was.sky); hemi.groundColor.setHex(mallShop.was.ground); hemi.intensity = mallShop.was.hemi; sun.intensity = mallShop.was.sun;
     }
   }
@@ -2442,6 +2451,8 @@ function mallFrame() {
     me.visible = true; me.position.set(client.x, 0, -client.y); me.rotation.y = Math.PI + yaw;
     camera.position.set(client.x, 1.55, -client.y).addScaledVector(ahead, 1.9); camera.lookAt(client.x, 1.45, -client.y);
   }
+  for (const o of mallShop.counter.children) o.visible = o.userData.pair !== mallShop.wearing;
+  mallLenses(mallShop.far ? null : mallShop.wearing);
   if (mallShop.glasses) {
     mallShop.glasses.visible = mallShop.far;
     const head = new THREE.Vector3(); let bone = null; me.traverse(o => { if (!bone && o.isBone && /head$/i.test(o.name)) bone = o; });
