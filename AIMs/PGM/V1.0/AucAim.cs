@@ -22,6 +22,7 @@ namespace Mpai.Pgm;
 // and the Portable Avatar. The partners DAC, USR, PAL and AUS (history) are not asked by A-User Control in this slice; the partners ask each other.
 public sealed class AucAim : PgmAim
 {
+    private readonly string _ahmIn;
     private readonly string _humanIn, _paResponse, _paIn, _cxtIn, _prcIn, _bknIn, _dacIn, _usrIn, _palIn, _aufIn, _ausIn;
     private readonly string _action, _paRequest, _cxtOut, _prcOut, _bknOut, _dacOut, _usrOut, _palOut, _aufOut, _humanOut, _ausOut;
 
@@ -94,7 +95,7 @@ public sealed class AucAim : PgmAim
 
     public AucAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _humanIn = In("PGM-HCM-V1.0"); _paResponse = In("MMM-PAC-V3.0"); _paIn = In("MMM-PAT-V3.0");
+        _humanIn = In("PGM-HCM-V1.0"); _paResponse = In("MMM-PAC-V3.0"); _paIn = In("MMM-PAT-V3.0"); _ahmIn = In("PGM-AHM-V1.0");
         _cxtIn = In(Auc.Cxt); _prcIn = In(Auc.Prc); _bknIn = In(Auc.Bkn); _dacIn = In(Auc.Dac); _usrIn = In(Auc.Usr); _palIn = In(Auc.Pal); _aufIn = In(Auc.Auf); _ausIn = In(Auc.Aus);
         _action = Out("MMM-ACT-V3.0"); _paRequest = Out("MMM-PAC-V3.0");
         _cxtOut = Out(Auc.Cxt); _prcOut = Out(Auc.Prc); _bknOut = Out(Auc.Bkn); _dacOut = Out(Auc.Dac); _usrOut = Out(Auc.Usr); _palOut = Out(Auc.Pal); _aufOut = Out(Auc.Auf);
@@ -111,6 +112,26 @@ public sealed class AucAim : PgmAim
     {
         if (_attitude is not null) control["SpatialOutput"] = _attitude.DeepClone();
         return control;
+    }
+
+    // The Response to a Process Action Request.
+    private void Answered(JsonObject paResponse, List<(string, JsonNode?)> outputs)
+    {
+        var ack = paResponse["PAStatus"] is JsonArray st && st.Any(s => s is JsonObject o && o.ContainsKey("Ack"));
+        var own = _awaitingId is not null && (string?)paResponse["ProcessActionID"] == _awaitingId;
+        if (own)
+        {
+            Record(_awaitingId!, paResponse);
+            _awaitingId = null;
+            Outcome = ack ? "done" : "failed";
+            _awaiting = null;
+            if (!ack) { _toRequest.Clear(); _speakAfter = false; }
+            else RequestNext(outputs);
+        }
+        var relayed = (JsonObject)paResponse.DeepClone(); relayed["Header"] = "MMM-PAC-V3.0";
+        outputs.Add((_personaOut, relayed));
+        var done = own && ack && _toRequest.Count == 0 && _awaitingId is null;
+        outputs.Add((_execOut, ExecReport(Session.Of(paResponse), relayed, ack ? (done ? "completed" : null) : "failed")));
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -342,24 +363,18 @@ public sealed class AucAim : PgmAim
         // The M-Instance's answer to a Process Action Request (for an MM-Animate: when the animation is over - the Persona has reached the place, the speech is said):
         // the next one is requested; when none is left, A-User Formation is asked for the speech, if it is still to come.
         // Every Response of the M-Instance goes on (to the Harmoniser and, as the Exec Report, to State Generation and Planning); one to a Request of A-User Control's own also moves its queue.
-        if (Read(message, _paResponse) is { } paResponse)
-        {
-            var ack = paResponse["PAStatus"] is JsonArray st && st.Any(s => s is JsonObject o && o.ContainsKey("Ack"));
-            var own = _awaitingId is not null && (string?)paResponse["ProcessActionID"] == _awaitingId;
-            if (own)
+        if (Read(message, _paResponse) is { } paResponse) Answered(paResponse, outputs);
+
+        // PGM-HCI: an AMS-HCI Message of the Autonomous Motion Subsystem is unpacked: a Response is taken as any other; the words it sends are for the passenger to be told.
+        if (Read(message, _ahmIn) is { } ahm)
+            foreach (var pa in (ahm["ProcessActions"] as JsonArray ?? []).OfType<JsonObject>())
             {
-                Record(_awaitingId!, paResponse);
-                _awaitingId = null;
-                Outcome = ack ? "done" : "failed";
-                _awaiting = null;
-                if (!ack) { _toRequest.Clear(); _speakAfter = false; }
-                else RequestNext(outputs);
+                if ((pa["PAStatus"] as JsonArray)?.Count > 0) { Answered(pa, outputs); continue; }
+                var words = string.Join(' ', (pa["RQ-Complements"] as JsonArray ?? []).OfType<JsonObject>()
+                    .SelectMany(c => c["Item"]?["MessageData"] as JsonArray ?? []).Select(d => (string?)d?["MessageData"]).OfType<string>()).Trim();
+                if (words.Length > 0 && _command is not null && _authorised)
+                    outputs.Add((_bknOut, Wording(Session.Of(_command), "Tell the passenger what the Autonomous Motion Subsystem says: " + words)));
             }
-            var relayed = (JsonObject)paResponse.DeepClone(); relayed["Header"] = "MMM-PAC-V3.0";
-            outputs.Add((_personaOut, relayed));
-            var done = own && ack && _toRequest.Count == 0 && _awaitingId is null;
-            outputs.Add((_execOut, ExecReport(Session.Of(paResponse), relayed, ack ? (done ? "completed" : null) : "failed")));
-        }
 
         if (Read(message, _aufIn) is { } auf && !Auc.IsRequest(auf))
         {

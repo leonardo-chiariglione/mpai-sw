@@ -3136,4 +3136,7 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 - Interpretation in Context can be told who can be spoken to: Context Descriptors with "Users: Leo, Anna, Pete; To: Pete" in DescrMetadata (a convention of the software; the PGM web page and the Context Descriptors schema have no element for it).
 - MMM Life services (N-103, 2026-12-28; a convention of the software, no schema or web page changed): MMM Item PoV answers "pov <ItemID>" and "state <ItemID>", Building Management and MMM Geometry "inside <x> <y>" and "closest <x> <y>", through Domain Access, only to a User with the Right.
 
-- 2026-12-28 PGM-DOM (Domain.json and the web page): requested operations ItemPointOfView and Geometry; Response ItemPointsOfView; PGM-DAC web page: Domain Access obtains them from MMM Item PoV and MMM Geometry. Schema committed 2026-12-28; not yet uploaded to the services site.
+- 2026-12-28 PGM-DOM (Domain.json and the web page): requested operations ItemPointOfView and Geometry; Response ItemPointsOfView; PGM-DAC web page: Domain Access obtains them from MMM Item PoV and MMM Geometry. Schema committed and uploaded 2026-12-28; published file checked.
+
+- 2026-12-28 PGM-HCI / PGM-RSP started, not committed, not tested: metadata 1PGM-HCI and 1PGM-RSP, schema PGM1 AMSHCIMessage.json (PGM-AHM), DAC port 2 for requests from outside. Open: who packs HCI Process Actions into AMS-HCI Messages; Remote HCI Message not connected; no web pages.
+- 2026-12-28 PGM-HCI packs Process Actions into AMS-HCI Messages (HRM, APG) and A-User Control unpacks them; HRM, APG, AUC have a new optional PGM-AHM port (web pages not updated).

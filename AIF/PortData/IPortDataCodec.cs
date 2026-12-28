@@ -73,6 +73,9 @@ public sealed class PortDataCodecs
             .Register(new JsonObjectCodec("OSD-IID-V1.5"))
             .Register(new JsonObjectCodec("CAV-AHM-V2.0"))
             .Register(new JsonObjectCodec("CAV-ERH-V2.0"))
+            // the AMS-HCI Message of PGM, and the Domain Request / Response that crosses the boundary of PGM-HCI
+            .Register(new JsonObjectCodec("PGM-AHM-V1.0"))
+            .Register(new JsonObjectCodec("PGM-DOM-V1.0"))
             // the Audio Scene Descriptors and the other scenes the Module of ASM gives (ASM-VCI.orch)
             .Register(new JsonObjectCodec("OSD-ASD-V1.5"))
             .Register(new JsonObjectCodec("OSD-SPO-V1.5"))

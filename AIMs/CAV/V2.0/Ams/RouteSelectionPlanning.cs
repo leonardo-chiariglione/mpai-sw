@@ -30,7 +30,11 @@ namespace Mpai.Cav.Ams;
 // (Relevance 1): an action of CAV-TEC (Reference HCIMessage.RequestedRoutes, HCIMessage.SelectedRouteID, HCIMessage.RouteCommand:<command>) and what it is about - a
 // place (a Way Point of the map) or a Route proposed (its Route ID). No schema of a request: only identifiers the AMS itself gave, turned here into what an AMS-HCI
 // Message would ask. What the AMS does is Domain Knowledge too: with the places, the Routes it proposed and the state of the Route driven, given again at each change.
-public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, IAimRunner
+//
+// PGM-RSP-V1.0 (2026-12-28) is this AIM with another message ("the only change is inside the message"): an AMS-HCI Message of PGM (PGM-AHM) carries Process Actions whose
+// text says what the passenger wants - a place, a kind of route, a command; each is acknowledged, and the Routes proposed and the state of the Route driven go back as the
+// text of an MM-Send. What the map does not name is asked of the Domain Access of Human-CAV Interaction.
+public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm = false) : IAimProcessor, IAimRunner
 {
     private const double ArrivedWithin = 15, Standing = 0.2, TooNear = 50;
     private RoadMap? map;
@@ -135,8 +139,9 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         }
     };
 
-    private static async Task Give(IAimPorts ports, JsonObject knowledge)
+    private async Task Give(IAimPorts ports, JsonObject knowledge)
     {
+        if (pgm) return;                                                              // PGM-RSP gives no Domain Knowledge
         try { await ports.WriteAsync(KnowledgeType, 1, knowledge.ToJsonString()); } catch (Exception) { }      // an L3 without the Port: nothing to give
     }
 
@@ -146,11 +151,22 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
     {
         var replan = false;
         string? command = null;
-        while (await ports.SelectAsync(-1, (AmsTypes.Map, 1), (AmsTypes.Hci, 1), (KnowledgeType, 1), (AmsTypes.Interaction, 1), (AmsTypes.Fed, 1), (AmsTypes.Data, 1)) is { } port)
+        (string, int)[] reads = pgm
+            ? [(AmsTypes.Map, 1), (PgmMessageType, 1), (DomainType, 1), (AmsTypes.Interaction, 1), (AmsTypes.Fed, 1), (AmsTypes.Data, 1)]
+            : [(AmsTypes.Map, 1), (AmsTypes.Hci, 1), (KnowledgeType, 1), (AmsTypes.Interaction, 1), (AmsTypes.Fed, 1), (AmsTypes.Data, 1)];
+        while (await ports.SelectAsync(-1, reads) is { } port)
         {
             if (await ports.ReadAsync(port.DataType, 1, 0) is not { } m) continue;
             var json = JsonNode.Parse(m.Json)!;
-            switch (port.DataType)
+            // PGM-RSP: what the text of the Process Actions asks is put in the form the passenger's request has below, and handled by the same rules
+            var type = port.DataType;
+            if (type == PgmMessageType || type == DomainType)
+            {
+                var asked = type == PgmMessageType ? await FromMessage(ports, json.AsObject()) : await FromDomain(ports, json.AsObject());
+                if (asked is null) continue;
+                (json, type) = (asked, KnowledgeType);
+            }
+            switch (type)
             {
                 case AmsTypes.Data:
                     // the black box, as AMS Memory keeps it: the AMS-MAS Message last sent, which this AIM's own records carry
@@ -378,6 +394,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
 
     private async Task Tell(IAimPorts ports, long ms, JsonObject amsMessage)
     {
+        if (pgm) { await TellPgm(ports, ms, amsMessage); await Record(ports, ms, amsMessage); return; }
         var id = $"AHM-A{++messages:D4}";
         await ports.WriteAsync(AmsTypes.Hci, 1, new JsonObject
         {

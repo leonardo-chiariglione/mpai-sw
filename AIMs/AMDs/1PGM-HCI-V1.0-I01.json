@@ -1,0 +1,1587 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "PGM-HCI-V1.0-I01",
+    "AIMInstID": "1PGM-HCI-V1.0-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "PGM-HCI-V1.0",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Execution": "Continuous",
+  "Description": "Human-CAV Interaction: the CAV converses with its one, known passenger and carries out the passenger's orders as an A-User does. It sends what concerns motion to the Autonomous Motion Subsystem as Process Actions, and gives that Subsystem access to its Domain Access.",
+  "InternalTypes": [],
+  "ExternalPorts": [{"Name": "AMSHCIMessageIn", "Direction": "Input", "DataType": "PGM-AHM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true, "Depth": 8},
+    {"Name": "AMSHCIMessageOut", "Direction": "Output", "DataType": "PGM-AHM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "DomainRequest", "Direction": "Input", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "DomainResponse", "Direction": "Output", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    
+    {
+      "Name": "HumanCommand",
+      "Direction": "Input",
+      "DataType": "PGM-HCM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "TextDescriptors",
+      "Direction": "Input",
+      "DataType": "MMC-TDO-V2.5",
+      "PortNumber": 1,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "SourceID",
+      "Direction": "Input",
+      "DataType": "string",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+
+    {
+      "Name": "Event",
+      "Direction": "Input",
+      "DataType": "MMM-EVT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "ProcessActions",
+      "Direction": "Input",
+      "DataType": "MMM-PAT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "TextObject",
+      "Direction": "Input",
+      "DataType": "OSD-BTO-V1.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioObject",
+      "Direction": "Input",
+      "DataType": "OSD-BAO-V1.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "VisualObject",
+      "Direction": "Input",
+      "DataType": "OSD-BVO-V1.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCAUSResponse",
+      "Direction": "Input",
+      "DataType": "PGM-UCS-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "SpeechObject",
+      "Direction": "Input",
+      "DataType": "OSD-BSO-V1.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "InteractionHistoryResponse",
+      "Direction": "Input",
+      "DataType": "PGM-IHI-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "StoredAvatarModel",
+      "Direction": "Input",
+      "DataType": "OSD-B3O-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "StoredSpeechModel",
+      "Direction": "Input",
+      "DataType": "AIP-MLO-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "PersonaAttitude",
+      "Direction": "Input",
+      "DataType": "OSD-OSA-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "StoredAvatarID",
+      "Direction": "Input",
+      "DataType": "OSD-IID-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "HumanCommandResponse",
+      "Direction": "Output",
+      "DataType": "PGM-HCM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Action",
+      "Direction": "Output",
+      "DataType": "MMM-ACT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+
+    {
+      "Name": "AUCAUSRequest",
+      "Direction": "Output",
+      "DataType": "PGM-UCS-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "InteractionHistoryRequest",
+      "Direction": "Output",
+      "DataType": "PGM-IHI-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Workflow",
+      "Direction": "Output",
+      "DataType": "MMC-WKF-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ProcessActions",
+      "Direction": "Output",
+      "DataType": "MMM-PAT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "DomainState",
+      "Direction": "Input",
+      "DataType": "MMC-STT-V2.5",
+      "PortNumber": 1,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "DomainGeometry",
+      "Direction": "Input",
+      "DataType": "OSD-LOC-V1.5",
+      "PortNumber": 1,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "DomainKnowledge",
+      "Direction": "Input",
+      "DataType": "MMC-DKN-V2.5",
+      "PortNumber": 1,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-AUC-V1.0-I01",
+        "AIMInstID": "1PGM-AUC-V1.0-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-FEN-V1.0-I01",
+        "AIMInstID": "1PGM-FEN-V1.0-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-CNV-V1.0-I01",
+        "AIMInstID": "1PGM-CNV-V1.0-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-ORD-V1.0-I01",
+        "AIMInstID": "1PGM-ORD-V1.0-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-APG-V1.0-I01",
+        "AIMInstID": "1PGM-APG-V1.0-I01"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-DAC-V1.0-I01",
+        "AIMInstID": "1PGM-DAC-V1.0-I01"
+      }
+    }
+  ],
+  "Topology": [{"Output": {"AIMInstID": "", "DataType": "PGM-AHM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-AUC-V1.0-I01", "DataType": "PGM-AHM-V1.0", "PortNumber": 1}},
+    {"Output": {"AIMInstID": "1PGM-APG-V1.0-I01", "DataType": "PGM-AHM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "", "DataType": "PGM-AHM-V1.0", "PortNumber": 1}},
+    {"Output": {"AIMInstID": "", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-DAC-V1.0-I01", "DataType": "PGM-DOM-V1.0", "PortNumber": 2}},
+    {"Output": {"AIMInstID": "1PGM-DAC-V1.0-I01", "DataType": "PGM-DOM-V1.0", "PortNumber": 2}, "Input": {"AIMInstID": "", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}},
+    
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-HCM-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-HCM-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "PGM-HRP-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-HRP-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMC-EXR-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-EXR-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-TEE-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-PRP-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-SRD-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-TDO-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "string",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "string",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-EVT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMM-EVT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 1
+      }
+    },
+
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-ACT-V3.0",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-PAC-V3.0",
+        "PortNumber": 3
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-RUL-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-RUL-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-RGT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-RGT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-EVT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-EVT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-HCM-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-HCM-V1.0",
+        "PortNumber": 1
+      }
+    },
+
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-UCC-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCC-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-UCR-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCR-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-UCK-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCK-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-UCD-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCD-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-UCU-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCU-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-UCP-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCP-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "PGM-UCF-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCF-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BAO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "OSD-BAO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BVO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "OSD-BVO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCC-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-UCC-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-CXD-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCR-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-UCR-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCK-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-UCK-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-KDA-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-KDA-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCD-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-UCD-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-KDA-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-KDA-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCU-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-UCU-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCP-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-UCP-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCF-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "PGM-UCF-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-FRS-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "PGM-FRS-V1.0",
+        "PortNumber": 3
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-PAT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMM-PAT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "MMM-PAT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-PAT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCS-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCS-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-UCS-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCS-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-CNV-V1.0-I01",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 3
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-IHI-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-OSA-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "OSD-OSA-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-B3O-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "OSD-B3O-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "AIP-MLO-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "AIP-MLO-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-IID-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "OSD-IID-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-EVT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-EVT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-PAT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-PAT-V3.0",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "MMC-WKF-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-RUL-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMM-RUL-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-RGT-V3.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMM-RGT-V3.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-EST-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 3
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 3
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 4
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 3
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 3
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 3
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 4
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 4
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 3
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 4
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 5
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 5
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "MMC-ONQ-V2.5",
+        "PortNumber": 4
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-STT-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-STT-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-LOC-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "OSD-LOC-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMC-DKN-V2.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "MMC-DKN-V2.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCT-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-UCT-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-FEN-V1.0-I01",
+        "DataType": "PGM-UCT-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCT-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCN-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-UCN-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-UCN-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCN-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCG-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-UCG-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-UCG-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCG-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCA-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-UCA-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-UCA-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCA-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCE-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-UCE-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-ORD-V1.0-I01",
+        "DataType": "PGM-UCE-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCE-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCH-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "PGM-UCH-V1.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-APG-V1.0-I01",
+        "DataType": "PGM-UCH-V1.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCH-V1.0",
+        "PortNumber": 1
+      }
+    }
+  ],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-HCI-V1.0-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Pgm.Hci",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.5 GB",
+      "Request": "1 GB",
+      "Maximum": "2 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Medium",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/"
+    }
+  ],
+  "StorageControl": "1PGM-AUC-V1.0-I01"
+}

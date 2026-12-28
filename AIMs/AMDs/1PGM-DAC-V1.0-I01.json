@@ -82,6 +82,8 @@
     {"Name": "DomainState", "Direction": "Input", "DataType": "MMC-STT-V2.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
     {"Name": "DomainGeometry", "Direction": "Input", "DataType": "OSD-LOC-V1.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
     {"Name": "DomainKnowledge", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "RequestFromOutside", "Direction": "Input", "DataType": "PGM-DOM-V1.0", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "ResponseToOutside", "Direction": "Output", "DataType": "PGM-DOM-V1.0", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
     {"Name": "RequestFromTranslation", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
     {"Name": "RequestFromPlanning", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
     {"Name": "RequestFromStateGeneration", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 3, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},

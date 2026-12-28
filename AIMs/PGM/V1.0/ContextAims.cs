@@ -360,13 +360,14 @@ public sealed class DacAim : PgmAim
     public JsonObject? Geometry { get; private set; }
     // The State of the domain, given with the Response to a Domain Request.
     public JsonObject? State { get; private set; }
-    private readonly string _auc, _domainIn, _query, _historyIn, _domainOut, _answer, _historyOut, _response, _stateIn, _geometryIn, _knowledgeIn;
+    private readonly string _auc, _domainIn, _query, _historyIn, _domainOut, _answer, _historyOut, _response, _stateIn, _geometryIn, _knowledgeIn, _outsideIn, _outsideOut;
 
     public DacAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _auc = In(Auc.Dac); _domainIn = In("PGM-DOM-V1.0"); _query = In("PGM-KDA-V1.0"); _historyIn = In("PGM-IHI-V1.0");
         _domainOut = Out("PGM-DOM-V1.0"); _answer = Out("PGM-KDA-V1.0"); _historyOut = Out("PGM-IHI-V1.0"); _response = Out(Auc.Dac);
         _stateIn = In("MMC-STT-V2.5"); _geometryIn = In("OSD-LOC-V1.5"); _knowledgeIn = In("MMC-DKN-V2.5");
+        _outsideIn = In("PGM-DOM-V1.0", 2); _outsideOut = Out("PGM-DOM-V1.0", 2);
         // The switchboard to the services of the domain: the requests of the dialogue AIMs (Translation, Planning, State Generation, Read-back & Acceptance, Execution, ports 1-5) and the
         // Ontology (port 6), one of the services; nothing is sent through them yet.
         for (var n = 1; n <= 6; n++) { _onqIn[n] = In("MMC-ONQ-V2.5", n); _onqOut[n] = Out("MMC-ONQ-V2.5", n); }
@@ -410,6 +411,18 @@ public sealed class DacAim : PgmAim
         return state;
     }
 
+    // The Response to a Domain Request: the geometry and the State of the domain.
+    private JsonObject DomainResponse(JsonObject d)
+    {
+        var r = new JsonObject { ["Header"] = "PGM-DOM-V1.0", ["Mode"] = "RS" };
+        Session.Of(d).Stamp(r);
+        r["SourceAIM"] = "PGM-DAC-V1.0"; r["Subject"] = (string?)d["Subject"] ?? "context";
+        r["QueryID"] = NewId("dom"); r["QueryTime"] = Time(); r["RequestID"] = (string?)d["QueryID"] ?? "";
+        if (Geometry is not null) r["LocationObject"] = Geometry.DeepClone();
+        if (StateNow() is { } state) { Session.Of(d).Stamp(state); r["State"] = state; }
+        return r;
+    }
+
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
@@ -429,15 +442,14 @@ public sealed class DacAim : PgmAim
             r["Outcome"] = "achieved";
             outputs.Add((_response, r));
         }
-        if (Read(message, _domainIn) is { } d && (string?)d["Mode"] == Auc.Request)
+        if (Read(message, _domainIn) is { } d && (string?)d["Mode"] == Auc.Request) outputs.Add((_domainOut, DomainResponse(d)));
+        // A Domain Request from outside the Module (PGM-HCI: PGM-RSP of the Autonomous Motion Subsystem): answered on its own Port, with the places of the geometry that its Targets name.
+        if (Read(message, _outsideIn) is { } od && (string?)od["Mode"] == Auc.Request)
         {
-            var r = new JsonObject { ["Header"] = "PGM-DOM-V1.0", ["Mode"] = "RS" };
-            Session.Of(d).Stamp(r);
-            r["SourceAIM"] = "PGM-DAC-V1.0"; r["Subject"] = (string?)d["Subject"] ?? "context";
-            r["QueryID"] = NewId("dom"); r["QueryTime"] = Time(); r["RequestID"] = (string?)d["QueryID"] ?? "";
-            if (Geometry is not null) r["LocationObject"] = Geometry.DeepClone();
-            if (StateNow() is { } state) { Session.Of(d).Stamp(state); r["State"] = state; }
-            outputs.Add((_domainOut, r));
+            var r = DomainResponse(od);
+            if (Geometry is not null && od["Targets"] is JsonArray targets)
+                r["ResolvedTargets"] = new JsonArray(Space.Named(Geometry, string.Join(" . ", targets.Select(t => (string?)t))).Select(x => (JsonNode)x.Id).ToArray());
+            outputs.Add((_outsideOut, r));
         }
         // the dialogue AIMs (Translation 1, Planning 2, State Generation 3, Read-back & Acceptance 4, Execution 5) ask what the ontologies hold; each is answered on its own Port
         for (var n = 1; n <= 5; n++)

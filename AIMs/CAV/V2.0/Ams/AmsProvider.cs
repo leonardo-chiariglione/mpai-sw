@@ -9,9 +9,9 @@ namespace Mpai.Cav.Ams;
 public sealed class AmsProvider : IAimProvider
 {
     public const string Fed = "1CAV-FED-V2.0-I01", Rsp = "1CAV-RSP-V2.0-I01", Psp = "1CAV-PSP-V2.0-I01",
-                        Msp = "1CAV-MSP-V2.0-I01", Toa = "1CAV-TOA-V2.0-I01", Amm = "1CAV-AMM-V2.0-I01";
+                        Msp = "1CAV-MSP-V2.0-I01", Toa = "1CAV-TOA-V2.0-I01", Amm = "1CAV-AMM-V2.0-I01", PgmRsp = "1PGM-RSP-V1.0-I01";
 
-    public bool CanCreate(string aimName) => aimName is Fed or Rsp or Psp or Msp or Toa or Amm;
+    public bool CanCreate(string aimName) => aimName is Fed or Rsp or PgmRsp or Psp or Msp or Toa or Amm;
 
     public string? ImplementationOf(string aimName) => CanCreate(aimName) ? typeof(AmsProvider).Assembly.Location : null;
 
@@ -23,6 +23,7 @@ public sealed class AmsProvider : IAimProvider
     {
         Fed => new FullEnvironmentDescription(aimName, settings),
         Rsp => new RouteSelectionPlanning(aimName),
+        PgmRsp => new RouteSelectionPlanning(aimName, true),
         Psp => new PathSelectionPlanning(aimName, settings),
         Msp => new MotionSelectionPlanning(aimName, settings, storage, privateStorage),
         Toa => new TrafficObstacleAvoidance(aimName, settings),

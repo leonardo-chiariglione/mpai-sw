@@ -11,7 +11,8 @@
   "Execution": "Continuous",
   "Description": "APA Generation: decides and forms what the A-User does and says. The A-Harmoniser decides which Actions and Process Actions are performed; the W-Harmoniser decides which sentence is uttered; A-User Formation forms the Portable Avatar that carries the speech and the animation of the Persona.",
   "InternalTypes": [],
-  "ExternalPorts": [
+  "ExternalPorts": [{"Name": "AMSHCIMessage", "Direction": "Output", "DataType": "PGM-AHM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    
     {
       "Name": "BasicKnowledgeAction",
       "Direction": "Input",
@@ -274,7 +275,8 @@
       }
     }
   ],
-  "Topology": [
+  "Topology": [{"Output": {"AIMInstID": "1PGM-HRM-V1.0-I01", "DataType": "PGM-AHM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "", "DataType": "PGM-AHM-V1.0", "PortNumber": 1}},
+    
     {"Output": {"AIMInstID": "1PGM-HRM-V1.0-I01", "DataType": "MMM-ACT-V3.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-AUF-V1.0-I01", "DataType": "MMM-ACT-V3.0", "PortNumber": 2}},
     {
       "Output": {

@@ -10,7 +10,8 @@
   "OnDegraded": "Continue",
   "Description": "Harmoniser",
   "InternalTypes": [],
-  "ExternalPorts": [
+  "ExternalPorts": [{"Name": "AMSHCIMessage", "Direction": "Output", "DataType": "PGM-AHM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    
     {
       "Name": "ExecutionAction",
       "Direction": "Input",

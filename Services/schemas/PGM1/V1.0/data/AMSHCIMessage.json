@@ -1,0 +1,17 @@
+{ "$schema":                "https://json-schema.org/draft/2020-12/schema",
+  "$id":                    "https://services.mpai.community/schemas/PGM1/V1.0/data/AMSHCIMessage.json",
+  "title":                  "AMS-HCI Message V1.0",
+  "description":            "The Data Type exchanged between the Autonomous Motion Subsystem (AMS) and Human-CAV Interaction (HCI): Process Actions, whose text says what is asked or told, and Events.",
+  "type":                   "object",
+  "additionalProperties":   false,
+  "required":               [ "Header", "AMSHCIMessageID", "AMSHCIMessageTime" ],
+
+  "properties":             {
+
+    "Header":               { "type": "string", "const": "PGM-AHM-V1.0" },
+    "AMSHCIMessageID":      { "type": "string" },
+    "AMSHCIMessageTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "ProcessActions":       { "type": "array", "description": "Process Actions: requests from HCI, responses and requests from AMS.", "items": { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" } },
+    "Events":               { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json" } },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }

@@ -19,7 +19,7 @@ namespace Mpai.Pgm;
 public sealed class HrmAim : PgmAim
 {
     public const string Report = "PGM-HRP-V1.0", Act = "MMM-ACT-V3.0", Pac = "MMM-PAC-V3.0", Wkf = "MMC-WKF-V2.5", Rul = "MMM-RUL-V3.0", Rgt = "MMM-RGT-V3.0", Evt = "MMM-EVT-V3.0";
-    private readonly string _execAct, _bknAct, _execPac, _bknPac, _personaPac, _event, _workflowIn, _rulesIn, _rightsIn, _actOut, _pacOut, _reportOut;
+    private readonly string _execAct, _bknAct, _execPac, _bknPac, _personaPac, _event, _workflowIn, _rulesIn, _rightsIn, _actOut, _pacOut, _reportOut, _ahmOut;
     private JsonObject? _workflow, _rules, _rights;
     private readonly Queue<(JsonObject Item, string Source, string Id)> _actions = new(), _requests = new();
     private readonly List<JsonObject> _decided = new();
@@ -31,7 +31,7 @@ public sealed class HrmAim : PgmAim
     {
         _execAct = In(Act, 1); _bknAct = In(Act, 2); _execPac = In(Pac, 1); _bknPac = In(Pac, 2); _personaPac = In(Pac, 3); _event = In(Evt);
         _workflowIn = In(Wkf); _rulesIn = In(Rul); _rightsIn = In(Rgt);
-        _actOut = Out(Act); _pacOut = Out(Pac); _reportOut = Out(Report);
+        _actOut = Out(Act); _pacOut = Out(Pac); _reportOut = Out(Report); _ahmOut = Out("PGM-AHM-V1.0");
         _auc = In(Auc.Hrm); _aucOut = Out(Auc.Hrm);   // the directive of A-User Control and the status that answers it
     }
 
@@ -102,7 +102,11 @@ public sealed class HrmAim : PgmAim
 
         var outputs = new List<(string, JsonNode?)>();
         if (_actions.Count > 0) { var (a, _, _) = _actions.Dequeue(); outputs.Add((_actOut, Stamp(a, session))); }
-        if (_requests.Count > 0) { var (r, _, _) = _requests.Dequeue(); outputs.Add((_pacOut, Stamp(r, session))); }
+        if (_requests.Count > 0) { var (r, _, _) = _requests.Dequeue(); var request = Stamp(r, session);
+            outputs.Add((_pacOut, request));
+            // PGM-HCI: what leaves the Module for the Autonomous Motion Subsystem leaves in an AMS-HCI Message
+            var message0 = new JsonObject { ["Header"] = "PGM-AHM-V1.0", ["AMSHCIMessageID"] = NewId("ahm"), ["AMSHCIMessageTime"] = Time(), ["ProcessActions"] = new JsonArray(request.DeepClone()) };
+            outputs.Add((_ahmOut, message0)); }
         if (_decided.Count > 0)
         {
             var report = new JsonObject { ["Header"] = Report };
