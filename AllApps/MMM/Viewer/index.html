@@ -2430,6 +2430,12 @@ async function mallSay(said) {
 }
 // what leaves the shop, and what is for Thalia or the Secretary, is read as everywhere else
 const forTheShop = said => !/^\W*(thalia|secretary)\b/i.test(said) && !/^\W*(?:[a-z]+\s*[,:]\s*)?(please\s+)?(go|walk|teleport|drive|run|take me)\b.*\b(to|into|home|out|outside)\b/i.test(said) && !/\b(leave|exit|get out of) (the )?(mall|shop|store)\b/i.test(said);
+// ONESELF SEEN IN THE SHOP (2026-12-28: "I should see leo in the shop" - from in front of him one saw the door and the street): the view is from the side of the shop, with
+// oneself, the counter and who serves in it
+function mallViewpoint() {
+  const b = W.buildings.find(x => x.id === 'Mall'), x = b.x + 4.4, y = b.y + 1.0, at = { x: b.x, y: b.y - 0.6 };
+  return { x, y, at, yaw: (Math.atan2(x - at.x, at.y - y) * 180 / Math.PI + 360) % 360 };
+}
 function mallFrame() {
   const inside = !!(W && client && client.at === 'Mall');
   if (inside !== mallShop.in) {
@@ -2449,7 +2455,7 @@ function mallFrame() {
   const yaw = client.yaw * Math.PI / 180, ahead = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
   if (mallShop.far) {      // the buyer looks at its own Persona from a distance
     me.visible = true; me.position.set(client.x, 0, -client.y); me.rotation.y = Math.PI + yaw;
-    camera.position.set(client.x, 1.55, -client.y).addScaledVector(ahead, 1.9); camera.lookAt(client.x, 1.45, -client.y);
+    const v = mallViewpoint(); camera.position.set(v.x, 1.8, -v.y); camera.lookAt(v.at.x, 1.2, -v.at.y);
   }
   for (const o of mallShop.counter.children) o.visible = o.userData.pair !== mallShop.wearing;
   // the Persona is seen from a distance, or out of the body: then the pair is seen on it, and what is seen is not seen through its lenses (2026-12-28: "leo does not wear sunglasses")
@@ -4037,6 +4043,7 @@ if (client) {
     if (client.ghost) { client.ghost = null; ghostBtn.textContent = 'Leave my body'; client.say['User'] = 'Back in your body.'; return; }
     const rad = client.yaw * Math.PI / 180;
     client.ghost = { x: client.x - Math.sin(rad) * 2.2, y: client.y + Math.cos(rad) * 2.2, eye: 2.0, yaw: (client.yaw + 180) % 360, pitch: -0.25 };
+    if (client.at === 'Mall') { const v = mallViewpoint(); Object.assign(client.ghost, { x: v.x, y: v.y, yaw: v.yaw, pitch: -0.2 }); }
     ghostBtn.textContent = 'Back in my body'; client.say['User'] = 'Out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. G brings you back.';
   }
   ghostBtn.addEventListener('click', e => { toggleGhost(); ghostBtn.blur(); });
