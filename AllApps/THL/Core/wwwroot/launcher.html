@@ -370,11 +370,21 @@ let lifeRun = null;
 function runOf(id, where) { return id === 'LIFE' ? (lifeRun && lifeRun.where === where ? lifeRun : undefined) : (catalogue.running || []).find(r => r.app === id && r.where === where); }
 const tellLife = message => { const f = $('#stFrame'); if (staged?.id === 'LIFE' && stagedUrl) f.contentWindow.postMessage(message, new URL(stagedUrl).origin); };
 // MY COMMAND AND THE RESPONSE (2026-12-07): one place for Thalia and for every App. What is typed there is sent with Enter; what was spoken is shown there as it was understood,
-// and may be changed and sent again. The arrows bring past commands back.
-const past = []; let pastAt = 0, heardLast = '';
-function heardIs(words) { if (words && words !== heardLast) { heardLast = words; $('#myCommand').value = words; if (past[past.length - 1] !== words) past.push(words); pastAt = past.length - 1; } }
+// and may be changed and sent again. The arrows bring past commands back: Up further back, Down forward to what was being typed; the last 50 of each account are kept in the browser (2026-12-28).
+const past = []; let pastAt = 0, heardLast = '', draft = '', pastRead = false;
+const pastKey = () => catalogue?.account?.email ? 'thalia-commands:' + catalogue.account.email : null;
+function readPast() {
+  const key = pastKey(); if (pastRead || !key) return; pastRead = true;
+  try { past.unshift(...JSON.parse(localStorage.getItem(key) || '[]')); past.splice(0, past.length - 50); } catch { }
+  pastAt = past.length;
+}
+function remember(words) {
+  readPast(); if (past[past.length - 1] !== words) past.push(words); past.splice(0, past.length - 50); pastAt = past.length; draft = '';
+  try { if (pastKey()) localStorage.setItem(pastKey(), JSON.stringify(past)); } catch { }
+}
+function heardIs(words) { if (words && words !== heardLast) { heardLast = words; $('#myCommand').value = words; remember(words); } }
 function sendCommand(text) {
-  if (past[past.length - 1] !== text) past.push(text); pastAt = past.length - 1; heardLast = text;
+  remember(text); heardLast = text;
   const frame = $('#stFrame');
   if (staged?.id === 'LIFE') { $('#answered').textContent = '...'; tellLife({ type: 'mmm-command', text }); }
   else if (staged && stagedUrl) { frame.contentWindow.postMessage({ Kind: 'thalia-command', Text: text }, new URL(stagedUrl).origin); }
@@ -385,7 +395,22 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.class
 $('#myCommand').onkeydown = e => {
   const box = e.target;
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const t = box.value.trim(); if (t) { sendCommand(t); box.select(); } }
-  else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && past.length) { e.preventDefault(); pastAt = Math.max(0, Math.min(past.length - 1, pastAt + (e.key === 'ArrowUp' ? -1 : 1))); box.value = past[pastAt]; }
+  else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+    readPast();
+    const up = e.key === 'ArrowUp';
+    // in a command of several lines the arrows move between the lines; past commands only from the first line (up) or the last (down)
+    if (up ? box.value.slice(0, box.selectionStart).includes('\n') : box.value.slice(box.selectionEnd).includes('\n')) return;
+    if (up ? !past.length : pastAt >= past.length) return;
+    e.preventDefault();
+    if (pastAt >= past.length) {
+      // the command just sent is still in the box: Up goes to the one before it
+      draft = box.value.trim() === past[past.length - 1] ? '' : box.value;
+      if (!draft && box.value.trim()) { draft = box.value; pastAt = past.length - 1; }
+    }
+    pastAt = Math.max(0, Math.min(past.length, pastAt + (up ? -1 : 1)));
+    box.value = pastAt < past.length ? past[pastAt] : draft;
+    box.setSelectionRange(box.value.length, box.value.length);
+  }
 };
 // "Thalia, start a meeting" (2026-12-09, the user: one entry, everything by command): the form of the meeting is the one the MMM Conference App had; its answer is said in the Response
 async function startMeetingByCommand(aUsers) {
