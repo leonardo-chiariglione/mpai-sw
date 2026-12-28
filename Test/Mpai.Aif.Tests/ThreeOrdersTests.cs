@@ -44,7 +44,11 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         public MInstance M = null!;
         private WebApplication app = null!;
         private HttpClient http = null!;
+        public HttpClient Http => http;
         private MeetingServices services = null!;
+        private readonly CancellationTokenSource over = new();
+        private Task pump = Task.CompletedTask;
+        public Func<HttpRequestMessage, bool>? Pretend;      // an answer of done to what is not done (StepCheckTests)
         public AUserAgent AnnaAgent = null!, PeteAgent = null!;
 
         private static JsonObject Profile(string user, string choice, JsonObject? account = null)
@@ -65,7 +69,10 @@ public class ThreeOrdersTests(ITestOutputHelper output)
             a.M.Catalogue = new HashSet<string>(["Female_Adult_01", "Medical_Female_01", "Medical_Male_01"], StringComparer.Ordinal);
             a.app = MmmServer.Build(a.M, "http://127.0.0.1:0");
             await a.app.StartAsync();
-            a.http = new HttpClient { BaseAddress = new Uri(a.app.Urls.First()) };
+            a.http = new HttpClient(new Pretending(a)) { BaseAddress = new Uri(a.app.Urls.First()) };
+            // the services that are asked where things are
+            var spatial = new SpatialServices(a.http, a.M, World.Load(Repository.Root));
+            a.pump = Task.Run(async () => { while (!a.over.IsCancellationRequested) { await spatial.PumpAsync(); await Task.Delay(50); } });
             var services = a.services = new MeetingServices(a.http, a.M);
             await services.StartAsync();
             var account = new JsonObject { ["AccountLevel"] = "Participant", ["Credential"] = "secret-1", ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = "Leo", ["LastName"] = "Rossi", ["Organisation"] = "MPAI", ["Email"] = "pete@example.com" }) };
@@ -92,6 +99,14 @@ public class ThreeOrdersTests(ITestOutputHelper output)
             for (var i = 0; i < 300 && !(a.AnnaAgent.Ready && a.PeteAgent.Ready); i++) await Task.Delay(100);
             Assert.True(a.AnnaAgent.Ready && a.PeteAgent.Ready, "the A-Users are not ready");
             return a;
+        }
+
+        private sealed class Pretending(Home home) : DelegatingHandler(new HttpClientHandler())
+        {
+            protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancel) =>
+                home.Pretend?.Invoke(request) == true
+                    ? new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new StringContent("{\"PAStatus\":{\"Code\":\"Ack\"}}", System.Text.Encoding.UTF8, "application/json") }
+                    : await base.SendAsync(request, cancel);
         }
 
         private AUserAgent Agent(string user, ILanguageModel model)
@@ -128,6 +143,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         {
             AnnaAgent?.Stop(); PeteAgent?.Stop();
             await Task.Delay(1500);
+            over.Cancel(); await pump;
             http.Dispose();
             await app.DisposeAsync();
             Meeting.Reset();

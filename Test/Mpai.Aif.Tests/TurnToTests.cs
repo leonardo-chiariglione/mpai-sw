@@ -1,7 +1,7 @@
 namespace Mpai.Aif.Tests;
 
 // "TURN TO THE DOOR" (2026-12-26): answered "I find no place of that name in this world". To turn is not to go: an A-User says it back and, on yes, turns where it stands.
-[Collection("AUserHost")]
+[Collection("MmmMeeting")]                       // it opens the home of MMM Life, whose state all these tests share: one at a time
 public class TurnToTests
 {
     // The one order the sentence gives to Pete, as Interpretation in Context reads it (M3369).

@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Threading.Channels;
 
+using Mpai.Mmm.Client;
 using Mpai.Pgm;
 using Mpai.Ua;
 using Mpai.Wdl;
@@ -26,19 +27,21 @@ public sealed partial class AUserAgent
     private OrderWorkflow? orderWorkflow;
 
     // THE VISITOR IS KEPT COMPANY UNTIL THE H-USER ARRIVES (2026-12-26, "entertain the visitor while I am getting there"): while the accepted Workflow waits for it, what others say is
-    // marked for the Module, which answers it all; when the H-User's Persona is in the home, the Event the Workflow waits for is given.
+    // marked for the Module, which answers it all; when the H-User's Persona is with the visitor, the Event the Workflow waits for is given.
     private CancellationTokenSource? company;
     private bool InCompany => company is { IsCancellationRequested: false };
     private void KeepCompany(JsonObject workflow)
     {
         if (((string?)workflow["WDL"])?.Contains("offer HumanArrived", StringComparison.Ordinal) != true) return;
-        company?.Cancel();
+        company?.Cancel(); left = false;
         var mine = company = CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
         _ = Task.Run(async () =>
         {
             try
             {
-                while (!HumanIsHome()) await Task.Delay(1000, mine.Token);
+                while (!await HumanIsWithVisitorAsync()) await Task.Delay(1500, mine.Token);
+                mine.Token.ThrowIfCancellationRequested();
+                left = true;
                 mine.Cancel();
                 await WriteAsync("MMM-EVT-V3.0", new JsonObject { ["Header"] = "MMM-EVT-V3.0", ["MInstanceID"] = m.ID, ["EventID"] = $"evt-{User}-{++made}", ["Offer"] = "HumanArrived", ["DescrMetadata"] = "my human is here" });
                 Say("A-User", "You are here: I leave you with your visitor.");
@@ -47,10 +50,41 @@ public sealed partial class AUserAgent
         });
     }
 
-    // Whether the H-User's Persona is inside the home this A-User is in (not on its doorstep).
-    private bool HumanIsHome() =>
-        m.HumanProcessOf(User) is { } human && (string?)m.InfoOf(human)?["Location"] is { } there && Where() is { } here
-        && !there.EndsWith("-Doorstep", StringComparison.Ordinal) && HomeOf(RoomOf(there)) is { } home && home == HomeOf(RoomOf(here));
+    // ONCE IT HAS LEFT THE H-USER WITH THE VISITOR IT SAYS NOTHING MORE TO THE VISITOR (N-103): what the Module still had to say to the visitor is dropped, and what the visitor says is the
+    // H-User's to answer, until the A-User is given another order or somebody else speaks to it.
+    private volatile bool left;
+    private const double With = 2.0;      // metres: the H-User has arrived when it is in the visitor's room and this close (RULES.md W26)
+
+    // WHETHER THE H-USER HAS ARRIVED (N-103, RULES.md W1): its Persona is in the home this A-User is in, in the same room as the visitor and within 2 m. The Points of View are asked of MMM Item
+    // PoV and the rooms of Building Management, both through Domain Access and in the name of this A-User; what is not answered is not so.
+    private async Task<bool> HumanIsWithVisitorAsync()
+    {
+        if (m.HumanProcessOf(User) is not { } human || (string?)m.InfoOf(human)?["Persona"] is not { } persona || await SpatialServices.PoVAsync(inside, m, User, persona) is not { } there) return false;
+        if (await SpatialServices.InsideAsync(inside, m, User, there) is not { } room || (bool?)room["Home"] != true) return false;
+        if (await SpatialServices.PoVAsync(inside, m, User, Persona) is not { } own || await SpatialServices.InsideAsync(inside, m, User, own) is not { } mine || (string?)mine["Building"] != (string?)room["Building"]) return false;
+        foreach (var visitor in await VisitorsAsync((string)room["Building"]!))
+            if (await SpatialServices.PoVAsync(inside, m, User, visitor) is { } at && await SpatialServices.InsideAsync(inside, m, User, at) is { } its
+                && (string?)its["Room"] == (string?)room["Room"] && Apart(there, at) <= With) return true;
+        return false;
+    }
+    private static double Apart(JsonObject a, JsonObject b)
+    {
+        double Of(JsonObject p, int i) => (double)p["PointOfView"]!["CartPosition"]![i]!;
+        return Math.Sqrt(Math.Pow(Of(a, 0) - Of(b, 0), 2) + Math.Pow(Of(a, 1) - Of(b, 1), 2));
+    }
+
+    // The visitors: the Personae this A-User sees in the home that are of another human. With nobody else there, another A-User of its human is the visitor.
+    private async Task<IReadOnlyList<string>> VisitorsAsync(string home)
+    {
+        var seen = await me.PerformAsync("MM-Capture", Uc2.C(at: home, with: Uc2.PointOfView("PoV-" + User)));
+        var others = (seen.Response.Complements?.With?.OfType<JsonObject>().FirstOrDefault()?["ItemValueOrRef"]?[0]?["Things"]?.AsArray().OfType<JsonObject>() ?? [])
+            .Where(t => (string?)t["Kind"] == "Persona" && (string?)t["Holder"] is { } h && h != User && h != m.HumanProcessOf(User)).ToList();
+        var strangers = others.Where(t => m.HumanOf((string)t["Holder"]!) != m.HumanOf(User)).ToList();
+        var visitors = strangers.Count > 0 ? strangers : others;
+        keptCompany = visitors.Select(t => (string)t["Holder"]!).ToHashSet(StringComparer.Ordinal);
+        return visitors.Select(t => (string)t["ID"]!).ToList();
+    }
+    private HashSet<string> keptCompany = [];      // the Users of those visitors
 
     // THE ID OF THE H-USER in the M-Instance (the User's Process ID, not the name it is called): the Source ID of what it says to this A-User (2026-12-21).
     private string HUserId() => m.HumanProcessOf(User) ?? "my H-User";
@@ -61,7 +95,7 @@ public sealed partial class AUserAgent
 
     // True when a Workflow is running and takes what was heard.
     private bool Publish(string kind, string words) => Orders.Publish(kind, words);
-    private void StopWorkflows() { orderWorkflow?.Stop(); company?.Cancel(); company = null; }
+    private void StopWorkflows() { orderWorkflow?.Stop(); company?.Cancel(); company = null; left = false; }
     private void RegisterEvents(DeviceRegistry devices) => Orders.Register(devices);
     private void RunPlan(JsonObject data) => Orders.Run(data);
 

@@ -299,11 +299,11 @@ public sealed class MInstance
         lock (gate) { models[itemId] = model; if (items.TryGetValue(itemId, out var it)) it.Model = model; }
     }
 
-    public void AddUser(string id, string humanId, IEnumerable<string>? owns = null)
+    public void AddUser(string id, string humanId, IEnumerable<string>? owns = null, bool autonomous = false)
     {
         lock (gate)
         {
-            processes[id] = new Process { ID = id, Kind = "User", HumanID = humanId, Token = NewToken() };
+            processes[id] = new Process { ID = id, Kind = "User", HumanID = humanId, Token = NewToken(), Autonomous = autonomous };
             foreach (var i in owns ?? []) if (items.TryGetValue(i, out var it)) it.Holder = id;
         }
     }
@@ -776,7 +776,7 @@ public sealed class MInstance
         {
             var outcome = PerformLocked(caller, rq);
             if (rq.Action != "MM-Capture")     // looking changes nothing: it is not the record of what happened
-                if (!Unlogged.Contains(rq.SourceProcessID)) activity.Add(new Activity(Clock().ToUnixTimeMilliseconds(), rq.SourceProcessID, rq.Action,
+                if (!Unlogged.Contains(rq.SourceProcessID) && !(rq.Action == "MM-Send" && (Asked.Contains(rq.SourceProcessID) || rq.Complements?.To is { } to && Asked.Contains(to)))) activity.Add(new Activity(Clock().ToUnixTimeMilliseconds(), rq.SourceProcessID, rq.Action,
                                           outcome.Response.DestinationProcessID, outcome.Http, outcome.Response.PaStatus.Code));
             return outcome;
         }
@@ -2258,6 +2258,7 @@ public sealed class MInstance
     // maximum; what was said or sounded (held for who is there to hear it) one hour. A route is in a Message: it goes with it. What a Service moves all the time (traffic lights)
     // is not logged.
     public HashSet<string> Unlogged { get; } = new(StringComparer.Ordinal);
+    public HashSet<string> Asked { get; } = new(StringComparer.Ordinal);      // the Services asked where things are, all the time: the questions and answers are not logged
     private static readonly TimeSpan MessageKept = TimeSpan.FromDays(1), ReadKept = TimeSpan.FromMinutes(10), LogKept = TimeSpan.FromDays(1), SoundKept = TimeSpan.FromHours(1);
 
     public void NoteRead(string process, string id)
@@ -2265,6 +2266,17 @@ public sealed class MInstance
         lock (gate)
             if (items.TryGetValue(id, out var it) && it.DataType == "MMM-MSG-V3.0" && it.ReadAt == 0 && (inboxes.GetValueOrDefault(process)?.Contains(id) ?? false))
                 it.ReadAt = Clock().ToUnixTimeMilliseconds();
+    }
+
+    // A question that was answered, and an answer that was read, are done with: they are dropped at once (2026-12-28: the places are asked of the services all the time).
+    public void Acted(string process, string id)
+    {
+        lock (gate)
+            if (items.TryGetValue(id, out var it) && it.DataType == "MMM-MSG-V3.0" && inboxes.GetValueOrDefault(process)?.Remove(id) == true && !inboxes.Values.Any(b => b.Contains(id)))
+            {
+                items.Remove(id);
+                foreach (var held in holdings.Values) held.Remove(id);
+            }
     }
 
     public int Discard()

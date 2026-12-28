@@ -18,6 +18,8 @@ public sealed class Apartment : IAsyncDisposable
     public MInstance M = null!;
     private WebApplication app = null!;
     private HttpClient http = null!;
+    private readonly CancellationTokenSource over = new();
+    private Task pump = Task.CompletedTask;
     public AUserAgent Agent = null!;
     public string Taught = "";
 
@@ -58,6 +60,9 @@ public sealed class Apartment : IAsyncDisposable
             Assert.Equal(200, (await me.PerformAsync("MM-Add", Uc2.C(Persona, at: "MVS", with: Uc2.SpatialAttitude("SA-Leo-A", 2, 0)))).Http);
         }
         await services.PumpAsync();
+        // the services that are asked where things are (N-104)
+        var spatial = new SpatialServices(a.http, a.M, World.Load(Repository.Root)); var over = a.over;
+        a.pump = Task.Run(async () => { while (!over.IsCancellationRequested) { await spatial.PumpAsync(); await Task.Delay(50); } });
         Assert.Equal(HUser, a.M.Get("Apt-Hall")!.Holder);
         if (inside) await a.IntoTheLivingRoomAsync();
         a.Agent = new AUserAgent(a.M, a.http, AUser, Persona, AUserAgents.PlacesOf(Repository.Root), AUserAgents.DoorsOf(Repository.Root), model, new SilentSynthesiser(), Repository.Root)
@@ -137,6 +142,7 @@ public sealed class Apartment : IAsyncDisposable
         await Task.Delay(1500);
         var state = M.SaveState();
         http.Dispose();
+        over.Cancel(); await pump;
         await app.DisposeAsync();
         Meeting.Reset();
         return state;

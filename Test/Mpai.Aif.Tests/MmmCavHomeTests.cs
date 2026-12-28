@@ -6,6 +6,7 @@ using Mpai.Mmm.Server;
 namespace Mpai.Aif.Tests;
 
 // EVERY PERSONAL CAV IS IN FRONT OF ITS OWNER'S HOME (2026-12-25).
+[Collection("MmmMeeting")]
 public class MmmCavHomeTests
 {
     [Fact]

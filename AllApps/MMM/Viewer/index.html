@@ -1838,19 +1838,10 @@ async function modelStepsRead(said, aUsers) {
   const asked = steps?.filter(s => !(/_body$/.test(s.do) && !/\bbody\b/i.test(said) || /full_screen$/.test(s.do) && !/screen/i.test(said)));
   return asked?.some(s => s.do === 'start_show' || s.do === 'stop_show') && !/screen/i.test(said) ? asked.filter(s => !screenStep(s)) : asked;
 }
-// WHERE, IN WORDS (2026-12-27, the user: "it should say the closest object", "mobile objects should be excluded"): the room, if in one, and the closest thing that does not move - a door,
-// the taxi rank or a building (measured to its walls); a door within 3 m is named rather than the building it belongs to. Aboard, it says so and names where the car is.
-function exactPlace(own) {
-  const x = client.x ?? 0, y = client.y ?? 0, room = roomOf(client.at), who = own ? 'I am' : 'You are';
-  const to = (name, ox, oy) => ({ name, d: Math.hypot(x - ox, y - oy) });
-  const doors = (W?.buildings ?? []).flatMap(b => (b.rooms ?? []).filter(r => r.door).map(r => to(`the door "${r.door.name}"`, r.door.x, r.door.y)));
-  const rank = W?.city?.taxiRank ? [to('the taxi rank', W.city.taxiRank.x, W.city.taxiRank.y)] : [];
-  const walls = (W?.buildings ?? []).map(b => { const [w, s, e, n] = b.footprint ?? [0, 0, 0, 0]; return { name: b.name, d: Math.hypot(Math.max(b.x + w - x, 0, x - b.x - e), Math.max(b.y + s - y, 0, y - b.y - n)) }; });
-  const byDistance = list => list.sort((a, b) => a.d - b.d)[0];
-  const door = byDistance([...doors]), near = door && door.d <= 3 ? door : byDistance([...doors, ...rank, ...walls]);
-  const car = !client.aboard ? '' : /^CAV-My/.test(client.aboard.taxi) ? `in ${own ? 'my' : 'your'} CAV, ` : `in ${client.aboard.taxi.replace('-', ' ')}, `;
-  const where = car || (room?.r ? `in ${room.r.name ?? room.r.id}, ` : '');
-  return near ? `${who} ${where}${near.d < 1.5 ? 'next to' : `${Math.round(near.d)} m from`} ${near.name}.` : `${who} ${where || `at ${client.at}`}.`;
+// WHERE (N-103, RULES.md W1): the page works nothing out. Its User asks MMM Item PoV for its Point of View and MMM Geometry for the closest thing that does not move; the words come from there.
+async function exactPlace(own) {
+  const r = await fetch('where' + (own ? '?own=true' : ''), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => null);
+  return r?.ok ? (await r.text()).trim() : 'Nobody answers about places now.';
 }
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; const whole = W?.buildings?.find(b => b.id === id && oneRoom(b)); return whole ? { b: whole, r: oneRoom(whole) } : null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
@@ -2204,7 +2195,7 @@ async function stepsOf(p, aUsers) {
   return modelSteps(p.words, aUsers);
 }
 // A QUESTION IS ANSWERED, NOT CARRIED OUT (H1): what this page knows - where its User is, whether a door is open.
-function ownAnswer(r) {
+async function ownAnswer(r) {
   const p = r.propositions[0];
   if (p?.action === 'where' && p.user === client.hName) return exactPlace(true);
   const door = p && /\bdoor$/i.test(p.user) ? doorSaid(p.user.toLowerCase()) : null;
@@ -2249,7 +2240,7 @@ async function checkWaiting() {
 }
 async function ownOrder(r, aUsers) {
   const own = t => ({ text: `${client.hName}: ${t}` });
-  if (!['instruct', 'request'].includes(r.function) && !(r.function === 'disconfirm' && r.propositions.length)) return { ok: true, ...own(/Question$/.test(r.function) ? ownAnswer(r) : r.function === 'inform' ? 'That is not an order: I have done nothing.' : 'I had asked nothing.') };
+  if (!['instruct', 'request'].includes(r.function) && !(r.function === 'disconfirm' && r.propositions.length)) return { ok: true, ...own(/Question$/.test(r.function) ? await ownAnswer(r) : r.function === 'inform' ? 'That is not an order: I have done nothing.' : 'I had asked nothing.') };
   const mine = inOrder(r, client.hName), todo = mine.filter(p => !p.negative);
   // WHEN SOMETHING HAPPENS (B2, 2026-12-27, the user: "it used to work"): what is said before the condition's action is done now, the rest waits for what happens
   const at = mine.findIndex(p => r.relations.some(l => l.type === 'Condition' && l.second === p.at));
@@ -2283,11 +2274,42 @@ async function ownOrder(r, aUsers) {
         .replace(/I could not take you there/i, 'I could not go there').replace(/You could not be taken there/i, 'I could not go there')
         .replace(/\byou are\b/gi, 'I am').replace(/\byour\b/gi, 'my').replace(/\byou have\b/gi, 'I have').replace(/\byou\b/gi, 'I');
       done.push(words.charAt(0).toUpperCase() + words.slice(1));
-      if (!x?.ok) return { ok: false, ...own(done.join(' ')) };
+      // NO STEP IS SAID TO BE DONE UNCHECKED (N-104): the world is asked; when it is not so, that is said, and what was to follow is not done
+      const wrong = x?.ok ? await stepWrong(step) : null;
+      if (turn !== halted) return { ok: true, silent: true };
+      if (wrong) done[done.length - 1] = `I could not ${p.words.replace(/^please /i, '')}: ${wrong}.`;
+      if (!x?.ok || wrong) {
+        const rest = todo.slice(todo.indexOf(p) + 1).map(q => q.words);
+        return { ok: false, ...own([...done, rest.length ? `I have not done the rest: ${rest.join(', then ')}.` : ''].filter(Boolean).join(' ')) };
+      }
     }
   }
   if (client.seated && mine.some(q => q.negative && /^sit/.test(q.action))) { await standUp(); done.push('I am standing.'); }
   return { ok: true, ...own(done.join(' ')) };
+}
+// WHETHER THE STEP IS DONE (N-104, RULES.md W1, W21): what the step was to bring about is asked of the services that hold it, by this page's User (step/check, as the A-Users ask); null when it is so,
+// else what is wrong. What the world holds nothing of is not asked: what is said, a meeting asked for, a car called, a stop, being out of one's body. The screen is the browser's.
+async function stepWrong(step) {
+  if (['say', 'stop', 'create_meeting', 'call_cav', 'leave_body', 'return_body'].includes(step.do)) return null;
+  if (/full_screen$/.test(step.do)) return inThalia || client.showFull || !!document.fullscreenElement === (step.do === 'full_screen') ? null : `the browser is ${document.fullscreenElement ? 'still' : 'not'} in full screen`;
+  let asked;
+  if (step.do === 'door') asked = { door: doorSaid(String(step.target ?? ''))?.id, open: !!step.open };
+  else if (/_show$/.test(step.do)) asked = { show: step.do === 'start_show' };
+  else if (client.aboard) asked = { on: client.aboard.taxi };
+  else { await sendPose(); asked = { on: null, in: client.loc, x: client.x, y: client.y, yaw: client.yaw }; }
+  const r = await fetch('step/check', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify(asked) }).catch(() => null);
+  const wrong = r?.ok ? (await r.text()).trim() || null : 'nobody answers where things are, so I cannot tell';
+  if (wrong && r?.ok && !asked.door && !('show' in asked)) await asTheWorldHasIt();
+  return wrong;
+}
+// The page took its User to be where the world does not have it: it takes the world's word.
+async function asTheWorldHasIt() {
+  const info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!info?.Location) return;
+  const seat = seatInfoOfWorld(info.Location), o = origin[info.Location] ?? [0, 0];
+  client.aboard = null; client.path = null; marker.visible = false;
+  if (seat) Object.assign(client, { loc: seat.s.id, at: seat.r.id, ox: seat.x, oy: seat.y, x: seat.x, y: seat.y, yaw: info.Yaw ?? seat.s.yaw, seated: true, sent: '' });
+  else Object.assign(client, { loc: info.Location, at: info.Location, ox: o[0], oy: o[1], x: o[0] + (info.X ?? 0), y: o[1] + (info.Y ?? 0), yaw: info.Yaw ?? client.yaw, seated: false, sent: '' });
 }
 async function peteStep(step) {
   const target = String(step.target ?? '');
@@ -2463,7 +2485,7 @@ async function deskUnderstand(said) {
   }
   // WHERE ARE YOU (2026-12-27): asked of my own User, or "where am I" asked of Thalia or of nobody, is answered from where the M-Instance has it
   const own = addressed && client.hName && plain(m[1]) === plain(client.hName);
-  if (own && /\b(where are you|your (exact )?(position|location))\b/i.test(m[2]) || (!addressed || /^thalia$/i.test(m[1])) && /\b(where am i|my (exact )?(position|location))\b/i.test(addressed ? m[2] : t)) return { ok: true, text: (own ? `${client.hName}: ` : '') + exactPlace(own) };
+  if (own && /\b(where are you|your (exact )?(position|location))\b/i.test(m[2]) || (!addressed || /^thalia$/i.test(m[1])) && /\b(where am i|my (exact )?(position|location))\b/i.test(addressed ? m[2] : t)) return { ok: true, text: (own ? `${client.hName}: ` : '') + await exactPlace(own) };
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m || (r && !r.to.length)) return { ok: false, text: heard };

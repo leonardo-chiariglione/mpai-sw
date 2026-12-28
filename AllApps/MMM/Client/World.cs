@@ -191,10 +191,22 @@ public static class World
         return way;
     }
     // Where the middle of a place is (metres of the world): a room, a building that is one room, the Square.
+    // (2026-12-28: a doorstep, a seat and the Proving Ground had no centre and were taken to be at the origin: who turned or stepped there was put somewhere else.)
     public static (double X, double Y) CentreOf(JsonObject world, string place)
     {
+        if (ProvingGround.Environment(world) is { } env && place == ProvingGround.ID) return ((double)env["x"]!, (double)env["y"]!);
         foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())
         {
+            foreach (var r in b["rooms"]!.AsArray().OfType<JsonObject>())
+            {
+                if (r["door"] is JsonObject d && place == (string?)r["id"] + "-Doorstep")
+                {
+                    var step = 0.9 * ((double?)d["outside"] ?? -1);
+                    return (string?)d["axis"] == "x" ? ((double)d["x"]! + step, (double)d["y"]!) : ((double)d["x"]!, (double)d["y"]! + step);
+                }
+                foreach (var s in (r["seats"] as JsonArray ?? []).OfType<JsonObject>())
+                    if ((string?)s["id"] == place) return ((double)b["x"]! + (double)r["x"]! + (double)s["x"]!, (double)b["y"]! + (double)r["y"]! + (double)s["y"]!);
+            }
             if ((string?)b["id"] == place) return ((double)b["x"]!, (double)b["y"]!);
             foreach (var r in b["rooms"]!.AsArray().OfType<JsonObject>())
                 if ((string?)r["id"] == place) return ((double)b["x"]! + (double)r["x"]!, (double)b["y"]! + (double)r["y"]!);

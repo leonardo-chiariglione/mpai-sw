@@ -266,8 +266,12 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
                     case "Execute":
                         var chosen = candidates.FirstOrDefault(x => x.Id == (selected ?? candidates.FirstOrDefault().Id));
                         if (chosen.Segments is null) { context.Report($"Execute: no Route {selected} proposed"); break; }
-                        (route, routeId) = (From(chosen.Segments, here), chosen.Id);
-                        await Drive(ports, ms);
+                        // the Route being driven is not ordered again (2026-12-28: "Yes, let's go" after it had set off): its state is told, no more
+                        if (status != "Executing" || routeId != chosen.Id)
+                        {
+                            (route, routeId) = (From(chosen.Segments, here), chosen.Id);
+                            await Drive(ports, ms);
+                        }
                         await State(ports, ms, "Executing");
                         break;
                     case "Resume" when route is not null && status == "Suspended":

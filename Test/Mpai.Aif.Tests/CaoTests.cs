@@ -290,7 +290,10 @@ public class CaoTests
         result["a place the map does not have"] = d.Said.Count > 0 && !AnyProposed(d, At(d, 0), At(d, 1)) ? "answered; no Route proposed" : "a Route proposed, or no answer";
         result["a place named ambiguously"] = !AnyProposed(d, At(d, 1), At(d, 2)) && Proposed(d, "W02", At(d, 2), At(d, 3)) ? "no station chosen until the passenger said which" :
                                               AnyProposed(d, At(d, 1), At(d, 2)) ? "a station chosen by the CAV" : "the station said not proposed";
-        result["a Route declined"] = d.MovedAt is null || d.MovedAt >= At(d, 5) ? "the CAV stays until another is agreed" : $"moved at {d.MovedAt:0.0} s";
+        // ONE ROUTE IS NO CHOICE (RULES.md W20): with one Route to the station the CAV sets off at once; with several it stands until one is chosen or agreed
+        var offered = (d.Decisions.FirstOrDefault(x => x.At >= At(d, 2) && x.At < At(d, 3) && x.What.StartsWith("Routes proposed", StringComparison.Ordinal)).What?.Split("to W02").Length ?? 1) - 1;
+        result["a Route declined"] = offered == 1 && d.MovedAt is not null || offered > 1 && (d.MovedAt is null || d.MovedAt >= At(d, 5))
+            ? "one Route sets off at once; a choice of Routes waits" : $"{offered} Route(s) offered; moved at {d.MovedAt:0.0} s";
         result["then the hospital"] = Proposed(d, "W20", At(d, 4), At(d, 5) + 1) && d.ArrivedAt is not null && !sim.Collided && Math.Abs(sim.EgoS - Hospital(sim)) < 15
                                       && d.ToldArrivalAt("Hospital")
             ? "driven to, arrived at, the arrival told" : $"{(sim.Collided ? "collision" : "no collision")}; {sim.EgoS - Hospital(sim):0.0} m from it; after the arrival said \"{d.ArrivalSaid}\"";

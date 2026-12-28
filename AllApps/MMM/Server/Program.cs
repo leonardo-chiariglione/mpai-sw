@@ -325,6 +325,23 @@ app.MapPost("/viewer/events", async (HttpContext ctx) =>
     var self = new HttpClient { BaseAddress = new Uri(app.Urls.First()) }; self.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
     using (self) return Results.Text(await Mpai.Mmm.Client.SpatialServices.AskAsync(self, m, caller, "events " + building) ?? "Nobody answers about the events now.");
 });
+// WHERE AM I, WHERE ARE YOU (N-103): asked by the person's own User, in its own name, of MMM Item PoV and MMM Geometry. own: the User speaks of itself ("I am"); otherwise it is told to the person.
+app.MapPost("/viewer/where", async (HttpContext ctx, bool? own) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    if ((string?)m.InfoOf(caller)?["Persona"] is not { } persona) return Results.Text(own == true ? "I am nowhere in the world." : "You are nowhere in the world.");
+    var self = new HttpClient { BaseAddress = new Uri(app.Urls.First()) }; self.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
+    using (self) return Results.Text(await Mpai.Mmm.Client.SpatialServices.WhereAsync(self, m, caller, persona, own == true ? "I am" : "You are", own == true ? "my CAV" : "your CAV"));
+});
+// WHETHER A STEP THE PERSON'S OWN USER TOOK IS DONE (N-104): the page says what the step was to bring about; the services that hold it are asked in the User's own name. Empty: it is so; else what is wrong.
+app.MapPost("/viewer/step/check", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    if ((string?)m.InfoOf(caller)?["Persona"] is not { } persona) return Results.Text("I am nowhere in the world");
+    if (await System.Text.Json.Nodes.JsonNode.ParseAsync(ctx.Request.Body) is not System.Text.Json.Nodes.JsonObject step) return Results.BadRequest();
+    var self = new HttpClient { BaseAddress = new Uri(app.Urls.First()) }; self.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
+    using (self) return Results.Text(await new Mpai.Mmm.Client.StepCheck(self, m, caller, persona).AskedAsync(step) ?? "");
+});
 app.MapPost("/viewer/auser/forget", (HttpContext ctx) =>                  // the App is started again: its A-Users remember no unfinished order
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();

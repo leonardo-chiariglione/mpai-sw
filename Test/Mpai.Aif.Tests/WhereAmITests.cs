@@ -7,6 +7,7 @@ using Xunit;
 namespace Mpai.Aif.Tests;
 
 // "WHERE ARE YOU" (2026-12-26): asked in the Library, Pete answered "I am outside the Apartment" - its position, counted from the middle of the room, was read as metres of the world.
+[Collection("MmmMeeting")]
 public sealed class WhereAmITests
 {
     [Theory]

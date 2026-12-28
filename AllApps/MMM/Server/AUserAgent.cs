@@ -328,7 +328,7 @@ public sealed partial class AUserAgent
     private string lastCommand = "";
     private async Task GiveAsync(string text)
     {
-        lastCommand = text;
+        lastCommand = text; left = false;
         if (goingsOf.TryRemove(text, out var said)) goings = said;      // a "yes" that follows says no going: the means stay those of the order
         Active();
         var hc = new JsonObject
@@ -449,21 +449,21 @@ public sealed partial class AUserAgent
         var world = World.Load(repo);
         var all = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>().Select(r => (Building: b, Room: r))).ToList();
         var from = Where();
-        if (from is null) { Say("A-User", "I am nowhere yet: I cannot sit."); return false; }
+        if (from is null) { NotDone("I am nowhere yet: I cannot sit."); return false; }
         bool Named((JsonObject Building, JsonObject Room) x) => x.Room["seats"] is JsonArray && (said.Contains(((string?)x.Room["name"] ?? "").ToLowerInvariant()) || (string?)x.Room["kind"] is { } k && said.Contains(k));
         var home = HomeOf(from);
         var target = all.Where(Named).OrderByDescending(x => (string?)x.Building["id"] == home).FirstOrDefault();
         if (seatId is not null && all.FirstOrDefault(x => x.Room["seats"] is JsonArray ss && ss.Any(q => (string?)q?["id"] == seatId)) is { Room: not null } owning) target = owning;
         if (target.Room is null && said.Contains("sofa")) target = all.FirstOrDefault(x => (string?)x.Room["kind"] == "living");
         if (target.Room is null) target = all.FirstOrDefault(x => x.Room["seats"] is JsonArray s && ((string?)x.Room["id"] == from || s.Any(q => (string?)q?["id"] == from)));
-        if (target.Room is null) { Say("A-User", "Where shall I sit? Say for example: sit down in the living room."); return false; }
+        if (target.Room is null) { NotDone("Where shall I sit? Say for example: sit down in the living room."); return false; }
         var name = ((string?)target.Room["name"] ?? "room").ToLowerInvariant();
         var taken = m.View().Split(", ").Select(v => v.TrimEnd('~')).Where(v => !v.StartsWith(Persona + "@", StringComparison.Ordinal)).Select(v => v[(v.IndexOf('@') + 1)..]).ToHashSet();
         // THE HUMAN'S OWN CHAIR (the one behind the desk) is taken only when the human asks for it.
         var mine = System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(on|in|at) my (own )?(chair|seat)\b");
         var seats = target.Room["seats"]!.AsArray().OfType<JsonObject>().Where(q => seatId is not null || ((bool?)q["own"] == true) == mine).ToList();
         var seat = (seatId is not null ? seats.FirstOrDefault(q => (string?)q["id"] == seatId) : null) ?? seats.FirstOrDefault(q => (string?)q["id"] == from) ?? seats.FirstOrDefault(q => !taken.Contains((string)q["id"]!));
-        if (seat is null) { Say("A-User", $"There is no free seat in the {name}."); return false; }
+        if (seat is null) { NotDone($"There is no free seat in the {name}."); return false; }
         var id = (string)seat["id"]!;
         var yaw = (double)seat["yaw"]!;
         // "in front of me": of the free seats, the one the human is looking at most directly; and, as with "facing me", turned to the human
@@ -486,13 +486,15 @@ public sealed partial class AUserAgent
                 yaw = (Math.Atan2(-((double)info["X"]! - x), (double)info["Y"]! - y) * 180 / Math.PI + 360) % 360;
             }
         }
-        if (GrantSeat is null || !await GrantSeat(User, Persona, id)) { Say("A-User", $"I was not given a seat in the {name}."); return false; }
+        if (GrantSeat is null || !await GrantSeat(User, Persona, id)) { NotDone($"I was not given a seat in the {name}."); return false; }
         var pa = $"PA-Sit-{Persona}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
         var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(Mpai.Mmm.Client.Meeting.LocationOfSeat(id))));
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw > 180 ? yaw - 360 : yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
-        if (r.Http is >= 200 and < 300 && IsSeatOfAMeetingRoom(id)) lastSeat = id;
-        if (r.Http is >= 200 and < 300) Did($"I am sitting in the {name}."); else Say("A-User", $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
-        return r.Http is >= 200 and < 300;
+        if (r.Http is < 200 or >= 300) return NotDone($"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        if (!await ShownAsync($"sit in the {name}", Check.AtAsync(id))) return false;
+        if (IsSeatOfAMeetingRoom(id)) lastSeat = id;
+        Did($"I am sitting in the {name}.");
+        return true;
     }
 
     private bool IsSeatOfAMeetingRoom(string place) =>
@@ -575,17 +577,18 @@ public sealed partial class AUserAgent
         if (it.Door) { it = it with { Place = RoomOf(Where() ?? "") }; }
         else if (!await ToPlaceAsync(it.Place, onFoot)) return;
         var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
-        if (self is null || Where() is null) { Say("A-User", "I do not know where I am."); return; }
+        if (self is null || Where() is null) { NotDone("I do not know where I am."); return; }
         double dx = (double)self["X"]! - it.X, dy = (double)self["Y"]! - it.Y, far = Math.Max(0.01, Math.Sqrt(dx * dx + dy * dy));
         double px = it.X + dx / far * it.Stand, py = it.Y + dy / far * it.Stand;
         var centre = World.CentreOf(World.Load(repo), it.Place);
         var yaw = MInstance.Heading(it.X - px, it.Y - py);
-        if (onFoot) await WalkAsync(it.Place, px - centre.X, py - centre.Y, yaw);
+        if (onFoot) { if (!await WalkAsync(it.Place, px - centre.X, py - centre.Y, yaw)) return; }
         else
         {
             await MayWalkAsync(it.Place);
             var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: it.Place, with: [DoorUseCase.Attitude($"SA-near-{User}-{++made}", px - centre.X, py - centre.Y, yaw)]));
-            if (r.Http is < 200 or >= 300) { Say("A-User", $"I could not go close to {named}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return; }
+            if (r.Http is < 200 or >= 300) { NotDone($"I could not go close to {named}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return; }
+            if (!await ShownAsync($"go close to {named}", Check.AtAsync(it.Place, px, py, yaw))) return;
         }
         Say("A-User", $"I am {(it.Door ? "at" : "close to")} {named}.");
     }
@@ -593,11 +596,11 @@ public sealed partial class AUserAgent
     private async Task CloseAsync(JsonObject door)
     {
         var id = (string)door["id"]!;
-        await ApproachAsync(id);
+        if (!await ApproachAsync(id)) return;
         await MayChangeAsync(id);
         var r = await me.PerformAsync("Property Change", Uc2.C(id, with: [OpenState(id, "Closed")]));
-        if (r.Http is >= 200 and < 300) Did($"{NameOfDoor(id)}: closed");
-        else Say("A-User", $"I could not close {NameOfDoor(id)}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        if (r.Http is >= 200 and < 300) { if (await ShownAsync($"close {NameOfDoor(id)}", Check.PropertyAsync(id, "OpenState", "Closed"))) Did($"{NameOfDoor(id)}: closed"); }
+        else NotDone($"I could not close {NameOfDoor(id)}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
     private static string Paced(int count, string way) => $"{(count == 1 ? "one step" : count + " steps")} {(way is "back" or "forward" ? way : way.StartsWith("away from ") ? "away from it" : way.StartsWith("towards ") ? "towards it" : "to the " + way)}";
@@ -606,13 +609,13 @@ public sealed partial class AUserAgent
     private async Task PaceAsync(int count, string way)
     {
         var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
-        if (Where() is not { } at || self is null) { Say("A-User", "I do not know where I am."); return; }
+        if (Where() is not { } at || self is null) { NotDone("I do not know where I am."); return; }
         double x = (double)self["X"]!, y = (double)self["Y"]!, yaw = (double?)self["Yaw"] ?? 0;
         // away from, or towards, a thing: it faces the way it goes
         var by = System.Text.RegularExpressions.Regex.Match(way, "^(away from|towards) (.+)$");
         if (by.Success)
         {
-            if (Toward(by.Groups[2].Value).Heading is not { } heading) { Say("A-User", $"I find no {by.Groups[2].Value} here."); return; }
+            if (Toward(by.Groups[2].Value).Heading is not { } heading) { NotDone($"I find no {by.Groups[2].Value} here."); return; }
             yaw = (heading + (by.Groups[1].Value == "towards" ? 0 : 180) + 360) % 360;
         }
         var toward = (yaw + way switch { "back" => 180, "left" => 90, "right" => -90, _ => 0 }) * Math.PI / 180;
@@ -625,12 +628,12 @@ public sealed partial class AUserAgent
             px = Math.Clamp(px, cx + (double)f[0]! + 0.35, cx + (double)f[2]! - 0.35);
             py = Math.Clamp(py, cy + (double)f[1]! + 0.35, cy + (double)f[3]! - 0.35);
         }
-        if (Math.Sqrt((px - x) * (px - x) + (py - y) * (py - y)) < 0.2) { Say("A-User", "Something is in the way."); return; }
+        if (Math.Sqrt((px - x) * (px - x) + (py - y) * (py - y)) < 0.2) { NotDone("Something is in the way."); return; }
         var centre = World.CentreOf(world, at);
         await MayWalkAsync(at);
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: at, with: [DoorUseCase.Attitude($"SA-pace-{User}-{++made}", px - centre.X, py - centre.Y, yaw)]));
-        if (r.Http is >= 200 and < 300) Say("A-User", $"I have made {Paced(count, way)}.");
-        else Say("A-User", $"I could not move: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        if (r.Http is >= 200 and < 300) { if (await ShownAsync($"make {Paced(count, way)}", Check.AtAsync(at, px, py, yaw))) Say("A-User", $"I have made {Paced(count, way)}."); }
+        else NotDone($"I could not move: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
     // The Persona turns where it stands: by a quarter or a half, or to a door, a person, or a place by its front door.
@@ -663,14 +666,14 @@ public sealed partial class AUserAgent
     private async Task TurnAsync(string what, string shown)
     {
         var (yaw, _, x, y) = Toward(what);
-        if (Where() is not { } at || yaw is not { } heading) { Say("A-User", $"I see nothing called {what} to turn to."); return; }
+        if (Where() is not { } at || yaw is not { } heading) { NotDone($"I see nothing called {what} to turn to."); return; }
         var world = World.Load(repo);
         heading = ((heading % 360) + 540) % 360 - 180;
         var centre = World.CentreOf(world, at);
         await MayWalkAsync(at);
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: at, with: [DoorUseCase.Attitude($"SA-turn-{User}-{++made}", x - centre.X, y - centre.Y, heading)]));
-        if (r.Http is >= 200 and < 300) Say("A-User", what is "left" or "right" or "around" or "round" ? $"I have turned {what}." : $"I am facing {shown}.");
-        else Say("A-User", $"I could not turn: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        if (r.Http is >= 200 and < 300) { if (await ShownAsync("turn", Check.AtAsync(at, x, y, heading))) Say("A-User", what is "left" or "right" or "around" or "round" ? $"I have turned {what}." : $"I am facing {shown}."); }
+        else NotDone($"I could not turn: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
     // The building that is not public (an apartment) the place is in, if any.
     private string? HomeOf(string place)
@@ -696,8 +699,12 @@ public sealed partial class AUserAgent
         var id = (string)spoken["AudioObjectID"]!;
         await MayAddAsync(place);
         var r = await me.PerformAsync("MM-Add", Uc2.C(id, at: place, with: [spoken, DoorUseCase.Attitude($"SA-{id}", 0, 0, 0)]));
-        if (r.Http is < 200 or >= 300) Console.WriteLine($"A-User {User}: not heard by others: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        // what was said aloud is where it can be heard; when it is not, its human is told, once until it is heard again
+        var wrong = r.Http is < 200 or >= 300 ? r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code : await Check.PlacedAsync(id, place);
+        if (wrong is not null) { Console.WriteLine($"A-User {User}: not heard by others: {wrong}"); if (!unheard) Say("A-User", "What I said could not be heard by the others."); }
+        unheard = wrong is not null;
     }
+    private bool unheard;
     // The room one is in: of a seat, the room it is in.
     private string RoomOf(string at) => System.Text.RegularExpressions.Regex.IsMatch(at, @"-S\d+$") ? m.Get(at)?.Location ?? at : at;
 
@@ -717,25 +724,26 @@ public sealed partial class AUserAgent
              .FirstOrDefault(r => (string?)r["id"] == room)?["door"] as JsonObject;
 
     // UP TO THE DOOR (2026-12-08): before a door is opened, closed or answered, the Persona walks to within reach of it, on its own side of it.
-    private async Task ApproachAsync(string doorId)
+    // False when it could not get there.
+    private async Task<bool> ApproachAsync(string doorId)
     {
         var world = World.Load(repo);
         var rooms = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>().Select(r => (B: b, R: r))).ToList();
         var found = rooms.FirstOrDefault(x => (string?)x.R["door"]?["id"] == doorId);
-        if (found.R is null || Where() is not { } at || Placed(m, User) is not { } info || info["X"] is null) return;
+        if (found.R is null || Where() is not { } at || Placed(m, User) is not { } info || info["X"] is null) return true;
         var door = (JsonObject)found.R["door"]!;
         double dx = (double)door["x"]!, dy = (double)door["y"]!;
-        if (Math.Sqrt(Math.Pow((double)info["X"]! - dx, 2) + Math.Pow((double)info["Y"]! - dy, 2)) <= 1.8) return;
+        if (Math.Sqrt(Math.Pow((double)info["X"]! - dx, 2) + Math.Pow((double)info["Y"]! - dy, 2)) <= 1.8) return true;
         var from = (string)door["from"]!; var to = (string)door["to"]!; var mine = RoomOf(at);
         // the side it is on: outside a front door, the doorstep; else the room of the two it is in, else the one behind the door
         var side = from == "MVS" ? (mine.EndsWith("-Doorstep", StringComparison.Ordinal) || mine == "MVS" ? to + "-Doorstep" : to) : mine == from ? from : to;
-        if (side.EndsWith("-Doorstep", StringComparison.Ordinal)) { if (mine != side) await WalkAsync(side, 0, 0, 0); return; }
+        if (side.EndsWith("-Doorstep", StringComparison.Ordinal)) return mine == side || await WalkAsync(side, 0, 0, 0);
         var r = rooms.FirstOrDefault(x => (string?)x.R["id"] == side);
-        if (r.R is null) return;
+        if (r.R is null) return true;
         double cx = (double)r.B["x"]! + (double)r.R["x"]!, cy = (double)r.B["y"]! + (double)r.R["y"]!;
         var length = Math.Max(0.01, Math.Sqrt(Math.Pow(cx - dx, 2) + Math.Pow(cy - dy, 2)));
         double px = dx + (cx - dx) / length * 1.2, py = dy + (cy - dy) / length * 1.2;
-        await WalkAsync(side, px - cx, py - cy, Math.Atan2(-(dx - px), dy - py) * 180 / Math.PI);
+        return await WalkAsync(side, px - cx, py - cy, Math.Atan2(-(dx - px), dy - py) * 180 / Math.PI);
     }
 
     // AT ITS POST (M3373, the MMM mall): the A-User is placed where its role is, without walking there.
@@ -745,19 +753,24 @@ public sealed partial class AUserAgent
         catch (Exception e) { Console.WriteLine($"A-User {User}: not at {place}: {e.Message}"); }
     }
 
-    private async Task WalkAsync(string place, double x, double y, double yaw, bool reported = true)
+    private async Task<bool> WalkAsync(string place, double x, double y, double yaw, bool reported = true)
     {
         foreach (var shut in m.ClosedBetween(Where(), place))
         {
-            await ApproachAsync(shut);
+            if (!await ApproachAsync(shut)) return false;
             await MayChangeAsync(shut);
-            await me.PerformAsync("Property Change", Uc2.C(shut, with: [OpenState(shut, "Open")]));
+            var opened = await me.PerformAsync("Property Change", Uc2.C(shut, with: [OpenState(shut, "Open")]));
+            if (opened.Http is < 200 or >= 300) return NotDone($"{NameOfDoor(shut)} is closed and I may not open it");
+            if (!await ShownAsync($"open {NameOfDoor(shut)}", Check.PropertyAsync(shut, "OpenState", "Open"))) return false;
         }
         await MayWalkAsync(place);
         var stream = new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["MInstanceID"] = m.ID, ["PortableAvatarID"] = $"pav-walk-{User}-{++made}" };
         var r = await me.PerformAsync("MM-Animate", Uc2.C(Persona, at: place, with: [stream, DoorUseCase.Attitude($"SA-walk-{User}-{made}", x, y, yaw)]));
-        if (r.Http is >= 200 and < 300) { if (reported && Since(0).LastOrDefault()?.Text != "going to the door") Did("going to the door"); await AnimatedAsync(Persona); }
-        else Say("A-User", $"I could not go to the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        if (r.Http is < 200 or >= 300) return NotDone($"I could not go to the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        if (reported && Since(0).LastOrDefault()?.Text != "going to the door") Did("going to the door");
+        await AnimatedAsync(Persona);
+        var (cx, cy) = InTheBuilding(place) ? World.CentreOf(World.Load(repo), place) : (0.0, 0.0);
+        return await ShownAsync("walk there", InTheBuilding(place) ? Check.AtAsync(place, cx + x, cy + y) : Check.AtAsync(place));
     }
 
     // ON FOOT the Persona goes door by door and is in each place as it crosses it, so that who is there sees it pass (2026-12-26: it was put in the place it was going to from the first
@@ -791,13 +804,16 @@ public sealed partial class AUserAgent
                 r = await me.PerformAsync("MM-Animate", Uc2.C(Persona, at: location, with: [walk, attitude]));
             }
             else r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: location, with: [attitude]));
-            if (r.Http is < 200 or >= 300) { Say("A-User", $"I could not go to {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return false; }
+            if (r.Http is < 200 or >= 300) { NotDone($"I could not go to {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return false; }
             if (onFoot) await AnimatedAsync(Persona);
+            if (!await ShownAsync($"go to {name}", point is null ? Check.AtAsync(location) : Check.AtAsync(location, tx, ty))) return false;
             if (door.Length > 0 && shut.Remove(door))
             {
                 await MayChangeAsync(door);
                 var opened = await me.PerformAsync("Property Change", Uc2.C(door, with: [OpenState(door, "Open")]));
-                if (opened.Http is >= 200 and < 300) Did($"opening {NameOfDoor(door)}"); else { Say("A-User", $"{NameOfDoor(door)} is closed and I may not open it"); return false; }
+                if (opened.Http is < 200 or >= 300) return NotDone($"{NameOfDoor(door)} is closed and I may not open it");
+                if (!await ShownAsync($"open {NameOfDoor(door)}", Check.PropertyAsync(door, "OpenState", "Open"))) return false;
+                Did($"opening {NameOfDoor(door)}");
             }
         }
         if (!onFoot) Did($"I am in {name}");
@@ -839,6 +855,12 @@ public sealed partial class AUserAgent
                             meeting = true;
                             if (!Audible((string?)t["At"])) continue;      // said where it cannot be heard
                             Say("Heard",words[OthersSpeech.SaidBy.Length..]);
+                            // left with the H-User, the visitor is the H-User's to answer (N-103)
+                            if (left)
+                            {
+                                if ((string?)t["Holder"] is { } speaker && keptCompany.Contains(speaker)) continue;
+                                left = false;
+                            }
                             if (InCompany) words = OthersSpeech.SaidBy + OthersSpeech.Company + words[OthersSpeech.SaidBy.Length..];
                             if (Publish("voice", words[OthersSpeech.SaidBy.Length..])) continue;
                             // the words are also an Event of the Module: the answer an Execution waits for ("offer Answer"), whose words fill {Answer} in what it says next
@@ -904,7 +926,7 @@ public sealed partial class AUserAgent
                 if ((string?)data["ExecutionResult"] is { } result && acceptedOf != commands)
                 {
                     acceptedOf = commands;
-                    if (result != "accepted") Say("A-User", $"I cannot do that ({result}).");
+                    if (result != "accepted") NotDone($"I cannot do that ({result}).");
                 }
                 break;
             case "MMM-PAC-V3.0":
@@ -927,6 +949,8 @@ public sealed partial class AUserAgent
                 {
                     // A NO, OR ANY WORD THAT ASKS NOTHING, CLOSES THE ORDER (2026-12-26: after "I do not know how to" every later order got "I am still on your last order" for five minutes)
                     if (!formed.TrimEnd().EndsWith('?')) acceptedOf = commands;
+                    Answered(formed);
+                    if (left) break;      // it was for the visitor, who is with the H-User now (N-103)
                     Say("A-User", formed, (string?)data["PortableAvatarID"]);
                     await AloudAsync(formed, data);
                 }
@@ -947,6 +971,7 @@ public sealed partial class AUserAgent
     // A Process Action Request of the Module, performed on the M-Instance as the A-User; its Response written back to the Module.
     private async Task PerformAsync(JsonObject pac)
     {
+        toBeTaken = false;
         Acted();                                    // something heard, and now something done: the order waited for it
         var kind = (string?)pac["DescrMetadata"] ?? "";
         if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"A-User {User} [perform] {kind} {DateTime.Now:HH:mm:ss.fff} walks={walks.Count} complements={pac["RQ-Complements"]?.ToJsonString()}");
@@ -954,6 +979,7 @@ public sealed partial class AUserAgent
         string? Of(string key) => rq.OfType<JsonObject>().Select(o => (string?)o[key]).FirstOrDefault(v => v is not null);
         var with = rq.OfType<JsonObject>().Select(o => o["Item"]).OfType<JsonObject>().Select(i => (JsonNode)i.DeepClone()).ToArray();
         MmmClient.Result r;
+        var shown = true;                           // the world shows what the Process Action was to do (N-104): when it does not, the Module is told that the step was not done and goes no further
         switch (kind)
         {
             case "MM-Animate":
@@ -975,16 +1001,16 @@ public sealed partial class AUserAgent
                 // THE PLACE BY THE DOOR, INSIDE (2026-12-18, "walk to the door": Anna left the room): the Persona walks up to the door on its own side and stays in the room
                 if (at is not null && at.EndsWith(PlnAim.ByDoor, StringComparison.Ordinal) && FrontDoorOf(at[..^PlnAim.ByDoor.Length]) is { } byDoor && (string?)byDoor["id"] is { } byDoorId)
                 {
-                    await ApproachAsync(byDoorId);
-                    Did("walking to the door");
-                    await AnswerAsync(pac, rq, true, "");
+                    var there = await ApproachAsync(byDoorId);
+                    if (there) Did("walking to the door");
+                    await AnswerAsync(pac, rq, there, "FaultyReq");
                     return;
                 }
                 // ON FOOT, BY A RIDE, OR THERE AT ONCE (2026-12-26): as the words of the order say
                 if (at is not null && Of("NilItem") is null && Where() is { } from && from != at)
                 {
                     var means = MeansTo(NameOfPlace(at).Replace("the ", ""));
-                    if (means == "Ride") { Say("A-User", "I cannot go by CAV yet"); await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
+                    if (means == "Ride") { NotDone("I cannot go by CAV yet"); await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                     await AnswerAsync(pac, rq, await GoAsync(from, at, means == "Foot", avatar), "InsRights");
                     return;
                 }
@@ -992,21 +1018,22 @@ public sealed partial class AUserAgent
                 if (at is not null)
                     foreach (var door in m.ClosedBetween(Where(), at))
                     {
-                        await ApproachAsync(door);
+                        if (!await ApproachAsync(door)) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                         await MayChangeAsync(door);
                         var opened = await me.PerformAsync("Property Change", Uc2.C(door, with: [OpenState(door, "Open")]));
-                        if (opened.Http is >= 200 and < 300) Did($"opening {NameOfDoor(door)}"); else Say("A-User", $"{NameOfDoor(door)} is closed and I may not open it");
+                        if (opened.Http is < 200 or >= 300 ? !NotDone($"{NameOfDoor(door)} is closed and I may not open it") : !await ShownAsync($"open {NameOfDoor(door)}", Check.PropertyAsync(door, "OpenState", "Open"))) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
+                        Did($"opening {NameOfDoor(door)}");
                     }
                 if (at is not null) await MayWalkAsync(at);
                 r = await me.PerformAsync("MM-Animate", Uc2.C(Of("NilItem") ?? Persona, at: at, with: [avatar.DeepClone()]));
-                if (r.Http is >= 200 and < 300) { if (at is not null) Did($"walking to {NameOfPlace(at)}"); await AnimatedAsync(Of("NilItem") ?? Persona); }
-                else Say("A-User", $"I could not {(at is null ? "do it" : "go to " + NameOfPlace(at))}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300) { if (at is not null) Did($"walking to {NameOfPlace(at)}"); await AnimatedAsync(Of("NilItem") ?? Persona); shown = at is null || await ShownAsync("go to " + NameOfPlace(at), Check.AtAsync(at)); }
+                else NotDone($"I could not {(at is null ? "do it" : "go to " + NameOfPlace(at))}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             case "Property Change":
                 // the Item as the Module names it (a door, by the name the human says) is the Item of that name
                 var item = Of("NilItem") is { } named ? doors.GetValueOrDefault(named, named) : null;
                 foreach (var w in with.OfType<JsonObject>().Where(w => (string?)w["Header"] == "MMM-IPR-V3.0")) w["ItemID"] = item;
-                if (item is not null) { await ApproachAsync(item); await MayChangeAsync(item); }
+                if (item is not null) { if (!await ApproachAsync(item)) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; } await MayChangeAsync(item); }
                 r = await me.PerformAsync("Property Change", Uc2.C(item, with: with));
                 // IN THE DOOR M-INSTANCE the door out of reach: the Persona walks to the Doorway and asks again
                 if (r.Http == 409 && r.Response.PaStatus.Code == "LocOOR" && Where() is { } now && !InTheBuilding(now) && m.Get(DoorUseCase.Door) is not null)
@@ -1014,21 +1041,28 @@ public sealed partial class AUserAgent
                     await WalkAsync(DoorUseCase.Doorway, 0, 0, 0);
                     r = await me.PerformAsync("Property Change", Uc2.C(item, with: with));
                 }
-                if (r.Http is >= 200 and < 300) Did($"{NameOfDoor(item ?? "")}: {StateIn(with)}"); else Say("A-User", $"I could not change {NameOfDoor(item ?? "")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300)
+                {
+                    var made = with.OfType<JsonObject>().SelectMany(w => (w["Properties"] as JsonArray ?? []).OfType<JsonObject>()).FirstOrDefault(p => p["Value"] is JsonValue v && v.TryGetValue<string>(out _));
+                    shown = item is null || made is null || await ShownAsync($"change {NameOfDoor(item)}", Check.PropertyAsync(item, (string)made["Name"]!, (string)made["Value"]!));
+                    if (shown) Did($"{NameOfDoor(item ?? "")}: {StateIn(with)}");
+                }
+                else NotDone($"I could not change {NameOfDoor(item ?? "")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // A SOUND THE A-USER MAKES (2026-12-01): "ring the bell" - an MM-Add of the bell's sound; a doorbell sounds inside, in the room behind the front door nearest to the A-User
             // (the entrance hall of the apartment); a knock, at that door too.
             case "MM-Add":
                 var what = Of("NilItem") ?? "";
                 var pcm = what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? DoorUseCase.Bell() : what.Equals("Knock", StringComparison.OrdinalIgnoreCase) ? DoorUseCase.Knock() : null;
-                if (pcm is null) { Say("A-User", $"I have no sound called {what}"); await AnswerAsync(pac, rq, false, "IncID"); return; }
+                if (pcm is null) { NotDone($"I have no sound called {what}"); await AnswerAsync(pac, rq, false, "IncID"); return; }
                 var hall = BehindNearestFrontDoor() ?? (Of("AtItem") is { } p2 ? places.GetValueOrDefault(p2, p2) : Where());
                 var sound = DoorUseCase.AudioObject($"{what}-{User}-{DateTime.UtcNow:yyyyMMddHHmmss}-{++made}", pcm, what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "a doorbell" : "a knock at the door");
                 var placed = (string)sound["AudioObjectID"]!;
                 await TurnToDoorAsync();
                 if (hall is not null) await MayAddAsync(hall);
                 r =await me.PerformAsync("MM-Add", Uc2.C(placed, at: hall, with: [sound, DoorUseCase.Attitude($"SA-{placed}", 0, 0, 0)]));
-                if (r.Http is >= 200 and < 300) Did(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking", pcm, placed); else Say("A-User", $"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300) { shown = await ShownAsync(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock", Check.PlacedAsync(placed, hall)); if (shown) Did(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking", pcm, placed); }
+                else NotDone($"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // THE A-USER TELLS ITS HUMAN SOMETHING (2026-12-01, as the door App, N-56): MU-Actuate of its Speech Object At the human's U-Location; the words go to the human's panel
             case "MU-Actuate":
@@ -1037,7 +1071,7 @@ public sealed partial class AUserAgent
                 r = await me.PerformAsync("MU-Actuate", Uc2.C(Of("NilItem"), at: uloc, with: speech is null ? [] : [speech.DeepClone()]));
                 var told = (string?)speech?["DescrMetadata"];   // the words the Speech Object says, as the Module gives them in it
                 if (r.Http is >= 200 and < 300) { if (told is not null) { var heard = $"say-{Interlocked.Increment(ref said)}"; toSpeak[heard] = told; Actuated.Enqueue(heard); Say("A-User", told, heard, rendered: true); } }
-                else Say("A-User", $"I could not tell you{(told is null ? "" : $" \"{told}\"")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                else NotDone($"I could not tell you{(told is null ? "" : $" \"{told}\"")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // THE A-USER SENDS ITS HUMAN A MESSAGE (2026-12-09, "tell me its identity" = "The Visitor is Leo."): MM-Send To the Process of the human behind it
             case "MM-Send":
@@ -1072,19 +1106,19 @@ public sealed partial class AUserAgent
                                 ? $"Yes, I have sent the notice to {Of2("guests")}."
                                 : $"I could not create the meeting: {answer}");
                     }
-                    else Say("A-User", $"I could not ask CreateMeeting: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                    else NotDone($"I could not ask CreateMeeting: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                     break;
                 }
                 r = await me.PerformAsync("MM-Send", Uc2.C(Of("NilItem"), to: recipient, with: message is null ? [] : [message.DeepClone()]));
                 var sentWords = Taxis.TextOf(message);
                 recipient = HUserName();
-                if (r.Http is >= 200 and < 300) Did($"Message to {recipient}: {sentWords}"); else Say("A-User", $"I could not send {recipient} the message \"{sentWords}\": {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300) { shown = Of("NilItem") is not { } sent || await ShownAsync("send the message", Check.PlacedAsync(sent, null)); if (shown) Did($"Message to {recipient}: {sentWords}"); } else NotDone($"I could not send {recipient} the message \"{sentWords}\": {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             default:
                 await AnswerAsync(pac, rq, false, "FaultyReq");      // not performed by this agent: the Module is told so
                 return;
         }
-        var ok = r.Http is >= 200 and < 300;
+        var ok = r.Http is >= 200 and < 300 && shown;
         await WriteAsync("MMM-PAC-V3.0", new JsonObject
         {
             ["Header"] = "MMM-PAC-V3.0", ["MInstanceID"] = m.ID, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),

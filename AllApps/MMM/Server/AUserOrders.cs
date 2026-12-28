@@ -14,7 +14,7 @@ public sealed partial class AUserAgent
     private OrderReader? ownReader;
 
     // One step of a sentence: what this A-User does itself, or words for its Module (Said is null).
-    private sealed record Step(string Text, OrderReader.Said? Said = null);
+    private sealed record Step(string Text, OrderReader.Said? Said = null, bool Ordered = false);      // Ordered: part of an order, which the Module says back, does, or says it cannot do
     private Queue<Step> joined = new();                                   // the steps still to be taken
     private int following;
     private string lastOrder = "";                                       // the last order as its human said it: what a lesson is about
@@ -66,7 +66,16 @@ public sealed partial class AUserAgent
                 if (!rejects) { await FirstAsync(read, bare); return; }
                 asking = true;
                 await TakeAsync(new("no"));
+                notDone = false;
                 joined = new Queue<Step>(StepsOf(read, bare));
+                return;
+            }
+            // WHERE IT IS, AND WHERE ITS HUMAN IS, is asked of MMM Item PoV and MMM Geometry (N-103, RULES.md W1), not worked out by the Module
+            if (read is { IsOrder: false, Propositions: [{ Action: "where" } asked, ..] } && (string.Equals(asked.User, Self, StringComparison.OrdinalIgnoreCase) || string.Equals(asked.User, HName, StringComparison.OrdinalIgnoreCase)))
+            {
+                var own = string.Equals(asked.User, Self, StringComparison.OrdinalIgnoreCase);
+                var persona = own ? Persona : m.HumanProcessOf(User) is { } human ? (string?)m.InfoOf(human)?["Persona"] : null;
+                Say("A-User", persona is null ? "You are nowhere in the world." : await SpatialServices.WhereAsync(inside, m, User, persona, own ? "I am" : "You are", own ? "the CAV" : "your CAV"));
                 return;
             }
             if (read is null || !read.IsOrder) { await TakeAsync(new(bare)); return; }
@@ -80,6 +89,7 @@ public sealed partial class AUserAgent
     private async Task FirstAsync(OrderReader.Reading read, string bare)
     {
         var steps = StepsOf(read, bare);
+        notDone = false;
         joined = new Queue<Step>(steps.Skip(1));
         if (steps.Count > 0) await TakeAsync(steps[0]);
     }
@@ -87,7 +97,7 @@ public sealed partial class AUserAgent
     private List<Step> StepsOf(OrderReader.Reading read, string bare)
     {
         var mine = read.Propositions.Select((p, i) => (Said: p, At: i)).Where(p => p.Said.IsAction && string.Equals(p.Said.User, Self, StringComparison.OrdinalIgnoreCase)).ToList();
-        if (mine.Count == 0) return read.Propositions.Any(p => p.IsAction) ? [] : [new(bare)];
+        if (mine.Count == 0) return read.Propositions.Any(p => p.IsAction) ? [] : [new(bare, null, true)];
         // first what is first (B1, B4), whatever the order in which it is said
         for (var turn = 0; turn < mine.Count; turn++)
             foreach (var r in read.Relations.Where(r => r.Type == Understanding.Before))
@@ -120,10 +130,24 @@ public sealed partial class AUserAgent
         {
             var going = of.Where(p => MeansOf(p.Action) is not null || p.Action is "go to" or "leave").Select(p => (p.Target, MeansOf(p.Action))).ToList();
             if (going.Count > 0) goingsOf[words] = going;
-            return new(words);
+            return new(words, null, true);
         }
     }
     private bool leavesOpen;      // "leave without closing the door" (H4)
+
+    // EACH STEP IS CHECKED BEFORE THE NEXT (N-104): the world is asked whether the step did what it says. A step that is not so is said not to have been done, and what was to follow it is not taken.
+    private StepCheck Check => check ??= new StepCheck(inside, m, User, Persona);
+    private StepCheck? check;
+    private volatile bool notDone;                                        // a step of the order in hand was not done
+    // WHAT THE MODULE CANNOT DO IS A STEP NOT DONE: given a step, it asks ("Shall I?"), acts, or says that it is already so; any other answer is that it will not be done.
+    private volatile bool toBeTaken;
+    private void Answered(string words)
+    {
+        if (toBeTaken && !words.TrimEnd().EndsWith('?') && !OrderVocabulary.Languages.Any(l => words.Contains(OrderVocabulary.Reply(l.Language, "AlreadySo"), StringComparison.OrdinalIgnoreCase))) notDone = true;
+        toBeTaken = false;
+    }
+    private bool NotDone(string words) { notDone = true; Say("A-User", words); return false; }
+    private async Task<bool> ShownAsync(string step, Task<string?> wrong) => await wrong is not { } why || NotDone($"I could not {step}: {why}.");
 
     private static string Spot(string target) => Regex.Replace(target, @"^\S+'s\s+", "").ToLowerInvariant();
     private string Who(string target) => string.Equals(target, HName, StringComparison.OrdinalIgnoreCase) ? "me" : Spot(target);
@@ -151,6 +175,13 @@ public sealed partial class AUserAgent
                 while (!stop.IsCancellationRequested && joined.Count > 0)
                 {
                     await Task.Delay(500);
+                    if (notDone)
+                    {
+                        var rest = joined.Select(s => s.Text).ToList();
+                        joined.Clear();
+                        Say("A-User", $"I have not done the rest: {string.Join(", then ", rest)}.");
+                        break;
+                    }
                     if (proposed is not null || !Idle) continue;
                     if (joined.TryDequeue(out var next)) await TakeAsync(next);
                 }
@@ -200,6 +231,7 @@ public sealed partial class AUserAgent
             if (pumping || !Idle) { if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"A-User {User} [busy] pumping={pumping} thinking={thinking} performing={performing} accepted={acceptedOf}/{commands} quiet={Environment.TickCount64 - Interlocked.Read(ref active)} ms"); orders.Enqueue(text); Say("A-User", "I am still on your last order; this one comes next."); Pump(); return; }
             pumping = true;
         }
+        toBeTaken = step.Ordered;
         try { await ObeyAsync(text); }
         finally { lock (orders) { pumping = false; if (orders.Count > 0) Pump(); } }
     }
@@ -212,8 +244,8 @@ public sealed partial class AUserAgent
         if (aboard is not null && (action is "leave" or "go to" || MeansOf(action) is not null))
         {
             // out of the car first; what else was ordered is then the Module's or its own, as always
-            await LeaveCavAsync();
-            if (action == "leave") { Say("A-User", "I am out of the CAV."); return true; }
+            var isOut = await LeaveCavAsync(action == "leave");
+            if (action == "leave") { if (isOut) Say("A-User", "I am out of the CAV."); return true; }
             if (!Own(p)) return false;
         }
         var shown = target == "me" ? "you" : m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().Any(t => (string?)t["Kind"] == "Persona" && string.Equals(((string?)t["Holder"])?.Split('-')[0], p.Target, StringComparison.OrdinalIgnoreCase)) ? p.Target : "the " + target;
@@ -230,12 +262,12 @@ public sealed partial class AUserAgent
                 Propose(Regex.Replace(p.Words, @"\b(me|my)\b", x => x.Value.ToLowerInvariant() == "me" ? "you" : "your", RegexOptions.IgnoreCase), async () =>
                 {
                     try { if (sitsIn is null || await ToPlaceAsync(sitsIn, false)) await SitAsync(p.Words.ToLowerInvariant()); }
-                    catch (Exception e) { Say("A-User", $"I could not sit: {e.Message}"); }
+                    catch (Exception e) { NotDone($"I could not sit: {e.Message}"); }
                 });
                 return true;
             case "leave":
                 if (FrontDoorHere() is not { } hall) return false;
-                Propose("go out and leave the door open", async () => { if (await ToPlaceAsync(hall + "-Doorstep", false)) Say("A-User", "I am outside, and the door is open."); });
+                Propose("go out and leave the door open", async () => { if (await ToPlaceAsync(hall + "-Doorstep", false) && (FrontDoorOf(hall)?["id"] is not { } left || await ShownAsync("leave the door open", Check.PropertyAsync((string)left!, "OpenState", "Open")))) Say("A-User", "I am outside, and the door is open."); });
                 return true;
             case "stand up":
                 if (Seated() is not { } from) { Say("A-User", "I am already standing."); return true; }
@@ -244,18 +276,18 @@ public sealed partial class AUserAgent
             case "turn left" or "turn right" or "turn around" or "turn to":
                 var toward = action == "turn to" ? target : action[5..];
                 var (heading, facing, _, _) = Toward(toward);
-                if (heading is null) Say("A-User", $"I see nothing called {p.Target} to turn to.");
+                if (heading is null) NotDone($"I see nothing called {p.Target} to turn to.");
                 else if (action == "turn to" && Math.Abs(((heading.Value - facing) % 360 + 540) % 360 - 180) < 20) Say("A-User", $"I am already facing {shown}.");
                 else Propose(action == "turn to" ? $"turn to {shown}" : action, () => TurnAsync(toward, shown));
                 return true;
             case "close":
                 var door = Regex.IsMatch(target, @"\bdoor$") ? DoorSaid(target) : null;
-                if (door is null) Say("A-User", Regex.IsMatch(target, @"\bdoor$") ? $"I see no {target}." : $"I cannot close the {target}.");
+                if (door is null) NotDone(Regex.IsMatch(target, @"\bdoor$") ? $"I see no {target}." : $"I cannot close the {target}.");
                 else if (!IsOpen((string)door["id"]!)) Say("A-User", $"The {target} is already closed.");
                 else Propose($"close the {target}", () => CloseAsync(door));
                 return true;
             case "stand in front of" or "stand behind" or "stand between":
-                if (Beside(action, p.Target) is not { } spot) { Say("A-User", $"I see nothing called {p.Target} here."); return true; }
+                if (Beside(action, p.Target) is not { } spot) { NotDone($"I see nothing called {p.Target} here."); return true; }
                 var where = action == "stand between" ? p.Target : shown;
                 Propose($"{action} {where}", () => PlaceAsync(spot, false, $"I am {(action == "stand between" ? "between" : action[6..])} {where}."));
                 return true;
@@ -299,7 +331,7 @@ public sealed partial class AUserAgent
     private async Task StandUpAsync(string seat)
     {
         var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
-        if (self is null) { Say("A-User", "I do not know where I am."); return; }
+        if (self is null) { NotDone("I do not know where I am."); return; }
         var yaw = (double?)self["Yaw"] ?? 0;
         var a = yaw * Math.PI / 180;
         var room = RoomOf(seat);
@@ -368,6 +400,8 @@ public sealed partial class AUserAgent
     {
         await MayWalkAsync(place);
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: place, with: [DoorUseCase.Attitude($"SA-own-{User}-{++made}", x, y, yaw > 180 ? yaw - 360 : yaw)]));
-        Say("A-User", r.Http is >= 200 and < 300 ? done : $"I could not {what}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        if (r.Http is < 200 or >= 300) { NotDone($"I could not {what}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return; }
+        var centre = World.CentreOf(World.Load(repo), place);
+        if (await ShownAsync(what, Check.AtAsync(place, centre.X + x, centre.Y + y, yaw))) Say("A-User", done);
     }
 }
