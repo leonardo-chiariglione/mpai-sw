@@ -198,6 +198,17 @@ public sealed class ShopDialogue
             return true;
         }
 
+        // A CHEAPER PAIR IS ANOTHER PAIR, NOT A DISCOUNT (2026-12-28: "do you have a cheaper one?" was answered with the discount policy)
+        if (Has(t, @"\b(cheaper|less expensive) (one|ones|pair|model|glasses|sunglasses)\b|\b(something|anything|any|what|which|do you have|have you got|show)\b[^.?!]*\b(cheaper|less expensive)\b")
+            && !Has(t, @"\b(discount|price|make (it|them)|give me a|take|buy)\b"))
+        {
+            var than = (s.Worn ?? s.Talked) is { } held ? Of(held) : s.Shown.Count > 0 ? s.Shown.Select(Of).MinBy(p => p.Price)! : Pairs.MaxBy(p => p.Price)!;
+            var less = Pairs.Where(p => p.Price < than.Price).OrderByDescending(p => s.Use is not null && p.Uses.Contains(s.Use)).ThenByDescending(p => p.Price).ToList();
+            if (less.Count == 0) b.Sell($"{than.Name}, at {than.Price}, is the least expensive we have.");
+            else Show(b, less, $"Yes, cheaper than {than.Name}: {string.Join("; ", less.Select(Describe))}.");
+            return true;
+        }
+
         if (Has(t, @"\b(discount|cheaper|reduction|better price|lower (the )?price|reduce the price|money off|too (expensive|much|dear|pricey)|\d+ ?(%|percent|per cent) off)\b"))
         {
             var p = s.Worn ?? s.Talked;

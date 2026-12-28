@@ -152,6 +152,23 @@ public class ShopDialogueTests(ITestOutputHelper output)
         Assert.Contains("Bora is 90: make a transaction of 90 to MMM mall", Text(t));
     }
 
+    [Theory]
+    [InlineData("do you have  a cheaper one?")]
+    [InlineData("Is there anything less expensive?")]
+    [InlineData("show me a cheaper pair")]
+    public async Task ACheaperPairIsNotADiscount(string said)
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("try Duna", s);
+        var t = await shop.HeardAsync(said, s);
+        Assert.Matches("cheaper than Duna: Bora", Text(t));
+        Assert.DoesNotContain("discount", Text(t));
+        await shop.HeardAsync("try Bora", s);
+        Assert.Contains("least expensive", Text(await shop.HeardAsync(said, s)));
+        Assert.Contains("regular purchases", Text(await shop.HeardAsync("can you make it cheaper?", s)));
+    }
+
     [Fact]
     public void AnInventedPriceOrPromiseIsNotSaid()
     {
