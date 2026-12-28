@@ -3,7 +3,7 @@
     "Description": "You show the **picture of an object** and ask a **question** about it, spoken or typed in English. The App **identifies** the object and answers the question; the answer is shown on the screen and the avatar **says it**. You can go on with other pictures until you say you have **finished**. The App uses two small models, **YOLOX** to say what the object is and a small **language model** to answer: **do not expect too much**. The language model does **not see the picture**.",
     "WhatItDoes": "You show the **picture of an object** and ask a **question** about it, spoken or typed in English. The App **identifies** the object and answers the question; the answer is shown on the screen and the avatar **says it**. You can go on with other pictures until you say you have **finished**. The App uses two small models, **YOLOX** to say what the object is and a small **language model** to answer: **do not expect too much**. The language model does **not see the picture**.",
     "Manual": [
-        "Press **Run** and wait until the App shows its Start button (starting may take a minute or two).",
+        "Press **Start** and wait until the App shows its own Start button (starting may take a minute or two).",
         "Press **Start**. The microphone opens only when you choose **Voice** (Thalia gives the App the microphone chosen in **Devices**).",
         "The avatar asks whether you want to ask a question about an object in a picture: **say** yes or no, or **type** it and press Enter.",
         "**Choose** a picture of the object from the list, or give one of your own: it appears on the page.",

@@ -4,7 +4,7 @@
     "WhatItDoes": "Human-CAV Interaction lets you talk with a Connected Autonomous Vehicle as its passenger, in a window of its own that uses the camera and the microphone of this PC. The CAV asks whether you want a ride, recognises you from your face and your voice, and then converses with you through its avatar. It accepts a passenger it knows: register first, on this PC, with the App Register for access. The CAV then checks your face and your voice, as Qualify for access does.",
     "Manual": [
         "Register first, on this PC, with the App Register for access: the CAV knows you from that.",
-        "Press Run: Thalia starts the App's Controller and opens the Human-CAV Interaction window.",
+        "Press Start: Thalia starts the App's Controller and opens the Human-CAV Interaction window.",
         "When the window says Ready, press Start: the avatar welcomes you.",
         "The avatar asks whether you want a ride: look at the camera and answer yes or no aloud.",
         "If you say no, or nothing is understood, the avatar says Maybe on another occasion and stops.",
@@ -16,7 +16,7 @@
     ],
     "WebManual": [
         "**Register** first with the Register for access application: the CAV knows you from that.",
-        "Press **Run** and wait until the App shows its Start button (starting may take some time because Models may need to be loaded).",
+        "Press **Start** and wait until the App shows its own Start button (starting may take some time because Models may need to be loaded).",
         "Press **Start** and **allow** the microphone and the camera if the browser asks. The **Voice** button must be blue for the CAV to hear you; with **Text**, type your answers and press Enter.",
         "The avatar welcomes you and asks whether you want a ride: **look** at the camera and **answer** yes or no.",
         "If you say yes, **look** at the camera and **say** your passphrase when asked.",

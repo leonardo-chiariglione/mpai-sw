@@ -3,10 +3,10 @@
     "Description": "Hold an Avatar-Based Videoconference as its organiser: the people you invite sit with you at a round table as avatars, and a Secretary takes the minutes.\n*At the start*:\n• The organiser creates the conference, select their avatar, and invites participants\n• Participants register and select their avatars.\n*During the videoconference:*\n• Receives participant Avatars’ and Virtual Meeting Secretary’s Avatar Descriptors.\n• Produces subtitles of speakers speaking a different language.",
     "WhatItDoes": "You open a videoconference on this PC and chair it. Up to four people sit at a round table as avatars and hear each other from where they sit; a Secretary, an avatar of her own, writes the minutes as they speak or chat. At the end everybody can take the minutes, and your copy stays in your Downloads folder.",
     "Manual": [
-        "Press **Run**: Thalia starts the Avatar Conference Server on this PC and opens the conference page, with your name as you registered with Thalia.",
+        "Press **Start**: Thalia starts the Avatar Conference Server on this PC and opens the conference page, with your name as you registered with Thalia.",
         "Click the **avatar** you want to be, choose the **language** you speak and press **Join**: you sit at the table.",
         "Then the **Invite participants** form appears in the Organiser panel: give the **title**, tick the people of the MPAI list and/or type other **emails**, add a message and press **Invite**. The email tells each guest to go to Thalia and run the **Avatar Conference App**. With **Send now** ticked the emails are sent through your Outlook; otherwise they are saved there as drafts for you to read and send.",
-        "The guests join from their Thalia: **Apps**, **Avatar**, **Avatar Conference App**, **Run**. Up to four people sit at the round table.",
+        "The guests join from their Thalia: **Apps**, **Avatar**, **Avatar Conference App**, **Start**. Up to four people sit at the round table.",
         "Speak: the others hear you from your seat. Drag with the mouse, or use the arrow keys, to look left or right; **Mute** silences your microphone.",
         "In the Organiser panel: **Secretary** on or off decides whether the minutes are taken; **Ask to leave** removes a participant.",
         "The minutes and the chat are on the right; everybody sees the minutes grow.",

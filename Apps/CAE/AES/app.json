@@ -6,7 +6,7 @@
     "Description": "**Add Emotion to Speech** takes a **sentence** spoken in a flat voice and gives it the **emotion** you choose, as **strong** as you want. You hear your sentence again, spoken with that emotion, and you can try **other emotions** and other sentences as many times as you like. The App works in **English**, and the emotion is made by a **table of rules**, not by a neural network: **do not expect too much**, the result is a demonstration of the idea and may sound less natural than a real speaker.",
     "WhatItDoes": "**Add Emotion to Speech** takes a **sentence** spoken in a flat voice and gives it the **emotion** you choose, as **strong** as you want. You hear your sentence again, spoken with that emotion, and you can try **other emotions** and other sentences as many times as you like. The App works in **English**, and the emotion is made by a **table of rules**, not by a neural network: **do not expect too much**, the result is a demonstration of the idea and may sound less natural than a real speaker.",
     "Manual": [
-        "Press **Run** and wait until the App shows its Start button (starting may take a minute or two).",
+        "Press **Start** and wait until the App shows its own Start button (starting may take a minute or two).",
         "Press **Start**. The microphone opens only when you choose **Voice** (Thalia gives the App the microphone chosen in **Devices**).",
         "The avatar **asks for a sentence** and the list of sample files appears.",
         "**Say** a sentence in a flat voice, without emotion, or **choose** one of the sample files instead.",

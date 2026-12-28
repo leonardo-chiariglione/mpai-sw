@@ -3,7 +3,7 @@
     "Description": "You choose a **picture** and ask a **question** about it, spoken or typed in English. The App looks at the picture and the avatar **speaks the answer**. You can go on with other pictures until you say you have **finished**. The App uses a small, general model, **BLIP**, made for questions about images: **do not expect too much**. It is good at short questions about what is visible, and it answers with a word or a few words; it can be wrong.",
     "WhatItDoes": "You choose a **picture** and ask a **question** about it, spoken or typed in English. The App looks at the picture and the avatar **speaks the answer**. You can go on with other pictures until you say you have **finished**. The App uses a small, general model, **BLIP**, made for questions about images: **do not expect too much**. It is good at short questions about what is visible, and it answers with a word or a few words; it can be wrong.",
     "Manual": [
-        "Press **Run** and wait until the App shows its Start button (starting may take a minute or two).",
+        "Press **Start** and wait until the App shows its own Start button (starting may take a minute or two).",
         "Press **Start**. The microphone opens only when you choose **Voice** (Thalia gives the App the microphone chosen in **Devices**).",
         "The avatar asks whether you want to ask a question about a picture: **say** yes or no, or **type** it and press Enter.",
         "**Choose** a picture from the list, or give one of your own: it appears on the page.",

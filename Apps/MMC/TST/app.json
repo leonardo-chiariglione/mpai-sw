@@ -3,7 +3,7 @@
     "Description": "Speak or type in one language; read and hear it in another.",
     "WhatItDoes": "You speak or type a sentence in one language and get it in another. The translation is shown as text and played as speech, which you can play again.",
     "Manual": [
-        "In Thalia, press Run on the App's card: the App appears on the stage (starting can take a minute or two).",
+        "In Thalia, press Start on the App's card: the App appears on the stage (starting can take a minute or two).",
         "Press Start in the App; if the browser asks to use the microphone, allow it (Thalia gives the App the microphone chosen in Devices).",
         "Choose the input language and the output language, then press OK.",
         "Say a sentence in the input language, or type it in the box and press Enter.",

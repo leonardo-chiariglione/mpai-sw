@@ -3,7 +3,7 @@
     "Description": "Show the machine a scene and talk with it about the scene and about what you point at in it.",
     "WhatItDoes": "A conversation in English with the machine about a scene: what is in it and what you point at in it. Either the camera of this PC sees the scene while you speak about it, or you give a picture of the scene and a WAV file of what you say. For each turn the machine says its answer aloud and tells how it feels; the answers are saved in your Downloads folder.",
     "Manual": [
-        "In Thalia, press Run on the App's card: Thalia starts the language model and the App's Controller, then the App asks its questions in windows of its own on the stage.",
+        "In Thalia, press Start on the App's card: Thalia starts the language model and the App's Controller, then the App asks its questions in windows of its own on the stage.",
         "Answer Yes to use the camera and the microphone of this PC, No to use files.",
         "With Yes: let the camera see the scene and speak about it in English when the stage says \"Say something about the scene\"; the conversation has at most 3 turns and ends when you say nothing.",
         "With No: choose a picture of the scene, then a 16-bit WAV file of what you say about it; answer Yes to \"Another turn of the conversation?\" to add a turn, No to begin.",

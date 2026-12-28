@@ -3,7 +3,7 @@
     "Description": "A conversation with an avatar that takes into account **how you feel**, read from your face, your voice and your words: you **talk**, or type, in English and it answers aloud.",
     "WhatItDoes": "A conversation with an avatar that takes into account **how you feel**, read from your face, your voice and your words. You **talk**, or type, in English; the avatar answers aloud, choosing what to say and how to look according to the Personal Status it has read in you.",
     "Manual": [
-        "Press **Run** and wait until the App shows its Start button (starting may take a minute or two because the Models have to be loaded).",
+        "Press **Start** and wait until the App shows its own Start button (starting may take a minute or two because the Models have to be loaded).",
         "Press **Voice** to speak or **Text** to type, then **Start**.",
         "If your browser asks for the **camera** and the **microphone**, allow them: your face is one of the things the avatar reads.",
         "**Speak** to the avatar in English, or **type** and press Enter.",

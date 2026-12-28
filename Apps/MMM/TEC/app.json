@@ -3,7 +3,7 @@
     "Description": "Hold a conference in the MMM world: in the meeting room of the MPAI building, the people you invited come with their Personae, over Tailscale or Cloudflare; a Secretary takes the minutes.",
     "WhatItDoes": "You open a conference in the MMM world on this PC and chair it. The people invited reach the MPAI building over Tailscale or through a Cloudflare address, as you choose, walk their Persona into the meeting room and sit at its table; the doors open only to them, for the meeting. A Secretary follows what is said and, when a participant asks, gives the summary to every participant.",
     "Manual": [
-        "Press Run and say who is invited (the emails of their MMM Accounts), for how many hours, spoken or written, and how the guests reach it: Tailscale or Cloudflare. A field left empty is as at the last meeting; you are the chair.",
+        "Press Start and say who is invited (the emails of their MMM Accounts), for how many hours, spoken or written, and how the guests reach it: Tailscale or Cloudflare. A field left empty is as at the last meeting; you are the chair.",
         "Start the conference: Thalia starts the MMM world (the server has a window of its own) and offers it to the guests.",
         "Tailscale: the guests need Tailscale with this PC shared with them. Cloudflare: a public https address that anybody with the link can open; the App's card shows it, with Copy, for you to send.",
         "When the world is up, Thalia shows your view of it: you are the chair, on this PC.",

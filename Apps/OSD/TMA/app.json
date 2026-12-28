@@ -3,7 +3,7 @@
     "Description": "Television Media Analysis watches and listens to a **television programme** and describes it: its **scenes**, **who speaks when**, **what is said** and **which faces are shown**. You choose a programme kept on the server, or give your own video, and say how many seconds of it to analyse. The App works with small, general models, so **do not expect too much**: it analyses a short part of the programme, it takes several times as long as that part, and it can be wrong. People are **named** only if they have registered with **Register for access**; otherwise the App says who speaks when, not who they are.",
     "WhatItDoes": "Television Media Analysis watches and listens to a **television programme** and describes it: its **scenes**, **who speaks when**, **what is said** and **which faces are shown**. You choose a programme kept on the server, or give your own video, and say how many seconds of it to analyse. The App works with small, general models, so **do not expect too much**: it analyses a short part of the programme, it takes several times as long as that part, and it can be wrong. People are **named** only if they have registered with **Register for access**; otherwise the App says who speaks when, not who they are.",
     "Manual": [
-        "Press Run: Thalia starts the App's Controller, then a dialog opens in front of Thalia.",
+        "Press Start: Thalia starts the App's Controller, then a dialog opens in front of Thalia.",
         "Choose the video of the programme (mp4, mkv, avi, mov or webm).",
         "Type how many seconds of the programme to analyse, from its start (30 is proposed).",
         "Type what the programme is about and who is in it, or leave it empty: it helps the recognition of the words.",

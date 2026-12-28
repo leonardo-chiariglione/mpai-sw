@@ -3,7 +3,7 @@
     "Description": "Talk with the machine, face to face, in your language: it understands you and the context and answers with its avatar, in the language you choose.",
     "WhatItDoes": "Communicating Entities in Context is a conversation with the machine: it takes your face and what you say, understands you and the context, and answers in the language you choose (English, Italian, French, German, Spanish or Portuguese). Each answer is shown and spoken aloud, and kept as a Portable Avatar in a folder of your Downloads.",
     "Manual": [
-        "Press Run: Thalia starts the language model and the App's Controller, then a dialog opens.",
+        "Press Start: Thalia starts the language model and the App's Controller, then a dialog opens.",
         "Answer Yes to use the camera and the microphone of this PC, or No to give files instead.",
         "With No, choose a picture of your face, then for each turn type what you say or choose a 16-bit WAV file of your voice.",
         "With No, answer Yes to Another turn of the conversation to add a turn, or No to go on.",

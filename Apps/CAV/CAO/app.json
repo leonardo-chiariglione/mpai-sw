@@ -3,7 +3,7 @@
     "Description": "Take a taxi in the MMM: your Persona goes to the taxi rank of the Metaverse Square, a Connected Autonomous Vehicle comes to drive it, you pay the fare (5 MV$) and tell it where to go.",
     "WhatItDoes": "CAV - take a taxi takes your Persona to the taxi rank of the Metaverse Square in the MMM, where a Connected Autonomous Vehicle, a Process of the M-Instance, drives a taxi, which is an Item. You pay the fare of 5 MV$ from your Wallet, tell the CAV by voice where to go, and your Persona rides in the taxi to that place.",
     "Manual": [
-        "Press Run: Thalia enters the MMM for you and opens the MMM world in its own window, with your Persona at the taxi rank.",
+        "Press Start: Thalia enters the MMM for you and opens the MMM world in its own window, with your Persona at the taxi rank.",
         "If Thalia asks for the address of the MMM world, give it (it is asked once).",
         "If your Persona is not in the Metaverse Square, walk it to the taxi rank.",
         "Within 10 m of a taxi, press Taxi.",

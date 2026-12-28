@@ -972,7 +972,7 @@ async function devicesView() {
   devicesDrawn = true;
   const v = $('#view'); v.innerHTML = '';
   const intro = document.createElement('section'); intro.className = 'card';
-  intro.innerHTML = '<h3 style="margin:0;font-size:20px">Devices</h3><p class="desc">The microphone, the camera and the screen that Thalia gives to the Apps. Your choice goes with each App when you Run it. A device that is not there when an App starts is replaced by the one your computer uses by default.</p><div class="buttons"><button class="act" id="seeDevices">Let Thalia see my devices</button></div><div id="seeNote" class="desc"></div>';
+  intro.innerHTML = '<h3 style="margin:0;font-size:20px">Devices</h3><p class="desc">The microphone, the camera and the screen that Thalia gives to the Apps. Your choice goes with each App when you Start it. A device that is not there when an App starts is replaced by the one your computer uses by default.</p><div class="buttons"><button class="act" id="seeDevices">Let Thalia see my devices</button></div><div id="seeNote" class="desc"></div>';
   v.appendChild(intro);
   let list = [];
   try { list = await MpaiUnits.devices.list(); } catch { }                 // the devices are the Units' to tell
@@ -1636,7 +1636,7 @@ function row(id, where, entry) {
   const label = where === 'local' ? 'On this machine' : catalogue.web ? 'MPAI as a Service:' : 'MPAI as a Service';      // THL Web (2026-12-20, the user): a colon after the name of the place
   const run = runOf(id, where);
   let text, cls = '';
-  if (!entry && !run) { text = where === 'mas' ? (catalogue.masProblem ? 'the Service is not running: Run starts it' : 'not offered by the Service') : 'not on this machine'; }
+  if (!entry && !run) { text = where === 'mas' ? (catalogue.masProblem ? 'the Service is not running: Start starts it' : 'not offered by the Service') : 'not on this machine'; }
   else if (run && run.phase === 'running') { text = run.paused ? 'paused' : 'running'; cls = run.paused ? 'busy' : 'ok'; }
   else if (run && run.phase.startsWith('failed')) { text = run.phase; cls = 'bad'; }
   else if (run && (run.phase.startsWith('stopped') || run.phase.startsWith('ended'))) { text = /exit code 0/.test(run.phase) ? 'ended' : run.phase; }
@@ -1658,7 +1658,7 @@ function row(id, where, entry) {
   const showable = live && !otherScreen() && !(catalogue.web && id === 'TEC') && !(staged && staged.id === id && staged.where === where);
   if (showable) { /* Run shows it */ }
   else if (live && run.url && otherScreen()) { const o = document.createElement('a'); o.className = 'btn'; o.href = run.url; o.target = '_blank'; o.rel = 'noopener'; o.textContent = 'Open'; b.appendChild(o); }
-  const go = document.createElement('button'); go.className = 'act go'; go.textContent = 'Run';
+  const go = document.createElement('button'); go.className = 'act go'; go.textContent = 'Start';
   go.disabled = (!!live && !showable) || (where === 'local' && entry && !entry.canRun) || (!entry && where === 'local') || !!(entry && entry.notInBrowser);
   // The App's tab is opened by the click itself (a tab opened later is blocked as a pop-up); it shows the start and becomes the App when ready.
   go.onclick = async () => {

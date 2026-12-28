@@ -3,7 +3,7 @@
     "Description": "A spoken conversation with an avatar: you **talk**, or type, in English and the avatar answers aloud. Within one conversation the avatar **remembers** what has been said. No identity is asked for, and nothing is kept once the conversation ends.",
     "WhatItDoes": "A spoken conversation with an avatar: you **talk**, or type, in English and the avatar answers aloud. Within one conversation the avatar **remembers** what has been said. No identity is asked for, and nothing is kept once the conversation ends.",
     "Manual": [
-        "Press **Run** and wait until the App shows its Start button (starting may take a minute or two because the language model and other Models have to be loaded).",
+        "Press **Start** and wait until the App shows its own Start button (starting may take a minute or two because the language model and other Models have to be loaded).",
         "Press **Start** and **allow** the microphone if the browser asks. It is the one you chose under **Devices**: Thalia gives it to its Apps.",
         "**Speak** to the avatar in English, or **type** in the box and press Enter.",
         "The avatar **answers** aloud.",
