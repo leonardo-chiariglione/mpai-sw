@@ -386,7 +386,9 @@ function heardIs(words) { if (words && words !== heardLast) { heardLast = words;
 function sendCommand(text) {
   remember(text); heardLast = text;
   const frame = $('#stFrame');
-  if (staged?.id === 'LIFE') { $('#answered').textContent = '...'; tellLife({ type: 'mmm-command', text }); }
+  // on the opening page no MMM world is there to take a command (2026-12-28): say so, instead of waiting for an answer that cannot come
+  if (staged?.id === 'LIFE' && lifeRun?.intro) $('#answered').textContent = 'Press Start first: the MMM world is not open yet.';
+  else if (staged?.id === 'LIFE') { $('#answered').textContent = '...'; tellLife({ type: 'mmm-command', text }); }
   else if (staged && stagedUrl) { frame.contentWindow.postMessage({ Kind: 'thalia-command', Text: text }, new URL(stagedUrl).origin); }
   else $('#answered').textContent = 'I do not take commands here yet: open an App.';
 }
