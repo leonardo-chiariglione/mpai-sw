@@ -749,7 +749,18 @@ public sealed partial class AUserAgent
     // AT ITS POST (M3373, the MMM mall): the A-User is placed where its role is, without walking there.
     public async Task AttendAsync(string place, double x, double y, double yaw)
     {
-        try { await WalkAsync(place, x, y, yaw, reported: false); }
+        // CALLED, IT IS THERE AT ONCE (2026-12-28: "I dont see anna" - she was greeting while still walking over, for more than a minute): nobody said "walk"
+        try
+        {
+            foreach (var shut in m.ClosedBetween(Where(), place))
+            {
+                await MayChangeAsync(shut);
+                await me.PerformAsync("Property Change", Uc2.C(shut, with: [OpenState(shut, "Open")]));
+            }
+            await MayWalkAsync(place);
+            var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: place, with: [DoorUseCase.Attitude($"SA-attend-{User}-{++made}", x, y, yaw)]));
+            if (r.Http is < 200 or >= 300) Console.WriteLine($"A-User {User}: not at {place}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+        }
         catch (Exception e) { Console.WriteLine($"A-User {User}: not at {place}: {e.Message}"); }
     }
 
