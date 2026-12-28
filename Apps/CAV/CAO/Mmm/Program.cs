@@ -483,7 +483,8 @@ try
         .RegisterDevice("Vehicle", cabin.Vehicle).RegisterDevice("Cabin", cabin.Cabin).RegisterDevice("Hearing", cabin.Hearing)
         .RegisterDevice("Map", cabin.Map).RegisterDevice("PointOfView", cabin.PointOfView).RegisterDevice("Journal", cabin.Journal)
         .RegisterAcquire("OSD-BTO-V1.5", (bool _, string? _) => Task.FromResult<string?>(MpaiJson.ToJson(BasicTextObject.FromText(storage))));
-    var interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine("  " + line));
+    var moduleStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);      // the Module's start loads the models
+    var interpreter = new WorkflowInterpreter(api.Async(), devices, line => { Console.WriteLine("  " + line); if (line.StartsWith("[C] started ", StringComparison.Ordinal)) moduleStarted.TrySetResult(); });
     // THE HCI AS AN A-USER (2026-12-18): what the passenger on board writes that the ontology (AUTO) knows as an order - "I want to get out" - is the A-User's; it says it back and, on the yes, the CAV
     // stops (a stop line ahead, which its perception obeys: as at a red light) and opens the door. Anything else is answered by the dialogue of the CAV, as before.
     async Task<bool> StopTheCav()
@@ -541,7 +542,7 @@ async Task TakeWhoIsOnBoard()
         await ride.Keep(process, vehicle);
         await ride.Tell(process, user, new JsonObject { ["Say"] = "You are out of the car.", ["LetOff"] = true });
     }
-    var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async rider =>
+    var talking = listen ? Task.Run(() => Dialogue(moduleStarted.Task, process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async rider =>
     {   // the passenger on board is moved onto its seat by the CAV, under the Right its User gave it (2026-12-10)
         // where the vehicle IS (2026-12-12: from the start of the route it put Philip at the north end of Rank Street, behind the taxis): its Item, as the M-Instance has it
         var here = await VehicleNow() ?? latest ?? Pose(sim); var spot = SeatOf(here, rider);
@@ -853,7 +854,7 @@ static string Passenger(string root, string text, string voice)
 // GETTING IN (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the passenger's User also sends Messages in words - "open the door", then
 // "aboard <its Persona> <the M-Location it is in>" once its Persona sits in the taxi and it has given this Process the Right to move it for the ride, and "out" when it has got out.
 // The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
-static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<Rider, Task> seat, CancellationToken stop, CavHciAUser? hci = null, Func<string, Task<(string Persona, string Loc, (double X, double Y) Seat)?>>? aboardNow = null, Func<string, Task>? letOff = null)
+static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<Rider, Task> seat, CancellationToken stop, CavHciAUser? hci = null, Func<string, Task<(string Persona, string Loc, (double X, double Y) Seat)?>>? aboardNow = null, Func<string, Task>? letOff = null)
 {
     // WHAT IS SAID WHILE THE CAV STARTS IS HEARD (2026-12-27, "cav does not understand": "let me off", given to a program that was still loading, was taken as already heard): an order
     // (Taxi-Say-<user>-<when>) no older than a minute before this program started is not marked as heard
@@ -863,21 +864,9 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
     ride.Seen = seen;
     var told = 0; var heardSpeech = 0; DateTime? waitingSince = null;
     var paid = new HashSet<string>();                                              // the passengers that paid the fare
-    // THE WAIT IS SAID (2026-12-28: "the response stayed empty for a long time ... users will not" understand): the first words of a run load the speech and language models. ONLY WHEN THERE IS A WAIT (the same day:
-    // "was said when the models had already been loaded"): it is said if nothing has been answered 8 seconds after those words.
-    var loaded = false;
-    Task Loading(string who)
-    {
-        if (loaded) return Task.CompletedTask;
-        loaded = true;
-        var before = ride.Told(who);
-        _ = Task.Run(async () =>
-        {
-            await Task.Delay(TimeSpan.FromSeconds(8));
-            if (ride.Told(who) == before) await ride.Tell(process, who, new JsonObject { ["Say"] = "I am still loading my speech and language models: this first answer takes longer." });
-        });
-        return Task.CompletedTask;
-    }
+    // IT LISTENS ONLY WHEN IT HAS LOADED (2026-12-28: "it should load period"): the Modules load their models as the CAV's Module is started; until then this program has not said it listens, so whoever
+    // started it says it is loading - and that is so (RULES.md W37). What is written meanwhile waits and is read then.
+    await Task.WhenAny(ready, Task.Delay(Timeout.Infinite, stop));
     Console.WriteLine("The CAV listens.");      // the program that started this one reads it: until then it says the CAV is loading
     Task<bool> TakeAboard(string who, (string Persona, string Loc, (double X, double Y) Seat) inside)
     {   // the owner was on board when this program started: it is the passenger, with no word about a door
@@ -968,7 +957,7 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                     Console.WriteLine($"  {from}: {persona} is on board; the door is closed ({r.Http})");
                     var wanted = ride.Wanted.Remove(from, out var said0) ? said0 : null;
                     await ride.Tell(process, from, new JsonObject { ["Say"] = wanted is null ? "Welcome aboard. Where would you like to go?" : "Welcome aboard." });
-                    if (wanted is not null) { await Loading(from); cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium")); }
+                    if (wanted is not null) { cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium")); }
                 }
                 else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) { if (ride.Riders.TryRemove(from, out _)) await ride.Keep(process, vehicle); }
                 // WHAT THE PASSENGER ON BOARD SAYS TO THE CAV IN WRITING (2026-12-10, "Taxi, ..."; 2026-12-07 it took only a destination): the CAV hears it as the passenger's words
@@ -978,7 +967,6 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                     if (hci is not null && await hci.TakesAsync(words, from)) Console.WriteLine($"  {from}: {words} (written, for the HCI A-User)");
                     else
                     {
-                        await Loading(from);
                         cabin.Hear(from, Passenger(Root(), words, "en_GB-alan-medium"));
                         Console.WriteLine($"  {from}: {words} (written)");
                     }
@@ -998,7 +986,6 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
             }
             var pcm = await Listen(mmm, token, id, stop);
             if (pcm.Length < 3200) continue;                                       // less than 0.1 s: nothing said
-            await Loading(from);
             cabin.Hear(from, Bao(pcm, 16000));
             Console.WriteLine($"  heard {from}: {pcm.Length / 32000.0:0.0} s of speech");
         }
@@ -1209,7 +1196,6 @@ sealed class Ride
     public Dictionary<string, string> Wanted = [];      // what a passenger asked before being on board
     private readonly Dictionary<string, int> replies = [];
     public readonly long Run = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-    public int Told(string to) { lock (replies) return replies.GetValueOrDefault(to); }      // how many times this run has spoken to that User
     public async Task<int> Tell(MmmClient process, string to, JsonObject what)
     {
         int n; lock (replies) n = replies[to] = replies.GetValueOrDefault(to) + 1;
