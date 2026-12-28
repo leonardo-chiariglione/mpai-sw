@@ -2383,7 +2383,7 @@ function severalSaid(all) {
 // wears, the look from a distance, the light - is drawn here. To go away, say where to go: "go to the library", "go out".
 const MALL_PAIRS = { Alba: { lens: 0x8a8a8a, frame: 0xc0c4c8, r: 0.028 }, Bora: { lens: 0x8b5a2b, frame: 0x3a2314, r: 0.038 }, Cima: { lens: 0xff8c1a, frame: 0x111111, r: 0.042 }, Duna: { lens: 0x3a7d44, frame: 0x5a3a1a, r: 0.033 } };
 const MALL_LIGHT = { daylight: 0xffffff, warm: 0xffcf96, cool: 0xbcd4ff };
-const mallShop = { in: false, far: false, wearing: null, glasses: null, counter: new THREE.Group(), light: null };
+const mallShop = { in: false, wearing: null, glasses: null, counter: new THREE.Group(), light: null };
 function mallGlasses(name) {
   const c = MALL_PAIRS[name], g = new THREE.Group(), frame = new THREE.MeshStandardMaterial({ color: c.frame }), lens = new THREE.MeshStandardMaterial({ color: c.lens, transparent: true, opacity: 0.75, side: THREE.DoubleSide });
   for (const side of [-1, 1]) {
@@ -2417,7 +2417,7 @@ function mallDo(a) {
   if (a.kind === 'show') mallShow(a.items);
   if (a.kind === 'wear') { mallShop.glasses?.removeFromParent(); mallShop.wearing = a.item; mallShop.glasses = mallGlasses(a.item); scene.add(mallShop.glasses); }
   if (a.kind === 'takeoff') { mallShop.glasses?.removeFromParent(); mallShop.wearing = mallShop.glasses = null; }
-  if (a.kind === 'view') mallShop.far = a.item === 'far';
+  if (a.kind === 'view') window.mmmGhost?.(a.item === 'far');      // "from over there" is out of the body: the same view, steered the same way
   if (a.kind === 'light') mallShop.light = a;
 }
 async function mallSay(said) {
@@ -2442,7 +2442,7 @@ function mallFrame() {
     mallShop.in = inside;
     if (inside) { mallShop.was = { sky: hemi.color.getHex(), ground: hemi.groundColor.getHex(), hemi: hemi.intensity, sun: sun.intensity }; mallSay(''); }
     else {
-      mallShop.counter.clear(); mallDo({ kind: 'takeoff' }); mallLenses(null); mallShop.far = false; mallShop.light = null;
+      mallShop.counter.clear(); mallDo({ kind: 'takeoff' }); mallLenses(null); mallShop.light = null;
       hemi.color.setHex(mallShop.was.sky); hemi.groundColor.setHex(mallShop.was.ground); hemi.intensity = mallShop.was.hemi; sun.intensity = mallShop.was.sun;
     }
   }
@@ -2453,13 +2453,9 @@ function mallFrame() {
   const me = drawn.get(client.persona)?.object;
   if (!me) return;
   const yaw = client.yaw * Math.PI / 180, ahead = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
-  if (mallShop.far) {      // the buyer looks at its own Persona from a distance
-    me.visible = true; me.position.set(client.x, 0, -client.y); me.rotation.y = Math.PI + yaw;
-    const v = mallViewpoint(); camera.position.set(v.x, 1.8, -v.y); camera.lookAt(v.at.x, 1.2, -v.at.y);
-  }
   for (const o of mallShop.counter.children) o.visible = o.userData.pair !== mallShop.wearing;
   // the Persona is seen from a distance, or out of the body: then the pair is seen on it, and what is seen is not seen through its lenses (2026-12-28: "leo does not wear sunglasses")
-  const seenFromOutside = mallShop.far || !!client.ghost;
+  const seenFromOutside = !!client.ghost;
   mallLenses(seenFromOutside ? null : mallShop.wearing);
   if (mallShop.glasses) {
     mallShop.glasses.visible = seenFromOutside;
@@ -4022,7 +4018,7 @@ if (client) {
   renderer.domElement.addEventListener('wheel', e => {
     e.preventDefault();
     if (e.ctrlKey) { camera.fov = Math.max(15, Math.min(100, camera.fov * (e.deltaY < 0 ? 0.9 : 1 / 0.9))); camera.updateProjectionMatrix(); }
-    else if (client.ghost) client.ghost.yaw = (client.ghost.yaw + Math.max(-30, Math.min(30, -e.deltaY * 0.1)) + 360) % 360;
+    else if (client.ghost) orbitGhost(0, 0, e.deltaY > 0 ? 1.1 : 1 / 1.1);
     else { client.yaw = (client.yaw + Math.max(-30, Math.min(30, -e.deltaY * 0.1)) + 360) % 360; if (client.path) { client.path = null; marker.visible = false; } }
   }, { passive: false });
   addEventListener('keydown', e => { if (e.key === '0' && !e.repeat && !/input|textarea/i.test(e.target.tagName)) { camera.fov = 70; camera.updateProjectionMatrix(); } });
@@ -4044,7 +4040,7 @@ if (client) {
     const rad = client.yaw * Math.PI / 180;
     client.ghost = { x: client.x - Math.sin(rad) * 2.2, y: client.y + Math.cos(rad) * 2.2, eye: 2.0, yaw: (client.yaw + 180) % 360, pitch: -0.25 };
     if (client.at === 'Mall') { const v = mallViewpoint(); Object.assign(client.ghost, { x: v.x, y: v.y, yaw: v.yaw, pitch: -0.2 }); }
-    ghostBtn.textContent = 'Back in my body'; client.say['User'] = 'Out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. G brings you back.';
+    ghostBtn.textContent = 'Back in my body'; client.say['User'] = 'Out of your body: drag the picture to go round yourself, the wheel to come nearer or go farther. W/S move, A/D turn, R/F up and down, Q/E look up and down. G brings you back.';
   }
   ghostBtn.addEventListener('click', e => { toggleGhost(); ghostBtn.blur(); });
   window.mmmGhost = want => { if (!!client.ghost === want) return false; toggleGhost(); return true; };      // "Leo, leave your body" / "Leo, return to your body" (2026-12-18)
@@ -4136,7 +4132,9 @@ function clickPoint(e) {         // where in the world a click on the picture is
   addEventListener('pointermove', e => {
     if (!down || !client || client.seated && false) return;
     if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { down.moved = true; client.path = null; marker.visible = false; }
-    if (down.moved) client.yaw = (down.yaw - (e.clientX - down.x) * 0.25 + 720) % 360;      // a drag turns the head
+    if (down.moved && client.ghost) orbitGhost(-(e.clientX - (down.lx ?? down.x)) * 0.008, (e.clientY - (down.ly ?? down.y)) * 0.006, 1);      // out of the body: a drag goes round oneself
+    else if (down.moved) client.yaw = (down.yaw - (e.clientX - down.x) * 0.25 + 720) % 360;      // a drag turns the head
+    down.lx = e.clientX; down.ly = e.clientY;
   });
   addEventListener('pointerup', e => {
     if (!down) return; const d = down; down = null;
@@ -4151,11 +4149,29 @@ function clickPoint(e) {         // where in the world a click on the picture is
   });
 }
 
+// ONE SEES ONESELF FROM THE ANGLE ONE WANTS (2026-12-28): out of the body, a drag goes round the Persona (and up and down), the wheel comes nearer or goes farther; the eyes stay
+// on it. A wall or a ceiling in between brings the eyes this side of it.
+function orbitGhost(round, rise, farther) {
+  const g = client.ghost, at = new THREE.Vector3(client.x, 1.35, -client.y);
+  const flat = Math.hypot(g.x - client.x, g.y - client.y);
+  const around = Math.atan2(g.x - client.x, g.y - client.y) + round;
+  g.rise = Math.max(-0.2, Math.min(1.3, (g.rise ?? Math.atan2(g.eye - at.y, flat)) + rise));
+  g.dist = Math.max(0.7, Math.min(8, (g.dist ?? Math.hypot(flat, g.eye - at.y)) * farther));
+  const way = new THREE.Vector3(Math.sin(around) * Math.cos(g.rise), Math.sin(g.rise), -Math.cos(around) * Math.cos(g.rise));
+  const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  const ray = new THREE.Raycaster(at, way, 0, g.dist + 0.15); ray.camera = camera;
+  const wall = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && !h.object.isSkinnedMesh && h.object.parent !== mallShop.glasses && !(h.object.material?.transparent && h.object.material.opacity < 0.6) && shown(h.object));
+  const d = wall ? Math.max(0.5, wall.distance - 0.15) : g.dist;
+  g.x = client.x + way.x * d; g.y = client.y - way.z * d; g.eye = at.y + way.y * d;
+  g.yaw = (Math.atan2(g.x - client.x, client.y - g.y) * 180 / Math.PI + 360) % 360; g.pitch = -g.rise;
+}
+
 function driveGhost(dt) {   // the camera of a User out of its body
   const k = client.keys, g = client.ghost;
   const fwd = (k.has('w') || k.has('arrowup') ? 1 : 0) - (k.has('s') || k.has('arrowdown') ? 1 : 0);
   const turn = (k.has('a') || k.has('arrowleft') ? 1 : 0) - (k.has('d') || k.has('arrowright') ? 1 : 0);
   const up = (k.has('r') ? 1 : 0) - (k.has('f') ? 1 : 0), look = (k.has('q') ? 1 : 0) - (k.has('e') ? 1 : 0);
+  if (fwd || up || turn || look) g.rise = g.dist = undefined;      // the keys have moved the eyes: the next drag starts from where they are
   g.yaw = (g.yaw + turn * 90 * dt + 360) % 360;
   g.pitch = Math.max(-1.2, Math.min(1.2, g.pitch + look * 1.0 * dt));
   g.eye = Math.max(0.3, Math.min(8, g.eye + up * 1.5 * dt));
