@@ -27,6 +27,7 @@ public sealed class ShopDialogue
         public string? Use, Worn, Before, Talked;
         public int Refusals, Offer, Bargains, Received, Price;
         public string? Due, OfferedFor, SentTo;
+        public bool ToBeSent;
         public bool AskedWhich;
         public double Intensity = 1.0, Walls = 0.5;
         public string Spectrum = "daylight";
@@ -71,7 +72,7 @@ public sealed class ShopDialogue
         if (s.Due is null && (s.Worn ?? s.Talked) is { } p) (s.Due, s.Price) = (p, s.Offered && s.OfferedFor == p ? s.Offer : Of(p).Price);
         if (s.Due is null) t.Sell($"I have received {s.Received}. Which pair is it for?");
         else if (s.Received < s.Price) t.Sell($"I have received {s.Received}. {s.Due} is {s.Price}: {s.Price - s.Received} more and it is yours.");
-        else { s.Sold = true; t.Acts.Add(new Act("sell", s.Due, Price: s.Price)); t.Sell($"Thank you. {s.Due} is yours for {s.Price}."); }
+        else { s.Sold = true; t.Acts.Add(new Act("sell", s.Due, Price: s.Price)); t.Sell($"Thank you. {s.Due} is yours for {s.Price}." + (s.ToBeSent ? " To which address shall I send it? Say: send it to, and the address." : "")); }
         return t.Done();
     }
 
@@ -79,14 +80,19 @@ public sealed class ShopDialogue
     // The address is kept as it is said.
     private bool Sending(string text, Build b)
     {
-        var order = Regex.Match(text, @"^\W*(?:please\s+|(?:can|could|will|would) you\s+(?:please\s+)?)?(?:send|ship|deliver|mail)\s+(.+)$", RegexOptions.IgnoreCase);
+        // however it is led in and however it is asked (2026-12-28: "no, send the sunglasses to 12 Rose Street" was not understood)
+        var order = Regex.Match(text, @"^\W*(?:(?:no|yes|ok|okay|and|now|then|so|good|fine|well|great|thanks|thank you|anna|pete)\b[\s,.;:!-]*)*"
+            + @"(?:(?:please\s+|(?:can|could|will|would) you\s+(?:please\s+)?|i (?:want|would like) you to\s+|i'd like you to\s+)?(?:send|ship|deliver|mail)\s+(.+)$"
+            + @"|(?:i (?:want|would like|need)|i'd like|have|get)\s+(.*?)\s*\b(?:sent|shipped|delivered|mailed)\b(.*)$)", RegexOptions.IgnoreCase);
         if (!order.Success) return false;
-        var parts = Regex.Split(order.Groups[1].Value, @"\bto\b", RegexOptions.IgnoreCase);
+        var said = order.Groups[1].Success ? order.Groups[1].Value : $"{order.Groups[2].Value} {order.Groups[3].Value}";
+        var parts = Regex.Split(said, @"\bto\b", RegexOptions.IgnoreCase);
         var what = parts[0].ToLowerInvariant();
         var named = Pairs.FirstOrDefault(p => Has(what, $@"\b{p.Name.ToLowerInvariant()}\b"));
         if (named is null && !Has(what, @"\b(it|them|these|glasses|sunglasses|pair|model|purchase)\b")) return false;
         var address = parts.Length < 2 ? "" : string.Join("to", parts[1..]);
         address = Regex.Replace(address.Trim(), @"^(?:(?:this|the|my|following)\s+)*(?:(?:universe|real[- ]world)\s+)?(?:address\b)?\s*(?:is\b)?[\s:,]*", "", RegexOptions.IgnoreCase).Trim().TrimEnd('.', '!', '?').Trim();
+        if (Regex.IsMatch(address, @"^(?:(?:a|an|some|another|any)\s+(?:location|place|address)\b.*|(?:the\s+)?universe)$", RegexOptions.IgnoreCase)) address = "";      // no address yet: it is asked for
         var s = b.S;
         var pair = named?.Name ?? s.Due;
         if (!s.Sold) b.Sell(pair is null ? "There is no paid pair to send yet. Which pair would you like?" : $"{pair} is not paid yet: make a transaction of {(s.Due == pair ? s.Price : Of(pair).Price)} to MMM mall, then I can send it.");
@@ -267,6 +273,7 @@ public sealed class ShopDialogue
             var price = s.Offered && s.OfferedFor == p ? s.Offer : Of(p).Price;
             // a pair is sold when it is paid (M3373: "the Buyer makes the Transaction")
             (s.Due, s.Price) = (p, price);
+            s.ToBeSent |= Has(t, @"\b(send|sent|ship|shipped|deliver|delivered)\b");
             b.Sell($"Thank you. {p} is {price}: make a transaction of {price} to MMM mall and it is yours.");
             return true;
         }

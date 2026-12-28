@@ -236,6 +236,23 @@ public class ShopDialogueTests(ITestOutputHelper output)
         Assert.Contains("already been sent", Text(await shop.HeardAsync("send it to 1 Main Road", s)));
     }
 
+    // 2026-12-28: the dialogue of the mall, and other ways of asking
+    [Theory]
+    [InlineData("no, send the sunglasses to 12 Rose Street, Turin")]
+    [InlineData("ok, now please send them to 12 Rose Street, Turin")]
+    [InlineData("I want the sunglasses sent to 12 Rose Street, Turin")]
+    [InlineData("have it delivered to 12 Rose Street, Turin")]
+    public async Task TheSendOrderIsUnderstoodHoweverLedIn(string said)
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("how much is the Bora?", s);
+        await shop.HeardAsync("ok, i buy it. I want it sent to a location in the universe", s);
+        Assert.Contains("To which address", Text(shop.Paid(90, s)));
+        var sent = await shop.HeardAsync(said, s);
+        Assert.Equal("12 Rose Street, Turin", Assert.Single(sent.Acts).To);
+    }
+
     // the MMM carries the delivery out: the shop renders the pair at the address
     [Fact]
     public void TheShopRendersThePairAtTheAddress()

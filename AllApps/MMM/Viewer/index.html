@@ -2439,7 +2439,7 @@ function shopAnswers(r) {
 // Only a plain order moves money: not "do not pay", not a question, not what is only said of a payment.
 const mallPayment = said => (x => x && Number(x[2]))(said.match(/^(?:please\s+)?(make\s+(?:a\s+|the\s+)?(?:transaction|payment)|pay|transfer)\b\D*?(\d+)\D*\b(?:mall|shop|store)\b[^?]*$/i));
 // "LEO, SEND THE BORA SUNGLASSES TO ..." (2026-12-28): the order is the User's, which passes it to the shop, where the pair is
-const mallSending = said => /^(?:please\s+)?(?:send|ship|deliver|mail)\b.*\b(glasses|sunglasses|pair|model|it|them|purchase|alba|bora|cima|duna)\b/i.test(said);
+const mallSending = said => /^\W*(?:(?:no|yes|ok|okay|and|now|then|so|good|fine|well|great)\b[\s,.;:!-]*)*(?:(?:please\s+|(?:can|could|will|would) you\s+(?:please\s+)?|i (?:want|would like) you to\s+|i'd like you to\s+)?(?:send|ship|deliver|mail)\b.*\b(?:glasses|sunglasses|pair|model|it|them|purchase|alba|bora|cima|duna)\b|(?:i (?:want|would like|need)|i'd like|have|get)\b.*\b(?:sent|shipped|delivered|mailed)\b)/i.test(said);
 async function sendFromMall(said, order) {
   deskShows(client.hName, said);
   const r = await fetch('mall/say', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: order }).then(x => x.ok ? x.json() : null).catch(() => null);
