@@ -2463,7 +2463,9 @@ function mallFrame() {
 
 async function deskUnderstand(said) {
   let t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').replace(/^["'“‘](\w+)["'”’]/, '$1');   // a name in quotes is the name
-  if (W && client?.at === 'Mall' && forTheShop(said.trim())) return mallSay(said.trim());
+  // WHAT IS SAID TO ONE'S OWN USER IS ITS OWN (2026-12-28: "Leo, leave your body" was answered by Anna): the shop hears what is said to nobody, to Anna or to Pete
+  const toMyself = (w => !!client?.hName && w?.toLowerCase().replace(/(.)\1+/g, '$1') === client.hName.toLowerCase().replace(/(.)\1+/g, '$1'))(said.match(/^\W*([a-z]+)\b/i)?.[1]);
+  if (W && client?.at === 'Mall' && !toMyself && forTheShop(said.trim())) return mallSay(said.trim());
   const low = t.toLowerCase();
   // A WORLD THAT DOES NOT ANSWER IS SAID TO BE SO (2026-12-08: with the world stopped, the page said that no A-User was registered).
   const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
