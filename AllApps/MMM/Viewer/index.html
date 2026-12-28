@@ -348,37 +348,17 @@ function taxiDoor(g, open, seat) {
   d.scale.x = seat && seat[0] < 0 ? -1 : 1; d.position.z = seat && seat[1] > -0.3 ? 0.92 : 0;
   d.visible = open; d.userData.hinge.rotation.y = open ? 62 * Math.PI / 180 : 0;
 }
-// THE SIDES OF THE TAXI AS ON A PHOTOGRAPH OF ONE (2026-12-10, the user: show the doors as that photo does): a roof of the body's colour; on each side two windows in black
-// frames, parted by a dark pillar; the shut lines of two doors under them, the rear one curving round the wheel; a handle at the back of each door.
+// THE DOORS OF A TAXI AS ON A PHOTOGRAPH OF ONE (2026-12-10, the user: show the doors as that photo does): on each side the shut lines of two doors, the rear one curving
+// round the wheel; a handle at the back of each door. The windows are the model's own (2026-12-28: the taxi is built on the CAV's car - pillars, roof, sills and clear panes).
 // Returns what the opening door takes away: the lines and the handle of the rear door on the kerb side (x negative).
 function taxiSides(g) {
-  let cabin = null; g.traverse(o => { if (o.isMesh && o.material?.name === 'cabin') cabin = o; });
-  if (!cabin) return null;
-  const probe = new THREE.Mesh(cabin.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), ray = new THREE.Raycaster();
-  cabin.material = doorParts.leaf;
-  // where the side of the cabin is, at a height and a length: seen from outside, on the side given by s (-1 the kerb)
-  const hit = (s, y, z) => { ray.set(new THREE.Vector3(2 * s, y, z), new THREE.Vector3(-s, 0, 0)); const h = ray.intersectObject(probe)[0]; return h && Math.abs(h.point.x) > 0.4 ? h.point.x : null; };
-  const ends = (s, y) => { let a = null, b = null; for (let z = -1.6; z <= 1.05; z += 0.01) if (hit(s, y, z) !== null) { a ??= z; b = z; } return [a, b]; };
-  const rows = [1.07, 1.12, 1.17, 1.22, 1.27, 1.32, 1.37, 1.41], PILLAR = -0.15, rearDoor = new THREE.Group();
+  let taxi = false; g.traverse(o => { if (o.isMesh && o.material?.name === 'yellow') taxi = true; });
+  if (!taxi) return null;
+  const rearDoor = new THREE.Group();
   const tube = (pts, to, r = 0.009) => { const path = new THREE.CurvePath(); for (let k = 1; k < pts.length; k++) path.add(new THREE.LineCurve3(pts[k - 1], pts[k]));
     to.add(new THREE.Mesh(new THREE.TubeGeometry(path, pts.length * 8, r, 6), doorParts.seam)); };
   for (const s of [-1, 1]) {
-    const V = (x, y, z) => new THREE.Vector3(x, y, z), spans = rows.map(y => [y, ...ends(s, y)]).filter(r => r[1] !== null);
-    // the two windows: the side of the cabin, in from its edges, in two parts
-    for (const rear of [true, false]) {
-      const edge = spans.map(([y, a, b]) => rear ? [y, a + 0.09, PILLAR - 0.045] : [y, PILLAR + 0.045, b - 0.09]).filter(r => r[2] - r[1] > 0.08);
-      if (edge.length < 2) continue;
-      const N = 12, pos = [], idx = [], grid = edge.map(([y, a, b]) => Array.from({ length: N + 1 }, (_, k) => { const z = a + (b - a) * k / N; return V((hit(s, y, z) ?? 0.76 * s) + 0.014 * s, y, z); }));
-      for (const row of grid) for (const p of row) pos.push(p.x, p.y, p.z);
-      for (let r = 0; r < grid.length - 1; r++) for (let k = 0; k < N; k++) { const a = r * (N + 1) + k, b = a + 1, c = a + N + 1, e = c + 1; idx.push(a, b, c, b, e, c); }
-      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-      // BLACK FROM OUTSIDE, GLASS FROM INSIDE (2026-12-28: from inside, the four windows were black boards). The patch's front face looks to -x: outwards on the left of the model, inwards on the other.
-      const [out, inside] = s < 0 ? [THREE.FrontSide, THREE.BackSide] : [THREE.BackSide, THREE.FrontSide];
-      g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.15, metalness: 0.3, side: out })));
-      g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x9fc0d8, roughness: 0.1, transparent: true, opacity: 0.12, depthWrite: false, side: inside })));
-      const first = grid[0], last = grid[grid.length - 1];
-      tube([...first, ...grid.slice(1).map(r => r[N]), ...[...last].reverse().slice(1), ...grid.slice(0, -1).reverse().map(r => r[0])], g, 0.013);
-    }
+    const V = (x, y, z) => new THREE.Vector3(x, y, z);
     // the shut lines on the body, whose side is flat at x = 0.9
     const line = (to, ...zy) => tube(zy.map(([z, y]) => V(0.915 * s, y, z)), to);
     const back = s < 0 ? rearDoor : g;

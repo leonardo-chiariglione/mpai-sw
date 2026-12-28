@@ -268,7 +268,7 @@ def car(m, body, extrude_x, length=2.32, taxi=True, cav=False):
     loft(m, body, [(y, max(hw(y), 0.015), 0.3 + 0.03 * (abs(y) / L) ** 4, zt(y)) for y in ys], 36, 5.0)
     # the greenhouse: the glass in a rounded section, narrower than the body, and a roof over it
     gs = [(-0.95, 0.1, 0.98, 1.0), (-0.8, 0.62, 0.98, 1.18), (-0.5, 0.74, 0.98, 1.42), (-0.3, 0.78, 0.98, 1.5), (0.9, 0.78, 0.98, 1.5), (1.1, 0.77, 0.98, 1.42), (1.3, 0.72, 0.98, 1.22), (1.46, 0.5, 0.98, 1.05), (1.5, 0.1, 0.98, 1.0)]
-    if cav: cav_greenhouse(m, body)                                                                      # a CAV: clear panes held by a solid frame (2026-12-18)
+    if cav or taxi: cav_greenhouse(m, body)                                                              # a CAV, and a taxi (2026-12-28): clear panes held by a solid frame
     else: loft(m, 'cabin', gs, 32, 4.6)
     for x0, x1 in ((0.7, 0.94), (-0.94, -0.7)):                                                           # wheels: the tyre, the hub on its outer face, a cap
         for y in (-0.62 * L, 0.62 * L):
