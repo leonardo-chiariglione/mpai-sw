@@ -2452,9 +2452,11 @@ function mallFrame() {
     camera.position.set(client.x, 1.55, -client.y).addScaledVector(ahead, 1.9); camera.lookAt(client.x, 1.45, -client.y);
   }
   for (const o of mallShop.counter.children) o.visible = o.userData.pair !== mallShop.wearing;
-  mallLenses(mallShop.far ? null : mallShop.wearing);
+  // the Persona is seen from a distance, or out of the body: then the pair is seen on it, and what is seen is not seen through its lenses (2026-12-28: "leo does not wear sunglasses")
+  const seenFromOutside = mallShop.far || !!client.ghost;
+  mallLenses(seenFromOutside ? null : mallShop.wearing);
   if (mallShop.glasses) {
-    mallShop.glasses.visible = mallShop.far;
+    mallShop.glasses.visible = seenFromOutside;
     const head = new THREE.Vector3(); let bone = null; me.traverse(o => { if (!bone && o.isBone && /head$/i.test(o.name)) bone = o; });
     if (bone) { me.updateMatrixWorld(true); bone.getWorldPosition(head); head.y += 0.07; } else head.set(client.x, 1.64, -client.y);
     mallShop.glasses.scale.setScalar(0.78); mallShop.glasses.position.copy(head).addScaledVector(ahead, 0.11); mallShop.glasses.rotation.y = Math.PI + yaw;
