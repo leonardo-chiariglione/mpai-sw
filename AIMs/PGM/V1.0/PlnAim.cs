@@ -31,6 +31,7 @@ public sealed class PlnAim : PgmAim
     private JsonObject? _goal, _state, _act, _relations;
     private JsonArray? _propositions;
     private readonly string _actIn, _propositionsIn, _relationsIn;
+    public string? MotionProcess { get; init; }
     public JsonObject? Rules { get; private set; }
     public JsonObject? Rights { get; private set; }
     public JsonObject? Obstacle { get; private set; }
@@ -54,6 +55,17 @@ public sealed class PlnAim : PgmAim
             outputs.Add((_aucOut, Auc.Status(rq)));
         }
         if (Read(message, _goalIn) is { } state_ && state_["Goals"] is JsonArray { Count: > 0 } goals && goals[0] is JsonObject goal) _goal = (JsonObject)goal.DeepClone();
+        // A ride request (PGM-HCI) needs no planning and no State: it is one message to the Autonomous Motion Subsystem.
+        if (_goal is not null && MotionProcess is not null && (string?)_goal["DescrMetadata"] is { } told && told.StartsWith(Ride.Mark, StringComparison.Ordinal))
+        {
+            var send = new JsonObject { ["Header"] = "MMC-WKF-V2.5" };
+            Session.Of(_goal).Stamp(send);
+            send["WorkflowID"] = NewId("wkf"); send["WorkflowTime"] = Time(); send["GoalID"] = (string?)_goal["GoalID"] ?? ""; send["ProcessID"] = "HCI";
+            send["Rights"] = new JsonArray($"MM-Send \"{MotionProcess}\"");
+            send["WDL"] = Ride.Wdl(MotionProcess, told[Ride.Mark.Length..]);
+            _goal = null;
+            outputs.Add((_workflow, send));
+        }
         // what Interpretation in Context understood of the sentence: a new Dialogue Act takes the place of all of the previous one
         if (Read(message, _actIn) is { } act) { _act = act; _propositions = null; _relations = null; }
         if (message.Ports.TryGetValue(_propositionsIn, out var said) && JsonNode.Parse(said) is JsonArray propositions) _propositions = propositions;

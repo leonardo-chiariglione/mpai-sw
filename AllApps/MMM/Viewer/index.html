@@ -1555,19 +1555,7 @@ function placeIn(world, said) {
 // TO GO SOMEWHERE IS TO BE THERE (2026-12-26, the user: "I said go to the studio which means teleporting"): who is in a car leaves it - the Right to carry the Persona is taken back and the car
 // is told - and is then moved; nobody is asked to get out first.
 // WHERE I SIT IS THE WORLD'S (2026-12-27): a page loaded again knows nothing of it, and reads it from the Vehicle Item of my CAV
-function aboardByWorld() {
-  if (client.aboard) return;
-  const mine = `CAV-My${String(client.name ?? '').replace(/[^\p{L}\p{N}]/gu, '')}-Vehicle`, car = (client.things ?? []).find(t => t.ID === mine);
-  if (!car?.Properties?.Passengers?.includes(`"${client.persona}"`)) return;
-  if (Math.hypot(car.X - client.x, car.Y - client.y) > 1.2) return;      // got out since
-  client.aboard = { taxi: mine, driver: mine.replace(/-Vehicle$/, '') };
-}
-async function leaveRide() {
-  aboardByWorld();
-  if (!client.aboard) return;
-  await takeBackRight(client.aboard.driver);
-  await alight(true);
-}
+async function leaveRide() { if (client.taxiStarted) await rideDo('leave'); }
 async function takeMe(wanted, stand = false) {      // stand: told not to sit (M3369 H4)
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
   const desk = lifeSeat(LIFE.desk);                             // the person's own seat: its desk
@@ -1657,37 +1645,9 @@ async function toTheShow(info) {
 // IN ITS OWN CAV (2026-12-18, the user: "make sure that you save the driver's seat in the CAV. I do not want to spend another hour in the future"): the Persona that is in the CAV of its User is put
 // in the driver's seat and its driver is made ready - when it is pressed in MMM rides, and also whenever the page finds the Persona already inside it (after the world or the CAV's program was
 // restarted, the page loaded again), so that nobody has to do anything to be seated again. Once at a time.
-let seating = false;
-async function seatInMyCav(say) {
-  // a taxi is not one's own CAV (2026-12-28: sitting in Taxi-3, "Your CAV is running and you are in it")
-  if (seating || !client.aboard || !/^CAV-My/.test(client.aboard.driver)) return;
-  seating = true;
-  try {
-      // ABOARD, AND THE CAV'S PROGRAM IS GONE (2026-12-18: the world was restarted, or the CAV program replaced, during a ride): the CAV is called - the world starts its program if it has stopped - and told that
-      // you are aboard, so that it takes you into its front seat and answers you again.
-      // THE DRIVER'S SEAT (2026-12-18, the user: "I want to sit at the driver's seat, not in the back seat", whether the CAV's program runs or not): the Persona is the User's own, so the User moves it
-      // there at once (MM-Move of its Persona, as it does when it walks) - not through the CAV, which may be gone. The page follows where the world has the Persona, so it is the world that is moved.
-      const { taxi: taxiId, driver } = client.aboard, t = (client.things ?? []).find(x => x.ID === taxiId);
-      if (t) {
-        const [sx, sy] = besideTaxi(t, seatOf(taxiId)), yaw = ((t.Yaw ?? 0) + 360) % 360;
-        const moved = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: client.loc, With: [spatial('SA-' + client.name, sx - client.ox, sy - client.oy, yaw)] });
-        if (moved.http !== 200) { say(`I could not put you in the driver's seat (${moved.http}).`); return; }
-        Object.assign(client, { x: sx, y: sy, yaw, sent: '' });
-      }
-      say('You are in the driver\'s seat. Starting the CAV\'s driver: it is ready in about a minute.');
-      const r = await callMyCav();
-      if (!r.ok) { say(`MMM rides: ${r.text}`); return; }
-      const given = await act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') });
-      if (given.http !== 200) { say(`The CAV could not be given the Right to carry you (${given.http}).`); return; }
-      await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
-      say('Your CAV is running and you are in it. Write "CAV, ..." to speak to it.');
-  } finally { seating = false; }
-}
 async function selfDriveNow(info) {
   // NOTHING IS CALLED THAT WAS NOT ASKED FOR (2026-12-28: "i never asked to cav to come"; RULES.md W31): the world opens where the Persona was left. The CAV comes when its User asks for it.
   // One who is already aboard is put back in the driver's seat, as before.
-  await pause(1500);
-  if (client.aboard) await seatInMyCav(t => { client.say['MMM rides'] = t; });
 }
 // BUSINESS MEETING (2026-12-16), the App's two modes by who presses it: the MMM Chair is asked for the meeting to create (title, guests, the time it starts) and then, like everybody else, is
 // taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
@@ -1777,17 +1737,7 @@ async function toTaxiCav(words) {
     words = words.replace(THERE, (all, verb, between) => `${verb}${between} ${place === 'home' ? '' : 'to '}${place}`);
     client.say['User'] = `You mean: ${words}`;
   }
-  if (!client.aboard) {                                          // beside a taxi: the CAV asks the fare, then to get on (the person touches its door), and then does what was said
-    if (!client.hail) return { ok: false, text: 'The taxis are not ready yet.' };
-    return client.hail(words);
-  }
-  // my CAV's program may have to be started again (after a restart of the world): it is asked for, and I am told that it takes a minute to answer
-  if (/^CAV-My/.test(client.aboard.driver)) {
-    const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
-    if (r?.state === 'coming') client.say['CAV'] = 'I am loading my speech and language models: your order is heard, and answered in about a minute.';
-  }
-  const sent = await sendTo(client.aboard.driver, `Taxi-Say-${client.name}-${Date.now()}`, words);
-  return sent.http === 200 ? { ok: true, silent: true } : { ok: false, text: 'The taxi did not hear you.' };      // nothing is shown until the CAV's own answer comes (2026-12-18, the user: there should be no "Taxi: ...")
+  return rideDo('say', words);      // beside a taxi or in a car: the User Process speaks to it
 }
 // A DIALOGUE WITH THALIA (2026-12-07): what is said goes to her; she answers, in writing and aloud, and what she is to do is done here.
 let thaliaBefore = [];
@@ -2537,6 +2487,8 @@ async function deskUnderstand(said) {
   if (own && /\b(where are you|your (exact )?(position|location))\b/i.test(m[2]) || (!addressed || /^thalia$/i.test(m[1])) && /\b(where am i|my (exact )?(position|location))\b/i.test(addressed ? m[2] : t)) return { ok: true, text: (own ? `${client.hName}: ` : '') + await exactPlace(own) };
   if (own && mallPayment(m[2])) return payMall(said.trim(), mallPayment(m[2]));
   if (own && mallSending(m[2])) return sendFromMall(said.trim(), m[2]);
+  // ON BOARD, WORDS FOR NOBODY BY NAME ARE THE CAR'S (2026-12-28: "take the first route" was taken as an order to one's own User, to walk). On board is what the server says.
+  if (!addressed && client.aboard) return toTaxiCav(said.trim());
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m || (r && !r.to.length)) return { ok: false, text: heard };
@@ -3493,10 +3445,7 @@ function pcmSource(b64) {
 // THE SECRETARY (a User of the meeting, M3283). The button calls it: from then on what this participant says goes to the Secretary - MM-Send of its Speech Object - and not to the room,
 // which hears nothing of it. The Secretary answers in a few spoken words, for this participant only (a Message of its own: Secretary-<User>-<n>), and does what was asked: the summary, which
 // is shown on the display, the hand, the microphone, the end of the meeting. Pressed again, or when the participant says it has done, what it says is heard by the room again.
-// A TAXI (2026-11-28, M3329): the human is the passenger. Near a taxi, the Taxi button starts a dialogue with the CAV Process that drives it - found by the Right to move the taxi the
-// Taxi Service gave it: from then on what the human says goes to that Process alone (MM-Send of its Speech Object), and what the taxi says comes back as Messages "Taxi-<User>-<n>"
-// with its words and its own speech, which are shown and played. Pressed again, the dialogue ends.
-const TAXI_FARE = 5;   // MV$, as the Taxi Service asks (Taxis.Fare)
+// A TAXI OR A CAV: the ride is run by the CAV Process and, for the person, by its User Process on the server (Server/Rides.cs).
 function startTaxi() {
   client.taxiStarted = true;
   // FROM THALIA'S CAV ENTRY (2026-11-28, M3329): the address says go=taxi - the Persona is taken to the taxi rank, beside the first bay, facing the taxi (an MM-Move on the Square).
@@ -3515,141 +3464,46 @@ function startTaxi() {
     client.x = rx; client.y = y; client.yaw = 270;
     sendPose().then(() => { client.say['User'] = 'You are at the taxi rank. Say "Taxi, take me to ..." to speak to the taxi beside you.'; });
   }
-  // NO DRIVER: the taxi operator is asked for one (its Service starts a CAV Process); the page waits for it, three minutes at most.
-  let calling = false;
-  async function callDriver() {
-    if (calling) return { ok: true, text: 'Taxi: A driver is on the way: it takes about a minute.' };
-    const r = await fetch('/viewer/taxi/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
-    if (!r) return { ok: false, text: 'Taxi: The taxi operator does not answer.' };
-    if (r.state !== 'coming') return { ok: r.state === 'ready', text: 'Taxi: ' + r.text };
-    waitForDriver();
-    return { ok: true, text: 'Taxi: ' + r.text };
-  }
-  async function waitForDriver() {
-    calling = true;
-    for (let i = 0; i < 60; i++) {
-      await new Promise(ok => setTimeout(ok, 3000));
-      let ready = null;
-      for (const t of (client.things ?? []).filter(t => isTaxi(t.ID))) if (await driverOf(t.ID)) { ready = t; break; }
-      if (ready) { calling = false; client.say['Taxi'] = `${ready.ID} has its driver now${Math.hypot(ready.X - client.x, ready.Y - client.y) > 10 ? ': walk to it and' : ':'} say "Taxi, take me to ...".`; return; }
-    }
-    calling = false; client.say['Taxi'] = 'No driver came: say "Taxi, take me to ..." to ask again.';
-  }
-  // NO TAXI BUTTON (2026-12-12, the user: "we do not need that button"): "Taxi, take me to ..." in My Command is addressed to the taxi, and starts its Driver when none is at the rank.
-  let timer = null;
-  const nearest = () => (client.things ?? []).filter(t => isRide(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).sort((a, b) => a.d - b.d)[0];
-  async function driverOf(taxi) {
-    if (/^CAV-My.+-Vehicle$/.test(taxi)) return taxi.replace(/-Vehicle$/, '');
-    const rs = await fetch(`/api/v3.0/items/${encodeURIComponent(taxi)}/rights`, { headers: { Authorization: 'Bearer ' + client.token } });
-    if (!rs.ok) return null;
-    const holders = await rs.json();
-    return holders.find(h => h.processID !== 'TaxiService' && JSON.stringify(h.rights).includes(`Taxi-Hire-${taxi}-`))?.processID ?? null;
-  }
-  const stop = note => { client.dialogue = false; client.dialogueTo = null; clearInterval(timer); timer = null; if (note) client.say['User'] = note; };
-  // SPEAKING TO A TAXI (2026-12-10, the user's steps): the person speaks; its CAV asks the fare; the person's User pays it (Transact); the CAV says to get on; the person touches the door and is
-  // hauled in; at the arrival it touches the door again and is hauled out.
-  async function hail(words) {
-    // the taxis within reach, nearest first: the first that has a driver is the one taken (2026-11-28)
-    if (/^CAV-My/.test(client.dialogueTo ?? '')) stop();             // I was speaking to my own CAV: it is not a taxi
-    let taxi = client.dialogueTo ? client.hailed : null, driver = client.dialogueTo;
-    if (!taxi) {
-      const near = (client.things ?? []).filter(t => isTaxi(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).filter(x => x.d <= 10).sort((a, b) => a.d - b.d);
-      if (!near.length) return { ok: false, text: 'Taxi: Walk to a taxi.' };
-      for (const x of near) { const d = await driverOf(x.t.ID); if (d) { taxi = x.t.ID; driver = d; break; } }
-      if (!driver) return await callDriver();
-      client.hailed = taxi;
-      await listenTo(taxi, driver);
-    }
-    const sent = await sendTo(driver, `Taxi-Say-${client.name}-${Date.now()}`, words);
-    return sent.http === 200 ? { ok: true, silent: true } : { ok: false, text: 'The taxi did not hear you.' };
-  }
-  client.hail = hail;
-  // "GET ON BOARD MY CAV" (2026-12-25: there was no such step, and Leo made up a walk to the Apartment and to Anna): the person's own CAV is called, the person goes out to it, gives it the
-  // Right to carry its Persona, and is at its door and in the driver's seat - what speaking to it and touching its door did.
-  client.boardMine = async () => {
-    aboardByWorld();
-    if (client.aboard) return { ok: true, text: 'I am already on board.' };
-    client.say['CAV'] = 'Calling your CAV.';
-    const called = await callMyCav(); if (!called.ok) return called;
-    if (roomOf(client.at)) { const out = await goOutside(); if (!out.ok) return out; }
-    const mine = `CAV-My${client.name.replace(/[^\p{L}\p{N}]/gu, '')}-Vehicle`, driver = mine.replace(/-Vehicle$/, '');
-    for (let i = 0; i < 40 && !(client.things ?? []).some(t => t.ID === mine); i++) await pause(250);
-    if (!(client.things ?? []).some(t => t.ID === mine)) return { ok: false, text: 'I do not see your CAV.' };
-    if (client.dialogueTo !== driver) { if (client.dialogue) stop(); await listenTo(mine, driver); }
-    const given = await act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') });
-    if (given.http !== 200) return { ok: false, text: `The CAV could not be given the Right to carry you (${given.http}).` };
-    client.mayBoard = null;
-    await board(mine, driver);
-    return client.aboard ? { ok: true, text: 'I am on board your CAV: say where you want to go.' } : { ok: false, text: client.say[mine] ?? 'I could not get on board.' };
-  };
-  client.endTaxi = () => stop();
-  // THE FARE: 5 MV$, paid from the User's Wallet to the Taxi Service (Transact) when the CAV asks for it, with what the Wallet has.
-  let paying = false;
-  async function payFare(taxiId, driver) {
-    if (paying) return; paying = true;
+  // THE RIDE IS DECIDED BY THE USER PROCESS ON THE SERVER (2026-12-28, W36): this page shows what it says, takes the person's answer about the fare, and goes where it says the Persona is.
+  let seen = -1, moved = 0, busy = false, talking = false, asking = false;
+  async function follow() {
+    if (busy) return; busy = true;
     try {
-      const r = await fetch(`/api/v3.0/items/Wallet-${encodeURIComponent(client.name)}`, { headers: { Authorization: 'Bearer ' + client.token } });
-      const has = r.ok ? (v => Array.isArray(v) ? v[0]?.Amount : v?.Amount)((await r.json()).ItemValueOrRef?.[0]?.Value) : null;      // the Wallet's Value is a list of Values (2026-12-12: read as one, no Wallet was found)
-      if (has == null) { client.say['MMM'] = 'You have no Wallet in this M-Instance: enter again to be given one.'; return; }
-      if (!await payCard(taxiId, has)) { client.say['Taxi'] = 'You did not pay: the taxi does not take you.'; stop(); return; }
-      const txId = `Fare-${client.name}-${taxiId}-${Date.now()}`;
-      const val = { Header: 'MMM-VAL-V3.0', MInstanceID: 'MI1', ValueID: txId + '-Value', Amount: TAXI_FARE, Currency: { Header: 'MMM-CUO-V3.0', MInstanceID: 'MI1', CurrencyObjectID: 'MV', CurrencyData: 'MV$' } };
-      const paid = await act('economy/transact', client.name, { With: [{ Header: 'MMM-TRA-V3.0', MInstanceID: 'MI1', MEnvironmentID: 'ME1', TransactionID: txId, TransactionStatus: 'Model', DescrMetadata: 'The fare of a taxi ride',
-        SenderData: { SenderID: client.name, SenderWalletID: 'Wallet-' + client.name, SToSPValues: [{ ServiceID: 'TaxiService', WalletID: 'Wallet-TaxiService', Value: val }] },
-        ReceiverData: { ReceiverID: 'TaxiService', ReceiverWalletID: 'Wallet-TaxiService' } }] });
-      if (paid.http !== 200) { client.say['Taxi'] = `The fare was not paid: ${paid.body?.paStatus?.detail ?? paid.http}`; return; }
-      deskShows('Taxi', `Your ${TAXI_FARE} MV$ are received.`);
-      await sendTo(driver, `Taxi-Say-${client.name}-${Date.now()}`, 'paid');
-    } finally { paying = false; }
+      const r = await fetch(`/viewer/ride?since=${Math.max(seen, 0)}`, { headers: { Authorization: 'Bearer ' + client.token }, signal: AbortSignal.timeout(8000) }).catch(() => null);
+      const st = r?.ok ? await r.json() : null; if (!st) return;
+      if (seen >= 0 && st.n < seen) { seen = 0; moved = 0; return; }      // the server was started again
+      const first = seen < 0;
+      if (st.moved && st.moved.n > moved) {
+        moved = st.moved.n;
+        if (!first) { Object.assign(client, { x: st.moved.x, y: st.moved.y, yaw: st.moved.yaw, path: null }); marker.visible = false; client.sent = [client.x, client.y, client.yaw].map(v => v.toFixed(2)).join(' '); }
+      }
+      client.aboard = st.aboard ? { taxi: st.taxi, driver: st.driver } : null;
+      client.mayBoard = st.mayBoard ? { taxi: st.taxi, driver: st.driver } : null;
+      client.mayAlight = st.mayAlight ? st.taxi : null;
+      if (st.driver && (!talking || client.dialogueTo !== st.driver)) { talking = true; client.dialogue = true; client.dialogueTo = st.driver; offerMic(); }
+      else if (!st.driver && talking) { talking = false; client.dialogue = false; client.dialogueTo = null; }
+      if (!first) for (const n of st.notes) {
+        if (n.text) { if (n.desk) deskShows(n.who, n.text); else client.say[n.who] = n.text; }
+        if (n.speech) pcmSource(n.speech).start();
+      }
+      seen = st.n;
+      if (st.pay && !asking) { asking = true; payCard(st.pay.taxi, st.pay.amount, st.pay.has).then(async yes => { const a = await rideDo('pay', null, yes); if (!a.ok) client.say['Taxi'] = a.text; asking = false; }); }
+    } finally { busy = false; }
   }
-  // THE DIALOGUE WITH THE TAXI: what the human says goes to its CAV Process; what the taxi says is shown and played. Also when the page is loaded again during a ride (2026-11-28):
-  // the Persona sits in a taxi - the page goes on with that ride.
-  async function listenTo(taxiId, driver) {
-    client.dialogue = true; client.dialogueTo = driver;
-    offerMic();
-    const n = { t: { ID: taxiId } };
-    // WHAT THE TAXI SAYS: the Messages its CAV Process sends this User, as they arrive in the User's inbox (2026-11-29: they were read by number, and a new driver numbered
-    // from 1 again over the Messages the page had already counted, so nothing was shown or heard). Those already there are not played again.
-    const inbox = async () => { const r = await fetch(`/api/v3.0/processes/${encodeURIComponent(client.name)}/inbox`, { headers: { Authorization: 'Bearer ' + client.token } }).catch(() => null); return r?.ok ? await r.json() : []; };
-    const heard = new Set((await inbox()).map(m => m.itemID)); let busy = false;
-    timer = setInterval(async () => {
-      if (busy) return; busy = true;
-      try {
-        for (const m of await inbox()) {
-          if (heard.has(m.itemID) || m.from !== driver || !m.itemID.startsWith(`Taxi-${client.name}-`)) continue;
-          heard.add(m.itemID);
-          const told = await readMessage(m.itemID);
-          let reply = null; try { reply = JSON.parse(told); } catch { }
-          if (!reply) continue;
-          if (reply.Fare && !client.aboard) payFare(taxiId, driver);
-          if (reply.GetIn && !client.aboard) letTaxiCarry(taxiId, driver);
-          // the CAV finds its passenger already on board, as MMM Item PoV has it: it is given the Right to carry it
-          if (reply.Aboard) { client.aboard = { taxi: taxiId, driver }; client.mayBoard = null; act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') }); }
-          // LET OFF (2026-12-27): the car has put me beside its door; I am there, and see from there
-          if (reply.LetOff) { client.aboard ??= { taxi: taxiId, driver }; takeBackRight(driver).then(alight); }
-          if (reply.Arrived && /^CAV-My.+-Vehicle$/.test(taxiId)) { client.aboard ??= { taxi: taxiId, driver }; takeBackRight(driver).then(alight); }      // my own CAV: arriving is getting out (2026-12-27, the user: "i should have got off")
-          else if (reply.Arrived) { takeBackRight(driver); client.mayAlight = taxiId; client.say[taxiId] = `Touch the door of ${taxiId} to get out.`; setTimeout(() => { if (client.mayAlight) alight(); }, 110000); }      // the CAV sets down who stays two minutes
-          if (reply.Say) deskShows(n.t.ID, reply.Say);                  // in The Response, with its source: no card over the scene (2026-12-12)
-          if (reply.Speech) pcmSource(reply.Speech).start();
-        }
-      } finally { busy = false; }
-    }, 600);
-  }
-  (async () => {                                                              // loaded again while riding: the Persona is in a taxi that has a driver
-    for (let i = 0; i < 20 && !(client.things ?? []).some(t => t.ID === client.persona); i++) await pause(500);   // until the own Persona is seen
-    const me = (client.things ?? []).find(t => t.ID === client.persona);
-    // riding means being AT THE SEAT (2026-12-12: Philip, who stood within 1.3 m of Taxi-3, was taken for a passenger and never paid): within 35 cm of the seat, where the CAV puts a Persona it carries
-    // A personal CAV also takes a Persona that stands at either of its seats, the front one or the rear one of the rides before 2026-12-18 (the world keeps a Persona where it was): it is inside the car, aboard.
-    const near = (t, seat, r) => (([sx, sy]) => Math.hypot(sx - me.X, sy - me.Y) < r)(besideTaxi(t, seat));
-    const taxi = me && (client.things ?? []).find(t => isRide(t.ID) && (near(t, seatOf(t.ID), 0.35) || /^CAV-My.+-Vehicle$/.test(t.ID) && (near(t, TAXI_FRONT_SEAT, 0.9) || near(t, TAXI_SEAT, 0.9))));
-    const driver = taxi && await driverOf(taxi.ID);
-    if (!driver || client.aboard) return;
-    client.aboard = { taxi: taxi.ID, driver };
-    client.say['User'] = `You are in ${taxi.ID}.`;
-    // inside the CAV of its own User: the driver's seat and its driver are made ready here, with no need to press MMM rides (the world or the CAV's program may have been restarted)
-    if (/^CAV-My.+-Vehicle$/.test(taxi.ID)) seatInMyCav(t => { client.say['CAV'] = t; });
-    await listenTo(taxi.ID, driver);
-  })();
+  setInterval(follow, 600);
+  client.hail = words => rideDo('say', words);
+  // "GET ON BOARD MY CAV": from a room the person first goes out (walking is still the page's); the rest is the User Process's.
+  client.boardMine = async () => {
+    if (client.aboard) return { ok: true, text: 'I am already on board.' };
+    if (roomOf(client.at)) { const out = await goOutside(); if (!out.ok) return out; }
+    client.say['CAV'] = 'Calling your CAV.';
+    return rideDo('board-mine');
+  };
+}
+// What the person did, told to its User Process; its answer is shown. Boarding one's own CAV may take two minutes: nothing waits longer.
+async function rideDo(what, words, yes) {
+  const r = await fetch('/viewer/ride', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ do: what, words, yes }), signal: AbortSignal.timeout(180000) }).catch(() => null);
+  return r?.ok ? await r.json() : { ok: false, text: 'The ride could not be asked: no answer.' };
 }
 
 // THE CAVS OF THE PROVING GROUND (2026-11-29, the author: "the CAVs should be marked as Alpha, Beta, Gamma and Thalia's Persona will choose one"; "it could choose CAVs with different
@@ -3738,15 +3592,15 @@ function groundCard(described) {
 
 // THE FARE, ASKED ON A CARD OF THE PAGE (2026-11-28, the author: "I pressed taxi but no box appears"): the browser's own question box (confirm) did not show in the window Thalia
 // opens; a card drawn by the page always does. It answers true when the human presses Pay.
-function payCard(taxi, has) {
+function payCard(taxi, fare, has) {
   return new Promise(done => {
     const box = document.createElement('div');
     box.style.cssText = 'position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)';
     box.innerHTML = `<div style="background:#1b2027;border:1px solid #39424e;border-radius:14px;padding:22px 26px;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:420px;width:calc(100% - 32px);font:15px system-ui,Arial;color:#e8e8e8">
-      <h2 style="margin:0 0 10px;font-size:21px">${taxi}: ${TAXI_FARE} MV$</h2>
-      <p style="margin:0 0 18px;color:#aab3bf;line-height:1.45">The ride costs ${TAXI_FARE} MV$, paid to the Taxi Service from your Wallet, which has ${has} MV$.</p>
+      <h2 style="margin:0 0 10px;font-size:21px">${taxi}: ${fare} MV$</h2>
+      <p style="margin:0 0 18px;color:#aab3bf;line-height:1.45">The ride costs ${fare} MV$, paid to the Taxi Service from your Wallet, which has ${has} MV$.</p>
       <div style="display:flex;gap:10px;justify-content:flex-end"><button data-a="no" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#252b34;color:#e8e8e8;border:1px solid #4a5462">Not now</button>
-      <button data-a="pay" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#2f7a5b;color:#fff;border:1px solid #5a8">Pay ${TAXI_FARE} MV$</button></div></div>`;
+      <button data-a="pay" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#2f7a5b;color:#fff;border:1px solid #5a8">Pay ${fare} MV$</button></div></div>`;
     box.addEventListener('click', e => { const a = e.target?.dataset?.a; if (!a) return; box.remove(); done(a === 'pay'); });
     document.body.appendChild(box);
   });
@@ -3757,74 +3611,27 @@ function payCard(taxi, has) {
 // Right to MM-Move its Persona for the ride (Rights Change), moves its Persona onto the seat and tells the Process it is on board ("aboard <Persona> <M-Location>"). The Process
 // closes the door and, as it drives, moves the Persona with the taxi. At the arrival it opens the door and says so: the User takes the Right back, moves its Persona out onto the
 // pavement and says "out". The seat and the door are where Client/Taxis.cs says (Taxis.Seat, Taxis.Door), on the frame of a taxi of yaw 0 (it faces north, its right side is east).
+// where the seats and doors of a car are, for drawing it (the ride itself is decided by the server)
 const TAXI_SEAT = [0.42, -0.75], TAXI_DOOR = [1.5, -0.8];
-// THE SEAT OF A RIDE (2026-12-18, the user: the windscreen was far and the rear window was beside the rider): a taxi's passenger sits at the rear right; the owner of a personal CAV, in the driver's seat - the seat the CAV puts it on (Taxis.FrontSeat).
 const TAXI_FRONT_SEAT = [-0.42, 0.15];     // the driver's seat (the CAV drives on the right, so the wheel is on the left: west of the centre of a car that faces north)
 const seatOf = id => /^CAV-My.+-Vehicle$/.test(id) ? TAXI_FRONT_SEAT : TAXI_SEAT;
 const doorOf = ([x, y]) => [x < 0 ? -TAXI_DOOR[0] : TAXI_DOOR[0], y - 0.05];      // a passenger gets in and out by the door beside its seat
-// A RIDE (2026-12-12): a taxi of the rank, or the CAV of a person (Apps\CAV\CAO\Mmm --personal: its vehicle CAV-My<name>-Vehicle, driven by the Process CAV-My<name>) - the same door, seat and dialogue.
 const isTaxi = id => /^Taxi-\d+$/.test(id);      // a person's own CAV is not a taxi (2026-12-28: "Taxi, ..." had taken the Chair's CAV for one)
 const isRide = id => isTaxi(id) || /^CAV-My.+-Vehicle$/.test(id);
 const taxiSeen = new Map();      // taxi -> { now: [x, y], was: [x, y] }, as the refreshes of the viewer found it
 const besideTaxi = (t, [ox, oy]) => { const a = (t.Yaw ?? 0) * Math.PI / 180; return [t.X + ox * Math.cos(a) - oy * Math.sin(a), t.Y + ox * Math.sin(a) + oy * Math.cos(a)]; };
 const pause = ms => new Promise(ok => setTimeout(ok, ms));
-const ridePA = id => ({ Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: id, Time: simpleTime(id + '-T'), MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona } } });
-const rideRight = (driver, verb, pa) => ({ Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: `Ride-${verb === 'May' ? 'Give' : 'Take'}-${client.persona}-${driver}-${uuid()}`, RightsData: [{ DeonticVerb: verb, Level: 'Granted', PAIDOrPA: [{ ProcessActionID: pa }] }] });
-const ride = (driver, verb) => { const pa = `PA-Ride-${client.persona}-${uuid()}`; return [ridePA(pa), rideRight(driver, verb, pa)]; };
-// THE ORDER OF THE RIDE (2026-12-10, the user's): the CAV says "please get on"; the User gives it the Right to MM-Move its Persona (Rights Change); then it touches the door. On arrival the User
-// takes the Right back, then touches the door and walks out by its own MM-Move.
-async function letTaxiCarry(taxiId, driver) {
-  const given = await act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') });
-  if (given.http !== 200) { client.say['MMM'] = `The taxi could not be given the Right to carry you (${given.http}).`; return; }
-  // LEFT IN THE CAR (2026-12-28: after a restart the Persona was still on the seat, seen from standing height through the roof, and was asked to touch a door it was behind): out to the door first
-  const car = carAround();
-  if (car?.ID === taxiId) {
-    const [dx, dy] = besideTaxi(car, doorOf(seatOf(taxiId)));
-    Object.assign(client, { x: dx, y: dy, yaw: (Math.atan2(-(car.X - dx), car.Y - dy) * 180 / Math.PI + 360) % 360, path: null, sent: '' });
-    await sendPose();
-  }
-  client.mayBoard = { taxi: taxiId, driver }; client.say[taxiId] = `Touch the door of ${taxiId} to get in.`;
-}
-// the car whose body this Persona is in, if any (its seats are within a metre of its middle; its door is farther)
+// the car whose body this Persona is in, if any (for the height of the eyes)
 const carAround = () => (client.things ?? []).find(t => isRide(t.ID) && Math.hypot(t.X - client.x, t.Y - client.y) < 1.0);
-const takeBackRight = driver => act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May Not') });
-async function board(taxiId, driver) {
-  const taxi = () => (client.things ?? []).find(t => t.ID === taxiId);
-  if (!taxi()) return;
-  const [dx, dy] = besideTaxi(taxi(), doorOf(seatOf(taxiId)));                             // the person touched the door: it is brought to it, without walking
-  client.path = null; marker.visible = false;
-  const [tx, ty] = [taxi().X, taxi().Y];
-  Object.assign(client, { x: dx, y: dy, yaw: (Math.atan2(-(tx - dx), ty - dy) * 180 / Math.PI + 360) % 360, sent: '' });
-  await sendPose();
-  await sendTo(driver, `Taxi-Door-${client.name}-${Date.now()}`, 'open the door');
-  for (let i = 0; i < 40 && taxi()?.Properties?.OpenState !== 'Open'; i++) await pause(250);
-  if (taxi()?.Properties?.OpenState !== 'Open') { client.say[taxiId] = `${taxiId} did not open its door.`; return; }
-  const t = taxi(), [sx, sy] = besideTaxi(t, seatOf(taxiId));
-  Object.assign(client, { x: sx, y: sy, yaw: ((t.Yaw ?? 0) + 360) % 360, sent: '' });
-  client.aboard = { taxi: taxiId, driver };                                  // onto the seat: the CAV moves the Persona there, under the Right given it
-  await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
-  client.say[taxiId] = `You are in ${taxiId}. Say where you want to go.`;
-}
-// A TOUCH ON THE DOOR (2026-12-10): in, when the CAV has said to get on; out, when it has arrived. True when the click was on that taxi.
-async function alight(quiet) { client.mayAlight = null; await getOut(quiet); client.endTaxi?.(); }
+// A TOUCH ON THE DOOR: told to the User Process (get in when the CAV has said so, get out when it has arrived). True when the click was on that car.
 function touchTaxi(e) {
   const wanted = client.aboard ? client.mayAlight : client.mayBoard?.taxi;
   const object = wanted && drawn.get(wanted)?.object; if (!object) return false;
   const rect = renderer.domElement.getBoundingClientRect(), ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
   const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera);
   if (!ray.intersectObject(object, true).length) return false;
-  if (client.aboard) alight();
-  else { const m = client.mayBoard; client.mayBoard = null; board(m.taxi, m.driver); }
+  if (!client.touching) { client.touching = true; rideDo('touch').then(a => { client.touching = false; if (a.text) client.say['User'] = a.text; }); }
   return true;
-}
-// quiet: an order made it get out, and the answer to the order says so (2026-12-27: "You got out of the taxi" was said too, of one's own CAV)
-async function getOut(quiet) {
-  const a = client.aboard; if (!a) return;
-  const taxi = (client.things ?? []).find(t => t.ID === a.taxi);
-  client.aboard = null;
-  if (taxi) { const [dx, dy] = besideTaxi(taxi, doorOf(seatOf(a.taxi))); Object.assign(client, { x: dx, y: dy, sent: '' }); await sendPose(); }
-  await sendTo(a.driver, `Taxi-Out-${client.name}-${Date.now()}`, 'out');
-  if (quiet !== true) client.say['User'] = `You are out of ${/^CAV-My/.test(a.taxi) ? 'your CAV' : 'the taxi'}.`;
 }
 
 function startSecretary() {

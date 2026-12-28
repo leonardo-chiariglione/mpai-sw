@@ -373,7 +373,7 @@ public sealed class AucAim : PgmAim
                 var words = string.Join(' ', (pa["RQ-Complements"] as JsonArray ?? []).OfType<JsonObject>()
                     .SelectMany(c => c["Item"]?["MessageData"] as JsonArray ?? []).Select(d => (string?)d?["MessageData"]).OfType<string>()).Trim();
                 if (words.Length > 0 && _command is not null && _authorised)
-                    outputs.Add((_bknOut, Wording(Session.Of(_command), "Tell the passenger what the Autonomous Motion Subsystem says: " + words)));
+                    outputs.Add((_bknOut, Wording(Session.Of(_command), Say + words)));
             }
 
         if (Read(message, _aufIn) is { } auf && !Auc.IsRequest(auf))

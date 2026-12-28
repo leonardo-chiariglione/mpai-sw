@@ -6843,13 +6843,6 @@
     "title": "Proposition V2.5",
     "description": "Structured representation of the belief content",
     "type": "object",
-    "required": [
-     "Subject",
-     "PredicateCategory",
-     "PredicateClass",
-     "Object",
-     "Domain"
-    ],
     "properties": {
      "Header": {
       "type": "string",
@@ -6870,6 +6863,13 @@
      "Proposition": {
       "description": "Structured representation of the belief content",
       "type": "object",
+      "required": [
+       "Subject",
+       "PredicateCategory",
+       "PredicateClass",
+       "Object",
+       "Domain"
+      ],
       "properties": {
        "Subject": {
         "type": "string",
@@ -6916,6 +6916,18 @@
          "Entity",
          "Concept"
         ]
+       },
+       "Target": {
+        "type": "string",
+        "description": "Item an action is applied to"
+       },
+       "Polarity": {
+        "type": "string",
+        "enum": [
+         "positive",
+         "negative"
+        ],
+        "description": "Polarity as in ISO 24617-1: a negative action is not to be carried out"
        },
        "Domain": {
         "type": "string",
@@ -12502,6 +12514,22 @@
         }
        }
       }
+     },
+     {
+      "if": {
+       "properties": {
+        "Name": {
+         "const": "Passengers"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "Value": {
+         "type": "string"
+        }
+       }
+      }
      }
     ]
    },
@@ -12519,9 +12547,10 @@
      "Signal",
      "TimeOfDay",
      "Weather",
-     "Friction"
+     "Friction",
+     "Passengers"
     ],
-    "description": "OpenState: whether a Door, Window, Gate, Drawer or Container is open. LockState: whether a Door, Gate or Container is locked. PowerState: whether a Lamp, Screen or Device is on. Level: the level of a Lamp (brightness), of a Speaker (volume) or of a Blind (position), from 0 to 1. Colour: the colour of a Lamp or of a surface, as sRGB. Temperature: the temperature of a Room or the set point of a Thermostat, in degrees Celsius. Occupancy: whether a Seat, a Room or a Vehicle (a taxi hired) is occupied. Playback: the state of a Screen, a Speaker or an Audio or Visual Object that plays. Signal: the light a Traffic Light shows. TimeOfDay: the local time of day of an M-Location, in hours from 0 to 24 (where the sun is). Weather: the weather of an M-Location. Friction: the coefficient of friction between a road surface of an M-Location and a tyre, from 0 to 1."
+    "description": "OpenState: whether a Door, Window, Gate, Drawer or Container is open. LockState: whether a Door, Gate or Container is locked. PowerState: whether a Lamp, Screen or Device is on. Level: the level of a Lamp (brightness), of a Speaker (volume) or of a Blind (position), from 0 to 1. Colour: the colour of a Lamp or of a surface, as sRGB. Temperature: the temperature of a Room or the set point of a Thermostat, in degrees Celsius. Occupancy: whether a Seat, a Room or a Vehicle (a taxi hired) is occupied. Playback: the state of a Screen, a Speaker or an Audio or Visual Object that plays. Signal: the light a Traffic Light shows. TimeOfDay: the local time of day of an M-Location, in hours from 0 to 24 (where the sun is). Weather: the weather of an M-Location. Friction: the coefficient of friction between a road surface of an M-Location and a tyre, from 0 to 1. Passengers: who a Vehicle carries, as the text of a JSON array with one object per passenger giving the User, the Persona and the Seat (two numbers, the place of the seat in the Vehicle); an empty array when nobody is on board."
    },
    "MMM4_V30_Levels": {
     "title": "Levels V3.0",

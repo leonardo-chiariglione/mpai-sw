@@ -3140,3 +3140,12 @@ The CAV's Route Selection Planning (CAV-RSP, an AIM, no Data Type or schema chan
 
 - 2026-12-28 PGM-HCI / PGM-RSP started, not committed, not tested: metadata 1PGM-HCI and 1PGM-RSP, schema PGM1 AMSHCIMessage.json (PGM-AHM), DAC port 2 for requests from outside. Open: who packs HCI Process Actions into AMS-HCI Messages; Remote HCI Message not connected; no web pages.
 - 2026-12-28 PGM-HCI packs Process Actions into AMS-HCI Messages (HRM, APG) and A-User Control unpacks them; HRM, APG, AUC have a new optional PGM-AHM port (web pages not updated).
+- 2026-12-28 App Apps/PGM/HCI (console), 1PGM-AMS (only RSP). Tested: AMS message path works; HCI does NOT yet turn a ride request into a Process Action to the AMS. CaoTests Step4/Step5 fail (CAV path not changed today; not run on older code). Not committed.
+- 2026-12-28 (later) PGM-HCI: ride requests now go to the AMS as a Process Action at once, no read-back (AIMs/PGM/V1.0/Ride.cs; settings Translation.MotionProcess, Exe.Processes; Apps/PGM/HCI/rights.json). Typed ride works. Open: only the first of two AMS replies is spoken when one route sets off; request words are fixed English patterns. Tests Pgm/Order/AmsAgreement 134/139; 5 Ollama tests fail, the 3 bell/knock ones also with A-User files as before db35ffb9. Not committed.
+- 2026-12-28 W36 step 1 (ride) moved to AllApps/MMM/Server/Rides.cs; page only shows/sends. Tried locally: call driver, fare, get on by touching door, let me off. NOT tried: arrival, own CAV, reload during ride. Seen (CAV program, unchanged): route to MMM Mall is 7 m, taxi does not set off. Who is on board cannot be written on a car (422: property name Passengers not in MMM-IPR-V3.0 enum) - needs the user decision. Steps 2-9 not started. Not committed.
+
+## 2026-12-28 (late) - taxi ride
+- MMM V3.0 Item Property names: "Passengers" added (who a Vehicle carries: JSON array of User, Persona, Seat) - schema, API file, ontology; web copies to be uploaded.
+- CAV Route Selection Planning: "take/choose the first (second, ...) route" now chooses it and the car drives it.
+- MMM viewer: on board, words naming nobody go to the car.
+- Seen on a local copy: route choice sets the taxi off, passengers recorded. Arrival and getting out not yet seen.

@@ -13,6 +13,7 @@ namespace Mpai.Pgm;
 // It gives no Rights: the A-User has no control over its Rights.
 public sealed class ReadbackAim : PgmAim
 {
+    public string? MotionProcess { get; init; }
     private readonly string _workflowIn, _answerIn, _onqIn, _auc, _accepted, _action, _words, _onqOut, _aucOut;
     private JsonObject? _proposed;
     private string _language = "en";
@@ -75,7 +76,13 @@ public sealed class ReadbackAim : PgmAim
             if ((string?)rq["Instruction"] == "STP") _proposed = null;
             outputs.Add((_aucOut, Auc.Status(rq)));
         }
-        if (Read(message, _workflowIn) is { } workflow)
+        if (Read(message, _workflowIn) is { } told && MotionProcess is not null && Ride.OnlyTells((string?)told["WDL"] ?? "", MotionProcess))
+        {
+            // what only tells the Autonomous Motion Subsystem what the passenger asked is accepted at once
+            _proposed = null;
+            outputs.Add((_accepted, told));
+        }
+        else if (Read(message, _workflowIn) is { } workflow)
         {
             _proposed = workflow;
             var lines = ((string?)workflow["DescrMetadata"] ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);

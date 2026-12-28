@@ -88,6 +88,20 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
             ["Items"] = items
         };
     }
+    // TO TAKE A ROUTE IS TO CHOOSE IT (2026-12-28: "take the first route" was answered "I will drive the first route" and the car stood still): the words that choose, said with a
+    // Route's number, are a selection - with the Route named (its own item) the car drives it at once. The number alone is not here: "how long is the first route" is a question.
+    private static JsonObject ChoiceItem(int routes)
+    {
+        string[] ordinals = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
+        var said = ordinals.Take(routes).SelectMany(o => new[] { "take", "choose", "drive", "use", "go with", "go by", "I want" }.Select(verb => $"{verb} the {o}").Append($"the {o} route please"));
+        return new JsonObject
+        {
+            ["ItemID"] = "ChooseRoute", ["Name"] = "choose this route", ["Synonyms"] = new JsonArray(said.Select(x => (JsonNode)x).ToArray()),
+            ["Reference"] = "HCIMessage.SelectedRouteID", ["Source"] = AmsTypes.Hci,
+            ["Text"] = "The passenger chooses one of the Routes proposed, and the car drives it at once."
+        };
+    }
+
     // The knowledge of now: that of the map, the Routes proposed, the state of the Route driven.
     private JsonObject Now()
     {
@@ -99,6 +113,7 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
             var (id, segments) = candidates[i];
             items.Add(RouteItem(id, i, Named(destination!), segments.Sum(s => map!.Length(s)), map!.TravelTime(segments), criteriaOf.GetValueOrDefault(id)));
         }
+        if (candidates.Count > 0) items.Add(ChoiceItem(candidates.Count));
         if (note is not null) items.Add(new JsonObject { ["ItemID"] = "RouteNote", ["Source"] = AmsTypes.Hci, ["Text"] = note });
         if (status is not null && destination is not null) items.Add(StateItem(status, Named(destination), routeId));
         return k;

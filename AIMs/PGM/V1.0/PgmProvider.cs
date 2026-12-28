@@ -72,13 +72,14 @@ public sealed class PgmProvider : IAimProvider
                 Ontologies = settings.TryGetValue(DacAim.OntologiesSetting, out var dof) && dof.Length > 0 ? OntologyIndex.Load(System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, dof)) : OntologyIndex.Empty
             },
             "1PGM-PLN-V1.0-I01" => new PlnAim(aimName, Ports(aimName), System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root,
-                settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))) { KeepsHistory = settings.TryGetValue(CxtAim.HistorySetting, out var recalls) && recalls == "1" },
+                settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))) { KeepsHistory = settings.TryGetValue(CxtAim.HistorySetting, out var recalls) && recalls == "1", MotionProcess = settings.TryGetValue(Ride.ProcessSetting, out var goes) && goes.Length > 0 ? goes : null },
             "1PGM-IIC-V1.0-I01" => new InterpretationAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings))
             {
                 AsksDomainAccess = settings.TryGetValue(InterpretationAim.AsksDomainAccessSetting, out var asks) && asks == "1",
+                MotionProcess = settings.TryGetValue(Ride.ProcessSetting, out var motion) && motion.Length > 0 ? motion : null,
                 FixedOrders = !(settings.TryGetValue(InterpretationAim.FixedOrdersSetting, out var fixedOrders) && fixedOrders == "0")
             },
-            "1PGM-RBA-V1.0-I01" => new ReadbackAim(aimName, Ports(aimName)),
+            "1PGM-RBA-V1.0-I01" => new ReadbackAim(aimName, Ports(aimName)) { MotionProcess = settings.TryGetValue(Ride.ProcessSetting, out var told) && told.Length > 0 ? told : null },
             "1PGM-HRM-V1.0-I01" => new HrmAim(aimName, Ports(aimName)),
             "1PGM-WHR-V1.0-I01" => new WhrAim(aimName, Ports(aimName)),
             "1PGM-STG-V1.0-I01" => new StgAim(aimName, Ports(aimName)),

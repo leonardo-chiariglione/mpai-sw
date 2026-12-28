@@ -1,0 +1,39 @@
+[
+  {
+    "Header": "MMM-RGT-V3.0",
+    "MInstanceID": "MI1",
+    "RightsID": "rgt-hci",
+    "RightsData": [
+      {
+        "DeonticVerb": "May",
+        "Level": "Internal",
+        "PAIDOrPA": [
+          {
+            "ProcessAction": {
+              "Header": "MMM-PAC-V3.0",
+              "DescrMetadata": "MM-Send"
+            }
+          },
+          {
+            "ProcessAction": {
+              "Header": "MMM-PAC-V3.0",
+              "DescrMetadata": "MM-Move"
+            }
+          },
+          {
+            "ProcessAction": {
+              "Header": "MMM-PAC-V3.0",
+              "DescrMetadata": "MM-Animate"
+            }
+          },
+          {
+            "ProcessAction": {
+              "Header": "MMM-PAC-V3.0",
+              "DescrMetadata": "Property Change"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -425,6 +425,17 @@ app.MapPost("/viewer/cav/call", (HttpContext ctx) =>
 app.MapPost("/viewer/taxi/call", (HttpContext ctx) =>
     !(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null) ? Results.Unauthorized()
     : drivers is null ? Results.Json(new { state = "none", text = "This M-Instance has no taxis." }) : Results.Json(drivers.Call()));
+// RIDING A TAXI OR A CAV (2026-12-28, W36): decided by the User Process here; the page sends what its person did and shows what comes back.
+Rides? rides = null;
+string? RiderOfCaller(HttpContext ctx) => ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } rider ? rider : null;
+app.MapGet("/viewer/ride", (HttpContext ctx, long? since) => RiderOfCaller(ctx) is not { } user ? Results.Unauthorized() : rides is null ? Results.NotFound() : Results.Json(rides.Get(user, since ?? 0)));
+app.MapPost("/viewer/ride", async (HttpContext ctx) =>
+{
+    if (RiderOfCaller(ctx) is not { } user) return Results.Unauthorized();
+    if (rides is null) return Results.NotFound();
+    var said = await System.Text.Json.JsonSerializer.DeserializeAsync<System.Text.Json.Nodes.JsonObject>(ctx.Request.Body);
+    return Results.Json(await rides.DoAsync(user, (string?)said?["do"] ?? "", (string?)said?["words"], (bool?)said?["yes"] ?? false));
+});
 await app.StartAsync();
 Console.WriteLine($"M-Instance {m.ID} on {url}; its viewer at {url.TrimEnd('/')}/viewer/");
 if (kept is not null)
@@ -449,6 +460,7 @@ if (worldMode) theatreShow = new Mpai.Mmm.Client.TheatreShow(m, inside, Path.Com
 // TWO ANNAS ON THE STAGE (2026-12-22): a world kept from before the show had its own names (Anna-Show) has the Anna-Persona of the first slice still standing on the stage. Only the show's is taken away:
 // a person who registered as Anna holds its own Anna-Persona.
 if (m.Get("Anna-Persona") is { Holder: "TheatreShow" }) { m.Remove("Anna-Persona"); Console.WriteLine("The Anna of an earlier show, kept from an earlier run, is taken off the stage."); }
+rides = new Rides(m, inside, repo, () => personalCavs, () => drivers);
 var meeting = new MeetingServices(inside, m, meetingDemo >= 0 ? MeetingUseCase.ScriptedRecognizer() : !noAsr && whisper.Available ? whisper.RecognizeAsync : null) { TranscribeAlways = meetingDemo >= 0 };
 seatsGiver = meeting;
 // --llm llama3.1: the language model of the Secretary and of the summary (default llama3.2:3b, which fits on a 4 GB card and leaves the processor to Whisper).

@@ -45,6 +45,8 @@ public sealed class InterpretationAim : PgmAim
     // turns them off (Translation.FixedOrders = 0) and every sentence goes to Domain Access, to be matched to an Action of the ontologies it is given. The default is on, as before.
     public const string FixedOrdersSetting = "Translation.FixedOrders";
     public bool FixedOrders { get; init; } = true;
+    // PGM-HCI: the Process of the Autonomous Motion Subsystem, to which a ride request goes (Ride); null where there is none.
+    public string? MotionProcess { get; init; }
     private readonly Dictionary<string, (JsonObject Tdo, string Sentence, string? From, Understanding.Result? Meaning)> _asked = new();
 
     // THE RULES FIRST (M3369, 2026-12-27): the sentence is read by the rules, held in SentenceReader and the same for every User; the language model is asked only for one they do not read.
@@ -245,6 +247,11 @@ public sealed class InterpretationAim : PgmAim
                 _readbackWaiting = false; _echoes = 1;
                 outputs.Add((_answer, Text(sentence)));
                 Say(outputs, new(OrderGoal.Answer(sentence) == true ? "confirm" : "disconfirm", [], []), sentence, from, tdo, false);
+                return Give(message, outputs);
+            }
+            if (MotionProcess is not null && Ride.Is(sentence))
+            {
+                outputs.Add((_goal, StateOf(Ride.Goal(sentence.Trim(), session), tdo)));
                 return Give(message, outputs);
             }
             // THE SENTENCE IS UNDERSTOOD BEFORE ANYTHING ACTS ON IT (PGM-FEN). A question or a statement is no order; neither is one that only forbids.

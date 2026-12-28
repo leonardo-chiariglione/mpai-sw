@@ -1,0 +1,21 @@
+{
+    "Name": "CAV passenger (PGM)",
+    "Description": "Talk with a Connected Autonomous Vehicle as its one passenger: Human-CAV Interaction of PGM, which works as an A-User, with Route Selection Planning.",
+    "WhatItDoes": "A first version, run in a console window on this PC: you type what you say to the CAV; it shows the AMS-HCI Messages that Human-CAV Interaction and Route Selection Planning exchange, and what the CAV says. No vehicle is moved.",
+    "Manual": [
+        "Start the language model (Ollama) on this PC.",
+        "Run the program in Apps/PGM/HCI/Client.",
+        "Type what you say to the CAV and press Enter; an empty line ends."
+    ],
+    "Icon": "icon.svg",
+    "Version": "0.1",
+    "Standard": "MPAI-PGM V1.0",
+    "UseCase": "HCI",
+    "Module": "1PGM-HCI-V1.0-I01",
+    "Client": "Apps/PGM/HCI/Client (a console window)",
+    "Keywords": ["car", "vehicle", "passenger", "A-User", "route"],
+    "Categories": ["Mobility"],
+    "Languages": ["en"],
+    "Asks": ["typed text"],
+    "Keeps": "Nothing."
+}

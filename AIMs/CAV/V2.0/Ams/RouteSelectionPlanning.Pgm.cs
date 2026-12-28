@@ -66,12 +66,16 @@ public sealed partial class RouteSelectionPlanning
     private List<JsonObject> Understand(string words)
     {
         var found = new List<JsonObject>();
-        void Add(string reference, string itemId = "") => found.Add(new JsonObject { ["ItemID"] = itemId, ["Reference"] = reference, ["Relevance"] = 1 });
+        void Add(string reference, string itemId = "") => found.Add(new JsonObject { ["ItemID"] = itemId, ["Reference"] = reference, ["Relevance"] = 1.0 });
         foreach (var item in Now()["Items"]!.AsArray().OfType<JsonObject>())
         {
             if ((string?)item["Reference"] is not { } reference) continue;
             var names = new[] { (string?)item["Name"] }.Concat((item["Synonyms"] as JsonArray ?? []).Select(s => (string?)s)).OfType<string>();
-            if (names.Any(n => Says(words, n))) Add(reference, (string?)item["ItemID"] ?? "");
+            if (!names.Any(n => Says(words, n))) continue;
+            Add(reference, (string?)item["ItemID"] ?? "");
+            // a Route proposed, named: it is chosen, and driven with nothing more asked
+            if (candidates.Any(c => c.Id == reference) && names.Any(n => n.EndsWith(" route", StringComparison.Ordinal) || n.EndsWith(" one", StringComparison.Ordinal)) && Regex.IsMatch(words, @"\b(one|route)\b", RegexOptions.IgnoreCase))
+            { Add("HCIMessage.SelectedRouteID"); Add("HCIMessage.RouteCommand:Execute"); }
         }
         foreach (var criterion in RouteCriteria.All)
             if (Says(words, RouteCriteria.Said(criterion))) Add(CriterionReference + criterion);
@@ -100,6 +104,7 @@ public sealed partial class RouteSelectionPlanning
         else if ((string?)amsMessage["RouteStatus"]?["Status"] is { } state)
             words = (string)StateItem(state, Named(destination), routeId)["Text"]!;
         else return;
+        words = Regex.Replace(words, @"Route RTE\d+, proposed", "A route");
         var id = $"PA-RSP{++messages:D4}";
         await Send(ports, ms, new JsonObject
         {
