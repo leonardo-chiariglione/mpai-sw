@@ -1776,7 +1776,7 @@ async function toTaxiCav(words) {
   // my CAV's program may have to be started again (after a restart of the world): it is asked for, and I am told that it takes a minute to answer
   if (/^CAV-My/.test(client.aboard.driver)) {
     const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
-    if (r?.state === 'coming') client.say['User'] = 'Your CAV is starting: it answers in about a minute.';
+    if (r?.state === 'coming') client.say['CAV'] = 'I am loading my speech and language models: your order is heard, and answered in about a minute.';
   }
   const sent = await sendTo(client.aboard.driver, `Taxi-Say-${client.name}-${Date.now()}`, words);
   return sent.http === 200 ? { ok: true, silent: true } : { ok: false, text: 'The taxi did not hear you.' };      // nothing is shown until the CAV's own answer comes (2026-12-18, the user: there should be no "Taxi: ...")
@@ -1882,12 +1882,12 @@ async function goToSomeone(name) {
 async function callMyCav() {
   // THE VEHICLE OF A WORLD THAT WENT ON IS NOT ITS DRIVER (2026-12-18, the user: "CAV, take me out for a ride" - the taxi... and then nothing): the world keeps the vehicle where it was, but its Process is
   // gone when the world's program is restarted. So the M-Instance is always asked: it says "ready" when the Process is alive and the vehicle in place, and starts the Process when it is not.
-  let started = 0;
   for (let i = 0; i < 60; i++) {
     const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
     if (!r || r.state === 'none') return { ok: false, text: r?.text ?? 'Nobody answers for the CAVs.' };
-    if (r.state === 'coming' && !started) started = Date.now();      // its Process was just started: the vehicle is there, but the Process takes about a minute to listen
-    if (r.state === 'ready' && (!started || Date.now() - started > 50000)) return { ok: true, text: 'Your car is waiting outside your front door.' };
+    // "ready" is said only once its program listens (2026-12-28): until then it is loading its models
+    if (r.state === 'coming' && i === 0) client.say['CAV'] = r.text;
+    if (r.state === 'ready') return { ok: true, text: 'Your car is waiting outside your front door.' };
     await pause(3000);
   }
   return { ok: false, text: 'Your CAV did not come.' };

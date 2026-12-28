@@ -10,6 +10,7 @@ namespace Mpai.Mmm.Server;
 public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string folder)
 {
     private readonly Dictionary<string, Process> running = [];
+    private readonly HashSet<int> listening = [];      // the programs that have said they listen: until then the CAV is loading
     private readonly object gate = new();
 
     public static string Who(string owner) => "My" + new string(owner.Where(char.IsLetterOrDigit).ToArray());
@@ -20,8 +21,8 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
     {
         lock (gate)
         {
-            if (m.Get(VehicleOf(owner)) is not null && running.TryGetValue(owner, out var p0) && !p0.HasExited) return Answer("ready", "Your CAV is in front of your home.");
-            if (running.TryGetValue(owner, out var p) && !p.HasExited) return Answer("coming", "Your CAV is on its way: it takes about a minute.");
+            if (running.TryGetValue(owner, out var p0) && !p0.HasExited && listening.Contains(p0.Id) && m.Get(VehicleOf(owner)) is not null) return Answer("ready", "Your CAV is in front of your home.");
+            if (running.TryGetValue(owner, out var p) && !p.HasExited) return Answer("coming", "Your CAV is loading its models: it takes about a minute.");
             var project = Path.Combine(repo, "Apps", "CAV", "CAO", "Mmm");
             if (!Directory.Exists(project)) return Answer("none", "This M-Instance has no CAV to call.");
             var who = Who(owner);
@@ -35,7 +36,7 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
             {
                 var started = Process.Start(info)!;
                 var writer = new StreamWriter(log) { AutoFlush = true };
-                started.OutputDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
+                started.OutputDataReceived += (_, e) => { if (e.Data == "The CAV listens.") lock (listening) listening.Add(started.Id); if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
                 started.ErrorDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
                 started.BeginOutputReadLine(); started.BeginErrorReadLine();
                 running[owner] = started;

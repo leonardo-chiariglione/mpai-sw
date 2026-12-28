@@ -863,6 +863,15 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
     ride.Seen = seen;
     var told = 0; var heardSpeech = 0; DateTime? waitingSince = null;
     var paid = new HashSet<string>();                                              // the passengers that paid the fare
+    // THE WAIT IS SAID (2026-12-28: "the response stayed empty for a long time ... users will not" understand): the first words of a run load the speech and language models
+    var loaded = false;
+    async Task Loading(string who)
+    {
+        if (loaded) return;
+        loaded = true;
+        await ride.Tell(process, who, new JsonObject { ["Say"] = "I am loading my speech and language models: this first answer takes longer." });
+    }
+    Console.WriteLine("The CAV listens.");      // the program that started this one reads it: until then it says the CAV is loading
     Task<bool> TakeAboard(string who, (string Persona, string Loc, (double X, double Y) Seat) inside)
     {   // the owner was on board when this program started: it is the passenger, with no word about a door
         if (!ride.Riders.ContainsKey(who)) { ride.Board(who, new Rider(inside.Persona, inside.Loc, inside.Seat)); _ = ride.Keep(process, vehicle); Console.WriteLine($"  {inside.Persona} was on board when the CAV started: its words are the passenger's"); }
@@ -945,7 +954,7 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                     Console.WriteLine($"  {from}: {persona} is on board; the door is closed ({r.Http})");
                     var wanted = ride.Wanted.Remove(from, out var said0) ? said0 : null;
                     await ride.Tell(process, from, new JsonObject { ["Say"] = wanted is null ? "Welcome aboard. Where would you like to go?" : "Welcome aboard." });
-                    if (wanted is not null) cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium"));
+                    if (wanted is not null) { await Loading(from); cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium")); }
                 }
                 else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) { if (ride.Riders.TryRemove(from, out _)) await ride.Keep(process, vehicle); }
                 // WHAT THE PASSENGER ON BOARD SAYS TO THE CAV IN WRITING (2026-12-10, "Taxi, ..."; 2026-12-07 it took only a destination): the CAV hears it as the passenger's words
@@ -955,6 +964,7 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                     if (hci is not null && await hci.TakesAsync(words, from)) Console.WriteLine($"  {from}: {words} (written, for the HCI A-User)");
                     else
                     {
+                        await Loading(from);
                         cabin.Hear(from, Passenger(Root(), words, "en_GB-alan-medium"));
                         Console.WriteLine($"  {from}: {words} (written)");
                     }
@@ -974,6 +984,7 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
             }
             var pcm = await Listen(mmm, token, id, stop);
             if (pcm.Length < 3200) continue;                                       // less than 0.1 s: nothing said
+            await Loading(from);
             cabin.Hear(from, Bao(pcm, 16000));
             Console.WriteLine($"  heard {from}: {pcm.Length / 32000.0:0.0} s of speech");
         }

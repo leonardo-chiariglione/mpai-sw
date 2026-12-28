@@ -14,6 +14,7 @@ public sealed class TaxiDrivers(MInstance m, string repo, string mmmUrl, string 
 {
     public const string Driver = "TaxiDriver";
     private Process? running;
+    private int listening;                 // the program of the driver that has said it listens: until then it is loading
     private readonly object gate = new();
 
     // What a human asking for a taxi is told: a taxi is there ("ready"), one is coming ("coming"), or none can come (why).
@@ -24,6 +25,7 @@ public sealed class TaxiDrivers(MInstance m, string repo, string mmmUrl, string 
             // a taxi with a driver: one of another CAV Process, or the operator's own while its program runs (a driver whose program ended still holds the hire: it does not count,
             // and the next driver takes that taxi over - the Taxi Service gives the same CAV User the taxi it has)
             var alive = running is { HasExited: false };
+            if (alive && listening != running!.Id) return Answer("coming", "A driver is on the way, loading its models: it takes about a minute.");
             if (DriverOfATaxi() is { } taxi && (alive || DriverHolding(taxi) != $"CAV-{Driver}")) return Answer("ready", $"{taxi} has a driver: walk to it and press Taxi.", taxi);
             if (alive) return Answer("coming", "A driver is on the way: it takes about a minute.");
             var project = Path.Combine(repo, "Apps", "CAV", "CAO", "Mmm");
@@ -38,7 +40,7 @@ public sealed class TaxiDrivers(MInstance m, string repo, string mmmUrl, string 
             {
                 running = Process.Start(info);
                 var writer = new StreamWriter(log) { AutoFlush = true };
-                running!.OutputDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
+                running!.OutputDataReceived += (_, e) => { if (e.Data == "The CAV listens.") listening = ((Process)_).Id; if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
                 running.ErrorDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
                 running.BeginOutputReadLine(); running.BeginErrorReadLine();
                 Console.WriteLine($"Taxis: a driver was called (its log: {log}).");
