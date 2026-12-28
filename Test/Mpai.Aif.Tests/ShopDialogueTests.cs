@@ -203,6 +203,21 @@ public class ShopDialogueTests(ITestOutputHelper output)
             Assert.StartsWith("show=", Acts(await shop.HeardAsync(said, new ShopDialogue.State())));
     }
 
+    // 2026-12-28: the pair asked for is the pair shown
+    [Theory]
+    [InlineData("show me the Bora model", "show=Bora")]
+    [InlineData("I want to see Cima", "show=Cima")]
+    [InlineData("show me Alba and Duna", "show=Alba+Duna")]
+    [InlineData("show me the second one", "show=Bora")]
+    [InlineData("can I see Duna on me?", "wear=Duna")]
+    public async Task TheNamedPairIsShown(string said, string acts)
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("show me your glasses", s);
+        Assert.Equal(acts, Acts(await shop.HeardAsync(said, s)));
+    }
+
     [Fact]
     public void AnInventedPriceOrPromiseIsNotSaid()
     {
