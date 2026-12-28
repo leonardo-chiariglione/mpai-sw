@@ -323,6 +323,25 @@ app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
     }
     catch (Exception e) { Console.WriteLine("Mall: " + e.Message); return Results.StatusCode(503); }
 });
+// THE SALE IS A TRANSACTION (M3373; 2026-12-28): the buyer's User pays MV$ to the shop; the shop takes what the M-Instance has as paid, once each.
+const string shopService = "MallShop";
+var taken = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
+void OpenShop() { m.AddService(shopService); m.OpenWallet(shopService, 0m); }
+if (m.Get("Mall") is not null) OpenShop();
+app.MapPost("/viewer/mall/paid", async (HttpContext ctx, string id) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    if (m.Get(id)?.Body is not { } t || (string?)t["TransactionStatus"] != "Final" || (string?)t["SenderData"]?["SenderID"] != caller || (string?)t["ReceiverData"]?["ReceiverID"] != shopService) return Results.NotFound();
+    var amount = (t["SenderData"]?["SToSPValues"] as System.Text.Json.Nodes.JsonArray ?? []).OfType<System.Text.Json.Nodes.JsonObject>()
+                 .Where(v => (string?)v["WalletID"] == MInstance.WalletOf(shopService)).Sum(v => v["Value"]?["Amount"]?.GetValue<decimal>() ?? 0m);
+    if (amount <= 0 || !taken.TryAdd(id, true)) return Results.Conflict();
+    try
+    {
+        mall ??= new Mpai.Mmm.Server.Mall(repo, thaliaModel, thaliaVoice);
+        return Results.Content((await mall.PaidAsync(caller, (int)amount)).ToJsonString(), "application/json");
+    }
+    catch (Exception e) { Console.WriteLine("Mall: " + e.Message); return Results.StatusCode(503); }
+});
 // WHICH EVENT, asked for the person (by their own User, as Leo): Domain Access passes it to whoever manages the events
 app.MapPost("/viewer/events", async (HttpContext ctx) =>
 {

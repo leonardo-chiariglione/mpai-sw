@@ -45,7 +45,11 @@ public class ShopDialogueTests(ITestOutputHelper output)
         await Say("Good, I like the first ones. Can you give me 20% off?", "regular purchases");
         await Say("Then I think I will leave it.", "Before you go.*Pete", "manager");
         await Say("I drive every day, two hours. Can you do a better price?", "Pete: For a new customer I can do Alba at 105");
-        await Say("Agreed. I will take them.", "Alba is yours for 105", "sell=Alba@105");
+        await Say("Agreed. I will take them.", "Alba is 105: make the Transaction");
+        Assert.False(s.Sold);
+        var paid = shop.Paid(105, s);
+        Assert.Contains("Alba is yours for 105", Text(paid));
+        Assert.Equal("sell=Alba@105", Acts(paid));
     }
 
     // The same things said in other ways.
@@ -116,6 +120,19 @@ public class ShopDialogueTests(ITestOutputHelper output)
         Assert.Contains("regular purchases", Text(await shop.HeardAsync("you should make me a discount", s)));
         Assert.Matches("call the manager.*Pete", Text(await shop.HeardAsync("no, you should really make me a discount", s)));
         Assert.Contains("Pete: For a new customer", Text(await shop.HeardAsync("can you make me a discount?", s)));
+    }
+
+    [Fact]
+    public async Task APairIsSoldWhenItIsPaid()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("try Duna", s);
+        Assert.Contains("make the Transaction", Text(await shop.HeardAsync("I will make a transaction of that amount", s)));
+        Assert.Contains("10 more", Text(shop.Paid(100, s)));
+        Assert.False(s.Sold);
+        Assert.Contains("Duna is yours for 110", Text(shop.Paid(10, s)));
+        Assert.True(s.Sold);
     }
 
     [Fact]

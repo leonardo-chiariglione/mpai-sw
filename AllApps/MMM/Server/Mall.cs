@@ -15,11 +15,23 @@ public sealed class Mall(string repo, ILanguageModel? model, SummaryServices? vo
     public async Task<JsonObject> HeardAsync(string visitor, string said)
     {
         if (said.Length == 0 || !visits.ContainsKey(visitor)) visits[visitor] = (new ShopDialogue.State(), new SemaphoreSlim(1, 1));
+        return await TurnAsync(visitor, said, async state => said.Length == 0 ? shop.Greet(state) : await shop.HeardAsync(said, state));
+    }
+
+    // The visitor's Transaction to the shop has been made: what was paid.
+    public async Task<JsonObject> PaidAsync(string visitor, int amount)
+    {
+        visits.GetOrAdd(visitor, _ => (new ShopDialogue.State(), new SemaphoreSlim(1, 1)));
+        return await TurnAsync(visitor, $"(paid {amount})", state => Task.FromResult(shop.Paid(amount, state)));
+    }
+
+    private async Task<JsonObject> TurnAsync(string visitor, string said, Func<ShopDialogue.State, Task<ShopDialogue.Turn>> what)
+    {
         var (state, turn) = visits[visitor];
         await turn.WaitAsync();
         try
         {
-            var t = said.Length == 0 ? shop.Greet(state) : await shop.HeardAsync(said, state);
+            var t = await what(state);
             var lines = new JsonArray();
             foreach (var line in t.Lines)
             {

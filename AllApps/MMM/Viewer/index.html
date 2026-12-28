@@ -2424,9 +2424,27 @@ async function mallSay(said) {
   const r = await fetch('mall/say', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: said }).then(x => x.ok ? x.json() : null).catch(() => null);
   if (!r) return { ok: false, text: 'The shop does not answer: the world did not answer.' };
   if (said) deskShows(client.hName ?? 'You', said);
+  return shopAnswers(r);
+}
+function shopAnswers(r) {
   for (const a of r.acts) mallDo(a);
   for (const l of r.lines) { deskShows(l.who, l.text); if (l.wav) playAloud(URL.createObjectURL(new Blob([Uint8Array.from(atob(l.wav), c => c.charCodeAt(0))], { type: 'audio/wav' })), true); }
   return { ok: true, silent: true };
+}
+// "LEO, MAKE A TRANSACTION OF 96 TO MMM MALL" (2026-12-28): the order is the User's, and it is carried out at once, from its Wallet to the shop's; the shop then says what it has received
+// Only a plain order moves money: not "do not pay", not a question, not what is only said of a payment.
+const mallPayment = said => (x => x && Number(x[2]))(said.match(/^(?:please\s+)?(make\s+(?:a\s+|the\s+)?(?:transaction|payment)|pay|transfer)\b\D*?(\d+)\D*\b(?:mall|shop|store)\b[^?]*$/i));
+async function payMall(said, amount) {
+  deskShows(client.hName, said);
+  const txId = `Sale-${client.name}-${Date.now()}`;
+  const val = { Header: 'MMM-VAL-V3.0', MInstanceID: 'MI1', ValueID: txId + '-Value', Amount: amount, Currency: { Header: 'MMM-CUO-V3.0', MInstanceID: 'MI1', CurrencyObjectID: 'MV', CurrencyData: 'MV$' } };
+  const paid = await act('economy/transact', client.name, { With: [{ Header: 'MMM-TRA-V3.0', MInstanceID: 'MI1', MEnvironmentID: 'ME1', TransactionID: txId, TransactionStatus: 'Model', DescrMetadata: 'A purchase at MMM mall',
+    SenderData: { SenderID: client.name, SenderWalletID: 'Wallet-' + client.name, SToSPValues: [{ ServiceID: 'MallShop', WalletID: 'Wallet-MallShop', Value: val }] },
+    ReceiverData: { ReceiverID: 'MallShop', ReceiverWalletID: 'Wallet-MallShop' } }] });
+  if (paid.http !== 200) return { ok: false, text: `${client.hName}: the Transaction was not made: ${paid.body?.paStatus?.detail ?? paid.http}.` };
+  deskShows(client.hName, `I have made the Transaction of ${amount} MV$ to MMM mall.`);
+  const r = await fetch('mall/paid?id=' + encodeURIComponent(txId), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.ok ? x.json() : null).catch(() => null);
+  return r ? shopAnswers(r) : { ok: false, text: 'The shop does not answer.' };
 }
 // what leaves the shop, and what is for Thalia or the Secretary, is read as everywhere else
 const forTheShop = said => !/^\W*(thalia|secretary)\b/i.test(said) && !/^\W*(?:[a-z]+\s*[,:]\s*)?(please\s+)?(go|walk|teleport|drive|run|take me)\b.*\b(to|into|home|out|outside)\b/i.test(said) && !/\b(leave|exit|get out of) (the )?(mall|shop|store)\b/i.test(said);
@@ -2508,6 +2526,7 @@ async function deskUnderstand(said) {
   // WHERE ARE YOU (2026-12-27): asked of my own User, or "where am I" asked of Thalia or of nobody, is answered from where the M-Instance has it
   const own = addressed && client.hName && plain(m[1]) === plain(client.hName);
   if (own && /\b(where are you|your (exact )?(position|location))\b/i.test(m[2]) || (!addressed || /^thalia$/i.test(m[1])) && /\b(where am i|my (exact )?(position|location))\b/i.test(addressed ? m[2] : t)) return { ok: true, text: (own ? `${client.hName}: ` : '') + await exactPlace(own) };
+  if (own && mallPayment(m[2])) return payMall(said.trim(), mallPayment(m[2]));
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m || (r && !r.to.length)) return { ok: false, text: heard };
