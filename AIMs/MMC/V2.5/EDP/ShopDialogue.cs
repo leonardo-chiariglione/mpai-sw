@@ -258,13 +258,15 @@ public sealed class ShopDialogue
         // the need, and what to show for it (D2, D3)
         var use = Has(t, @"\b(driv\w*|car|road)\b") ? "driving" : Has(t, @"\b(cycl\w*|bik\w*|sport\w*|running|run|hik\w*)\b") ? "sport" : Has(t, @"\b(read\w*|garden|terrace|books?)\b") ? "reading" : Has(t, @"\b(town|city|walking|everyday|every day|shopping|fashion|style)\b") ? "town" : null;
         var face = Has(t, @"\b(narrow|small|thin)\b.*\b(face|head)\b|\b(face|head)\b.*\b(narrow|small|thin)\b") ? "narrow" : Has(t, @"\b(wide|broad|big|large|round)\b.*\b(face|head)\b|\b(face|head)\b.*\b(wide|broad|big|large)\b") ? "wide" : null;
-        var limit = Regex.Match(t, @"\b(?:under|below|less than|at most|no more than|up to)\s+(\d+)");
+        // what one can spend, however it is said (2026-12-28: "my budget is below 100" was answered "I do not know")
+        var limit = Regex.Match(t, @"\b(?:under|below|less than|at most|no more than|up to|max(?:imum)?(?: of)?|budget(?: is| of)?|(?:spend|afford|i have)(?: only| about)?)\s+(\d{2,})\b|\b(\d{2,})\b(?=[^.?!]{0,15}\b(?:at most|max|maximum|or less|budget)\b)");
+        var most = limit.Success ? int.Parse(limit.Groups[1].Success ? limit.Groups[1].Value : limit.Groups[2].Value) : (int?)null;
         var colour = Regex.Match(t, @"\b(grey|gray|brown|orange|green)\b");
         // lenses against glare are the polarised ones (2026-12-28: "with antiglare lenses" was answered "I do not know")
         var glare = Has(t, @"\b(anti[- ]?(glare|reflex|reflective|reflection)|glare[- ]?(free|proof)|(no|without|less|against|cuts?|reduc\w+|stops?|block\w*)( the)? glare)\b");
         var kind = glare || Has(t, @"\bpolari[sz]ed\b") || colour.Success || face is not null || limit.Success || Has(t, @"\b(metal|acetate|round|wraparound|sporty|cheap\w*)\b");
         var asks = Has(t, @"\b(show|see|have|got|any|which|what|recommend|suggest|advise|other|another|more|need|want|looking for|like|prefer|something)\b") || Has(t, @"^\W*(and |but )?with\b");
-        if (use is not null || (kind && asks))
+        if (use is not null || (kind && asks) || most is not null)
         {
             s.Use = use ?? s.Use;
             var fit = Pairs.Where(p => (use is null || p.Uses.Contains(use))
@@ -272,14 +274,22 @@ public sealed class ShopDialogue
                 && (!Has(t, @"\bpolari[sz]ed\b") || p.Polarised == !Has(t, @"\b(not|non|without|no)\b.{0,6}polari"))
                 && (!colour.Success || p.Colour == colour.Value.Replace("gray", "grey"))
                 && (face is null || p.Width == face)
-                && (!limit.Success || p.Price <= int.Parse(limit.Groups[1].Value))
+                && (most is null || p.Price <= most)
                 && (!Has(t, @"\bmetal\b") || p.Frame.Contains("metal", StringComparison.OrdinalIgnoreCase))
                 && (!Has(t, @"\bacetate\b") || p.Frame.Contains("acetate", StringComparison.OrdinalIgnoreCase))
                 && (!Has(t, @"\bround\b") || face is not null || p.Frame.Contains("round", StringComparison.OrdinalIgnoreCase))
                 && (!Has(t, @"\b(wraparound|sporty)\b") || p.Frame.Contains("sporty", StringComparison.OrdinalIgnoreCase))).ToList();
             if (Has(t, @"\bcheap")) fit = fit.OrderBy(p => p.Price).Take(2).ToList();
+            if (fit.Count == 0 && most is not null && Pairs.Min(p => p.Price) > most) { var low = Pairs.MinBy(p => p.Price)!; Show(b, [low], $"I have nothing at {most} or less. The least expensive is {Describe(low)}."); return true; }
+            // what it was wanted for, said before, still counts when only the price is said now
+            var none = "";
+            if (most is not null && use is null && s.Use is { } wanted && fit.Count > 0)
+            {
+                var suits = fit.Where(p => p.Uses.Contains(wanted)).ToList();
+                if (suits.Count > 0) fit = suits; else none = $"None for {wanted} costs {most} or less. ";
+            }
             if (fit.Count == 0) { b.Sell("I have no pair like that. " + And(Pairs.Select(p => p.Name)) + " are what we have."); return true; }
-            var why = use switch { "driving" => "For driving I would look at these: polarised lenses cut the glare of the road.", "sport" => "For sport I would look at this.", "reading" => "For reading outdoors I would look at this.", "town" => "For town I would look at these.", _ => glare ? "Against glare you need polarised lenses." : "This is what I have for that." };
+            var why = use switch { "driving" => "For driving I would look at these: polarised lenses cut the glare of the road.", "sport" => "For sport I would look at this.", "reading" => "For reading outdoors I would look at this.", "town" => "For town I would look at these.", _ => glare ? "Against glare you need polarised lenses." : most is not null ? $"{none}At {most} or less I have this." : "This is what I have for that." };
             Show(b, fit, $"{why} {string.Join("; ", fit.Select(Describe))}.");
             return true;
         }

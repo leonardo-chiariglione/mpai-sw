@@ -70,6 +70,11 @@ public class ShopDialogueTests(ITestOutputHelper output)
     [InlineData("with antiglare lenses", "polarised lenses.*Alba.*Cima", "show=Alba+Cima")]
     [InlineData("I want anti-glare glasses", "polarised lenses.*Alba.*Cima", "show=Alba+Cima")]
     [InlineData("Do you have something against the glare?", "polarised lenses.*Alba.*Cima", "show=Alba+Cima")]
+    [InlineData("my budget is below 100", "At 100 or less.*Bora", "show=Bora")]
+    [InlineData("My budget is 115", "At 115 or less.*Bora.*Duna", "show=Bora+Duna")]
+    [InlineData("I can spend only 100", "At 100 or less.*Bora", "show=Bora")]
+    [InlineData("100 at most", "At 100 or less.*Bora", "show=Bora")]
+    [InlineData("I can't afford more than 50 euros, 50 at most", "nothing at 50.*Bora", "show=Bora")]
     public async Task OtherWaysOfSayingIt(string said, string words, string acts)
     {
         var shop = new ShopDialogue(Pairs());
