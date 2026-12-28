@@ -299,7 +299,8 @@ app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
     }
     catch (Exception e) { Console.WriteLine("H-User command: " + e.Message); return Results.StatusCode(503); }
 });
-// MMM MALL (M3373): what a visitor says in the eyewear shop (nothing: the visitor has just come in). Anna and Pete, when the visitor has A-Users of those names, come to the shop.
+// MMM MALL (M3373): what a visitor says in the eyewear shop (nothing: the visitor has just come in). Anna, when the visitor has an A-User of that name, comes to the shop; Pete,
+// the manager, comes only when called (2026-12-28: "the manager should not be seen together with anna").
 Mpai.Mmm.Server.Mall? mall = null;
 app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
 {
@@ -308,11 +309,17 @@ app.MapPost("/viewer/mall/say", async (HttpContext ctx) =>
     try
     {
         mall ??= new Mpai.Mmm.Server.Mall(repo, thaliaModel, thaliaVoice);
-        if (said.Length == 0 && m.HumanOf(caller) is { } human)
-            foreach (var aUser in m.AUsersOf(human))
-                if (aUsers?.Of(aUser) is { } agent && aUser.Split('-')[0] is "Anna" or "Pete")
-                    _ = aUser.StartsWith("Anna", StringComparison.Ordinal) ? agent.AttendAsync("Mall", 0, -2.4, 0) : agent.AttendAsync("Mall", 2.8, -2.4, 0);
-        return Results.Content((await mall.HeardAsync(caller, said)).ToJsonString(), "application/json");
+        var human = m.HumanOf(caller);
+        var staff = human is null ? [] : m.AUsersOf(human).Where(a => a.Split('-')[0] is "Anna" or "Pete").ToList();
+        if (said.Length == 0)
+            foreach (var aUser in staff)
+                if (aUsers?.Of(aUser) is { } agent)
+                    _ = aUser.StartsWith("Anna", StringComparison.Ordinal) ? agent.AttendAsync("Mall", 0, -2.4, 0) : agent.WithdrawAsync("Mall", "MVS", 0, -40, 0);      // behind the shop, out of sight
+        var answer = await mall.HeardAsync(caller, said);
+        if (answer["acts"]!.AsArray().Any(a => (string?)a!["kind"] == "manager"))
+            foreach (var aUser in staff.Where(a => a.StartsWith("Pete", StringComparison.Ordinal)))
+                if (aUsers?.Of(aUser) is { } agent) _ = agent.AttendAsync("Mall", 2.8, -2.4, 0);
+        return Results.Content(answer.ToJsonString(), "application/json");
     }
     catch (Exception e) { Console.WriteLine("Mall: " + e.Message); return Results.StatusCode(503); }
 });

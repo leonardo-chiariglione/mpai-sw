@@ -75,6 +75,10 @@ public class ShopDialogueTests(ITestOutputHelper output)
     [InlineData("I can spend only 100", "At 100 or less.*Bora", "show=Bora")]
     [InlineData("100 at most", "At 100 or less.*Bora", "show=Bora")]
     [InlineData("I can't afford more than 50 euros, 50 at most", "nothing at 50.*Bora", "show=Bora")]
+    [InlineData("ok, then i give up", "Before you go.*Pete", "manager")]
+    [InlineData("Forget it", "Before you go.*Pete", "manager")]
+    [InlineData("I won't buy them", "Before you go.*Pete", "manager")]
+    [InlineData("can i see me with my glasses on?", "distance", "view=far")]
     public async Task OtherWaysOfSayingIt(string said, string words, string acts)
     {
         var shop = new ShopDialogue(Pairs());
@@ -101,6 +105,17 @@ public class ShopDialogueTests(ITestOutputHelper output)
         await shop.HeardAsync("I don't like them", s);
         Assert.Contains("will not insist", Text(await shop.HeardAsync("no, these are not my style either", s)));
         Assert.False(s.Sold);
+    }
+
+    [Fact]
+    public async Task OneWhoInsistsOnADiscountIsSentToTheManager()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("try Duna", s);
+        Assert.Contains("regular purchases", Text(await shop.HeardAsync("you should make me a discount", s)));
+        Assert.Matches("call the manager.*Pete", Text(await shop.HeardAsync("no, you should really make me a discount", s)));
+        Assert.Contains("Pete: For a new customer", Text(await shop.HeardAsync("can you make me a discount?", s)));
     }
 
     [Fact]

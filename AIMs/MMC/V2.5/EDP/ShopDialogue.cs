@@ -25,7 +25,7 @@ public sealed class ShopDialogue
     {
         public bool Greeted, ManagerThere, Sold, Granted, Offered, AskedUse;
         public string? Use, Worn, Before, Talked;
-        public int Refusals, Offer;
+        public int Refusals, Offer, Bargains;
         public double Intensity = 1.0, Walls = 0.5;
         public string Spectrum = "daylight";
         public List<string> Shown = [], Tried = [];
@@ -169,7 +169,7 @@ public sealed class ShopDialogue
         var s = b.S;
         var named = Meant(t, s);
 
-        if (Has(t, @"\b(leave (it|them)|i('ll| will|'m going to| am going to)? (leave|go)\b|good ?bye|bye\b|not (buying|today|interested)|i('ll| will) think (about it|it over)|some other time|another time|no,? thank)"))
+        if (Has(t, @"\b(leave (it|them)|i('ll| will|'m going to| am going to)? (leave|go)\b|good ?bye|bye\b|not (buying|today|interested)|i('ll| will) think (about it|it over)|some other time|another time|no,? thank|give up\b|forget (it|about it)\b|never ?mind\b|no deal\b|i('ll| will) pass\b|i (won'?t|will not|am not going to) (buy|take)\b|not worth it\b)"))
         {
             // leaving because of the price: the policy is stated, and the manager is called (D8, D9)
             if (!s.Sold && !s.ManagerThere && Has(t, @"\b(expensive|price|dear|pricey|discount)\b")) b.Say(Clerk, "I am sorry: we give discounts only for regular purchases.");
@@ -182,6 +182,8 @@ public sealed class ShopDialogue
         if (Has(t, @"\b(discount|cheaper|reduction|better price|lower (the )?price|reduce the price|money off|too (expensive|much|dear|pricey)|\d+ ?(%|percent|per cent) off)\b"))
         {
             var p = s.Worn ?? s.Talked;
+            // one who insists after the policy is about to leave without buying (2026-12-28: "anna never calls the manager")
+            if (!s.ManagerThere && ++s.Bargains > 1) { CallManager(b); return true; }
             if (!s.ManagerThere) { b.Say(Clerk, "I am sorry: we give discounts only for regular purchases."); if (p is not null) b.Say(Clerk, $"At {Of(p).Price} you get {Of(p).Lenses.ToLowerInvariant()} lenses, good for {Of(p).GoodFor.ToLowerInvariant()}."); return true; }
             if (p is null) { b.Say(Manager, "Tell me first which pair you have in mind."); return true; }
             var pair = Of(p);
@@ -207,7 +209,7 @@ public sealed class ShopDialogue
         }
 
 
-        if (Has(t, @"\b(see (myself|how (i|they) look)|look at (myself|me)|from (over there|a distance|afar|far)|step back|further (away|back)|a mirror)\b")) { b.Acts.Add(new Act("view", "far")); b.Say(Clerk, s.Worn is null ? "Here you are, seen from a distance. You are not wearing a pair yet." : $"Here you are with {s.Worn}, seen from a distance."); return true; }
+        if (Has(t, @"\b(see (myself|me\b|how (i|they) look)|look at (myself|me)|from (over there|a distance|afar|far)|step back|further (away|back)|a mirror)\b")) { b.Acts.Add(new Act("view", "far")); b.Say(Clerk, s.Worn is null ? "Here you are, seen from a distance. You are not wearing a pair yet." : $"Here you are with {s.Worn}, seen from a distance."); return true; }
         if (Has(t, @"\b(come back|closer|normal view|(back to|through|with) my own eyes)\b")) { b.Acts.Add(new Act("view", "near")); b.Say(Clerk, "Back to your own eyes."); return true; }
 
         if (Has(t, @"\b(take (them|it|these) off|take off|remove)\b")) { if (s.Worn is null) b.Sell("You are not wearing any."); else { s.Before = s.Worn; s.Worn = null; b.Acts.Add(new Act("takeoff", s.Before)); b.Sell("Taken off."); } return true; }

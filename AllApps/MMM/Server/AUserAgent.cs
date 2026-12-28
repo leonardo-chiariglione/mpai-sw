@@ -764,6 +764,12 @@ public sealed partial class AUserAgent
         catch (Exception e) { Console.WriteLine($"A-User {User}: not at {place}: {e.Message}"); }
     }
 
+    // NOT NEEDED THERE, IT IS NOT THERE: the A-User that is in a place it is not yet called to goes to where it waits
+    public async Task WithdrawAsync(string from, string place, double x, double y, double yaw)
+    {
+        if (Where() == from) await AttendAsync(place, x, y, yaw);
+    }
+
     private async Task<bool> WalkAsync(string place, double x, double y, double yaw, bool reported = true)
     {
         foreach (var shut in m.ClosedBetween(Where(), place))
