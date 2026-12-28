@@ -3774,8 +3774,17 @@ const ride = (driver, verb) => { const pa = `PA-Ride-${client.persona}-${uuid()}
 async function letTaxiCarry(taxiId, driver) {
   const given = await act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May') });
   if (given.http !== 200) { client.say['MMM'] = `The taxi could not be given the Right to carry you (${given.http}).`; return; }
+  // LEFT IN THE CAR (2026-12-28: after a restart the Persona was still on the seat, seen from standing height through the roof, and was asked to touch a door it was behind): out to the door first
+  const car = carAround();
+  if (car?.ID === taxiId) {
+    const [dx, dy] = besideTaxi(car, doorOf(seatOf(taxiId)));
+    Object.assign(client, { x: dx, y: dy, yaw: (Math.atan2(-(car.X - dx), car.Y - dy) * 180 / Math.PI + 360) % 360, path: null, sent: '' });
+    await sendPose();
+  }
   client.mayBoard = { taxi: taxiId, driver }; client.say[taxiId] = `Touch the door of ${taxiId} to get in.`;
 }
+// the car whose body this Persona is in, if any (its seats are within a metre of its middle; its door is farther)
+const carAround = () => (client.things ?? []).find(t => isRide(t.ID) && Math.hypot(t.X - client.x, t.Y - client.y) < 1.0);
 const takeBackRight = driver => act('rights/rights-change', client.name, { Nil: driver, With: ride(driver, 'May Not') });
 async function board(taxiId, driver) {
   const taxi = () => (client.things ?? []).find(t => t.ID === taxiId);
@@ -4243,7 +4252,7 @@ function drive(dt) {   // the keys: W/S or up/down walk, A/D or left/right turn;
   }
   client.x = W || client.seated ? client.x : Math.max(-HALF, Math.min(HALF, client.x - Math.sin(rad) * fwd * 2 * dt));   // yaw 0 looks north (+y); positive yaw turns to the west (-x)
   client.y = W || client.seated ? client.y : Math.max(-HALF, Math.min(HALF, client.y + Math.cos(rad) * fwd * 2 * dt));
-  client.eye = (client.eye ?? 1.6) + ((client.seated ? 1.6 - SIT_DROP : 1.6) - (client.eye ?? 1.6)) * Math.min(1, dt * 6);   // the eyes sit lower when seated, easing down and up
+  client.eye = (client.eye ?? 1.6) + ((client.seated || carAround() ? 1.6 - SIT_DROP : 1.6) - (client.eye ?? 1.6)) * Math.min(1, dt * 6);   // the eyes sit lower when seated, or in a car, easing down and up
   // seated at its desk of the apartment (2026-12-05) the Persona looks a little down, so that the top of the desk is seen. The view is shifted down, not tilted (2026-12-07: tilted, the door
   // and the chairs leaned): the uprights stay straight.
   camera.position.set(client.x, client.eye, -client.y); camera.rotation.set(0, rad, 0, 'YXZ');
