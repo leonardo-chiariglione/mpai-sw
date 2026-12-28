@@ -67,6 +67,9 @@ public class ShopDialogueTests(ITestOutputHelper output)
     [InlineData("I'll think about it", "Before you go", "manager")]
     [InlineData("Are you a real person?", "virtual", "")]
     [InlineData("I'll leave it, it is too expensive", "regular purchases.*Before you go", "manager")]
+    [InlineData("with antiglare lenses", "polarised lenses.*Alba.*Cima", "show=Alba+Cima")]
+    [InlineData("I want anti-glare glasses", "polarised lenses.*Alba.*Cima", "show=Alba+Cima")]
+    [InlineData("Do you have something against the glare?", "polarised lenses.*Alba.*Cima", "show=Alba+Cima")]
     public async Task OtherWaysOfSayingIt(string said, string words, string acts)
     {
         var shop = new ShopDialogue(Pairs());
