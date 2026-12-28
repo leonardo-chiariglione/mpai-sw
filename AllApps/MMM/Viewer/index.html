@@ -2469,6 +2469,13 @@ function mallFrame() {
   const inside = !!(W && client && client.at === 'Mall');
   if (inside !== mallShop.in) {
     mallShop.in = inside;
+    // WHAT A BUYER CAN SAY (2026-12-28): a link to the page of examples, while in the shop
+    document.getElementById('mallExamples')?.remove();
+    if (inside) {
+      const a = Object.assign(document.createElement('a'), { id: 'mallExamples', href: 'https://mpai.community/standards/mpai-thl/v1-0/examples/', target: '_blank', rel: 'noopener', textContent: 'Examples of what you can say' });
+      a.style.cssText = 'display:block;margin-top:6px;color:#8ec5ff;pointer-events:auto';
+      document.getElementById('panel').appendChild(a);
+    }
     if (inside) { mallShop.was = { sky: hemi.color.getHex(), ground: hemi.groundColor.getHex(), hemi: hemi.intensity, sun: sun.intensity }; mallSay(''); }
     else {
       mallShop.counter.clear(); mallDo({ kind: 'takeoff' }); mallLenses(null); mallShop.light = null;

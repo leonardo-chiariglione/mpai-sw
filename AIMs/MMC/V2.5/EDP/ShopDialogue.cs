@@ -332,7 +332,7 @@ public sealed class ShopDialogue
         if (Has(t, @"\b(show|see|look at|have a look)\b"))
         {
             var asked = Pairs.Where(p => Has(t, $@"\b{p.Name.ToLowerInvariant()}\b")).ToList();
-            if (asked.Count == 0 && named is not null && Has(t, @"\b(first|second|third|fourth|last|it|that one|this one)\b")) asked = [named];
+            if (asked.Count == 0 && named is not null && Has(t, @"\b(first|second|third|fourth|last|it|that one|this one|before|previous|earlier)\b")) asked = [named];
             if (asked.Count == 1 && Has(t, @"\bon me\b")) { Wear(b, asked[0]); return true; }
             if (asked.Count > 0) { Show(b, asked, asked.Count == 1 ? $"Here is {Describe(asked[0])}." : $"Here are {string.Join("; ", asked.Select(Describe))}."); return true; }
         }
@@ -379,7 +379,7 @@ public sealed class ShopDialogue
         if (Has(t, @"\b(sun ?glasses|glasses|shades|pair)\b") && Has(t, @"\b(need|want|looking|buy|get|find|would like|i'd like)\b") && !Has(t, @"\b(show|see)\b") && s.Shown.Count == 0) { s.AskedUse = true; b.Sell("With pleasure. What will you mostly use them for: driving, sport, reading, or walking in town?"); return true; }
         if (Has(t, @"\b(show|what do you have|what have you got|see (some|your|the|more|others)|other (ones|pairs)|all of them|everything)\b"))
         {
-            var list = Has(t, @"\b(all|everything)\b") ? Pairs.ToList() : Pairs.Where(p => !s.Shown.Contains(p.Name)).ToList();
+            var list = !Has(t, @"\b(others?|more|else)\b") ? Pairs.ToList() : Pairs.Where(p => !s.Shown.Contains(p.Name)).ToList();
             if (list.Count == 0) list = Pairs.ToList();
             Show(b, list, $"Here are {And(list.Select(p => p.Name))}.");
             return true;

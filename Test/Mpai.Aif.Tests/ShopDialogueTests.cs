@@ -253,6 +253,19 @@ public class ShopDialogueTests(ITestOutputHelper output)
         Assert.Equal("12 Rose Street, Turin", Assert.Single(sent.Acts).To);
     }
 
+    // 2026-12-28, found while trying the examples of the web page: all the glasses are all of them, and the one before is the one worn before
+    [Fact]
+    public async Task AllTheGlassesAndTheOneBefore()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("show me the Bora", s);
+        Assert.Equal("show=Alba+Bora+Cima+Duna", Acts(await shop.HeardAsync("show me your glasses", s)));
+        await shop.HeardAsync("let me try the Alba", s);
+        await shop.HeardAsync("try the Cima", s);
+        Assert.Equal("show=Alba", Acts(await shop.HeardAsync("show me the one before", s)));
+    }
+
     // the MMM carries the delivery out: the shop renders the pair at the address
     [Fact]
     public void TheShopRendersThePairAtTheAddress()
