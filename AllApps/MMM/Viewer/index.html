@@ -18,6 +18,13 @@
   #panel { position: absolute; top: 12px; left: 12px; max-width: min(420px, calc(100vw - 24px)); background: var(--panel); border-radius: 8px; padding: 10px 12px; }
   #panel h1 { font-size: 14px; margin: 0 0 6px; }
   #recent div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* ONE LINE, THE REST ON ASKING (2026-12-28: the box "contains a lot of stale information that steals useful screen estate"): for a User only its name is shown; a press on it opens the keys and the voices */
+  #panel.user #recent, #panel.user #ears { display: none; }
+  #panel.user.open #recent, #panel.user.open #ears { display: block; }
+  #panel.user h1 { margin: 0; cursor: pointer; }
+  #panel.user.open h1 { margin-bottom: 6px; }
+  #panel.user h1::after { content: ' \25B8'; }
+  #panel.user.open h1::after { content: ' \25BE'; }
   .ok { color: var(--ok); } .no { color: var(--no); } .muted { color: var(--muted); }
   #caption { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); max-width: calc(100vw - 48px); background: var(--panel); border-radius: 10px; padding: 12px 22px; text-align: center; font-size: 22px; font-weight: 600; cursor: pointer; user-select: none; }
   #caption small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--muted); }
@@ -1652,7 +1659,8 @@ async function toTheShow(info) {
 // restarted, the page loaded again), so that nobody has to do anything to be seated again. Once at a time.
 let seating = false;
 async function seatInMyCav(say) {
-  if (seating || !client.aboard) return;
+  // a taxi is not one's own CAV (2026-12-28: sitting in Taxi-3, "Your CAV is running and you are in it")
+  if (seating || !client.aboard || !/^CAV-My/.test(client.aboard.driver)) return;
   seating = true;
   try {
       // ABOARD, AND THE CAV'S PROGRAM IS GONE (2026-12-18: the world was restarted, or the CAV program replaced, during a ride): the CAV is called - the world starts its program if it has stopped - and told that
@@ -4000,7 +4008,8 @@ const wantsFrom = who => wants.has(who) ? wants.get(who) : (hearParam === null |
 function ears() { return MpaiUnits.loudspeaker.context(); }   // the sound is the Loudspeaker Unit's
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { if (client) ears(); });   // a browser lets a page play sound only after a press or a click
 function renderEars() {
-  const owners = [...new Set(client.things.filter(t => t.Kind === 'Persona' && t.Holder && t.Holder !== client.name).map(t => t.Holder))].sort();
+  // only those near enough to be of interest: not everyone the M-Instance holds
+  const owners = [...new Set(client.things.filter(t => t.Kind === 'Persona' && t.Holder && t.Holder !== client.name && Math.hypot(t.X - client.x, t.Y - client.y) <= 15 && (client.at === 'Mall' || !t.Holder.endsWith('-MallShop'))).map(t => t.Holder))].sort();
   const key = (client.seatInfo?.convener === '1' ? 'C' : '') + owners.map(o => o + wantsFrom(o)).join();
   if (key === renderEars.key) return; renderEars.key = key;
   let box = document.getElementById('ears');
@@ -4248,10 +4257,11 @@ async function refresh() {
   let state;
   if (client) {
     state = { MInstanceID: 'MI1', Performed: 0, Recent: [], Things: client.otherThings?.length ? [...client.things, ...client.otherThings.filter(o => !client.things.some(t => t.ID === o.ID))] : client.things, Hidden: [] };
-    document.getElementById('title').textContent = client.status;
+    document.getElementById('title').textContent = String(client.status ?? '').replace(/: (back )?in [^(]*/, ' ').trim();      // where one was on coming in is soon old
+    const panel = document.getElementById('panel'); if (!panel.classList.contains('user')) { panel.classList.add('user'); document.getElementById('title').onclick = () => panel.classList.toggle('open'); }
     try { renderEars(); } catch (e) { client.viewFault = String(e?.stack ?? e).slice(0, 220); }
         document.title = client.heard.length ? 'heard: ' + client.heard.slice(-3).join(', ') : 'M-Instance viewer';   // what the tab says: what this User has heard
-    document.getElementById('recent').textContent = (W ? 'W/S walk, A/D turn, Q stand up, E sit. ' : 'W/S walk, A/D turn. ') + 'You see what MM-Capture returns: ' + client.things.filter(t => t.Kind === 'Persona').map(t => t.ID).join(', ') + (client.heard.length ? ' - heard: ' + client.heard.slice(-3).join(', ') : '') + (client.viewFault ? ' - VIEW: ' + client.viewFault : '');   // the last three only: the list grows with every sound heard, and would fill the screen
+    document.getElementById('recent').textContent = (W ? 'W/S walk, A/D turn, Q stand up, E sit.' : 'W/S walk, A/D turn.') + (client.viewFault ? ' - VIEW: ' + client.viewFault : '');   // the last three only: the list grows with every sound heard, and would fill the screen
   } else {
     try { state = await (await fetch('state', { cache: 'no-store' })).json(); } catch { return; }
   }
