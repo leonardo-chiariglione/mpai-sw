@@ -45,7 +45,7 @@ public class ShopDialogueTests(ITestOutputHelper output)
         await Say("Good, I like the first ones. Can you give me 20% off?", "regular purchases");
         await Say("Then I think I will leave it.", "Before you go.*Pete", "manager");
         await Say("I drive every day, two hours. Can you do a better price?", "Pete: For a new customer I can do Alba at 105");
-        await Say("Agreed. I will take them.", "Alba is 105: make the Transaction");
+        await Say("Agreed. I will take them.", "Alba is 105: make a transaction of");
         Assert.False(s.Sold);
         var paid = shop.Paid(105, s);
         Assert.Contains("Alba is yours for 105", Text(paid));
@@ -128,11 +128,28 @@ public class ShopDialogueTests(ITestOutputHelper output)
         var shop = new ShopDialogue(Pairs());
         var s = new ShopDialogue.State();
         await shop.HeardAsync("try Duna", s);
-        Assert.Contains("make the Transaction", Text(await shop.HeardAsync("I will make a transaction of that amount", s)));
+        Assert.Contains("make a transaction of", Text(await shop.HeardAsync("I will make a transaction of that amount", s)));
         Assert.Contains("10 more", Text(shop.Paid(100, s)));
         Assert.False(s.Sold);
         Assert.Contains("Duna is yours for 110", Text(shop.Paid(10, s)));
         Assert.True(s.Sold);
+    }
+
+    // the dialogue of 28 December in which the deal was not closed
+    [Theory]
+    [InlineData("ok, Bora looks good enough|ok, i buy it")]
+    [InlineData("I want the Bora subglasses.")]
+    [InlineData("I want to Bora sunglasses")]
+    [InlineData("ok, i buy it|Bora")]
+    [InlineData("I'll go for Bora")]
+    public async Task OneWhoWantsToBuyIsSold(string said)
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("do you have sunglasses? I am interested in a cheap model", s);
+        ShopDialogue.Turn t = null!;
+        foreach (var one in said.Split('|')) t = await shop.HeardAsync(one, s);
+        Assert.Contains("Bora is 90: make a transaction of 90 to MMM mall", Text(t));
     }
 
     [Fact]

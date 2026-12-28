@@ -26,7 +26,8 @@ public sealed class ShopDialogue
         public bool Greeted, ManagerThere, Sold, Granted, Offered, AskedUse;
         public string? Use, Worn, Before, Talked;
         public int Refusals, Offer, Bargains, Received, Price;
-        public string? Due;
+        public string? Due, OfferedFor;
+        public bool AskedWhich;
         public double Intensity = 1.0, Walls = 0.5;
         public string Spectrum = "daylight";
         public List<string> Shown = [], Tried = [];
@@ -67,7 +68,7 @@ public sealed class ShopDialogue
         var t = new Build(s);
         if (s.Sold) { t.Sell($"I have received {amount}, but your pair is already paid."); return t.Done(); }
         s.Received += amount;
-        if (s.Due is null && (s.Worn ?? s.Talked) is { } p) (s.Due, s.Price) = (p, s.Offered ? s.Offer : Of(p).Price);
+        if (s.Due is null && (s.Worn ?? s.Talked) is { } p) (s.Due, s.Price) = (p, s.Offered && s.OfferedFor == p ? s.Offer : Of(p).Price);
         if (s.Due is null) t.Sell($"I have received {s.Received}. Which pair is it for?");
         else if (s.Received < s.Price) t.Sell($"I have received {s.Received}. {s.Due} is {s.Price}: {s.Price - s.Received} more and it is yours.");
         else { s.Sold = true; t.Acts.Add(new Act("sell", s.Due, Price: s.Price)); t.Sell($"Thank you. {s.Due} is yours for {s.Price}."); }
@@ -182,8 +183,12 @@ public sealed class ShopDialogue
     {
         var s = b.S;
         var named = Meant(t, s);
+        // a pair spoken of is the one "it" means afterwards (2026-12-28: "Bora looks good enough" - "I buy it" - "Which pair would you like?")
+        var byName = Pairs.FirstOrDefault(p => Has(t, $@"\b{p.Name.ToLowerInvariant()}\b"));
+        if (byName is not null) s.Talked = byName.Name;
+        var answersWhich = s.AskedWhich; s.AskedWhich = false;
 
-        if (Has(t, @"\b(leave (it|them)|i('ll| will|'m going to| am going to)? (leave|go)\b|good ?bye|bye\b|not (buying|today|interested)|i('ll| will) think (about it|it over)|some other time|another time|no,? thank|give up\b|forget (it|about it)\b|never ?mind\b|no deal\b|i('ll| will) pass\b|i (won'?t|will not|am not going to) (buy|take)\b|not worth it\b)"))
+        if (Has(t, @"\b(leave (it|them)|i('ll| will|'m going to| am going to)? (leave|go(?! (for|with)\b))\b|good ?bye|bye\b|not (buying|today|interested)|i('ll| will) think (about it|it over)|some other time|another time|no,? thank|give up\b|forget (it|about it)\b|never ?mind\b|no deal\b|i('ll| will) pass\b|i (won'?t|will not|am not going to) (buy|take)\b|not worth it\b)"))
         {
             // leaving because of the price: the policy is stated, and the manager is called (D8, D9)
             if (!s.Sold && !s.ManagerThere && Has(t, @"\b(expensive|price|dear|pricey|discount)\b")) b.Say(Clerk, "I am sorry: we give discounts only for regular purchases.");
@@ -202,7 +207,7 @@ public sealed class ShopDialogue
             if (p is null) { b.Say(Manager, "Tell me first which pair you have in mind."); return true; }
             var pair = Of(p);
             if (s.Offered) b.Say(Manager, $"{s.Offer} is as low as I can go.");
-            else { s.Offered = true; s.Offer = Math.Max(pair.Lowest, (int)(pair.Price * 0.875)); b.Say(Manager, $"For a new customer I can do {p} at {s.Offer} instead of {pair.Price}."); }
+            else { s.Offered = true; s.OfferedFor = p; s.Offer = Math.Max(pair.Lowest, (int)(pair.Price * 0.875)); b.Say(Manager, $"For a new customer I can do {p} at {s.Offer} instead of {pair.Price}."); }
             return true;
         }
         if (Has(t, @"\b(manager|boss|person in charge|in charge here|your superior)\b")) { CallManager(b); return true; }
@@ -210,15 +215,18 @@ public sealed class ShopDialogue
         // buying, and saying yes to a price
         var buys = Has(t, @"\b(i('ll| will)? (take|buy)\b|i('ll| will) have|i want to (buy|take)|i would like to (buy|take)|i'd like to (buy|take)|let me (buy|pay)|i('ll| will) (make (a |the )?(transaction|payment)|pay)\b|wrap (them|it) up|sold)\b") && !Has(t, @"\b(not|n't|never|leave|look|walk|photo)\b");
         var agrees = s.Offered && Has(t, @"^\W*(yes|ok|okay|agreed|deal|fine|all right|alright|great|perfect|good)\b");
-        if (buys || agrees || Has(t, @"^\W*(agreed|deal)\b"))
+        // wanting a pair that is named is buying it, and so is naming it when asked which one
+        var wants = byName is not null && (answersWhich || Has(t, @"\b(i want|i would like|i'd like|i'll go for|i will go for|i choose|i'm taking|i am taking|give me)\b"))
+            && !Has(t, @"\b(try|wear|see|know|look at|about|show|compare|light|on me|not|don't)\b");
+        if (buys || wants || agrees || Has(t, @"^\W*(agreed|deal)\b"))
         {
             var p = named?.Name ?? s.Worn ?? s.Talked;
-            if (p is null) { b.Sell("With pleasure. Which pair would you like?"); return true; }
+            if (p is null) { s.AskedWhich = true; b.Sell("With pleasure. Which pair would you like?"); return true; }
             if (s.Sold) { b.Sell("They are already yours."); return true; }
-            var price = s.Offered ? s.Offer : Of(p).Price;
+            var price = s.Offered && s.OfferedFor == p ? s.Offer : Of(p).Price;
             // a pair is sold when it is paid (M3373: "the Buyer makes the Transaction")
             (s.Due, s.Price) = (p, price);
-            b.Sell($"Thank you. {p} is {price}: make the Transaction to MMM mall and it is yours.");
+            b.Sell($"Thank you. {p} is {price}: make a transaction of {price} to MMM mall and it is yours.");
             return true;
         }
 
