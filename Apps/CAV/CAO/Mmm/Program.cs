@@ -1104,6 +1104,16 @@ static class CityMap
                          let p = (X: a[0].X, Y: b[0].Y) where On(p, a) && On(p, b) select p).ToList();
         var fronts = places.Select(p => (p.X, p.Y)).Where(p => streets.Any(s => On(p, s)));      // a place on a road is a point of it (the front of a home)
         var points = corners.Concat(crossings).Concat(fronts).Distinct().ToList();
+        // A PUBLIC DOOR FAR FROM EVERY CORNER has a point of its own on the street beside it (2026-12-28: MMM mall, 9 m from Rank Street, was not on the map, and the taxi only talked)
+        foreach (var e in entrances ?? [])
+        {
+            double From((double X, double Y) p) => Math.Sqrt(Math.Pow(p.X - e.X, 2) + Math.Pow(p.Y - e.Y, 2));
+            var corner = points.OrderBy(From).First();      // a corner that already has a name (the Taxi Rank) cannot take the building's too
+            if ((From(corner) <= 15 && !Names.ContainsKey(corner)) || places.Any(q => string.Equals(q.Name, e.Name, StringComparison.OrdinalIgnoreCase))) continue;
+            var beside = streets.SelectMany(s => s.Zip(s.Skip(1), (a, b) => (X: Math.Clamp(e.X, Math.Min(a.X, b.X), Math.Max(a.X, b.X)), Y: Math.Clamp(e.Y, Math.Min(a.Y, b.Y), Math.Max(a.Y, b.Y)))))
+                                .OrderBy(From).First();
+            if (From(beside) <= 15) points.Add(beside);
+        }
         string Id((double X, double Y) p) => $"J{p.X.ToString(CultureInfo.InvariantCulture)}_{p.Y.ToString(CultureInfo.InvariantCulture)}";
         // the point of the roads nearest to the entrance of a public building (within 15 m) is the building's, if the places did not name it already
         var entered = new Dictionary<(double X, double Y), string>();
