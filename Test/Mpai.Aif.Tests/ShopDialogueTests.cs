@@ -170,6 +170,26 @@ public class ShopDialogueTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public async Task ACheapModelIsOneAndCanBeBoughtAtOnce()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("i am looking for sunglasses, but my budget is low", s);
+        Assert.Equal("show=Bora", Acts(await shop.HeardAsync("show me a cheap model", s)));
+        Assert.Contains("Bora is 90: make a transaction", Text(await shop.HeardAsync("ok i buy it", s)));
+    }
+
+    [Fact]
+    public async Task AskedWhichTheSalesclerkNamesThem()
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        await shop.HeardAsync("show me something for town", s);
+        Assert.Contains("Which one: Alba at 120 or Bora at 90 or Duna at 110?", Text(await shop.HeardAsync("ok i buy it", s)));
+        Assert.Contains("Bora is 90: make a transaction", Text(await shop.HeardAsync("the second", s)));
+    }
+
+    [Fact]
     public void AnInventedPriceOrPromiseIsNotSaid()
     {
         var shop = new ShopDialogue(Pairs());

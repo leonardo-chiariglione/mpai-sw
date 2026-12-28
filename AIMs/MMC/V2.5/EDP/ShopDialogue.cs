@@ -227,12 +227,13 @@ public sealed class ShopDialogue
         var buys = Has(t, @"\b(i('ll| will)? (take|buy)\b|i('ll| will) have|i want to (buy|take)|i would like to (buy|take)|i'd like to (buy|take)|let me (buy|pay)|i('ll| will) (make (a |the )?(transaction|payment)|pay)\b|wrap (them|it) up|sold)\b") && !Has(t, @"\b(not|n't|never|leave|look|walk|photo)\b");
         var agrees = s.Offered && Has(t, @"^\W*(yes|ok|okay|agreed|deal|fine|all right|alright|great|perfect|good)\b");
         // wanting a pair that is named is buying it, and so is naming it when asked which one
-        var wants = byName is not null && (answersWhich || Has(t, @"\b(i want|i would like|i'd like|i'll go for|i will go for|i choose|i'm taking|i am taking|give me)\b"))
+        var wants = (byName is not null || (answersWhich && named is not null)) && (answersWhich || Has(t, @"\b(i want|i would like|i'd like|i'll go for|i will go for|i choose|i'm taking|i am taking|give me)\b"))
             && !Has(t, @"\b(try|wear|see|know|look at|about|show|compare|light|on me|not|don't)\b");
-        if (buys || wants || agrees || Has(t, @"^\W*(agreed|deal)\b"))
+        var again = !s.Sold && s.Due is not null && byName?.Name == s.Due && Has(t, @"^\W*(the )?\w+\W*$");     // the pair agreed, named again
+        if (buys || wants || again || agrees || Has(t, @"^\W*(agreed|deal)\b"))
         {
             var p = named?.Name ?? s.Worn ?? s.Talked;
-            if (p is null) { s.AskedWhich = true; b.Sell("With pleasure. Which pair would you like?"); return true; }
+            if (p is null) { s.AskedWhich = true; b.Sell(s.Shown.Count > 1 ? $"With pleasure. Which one: {string.Join(" or ", s.Shown.Select(n => $"{n} at {Of(n).Price}"))}?" : "With pleasure. Which pair would you like?"); return true; }
             if (s.Sold) { b.Sell("They are already yours."); return true; }
             var price = s.Offered && s.OfferedFor == p ? s.Offer : Of(p).Price;
             // a pair is sold when it is paid (M3373: "the Buyer makes the Transaction")
@@ -314,7 +315,7 @@ public sealed class ShopDialogue
                 && (!Has(t, @"\bacetate\b") || p.Frame.Contains("acetate", StringComparison.OrdinalIgnoreCase))
                 && (!Has(t, @"\bround\b") || face is not null || p.Frame.Contains("round", StringComparison.OrdinalIgnoreCase))
                 && (!Has(t, @"\b(wraparound|sporty)\b") || p.Frame.Contains("sporty", StringComparison.OrdinalIgnoreCase))).ToList();
-            if (Has(t, @"\bcheap")) fit = fit.OrderBy(p => p.Price).Take(2).ToList();
+            if (Has(t, @"\bcheap")) fit = fit.OrderBy(p => p.Price).Take(Has(t, @"\bcheapest\b|\b(a|one|the)\b[^.?!]*\b(model|one|pair)\b") ? 1 : 2).ToList();      // "a cheap model" is one
             if (fit.Count == 0 && most is not null && Pairs.Min(p => p.Price) > most) { var low = Pairs.MinBy(p => p.Price)!; Show(b, [low], $"I have nothing at {most} or less. The least expensive is {Describe(low)}."); return true; }
             // what it was wanted for, said before, still counts when only the price is said now
             var none = "";
