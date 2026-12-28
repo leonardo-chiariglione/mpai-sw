@@ -863,13 +863,20 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
     ride.Seen = seen;
     var told = 0; var heardSpeech = 0; DateTime? waitingSince = null;
     var paid = new HashSet<string>();                                              // the passengers that paid the fare
-    // THE WAIT IS SAID (2026-12-28: "the response stayed empty for a long time ... users will not" understand): the first words of a run load the speech and language models
+    // THE WAIT IS SAID (2026-12-28: "the response stayed empty for a long time ... users will not" understand): the first words of a run load the speech and language models. ONLY WHEN THERE IS A WAIT (the same day:
+    // "was said when the models had already been loaded"): it is said if nothing has been answered 8 seconds after those words.
     var loaded = false;
-    async Task Loading(string who)
+    Task Loading(string who)
     {
-        if (loaded) return;
+        if (loaded) return Task.CompletedTask;
         loaded = true;
-        await ride.Tell(process, who, new JsonObject { ["Say"] = "I am loading my speech and language models: this first answer takes longer." });
+        var before = ride.Told(who);
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(TimeSpan.FromSeconds(8));
+            if (ride.Told(who) == before) await ride.Tell(process, who, new JsonObject { ["Say"] = "I am still loading my speech and language models: this first answer takes longer." });
+        });
+        return Task.CompletedTask;
     }
     Console.WriteLine("The CAV listens.");      // the program that started this one reads it: until then it says the CAV is loading
     Task<bool> TakeAboard(string who, (string Persona, string Loc, (double X, double Y) Seat) inside)
@@ -1202,6 +1209,7 @@ sealed class Ride
     public Dictionary<string, string> Wanted = [];      // what a passenger asked before being on board
     private readonly Dictionary<string, int> replies = [];
     public readonly long Run = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+    public int Told(string to) { lock (replies) return replies.GetValueOrDefault(to); }      // how many times this run has spoken to that User
     public async Task<int> Tell(MmmClient process, string to, JsonObject what)
     {
         int n; lock (replies) n = replies[to] = replies.GetValueOrDefault(to) + 1;
