@@ -175,3 +175,6 @@ D6	-		Leo walks three steps away from the door	instruct	Leo: make 3 steps away f
 D6	-		Leo, walk 3 steps away from the door.	instruct	Leo: make 3 steps away from door	
 D6	-		Anna, take two steps towards the door.	instruct	Anna: make 2 steps towards door	
 D6	-		Pete, make a step back from the desk.	instruct	Pete: make 1 step away from desk	
+W30	-		Anna, close the doord.	instruct	Anna: close > door	
+W30	-		Anna, close the front doro.	instruct	Anna: close > front door	
+W30	-		Anna, open the chiar.	instruct	Anna: open > chair	

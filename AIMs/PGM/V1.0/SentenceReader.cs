@@ -39,6 +39,37 @@ public sealed class SentenceReader
     // Things, which are not places: "there" is never one of them, "it" may be.
     private static readonly Regex Things = new(@"\b(door|doors|gate|car|cav|taxi|cab|vehicle|table|chair|seat|sofa|desk|bell|doorbell|window|lamp|screen|light|box|microphone|visitor|body)$", RegexOptions.IgnoreCase);
     private static readonly string[] Nouns = "library studio apartment kitchen entrance theatre theater building meeting room door doorbell bell hall cafe atrium table visitor house villa home square seat desk office living bedroom corner stadium auditorium foyer counter car taxi".Split(' ');
+    // A NAME ONE LETTER WRONG (W30, 2026-12-28: "close the doord"): the word that stands where a thing is named ("the ...", "front ...") and is one letter from the name of just one
+    // thing is that thing; what the User then says names it, so its human knows what was taken. A word two names are as near to is left as it was said.
+    private static readonly HashSet<string> ThingNames = [.. Nouns.Concat("gate cab vehicle chair sofa doorbell window lamp screen light box microphone body".Split(' '))];
+    private static readonly HashSet<string> RealWords = [.. "cable fable sable horse mouse house choir chain floor flight fight night right sight might tight eight bight".Split(' ')];
+    private static readonly HashSet<string> BeforeAName = [.. "the a an my your this that front room".Split(' ')];
+
+    private static List<Token> Spelt(List<Token> t)
+    {
+        for (var i = 1; i < t.Count; i++)
+        {
+            var w = t[i].Low;
+            if (t[i].Mark != 0 || w.Length < 4 || !BeforeAName.Contains(t[i - 1].Low)) continue;
+            if (ThingNames.Contains(w) || RealWords.Contains(w) || EnglishVerbs.Of(w) is not null) continue;
+            if (w.EndsWith('s') && (ThingNames.Contains(w[..^1]) || w.EndsWith("es") && ThingNames.Contains(w[..^2]))) continue;      // more than one of them
+            var near = ThingNames.Where(n => OneLetterOff(w, n)).Take(2).ToList();
+            if (near.Count == 1) t[i] = new(near[0], 0);
+        }
+        return t;
+    }
+
+    // one letter more, one less or one other, in a word of five or more; two letters next to each other swapped, in any word of four or more
+    private static bool OneLetterOff(string said, string name)
+    {
+        var i = 0;
+        while (i < said.Length && i < name.Length && said[i] == name[i]) i++;
+        if (said.Length == name.Length && i + 1 < said.Length && said[i] == name[i + 1] && said[i + 1] == name[i] && said[(i + 2)..] == name[(i + 2)..]) return true;
+        if (said.Length < 5 || Math.Abs(said.Length - name.Length) > 1) return false;
+        return said.Length == name.Length ? i < said.Length && said[(i + 1)..] == name[(i + 1)..]
+             : said.Length > name.Length ? said[(i + 1)..] == name[i..] : said[i..] == name[(i + 1)..];
+    }
+
     private static readonly HashSet<string> Subordinators = [.. "when whenever if once unless while before after until till".Split(' ')];
     private static readonly HashSet<string> Conditions = [.. "when whenever if once unless".Split(' ')];
     private static readonly HashSet<string> Auxiliaries = [.. "is are am was were do does did have has had will shall should may might must can could would".Split(' ')];
@@ -108,7 +139,7 @@ public sealed class SentenceReader
 
     public Understanding.Result? Read(string sentence, Context context)
     {
-        var t = Split(sentence);
+        var t = Spelt(Split(sentence));
         var asks = t.Count > 0 && t[^1].Text == "?";
         while (t.Count > 0 && t[^1].Mark == 1) t.RemoveAt(t.Count - 1);
         while (t.Count > 0 && t[0].Low is "please" or "ok" or "okay" or "and" or "so" && t.Count > 1 && NearlyNamed(t.SkipWhile(x => x.Mark == 1 || x.Low is "please" or "ok" or "okay" or "and" or "so").Select(x => x.Text).FirstOrDefault() ?? "x", context) is not null) t.RemoveAt(0);
