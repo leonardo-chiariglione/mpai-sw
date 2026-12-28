@@ -3539,7 +3539,7 @@ function startTaxi() {
     for (let i = 0; i < 60; i++) {
       await new Promise(ok => setTimeout(ok, 3000));
       let ready = null;
-      for (const t of (client.things ?? []).filter(t => isRide(t.ID))) if (await driverOf(t.ID)) { ready = t; break; }
+      for (const t of (client.things ?? []).filter(t => isTaxi(t.ID))) if (await driverOf(t.ID)) { ready = t; break; }
       if (ready) { calling = false; client.say['Taxi'] = `${ready.ID} has its driver now${Math.hypot(ready.X - client.x, ready.Y - client.y) > 10 ? ': walk to it and' : ':'} say "Taxi, take me to ...".`; return; }
     }
     calling = false; client.say['Taxi'] = 'No driver came: say "Taxi, take me to ..." to ask again.';
@@ -3559,9 +3559,10 @@ function startTaxi() {
   // hauled in; at the arrival it touches the door again and is hauled out.
   async function hail(words) {
     // the taxis within reach, nearest first: the first that has a driver is the one taken (2026-11-28)
+    if (/^CAV-My/.test(client.dialogueTo ?? '')) stop();             // I was speaking to my own CAV: it is not a taxi
     let taxi = client.dialogueTo ? client.hailed : null, driver = client.dialogueTo;
     if (!taxi) {
-      const near = (client.things ?? []).filter(t => isRide(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).filter(x => x.d <= 10).sort((a, b) => a.d - b.d);
+      const near = (client.things ?? []).filter(t => isTaxi(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).filter(x => x.d <= 10).sort((a, b) => a.d - b.d);
       if (!near.length) return { ok: false, text: 'Taxi: Walk to a taxi.' };
       for (const x of near) { const d = await driverOf(x.t.ID); if (d) { taxi = x.t.ID; driver = d; break; } }
       if (!driver) return await callDriver();
@@ -3769,7 +3770,8 @@ const TAXI_FRONT_SEAT = [-0.42, 0.15];     // the driver's seat (the CAV drives 
 const seatOf = id => /^CAV-My.+-Vehicle$/.test(id) ? TAXI_FRONT_SEAT : TAXI_SEAT;
 const doorOf = ([x, y]) => [x < 0 ? -TAXI_DOOR[0] : TAXI_DOOR[0], y - 0.05];      // a passenger gets in and out by the door beside its seat
 // A RIDE (2026-12-12): a taxi of the rank, or the CAV of a person (Apps\CAV\CAO\Mmm --personal: its vehicle CAV-My<name>-Vehicle, driven by the Process CAV-My<name>) - the same door, seat and dialogue.
-const isRide = id => /^Taxi-\d+$/.test(id) || /^CAV-My.+-Vehicle$/.test(id);
+const isTaxi = id => /^Taxi-\d+$/.test(id);      // a person's own CAV is not a taxi (2026-12-28: "Taxi, ..." had taken the Chair's CAV for one)
+const isRide = id => isTaxi(id) || /^CAV-My.+-Vehicle$/.test(id);
 const taxiSeen = new Map();      // taxi -> { now: [x, y], was: [x, y] }, as the refreshes of the viewer found it
 const besideTaxi = (t, [ox, oy]) => { const a = (t.Yaw ?? 0) * Math.PI / 180; return [t.X + ox * Math.cos(a) - oy * Math.sin(a), t.Y + ox * Math.sin(a) + oy * Math.cos(a)]; };
 const pause = ms => new Promise(ok => setTimeout(ok, ms));
