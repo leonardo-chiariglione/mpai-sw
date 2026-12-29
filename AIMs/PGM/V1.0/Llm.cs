@@ -59,6 +59,17 @@ public sealed class OllamaModel : ILanguageModel
         catch (HttpRequestException) { }
     }
 
+    // The model put on the graphics card, or kept there, under the one name its requests use (2026-12-29: loaded at the start under one name and asked under the other, it was loaded again
+    // at the first order)
+    public async Task LoadAsync()
+    {
+        await NameAsync();
+        var body = new JsonObject { ["model"] = _model, ["prompt"] = "", ["stream"] = false };
+        if (KeepAlive is not null) body["keep_alive"] = KeepAlive;
+        using var response = await Http.PostAsync(_url + "/api/generate", new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json"));
+        response.EnsureSuccessStatusCode();
+    }
+
     public async Task<string> AnswerAsync(string system, string user, JsonObject schema)
     {
         await NameAsync();

@@ -480,8 +480,7 @@ if (!noAsr && whisper.Available)
     {
         try
         {
-            using var ollama = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:11434"), Timeout = TimeSpan.FromSeconds(120) };
-            using var loaded = await ollama.PostAsync("/api/generate", new StringContent(System.Text.Json.JsonSerializer.Serialize(new { model = llm, prompt = "", keep_alive = "2m" }), System.Text.Encoding.UTF8, "application/json"));
+            await new OllamaModel(llm).LoadAsync();
             Console.WriteLine($"The language model {llm} is loaded; Whisper starts.");
         }
         catch (Exception e) { Console.WriteLine($"The language model {llm} could not be loaded ({e.Message}); Whisper starts anyway."); }
@@ -548,6 +547,10 @@ if (m.RequireCredentials)
             try
             {
                 var now = DateTimeOffset.UtcNow;
+                // KEPT WHILE SOMEBODY HAS AN MMM APP OPEN (2026-12-29: unloaded after 2 quiet minutes, the next order waited for it to load): an open page asks the world all the time; 2 minutes
+                // after the last has gone, the model leaves the card
+                if (m.HumanSeen.Any(h => h.Key.EndsWith("-human", StringComparison.Ordinal) && h.Key != $"{TaxiDrivers.Driver}-human" && now - h.Value < TimeSpan.FromSeconds(90)))
+                    try { await new OllamaModel(llm).LoadAsync(); } catch (Exception e) { Console.Error.WriteLine("language model: " + e.Message); }
                 foreach (var user in aUsers.Running.ToList())
                 {
                     var seen = m.HumanOf(user) is { } human && m.HumanSeen.TryGetValue(human, out var at) ? at : worldStarted;
