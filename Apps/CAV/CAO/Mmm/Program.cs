@@ -468,8 +468,11 @@ try
         if (v0 < 0.2) return true;
         ride.StopAsked = true;
         sim.StopLines["passenger-stop"] = s0 + v0 * v0 / (2 * Hard) + 3;
-        for (var i = 0; i < 150; i++) { await Task.Delay(200); lock (sim) v0 = sim.EgoSpeed; if (v0 < 0.2) return true; }
-        return false;
+        for (var i = 0; i < 50; i++) { await Task.Delay(200); lock (sim) v0 = sim.EgoSpeed; if (v0 < 0.2) return true; }
+        // A PASSENGER'S STOP ALWAYS STOPS (2026-12-29, "get me out - let off" twice and the car went on): not stopped in 10 s, the drive is ended where the car is
+        Console.WriteLine("The CAV did not stop at the stop line: the drive is ended where it is.");
+        ride.HaltNow = true;
+        return true;
     }
     CavHciAUser? hci = null;
     // OFF UNLESS ASKED (2026-12-18): started inside this program it kept ~20 threads at full speed on the server (the load of the whole machine); set CAV_HCI_AUSER=1 to start it, until the cause is found
@@ -545,10 +548,19 @@ async Task TakeWhoIsOnBoard()
         }
         // THE ROUTE THE CAV SELECTED (2026-11-29, N-52: to the Park there are two Routes of 150 m from the rank; the passenger's "yes" may select either): the Path of its Path
         // Selection Planning, in the AMS Data its Journal gives, goes through the way points of that Route - the simulation is measured along those, while the vehicle is near its start.
-        if (listen && cabin.Decision?["Path"]?["Path"] is JsonArray along && along.Count >= 2 && RouteAlong(along) is { } driven && !driven.SequenceEqual(route))
+        if (listen && cabin.Decision?["Path"]?["Path"] is JsonArray along && along.Count >= 2 && !ride.StopAsked)
         {
             double ego; lock (sim) ego = sim.EgoS;
-            if (ego < 20)
+            var driven = ego < 20 ? RouteAlong(along) : null;
+            // NEVER A ROAD OTHER THAN THE ONE ANNOUNCED (2026-12-29, the taxi said MMM mall and drove to the Entrance Plaza): no match, no drive, and it says so
+            if (ego < 20 && driven is null)
+            {
+                Console.WriteLine("The Route the CAV selected is not joined by the road segments of the map: the CAV does not drive it.");
+                ride.StopAsked = true;
+                lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + 1;
+                await Announce("I cannot drive that route on my map, so I am stopping here.");
+            }
+            if (driven is not null && !driven.SequenceEqual(route))
             {
                 lock (sim) sim.Reroute(driven);
                 route = driven; stops = StopsOnRoute();
@@ -575,6 +587,7 @@ async Task TakeWhoIsOnBoard()
             double speedNow; lock (sim) speedNow = sim.EgoSpeed;
             if (speedNow < 0.2) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(2)) { Console.WriteLine("The CAV stopped the Route at the passenger's word: the door opens."); break; } }
         }
+        if (ride.HaltNow) break;
         // THE HCI A-USER'S STOP (2026-12-18): the passenger's order, said back and accepted, made the CAV stop; where it stands, the door opens as at an arrival.
         if (listen && ride.StopAsked)
         {
@@ -724,33 +737,37 @@ static JsonObject Property(string item, string name, JsonNode? value) => new()
     ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = item, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = name, ["Value"] = value })
 };
 
-// The Route through the way points a Path goes through, in its order (the Path runs along the centre lines of the map; a way point within 5 m of it is on it - a turn may be rounded; the junctions are 70 m apart or more), from the start of
-// the Route the simulation has. Null if the way points found are not joined by road segments.
+// The road segments a Path runs along: among those lying on it (ends and middle within 5 m - a turn may be rounded), the shortest way from where the simulation's Route starts to where the Path
+// ends. A point of the map near the Path but not on it (MMM mall's own point beside Rank Street, 2026-12-29) leads nowhere and is not taken: before, one such point made the whole match fail and
+// the taxi kept its old road. Null if the segments do not join, or the way found is not as long as the Path.
 IReadOnlyList<RoadSegment>? RouteAlong(JsonArray points)
 {
     var xy = points.OfType<JsonObject>().Select(p => p["PointOfView"]?["CartPosition"] as JsonArray).Where(c => c is { Count: >= 2 }).Select(c => ((double)c![0]!, (double)c[1]!)).ToList();
     if (xy.Count < 2) return null;
-    var on = new List<(string Id, double Arc)>();
-    foreach (var w in map.WayPoints)
+    double Off(double x, double y) => xy.Zip(xy.Skip(1)).Min(l =>
     {
-        double arc = 0, best = double.MaxValue, at = 0;
-        for (var i = 0; i + 1 < xy.Count; i++)
+        var ((ax, ay), (bx, by)) = l; var (dx, dy) = (bx - ax, by - ay); var len2 = dx * dx + dy * dy;
+        var t = len2 < 1e-9 ? 0 : Math.Clamp(((x - ax) * dx + (y - ay) * dy) / len2, 0, 1);
+        return Math.Sqrt(Math.Pow(ax + t * dx - x, 2) + Math.Pow(ay + t * dy - y, 2));
+    });
+    var at = map.WayPoints.ToDictionary(w => w.Id);
+    var on = map.Segments.Where(g => Off(at[g.From].East, at[g.From].North) < 5 && Off(at[g.To].East, at[g.To].North) < 5
+                                     && Off((at[g.From].East + at[g.To].East) / 2, (at[g.From].North + at[g.To].North) / 2) < 5).ToList();
+    double Length(RoadSegment g) => Math.Sqrt(Math.Pow(at[g.To].East - at[g.From].East, 2) + Math.Pow(at[g.To].North - at[g.From].North, 2));
+    var (ex, ey) = xy[^1];
+    var end = map.WayPoints.OrderBy(w => Math.Pow(w.East - ex, 2) + Math.Pow(w.North - ey, 2)).First().Id;
+    var best = new Dictionary<string, (double Far, List<RoadSegment> Way)> { [route[0].From] = (0, []) };
+    var next = new PriorityQueue<string, double>(); next.Enqueue(route[0].From, 0);
+    while (next.TryDequeue(out var here, out var far))
+        foreach (var g in on.Where(g => g.From == here))
         {
-            var (ax, ay) = xy[i]; var (bx, by) = xy[i + 1]; var (dx, dy) = (bx - ax, by - ay); var len = Math.Sqrt(dx * dx + dy * dy);
-            var t = len < 1e-9 ? 0 : Math.Clamp(((w.East - ax) * dx + (w.North - ay) * dy) / (len * len), 0, 1);
-            var d = Math.Sqrt(Math.Pow(ax + t * dx - w.East, 2) + Math.Pow(ay + t * dy - w.North, 2));
-            if (d < best) { best = d; at = arc + t * len; }
-            arc += len;
+            var to2 = far + Length(g);
+            if (best.TryGetValue(g.To, out var had) && had.Far <= to2) continue;
+            best[g.To] = (to2, [.. best[here].Way, g]); next.Enqueue(g.To, to2);
         }
-        if (best < 5) on.Add((w.Id, at));
-    }
-    var ids = on.OrderBy(o => o.Arc).Select(o => o.Id).ToList();
-    if (ids.Count == 0) return null;
-    if (ids[0] != route[0].From) ids.Insert(0, route[0].From);
-    var segments = new List<RoadSegment>();
-    for (var i = 0; i + 1 < ids.Count; i++)
-        if (map.Segments.FirstOrDefault(g => g.From == ids[i] && g.To == ids[i + 1]) is { } g) segments.Add(g); else return null;
-    return segments.Count > 0 ? segments : null;
+    if (!best.TryGetValue(end, out var found) || found.Way.Count == 0) return null;
+    var along = xy.Zip(xy.Skip(1)).Sum(l => Math.Sqrt(Math.Pow(l.Second.Item1 - l.First.Item1, 2) + Math.Pow(l.Second.Item2 - l.First.Item2, 2)));
+    return Math.Abs(found.Far - along) <= Math.Max(20, along * 0.1) ? found.Way : null;
 }
 
 // A place of the map named in what the passenger said (the longest name that fits, so that "North-West Corner" is not taken for something shorter), not where the taxi stands.
@@ -1160,6 +1177,7 @@ sealed class Ride
         foreach (var s in seats) if (!Riders.Values.Any(r => r.Seat == s)) return s;
         return null;
     }
+    public volatile bool HaltNow;                      // a passenger's stop the car did not obey: the drive ends where it is
     public volatile bool StopAsked;                    // the HCI A-User made the CAV stop at the passenger's order
     public HashSet<string> Seen = [];
     public Dictionary<string, string> Wanted = [];      // what a passenger asked before being on board
