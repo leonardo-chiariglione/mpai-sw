@@ -167,7 +167,7 @@ public sealed class MInstance
     {
         ["Register"] = "RGSrvc", ["Transact"] = "TRSrvc", ["MM-Add"] = "LCSrvc", ["MM-Move"] = "LCSrvc",
         ["MM-Animate"] = "LCSrvc", ["Property Change"] = "LCSrvc", ["MM-Send"] = "COSrvc",
-        ["Rights Change"] = "RTSrvc", ["Identify"] = "IDSrvc", ["UM-Capture"] = "EISrvc", ["MU-Actuate"] = "EISrvc",
+        ["Rights Change"] = "RTSrvc", ["Validate"] = "RTSrvc", ["Identify"] = "IDSrvc", ["UM-Capture"] = "EISrvc", ["MU-Actuate"] = "EISrvc",
         ["MM-Capture"] = "LCSrvc"
     };
 
@@ -879,7 +879,7 @@ public sealed class MInstance
             }
         }
 
-        if (rq.Action != "Register")
+        if (rq.Action is not ("Register" or "Validate"))      // what Validate carries is a claim: it is not kept
         {
             var subject = rq.Action == "Rights Change" ? null : c.Nil;
             if (Taken(subject, with) is { } taken) return Fail(409, service, "Clash", $"{taken} is in use: an identifier is used once");
@@ -888,7 +888,7 @@ public sealed class MInstance
 
         // A Process Action that carries a Right its Process does not hold is not performed (2026-12-24). Transact asks in its own
         // Service, as its Rights come with what is bought; Rights Change has its own check.
-        if (rq.Action is not ("Register" or "Rights Change" or "Transact") && NotHeld(rq.SourceProcessID, c.Nil, with) is { } claimed)
+        if (rq.Action is not ("Register" or "Rights Change" or "Transact" or "Validate") && NotHeld(rq.SourceProcessID, c.Nil, with) is { } claimed)
             return Fail(403, service, "InsRights", $"{rq.SourceProcessID} does not hold the Rights {claimed} says");
 
         var done = rq.Action switch
@@ -905,6 +905,7 @@ public sealed class MInstance
             "Property Change" => PropertyChange(service, rq.SourceProcessID, c, with),
             "MU-Actuate" => MUActuate(service, rq.SourceProcessID, c, refs, with),
             "Rights Change" => RightsChange(service, rq.SourceProcessID, c, with),
+            "Validate" => Validate(service, rq.SourceProcessID, c, with),
             _ => Fail(422, service, "FaultyPA", rq.Action)
         };
         // the Process Actions of a Request that is refused are not kept
@@ -1657,6 +1658,31 @@ public sealed class MInstance
                 held2.RemoveAll(h => Entries(items[h].Body!).Any(e => e.Verb == "May Not" && e.PAs.Any(p => given.Contains(p))));
             rs.Add(Grant(r, c.Nil!));
         }
+        return Ok(200, service, new Complements { With = rs });
+    }
+
+    // RTSrvc. Validate (2026-12-29, the MMM-TEC V3.0 page "Process Actions - Validate"): a Process asks to confirm that a Process holds the Rights claimed. With: the Rights
+    // (Model) and, to ask about another, the Validation Request (an Authentication whose ClaimedIdentity is that Process); without it the Process asks about itself. The
+    // answer: the Validation Response (an Authentication, the requester's to read) and the Rights (Final); InsRights when a line of them is not held. Nothing is given or taken.
+    private Outcome Validate(string service, string source, Complements c, List<JsonObject> with)
+    {
+        var rights = with.Where(i => Header(i) == "MMM-RGT-V3.0").ToList();
+        if (rights.Count == 0) return Fail(422, service, "FaultyPA", "Validate takes Rights");
+        var claim = with.FirstOrDefault(i => Header(i) == "MMM-AUT-V3.0");
+        var subject = (string?)claim?["AuthenticationRequest"]?["ClaimedIdentity"] ?? c.Nil ?? source;
+        if (!processes.ContainsKey(subject)) return Fail(404, service, "IncID", $"no Process {subject}");
+        if (NotHeld(subject, null, rights) is { } lacking) return Fail(403, service, "InsRights", $"{subject} does not hold the Rights {lacking} says");
+
+        var confirmed = rights.Select(r => r.DeepClone().AsObject()).ToList();
+        var id = $"Validation-{Guid.NewGuid():N}";
+        var response = new JsonObject
+        {
+            ["Header"] = "MMM-AUT-V3.0", ["MInstanceID"] = ID, ["AuthenticationID"] = id,
+            ["AuthenticationResponse"] = new JsonObject { ["AnyItem"] = confirmed[0].DeepClone(), ["Confidence"] = 1 }
+        };
+        items[id] = new Item { ID = id, DataType = "MMM-AUT-V3.0", Body = response, Holder = source, Status = "Final" };
+        var rs = new List<JsonNode?> { response.DeepClone() };
+        rs.AddRange(confirmed);
         return Ok(200, service, new Complements { With = rs });
     }
 
