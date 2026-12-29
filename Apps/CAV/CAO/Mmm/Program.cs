@@ -737,37 +737,50 @@ static JsonObject Property(string item, string name, JsonNode? value) => new()
     ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = item, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = name, ["Value"] = value })
 };
 
-// The road segments a Path runs along: among those lying on it (ends and middle within 5 m - a turn may be rounded), the shortest way from where the simulation's Route starts to where the Path
-// ends. A point of the map near the Path but not on it (MMM mall's own point beside Rank Street, 2026-12-29) leads nowhere and is not taken: before, one such point made the whole match fail and
-// the taxi kept its old road. Null if the segments do not join, or the way found is not as long as the Path.
+// The road segments a Path runs along, followed IN ITS ORDER from where the simulation's Route starts: each next segment must be where the Path is after that segment's length. Not the shortest
+// way between its two ends: the Route to MMM mall goes 520 m round the block to come back 7 m from where it began (2026-12-29, the shortest way was taken and the taxi would not drive). A point
+// of the map near the Path but not on it leads nowhere. Null if the Path cannot be followed to its end.
 IReadOnlyList<RoadSegment>? RouteAlong(JsonArray points)
 {
-    var xy = points.OfType<JsonObject>().Select(p => p["PointOfView"]?["CartPosition"] as JsonArray).Where(c => c is { Count: >= 2 }).Select(c => ((double)c![0]!, (double)c[1]!)).ToList();
+    var xy = points.OfType<JsonObject>().Select(p => p["PointOfView"]?["CartPosition"] as JsonArray).Where(c => c is { Count: >= 2 }).Select(c => (E: (double)c![0]!, N: (double)c[1]!)).ToList();
     if (xy.Count < 2) return null;
-    double Off(double x, double y) => xy.Zip(xy.Skip(1)).Min(l =>
+    var arc = new double[xy.Count];
+    for (var i = 1; i < xy.Count; i++) arc[i] = arc[i - 1] + Math.Sqrt(Math.Pow(xy[i].E - xy[i - 1].E, 2) + Math.Pow(xy[i].N - xy[i - 1].N, 2));
+    var total = arc[^1];
+    // where along the Path, between the two distances, it passes nearest to a point, and how far from it
+    (double S, double Off) Near(double x, double y, double lo, double hi)
     {
-        var ((ax, ay), (bx, by)) = l; var (dx, dy) = (bx - ax, by - ay); var len2 = dx * dx + dy * dy;
-        var t = len2 < 1e-9 ? 0 : Math.Clamp(((x - ax) * dx + (y - ay) * dy) / len2, 0, 1);
-        return Math.Sqrt(Math.Pow(ax + t * dx - x, 2) + Math.Pow(ay + t * dy - y, 2));
-    });
-    var at = map.WayPoints.ToDictionary(w => w.Id);
-    var on = map.Segments.Where(g => Off(at[g.From].East, at[g.From].North) < 5 && Off(at[g.To].East, at[g.To].North) < 5
-                                     && Off((at[g.From].East + at[g.To].East) / 2, (at[g.From].North + at[g.To].North) / 2) < 5).ToList();
-    double Length(RoadSegment g) => Math.Sqrt(Math.Pow(at[g.To].East - at[g.From].East, 2) + Math.Pow(at[g.To].North - at[g.From].North, 2));
-    var (ex, ey) = xy[^1];
-    var end = map.WayPoints.OrderBy(w => Math.Pow(w.East - ex, 2) + Math.Pow(w.North - ey, 2)).First().Id;
-    var best = new Dictionary<string, (double Far, List<RoadSegment> Way)> { [route[0].From] = (0, []) };
-    var next = new PriorityQueue<string, double>(); next.Enqueue(route[0].From, 0);
-    while (next.TryDequeue(out var here, out var far))
-        foreach (var g in on.Where(g => g.From == here))
+        var best = (S: 0.0, Off: double.MaxValue);
+        for (var i = 0; i + 1 < xy.Count; i++)
         {
-            var to2 = far + Length(g);
-            if (best.TryGetValue(g.To, out var had) && had.Far <= to2) continue;
-            best[g.To] = (to2, [.. best[here].Way, g]); next.Enqueue(g.To, to2);
+            var len = arc[i + 1] - arc[i];
+            if (len < 1e-9 || arc[i + 1] < lo || arc[i] > hi) continue;
+            var (dx, dy) = (xy[i + 1].E - xy[i].E, xy[i + 1].N - xy[i].N);
+            var t = Math.Clamp(((x - xy[i].E) * dx + (y - xy[i].N) * dy) / (len * len), Math.Max(0, (lo - arc[i]) / len), Math.Min(1, (hi - arc[i]) / len));
+            var d = Math.Sqrt(Math.Pow(xy[i].E + t * dx - x, 2) + Math.Pow(xy[i].N + t * dy - y, 2));
+            if (d < best.Off) best = (arc[i] + t * len, d);
         }
-    if (!best.TryGetValue(end, out var found) || found.Way.Count == 0) return null;
-    var along = xy.Zip(xy.Skip(1)).Sum(l => Math.Sqrt(Math.Pow(l.Second.Item1 - l.First.Item1, 2) + Math.Pow(l.Second.Item2 - l.First.Item2, 2)));
-    return Math.Abs(found.Far - along) <= Math.Max(20, along * 0.1) ? found.Way : null;
+        return best;
+    }
+    var at = map.WayPoints.ToDictionary(w => w.Id);
+    var way = new List<RoadSegment>(); var tried = 0;
+    bool Follow(string here, double s)
+    {
+        if (way.Count > 0 && s >= total - 6) return true;
+        if (way.Count > 60 || ++tried > 4000) return false;
+        foreach (var g in map.Segments.Where(g => g.From == here))
+        {
+            var (a, b) = (at[g.From], at[g.To]);
+            var len = Math.Sqrt(Math.Pow(b.East - a.East, 2) + Math.Pow(b.North - a.North, 2));
+            var end = Near(b.East, b.North, s + len - 12, s + len + 12);
+            if (end.Off > 6 || end.S < s + Math.Min(len, 1) * 0.5 || Near((a.East + b.East) / 2, (a.North + b.North) / 2, s, end.S).Off > 6) continue;
+            way.Add(g);
+            if (Follow(g.To, end.S)) return true;
+            way.RemoveAt(way.Count - 1);
+        }
+        return false;
+    }
+    return Follow(route[0].From, 0) ? way : null;
 }
 
 // A place of the map named in what the passenger said (the longest name that fits, so that "North-West Corner" is not taken for something shorter), not where the taxi stands.
