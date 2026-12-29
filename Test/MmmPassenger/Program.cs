@@ -203,13 +203,13 @@ foreach (var line in lines)
         await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "said", default);
     }
     // what the taxi answers, until it has said something after this line
-    var waited = DateTime.UtcNow; var got = false;
+    var waited = DateTime.UtcNow; var got = false; var last = DateTime.UtcNow;       // until the taxi has been quiet for 10 s: what is said next answers all it said, not its first words only
     while (DateTime.UtcNow - waited < TimeSpan.FromMinutes(3))
     {
         var (h, item) = await NextReplyAsync();
         if (h == 200 && item is not null)
         {
-            heard++; got = true;
+            heard++; got = true; last = DateTime.UtcNow;
             var data = item["ItemValueOrRef"]?[0]?["MessageData"]?[0]?["MessageData"]?.GetValue<string>();
             var reply = data is null ? null : JsonNode.Parse(data);
             var say = (string?)reply?["Say"]; var speech = (string?)reply?["Speech"];
@@ -217,7 +217,7 @@ foreach (var line in lines)
             if (speech is not null) File.WriteAllBytes(Path.Combine(outDir, $"Taxi-{who}-{heard}.wav"), Wav(Convert.FromBase64String(speech)));
             continue;
         }
-        if (got) break;
+        if (got && DateTime.UtcNow - last > TimeSpan.FromSeconds(10)) break;
         await Task.Delay(500);
     }
     if (!got) Console.WriteLine($"  {taxi} said nothing within 3 minutes.");

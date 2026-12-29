@@ -44,7 +44,7 @@
   {
    "Name": "DomainKnowledge",
    "Uri": "https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Apps/CAV/CAO/Access/CavTecDomainKnowledgeOntology.json",
-   "Sha256": "37E3A123D02BC289B68E07D6891E61AF71934E00F11B43EEF981B56012ED59F8",
+   "Sha256": "DE8F0873662070ACE058DD6375A459EAEDACD6FAFFDEC81646D15C5C6A3A5998",
    "Setting": "DomainKnowledge",
    "Terms": {
     "Licence": "BSD-3-Clause",
