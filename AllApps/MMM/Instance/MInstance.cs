@@ -684,6 +684,8 @@ public sealed class MInstance
         }
     }
 
+    public bool HeldBy(string process, string id) { lock (gate) return items.TryGetValue(id, out var it) && it.Holder == process; }
+
     public bool HeldByPersonOf(string process, string id) { lock (gate) return items.TryGetValue(id, out var it) && it.Holder is { } h && SamePerson(process).Contains(h); }
 
     public bool MayReadRightsOf(string caller, string process) { lock (gate) return ActsForTheService(caller) || SamePerson(caller).Contains(process); }

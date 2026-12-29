@@ -67,7 +67,7 @@ public sealed partial class AUserAgent
                 asking = true;
                 await TakeAsync(new("no"));
                 notDone = false;
-                joined = new Queue<Step>(StepsOf(read, bare));
+                joined = new Queue<Step>(await StepsOfAsync(read, bare));
                 return;
             }
             // WHERE IT IS, AND WHERE ITS HUMAN IS, is asked of MMM Item PoV and MMM Geometry (N-103, RULES.md W1), not worked out by the Module
@@ -88,13 +88,13 @@ public sealed partial class AUserAgent
     // The steps of an order: the first is taken now, the others each when the one before is done.
     private async Task FirstAsync(OrderReader.Reading read, string bare)
     {
-        var steps = StepsOf(read, bare);
+        var steps = await StepsOfAsync(read, bare);
         notDone = false;
         joined = new Queue<Step>(steps.Skip(1));
         if (steps.Count > 0) await TakeAsync(steps[0]);
     }
 
-    private List<Step> StepsOf(OrderReader.Reading read, string bare)
+    private async Task<List<Step>> StepsOfAsync(OrderReader.Reading read, string bare)
     {
         var mine = read.Propositions.Select((p, i) => (Said: p, At: i)).Where(p => p.Said.IsAction && string.Equals(p.Said.User, Self, StringComparison.OrdinalIgnoreCase)).ToList();
         if (mine.Count == 0) return read.Propositions.Any(p => p.IsAction) ? [] : [new(bare, null, true)];
@@ -122,7 +122,7 @@ public sealed partial class AUserAgent
         var steps = new List<Step>();
         var others = new List<OrderReader.Said>();
         void Flush() { if (others.Count > 0) steps.Add(Given(string.Join(" and ", others.Select(o => o.Words)), others)); others.Clear(); }
-        foreach (var (p, _) in mine) if (Own(p)) { Flush(); steps.Add(new(p.Words, p)); } else others.Add(p);
+        foreach (var (p, _) in mine) if (await OwnItAsync(p)) { Flush(); steps.Add(new(p.Words, p)); } else others.Add(p);
         Flush();
         return steps;
 
@@ -153,15 +153,15 @@ public sealed partial class AUserAgent
     private string Who(string target) => string.Equals(target, HName, StringComparison.OrdinalIgnoreCase) ? "me" : Spot(target);
 
     // What this A-User does itself and not its Module: with its body, a door to close, and going to a thing or a person it sees.
-    private bool Own(OrderReader.Said p) => BoardingSaid(p.Words) || (aboard ??= CarriedBy()) is not null && (p.Action is "leave" || MeansOf(p.Action) is not null || p.Action is "go to") || p.Action switch
+    private async Task<bool> OwnItAsync(OrderReader.Said p) => BoardingSaid(p.Words) || (aboard ??= await CarriedByAsync()) is not null && (p.Action is "leave" || MeansOf(p.Action) is not null || p.Action is "go to") || p.Action switch
     {
         "wait" => p.Target.Length == 0 && !Regex.IsMatch(p.Words, @"\b(until|till|while|for (?!a\b))", RegexOptions.IgnoreCase),
         "stop" or "sit" or "sit in" or "stand up" or "close" or "turn to" or "turn left" or "turn right" or "turn around" or "stand between" or "stand behind" => true,
-        "leave" => leavesOpen && FrontDoorHere() is not null,
-        "stand in front of" => !Regex.IsMatch(p.Target, @"\bdoor\b") && Object(Who(p.Target)) is not null || p.Target is "table",
-        "go close to" or "walk close to" => Object(Who(p.Target)) is not null,
+        "leave" => leavesOpen && await FrontDoorHereAsync() is not null,
+        "stand in front of" => !Regex.IsMatch(p.Target, @"\bdoor\b") && await ObjectAsync(Who(p.Target)) is not null || p.Target is "table",
+        "go close to" or "walk close to" => await ObjectAsync(Who(p.Target)) is not null,
         // to go to a door is the Module's, with what follows it ("go to the front door and ring the bell" is one order); already at it, that is said here
-        "go to" or "walk to" => OwnSeat(p.Target) is not null || Object(Who(p.Target)) is { } it && (!it.Door || it.Within),
+        "go to" or "walk to" => await OwnSeatAsync(p.Target) is not null || await ObjectAsync(Who(p.Target)) is { } it && (!it.Door || it.Within),
         _ => p.Action.StartsWith("make ", StringComparison.Ordinal) && p.Action.Contains(" step")
     };
 
@@ -246,9 +246,9 @@ public sealed partial class AUserAgent
             // out of the car first; what else was ordered is then the Module's or its own, as always
             var isOut = await LeaveCavAsync(action == "leave");
             if (action == "leave") { if (isOut) Say("A-User", "I am out of the CAV."); return true; }
-            if (!Own(p)) return false;
+            if (!await OwnItAsync(p)) return false;
         }
-        var shown = target == "me" ? "you" : m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().Any(t => (string?)t["Kind"] == "Persona" && string.Equals(((string?)t["Holder"])?.Split('-')[0], p.Target, StringComparison.OrdinalIgnoreCase)) ? p.Target : "the " + target;
+        var shown = target == "me" ? "you" : (await ItemsAsync()).Any(t => IsNamed(t, p.Target)) ? p.Target : "the " + target;
         switch (action)
         {
             case "stop":
@@ -257,8 +257,8 @@ public sealed partial class AUserAgent
                 return true;
             case "wait": Say("A-User", "All right: I am waiting."); return true;
             case "sit" or "sit in":
-                if (Seated() is { } seat && (target.Length == 0 || RoomNamed(target) is not { } wanted || wanted == RoomOf(seat))) { Say("A-User", "I am already sitting."); return true; }
-                var sitsIn = target.Length > 0 ? RoomNamed(target) : null;
+                if (await SeatedAsync() is { } seat && (target.Length == 0 || await RoomNamedAsync(target) is not { } wanted || wanted == RoomOf(seat))) { Say("A-User", "I am already sitting."); return true; }
+                var sitsIn = target.Length > 0 ? await RoomNamedAsync(target) : null;
                 Propose(Regex.Replace(p.Words, @"\b(me|my)\b", x => x.Value.ToLowerInvariant() == "me" ? "you" : "your", RegexOptions.IgnoreCase), async () =>
                 {
                     try { if (sitsIn is null || await ToPlaceAsync(sitsIn, false)) await SitAsync(p.Words.ToLowerInvariant()); }
@@ -266,37 +266,37 @@ public sealed partial class AUserAgent
                 });
                 return true;
             case "leave":
-                if (FrontDoorHere() is not { } hall) return false;
+                if (await FrontDoorHereAsync() is not { } hall) return false;
                 Propose("go out and leave the door open", async () => { if (await ToPlaceAsync(hall + "-Doorstep", false) && (FrontDoorOf(hall)?["id"] is not { } left || await ShownAsync("leave the door open", Check.PropertyAsync((string)left!, "OpenState", "Open")))) Say("A-User", "I am outside, and the door is open."); });
                 return true;
             case "stand up":
-                if (Seated() is not { } from) { Say("A-User", "I am already standing."); return true; }
+                if (await SeatedAsync() is not { } from) { Say("A-User", "I am already standing."); return true; }
                 Propose("stand up", () => StandUpAsync(from));
                 return true;
             case "turn left" or "turn right" or "turn around" or "turn to":
                 var toward = action == "turn to" ? target : action[5..];
-                var (heading, facing, _, _) = Toward(toward);
+                var (heading, facing, _, _) = await TowardAsync(toward);
                 if (heading is null) NotDone($"I see nothing called {p.Target} to turn to.");
                 else if (action == "turn to" && Math.Abs(((heading.Value - facing) % 360 + 540) % 360 - 180) < 20) Say("A-User", $"I am already facing {shown}.");
                 else Propose(action == "turn to" ? $"turn to {shown}" : action, () => TurnAsync(toward, shown));
                 return true;
             case "close":
-                var door = Regex.IsMatch(target, @"\bdoor$") ? DoorSaid(target) : null;
+                var door = Regex.IsMatch(target, @"\bdoor$") ? await DoorSaidAsync(target) : null;
                 if (door is null) NotDone(Regex.IsMatch(target, @"\bdoor$") ? $"I see no {target}." : $"I cannot close the {target}.");
                 else if (!IsOpen((string)door["id"]!)) Say("A-User", $"The {target} is already closed.");
                 else Propose($"close the {target}", () => CloseAsync(door));
                 return true;
             case "stand in front of" or "stand behind" or "stand between":
-                if (Beside(action, p.Target) is not { } spot) { NotDone($"I see nothing called {p.Target} here."); return true; }
+                if (await BesideAsync(action, p.Target) is not { } spot) { NotDone($"I see nothing called {p.Target} here."); return true; }
                 var where = action == "stand between" ? p.Target : shown;
                 Propose($"{action} {where}", () => PlaceAsync(spot, false, $"I am {(action == "stand between" ? "between" : action[6..])} {where}."));
                 return true;
-            case "go to" or "walk to" when OwnSeat(p.Target) is { } kept:
-                if (Where() == kept) { Say("A-User", "I am already in my seat."); return true; }
+            case "go to" or "walk to" when await OwnSeatAsync(p.Target) is { } kept:
+                if (await WhereAsync() == kept) { Say("A-User", "I am already in my seat."); return true; }
                 Propose($"{(action == "walk to" ? "walk" : "go")} to my {target}", async () => { if (await ToPlaceAsync(m.Get(kept)?.Location ?? kept, action == "walk to") && await SitAsync("", kept)) lastSeat = kept; });
                 return true;
             case "go to" or "walk to" or "go close to" or "walk close to":
-                if (Object(target) is not { } it) return false;
+                if (await ObjectAsync(target) is not { } it) return false;
                 var (near, foot) = (action.Contains("close"), action.StartsWith("walk", StringComparison.Ordinal));
                 if (it.Within) { Say("A-User", $"I am already {(it.Door ? "at" : "close to")} {shown}."); return true; }
                 Propose($"{(foot ? "walk" : "go")} {(near ? "close to" : "to")} {shown}", () => NearAsync((it, shown, foot)));
@@ -312,68 +312,66 @@ public sealed partial class AUserAgent
     }
 
     // The room behind the front door of the home it is in; null when it is in none.
-    private string? FrontDoorHere() => Where() is { } at && !RoomOf(at).EndsWith("-Doorstep", StringComparison.Ordinal) && HomeOf(RoomOf(at)) is { } home
-        ? World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().Where(b => (string?)b["id"] == home).SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (string?)r["door"]?["from"] == "MVS").Select(r => (string?)r["id"]).FirstOrDefault() : null;
+    private async Task<string?> FrontDoorHereAsync() => await WhereAsync() is { } at && !RoomOf(at).EndsWith("-Doorstep", StringComparison.Ordinal) && HomeOf(RoomOf(at)) is { } home
+        ? (string?)(await PlanAsync()).FirstOrDefault(r => (string?)r["Building"] == home && (string?)r["Door"]?["from"] == "MVS")?["Room"] : null;
 
     // Its own seat of a meeting room ("your seat", "your seat in the MMM room"): the one given to it, or the last it had there.
-    private string? OwnSeat(string target) => Regex.IsMatch(target, $@"^{Regex.Escape(Self)}'s seat\b", RegexOptions.IgnoreCase) ? SeatOfTheAUser()?.Seat ?? lastSeat : null;
+    private async Task<string?> OwnSeatAsync(string target) => Regex.IsMatch(target, $@"^{Regex.Escape(Self)}'s seat\b", RegexOptions.IgnoreCase) ? (await SeatOfTheAUserAsync())?.Seat ?? lastSeat : null;
 
-    private string? Seated() => Where() is { } at && Regex.IsMatch(at, @"-S\d+$") ? at : null;
-    private string? RoomNamed(string words)
+    private async Task<string?> SeatedAsync() => await WhereAsync() is { } at && Regex.IsMatch(at, @"-S\d+$") ? at : null;
+    private async Task<string?> RoomNamedAsync(string words)
     {
-        var rooms = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => (Home: (string?)b["id"], R: r)))
-            .Where(r => string.Equals((string?)r.R["name"], words, StringComparison.OrdinalIgnoreCase) || (string?)r.R["kind"] == words).ToList();
-        var home = Where() is { } at ? HomeOf(at) : null;
-        return (string?)(rooms.FirstOrDefault(r => r.Home == home).R ?? rooms.FirstOrDefault().R)?["id"];
+        var rooms = (await PlanAsync()).Where(r => string.Equals((string?)r["Name"], words, StringComparison.OrdinalIgnoreCase) || (string?)r["Kind"] == words).ToList();
+        var home = await WhereAsync() is { } at ? HomeOf(at) : null;
+        return (string?)(rooms.FirstOrDefault(r => (string?)r["Building"] == home) ?? rooms.FirstOrDefault())?["Room"];
     }
 
     // Up from the seat, one step in front of it, in the room it is in.
     private async Task StandUpAsync(string seat)
     {
-        var self = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == Persona);
-        if (self is null) { NotDone("I do not know where I am."); return; }
-        var yaw = (double?)self["Yaw"] ?? 0;
+        if (await SelfAsync() is not { } self) { NotDone("I do not know where I am."); return; }
+        var yaw = self.Yaw;
         var a = yaw * Math.PI / 180;
         var room = RoomOf(seat);
         var centre = World.CentreOf(World.Load(repo), room);
         // beside the seat, not onto what is before it
-        await MoveAsync(room, (double)self["X"]! + Math.Cos(a) * 0.8 - centre.X, (double)self["Y"]! + Math.Sin(a) * 0.8 - centre.Y, yaw, "I am standing.", "stand up");
+        await MoveAsync(room, self.X + Math.Cos(a) * 0.8 - centre.X, self.Y + Math.Sin(a) * 0.8 - centre.Y, yaw, "I am standing.", "stand up");
     }
 
     // THE FRONT OF A THING (D2, D3): a vehicle's and a person's is where it faces; one with no front has as its front the side towards the person who speaks. Where to stand, and facing what.
-    private (string Place, double X, double Y, double Yaw)? Beside(string action, string target)
+    private async Task<(string Place, double X, double Y, double Yaw)?> BesideAsync(string action, string target)
     {
-        var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
         if (action == "stand between")
         {
-            var two = target.Split(" and ").Select(n => things.FirstOrDefault(t => (string?)t["Kind"] == "Persona" && (Who(n) == "me" ? (string?)t["Holder"] == m.HumanProcessOf(User) : string.Equals(((string?)t["Holder"])?.Split('-')[0], n.Trim(), StringComparison.OrdinalIgnoreCase)))).ToList();
-            if (two.Count != 2 || two.Any(t => t is null)) return null;
-            double x1 = (double)two[0]!["X"]!, y1 = (double)two[0]!["Y"]!, x2 = (double)two[1]!["X"]!, y2 = (double)two[1]!["Y"]!;
+            var items = await ItemsAsync();
+            var two = new List<Pov>();
+            foreach (var n in target.Split(" and "))
+                if (items.FirstOrDefault(t => Who(n) == "me" ? t.Kind == "Persona" && t.Holder == m.HumanProcessOf(User) : IsNamed(t, n.Trim())) is { } one && await PovOfAsync(one.ID) is { In: not null } where) two.Add(where);
+            if (two.Count != 2) return null;
+            double x1 = two[0].X, y1 = two[0].Y, x2 = two[1].X, y2 = two[1].Y;
             // half-way, facing across the line between the two
-            return (RoomOf((string)two[0]!["At"]!), (x1 + x2) / 2, (y1 + y2) / 2, MInstance.Heading(-(y2 - y1), x2 - x1));
+            return (RoomOf(two[0].In!), (x1 + x2) / 2, (y1 + y2) / 2, MInstance.Heading(-(y2 - y1), x2 - x1));
         }
         var what = Who(target);
-        var speaker = Placed(m, m.HumanProcessOf(User) ?? "") is { } h && h["X"] is not null ? ((double)h["X"]!, (double)h["Y"]!) : ((double X, double Y)?)null;
+        var speaker = await HumanAsync() is { } h ? (h.X, h.Y) : ((double X, double Y)?)null;
         double fx, fy, x, y, stand; string place;
         if (what == "table")
         {
             // the table of the room is what its seats are round
-            if (Where() is not { } at) return null;
-            var room = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => (B: b, R: r))).FirstOrDefault(r => (string?)r.R["id"] == RoomOf(at));
-            if (room.R?["seats"] is not JsonArray { Count: >= 4 } seats || (string?)room.R["kind"] != "meeting") return null;
-            var (sx, sy) = (seats.Average(s => (double)s!["x"]!), seats.Average(s => (double)s!["y"]!));
-            (place, x, y) = ((string)room.R["id"]!, (double)room.B["x"]! + (double)room.R["x"]! + sx, (double)room.B["y"]! + (double)room.R["y"]! + sy);
-            stand = seats.Max(s => Math.Sqrt(Math.Pow((double)s!["x"]! - sx, 2) + Math.Pow((double)s["y"]! - sy, 2))) + 0.8;
+            if (await WhereAsync() is not { } at) return null;
+            var room = (await PlanAsync()).FirstOrDefault(r => (string?)r["Room"] == RoomOf(at));
+            if (room?["Seats"] is not JsonArray { Count: >= 4 } seats || (string?)room["Kind"] != "meeting") return null;
+            (place, x, y) = ((string)room["Room"]!, seats.Average(s => (double)s!["x"]!), seats.Average(s => (double)s!["y"]!));
+            var (cx, cy) = (x, y);
+            stand = seats.Max(s => Math.Sqrt(Math.Pow((double)s!["x"]! - cx, 2) + Math.Pow((double)s["y"]! - cy, 2))) + 0.8;
             (fx, fy) = (0, 0);
         }
         else
         {
-            if (Object(what) is not { } it) return null;
+            if (await ObjectAsync(what) is not { } it) return null;
             (place, x, y, stand) = (it.Place, it.X, it.Y, it.Stand + 0.4);
-            var thing = things.Where(t => t["X"] is not null && Math.Abs((double)t["X"]! - it.X) + Math.Abs((double)t["Y"]! - it.Y) < 0.01 && (string?)t["ID"] != Persona).FirstOrDefault();
-            var faces = thing is not null && ((string?)thing["Kind"] == "Persona" || Regex.IsMatch((string)thing["ID"]!, @"^(Taxi-|CAV-)"));
-            var a = ((double?)thing?["Yaw"] ?? 0) * Math.PI / 180;
-            (fx, fy) = faces ? (-Math.Sin(a), Math.Cos(a)) : (0, 0);
+            var a = it.Yaw * Math.PI / 180;
+            (fx, fy) = it.Faces ? (-Math.Sin(a), Math.Cos(a)) : (0, 0);
         }
         if (fx == 0 && fy == 0)
         {
@@ -394,7 +392,7 @@ public sealed partial class AUserAgent
 
     // Into the place where something is, through the doors on the way, when it is another than the one it is in.
     private async Task<bool> ToPlaceAsync(string place, bool onFoot) =>
-        Where() is not { } at || RoomOf(at) == place || await GoAsync(at, place, onFoot, new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["MInstanceID"] = m.ID, ["PortableAvatarID"] = $"pav-to-{User}-{++made}" });
+        await WhereAsync() is not { } at || RoomOf(at) == place || await GoAsync(at, place, onFoot, new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["MInstanceID"] = m.ID, ["PortableAvatarID"] = $"pav-to-{User}-{++made}" });
 
     private async Task MoveAsync(string place, double x, double y, double yaw, string done, string what)
     {

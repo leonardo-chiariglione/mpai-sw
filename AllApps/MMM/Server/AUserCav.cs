@@ -11,10 +11,10 @@ public sealed partial class AUserAgent
     private string? aboard;      // the CAV Process carrying this A-User
 
     // the CAV this A-User is on, as the world has it: a world or an A-User started again remembers nothing of it
-    private string? CarriedBy()
+    private async Task<string?> CarriedByAsync()
     {
         var owner = (m.HumanOf(User) ?? "").Replace("-human", "");
-        return m.Get(PersonalCavs.VehicleOf(owner))?.Properties.GetValueOrDefault("Passengers") is { } kept && kept.ToString().Contains($"\"{Persona}\"", StringComparison.Ordinal) ? "CAV-" + PersonalCavs.Who(owner) : null;
+        return (await SelfAsync())?.On == PersonalCavs.VehicleOf(owner) ? "CAV-" + PersonalCavs.Who(owner) : null;
     }
 
     private static bool BoardingSaid(string words) =>
@@ -37,16 +37,9 @@ public sealed partial class AUserAgent
             if (i >= 60) { NotDone("The CAV did not come."); return; }
             await Task.Delay(3000);
         }
-        JsonObject? Car() => m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == vehicle);
-        if (Car() is not { } car || (string?)car["At"] is not { } place) { NotDone("I do not see the CAV."); return; }
-        double x = (double)car["X"]!, y = (double)car["Y"]!, yaw = (double?)car["Yaw"] ?? 0;
-        bool Seated()
-        {
-            if (Placed(m, User) is not { } me0 || me0["X"] is null) return false;
-            return new[] { Taxis.FrontRightSeat, Taxis.Seat, Taxis.RearLeftSeat }.Select(q => Taxis.Beside(x, y, yaw, q))
-                .Any(s => Math.Sqrt(Math.Pow((double)me0["X"]! - s.X, 2) + Math.Pow((double)me0["Y"]! - s.Y, 2)) <= 0.35);
-        }
-        if (Seated()) { aboard = driver; Say("A-User", "I am already on board."); return; }
+        if (await PovOfAsync(vehicle) is not { In: { } place } car) { NotDone("I do not see the CAV."); return; }
+        double x = car.X, y = car.Y, yaw = car.Yaw;
+        if ((await SelfAsync())?.On == vehicle) { aboard = driver; Say("A-User", "I am already on board."); return; }
         if (!await ToPlaceAsync(place, false)) return;
         var door = Taxis.Beside(x, y, yaw, Taxis.Door); var centre = World.CentreOf(World.Load(repo), place);
         await MayWalkAsync(place);
@@ -58,7 +51,7 @@ public sealed partial class AUserAgent
         async Task Tell(string what, string words) { var id = $"Taxi-{what}-{User}-{stamp}"; await me.PerformAsync("MM-Send", Uc2.C(id, to: driver, with: [Taxis.Message(id, words)])); }
         await Tell("Door", "open the door");
         if (await Check.PropertyAsync(vehicle, "OpenState", "Open", 10) is not null) { NotDone("The CAV did not open its door."); return; }
-        await Tell("Aboard", $"aboard {Persona} {Where()}");
+        await Tell("Aboard", $"aboard {Persona} {await WhereAsync()}");
         if (await Check.OnAsync(vehicle, 10) is not null) { NotDone("I could not get on board: all its seats may be taken."); return; }
         aboard = driver;
         Did("I am on board the CAV.");
@@ -75,10 +68,10 @@ public sealed partial class AUserAgent
         var id = $"Taxi-Out-{User}-{stamp}";
         await me.PerformAsync("MM-Send", Uc2.C(id, to: driver, with: [Taxis.Message(id, "out")]));
         if (!beside) return true;
-        if (m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == driver + "-Vehicle") is { } car && (string?)car["At"] is { } place)
+        if (await PovOfAsync(driver + "-Vehicle") is { In: { } place } car)
         {
-            var yaw = (double?)car["Yaw"] ?? 0;
-            var spot = Taxis.Beside((double)car["X"]!, (double)car["Y"]!, yaw, Taxis.Door); var centre = World.CentreOf(World.Load(repo), place);
+            var yaw = car.Yaw;
+            var spot = Taxis.Beside(car.X, car.Y, yaw, Taxis.Door); var centre = World.CentreOf(World.Load(repo), place);
             await MayWalkAsync(place);
             await me.PerformAsync("MM-Move", Uc2.C(Persona, to: place, with: [DoorUseCase.Attitude($"SA-out-{User}-{++made}", spot.X - centre.X, spot.Y - centre.Y, yaw > 180 ? yaw - 360 : yaw)]));
             if (!await ShownAsync("get out of the CAV", Check.AtAsync(place, spot.X, spot.Y))) return false;

@@ -140,20 +140,17 @@ if (personal && !asTaxi && !waiting && !parked && test is null && await Existing
         Console.WriteLine($"{vehicle} is already in the world, at {from}: the CAV takes it up there, {route.Count} road segments to go.");
     }
 }
-async Task<(double X, double Y, double Yaw)?> ExistingVehicle()
+// WHERE A CAR OR A PERSONA IS, asked of MMM Item PoV through Domain Access, in the CAV Process's own name (N-105): what it is not told is not there.
+async Task<Pov?> PovAsync(string item) => Pov.Of(await SpatialServices.AskForAsync(process, "pov " + item));
+// The Personae of a User among the Items the CAV may know: their positions are asked one by one.
+async Task<List<(string Persona, Pov At)>> PersonaeOf(string user)
 {
-    foreach (var l in new[] { square, ProvingGround.ID })
-    {
-        var o = origins[l];
-        var r = await process.PerformAsync("MM-Capture", Uc2.C(at: l, with: new JsonObject
-        {
-            ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-start", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.2), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0)
-        }));
-        var me = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == vehicle);
-        if (me?["X"] is { } x && me["Y"] is { } y) return ((double)x + o.X, (double)y + o.Y, (double?)me["Yaw"] ?? 0);
-    }
-    return null;
+    var found = new List<(string, Pov)>();
+    foreach (var i in (await SpatialServices.AskForAsync(process, "items"))?["Items"]?.AsArray().OfType<JsonObject>() ?? [])
+        if ((string?)i["Kind"] == "Persona" && (string?)i["ID"] is { } id && id.StartsWith(user, StringComparison.OrdinalIgnoreCase) && await PovAsync(id) is { } at) found.Add((id, at));
+    return found;
 }
+async Task<(double X, double Y, double Yaw)?> ExistingVehicle() => await PovAsync(vehicle) is { } v ? (v.X, v.Y, v.Yaw) : null;
 async Task<IReadOnlyList<Geometry.Place>?> AskPlaces()
 {
     var known = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
@@ -204,52 +201,30 @@ var model = new JsonObject
 var loc = LocOf(Pose(sim));
 // THE OUTSIDE CAMERA (2026-12-12): one of the eyes of the HCI A-User - what the vehicle sees round it (MM-Capture from the vehicle) shows whether the Persona of a User is within 15 m of it.
 (double X, double Y, double Yaw)? latest = null;
-async Task<(double X, double Y, double Yaw)?> VehicleNow()
-{
-    var o = origins[loc];
-    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: loc, with: new JsonObject
-    {
-        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-where", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.2), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0)
-    }));
-    var me = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == vehicle);
-    return me?["X"] is { } x && me["Y"] is { } y ? ((double)x + o.X, (double)y + o.Y, (double?)me["Yaw"] ?? 0) : null;
-}
+async Task<(double X, double Y, double Yaw)?> VehicleNow() => await ExistingVehicle();
 // The owner and the owner's A-Users, named <name>-<owner> (2026-12-27: "this is not specific of H-Users").
 bool Theirs(string user) => string.Equals(user, owner, StringComparison.OrdinalIgnoreCase) || user.EndsWith("-" + owner, StringComparison.OrdinalIgnoreCase);
 async Task<bool> OutsideCameraSees(string user)
 {
-    var here = latest ?? Pose(sim); var o = origins[LocOf(here)];
-    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: LocOf(here), with: new JsonObject
-    {
-        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-outside", ["CartPosition"] = new JsonArray(here.X - o.X, here.Y - o.Y, 1.2), ["Orientation"] = new JsonArray(here.Yaw, 0.0, 0.0)
-    }));
+    var here = latest ?? Pose(sim);
     if (!Theirs(user)) return false;           // it is the CAV of its owner and of the owner's A-Users only
-    var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>() ?? [];
-    foreach (var t in things.Where(t => (string?)t["Kind"] == "Persona" && ((string?)t["ID"])?.StartsWith(user, StringComparison.OrdinalIgnoreCase) == true))
-        if (t["X"] is { } x && t["Y"] is { } y && Math.Sqrt(Math.Pow((double)x - (here.X - o.X), 2) + Math.Pow((double)y - (here.Y - o.Y), 2)) <= 15) return true;
-    return false;
+    return (await PersonaeOf(user)).Any(p => p.At.From(here.X, here.Y) <= 15);
 }
 // ALREADY ABOARD (2026-12-18, the user: "I dont know whether the door is open. I have always been aboard"): the world keeps the owner's Persona in the vehicle when the CAV's program is
 // started again, and the new program has no passenger. The owner's Persona within 0.9 m of a seat of the vehicle is on board: its words are the passenger's, no door is opened and no "get in" said.
 async Task<(string Persona, string Loc, (double X, double Y) Seat)?> OwnerAboard(string user)
 {
     if (personal && !Theirs(user)) return null;
-    var here = await VehicleNow() ?? latest ?? Pose(sim); var o = origins[LocOf(here)];
-    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: LocOf(here), with: new JsonObject
-    {
-        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-inside", ["CartPosition"] = new JsonArray(here.X - o.X, here.Y - o.Y, 1.2), ["Orientation"] = new JsonArray(here.Yaw, 0.0, 0.0)
-    }));
+    var here = await VehicleNow() ?? latest ?? Pose(sim);
     var offsets = new[] { Taxis.FrontSeat, Taxis.FrontRightSeat, Taxis.Seat, Taxis.RearLeftSeat };
     var seats = offsets.Select(q => Taxis.Beside(here.X, here.Y, here.Yaw, q)).ToArray();
-    var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>() ?? [];
-    foreach (var t in things.Where(t => (string?)t["Kind"] == "Persona" && ((string?)t["ID"])?.StartsWith(user, StringComparison.OrdinalIgnoreCase) == true))
-        if (t["X"] is { } x && t["Y"] is { } y)
-        {
-            // within 0.9 m of a seat it is on board (narrowed to 0.4 on 2026-12-27, the owner on its seat was asked to get in): the nearest seat is its own
-            double Far(int n) => Math.Sqrt(Math.Pow((double)x - (seats[n].X - o.X), 2) + Math.Pow((double)y - (seats[n].Y - o.Y), 2));
-            var near = Enumerable.Range(0, seats.Length).MinBy(Far);
-            if (Far(near) <= 0.9) return ((string)t["ID"]!, LocOf(here), offsets[near]);
-        }
+    foreach (var (persona, at) in await PersonaeOf(user))
+    {
+        // within 0.9 m of a seat it is on board (narrowed to 0.4 on 2026-12-27, the owner on its seat was asked to get in): the nearest seat is its own
+        double Far(int n) => at.From(seats[n].X, seats[n].Y);
+        var near = Enumerable.Range(0, seats.Length).MinBy(Far);
+        if (Far(near) <= 0.9) return (persona, LocOf(here), offsets[near]);
+    }
     return null;
 }
 if (asTaxi)
@@ -511,20 +486,14 @@ try
 // Who the world says is on board when this program starts: taken as it is. One recorded that has since got out stands away from the car, and is not taken.
 async Task TakeWhoIsOnBoard()
 {
-    var here = await VehicleNow() ?? latest ?? Pose(sim); var at = LocOf(here); var o = origins[at];
-    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: at, with: new JsonObject
-    {
-        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-aboard", ["CartPosition"] = new JsonArray(here.X - o.X, here.Y - o.Y, 1.2), ["Orientation"] = new JsonArray(here.Yaw, 0.0, 0.0)
-    }));
-    var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().ToList() ?? [];
-    if ((string?)things.FirstOrDefault(t => (string?)t["ID"] == vehicle)?["Properties"]?["Passengers"] is not { Length: > 0 } kept) return;
+    var here = await VehicleNow() ?? latest ?? Pose(sim);
+    if ((string?)(await SpatialServices.AskForAsync(process, "state " + vehicle))?["Properties"]?["Passengers"] is not { Length: > 0 } kept) return;
     foreach (var one in (JsonNode.Parse(kept) as JsonArray ?? []).OfType<JsonObject>())
     {
         var (user, persona) = ((string?)one["User"], (string?)one["Persona"]);
         if (user is null || persona is null || one["Seat"] is not JsonArray { Count: 2 } s) continue;
-        if (things.FirstOrDefault(t => (string?)t["ID"] == persona) is not { } t || t["X"] is not { } x || t["Y"] is not { } y
-            || Math.Sqrt(Math.Pow((double)x - (here.X - o.X), 2) + Math.Pow((double)y - (here.Y - o.Y), 2)) > 1.2) continue;
-        ride.Board(user, new Rider(persona, (string?)t["At"] ?? at, ((double)s[0]!, (double)s[1]!)));
+        if (await PovAsync(persona) is not { } at || at.From(here.X, here.Y) > 1.2) continue;
+        ride.Board(user, new Rider(persona, at.In ?? LocOf(here), ((double)s[0]!, (double)s[1]!)));
         Console.WriteLine($"  {persona} is on board, as the world has it");
     }
 }
@@ -877,7 +846,7 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
     {
         foreach (var (id, from) in await process.InboxAsync())
         {
-            if (!seen.Add(id) || from == Taxis.Service) continue;
+            if (!seen.Add(id) || from == Taxis.Service || from == Spatial.Access) continue;
             var (http1, item) = await process.ReadAsync(id);
             if (item is null) continue;
             var speech = item.ToJsonString().Contains("OSD-BSO-V1.5");

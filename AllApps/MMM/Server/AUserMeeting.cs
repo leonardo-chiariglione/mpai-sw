@@ -14,23 +14,24 @@ public sealed partial class AUserAgent
     private string? lastSeat;      // the seat of the meeting room the A-User last sat in
 
     // The meeting room the Persona is in (the room itself or one of its seats), with its door: null when it is elsewhere.
-    private JsonObject? MeetingRoomOf()
+    private JsonObject? inMeetingRoom;      // as last asked: what the Domain Knowledge says of it
+    private async Task<JsonObject?> MeetingRoomOfAsync()
     {
-        if (Where() is not { } at) return null;
-        return World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
+        if (await WhereAsync() is not { } at) return inMeetingRoom = null;
+        return inMeetingRoom = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
             .FirstOrDefault(r => (string?)r["kind"] == "meeting" && r["door"] is JsonObject && ((string?)r["id"] is { } id) && (at == id || at.StartsWith(id + "-", StringComparison.Ordinal)));
     }
 
     private string? SeatFile => OrderFile is null ? null : Path.Combine(Path.GetDirectoryName(OrderFile)!, "seat.txt");
 
     // The meeting room of the world and the seat the A-User has in it: the seat it last sat in (kept in a file, so that it is still its seat after a restart), else the first seat nobody has.
-    private (JsonObject Room, string Seat)? SeatOfTheAUser()
+    private async Task<(JsonObject Room, string Seat)?> SeatOfTheAUserAsync()
     {
         var rooms = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
             .Where(r => (string?)r["kind"] == "meeting" && r["door"] is JsonObject && r["seats"] is JsonArray).ToList();
         if (lastSeat is null && SeatFile is { } f && File.Exists(f)) lastSeat = File.ReadAllText(f).Trim();
         if (lastSeat is not null && rooms.FirstOrDefault(r => r["seats"]!.AsArray().Any(q => (string?)q?["id"] == lastSeat)) is { } mine) return (mine, lastSeat);
-        var taken = m.View().Split(", ").Select(v => v.TrimEnd('~')).Where(v => !v.StartsWith(Persona + "@", StringComparison.Ordinal)).Select(v => v[(v.IndexOf('@') + 1)..]).ToHashSet();
+        var taken = (await PlanAsync()).SelectMany(r => (r["Seats"] as JsonArray ?? []).OfType<JsonObject>()).Where(q => (bool)q["Taken"]!).Select(q => (string)q["id"]!).ToHashSet();
         foreach (var r in rooms)
             if (r["seats"]!.AsArray().OfType<JsonObject>().Where(q => (bool?)q["own"] != true).Select(q => (string)q["id"]!).FirstOrDefault(id => !taken.Contains(id)) is { } free) return (r, free);
         return null;
@@ -46,12 +47,13 @@ public sealed partial class AUserAgent
 
     // The State of a meeting room, in the terms of the home's: where the A-User is, whom it serves, what the door leads into and out to, and where each place is. From outside the room it
     // says where the A-User's seat and the door are, so that "return to your seat" is a walk to it.
-    private JsonObject? MeetingState()
+    private async Task<JsonObject?> MeetingStateAsync()
     {
-        var inside = MeetingRoomOf();
+        var inside = await MeetingRoomOfAsync();
+        var at = await WhereAsync();
         // in a home (its rooms and the doorstep in front of its door) the State is the home's; in a world that is not the building's (the door's M-Instance: Room, Doorway, Hall) there is no meeting room to know
-        if (inside is null && Where() is { } now && (HomeOf(now) is not null || now.EndsWith("-Doorstep", StringComparison.Ordinal) || !InTheBuilding(now))) return null;
-        var outside = inside is null ? SeatOfTheAUser() : null;
+        if (inside is null && at is { } now && (HomeOf(now) is not null || now.EndsWith("-Doorstep", StringComparison.Ordinal) || !InTheBuilding(now))) return null;
+        var outside = inside is null ? await SeatOfTheAUserAsync() : null;
         if ((inside ?? outside?.Room) is not { } room || (string?)room["id"] is not { } roomId || room["door"] is not JsonObject door || (string?)door["id"] is not { } doorId || (string?)door["from"] is not { } corridor) return null;
         var me_ = User.Split('-')[0];
         var relations = new JsonArray();
@@ -59,9 +61,9 @@ public sealed partial class AUserAgent
         {
             ["Relation"] = new JsonObject { ["Subject"] = subject, ["Relation"] = relation, ["Object"] = value }, ["Source"] = "captured"
         });
-        Is(me_, PlnAim.At, inside is not null ? roomId : Where() ?? corridor);
+        Is(me_, PlnAim.At, inside is not null ? roomId : at ?? corridor);
         // the seat the A-User had in this room, kept when it is seated and carried to the planner: "return to your seat" is a walk to it
-        if (inside is not null && Where() is { } here && here != roomId && here.StartsWith(roomId + "-", StringComparison.Ordinal) && here != lastSeat)
+        if (inside is not null && at is { } here && here != roomId && here.StartsWith(roomId + "-", StringComparison.Ordinal) && here != lastSeat)
         {
             lastSeat = here;
             if (SeatFile is { } sf) File.WriteAllText(sf, here);
@@ -81,14 +83,14 @@ public sealed partial class AUserAgent
             Is(doorId, PlnAim.LeadsOutTo, corridor);
         }
         foreach (var (id, _) in m.List("MMM-LOC")) Is(id, PlnAim.Within, m.Get(id)?.Location ?? m.ID);
-        if ((string?)m.InfoOf(User)?["Persona"] is { } persona && m.Get(persona)?.Location is { } place) Is(persona, PlnAim.Within, place);
+        if (at is not null) Is(Persona, PlnAim.Within, at);
         return new JsonObject { ["Header"] = "MMC-STT-V2.5", ["StateID"] = PgmAim.NewId("stt"), ["StateTime"] = PgmAim.Time(), ["Relations"] = relations };
     }
 
     // What the A-User knows of the meeting room it is in, besides the places of the world it has: the door, and the corridor behind it by the words a person says.
     private void AddMeetingKnowledge(JsonArray items)
     {
-        if (MeetingRoomOf() is not { } room || room["door"] is not JsonObject door || (string?)door["from"] is not { } corridor || (string?)door["id"] is not { } doorId) return;
+        if (inMeetingRoom is not { } room || room["door"] is not JsonObject door || (string?)door["from"] is not { } corridor || (string?)door["id"] is not { } doorId) return;
         const string Mmm = "https://ontologies.mpai.community/MMM4/V3.0/mmm#";
         var name = (string?)room["name"] ?? (string?)room["id"] ?? "the meeting room";
         foreach (var item in items.OfType<JsonObject>().Where(i => (string?)i["ItemID"] == corridor))
@@ -105,7 +107,7 @@ public sealed partial class AUserAgent
     // Before a command in a meeting room: its State, and its Knowledge once, as the home's are.
     private async Task GiveMeetingAsync()
     {
-        if (MeetingState() is not { } state) { meetingKnown = false; return; }
+        if (await MeetingStateAsync() is not { } state) { meetingKnown = false; return; }
         if (!meetingKnown) { meetingKnown = true; await WriteAsync("MMC-DKN-V2.5", KnowledgeOf()); }
         await WriteAsync("MMC-STT-V2.5", state);
     }

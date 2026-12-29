@@ -17,8 +17,8 @@ public sealed partial class AUserAgent
 {
     // The order workflow every A-User App shares (OrderWorkflow): this User Agent says which door is the front door, whether it is open, and what to do around a run.
     private OrderWorkflow Orders => orderWorkflow ??= new OrderWorkflow($"A-User {User}", m.ID, () => interpreter, () => stop.Token, words => Say("A-User", words),
-        () => BehindNearestFrontDoor() is { } hall ? (string?)FrontDoorOf(hall)?["id"] : null,
-        door => BehindNearestFrontDoor() is { } hall && IsOpen(door, hall))
+        async () => await BehindNearestFrontDoorAsync() is { } hall ? (string?)FrontDoorOf(hall)?["id"] : null,
+        door => RoomBehind(door) is { } hall && IsOpen(door, hall))
     {
         Started = () => Interlocked.Increment(ref performing),
         Finished = () => { Active(); Interlocked.Decrement(ref performing); },
@@ -100,11 +100,12 @@ public sealed partial class AUserAgent
     private void RunPlan(JsonObject data) => Orders.Run(data);
 
     // THE STATE OF THE HOME, as Domain Access gives it to Planning: where the A-User is, whether the front door is open, whom it serves, and where the front door leads.
-    private JsonObject? DomainState()
+    private async Task<JsonObject?> DomainStateAsync()
     {
         // IN THE DOOR M-INSTANCE (a Persona in no place of the building's world) the State is that of its Door, Room and Porch
-        if (Where() is { } here && !InTheBuilding(here) && m.Get(DoorUseCase.Door) is not null) return DoorUseCase.DomainStateOf(m);
-        if (BehindNearestFrontDoor() is not { } hall || (string?)FrontDoorOf(hall)?["id"] is not { } door || Where() is not { } at) return null;
+        var at = await WhereAsync();
+        if (at is { } here && !InTheBuilding(here) && m.Get(DoorUseCase.Door) is not null) return DoorUseCase.DomainStateOf(m);
+        if (at is null || await BehindNearestFrontDoorAsync() is not { } hall || (string?)FrontDoorOf(hall)?["id"] is not { } door) return null;
         var (me_, doorstep) = (User.Split('-')[0], hall + "-Doorstep");
         var relations = new JsonArray();
         void Is(string subject, string relation, string value) => relations.Add(new JsonObject
@@ -120,9 +121,13 @@ public sealed partial class AUserAgent
         Is("doorstep", PlnAim.PlaceOf, doorstep);
         // ALL THE M-LOCATIONS, EACH IN ITS CONTEXT: a place within the place that contains it, the outermost within the M-Instance; and the Items that stand in a place.
         foreach (var (id, _) in m.List("MMM-LOC")) Is(id, PlnAim.Within, m.Get(id)?.Location ?? m.ID);
-        foreach (var item in new[] { door, (string?)m.InfoOf(User)?["Persona"] }) if (item is not null && m.Get(item)?.Location is { } place) Is(item, PlnAim.Within, place);
+        if (m.Get(door)?.Location is { } place) Is(door, PlnAim.Within, place);
+        Is(Persona, PlnAim.Within, at);
         return new JsonObject { ["Header"] = "MMC-STT-V2.5", ["StateID"] = PgmAim.NewId("stt"), ["StateTime"] = PgmAim.Time(), ["Relations"] = relations };
     }
+
+    private string? RoomBehind(string door) => World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
+        .FirstOrDefault(r => (string?)r["door"]?["id"] == door)?["id"] is { } id ? (string)id! : null;
 
     private bool IsOpen(string door, string hall) => m.ClosedBetween(hall + "-Doorstep", hall).All(d => d != door);
 }

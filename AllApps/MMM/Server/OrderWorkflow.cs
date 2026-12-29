@@ -13,7 +13,7 @@ namespace Mpai.Mmm.Server;
 // interpreter of the Workflow Description Language: each 'perform' step asks the Module, which agrees or refuses; each 'offer' step takes what the devices of this class bring - the bell,
 // the front door opening, what somebody says. What differs between Apps is given at construction: which is the front door, whether it is open, what to say when it fails.
 internal sealed class OrderWorkflow(string label, string mInstance, Func<WorkflowInterpreter?> interpreter, Func<CancellationToken> stop, Action<string> say,
-    Func<string?> frontDoor, Func<string, bool> isOpen)
+    Func<Task<string?>> frontDoor, Func<string, bool> isOpen)
 {
     // What the A-User hears while a Workflow of an order runs: the bell, a voice.
     private readonly ConcurrentDictionary<string, Channel<string>> events = new();
@@ -78,7 +78,7 @@ internal sealed class OrderWorkflow(string label, string mInstance, Func<Workflo
         }))
         .RegisterDevice("DoorOpened", new EventDevice(async cancel =>
         {
-            if (frontDoor() is not { } door) return null;
+            if (await frontDoor() is not { } door) return null;
             for (var until = DateTime.UtcNow + Patience; !isOpen(door); await Task.Delay(500, cancel))
                 if (DateTime.UtcNow > until) return null;
             return ("MMM-EVT-V3.0", Happened("Property Change", new JsonObject { ["ID"] = door }, "the door is open").ToJsonString());

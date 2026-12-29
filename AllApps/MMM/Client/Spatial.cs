@@ -13,7 +13,12 @@ namespace Mpai.Mmm.Client;
 //   "pov <ItemID>"             - the Point of View of an Item (MMM Item PoV), to one that has the Right to know it (2026-12-27, RULES.md W1);
 //   "state <ItemID>"           - its Item Properties (a door: OpenState), by the same rule;
 //   "inside <x> <y>"           - the building and the room that place is in (Building Management), if the asker may know that room; "outside" when it is in none;
-//   "closest <x> <y>"          - the closest thing there that does not move: a door, the taxi rank, a building (MMM Geometry; Building Management for the doors inside).
+//   "closest <x> <y>"          - the closest thing there that does not move: a door, the taxi rank, a building (MMM Geometry; Building Management for the doors inside);
+// and, for a User that takes a position in order to act (N-105, 2026-12-28: "those that it wants to know about and has the right to ask", RULES.md W28):
+//   "items"                    - which Items there are that the asker may know: each with its kind and holder, and no position (MMM Item PoV);
+//   "doors"                    - the doors of the rooms, where each is and what it is between (MMM Geometry for a front door, Building Management inside);
+//   "plan"                     - the rooms the asker may know, where each is, its seats and whether another sits on each (Building Management);
+//   "done <answer>"            - the answer has been read: it is dropped (for a Process that cannot drop it itself).
 // A question is answered once: the answer names the question it answers, and both are dropped when they have been acted on.
 // An Item is told to a Process whose person holds it (where it is and no more) or that may know it where it is; to any other it is "no such thing".
 public static class Spatial
@@ -166,6 +171,69 @@ public static class Spatial
         return rooms;
     }
 
+    // WHICH ITEMS THERE ARE (N-105): those the asker may know where they are, by name, kind and holder. No position: that is asked of each.
+    public static JsonObject Listed(MInstance m, string asker) => new()
+    {
+        ["Items"] = new JsonArray(m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>()
+            .Where(t => (string?)t["Kind"] != "Location" && (string?)t["ID"] is { } id && MayKnow(m, asker, id))
+            .Select(t => (JsonNode)new JsonObject { ["ID"] = t["ID"]!.DeepClone(), ["Kind"] = t["Kind"]?.DeepClone(), ["Holder"] = t["Holder"]?.DeepClone() }).ToArray())
+    };
+
+    // THE DOORS OF THE ROOMS (N-105): where each is, and what it is between. To one that may know the door, or the room it leads into.
+    public static JsonObject Doors(MInstance m, JsonObject world, string asker)
+    {
+        var square = (string?)world["square"]?["id"];
+        return new JsonObject
+        {
+            ["Doors"] = new JsonArray(BuildingsOf(world).SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>())
+                .Where(r => r["door"] is JsonObject d && (string?)d["id"] is { } id && (MayKnow(m, asker, id) || m.Knows(asker, (string)r["id"]!)))
+                .Select(r =>
+                {
+                    var d = (JsonObject)r["door"]!.DeepClone();
+                    d["Public"] = (bool?)r["public"] == true;
+                    d["Keeper"] = (string?)d["from"] == square ? Geometry.Service : Buildings;
+                    return (JsonNode)d;
+                }).ToArray())
+        };
+    }
+
+    // THE ROOMS AS A USER MAY ACT IN THEM (N-105): each room the asker may know, its middle and walls, its seats in the world's metres, and whether another sits on each.
+    public static JsonObject Plan(MInstance m, JsonObject world, string asker)
+    {
+        var taken = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().Where(t => (string?)t["ID"] is { } id && !m.HeldBy(asker, id)).Select(t => (string?)t["At"]).OfType<string>().ToHashSet();
+        var rooms = new JsonArray();
+        foreach (var b in BuildingsOf(world))
+            foreach (var r in (b["rooms"] as JsonArray ?? []).OfType<JsonObject>())
+            {
+                if ((string?)r["id"] is not { } id || !m.Knows(asker, id)) continue;
+                double x = Number(b["x"]) + Number(r["x"]), y = Number(b["y"]) + Number(r["y"]);
+                rooms.Add(new JsonObject
+                {
+                    ["Room"] = id, ["Building"] = (string?)b["id"], ["BuildingName"] = b["name"]?.DeepClone(), ["Name"] = r["name"]?.DeepClone(), ["Kind"] = r["kind"]?.DeepClone(),
+                    ["X"] = x, ["Y"] = y, ["Footprint"] = r["footprint"]?.DeepClone(), ["Door"] = r["door"]?.DeepClone(),
+                    ["Seats"] = new JsonArray((r["seats"] as JsonArray ?? []).OfType<JsonObject>().Select(s => (JsonNode)new JsonObject
+                    {
+                        ["id"] = (string)s["id"]!, ["x"] = x + Number(s["x"]), ["y"] = y + Number(s["y"]), ["yaw"] = Number(s["yaw"]), ["own"] = (bool?)s["own"] == true, ["Taken"] = taken.Contains((string)s["id"]!)
+                    }).ToArray())
+                });
+            }
+        return new JsonObject { ["Rooms"] = rooms };
+    }
+
+    // ONE ANSWER TO ONE QUESTION, by the keeper's rules: what the Services send, and what is used in an M-Instance that has none (the door demo).
+    public static JsonNode? Answer(MInstance m, JsonObject world, IReadOnlyList<Geometry.Place> places, string service, string asker, string verb, string what) =>
+        verb == "where" && service == Access ? Where(m, world, places, asker, what)
+        : verb == "where" && service == Items ? Item(m, asker, what)
+        : verb == "rooms" && service != Items ? Rooms(m, world, asker, what)
+        : verb == "pov" && (service == Access || service == Items) ? PoV(m, asker, what)
+        : verb == "state" && (service == Access || service == Items) ? State(m, asker, what)
+        : verb == "items" && (service == Access || service == Items) ? Listed(m, asker)
+        : verb == "doors" && service != Items ? Doors(m, world, asker)
+        : verb == "plan" && service != Items ? Plan(m, world, asker)
+        : verb == "inside" && service != Items && Place(what, out var ix, out var iy) ? Inside(m, world, asker, ix, iy)
+        : verb == "closest" && service != Items && Place(what, out var cx, out var cy) ? Closest(m, world, asker, cx, cy)
+        : null;
+
     // Domain Access: the answer to "where <what>", from whichever keeper holds it.
     public static JsonObject? Where(MInstance m, JsonObject world, IReadOnlyList<Geometry.Place> places, string asker, string what)
     {
@@ -177,6 +245,14 @@ public static class Spatial
         if (Geometry.Named(places, what) is { } p) { var answer = p.ToJson(); answer["Keeper"] = Geometry.Service; return answer; }
         return null;
     }
+}
+
+// A POINT OF VIEW AS IT IS ANSWERED: where (metres of the world), the way it faces, the M-Location it is in, the vehicle it is on, and whether it is moving.
+public sealed record Pov(string Item, double X, double Y, double Yaw, string? In, string? On, bool Moving)
+{
+    public static Pov? Of(JsonObject? a) => a?["PointOfView"] is not JsonObject p ? null
+        : new Pov((string)a["Item"]!, (double)p["CartPosition"]![0]!, (double)p["CartPosition"]![1]!, (double)p["Orientation"]![0]!, (string?)a["In"], (string?)a["On"], (bool?)a["Moving"] == true);
+    public double From(double x, double y) => Math.Sqrt((X - x) * (X - x) + (Y - y) * (Y - y));
 }
 
 public sealed class SpatialServices(HttpClient http, MInstance m, JsonObject world, Func<bool>? showRunning = null)
@@ -219,15 +295,14 @@ public sealed class SpatialServices(HttpClient http, MInstance m, JsonObject wor
                     await SendAsync(service, Spatial.Theatre, $"events {number}");
                     continue;
                 }
-                JsonNode? answer =
-                    verb == "where" && service == Spatial.Access ? Spatial.Where(m, world, places, from, what)
-                    : verb == "where" && service == Spatial.Items ? Spatial.Item(m, from, what)
-                    : verb == "rooms" && service != Spatial.Items ? Spatial.Rooms(m, world, from, what)
-                    : verb == "pov" && service is Spatial.Access or Spatial.Items ? Spatial.PoV(m, from, what)
-                    : verb == "state" && service is Spatial.Access or Spatial.Items ? Spatial.State(m, from, what)
-                    : verb == "inside" && service != Spatial.Items && Spatial.Place(what, out var ix, out var iy) ? Spatial.Inside(m, world, from, ix, iy)
-                    : verb == "closest" && service != Spatial.Items && Spatial.Place(what, out var cx, out var cy) ? Spatial.Closest(m, world, from, cx, cy)
-                    : null;
+                if (verb == "done")      // the asker has read an answer: it is dropped, and this Message with it
+                {
+                    m.Acted(from, what);
+                    m.Acted(service, id);
+                    seen.Remove(service + "|" + id);
+                    continue;
+                }
+                var answer = Spatial.Answer(m, world, places, service, from, verb, what);
                 await SendAsync(service, from, answer?.ToJsonString() ?? Spatial.Refused, id);
                 m.Acted(service, id);
                 seen.Remove(service + "|" + id);
@@ -246,9 +321,9 @@ public sealed class SpatialServices(HttpClient http, MInstance m, JsonObject wor
     {
         var name = $"Msg-{asker}-ask-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}-{Interlocked.Increment(ref questions)}";
         if ((await new MmmClient(http, asker, m.TokenOf(asker)).PerformAsync("MM-Send", Uc2.C(name, to: Spatial.Access, with: [Taxis.Message(name, question)]))).Http != 200) return null;
-        for (var i = 0; i < seconds * 10; i++)
+        for (var i = 0; i < seconds * 50; i++)
         {
-            await Task.Delay(100);
+            await Task.Delay(20);
             foreach (var (id, from) in m.InboxWithSenders(asker))
                 if (from == Spatial.Access && id.EndsWith(Answers + name, StringComparison.Ordinal))
                 {
@@ -264,6 +339,26 @@ public sealed class SpatialServices(HttpClient http, MInstance m, JsonObject wor
     // The same, for an answer that is data: null when it is refused, or when nobody answers.
     public static async Task<JsonObject?> AskForAsync(HttpClient http, MInstance m, string asker, string question) =>
         await AskAsync(http, m, asker, question) is { Length: > 0 } answer && answer[0] == '{' ? JsonNode.Parse(answer) as JsonObject : null;
+
+    // THE SAME, BY A PROCESS THAT HAS ONLY THE MMM-API (a CAV's program, the Secretary): the Message is sent, the answer read from its inbox, and Domain Access told that it was read.
+    public static async Task<JsonObject?> AskForAsync(MmmClient me, string question, int seconds = 5)
+    {
+        var name = $"Msg-{me.ProcessID}-ask-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}-{Interlocked.Increment(ref questions)}";
+        if ((await me.PerformAsync("MM-Send", Uc2.C(name, to: Spatial.Access, with: [Taxis.Message(name, question)]))).Http != 200) return null;
+        for (var i = 0; i < seconds * 10; i++)
+        {
+            await Task.Delay(100);
+            foreach (var (id, from) in await me.InboxAsync())
+                if (from == Spatial.Access && id.EndsWith(Answers + name, StringComparison.Ordinal))
+                {
+                    var text = Taxis.TextOf((await me.ReadAsync(id)).Item?["ItemValueOrRef"]?[0] as JsonObject);
+                    var done = $"Msg-{me.ProcessID}-done-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}-{Interlocked.Increment(ref questions)}";
+                    await me.PerformAsync("MM-Send", Uc2.C(done, to: Spatial.Access, with: [Taxis.Message(done, "done " + id)]));
+                    return text is { Length: > 0 } && text[0] == '{' ? JsonNode.Parse(text) as JsonObject : null;
+                }
+        }
+        return null;
+    }
 
     private static string Of(JsonObject pov) => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{(double)pov["PointOfView"]!["CartPosition"]![0]!:0.###} {(double)pov["PointOfView"]!["CartPosition"]![1]!:0.###}");
     public static Task<JsonObject?> PoVAsync(HttpClient http, MInstance m, string asker, string item) => AskForAsync(http, m, asker, "pov " + item);

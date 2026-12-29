@@ -376,6 +376,15 @@ app.MapPost("/viewer/where", async (HttpContext ctx, bool? own) =>
     var self = new HttpClient { BaseAddress = new Uri(app.Urls.First()) }; self.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
     using (self) return Results.Text(await Mpai.Mmm.Client.SpatialServices.WhereAsync(self, m, caller, persona, own == true ? "I am" : "You are", own == true ? "my CAV" : "your CAV"));
 });
+// WHAT THE PERSON'S OWN USER ASKS IN ORDER TO ACT (N-105, RULES.md W28, W36): the page puts the question, it is asked of Domain Access in the User's own name, and the keeper's rule decides what is told.
+app.MapPost("/viewer/ask", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    var question = (await new StreamReader(ctx.Request.Body).ReadToEndAsync()).Trim();
+    if (question.Length > 200 || question.Split(' ')[0] is not ("pov" or "state" or "items" or "doors" or "plan" or "inside" or "closest")) return Results.BadRequest();
+    var self = new HttpClient { BaseAddress = new Uri(app.Urls.First()) }; self.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
+    using (self) return await Mpai.Mmm.Client.SpatialServices.AskForAsync(self, m, caller, question) is { } answer ? Results.Content(answer.ToJsonString(), "application/json") : Results.NoContent();
+});
 // WHETHER A STEP THE PERSON'S OWN USER TOOK IS DONE (N-104): the page says what the step was to bring about; the services that hold it are asked in the User's own name. Empty: it is so; else what is wrong.
 app.MapPost("/viewer/step/check", async (HttpContext ctx) =>
 {
@@ -428,7 +437,7 @@ app.MapPost("/viewer/taxi/call", (HttpContext ctx) =>
 // RIDING A TAXI OR A CAV (2026-12-28, W36): decided by the User Process here; the page sends what its person did and shows what comes back.
 Rides? rides = null;
 string? RiderOfCaller(HttpContext ctx) => ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } rider ? rider : null;
-app.MapGet("/viewer/ride", (HttpContext ctx, long? since) => RiderOfCaller(ctx) is not { } user ? Results.Unauthorized() : rides is null ? Results.NotFound() : Results.Json(rides.Get(user, since ?? 0)));
+app.MapGet("/viewer/ride", async (HttpContext ctx, long? since) => RiderOfCaller(ctx) is not { } user ? Results.Unauthorized() : rides is null ? Results.NotFound() : Results.Json(await rides.GetAsync(user, since ?? 0)));
 app.MapPost("/viewer/ride", async (HttpContext ctx) =>
 {
     if (RiderOfCaller(ctx) is not { } user) return Results.Unauthorized();
@@ -579,7 +588,7 @@ if (m.Get(ProvingGround.ID) is not null)        // the CAV Proving Ground: its S
 if (m.TokenOf(Geometry.Service) is not null)    // the Geometry Service answers the places of the world to a Process that asks (the CAV: where the Proving Ground is)
 {
     var spatial = new SpatialServices(inside, m, World.Load(repo), () => theatreShow?.Running == true);
-    _ = Task.Run(async () => { while (true) { try { await spatial.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("spatial: " + e.Message); } await Task.Delay(300); } });
+    _ = Task.Run(async () => { while (true) { try { await spatial.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("spatial: " + e.Message); } await Task.Delay(50); } });
     var geometry = new GeometryService(inside, m, World.Load(repo));
     _ = Task.Run(async () => { while (true) { try { await geometry.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("geometry: " + e.Message); } await Task.Delay(300); } });
     Console.WriteLine("Geometry Service: answers the places of the world.");

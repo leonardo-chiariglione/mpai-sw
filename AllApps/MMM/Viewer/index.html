@@ -855,6 +855,7 @@ async function resumeWith(token, p) {
       if (add.http === 200) { if (W) prepareSeat(); capture(); setInterval(capture, 200); setInterval(sendPose, 150); return; }
     }
   }
+  if (W && !client.neverPlaced) await takeTheWorldsWord();      // where I was: asked of MMM Item PoV
   client.status = `${client.name}: back in ${client.loc}`;
   if (W) prepareSeat();
   if (client.seated && client.at === 'MeetingRoom') { handAndSummary(); offerMic(); }      // back in the seat: the hand, the Secretary and the microphone as before
@@ -1372,12 +1373,12 @@ function askAUserName(ordinal, taken) {
 }
 // THE TWO IN FRONT OF THE DESK: on the two chairs that look at it. One that the person has put in another room of the apartment stays where it is.
 async function seatAUsersAtDesk() {
-  const free = (W?.buildings.find(b => b.id === LIFE.building)?.rooms.find(r => r.kind === 'studio')?.seats ?? []).filter(x => !x.own).map(x => x.id).slice(0, 2);      // the two chairs in front of the desk
+  const studio = (await askedPlan()).find(r => r.Building === LIFE.building && r.Kind === 'studio');
+  const free = (studio?.Seats ?? []).filter(x => !x.own && !x.Taken).map(x => x.id).slice(0, 2);      // the two chairs in front of the desk
   const mine = namedAUsers(await aUsersOfMine()).slice(0, 2);
-  for (const a of mine) { const i = free.indexOf(a.Location); if (i >= 0) free.splice(i, 1); }
   const problems = [];
   for (const a of mine) {
-    if (a.Location) continue;              // an A-User stays where it is: only one that is nowhere yet is given a seat at the desk (2026-12-07: opening the page again brought Anna back from the front door)
+    if (await povOf(a.Persona)) continue;  // an A-User stays where it is: only one that is nowhere yet is given a seat at the desk (2026-12-07: opening the page again brought Anna back from the front door)
     const seat = lifeSeat(free.shift()); if (!seat) break;
     const tk = await fetch('auser/token?a=' + encodeURIComponent(a.User), { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
     if (!tk?.token) { problems.push(`I cannot act for ${a.Name} now.`); continue; }
@@ -1567,16 +1568,20 @@ async function takeMe(wanted, stand = false) {      // stand: told not to sit (M
   // a place outside the city is reached by riding there: who is in a car says it to the car
   if (p.kind === 'environment' && client.aboard) return { ok: false, text: `you are in a car: say Taxi, take me to the ${p.name}.` };
   await leaveRide();
+  await whereIAm();
   // "in front of my apartment" / "outside the library" (2026-12-18, the user: he said go in front of my apartment and the Persona went inside): the pavement outside the front door of that building, facing it
   if (/\b(in front of|outside)\b/.test(wanted) && p.building && p.kind !== 'desk') {
     const through = []; for (let r = p.room ?? p.building.rooms?.[0]; r?.door && through.length < 8; r = p.building.rooms.find(x => x.id === r.door.from)) through.unshift(r.door);
-    const front = through[0];
+    const front = through[0] && (doors.find(d => d.id === through[0].id) ?? through[0]);
     if (!front) return { ok: false, text: `I find no front door of the ${p.building.name}.` };
     const [ox, oy] = origin['MVS'] ?? [0, 0];
     // THE FREE PLACE (2026-12-18, the user: the Persona was put where its CAV stands): not within the size of any Item standing there plus a metre; else along the front, one way and the other, in steps of 1.2 m
     const bx = front.axis === 'x' ? front.x + front.outside * 2 : front.x, by = front.axis === 'y' ? front.y + front.outside * 2 : front.y;
     const reach = t => isRide(t.ID) ? 3 : t.Footprint ? Math.max(t.Footprint[0], t.Footprint[1]) / 2 + 0.8 : t.Kind === 'Persona' ? 1.0 : 0;      // how far from the middle of an Item nobody is put: a vehicle 3 m, an obstacle its size, a Persona 1 m
-    const taken = (px, py) => (client.things ?? []).some(t => t.ID !== client.persona && Number.isFinite(t.X) && Number.isFinite(t.Y) && reach(t) > 0 && Math.hypot(t.X - px, t.Y - py) < reach(t));
+    // who already stands there is asked of MMM Item PoV: the persons and the cars; what else stands there does not move and is drawn
+    const moving = await povsOf((client.things ?? []).filter(t => t.ID !== client.persona && (t.Kind === 'Persona' || isRide(t.ID))));
+    const there = [...moving, ...(client.things ?? []).filter(t => t.Kind !== 'Persona' && !isRide(t.ID))];
+    const taken = (px, py) => there.some(t => t.ID !== client.persona && Number.isFinite(t.X) && Number.isFinite(t.Y) && reach(t) > 0 && Math.hypot(t.X - px, t.Y - py) < reach(t));
     let x = bx, y = by;
     for (const k of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) { const px = front.axis === 'x' ? bx : bx + k * 1.2, py = front.axis === 'x' ? by + k * 1.2 : by; if (!taken(px, py)) { x = px; y = py; break; } }
     const yaw = front.axis === 'x' ? (front.outside < 0 ? 270 : 90) : (front.outside < 0 ? 0 : 180);      // facing the door (M3369 D2; it stood with its back to it)
@@ -1630,8 +1635,8 @@ async function toTheShow(info) {
   if (!aud?.seats?.length) { client.say['MMM show'] = 'MMM show: there is no theatre in this world.'; return; }
   await leaveRide();
   if (client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) { client.say['MMM show'] = 'You are in your seat in the auditorium.'; return; }
-  const taken = new Set((client.things ?? []).map(t => t.At));
-  const free = aud.seats.filter(s => !taken.has(s.id)).sort((a, b) => (Math.abs(a.y - 2.8) * 2 + Math.abs(a.x) * 0.3) - (Math.abs(b.y - 2.8) * 2 + Math.abs(b.x) * 0.3));
+  const asked = (await askedPlan()).find(r => r.Room === aud.id);
+  const free = aud.seats.filter(s => asked?.Seats.some(q => q.id === s.id && !q.Taken)).sort((a, b) => (Math.abs(a.y - 2.8) * 2 + Math.abs(a.x) * 0.3) - (Math.abs(b.y - 2.8) * 2 + Math.abs(b.x) * 0.3));
   if (!free.length) { client.say['MMM show'] = 'MMM show: the auditorium is full.'; return; }
   const r = await takeMe(aud.name);
   if (!r.ok) { client.say['MMM show'] = `MMM show: ${r.text}`; return; }
@@ -1685,7 +1690,8 @@ async function toTaxiRank() {
   for (const d of doors.filter(d => d.id.startsWith(LIFE.prefix))) await setDoor(d, true);
   if (client.seated) await standUp();
   client.path = null; marker.visible = false;
-  const there = (b, i) => { const t = drawn.get(`Taxi-${i + 1}`)?.target; return t && Math.hypot(t.x - b.x, -t.z - b.y) < 1.5; };
+  const taxis = await Promise.all(bays.map((b, i) => povOf(`Taxi-${i + 1}`)));
+  const there = (b, i) => taxis[i] && Math.hypot(taxis[i].X - b.x, taxis[i].Y - b.y) < 1.5;
   const bay = bays.map((b, i) => [b, i]).reverse().find(([b, i]) => there(b, i))?.[0] ?? bays[bays.length - 1];
   const [tx, ty] = origin['MVS'] ?? [0, 0], x = bay.x - 3, y = bay.y;
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: 'MVS', With: [spatial('SA-' + client.name + '-Rank', x - tx, y - ty, 270)] });
@@ -1789,6 +1795,28 @@ async function exactPlace(own) {
   const r = await fetch('where' + (own ? '?own=true' : ''), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => null);
   return r?.ok ? (await r.text()).trim() : 'Nobody answers about places now.';
 }
+// WHERE THINGS ARE, ASKED BEFORE ACTING (N-105, RULES.md W28): a person, a car, a seat, a door, oneself - asked by this page's User of the services that hold them, which tell what it may know.
+// What is only drawn or heard asks nothing (W27).
+const ask = async question => { const r = await fetch('ask', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: question }).catch(() => null); return r?.status === 200 ? r.json() : null; };
+const povOf = async id => { const a = id ? await ask('pov ' + id) : null, p = a?.PointOfView; return p ? { X: p.CartPosition[0], Y: p.CartPosition[1], Yaw: (p.Orientation[0] + 720) % 360, At: a.In, On: a.On } : null; };
+// the Points of View of several things, asked together; those not told are left out
+const povsOf = async things => (await Promise.all(things.map(async t => { const p = await povOf(t.ID); return p && { ...t, ...p }; }))).filter(Boolean);
+const askedPlan = async () => (await ask('plan'))?.Rooms ?? [];
+const personaeNamed = name => povsOf((client.things ?? []).filter(t => t.Kind === 'Persona' && String(t.Holder ?? '').toLowerCase().split('-')[0] === name.trim()));
+// the page takes its User to be where the world has it
+async function takeTheWorldsWord() {
+  const p = await povOf(client.persona); if (!p?.At) return false;
+  const seat = seatInfoOfWorld(p.At), o = origin[p.At] ?? [0, 0];
+  if (seat) Object.assign(client, { loc: seat.s.id, at: seat.r.id, ox: seat.x, oy: seat.y, x: seat.x, y: seat.y, yaw: p.Yaw, seated: true, sent: '' });
+  else Object.assign(client, { loc: p.At, at: p.At, ox: o[0], oy: o[1], x: p.X, y: p.Y, yaw: p.Yaw, seated: false, sent: '' });
+  return true;
+}
+// Before acting: where I am, and where the doors are (MMM Geometry for a front door, Building Management inside). In a car the CAV moves the Persona: nothing is taken then.
+async function whereIAm() {
+  if (client.aboard) return;
+  await sendPose(); if (!client.path && !client.keys.size) await takeTheWorldsWord();      // while the person is walking it by hand, the page is ahead of the world
+  for (const told of (await ask('doors'))?.Doors ?? []) { const d = doors.find(q => q.id === told.id); if (d) Object.assign(d, { x: told.x, y: told.y }); }
+}
 const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; const whole = W?.buildings?.find(b => b.id === id && oneRoom(b)); return whole ? { b: whole, r: oneRoom(whole) } : null; };
 async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
   const through = [];
@@ -1805,35 +1833,35 @@ async function moveTo(place, ox, oy, x, y, yaw) {
 }
 async function goOutside() {
   if (client.aboard) { const out = outOfCar(); await leaveRide(); if (!roomOf(client.at)) return { ok: true, text: out }; }
+  await whereIAm();
   const here = roomOf(client.at);
   if (!here) return { ok: true, text: 'I am already outside.' };
-  const through = await openWayTo(here.b, here.r), front = through[0];
+  const through = await openWayTo(here.b, here.r), front = through[0] && (doors.find(d => d.id === through[0].id) ?? through[0]);
   if (!front) return { ok: false, text: `I find no way out of the ${here.b.name}.` };
   const [ox, oy] = origin['MVS'] ?? [0, 0];
   const x = front.axis === 'x' ? front.x + front.outside * 1.5 : front.x, y = front.axis === 'y' ? front.y + front.outside * 1.5 : front.y;
   const mv = await moveTo('MVS', ox, oy, x, y, client.yaw);
   return mv.http === 200 ? { ok: true, text: 'I have left the building.' } : { ok: false, text: `I could not go out: ${mv.body?.paStatus?.detail ?? mv.http}.` };
 }
-// WHERE SOMEBODY IS is asked of the M-Instance: the Location of its Persona.
+// WHERE SOMEBODY IS is asked of MMM Item PoV.
 async function goToSomeone(name) {
-  const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  const a = (me?.AUsers ?? []).find(a => a.Name.toLowerCase() === String(name).trim().toLowerCase());
+  const a = (await me_()).find(a => a.Name.toLowerCase() === String(name).trim().toLowerCase());
   if (!a) return { ok: false, text: `I do not know where ${name || 'that person'} is.` };
-  if (!a.Location) return { ok: false, text: `${a.Name} is nowhere in the world now.` };
-  const them = (client.things ?? []).find(t => t.Holder === a.User && t.Kind === 'Persona');
-  if (them && roomOf(a.Location)?.r.id === roomOf(client.at)?.r.id && Math.hypot(them.X - client.x, them.Y - client.y) < 1.6) return { ok: true, text: `I am already with ${a.Name}.` };
+  const them = await povOf(a.Persona);
+  if (!them?.At) return { ok: false, text: `I do not know where ${a.Name} is.` };
+  await whereIAm();
+  if (roomOf(them.At)?.r.id === roomOf(client.at)?.r.id && Math.hypot(them.X - client.x, them.Y - client.y) < 1.6) return { ok: true, text: `I am already with ${a.Name}.` };
   await leaveRide();
-  const there = roomOf(a.Location);
+  const there = roomOf(them.At);
   if (there) {
     await openWayTo(there.b, there.r);
-    const [ox, oy] = origin[there.r.id] ?? [there.b.x + there.r.x, there.b.y + there.r.y], seat = (there.r.seats ?? []).find(s => s.id === a.Location);
-    const x = seat ? there.b.x + there.r.x + seat.x : ox + (a.X ?? 0), y = seat ? there.b.y + there.r.y + seat.y : oy + (a.Y ?? 0);
-    const mv = await moveTo(there.r.id, ox, oy, x - 1, y, client.yaw);
+    const [ox, oy] = origin[there.r.id] ?? [there.b.x + there.r.x, there.b.y + there.r.y];
+    const mv = await moveTo(there.r.id, ox, oy, them.X - 1, them.Y, client.yaw);
     return mv.http === 200 ? { ok: true, text: `I am with ${a.Name}, in the ${there.r.name}.` } : { ok: false, text: `I could not go to ${a.Name}: ${mv.body?.paStatus?.detail ?? mv.http}.` };
   }
   if (roomOf(client.at)) { const out = await goOutside(); if (!out.ok) return out; }
-  const [ox, oy] = origin[a.Location] ?? [0, 0];
-  const mv = await moveTo(a.Location, ox, oy, ox + (a.X ?? 0) - 1, oy + (a.Y ?? 0), client.yaw);
+  const [ox, oy] = origin[them.At] ?? [0, 0];
+  const mv = await moveTo(them.At, ox, oy, them.X - 1, them.Y, client.yaw);
   return mv.http === 200 ? { ok: true, text: `I am with ${a.Name}.` } : { ok: false, text: `I could not go to ${a.Name}: ${mv.body?.paStatus?.detail ?? mv.http}.` };
 }
 // "Leo, call my CAV" (2026-12-12): the Apartment's CAV Process of this person is started; its vehicle waits in front of the Apartment, and the person walks out to it and speaks to it ("CAV, take me out for a ride").
@@ -1888,12 +1916,10 @@ async function walkStep(step) {
     return walkPoint(...beforeDoor(front), 'I have walked out of the building.');
   }
   if (step.do === 'go_to_someone') {
-    const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-    const a = (me?.AUsers ?? []).find(a => a.Name.toLowerCase() === String(step.target ?? '').trim().toLowerCase());
-    if (!a?.Location) return { ok: false, text: `I do not know where ${step.target || 'that person'} is.` };
-    const there = roomOf(a.Location), [ox, oy] = there ? origin[there.r.id] ?? [there.b.x + there.r.x, there.b.y + there.r.y] : origin[a.Location] ?? [0, 0];
-    const seat = (there?.r.seats ?? []).find(s => s.id === a.Location);
-    return walkPoint((seat ? there.b.x + there.r.x + seat.x : ox + (a.X ?? 0)) - 1, seat ? there.b.y + there.r.y + seat.y : oy + (a.Y ?? 0), `I have walked to ${a.Name}.`);
+    const a = (await me_()).find(a => a.Name.toLowerCase() === String(step.target ?? '').trim().toLowerCase());
+    const them = a && await povOf(a.Persona);
+    if (!them) return { ok: false, text: `I do not know where ${step.target || 'that person'} is.` };
+    return walkPoint(them.X - 1, them.Y, `I have walked to ${a.Name}.`);
   }
   const wanted = String(step.target ?? '').toLowerCase(), desk = lifeSeat(LIFE.desk);
   let p = /\bdesk\b/.test(wanted) && desk ? { kind: 'desk' } : placeIn(W, wanted);
@@ -1942,7 +1968,7 @@ async function paceStep(way, count) {
   if (client.seated) return { ok: false, text: 'I could not stand up.' };
   client.path = null; marker.visible = false;
   const far = count * 0.7, x0 = client.x, y0 = client.y, gone = () => Math.hypot(client.x - x0, client.y - y0);
-  const by = way.match(/^(away from|towards) (.+)$/), it = by && thingSaid(by[2], false);      // away from, or towards, a thing
+  const by = way.match(/^(away from|towards) (.+)$/), it = by && await thingSaid(by[2], false);      // away from, or towards, a thing
   if (by && !it) return { ok: false, text: `I find no ${by[2]} here.` };
   const said = `I have made ${count === 1 ? 'one step' : count + ' steps'} ${by ? by[1] + ' it' : way === 'back' || way === 'forward' ? way : 'to the ' + way}.`;
   if (by) {
@@ -1977,27 +2003,30 @@ function doorSaid(target) {                                     // the door the 
 }
 // TO SOMETHING (2026-12-26, the user: "it should not be just for the door but any object"): a door, a car, a person, another thing of the world, or a building by its front. Within reach of
 // it already, that is said; else one walks there, or with "go" is there at once. A room or a building one is told to go "to" is left to the reading of places (null).
-function thingSaid(what, near) {
+async function thingSaid(what, near) {
   if (!W) return null;
   if (/\bdoor\b/.test(what)) { const d = doorSaid(what); return d ? { door: d, x: d.x, y: d.y, reach: 1.8 } : null; }
   if (/^(desk|chair|seat)$/.test(what)) {                       // the nearest seat of the room one is in; the desk is the seat at it, one's own
-    const seats = (W.buildings ?? []).flatMap(b => (b.rooms ?? []).flatMap(r => (r.seats ?? []).filter(s => what === 'desk' ? s.own && b.id === LIFE.building : r.id === roomOf(client.at)?.r.id)
-      .map(s => ({ room: r.id, x: b.x + r.x + s.x, y: b.y + r.y + s.y }))));
+    const here = roomOf(client.at)?.r.id;
+    const seats = (await askedPlan()).filter(r => what === 'desk' ? r.Building === LIFE.building : r.Room === here)
+      .flatMap(r => r.Seats.filter(s => what !== 'desk' || s.own).map(s => ({ room: r.Room, x: s.x, y: s.y })));
     const s = seats.sort((a, b) => far(a) - far(b))[0];
     return s ? { seat: s.room, x: s.x, y: s.y, reach: 1.5, stand: 0.9 } : null;
   }
   const car = /^(car|cav|taxi|vehicle)$/.test(what);
-  const t = (client.things ?? []).filter(t => t.ID !== client.persona && Number.isFinite(t.X) && !['Location', 'Speech', 'Audio', 'Door'].includes(t.Kind) && (t.Kind === 'Persona' ? String(t.Holder ?? '').toLowerCase().split('-')[0] === what
-      : car ? isRide(t.ID) && (what !== 'taxi' || /^Taxi-/.test(t.ID)) : String(t.ID).toLowerCase() === what || String(t.Kind ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase() === what)).sort((a, b) => far({ x: a.X, y: a.Y }) - far({ x: b.X, y: b.Y }))[0];
+  const named = (client.things ?? []).filter(t => t.ID !== client.persona && !['Location', 'Speech', 'Audio', 'Door'].includes(t.Kind) && (t.Kind === 'Persona' ? String(t.Holder ?? '').toLowerCase().split('-')[0] === what
+      : car ? isRide(t.ID) && (what !== 'taxi' || /^Taxi-/.test(t.ID)) : String(t.ID).toLowerCase() === what || String(t.Kind ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase() === what));
+  const t = (await povsOf(named)).sort((a, b) => far({ x: a.X, y: a.Y }) - far({ x: b.X, y: b.Y }))[0];
   if (t) return { thing: t, x: t.X, y: t.Y, reach: car ? 3.2 : 1.8, stand: car ? 2.6 : 1.2, person: t.Kind === 'Persona' };
   if (!near) return null;
-  const p = placeIn(W, what), front = p.building && p.room && doorsOut(p.building, p.room)[0];
+  const p = placeIn(W, what), first = p.building && p.room && doorsOut(p.building, p.room)[0];
+  const front = first && (doors.find(d => d.id === first.id) ?? first);
   if (!front) return null;
   const [x, y] = beforeDoor(front);
   return { front: true, x, y, reach: 2.5 };
 }
 async function toThingStep(target, walk) {
-  const it = thingSaid(target, true);
+  const it = await thingSaid(target, true);
   if (!it) return { ok: false, text: `I see nothing called ${target}.` };
   const named = it.person ? target.charAt(0).toUpperCase() + target.slice(1) : 'the ' + target;
   if (!client.aboard && far(it) <= it.reach) return { ok: true, text: `I am already ${it.door ? 'at' : 'close to'} ${named}.` };
@@ -2030,7 +2059,7 @@ async function doorStep(target, open) {
   return r.http === 200 ? { ok: true, text: `I have ${open ? 'opened' : 'closed'} the ${target}.` } : { ok: false, text: r.http === 403 ? `I have no Right to ${open ? 'open' : 'close'} the ${target}.` : `I could not ${open ? 'open' : 'close'} the ${target}.` };
 }
 const shownAs = target => (client.things ?? []).some(t => t.Kind === 'Persona' && String(t.Holder ?? '').toLowerCase().split('-')[0] === target) ? target.charAt(0).toUpperCase() + target.slice(1) : 'the ' + target;
-function turnStep(target) {
+async function turnStep(target) {
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
   if (client.aboard) return { ok: false, text: 'I am in a car.' };
   const done = yaw => { client.yaw = (yaw + 720) % 360; client.path = null; marker.visible = false; return { ok: true, text: /^(left|right|a?round)$/.test(target) ? `I turn ${target}.` : `I am facing ${shownAs(target)}.` }; };
@@ -2041,10 +2070,9 @@ function turnStep(target) {
   let point = null;
   if (/\bdoor\b/.test(target)) {
     point = doorSaid(target);
-  } else if (thingSaid(target, false)) { point = thingSaid(target, false); }
-  else {
-    const thing = (client.things ?? []).find(t => t.ID !== client.persona && Number.isFinite(t.X) && (String(t.Holder ?? '').toLowerCase().split('-')[0] === target && t.Kind === 'Persona' || String(t.ID).toLowerCase() === target))
-      ?? (/^(car|cav|taxi|cab)$/.test(target) ? (client.things ?? []).find(t => isRide(t.ID)) : null);
+  } else if (!(point = await thingSaid(target, false))) {
+    const thing = (await povsOf((client.things ?? []).filter(t => t.ID !== client.persona && (String(t.Holder ?? '').toLowerCase().split('-')[0] === target && t.Kind === 'Persona' || String(t.ID).toLowerCase() === target
+      || /^(car|cav|taxi|cab)$/.test(target) && isRide(t.ID)))))[0];
     if (thing) point = { x: thing.X, y: thing.Y };
     else {
       const p = placeIn(W, target);
@@ -2070,22 +2098,22 @@ function alreadyThere(wanted) {
 // BESIDE A THING (M3369 D2, D3): a vehicle and a person have a front, where they face; a thing with none has as its front the side towards the person who speaks - this person. Between two persons is half-way.
 async function besideStep(how, target) {
   if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
-  const heading = (dx, dy) => (Math.atan2(-dx, dy) * 180 / Math.PI + 360) % 360, persona = n => (client.things ?? []).find(t => t.Kind === 'Persona' && String(t.Holder ?? '').toLowerCase().split('-')[0] === n.trim());
+  const heading = (dx, dy) => (Math.atan2(-dx, dy) * 180 / Math.PI + 360) % 360;
   let place, x, y, yaw, named = shownAs(target);
   if (how === 'between') {
-    const two = target.split(' and ').map(persona);
+    const two = await Promise.all(target.split(' and ').map(async n => (await personaeNamed(n))[0]));
     if (two.length !== 2 || two.some(t => !t)) return { ok: false, text: `I do not see ${target} here.` };
     [x, y] = [(two[0].X + two[1].X) / 2, (two[0].Y + two[1].Y) / 2]; yaw = heading(-(two[1].Y - two[0].Y), two[1].X - two[0].X); place = roomOf(two[0].At)?.r.id ?? two[0].At;
     named = target.replace(/\b[a-z]/g, c => c.toUpperCase()).replace(' And ', ' and ');
   } else {
     let it, front, stand;
     if (target === 'table') {                                       // the table of a meeting room is what its seats are round
-      const here = roomOf(client.at), seats = here?.r.kind === 'meeting' ? here.r.seats ?? [] : [];
+      const here = roomOf(client.at), room = here && (await askedPlan()).find(r => r.Room === here.r.id), seats = room?.Kind === 'meeting' ? room.Seats : [];
       if (seats.length < 4) return { ok: false, text: 'I see no table here.' };
       const mean = k => seats.reduce((a, q) => a + q[k], 0) / seats.length, [mx, my] = [mean('x'), mean('y')];
-      it = { x: here.b.x + here.r.x + mx, y: here.b.y + here.r.y + my }; place = here.r.id; stand = Math.max(...seats.map(q => Math.hypot(q.x - mx, q.y - my))) + 0.8;
+      it = { x: mx, y: my }; place = here.r.id; stand = Math.max(...seats.map(q => Math.hypot(q.x - mx, q.y - my))) + 0.8;
     } else {
-      it = thingSaid(target, false);
+      it = await thingSaid(target, false);
       if (!it || it.door) return { ok: false, text: `I see nothing called ${target}.` };
       place = it.seat ?? roomOf(it.thing.At)?.r.id ?? it.thing.At ?? 'MVS'; stand = (it.stand ?? 1.2) + 0.4;
       if (it.thing && (it.person || isRide(it.thing.ID))) { const a = (it.thing.Yaw ?? 0) * Math.PI / 180; front = [-Math.sin(a), Math.cos(a)]; }
@@ -2105,14 +2133,14 @@ async function stepsOf(p, aUsers) {
   if (/^(go|walk|ride) to$/.test(a)) {
     if (spot === 'body') return [{ do: 'return_body' }];
     if (someone) return [{ do: 'go_to_someone', target: someone.Name, walk }];
-    if (!a.startsWith('ride') && thingSaid(spot, false) && spot !== 'desk') return [{ do: 'to_thing', target: spot, walk }];
+    if (!a.startsWith('ride') && spot !== 'desk' && await thingSaid(spot, false)) return [{ do: 'to_thing', target: spot, walk }];
     return [{ do: 'go_to_place', target: place, walk, ride: a.startsWith('ride') }];
   }
   if (/^(go|walk) close to$/.test(a)) return [{ do: 'to_thing', target: spot, walk }];
   if (a === 'stand in front of') {
     const door = /\bdoor$/.test(spot) ? doorSaid(spot) : null, of = door && W?.buildings?.find(b => (b.rooms ?? []).some(r => r.door?.id === door.id) || (b.doors ?? []).some(d => d.id === door.id));
     if (door) return door.from === 'MVS' && of ? [{ do: 'go_to_place', target: `in front of ${of.name.toLowerCase()}` }] : [{ do: 'to_thing', target: spot }];
-    return spot === 'table' || thingSaid(spot, false) ? [{ do: 'beside', how: 'in front of', target: spot }] : [{ do: 'go_to_place', target: `in front of ${place}` }];
+    return spot === 'table' || await thingSaid(spot, false) ? [{ do: 'beside', how: 'in front of', target: spot }] : [{ do: 'go_to_place', target: `in front of ${place}` }];
   }
   if (a === 'stand behind' || a === 'stand between') return [{ do: 'beside', how: a.slice(6), target: String(p.target).toLowerCase() }];
   if (a === 'leave' || a === 'walk out of') {
@@ -2187,6 +2215,7 @@ async function checkWaiting() {
 async function ownOrder(r, aUsers) {
   const own = t => ({ text: `${client.hName}: ${t}` });
   if (!['instruct', 'request'].includes(r.function) && !(r.function === 'disconfirm' && r.propositions.length)) return { ok: true, ...own(/Question$/.test(r.function) ? await ownAnswer(r) : r.function === 'inform' ? 'That is not an order: I have done nothing.' : 'I had asked nothing.') };
+  await whereIAm();
   const mine = inOrder(r, client.hName), todo = mine.filter(p => !p.negative);
   // WHEN SOMETHING HAPPENS (B2, 2026-12-27, the user: "it used to work"): what is said before the condition's action is done now, the rest waits for what happens
   const at = mine.findIndex(p => r.relations.some(l => l.type === 'Condition' && l.second === p.at));
@@ -2213,6 +2242,7 @@ async function ownOrder(r, aUsers) {
       if (step.do === 'go_to_place' && mine.some(q => q.negative && /^sit/.test(q.action))) step.stand = true;
       if (step.do === 'sit' && client.seated && done.length) continue;      // the going has seated it: at its desk
       // in the order asked; the first that cannot be done ends it
+      await whereIAm();
       const x = await Promise.race([peteStep(step), new Promise(res => setTimeout(() => res({ ok: false, text: 'the world did not finish the move.' }), step.walk ? 310000 : /^(board_cav|call_cav)$/.test(step.do) ? 270000 : 20000))]);      // a CAV takes about a minute to come (2026-12-27)
       if (turn !== halted) return { ok: true, silent: true };      // stopped, or given another order (F4)
       // LEO ANSWERS FOR ITSELF (2026-12-10, the user: "if I command Leo, Thalia has no role to play")
@@ -2250,12 +2280,8 @@ async function stepWrong(step) {
 }
 // The page took its User to be where the world does not have it: it takes the world's word.
 async function asTheWorldHasIt() {
-  const info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  if (!info?.Location) return;
-  const seat = seatInfoOfWorld(info.Location), o = origin[info.Location] ?? [0, 0];
   client.aboard = null; client.path = null; marker.visible = false;
-  if (seat) Object.assign(client, { loc: seat.s.id, at: seat.r.id, ox: seat.x, oy: seat.y, x: seat.x, y: seat.y, yaw: info.Yaw ?? seat.s.yaw, seated: true, sent: '' });
-  else Object.assign(client, { loc: info.Location, at: info.Location, ox: o[0], oy: o[1], x: o[0] + (info.X ?? 0), y: o[1] + (info.Y ?? 0), yaw: info.Yaw ?? client.yaw, seated: false, sent: '' });
+  await takeTheWorldsWord();
 }
 async function peteStep(step) {
   const target = String(step.target ?? '');
@@ -2713,12 +2739,8 @@ function watchRun() {
     if (!now) return;
     if (run === null) { run = now; return; }
     if (now === run || !client?.token) return;
-    const info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-    if (!info) return;
+    if (!await takeTheWorldsWord()) return;
     run = now;
-    const seat = seatInfoOfWorld(info.Location);
-    if (seat) Object.assign(client, { loc: seat.s.id, at: seat.r.id, ox: seat.x, oy: seat.y, x: seat.x, y: seat.y, yaw: seat.s.yaw, seated: true, sent: '' });
-    else if (info.Location) { const o = origin[info.Location] ?? [0, 0]; Object.assign(client, { loc: info.Location, at: info.Location, ox: o[0], oy: o[1], x: o[0] + (info.X ?? 0), y: o[1] + (info.Y ?? 0), seated: false, sent: '' }); }
     client.seatInfo = null; client.say['MMM'] = 'I have started the world again.';
     prepareSeat();
   }, 5000);
@@ -2746,11 +2768,12 @@ function watchLockedDoors() {
 // A SEAT OF A PUBLIC ROOM (2026-12-12, the armchairs of the Atrium): no Right is asked - the seat is public as the room is. The nearest free seat of the room the Persona is in, within 4 m; E and
 // "Leo, sit" take it, Q stands up.
 async function sitNearby() {
+  await whereIAm();
   if (client.seated) return { ok: true, text: 'I am sitting.' };
   const at = roomOf(client.at); if (!at || client.loc !== client.at) return { ok: false, text: 'I find no seat of mine here.' };
   const [ox, oy] = origin[at.r.id] ?? [at.b.x + at.r.x, at.b.y + at.r.y];
-  const taken = new Set((client.things ?? []).filter(t => t.Kind === 'Persona' && t.At).map(t => t.At));
-  const near = (at.r.seats ?? []).filter(s => !taken.has(s.id)).map(s => ({ s, d: Math.hypot(ox + s.x - client.x, oy + s.y - client.y) })).filter(x => x.d <= 4).sort((a, b) => a.d - b.d)[0];
+  const room = (await askedPlan()).find(r => r.Room === at.r.id);
+  const near = (at.r.seats ?? []).filter(s => room?.Seats.some(q => q.id === s.id && !q.Taken)).map(s => ({ s, d: Math.hypot(ox + s.x - client.x, oy + s.y - client.y) })).filter(x => x.d <= 4).sort((a, b) => a.d - b.d)[0];
   if (!near) return { ok: false, text: 'I find no free seat near me.' };
   const s = near.s, yaw = Number(s.yaw ?? 0);
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: s.id, With: [spatial('SA-' + client.name + '-Seat', 0, 0, yaw)] });

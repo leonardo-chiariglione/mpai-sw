@@ -29,7 +29,9 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
     private State Of(string user) => states.GetOrAdd(user, _ => new State());
     private MmmClient Me(string user) => new(inside, user, m.TokenOf(user));
     private string? PersonaOf(string user) => (string?)m.InfoOf(user)?["Persona"];
-    private JsonObject? Thing(string? id) => m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == id);
+    // WHERE A PERSONA OR A CAR IS, asked of MMM Item PoV in the name of the User whose Process this is (N-105); null when it may not know, or it is nowhere.
+    private async Task<Pov?> PovAsync(string user, string? item) =>
+        item is null ? null : Pov.Of(await SpatialServices.AskForAsync(inside, m, user, "pov " + item));
     private static string Stamp() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString();
     private static bool IsTaxi(string id) => System.Text.RegularExpressions.Regex.IsMatch(id, @"^Taxi-\d+$");
     private static bool IsOwnKind(string id) => System.Text.RegularExpressions.Regex.IsMatch(id, "^CAV-My.+-Vehicle$");
@@ -44,34 +46,20 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         }
     }
 
-    // WHO IS ON BOARD, AS THE WORLD HAS IT: the car whose Passengers name the Persona and in which it still is, else a car at whose seat it stands (where a CAV puts whom it carries).
-    private string? CarriedBy(string user)
-    {
-        var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
-        if (PersonaOf(user) is not { } persona || things.FirstOrDefault(t => (string?)t["ID"] == persona) is not { } me || me["X"] is null) return null;
-        double x = (double)me["X"]!, y = (double)me["Y"]!;
-        foreach (var t in things)
-        {
-            if ((string?)t["ID"] is not { } id || !(IsTaxi(id) || IsOwnKind(id)) || t["X"] is null) continue;
-            double cx = (double)t["X"]!, cy = (double)t["Y"]!, yaw = (double?)t["Yaw"] ?? 0;
-            var listed = m.Get(id)?.Properties.GetValueOrDefault("Passengers")?.ToString().Contains($"\"{persona}\"", StringComparison.Ordinal) == true;
-            if (listed && Math.Sqrt(Math.Pow(cx - x, 2) + Math.Pow(cy - y, 2)) <= 1.2) return id;
-            var seat = Taxis.Beside(cx, cy, yaw, SeatOf(id));
-            if (Math.Sqrt(Math.Pow(seat.X - x, 2) + Math.Pow(seat.Y - y, 2)) <= (IsOwnKind(id) ? 0.9 : 0.35)) return id;
-        }
-        return null;
-    }
+    // THE VEHICLE ONE IS ON, as MMM Item PoV says it: a taxi or one's own kind of CAV.
+    private async Task<string?> CarriedByAsync(string user) =>
+        (await PovAsync(user, PersonaOf(user)))?.On is { } on && (IsTaxi(on) || IsOwnKind(on)) ? on : null;
 
     private string? DriverOf(string vehicle) => IsOwnKind(vehicle) ? vehicle[..^"-Vehicle".Length]
         : m.HoldersOf(vehicle).FirstOrDefault(h => h != Taxis.Service && string.Join(" ", m.RightsOf(h).Select(r => r.ToJsonString())).Contains($"Taxi-Hire-{vehicle}-"));
 
     // Aboard, the CAV and its driver as the world has them: a page or a server started again during a ride goes on with it.
-    private void Reconcile(string user, State s)
+    private async Task ReconcileAsync(string user, State s)
     {
         // only when no ride is being spoken of, and not more often than every three seconds
         if (s.Driver is not null || DateTime.UtcNow - s.Looked < TimeSpan.FromSeconds(3)) return;
         s.Looked = DateTime.UtcNow;
-        if (CarriedBy(user) is not { } car || DriverOf(car) is not { } driver) return;
+        if (await CarriedByAsync(user) is not { } car || DriverOf(car) is not { } driver) return;
         (s.Taxi, s.Driver, s.Aboard) = (car, driver, true);
         Listen(user, s);
         if (IsOwnKind(car) && car == PersonalCavs.VehicleOf(user)) _ = Task.Run(() => ResumeAsync(user, s, car, driver));
@@ -83,10 +71,10 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         if (!await s.One.WaitAsync(TimeSpan.FromSeconds(90))) return;
         try
         {
-            if (!s.Aboard || PersonaOf(user) is not { } persona || Thing(car) is not { } t || (string?)t["At"] is not { } place) return;
-            double yaw = (double?)t["Yaw"] ?? 0;
-            var seat = Taxis.Beside((double)t["X"]!, (double)t["Y"]!, yaw, Taxis.FrontSeat); var centre = World.CentreOf(World.Load(repo), place);
-            await Me(user).PerformAsync("MM-Move", Uc2.C(persona, from: (string?)Thing(persona)?["At"] ?? place, to: place,
+            if (!s.Aboard || PersonaOf(user) is not { } persona || await PovAsync(user, car) is not { In: { } place } t) return;
+            double yaw = t.Yaw;
+            var seat = Taxis.Beside(t.X, t.Y, yaw, Taxis.FrontSeat); var centre = World.CentreOf(World.Load(repo), place);
+            await Me(user).PerformAsync("MM-Move", Uc2.C(persona, from: (await PovAsync(user, persona))?.In ?? place, to: place,
                 with: [DoorUseCase.Attitude($"SA-seat-{user}-{Stamp()}", seat.X - centre.X, seat.Y - centre.Y, yaw > 180 ? yaw - 360 : yaw)])).WaitAsync(Short);
             if (await CallOwnAsync(user, s) is { } failed) { Note(s, "CAV", (string?)failed["text"]); return; }
             if (!await CarryAsync(user, driver, true)) { Note(s, "CAV", "The CAV could not be given the Right to carry you."); return; }
@@ -96,10 +84,12 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         finally { s.One.Release(); }
     }
 
-    public JsonObject Get(string user, long since)
+    public async Task<JsonObject> GetAsync(string user, long since)
     {
         var s = Of(user); s.Asked = DateTime.UtcNow;
-        if (s.One.CurrentCount == 1) Reconcile(user, s);
+        if (s.One.CurrentCount == 1 && await s.One.WaitAsync(0))
+            try { await ReconcileAsync(user, s); }
+            finally { s.One.Release(); }
         lock (s.Notes)
             return new JsonObject
             {
@@ -118,7 +108,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         if (!await s.One.WaitAsync(TimeSpan.FromSeconds(90))) return Answer(false, "The ride is still busy with what was asked before.");
         try
         {
-            Reconcile(user, s);
+            await ReconcileAsync(user, s);
             return what switch
             {
                 "say" when words is { Length: > 0 } => await SayAsync(user, s, words),
@@ -152,12 +142,12 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
     // The Persona is put outside the door beside its seat (its own MM-Move), facing the car.
     private async Task<bool> ToDoorAsync(string user, State s)
     {
-        if (PersonaOf(user) is not { } persona || Thing(s.Taxi) is not { } car || (string?)car["At"] is not { } place) return false;
-        double x = (double)car["X"]!, y = (double)car["Y"]!, yaw = (double?)car["Yaw"] ?? 0;
+        if (PersonaOf(user) is not { } persona || await PovAsync(user, s.Taxi) is not { In: { } place } car) return false;
+        double x = car.X, y = car.Y, yaw = car.Yaw;
         var door = Taxis.Beside(x, y, yaw, Taxis.DoorOf(SeatOf(s.Taxi!)));
         var centre = World.CentreOf(World.Load(repo), place);
         var facing = (Math.Atan2(-(x - door.X), y - door.Y) * 180 / Math.PI + 360) % 360;
-        var from = (string?)Thing(persona)?["At"] ?? place;
+        var from = (await PovAsync(user, persona))?.In ?? place;
         var r = await Me(user).PerformAsync("MM-Move", Uc2.C(persona, from: from, to: place,
             with: [DoorUseCase.Attitude($"SA-ride-{user}-{Stamp()}", door.X - centre.X, door.Y - centre.Y, facing > 180 ? facing - 360 : facing)])).WaitAsync(Short);
         if (r.Http is < 200 or >= 300) return false;
@@ -165,10 +155,10 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         return true;
     }
 
-    private async Task<bool> UntilAsync(Func<bool> done, int seconds)
+    private async Task<bool> UntilAsync(Func<Task<bool>> done, int seconds)
     {
-        for (var i = 0; i < seconds * 4; i++) { if (done()) return true; await Task.Delay(250); }
-        return done();
+        for (var i = 0; i < seconds * 4; i++) { if (await done()) return true; await Task.Delay(250); }
+        return await done();
     }
 
     private async Task<JsonObject> BoardAsync(string user, State s)
@@ -177,14 +167,14 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         if (s.Taxi is not { } taxi || s.Driver is not { } driver || PersonaOf(user) is not { } persona) return Answer(false, "There is no CAV to get on.");
         if (!await ToDoorAsync(user, s)) return Answer(false, "I could not go to its door.");
         await SendAsync(user, driver, "Door", "open the door");
-        if (!await UntilAsync(() => m.Get(taxi)?.Properties.GetValueOrDefault("OpenState")?.ToString().Contains("Open") == true, 10))
+        if (!await UntilAsync(() => Task.FromResult(m.Get(taxi)?.Properties.GetValueOrDefault("OpenState")?.ToString().Contains("Open") == true), 10))
         {
             Note(s, taxi, $"{taxi} did not open its door.");
             return Answer(false, $"{taxi} did not open its door.");
         }
         // the CAV moves the Persona onto its seat, under the Right given it
-        await SendAsync(user, driver, "Aboard", $"aboard {persona} {(string?)Thing(persona)?["At"]}");
-        if (!await UntilAsync(() => CarriedBy(user) == taxi, 15)) return Answer(false, "I could not get on board: all its seats may be taken.");
+        await SendAsync(user, driver, "Aboard", $"aboard {persona} {(await PovAsync(user, persona))?.In}");
+        if (!await UntilAsync(async () => await CarriedByAsync(user) == taxi, 15)) return Answer(false, "I could not get on board: all its seats may be taken.");
         s.Aboard = true; s.Moved = null;
         Note(s, taxi, $"You are in {taxi}. Say where you want to go.");
         return Answer(true, silent: true);
@@ -230,7 +220,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         if (s.Aboard) return Answer(true, "I am already on board.");
         if (await CallOwnAsync(user, s) is { } failed) return failed;
         var vehicle = PersonalCavs.VehicleOf(user); var driver = vehicle[..^"-Vehicle".Length];
-        if (!await UntilAsync(() => Thing(vehicle) is not null, 10)) return Answer(false, "I do not see your CAV.");
+        if (!await UntilAsync(async () => await PovAsync(user, vehicle) is not null, 10)) return Answer(false, "I do not see your CAV.");
         Stop(s); (s.Taxi, s.Driver) = (vehicle, driver); Listen(user, s);
         if (!await CarryAsync(user, driver, true)) return Answer(false, "The CAV could not be given the Right to carry you.");
         var boarded = await BoardAsync(user, s);
@@ -248,11 +238,9 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         // beside a taxi: the nearest within reach that has a driver; if none has one, its operator is asked for one
         if (s.Driver is null || !IsTaxi(s.Taxi ?? ""))
         {
-            if (PersonaOf(user) is not { } persona || Thing(persona) is not { } me || me["X"] is null) return Answer(false, "Taxi: Walk to a taxi.");
-            double x = (double)me["X"]!, y = (double)me["Y"]!;
-            var near = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().Where(t => IsTaxi((string?)t["ID"] ?? "") && t["X"] is not null)
-                .Select(t => (ID: (string)t["ID"]!, D: Math.Sqrt(Math.Pow((double)t["X"]! - x, 2) + Math.Pow((double)t["Y"]! - y, 2))))
-                .Where(t => t.D <= 10).OrderBy(t => t.D).ToList();
+            if (await PovAsync(user, PersonaOf(user)) is not { } me) return Answer(false, "Taxi: Walk to a taxi.");
+            var taxis = (await Task.WhenAll(Taxis.Bays.Select(b => PovAsync(user, b.ID)))).OfType<Pov>();
+            var near = taxis.Select(t => (ID: t.Item, D: t.From(me.X, me.Y))).Where(t => t.D <= 10).OrderBy(t => t.D).ToList();
             if (near.Count == 0) return Answer(false, "Taxi: Walk to a taxi.");
             var found = near.Select(t => (t.ID, Driver: DriverOf(t.ID))).FirstOrDefault(t => t.Driver is not null);
             if (found.Driver is null)
@@ -270,7 +258,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
     // A driver that was called: the person is told when a taxi has one (three minutes at most).
     private async Task AwaitDriverAsync(State s)
     {
-        if (await UntilAsync(() => Taxis.Bays.Any(b => DriverOf(b.ID) is not null) && (string?)drivers()?.Call()["state"] == "ready", 180))
+        if (await UntilAsync(() => Task.FromResult(Taxis.Bays.Any(b => DriverOf(b.ID) is not null) && (string?)drivers()?.Call()["state"] == "ready"), 180))
             Note(s, "Taxi", $"{Taxis.Bays.First(b => DriverOf(b.ID) is not null).ID} has its driver now: say \"Taxi, take me to ...\".");
         else Note(s, "Taxi", "No driver came: say \"Taxi, take me to ...\" to ask again.");
     }
@@ -353,7 +341,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
             if (!await CarryAsync(user, driver, true)) Note(s, "MMM", "The taxi could not be given the Right to carry you.");
             else
             {
-                if (CarriedBy(user) == taxi) await ToDoorAsync(user, s);      // left in the car: out to the door first
+                if (await CarriedByAsync(user) == taxi) await ToDoorAsync(user, s);      // left in the car: out to the door first
                 s.MayBoard = true; Note(s, taxi, $"Touch the door of {taxi} to get in.");
             }
         }

@@ -276,7 +276,7 @@ public sealed class DoorUseCase
 
     // THE ORDER WORKFLOW the App shares with the MMM A-User (OrderWorkflow): the door is the front door; the waiting for the bell is the Visitor's.
     private OrderWorkflow Orders => orders ??= new OrderWorkflow("A-User of the door App", MI, () => interpreter, () => workflowStop?.Token ?? CancellationToken.None, words => Say("A-User", words),
-        () => Door, IsOpen);
+        () => Task.FromResult<string?>(Door), IsOpen);
     private OrderWorkflow? orders;
 
     private bool IsOpen(string door) => (string?)m.Get(door)?.Properties.GetValueOrDefault("OpenState") == "Open";

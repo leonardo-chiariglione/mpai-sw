@@ -1109,7 +1109,9 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     {
         var yaw = double.Parse(seat["yaw"], CultureInfo.InvariantCulture);
         var pa = Meeting.SitPA(secPersona, seat["seat"]);
-        await secretary.PerformAsync("MM-Move", Uc2.C(secPersona, from: secId == Meeting.Secretary ? "MVS" : (string?)m.InfoOf(secId)?["Location"] ?? "MVS", to: seat["seat"],
+        // where an A-User that is the Secretary stands is asked of MMM Item PoV, in its own name (N-105); where nobody keeps places it starts from the Square
+        var standing = secId == Meeting.Secretary || m.TokenOf(Spatial.Access) is null ? null : (string?)(await SpatialServices.AskForAsync(secretary, "pov " + secPersona))?["In"];
+        await secretary.PerformAsync("MM-Move", Uc2.C(secPersona, from: standing ?? "MVS", to: seat["seat"],
             with: [SeatedAt($"SA-Secretary-Seat", yaw), pa, Uc2.Rights($"Seat-Move-{secPersona}", "May", "Acquired", Meeting.SitID(secPersona, seat["seat"]))]));
     }
 
