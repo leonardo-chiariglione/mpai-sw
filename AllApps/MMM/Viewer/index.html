@@ -1708,7 +1708,8 @@ function placesForACav() {
   const b = id => W?.buildings.find(x => x.id === id), env = W?.environments?.find(e => e.id === 'ProvingGround'), rank = W?.city?.taxiRank, stadium = W?.city?.places?.find(p => p.id === 'Stadium');
   return [['the Theatre', /\btheat(re|er)\b/i, b('Theatre')], ['the Cafe', /\bcaf(e|\u00e9)(?!\w)/i, b('Cafe')], ['the Library', /\blibrary\b/i, b('Library')], ['MPAI', /\bmpai\b/i, b('MPAI')],
     ['the Apartment', /\bapartment\b/i, b('Apartment')], ['home', /\bhome\b|\bmy (villa|house)\b/i, null], ['the Stadium', /\bstadium\b/i, stadium],
-    ['the Proving Ground', /\bproving grounds?\b/i, env], ['the Taxi Rank', /\btaxi (rank|stand)\b/i, rank]];
+    ['the Proving Ground', /\bproving grounds?\b/i, env], ['the Taxi Rank', /\btaxi (rank|stand)\b/i, rank],
+    ['the MMM mall', /\bmall\b/i, W?.city?.places?.find(p => /mall/i.test(p.id))]];
 }
 function notePlace(said) {
   let last = -1;
@@ -1737,9 +1738,9 @@ async function toMyCav(words) {
   return toTaxiCav(words);
 }
 async function toTaxiCav(words) {
-  if (THERE.test(words)) {
-    const place = lastPlace ?? placeLookedAt();
-    if (!place) return { ok: false, text: 'Where is there? Name the place.' };
+  // with a Route named, "there" is where the CAV's proposed Routes go, which the CAV knows (2026-12-29: "drive me there by the first route" was refused here)
+  const place = THERE.test(words) && !/\broute\b|\b(first|second|third|other) one\b/i.test(words) ? lastPlace ?? placeLookedAt() : null;
+  if (place) {
     words = words.replace(THERE, (all, verb, between) => `${verb}${between} ${place === 'home' ? '' : 'to '}${place}`);
     client.say['User'] = `You mean: ${words}`;
   }
