@@ -93,7 +93,7 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
     private static JsonObject ChoiceItem(int routes)
     {
         string[] ordinals = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
-        var said = ordinals.Take(routes).SelectMany(o => new[] { "take", "choose", "drive", "use", "go with", "go by", "I want" }.Select(verb => $"{verb} the {o}").Append($"the {o} route please"));
+        var said = ordinals.Take(routes).Concat(routes > 1 ? ["other"] : []).SelectMany(o => new[] { "take", "choose", "drive", "use", "go with", "go by", "I want" }.Select(verb => $"{verb} the {o}").Append($"the {o} route please"));
         return new JsonObject
         {
             ["ItemID"] = "ChooseRoute", ["Name"] = "choose this route", ["Synonyms"] = new JsonArray(said.Select(x => (JsonNode)x).ToArray()),

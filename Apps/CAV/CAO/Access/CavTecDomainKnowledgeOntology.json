@@ -71,7 +71,11 @@
     "the fastest",
     "least time",
     "in the least time",
-    "as fast as possible"
+    "as fast as possible",
+    "the quicker",
+    "the faster",
+    "a quicker route",
+    "a faster route"
    ],
    "Reference": "HCIMessage.RouteCriterion:Time",
    "Text": "QUICKEST: the Route that takes the least time to drive. Its time is the time of each road at its speed limit plus the wait at each traffic light on the way (about 8 s each). A longer Route with fewer traffic lights can be the quickest.",
@@ -87,7 +91,8 @@
     "the shortest",
     "the shorter",
     "the shorter route",
-    "least distance"
+    "least distance",
+    "a shorter route"
    ],
    "Reference": "HCIMessage.RouteCriterion:Distance",
    "Text": "SHORTEST: the Route of the least distance, the sum of the lengths of its roads, whatever the speed limits and the traffic lights. The shortest need not be the quickest.",
