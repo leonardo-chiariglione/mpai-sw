@@ -136,6 +136,23 @@ public sealed class EdpAimProcessor : IAimProcessor
         catch (System.Text.Json.JsonException) { return null; }
     }
 
+    // ---- What the application acts on by itself -----------------------------------------------------------------------------------------------------------------------------
+    // The application's knowledge may say, in its item "ActedOn", the References it now acts on and reports itself (space-separated; "A+B": only when both are named).
+    private string[] _actedOn = [];
+
+    // Whether what was retrieved for the sentence names (Relevance 1) something the application acts on.
+    private bool ActedOn(string? retrieved)
+    {
+        if (_actedOn.Length == 0 || retrieved is null) return false;
+        try
+        {
+            var named = (JsonNode.Parse(retrieved)?["Items"] as JsonArray ?? []).OfType<JsonObject>().Where(i => (double?)i["Relevance"] >= 1)
+                        .Select(i => (string?)i["Reference"]).OfType<string>().ToHashSet();
+            return _actedOn.Any(a => a.Split('+').All(named.Contains));
+        }
+        catch (JsonException) { return false; }
+    }
+
     // ---- News: Domain Knowledge given unasked (N-70) ---------------------------------------------------------------------------------------------------------------------
     // The application's Domain Knowledge as it was last given unasked, by its DomainKnowledgeID: ItemID -> Text.
     private readonly Dictionary<string, Dictionary<string, string>> _unaskedSeen = new();
@@ -172,6 +189,8 @@ public sealed class EdpAimProcessor : IAimProcessor
         var now = new Dictionary<string, string>();
         foreach (var i in (given["Items"] as JsonArray ?? []).OfType<JsonObject>())
             if ((string?)i["ItemID"] is { Length: > 0 } item && (string?)i["Text"] is { Length: > 0 } text) now[item] = text;
+        if ((given["Items"] as JsonArray ?? []).OfType<JsonObject>().FirstOrDefault(i => (string?)i["ItemID"] == "ActedOn") is { } acted)
+            _actedOn = ((string?)acted["Reference"] ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var first = !_unaskedSeen.TryGetValue(id, out var before);
         _unaskedSeen[id] = now;
         if (first) return none;
@@ -286,6 +305,19 @@ public sealed class EdpAimProcessor : IAimProcessor
                     [_outSummaryPort] = MpaiJson.ToJson(Summary.Of(Read<Summary>(message, _summaryPort)?.Text() ?? ""))
                 }
             });
+
+        // AN ORDER THE APPLICATION CARRIES OUT AND REPORTS ITSELF (2026-12-29): nothing is said of it here - the application's words come as news. The sentence is remembered.
+        if (_known is not null && ActedOn(_knownJson))
+        {
+            _known = null;
+            var kept = (Read<Summary>(message, _summaryPort)?.Text() ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries).Append("User: " + userText.Replace('\n', ' ').Trim())
+                       .TakeLast(RecentExchanges * 2);
+            return System.Threading.Tasks.Task.FromResult(new Message
+            {
+                MessageId = message.MessageId, MessageType = message.MessageType,
+                Ports = new Dictionary<string, string> { [_outSummaryPort] = MpaiJson.ToJson(Summary.Of(string.Join("\n", kept))) }
+            });
+        }
 
         var psIn        = Read<EntityPersonalStatus>(message, _psPort);   // MMC-EPS in (may be absent)
         bool affect     = psIn is not null;                               // EPS in -> affect path; else plain

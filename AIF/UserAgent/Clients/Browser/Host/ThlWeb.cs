@@ -691,6 +691,8 @@ static class ThlWeb
             return Results.Ok();
         });
 
+        ThlGuide.Map(app);      // "Thalia, show guide" and "Thalia, back to app" (AllApps\THL\Core\ThlGuide.cs)
+
         // the choices of the page (season, side, devices): in the person's browser
         app.MapGet("/api/prefs", (HttpContext ctx) => Results.Json(Cookie(ctx, PrefsCookie)));
         app.MapPost("/api/prefs", async Task<IResult> (HttpContext ctx) =>

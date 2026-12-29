@@ -314,6 +314,8 @@ app.MapPost("/api/prefs", async (HttpRequest req) =>
     }
 });
 
+ThlGuide.Map(app);      // "Thalia, show guide" and "Thalia, back to app"
+
 // Return to Windows: Thalia fills the screen; this minimises the window that shows it (the foreground one: the click that called this is in it).
 app.MapPost("/api/windows", () =>
 {

@@ -116,7 +116,26 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
         if (candidates.Count > 0) items.Add(ChoiceItem(candidates.Count));
         if (note is not null) items.Add(new JsonObject { ["ItemID"] = "RouteNote", ["Source"] = AmsTypes.Hci, ["Text"] = note });
         if (status is not null && destination is not null) items.Add(StateItem(status, Named(destination), routeId));
+        items.Add(ActedOnItem());
         return k;
+    }
+
+    // WHAT THE CAR ACTS ON AND REPORTS ITSELF, NOW (2026-12-29: told "take the quicker route", the conversation talked of detours before the car's own words): the References of
+    // the orders the AMS carries out as things stand - a place to be taken to and, while Routes proposed are not driven, the choice of one. The conversation says nothing of its
+    // own to such an order. An order the AMS cannot carry out is not here (no Route proposed yet, a criterion the map cannot judge), so the passenger is still told.
+    private JsonObject ActedOnItem()
+    {
+        var acted = new List<string>();
+        if (status != "Executing")
+        {
+            acted.AddRange(map!.WayPoints.Where(w => w.Name is { Length: > 0 } && !(w.Id == destination && candidates.Count > 0)).Select(w => "HCIMessage.RequestedRoutes+" + w.Id));
+            if (candidates.Count > 0)
+            {
+                acted.AddRange(["HCIMessage.SelectedRouteID", "HCIMessage.RouteCommand:Execute"]);
+                acted.AddRange(RouteCriteria.All.Where(c => RouteCriteria.Knows(map!, c)).Select(c => CriterionReference + c));
+            }
+        }
+        return new JsonObject { ["ItemID"] = "ActedOn", ["Reference"] = string.Join(' ', acted), ["Text"] = "" };
     }
 
     // A Route proposed, as an item of the Domain Knowledge: its Name and Synonyms are what the passenger says to choose it - and, 2026-11-28, to ask about it ("how long",

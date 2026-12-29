@@ -1,0 +1,33 @@
+# =============================================================================
+#  THL-Guide.orch - "Thalia, back to guide" and "Thalia, back to app" - 2026-12-29
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  In any App the User may go back to the App's own guide - what it does and how to
+#  use it - and return. The words the User said or wrote to Thalia are the Command;
+#  the Workflow says which of the two is to be on the screen. The App goes on
+#  running while its guide is shown. It starts no Module: the steps are the User
+#  Agent's own.
+# =============================================================================
+
+workflow THL-Guide over 1MAS-APP-V1.1-I01
+
+on Start:
+
+    acquire Command (OSD-BTO-V1.5)
+
+    branch on Command contains "back to guide" {
+        set Screen = "guide"
+        display Screen
+    } else {
+        branch on Command contains "show guide" {
+            set Screen = "guide"
+            display Screen
+        } else {
+            branch on Command contains "back to app" {
+                set Screen = "app"
+                display Screen
+            }
+        }
+    }
+
+on Stop:

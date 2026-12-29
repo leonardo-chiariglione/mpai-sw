@@ -383,8 +383,54 @@ function remember(words) {
   try { if (pastKey()) localStorage.setItem(pastKey(), JSON.stringify(past)); } catch { }
 }
 function heardIs(words) { if (words && words !== heardLast) { heardLast = words; $('#myCommand').value = words; remember(words); } }
-function sendCommand(text) {
+// "THALIA, BACK TO GUIDE" AND "THALIA, BACK TO APP" (2026-12-29): in any App. The guide is the App's own - what it does and how to use it (its app.json) - never its category.
+// Thalia's Workflow (THL-Guide.orch) says which of the two is wanted; the screen only swaps them. The App keeps running.
+let guideOf = null, guideHeard = '';          // the App whose guide was asked for: { id, where, app, view }
+const askScreen = async text => { try { return (await (await fetch('/api/command', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) })).json()).screen; } catch { return null; } };
+function showScreen(screen) {
+  const told = words => { $('#answered').textContent = words; };
+  if (screen === 'app') {
+    if (staged) told('You are in the App.');
+    else if (guideOf && liveRun(runOf(guideOf.id, guideOf.where))) { view = guideOf.view; stage(guideOf.id, guideOf.where); told('Back in the App.'); }
+    else told('There is no App to go back to.');
+    return;
+  }
+  if (!staged || !catalogue) { told(view === 'guide' ? 'You are at the guide.' : 'No App is open.'); return; }
+  const app = staged.id === 'LIFE' ? ({ taxi: 'CAO', meet: 'MEET', show: 'SHOW', selfdrive: 'SDR', mall: 'MALL' }[lifeRun?.go] || 'LIFE') : staged.id;
+  guideOf = { id: staged.id, where: staged.where, app, view: view === 'guide' ? guideOf.view : view };
+  document.body.classList.remove('appfull');
+  unstage();
+  view = 'guide'; syncControls(); guideView();
+  told('This is the guide. Say or type "Thalia, back to app" to return.');
+}
+async function guideView() {
+  const { app, where } = guideOf, a = appOf(app, where), v = $('#view');
+  $('.searchbar').hidden = true; $('#notice').hidden = true;
+  v.innerHTML = '<div class="pdetail guide"><section class="card"><div class="head"><img alt=""><div><h3></h3></div></div><p class="desc what">...</p></section></div>';
+  const card = v.querySelector('.card'), what = card.querySelector('.what');
+  if (a?.icon) card.querySelector('img').src = a.icon; else card.querySelector('img').remove();
+  card.querySelector('h3').textContent = a?.name || app;
+  let d = {}; try { d = await (await fetch('/api/appinfo/' + encodeURIComponent(app), { cache: 'no-store' })).json(); } catch { }
+  if (!card.isConnected) return;
+  what.textContent = ''; withBold(what, d.whatItDoes || a?.description || ''); what.style.whiteSpace = 'pre-line';
+  if (d.warning) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '\u26a0 ' + d.warning; card.appendChild(w); }
+  if (Array.isArray(d.manual) && d.manual.length) {
+    const h = document.createElement('b'); h.textContent = 'How to use it'; card.appendChild(h);
+    const ol = document.createElement('ol'); ol.className = 'desc'; for (const line of d.manual) { const li = document.createElement('li'); withBold(li, line); ol.appendChild(li); } card.appendChild(ol);
+  }
+}
+// what is spoken is heard by the App, also while its guide is on the screen: the same two commands are taken from it
+addEventListener('message', async e => {
+  const words = e.data?.type === 'mmm-heard' ? e.data.text : e.data?.Kind === 'thalia-words' ? e.data.Heard : '';
+  if (!words || words === guideHeard || !(e.source === $('#stFrame').contentWindow || [...hiddenApps.values()].some(h => h.frame.contentWindow === e.source))) return;
+  guideHeard = words;
+  const screen = await askScreen(words);
+  if (screen) showScreen(screen);
+});
+async function sendCommand(text) {
   remember(text); heardLast = text;
+  const screen = await askScreen(text);
+  if (screen) { showScreen(screen); return; }
   const frame = $('#stFrame');
   // on the opening page no MMM world is there to take a command (2026-12-28): say so, instead of waiting for an answer that cannot come
   if (staged?.id === 'LIFE' && lifeRun?.intro) $('#answered').textContent = 'Press Start first: the MMM world is not open yet.';
@@ -453,6 +499,7 @@ function render() {
   const m = catalogue.machine;
   if (needsSignIn() && view !== 'about') { if (staged) unstage(); signInView(); return; }
   signCard = null;
+  if (view === 'guide') { if (!$('#view .guide')) guideView(); return; }      // the guide stays as drawn
   // THL WEB HAS THE TABLE OF APPS, NOT THE TILES OF HOME: Home is the table too (a form asked of the person, when there is one, is shown before it)
   if (catalogue.web && view === 'home' && !columnCard) { view = 'apps'; syncControls(); }
   $('.searchbar').hidden = false; $('#q').hidden = false;
