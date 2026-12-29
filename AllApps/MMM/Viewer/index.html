@@ -1428,6 +1428,13 @@ function playAloud(url, persona = false) {
   if (persona) personaeSpeak = personaeSpeak.then(start); else start();   // the Personae speak one after another, not over each other (2026-12-23)
 }
 let personaeSpeak = Promise.resolve();
+// NO TWO VOICES AT ONCE (2026-12-29: two lines of the taxi were heard over each other): a voice that comes as sound waits its turn behind the Personae and the voices before it
+function inTurn(src) {
+  personaeSpeak = personaeSpeak.then(() => new Promise(over => {
+    src.onended = over; document.dispatchEvent(new CustomEvent('mmm-playing')); src.start();
+    setTimeout(over, src.buffer.duration * 1000 + 1500);      // sound that never ends (the page not yet allowed to play) does not hold the others
+  })).catch(() => { });
+}
 let deskTo = null;                                           // the A-User the last command was for: its answer is what the window shows
 // INSIDE THALIA (2026-12-07): the world is shown in her environment, and the conversation is in her pane - the window of the page is not shown; commands and answers pass between them.
 // Thalia's page may be at localhost:5110 while the world is at 127.0.0.1:7099 (a person who starts from localhost enters the world by its loopback address): the parent's own origin is the one used
@@ -3508,7 +3515,7 @@ function startTaxi() {
       else if (!st.driver && talking) { talking = false; client.dialogue = false; client.dialogueTo = null; }
       if (!first) for (const n of st.notes) {
         if (n.text) { if (n.desk) deskShows(n.who, n.text); else client.say[n.who] = n.text; }
-        if (n.speech) pcmSource(n.speech).start();
+        if (n.speech) inTurn(pcmSource(n.speech));
       }
       seen = st.n;
       if (st.pay && !asking) { asking = true; payCard(st.pay.taxi, st.pay.amount, st.pay.has).then(async yes => { const a = await rideDo('pay', null, yes); if (!a.ok) client.say['Taxi'] = a.text; asking = false; }); }
@@ -3578,7 +3585,7 @@ function startGround() {
           let reply = null; try { reply = JSON.parse(await readMessage(m.itemID)); } catch { }
           if (!reply) continue;
           if (reply.Say) deskShows(`${reply.CAV ?? m.from}${reply.Done ? ' (the result)' : ''}`, reply.Say);      // in The Response, with its source (2026-12-12)
-          if (reply.Speech) pcmSource(reply.Speech).start();
+          if (reply.Speech) inTurn(pcmSource(reply.Speech));
         }
       } finally { busy = false; }
     }, 1000);
