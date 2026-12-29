@@ -76,11 +76,18 @@ public sealed partial class AUserAgent
             && World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (string?)b["id"] == homeId)?["rooms"]?[0]?["id"] is { } entrance)
             Is("home", PlnAim.PlaceOf, (string)entrance!);
         Is(me_, PlnAim.Serves, HUserName());
-        if (inside is not null)
+        if (inside is not null && HomeNamed() is null && !EntranceDoorSaid())
         {
             Is(doorId, PlnAim.OpenState, "Open");          // the doors of the building stand open: who may go through is the Rights of the M-Instance
             Is(doorId, PlnAim.LeadsInto, roomId);
             Is(doorId, PlnAim.LeadsOutTo, corridor);
+        }
+        // FROM OUTSIDE THE ROOM, OR WHEN THE ORDER NAMES A HOME, the front door meant is that of the home (2026-12-29: "stand in front of the entrance door ... of the apartment", said to Pete on the Square, was refused)
+        else if (await HomeEntranceAsync() is { } hall && (string?)FrontDoorOf(hall)?["id"] is { } front)
+        {
+            Is(front, PlnAim.LeadsInto, hall);
+            Is(front, PlnAim.LeadsOutTo, hall + "-Doorstep");
+            Is("doorstep", PlnAim.PlaceOf, hall + "-Doorstep");
         }
         foreach (var (id, _) in m.List("MMM-LOC")) Is(id, PlnAim.Within, m.Get(id)?.Location ?? m.ID);
         if (at is not null) Is(Persona, PlnAim.Within, at);

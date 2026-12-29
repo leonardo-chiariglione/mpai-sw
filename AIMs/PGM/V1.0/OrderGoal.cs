@@ -138,7 +138,7 @@ public static class OrderGoal
         foreach (var step in steps)
             switch (step)
             {
-                case "stand_outside": Add("be outside, in front of the front door")["States"] = new JsonArray(State("outsideOf", "?home"), State("inFrontOf", "?frontDoor")); break;
+                case "stand_outside": Add("be outside, in front of the entrance door")["States"] = new JsonArray(State("outsideOf", "?home"), State("inFrontOf", "?frontDoor")); break;
                 case "go_to_door": Add("be next to the door, inside")["States"] = new JsonArray(State("byDoor", "?frontDoor")); break;
                 case "ring_bell": Add("ring the bell")["Happens"] = new JsonObject { ["Action"] = "MM-Add", ["Item"] = Item("DoorbellSound") }; break;
                 case "wait_for_door": Add("wait for the door to open")["Await"] = Event("door-opened", "Property Change", new JsonObject { ["ID"] = "?frontDoor" }); break;

@@ -16,6 +16,7 @@ namespace Mpai.Mmm.Client;
 //   "closest <x> <y>"          - the closest thing there that does not move: a door, the taxi rank, a building (MMM Geometry; Building Management for the doors inside);
 // and, for a User that takes a position in order to act (N-105, 2026-12-28: "those that it wants to know about and has the right to ask", RULES.md W28):
 //   "items"                    - which Items there are that the asker may know: each with its kind and holder, and no position (MMM Item PoV);
+//   "destination <M-Location>" - the point an A-User or a CAV goes to when it is to be at that place (MMM Geometry): every destination is taken from here (2026-12-29, RULES.md W45);
 //   "doors"                    - the doors of the rooms, where each is and what it is between (MMM Geometry for a front door, Building Management inside);
 //   "plan"                     - the rooms the asker may know, where each is, its seats and whether another sits on each (Building Management);
 //   "done <answer>"            - the answer has been read: it is dropped (for a Process that cannot drop it itself).
@@ -179,6 +180,14 @@ public static class Spatial
             .Select(t => (JsonNode)new JsonObject { ["ID"] = t["ID"]!.DeepClone(), ["Kind"] = t["Kind"]?.DeepClone(), ["Holder"] = t["Holder"]?.DeepClone() }).ToArray())
     };
 
+    // MMM Geometry: the destination that a place is - the point of the world at which one who goes there stands. To one that may know the place, or for a public one.
+    public static JsonObject? Destination(MInstance m, JsonObject world, string asker, string location)
+    {
+        if (m.Get(location) is null) return null;
+        var (x, y) = World.CentreOf(world, location);
+        return (x, y) == (0, 0) && location != (string?)world["square"]?["id"] ? null : new JsonObject { ["Location"] = location, ["X"] = x, ["Y"] = y };      // (0, 0): a place CentreOf does not know, or the Square
+    }
+
     // THE DOORS OF THE ROOMS (N-105): where each is, and what it is between. To one that may know the door, or the room it leads into.
     public static JsonObject Doors(MInstance m, JsonObject world, string asker)
     {
@@ -228,6 +237,7 @@ public static class Spatial
         : verb == "pov" && (service == Access || service == Items) ? PoV(m, asker, what)
         : verb == "state" && (service == Access || service == Items) ? State(m, asker, what)
         : verb == "items" && (service == Access || service == Items) ? Listed(m, asker)
+        : verb == "destination" && service != Items ? Destination(m, world, asker, what)
         : verb == "doors" && service != Items ? Doors(m, world, asker)
         : verb == "plan" && service != Items ? Plan(m, world, asker)
         : verb == "inside" && service != Items && Place(what, out var ix, out var iy) ? Inside(m, world, asker, ix, iy)

@@ -23,6 +23,25 @@ public sealed partial class AUserAgent
     private async Task<string?> WhereAsync() => (await SelfAsync())?.In;
     private async Task<Pov?> HumanAsync() => m.HumanProcessOf(User) is { } human ? await PovOfAsync((string?)m.InfoOf(human)?["Persona"]) : null;
 
+    // EVERY DESTINATION COMES FROM MMM GEOMETRY (2026-12-29, W45): the point to go to, for a place. Null: Geometry knows no such destination, and the A-User does not go.
+    private async Task<(double X, double Y)?> DestinationAsync(string location) =>
+        await AskAsync("destination " + location) is { } d ? ((double)d["X"]!, (double)d["Y"]!) : null;
+    // THE HOME WHOSE DOOR THE ORDER NAMES (2026-12-29: "I said entrance door next to apartment"): the home named in the order's words, wherever the A-User is. Null: none is named.
+    private JsonObject? HomeNamed() => World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (bool?)b["home"] == true && (string?)b["name"] is { } n
+        && System.Text.RegularExpressions.Regex.IsMatch($"{lastOrder} {lastCommand}", $@"\b{System.Text.RegularExpressions.Regex.Escape(n)}\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+    // THE ENTRANCE DOOR IS NOT "THE DOOR" (2026-12-29): said, it is the entrance door of a home, never a room's or a meeting room's.
+    private bool EntranceDoorSaid() => System.Text.RegularExpressions.Regex.IsMatch($"{lastOrder} {lastCommand}", @"\b(entrance|front) door\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    // The room behind the front door of the home named in the order, else of the home of the person served, wherever the A-User is.
+    private async Task<string?> HomeEntranceAsync()
+    {
+        var named = HomeNamed();
+        var home = (string?)named?["id"] ?? (m.HumanProcessOf(User) is { } h ? m.HomeIdOf(h) : null);
+        if (home is null) return await BehindNearestFrontDoorAsync();
+        var rooms = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (string?)b["id"] == home)?["rooms"]?.AsArray().Select(r => (string?)r?["id"]).ToHashSet();
+        return (await DoorsAsync()).Where(d => (string?)d["from"] == "MVS" && rooms?.Contains((string?)d["to"]) == true).Select(d => (string?)d["to"]).FirstOrDefault()
+               ?? await BehindNearestFrontDoorAsync();
+    }
+
     private async Task<List<JsonObject>> DoorsAsync() => (await AskAsync("doors"))?["Doors"]?.AsArray().OfType<JsonObject>().ToList() ?? [];
     private async Task<List<JsonObject>> PlanAsync() => (await AskAsync("plan"))?["Rooms"]?.AsArray().OfType<JsonObject>().ToList() ?? [];
 

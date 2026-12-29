@@ -793,6 +793,7 @@ public sealed partial class AUserAgent
         {
             await MayWalkAsync(location);
             var centre = World.CentreOf(world, location);
+            if (point is null && await DestinationAsync(location) is null) return NotDone($"MMM Geometry gives me no destination for {name}");
             var attitude = DoorUseCase.Attitude($"SA-go-{User}-{++made}", point is { } p ? p.X - centre.X : 0, point is { } q ? q.Y - centre.Y : 0, 0);
             var (tx, ty) = point ?? (centre.X, centre.Y);
             if (onFoot && before is var (bx, by) && Math.Abs(tx - bx) + Math.Abs(ty - by) > 0.05) heading = MInstance.Heading(tx - bx, ty - by);
@@ -1027,6 +1028,7 @@ public sealed partial class AUserAgent
                         if (opened.Http is < 200 or >= 300 ? !NotDone($"{NameOfDoor(door)} is closed and I may not open it") : !await ShownAsync($"open {NameOfDoor(door)}", Check.PropertyAsync(door, "OpenState", "Open"))) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                         Did($"opening {NameOfDoor(door)}");
                     }
+                if (at is not null && await DestinationAsync(at) is null) { NotDone($"MMM Geometry gives me no destination for {NameOfPlace(at)}"); await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                 if (at is not null) await MayWalkAsync(at);
                 r = await me.PerformAsync("MM-Animate", Uc2.C(Of("NilItem") ?? Persona, at: at, with: [avatar.DeepClone()]));
                 if (r.Http is >= 200 and < 300) { if (at is not null) Did($"walking to {NameOfPlace(at)}"); await AnimatedAsync(Of("NilItem") ?? Persona); shown = at is null || await ShownAsync("go to " + NameOfPlace(at), Check.AtAsync(at)); }
@@ -1243,7 +1245,7 @@ public sealed partial class AUserAgent
         new() { ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = item, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "OpenState", ["Value"] = value }) };
     private string NameOfDoor(string id) => "the " + (doors.FirstOrDefault(d => d.Value == id).Key ?? id).ToLowerInvariant();
     // A place by the name a human says (the living room, the entrance hall), not its ID (2026-12-01: the panels said "walking to Apt-Living")
-    private string NameOfPlace(string id) => id.EndsWith("-Doorstep", StringComparison.Ordinal) ? "the front door, outside" : places.FirstOrDefault(p => p.Value == id).Key is { Length: > 1 } n ? (char.IsUpper(n[1]) ? n : "the " + char.ToLowerInvariant(n[0]) + n[1..]) : id;
+    private string NameOfPlace(string id) => id.EndsWith("-Doorstep", StringComparison.Ordinal) ? "the entrance door, outside" : places.FirstOrDefault(p => p.Value == id).Key is { Length: > 1 } n ? (char.IsUpper(n[1]) ? n : "the " + char.ToLowerInvariant(n[0]) + n[1..]) : id;
     // What a Property Change made of the Item: its OpenState (open, closed), else "done"
     private static string StateIn(IEnumerable<JsonNode> with) =>
         with.OfType<JsonObject>().SelectMany(w => (w["Properties"] as JsonArray ?? []).OfType<JsonObject>()).Select(p => (string?)p["Value"]).FirstOrDefault(v => v is not null)?.ToLowerInvariant() ?? "done";

@@ -105,7 +105,7 @@ public sealed partial class AUserAgent
         // IN THE DOOR M-INSTANCE (a Persona in no place of the building's world) the State is that of its Door, Room and Porch
         var at = await WhereAsync();
         if (at is { } here && !InTheBuilding(here) && m.Get(DoorUseCase.Door) is not null) return DoorUseCase.DomainStateOf(m);
-        if (at is null || await BehindNearestFrontDoorAsync() is not { } hall || (string?)FrontDoorOf(hall)?["id"] is not { } door) return null;
+        if (at is null || await HomeEntranceAsync() is not { } hall || (string?)FrontDoorOf(hall)?["id"] is not { } door) return null;
         var (me_, doorstep) = (User.Split('-')[0], hall + "-Doorstep");
         var relations = new JsonArray();
         void Is(string subject, string relation, string value) => relations.Add(new JsonObject
