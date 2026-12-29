@@ -135,7 +135,7 @@ public sealed class Planning
             }
 
             if (Wanted(objective, here) is not { } wanted) return No($"I cannot express as facts: {what}");
-            if (Search(facts, me, wanted, expect: true) is not { } found) return No($"I do not know how to: {what}");
+            if ((Search(facts, me, wanted, expect: true) ?? Direct(facts, me, wanted)) is not { } found) return No($"I do not know how to: {what}");
             facts = found.State;
             var spoken = (string?)objective["Says"]?["Words"] ?? "Hello.";
             foreach (var step in found.Steps)
@@ -293,6 +293,24 @@ public sealed class Planning
             if (steps.Count >= Longest) continue;
             foreach (var (step, next) in Successors(state, me, expect))
                 if (seen.Add(Fingerprint(next))) queue.Enqueue((next, [.. steps, step]));
+        }
+        return null;
+    }
+
+    // FROM THE ORDERED STATE TO A PLACE (2026-12-29, W43 and W44: "when a final state is in an order the A-User shall engineer a workflow to reach the ordered state"). Where no way door
+    // by door is found: the place in which the ordered state holds is looked for among those known, and the Workflow sends the A-User there. The M-Instance computes the way round
+    // what stands on it, checks the doors and the Rights, and refuses what may not be done.
+    private (List<Step> Steps, HashSet<string> State)? Direct(HashSet<string> from, string me, Func<HashSet<string>, bool> wanted)
+    {
+        var there = from.Where(f => f.StartsWith($"at|{me}|", StringComparison.Ordinal)).ToList();
+        foreach (var place in from.Concat(space.Select(Key)).SelectMany(f => f.Split('|').Skip(1)).Distinct().Order(StringComparer.Ordinal).ToList())
+        {
+            if (place == me) continue;
+            var next = new HashSet<string>(from, StringComparer.Ordinal);
+            next.ExceptWith(there);
+            next.Add(Key(["at", me, place]));
+            if (!wanted(next)) continue;
+            return ([new Step("go", [$"perform (MMM-PAT-V3.0) MM-Animate At \"{place}\""], $"MM-Animate \"{place}\"", new Dictionary<string, string> { ["?a"] = me, ["?to"] = place })], next);
         }
         return null;
     }
