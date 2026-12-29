@@ -612,7 +612,8 @@ public sealed class MInstance
     // tests compare.
     // WHAT A PROCESS MAY KNOW OF THE WORLD (2026-12-24). A private place keeps what is in it: an Item there is known to whoever holds it, hears or sees it, may enter the place,
     // or is in it. The Processes of one person (its H-User and A-Users) know what any of them may. A public place, and what is in no place, is known to all.
-    public JsonObject SnapshotFor(string? process)
+    public JsonObject SnapshotFor(string? process) => Reading(() => SnapshotSeenBy(process));
+    private JsonObject SnapshotSeenBy(string? process)
     {
         lock (gate)
         {
@@ -632,6 +633,30 @@ public sealed class MInstance
     private List<string> SamePerson(string process) =>
         processes.GetValueOrDefault(process)?.HumanID is { } human ? processes.Values.Where(p => p.HumanID == human).Select(p => p.ID).ToList() : [process];
 
+    // ONE QUESTION IS ANSWERED FROM ONE LOOK (2026-12-29: an order took 12 s; "which doors are there?" alone 4 s). Answering it, every room and thing asked whether it may be known, and each time all
+    // the Items were gone through for the person's bodies and all its Rights - which are granted again at every start, so that it got slower from one start to the next. Inside Reading, where
+    // nothing changes, the bodies and each Process's Rights (identical ones once) are looked up once, and what was found of a place is not asked again.
+    private sealed class Look
+    {
+        public List<Item>? Bodies;
+        public readonly Dictionary<string, List<JsonObject>> Live = new(StringComparer.Ordinal);
+        public readonly Dictionary<(string, string), bool> GoTo = [], Seen = [];
+        public readonly Dictionary<JsonObject, List<Entry>> Read = new(ReferenceEqualityComparer.Instance);
+    }
+    private Look? look;
+    public T Reading<T>(Func<T> read)
+    {
+        lock (gate)
+        {
+            var outer = look; look ??= new Look();
+            try { return read(); }
+            finally { look = outer; }
+        }
+    }
+    // The bodies of the M-Instance's Processes (their Personae).
+    private IEnumerable<Item> Bodies() => look is { } l ? l.Bodies ??= AllBodies().ToList() : AllBodies();
+    private IEnumerable<Item> AllBodies() => items.Values.Where(i => i.DataType == "OSD-3DO-V1.5" && i.Kind is null);
+
     public bool Knows(string? process, string id)
     {
         lock (gate)
@@ -648,7 +673,7 @@ public sealed class MInstance
             foreach (var q in SamePerson(process))
             {
                 if (item.Holder == q || MayRead(q, id) || MayGoTo(q, place) || MayGoTo(q, room)) return true;
-                if (items.Values.Any(i => i.Holder == q && i.DataType == "OSD-3DO-V1.5" && i.Kind is null && In(i.Location))
+                if (Bodies().Any(i => i.Holder == q && In(i.Location))
                     && !Live(q).SelectMany(Entries).Where(e => e.Verb == "May Not").SelectMany(e => e.PAs).Any(t => t.Target is not null && In(t.Target))) return true;
             }
             return false;
@@ -659,6 +684,11 @@ public sealed class MInstance
     // when it is open (a seat of it too): the audience sees the stage.
     // An A-User or a CAV does not: it records exactly and remembers, and takes the owner's Right.
     private bool SeenThroughADoor(string process, string place)
+    {
+        if (look is not { } l) return LookThroughADoor(process, place);
+        return l.Seen.TryGetValue((process, place), out var seen) ? seen : l.Seen[(process, place)] = LookThroughADoor(process, place);
+    }
+    private bool LookThroughADoor(string process, string place)
     {
         if (processes.GetValueOrDefault(process) is not { Kind: "User", Autonomous: false }) return false;
         var room = !items[place].Perceptible && items[place].Location is { } r ? r : place;
@@ -789,7 +819,7 @@ public sealed class MInstance
     // The doors (Items that give access to an M-Location) beyond which a Process may not take its Persona: a client draws them closed.
     public IReadOnlyList<string> DoorsNotPassable(string process, string persona)
     {
-        lock (gate) return items.Values.Where(i => i.Kind == "Door" && i.Leads is not null && !MayEnter(process, "MM-Move", persona, i.Leads)).Select(i => i.ID).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        return Reading<IReadOnlyList<string>>(() => items.Values.Where(i => i.Kind == "Door" && i.Leads is not null && !MayEnter(process, "MM-Move", persona, i.Leads)).Select(i => i.ID).OrderBy(x => x, StringComparer.Ordinal).ToList());
     }
 
     // The snapshot in one line: where each Persona is, which Locations are perceptible.
@@ -871,7 +901,7 @@ public sealed class MInstance
             "MM-Animate" => MMAnimate(service, rq.SourceProcessID, c, refs, with),
             "MM-Send" => MMSend(service, rq.SourceProcessID, c, with),
             "MM-Move" => MMMove(service, rq.SourceProcessID, c, with),
-            "MM-Capture" => MMCapture(service, rq.SourceProcessID, c, with),
+            "MM-Capture" => Reading(() => MMCapture(service, rq.SourceProcessID, c, with)),      // five looks a second from an open page (2026-12-29)
             "Property Change" => PropertyChange(service, rq.SourceProcessID, c, with),
             "MU-Actuate" => MUActuate(service, rq.SourceProcessID, c, refs, with),
             "Rights Change" => RightsChange(service, rq.SourceProcessID, c, with),
@@ -1270,13 +1300,14 @@ public sealed class MInstance
         if (!MayRead(source, c.At!) && !MayEnter(source, "MM-Capture", source, c.At!) && !(items.Values.Any(i => i.Holder == source && IsIn(i.Location)) && !Barred()))
             return Fail(403, service, "InsRights", $"{source} may not capture {c.At}");
         var things = Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
+        var byId = things.Where(x => x["ID"] is not null).GroupBy(x => (string)x["ID"]!, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
         bool Inside(JsonObject t)
         {
             for (var depth = 0; depth < 8 && t is not null; depth++)
             {
                 if ((string?)t["ID"] == c.At) return true;
                 var at = (string?)t["At"];
-                t = at is null ? null! : things.FirstOrDefault(x => (string?)x["ID"] == at)!;
+                t = at is null ? null! : byId.GetValueOrDefault(at)!;
             }
             return false;
         }
@@ -1296,7 +1327,7 @@ public sealed class MInstance
             for (var depth = 0; depth < 8 && at is not null; depth++)
             {
                 if (at == "MVS" || at.EndsWith("-Doorstep", StringComparison.Ordinal)) return true;
-                var holder = things.FirstOrDefault(x => (string?)x["ID"] == at);      // a seat, in a car, on the Square
+                var holder = byId.GetValueOrDefault(at);      // a seat, in a car, on the Square
                 if (holder is null || (string?)holder["Kind"] == "Location") return false;
                 at = (string?)holder["At"];
             }
@@ -1637,7 +1668,12 @@ public sealed class MInstance
     // itself: then ProcessActionID is the Action ("MM-Move") and the RQ-Complements say on what (Nil) and where (At, To). A class of Items may stand for the Nil -
     // "Persona-1", "Speech Object", "Audio Object": it is the User's own - and {"Metadata":{"Public":true}} for any public M-Location. A line that cannot be read
     // allows nothing.
-    private IEnumerable<Entry> Entries(JsonObject rights) =>
+    private IEnumerable<Entry> Entries(JsonObject rights)
+    {
+        if (look is not { } l) return ReadEntries(rights);
+        return l.Read.TryGetValue(rights, out var read) ? read : l.Read[rights] = ReadEntries(rights).ToList();
+    }
+    private IEnumerable<Entry> ReadEntries(JsonObject rights) =>
         (rights["RightsData"]?.AsArray() ?? []).OfType<JsonObject>().Select(e => new Entry(
             e["DeonticVerb"]?.GetValue<string>() ?? "",
             (e["PAIDOrPA"]?.AsArray() ?? []).OfType<JsonObject>().Select(Read).OfType<PA>().ToList()));
@@ -1804,9 +1840,13 @@ public sealed class MInstance
     }
 
     // May the Process go there: may it move a Persona of its own (or its H-User's) there? A Process without one is asked for itself.
-    private bool MayGoTo(string process, string location) =>
-        items.Values.Where(i => i.DataType == "OSD-3DO-V1.5" && i.Kind is null && Holds(process, i)).Select(i => i.ID).DefaultIfEmpty(process).ToList()
-             .Any(persona => MayEnter(process, "MM-Move", persona, location));
+    private bool MayGoTo(string process, string location)
+    {
+        if (look is not { } l) return MayMoveABody(process, location);
+        return l.GoTo.TryGetValue((process, location), out var may) ? may : l.GoTo[(process, location)] = MayMoveABody(process, location);
+    }
+    private bool MayMoveABody(string process, string location) =>
+        Bodies().Where(i => Holds(process, i)).Select(i => i.ID).DefaultIfEmpty(process).ToList().Any(persona => MayEnter(process, "MM-Move", persona, location));
 
     // THE RIGHTS A PROCESS HOLDS NOW. A Rights Item may carry a RightsTime: a Simple Time whose Start and End differ is the period the Rights are valid for (the Rights of a meeting
     // last as long as the meeting does); after its End they are not held. A Rights Item without one, or whose times are the same instant, does not expire.
@@ -1814,6 +1854,11 @@ public sealed class MInstance
     // holds what its own Rights say and what its H-User holds now - never a copy, so that what the H-User gains or loses the A-User gains or loses with it. A May Not of either withdraws
     // the matching May of both: that is how a Right is withdrawn from an A-User. What a Right names for one Item (the seat of the H-User's Persona) is the H-User's alone, since it names it.
     private IEnumerable<JsonObject> Live(string process)
+    {
+        if (look is not { } l) return AllLive(process);
+        return l.Live.TryGetValue(process, out var held) ? held : l.Live[process] = AllLive(process).DistinctBy(b => b["RightsData"]?.ToJsonString() ?? b.ToJsonString()).ToList();
+    }
+    private IEnumerable<JsonObject> AllLive(string process)
     {
         IEnumerable<JsonObject> Own(string p) => (holdings.GetValueOrDefault(p) ?? []).Select(r => items[r].Body!).Where(b => !Expired(b));
         return processes.GetValueOrDefault(process) is { Kind: "User", Autonomous: true } && HumanProcessOf(process) is { } human && human != process ? Own(process).Concat(Own(human)) : Own(process);
@@ -2312,6 +2357,37 @@ public sealed class MInstance
     public HashSet<string> Unlogged { get; } = new(StringComparer.Ordinal);
     public HashSet<string> Asked { get; } = new(StringComparer.Ordinal);      // the Services asked where things are, all the time: the questions and answers are not logged
     private static readonly TimeSpan MessageKept = TimeSpan.FromDays(1), ReadKept = TimeSpan.FromMinutes(10), LogKept = TimeSpan.FromDays(1), SoundKept = TimeSpan.FromHours(1);
+
+    // A RIGHT GIVEN ONCE (2026-12-29: the Proving Ground gave every User its Right again at every start; one CAV held 85 of it, and every permission check read them all). True when the User holds the
+    // Right of this RightsID, or a copy of it (the same with a suffix); the copies beyond one are removed, with the Process Actions they alone were about.
+    public bool HoldsOneOf(string user, string rightsId)
+    {
+        lock (gate)
+        {
+            if (!holdings.TryGetValue(user, out var held)) return false;
+            var same = held.Where(h => h == rightsId || h.StartsWith(rightsId + "-", StringComparison.Ordinal)).ToList();
+            if (same.Count < 2) return same.Count == 1;
+            var kept = same.Contains(rightsId) ? rightsId : same[^1];
+            List<string> Acts(string right) => items.TryGetValue(right, out var it) ? (it.Body?["RightsData"] as JsonArray ?? []).SelectMany(e => e?["PAIDOrPA"] as JsonArray ?? []).Select(l => (string?)l?["ProcessActionID"]).OfType<string>().ToList() : [];
+            var still = Acts(kept).ToHashSet(StringComparer.Ordinal);
+            var gone = same.Where(h => h != kept).ToHashSet(StringComparer.Ordinal);
+            foreach (var act in gone.SelectMany(Acts).Where(a => !still.Contains(a)).ToList()) items.Remove(act);
+            foreach (var right in gone) items.Remove(right);
+            held.RemoveAll(gone.Contains);
+            return true;
+        }
+    }
+
+    // ...and taken away, when it no longer holds for that User (its Account is now a Visitor's).
+    public void TakeAway(string user, string rightsId)
+    {
+        lock (gate)
+            if (HoldsOneOf(user, rightsId))
+                foreach (var right in holdings[user].Where(h => h == rightsId || h.StartsWith(rightsId + "-", StringComparison.Ordinal)).ToList())
+                {
+                    items.Remove(right); holdings[user].Remove(right);
+                }
+    }
 
     public void NoteRead(string process, string id)
     {

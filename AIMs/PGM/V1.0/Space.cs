@@ -113,7 +113,7 @@ public static class Space
             if (In(name))
                 found.Add(((string)b["LocationObjectID"]!, name, $"{name}: a {kind} of the geometry of the domain" + (entrances.TryGetValue(name, out var e)
                     ? string.Create(CultureInfo.InvariantCulture, $", entered by its door at {e.X:0.#} {e.Y:0.#}") : "")));
-            foreach (var q in BoxesOf(b).Where(q => q.What == "room" && In(q.Name)))
+            foreach (var q in BoxesOf(b).Where(q => q.What == "room" && Names(name, q.Name).Any(In)))
                 found.Add((q.Id, q.Name, $"{q.Name}: a room of the {name}, in the geometry of the domain"));
         }
         return found;
@@ -133,13 +133,17 @@ public static class Space
         var buildings = (geometry["SubLocations"] as JsonArray ?? []).Select(e => e?["SubLocIDOrSubLoc"]?[0] as JsonObject).OfType<JsonObject>()
             .Select(b => (Id: (string?)b["LocationObjectID"] ?? "", Name: (string?)b["LocationName"] ?? "", Home: (string?)b["DescrMetadata"] == "home",
                           Rooms: BoxesOf(b).Where(q => q.What == "room").ToList())).ToList();
-        var own = buildings.Where(b => b.Rooms.Any(q => q.Id == hall)).Concat(buildings.Where(b => b.Rooms.Any(q => q.Id == home))).Distinct().SelectMany(b => b.Rooms).Select(q => (q.Name, q.Id));
-        var open = buildings.Where(b => !b.Home).SelectMany(b => b.Rooms.Select(q => (q.Name, q.Id)).Prepend((b.Name, b.Id)));
+        var own = buildings.Where(b => b.Rooms.Any(q => q.Id == hall)).Concat(buildings.Where(b => b.Rooms.Any(q => q.Id == home))).Distinct().SelectMany(b => b.Rooms.SelectMany(q => Names(b.Name, q.Name).Select(n => (Name: n, q.Id))));
+        var open = buildings.Where(b => !b.Home).SelectMany(b => b.Rooms.SelectMany(q => Names(b.Name, q.Name).Select(n => (Name: n, q.Id))).Prepend((Name: b.Name, b.Id)));
         var named = new HashSet<string>(said.Where(r => (string?)r["Relation"] == PlnAim.PlaceOf).Select(r => (string?)r["Subject"] ?? ""), StringComparer.OrdinalIgnoreCase);
         foreach (var (name, id) in own.Concat(open))
             if (name.Length > 0 && named.Add(name))
                 relations.Add(new JsonObject { ["Relation"] = new JsonObject { ["Subject"] = name.ToLowerInvariant(), ["Relation"] = PlnAim.PlaceOf, ["Object"] = id }, ["Source"] = "captured" });
     }
+
+    // A PLACE'S FULL NAME IS ITS BUILDING'S AND ITS OWN (2026-12-29, W49): "Theatre foyer", "MPAI Atrium", "Apartment studio". It is known by both.
+    private static IEnumerable<string> Names(string building, string room) =>
+        room.Length == 0 || building.Length == 0 || room.StartsWith(building + " ", StringComparison.OrdinalIgnoreCase) ? [room] : [room, $"{building} {room}"];
 
     private static List<Box> BoxesOf(JsonObject location) =>
         (location["BasicLocations"] as JsonArray ?? []).Select(e => e?["BasicLocIDOrBasicLoc"]?[0] as JsonObject).OfType<JsonObject>().Select(b =>

@@ -231,6 +231,8 @@ public static class Spatial
 
     // ONE ANSWER TO ONE QUESTION, by the keeper's rules: what the Services send, and what is used in an M-Instance that has none (the door demo).
     public static JsonNode? Answer(MInstance m, JsonObject world, IReadOnlyList<Geometry.Place> places, string service, string asker, string verb, string what) =>
+        m.Reading(() => AnswerFrom(m, world, places, service, asker, verb, what));
+    private static JsonNode? AnswerFrom(MInstance m, JsonObject world, IReadOnlyList<Geometry.Place> places, string service, string asker, string verb, string what) =>
         verb == "where" && service == Access ? Where(m, world, places, asker, what)
         : verb == "where" && service == Items ? Item(m, asker, what)
         : verb == "rooms" && service != Items ? Rooms(m, world, asker, what)
@@ -250,7 +252,7 @@ public static class Spatial
         if (Item(m, asker, what) is { } item) { item["Keeper"] = Items; return item; }
         foreach (var b in (world["buildings"] as JsonArray ?? []).OfType<JsonObject>())
             foreach (var r in (b["rooms"] as JsonArray ?? []).OfType<JsonObject>())
-                if ((string?)r["id"] is { } id && (string.Equals(id, what, StringComparison.OrdinalIgnoreCase) || string.Equals((string?)r["name"], what, StringComparison.OrdinalIgnoreCase)) && m.Knows(asker, id))
+                if ((string?)r["id"] is { } id && (string.Equals(id, what, StringComparison.OrdinalIgnoreCase) || string.Equals((string?)r["name"], what, StringComparison.OrdinalIgnoreCase) || string.Equals($"{(string?)b["name"]} {(string?)r["name"]}", what, StringComparison.OrdinalIgnoreCase)) && m.Knows(asker, id))
                     return new JsonObject { ["Room"] = id, ["Name"] = r["name"]?.DeepClone(), ["In"] = (string?)b["id"], ["X"] = (double)b["x"]! + (double)r["x"]!, ["Y"] = (double)b["y"]! + (double)r["y"]!, ["Keeper"] = Buildings };
         if (Geometry.Named(places, what) is { } p) { var answer = p.ToJson(); answer["Keeper"] = Geometry.Service; return answer; }
         return null;

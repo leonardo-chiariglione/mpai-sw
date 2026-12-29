@@ -214,12 +214,17 @@ public sealed class Planning
     }
 
     // THE PLACE OR THING MEANT, among those the State names: what was asked may say more than the name ("the studio in the apartment"). The name that comes first in the words,
-    // and of those the longest; the words as asked when they hold none.
+    // and of those the longest. When they hold none, the one place whose name ends with what was asked ("the foyer" where there is only the theatre foyer, 2026-12-29); else the words as asked.
+    // ("The door" is no short name of the entrance door.)
     private static string Named(string asked, IReadOnlyList<string> named)
     {
         var words = " " + Regex.Replace(asked.ToLowerInvariant(), @"[^\p{L}\p{N}]+", " ").Trim() + " ";
-        return named.Select(n => (Name: n, At: words.IndexOf(" " + n.ToLowerInvariant() + " ", StringComparison.Ordinal)))
-                    .Where(x => x.At >= 0).OrderBy(x => x.At).ThenByDescending(x => x.Name.Length).Select(x => x.Name).FirstOrDefault() ?? asked;
+        if (named.Select(n => (Name: n, At: words.IndexOf(" " + n.ToLowerInvariant() + " ", StringComparison.Ordinal)))
+                 .Where(x => x.At >= 0).OrderBy(x => x.At).ThenByDescending(x => x.Name.Length).Select(x => x.Name).FirstOrDefault() is { } whole) return whole;
+        var bare = Regex.Replace(words.Trim(), "^(?:the|a|an) ", "");
+        var ends = named.Where(n => n.EndsWith(" " + bare, StringComparison.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var ending = ends.Where(n => !ends.Any(o => n.EndsWith(" " + o, StringComparison.OrdinalIgnoreCase))).ToList();      // a full name and the short one are one place
+        return bare.Length > 0 && bare != "door" && ending.Count == 1 ? ending[0] : asked;
     }
 
     // What an objective asks to be true: a test of the facts.

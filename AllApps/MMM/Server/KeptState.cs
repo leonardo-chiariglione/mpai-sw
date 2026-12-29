@@ -49,9 +49,10 @@ public sealed class KeptState(MInstance m, string folder)
         lock (writing)
         {
             var now = m.SaveState();
-            var compare = now.DeepClone().AsObject(); compare.Remove("Saved");
-            var text = compare.ToJsonString();
+            var saved = now["Saved"]?.DeepClone(); now.Remove("Saved");
+            var text = now.ToJsonString();                                  // one text of it, not a copy and two (2026-12-29)
             if (text == last) return;
+            now["Saved"] = saved;
             var temporary = File + ".writing";
             System.IO.File.WriteAllText(temporary, now.ToJsonString());
             System.IO.File.Move(temporary, File, overwrite: true);

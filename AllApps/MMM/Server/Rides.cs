@@ -351,6 +351,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
                     foreach (var (id, from) in m.InboxWithSenders(user))
                     {
                         if (from != driver || !id.StartsWith($"Taxi-{user}-", StringComparison.Ordinal) || !heard.Add(id)) continue;
+                        m.NoteRead(user, id);      // read: it goes 10 minutes later (2026-12-29: never marked, they stayed a day, 19 MB of the state)
                         var told = m.Get(id)?.Body?["MessageData"]?[0]?["MessageData"]?.GetValue<string>();
                         if (told is null || JsonNode.Parse(told) is not JsonObject reply || !await s.One.WaitAsync(TimeSpan.FromSeconds(90))) continue;
                         try { await HeardAsync(user, s, reply, stop.Token); } finally { s.One.Release(); }

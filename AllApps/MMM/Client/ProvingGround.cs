@@ -77,7 +77,10 @@ public sealed class ProvingGroundService(HttpClient http, MInstance m)
         if (m.Get(ProvingGround.ID) is null) return;
         foreach (var user in m.UsersWithLevel())
         {
-            if (m.AccountLevelOf(user) is null or "Visitor" || !given.Add(user)) continue;      // a Visitor looks; a Participant, an Officer, the Manager change the conditions
+            // STORED ONCE, AND ONLY CHANGED (2026-12-29, the user): a Visitor looks; a Participant, an Officer, the Manager change the conditions. The Right is given once and kept from one run to the next
+            var level = m.AccountLevelOf(user);
+            if (level == "Visitor") { m.TakeAway(user, $"PG-Conditions-Right-{user}"); given.Remove(user); continue; }
+            if (level is null || !given.Add(user) || m.HoldsOneOf(user, $"PG-Conditions-Right-{user}")) continue;
             var pa = ProvingGround.ConditionsPA(user);
             var r = await pg.PerformAsync("Rights Change", Uc2.C(user, with: [pa, Uc2.Rights($"PG-Conditions-Right-{user}", "May", "Granted", ProvingGround.ConditionsID(user))]));
             if (r.Http != 200) given.Remove(user);
