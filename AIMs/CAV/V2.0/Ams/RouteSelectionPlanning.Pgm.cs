@@ -78,7 +78,7 @@ public sealed partial class RouteSelectionPlanning
             { Add("HCIMessage.SelectedRouteID"); Add("HCIMessage.RouteCommand:Execute"); }
         }
         foreach (var criterion in RouteCriteria.All)
-            if (Says(words, RouteCriteria.Said(criterion))) Add(CriterionReference + criterion);
+            if (Says(words, RouteCriteria.Said(criterion)) || RouteCriteria.AlsoSaid(criterion).Any(w => Says(words, w))) Add(CriterionReference + criterion);
         foreach (var (command, phrases) in new (string, string[])[] { ("Stop", ["stop"]), ("Suspend", ["wait", "suspend", "pause"]), ("Resume", ["resume", "go on", "carry on", "continue"]) })
             if (phrases.Any(p => Says(words, p))) Add("HCIMessage.RouteCommand:" + command);
         if (found.Any(i => map!.WayPoints.Any(w => w.Id == (string?)i["Reference"]))) Add("HCIMessage.RequestedRoutes");

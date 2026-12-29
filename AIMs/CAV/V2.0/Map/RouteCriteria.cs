@@ -22,6 +22,14 @@ public static class RouteCriteria
         "Buildings" => "past the most buildings", "Green" => "through the most green", _ => criterion
     };
 
+    // The other words that choose a proposed Route by a criterion (2026-12-29): "the quicker one" is as much a choice as "the quickest".
+    public static string[] AlsoSaid(string criterion) => criterion switch
+    {
+        "Time" => ["quicker", "quickest", "faster", "fastest"], "Distance" => ["shorter", "shortest"],
+        "Lights" => ["fewer lights", "fewest lights", "fewer traffic lights", "fewest traffic lights"], "Turns" => ["fewer turns", "fewest turns"],
+        "Buildings" => ["more buildings", "most buildings"], "Green" => ["more green", "most green"], _ => []
+    };
+
     // What the criterion measures about a Route, and whether more of it is better (Buildings, Green) or less (the rest).
     public static double Measure(RoadMap map, IReadOnlyList<RoadSegment> route, string criterion) => criterion switch
     {

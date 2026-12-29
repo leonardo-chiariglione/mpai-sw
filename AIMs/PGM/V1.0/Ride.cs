@@ -17,7 +17,10 @@ public static class Ride
         @"^\s*((cav|car|taxi)\s*[,:]?\s+)?(please\s+)?(" +
         @"(take|drive|bring)\s+(me|us)\b.+|(i\s+(want|would\s+like)\s+to\s+)?(go|drive)\s+to\b.+|" +
         @"(stop|wait|pause|resume|carry\s+on|go\s+on|continue)(\s+(here|the\s+(car|ride)|please))?[\s.!]*|" +
-        @"(the\s+)?(first|second|third|quickest|shortest|other)(\s+(one|route))?(\s+please)?[\s.!]*)$", RegexOptions.IgnoreCase);
+        // A CHOICE OF ROUTE, however it is said (2026-12-29: "take the quicker one" was answered "I will consider the alternative route" and the taxi stood still)
+        @"((i('ll|\s+will|\s+want(\s+to)?|\s+would\s+like(\s+to)?)\s+|let'?s\s+)?((take|choose|drive|use|go\s+(with|by|on))\s+)?)?" +
+        @"(the\s+)?(first|second|third|other|quicker|quickest|faster|fastest|shorter|shortest|longer|(one|route|way)\s+with\s+(the\s+)?(fewer|fewest|more|most)\s+[\w\s]+?)" +
+        @"(\s+(one|route|way))?([\s,]+please)?[\s.!]*)$", RegexOptions.IgnoreCase);
 
     public static bool Is(string sentence) => Asked.IsMatch(sentence);
 

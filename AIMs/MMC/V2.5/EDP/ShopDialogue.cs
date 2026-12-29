@@ -28,7 +28,7 @@ public sealed class ShopDialogue
         public int Refusals, Offer, Bargains, Received, Price;
         public string? Due, OfferedFor, SentTo;
         public bool ToBeSent;
-        public bool AskedWhich;
+        public bool AskedWhich, AskedTry;
         public double Intensity = 1.0, Walls = 0.5;
         public string Spectrum = "daylight";
         public List<string> Shown = [], Tried = [];
@@ -124,6 +124,13 @@ public sealed class ShopDialogue
     private static string And(IEnumerable<string> a) { var l = a.ToList(); return l.Count < 2 ? string.Concat(l) : string.Join(", ", l.Take(l.Count - 1)) + " and " + l[^1]; }
     private static string Describe(Pair p) => $"{p.Name}: {p.Frame.ToLowerInvariant()}, {p.Lenses.ToLowerInvariant()} lenses, {p.Price}";
 
+    // A CHOICE AMONG THE PAIRS OFFERED, HOWEVER IT IS SAID (rule W32, 2026-12-29: "take the cheaper one" was answered with the discount policy): "the ..." or a verb of choosing, and what
+    // tells the pair from the others. "a cheaper one" or "do you have..." asks for others and is no choice.
+    private const string Choice = @"^\W*(?:(?:yes|ok|okay|good|fine|then|so|please|anna|pete)\b[\s,.!]*)*(?=the\b|i\b|let|take|buy|choose|have|go|give)"
+        + @"(?:(?:i(?:'ll| will| want(?: to)?| would like(?: to)?|'d like(?: to)?)|let'?s|let me)\s+)?(?:(?:take|buy|choose|have|go with|go for|give me)\s+)?(?:the\s+)?"
+        + @"(?:first|second|third|fourth|last|other|cheaper|cheapest|less expensive|least expensive|dearer|dearest|more expensive|most expensive|grey|gray|brown|orange|green|poli?ari[sz]ed)"
+        + @"(?:\s+(?:one|pair|model|glasses|sunglasses))?(?:[\s,]+please)?\W*$";
+
     // Which pair is meant: by name, by its place among those shown, by colour, "the other one", "the one before", "them".
     private Pair? Meant(string t, State s)
     {
@@ -134,6 +141,13 @@ public sealed class ShopDialogue
             var i = nth.Value switch { "first" => 0, "second" => 1, "third" => 2, "fourth" => 3, _ => s.Shown.Count - 1 };
             if (i < s.Shown.Count) return Of(s.Shown[i]);
         }
+        // of two offered and nothing worn, "the other one" is the one not spoken of
+        if (s.Worn is null && s.Shown.Count == 2 && s.Talked is { } last && s.Shown.Contains(last) && Has(t, @"\bthe other\b")) return Of(s.Shown.First(n => n != last));
+        // by what it costs or does, among those offered
+        var among = (s.Shown.Count > 0 ? s.Shown.Select(Of) : Pairs).ToList();
+        if (Has(t, @"\bthe (cheaper|cheapest|less expensive|least expensive)\b")) return among.MinBy(p => p.Price);
+        if (Has(t, @"\bthe (dearer|dearest|more expensive|most expensive)\b")) return among.MaxBy(p => p.Price);
+        if (Has(t, @"\bthe poli?ari[sz]ed\b") && among.Count(p => p.Polarised) == 1) return among.First(p => p.Polarised);
         var colour = Regex.Match(t, @"\b(grey|gray|brown|orange|green)\b");
         if (colour.Success) return Pairs.FirstOrDefault(p => p.Colour == colour.Value.Replace("gray", "grey"));
         if (Has(t, @"\b(before|previous|earlier)\b") && s.Before is not null) return Of(s.Before);
@@ -221,6 +235,10 @@ public sealed class ShopDialogue
         var byName = Pairs.FirstOrDefault(p => Has(t, $@"\b{p.Name.ToLowerInvariant()}\b"));
         if (byName is not null) s.Talked = byName.Name;
         var answersWhich = s.AskedWhich; s.AskedWhich = false;
+        var answersTry = s.AskedTry; s.AskedTry = false;
+        var chooses = named is not null && Has(t, Choice);
+        // the choice is done with no further question: the pair chosen is tried when that was asked, otherwise bought
+        if (chooses && answersTry && !Has(t, @"\b(buy)\b")) { Wear(b, named!); return true; }
 
         if (Has(t, @"\b(leave (it|them)|i('ll| will|'m going to| am going to)? (leave|go(?! (for|with)\b))\b|good ?bye|bye\b|not (buying|today|interested)|i('ll| will) think (about it|it over)|some other time|another time|no,? thank|give up\b|forget (it|about it)\b|never ?mind\b|no deal\b|i('ll| will) pass\b|i (won'?t|will not|am not going to) (buy|take)\b|not worth it\b)"))
         {
@@ -234,7 +252,7 @@ public sealed class ShopDialogue
 
         // A CHEAPER PAIR IS ANOTHER PAIR, NOT A DISCOUNT (2026-12-28: "do you have a cheaper one?" was answered with the discount policy)
         if (Has(t, @"\b(cheaper|less expensive) (one|ones|pair|model|glasses|sunglasses)\b|\b(something|anything|any|what|which|do you have|have you got|show)\b[^.?!]*\b(cheaper|less expensive)\b")
-            && !Has(t, @"\b(discount|price|make (it|them)|give me a|take|buy)\b"))
+            && !chooses && !Has(t, @"\b(discount|price|make (it|them)|give me a|take|buy)\b"))
         {
             var than = (s.Worn ?? s.Talked) is { } held ? Of(held) : s.Shown.Count > 0 ? s.Shown.Select(Of).MinBy(p => p.Price)! : Pairs.MaxBy(p => p.Price)!;
             var less = Pairs.Where(p => p.Price < than.Price).OrderByDescending(p => s.Use is not null && p.Uses.Contains(s.Use)).ThenByDescending(p => p.Price).ToList();
@@ -243,7 +261,7 @@ public sealed class ShopDialogue
             return true;
         }
 
-        if (Has(t, @"\b(discount|cheaper|reduction|better price|lower (the )?price|reduce the price|money off|too (expensive|much|dear|pricey)|\d+ ?(%|percent|per cent) off)\b"))
+        if (!chooses && Has(t, @"\b(discount|cheaper|reduction|better price|lower (the )?price|reduce the price|money off|too (expensive|much|dear|pricey)|\d+ ?(%|percent|per cent) off)\b"))
         {
             var p = s.Worn ?? s.Talked;
             // one who insists after the policy is about to leave without buying (2026-12-28: "anna never calls the manager")
@@ -264,7 +282,7 @@ public sealed class ShopDialogue
         var wants = (byName is not null || (answersWhich && named is not null)) && (answersWhich || Has(t, @"\b(i want|i would like|i'd like|i'll go for|i will go for|i choose|i'm taking|i am taking|give me)\b"))
             && !Has(t, @"\b(try|wear|see|know|look at|about|show|compare|light|on me|not|don't)\b");
         var again = !s.Sold && s.Due is not null && byName?.Name == s.Due && Has(t, @"^\W*(the )?\w+\W*$");     // the pair agreed, named again
-        if (buys || wants || again || agrees || Has(t, @"^\W*(agreed|deal)\b"))
+        if (buys || wants || chooses || again || agrees || Has(t, @"^\W*(agreed|deal)\b"))
         {
             var p = named?.Name ?? s.Worn ?? s.Talked;
             if (p is null && s.Shown.Count == 0) { s.AskedWhich = true; Show(b, Pairs, $"With pleasure. These are our pairs: {string.Join("; ", Pairs.Select(Describe))}."); return true; }
@@ -301,7 +319,9 @@ public sealed class ShopDialogue
             var p = named ?? (s.Shown.Count == 1 ? Of(s.Shown[0]) : null);
             if (p is null && s.Shown.Count == 0) Show(b, Pairs, $"Gladly. These are our pairs: {And(Pairs.Select(p => p.Name))}. Which one would you like to try?");
             else if (p is null) b.Sell($"Which one: {And(s.Shown)}?");
-            else Wear(b, p);
+            s.AskedTry = p is null;
+            if (p is null) return true;
+            Wear(b, p);
             return true;
         }
 
