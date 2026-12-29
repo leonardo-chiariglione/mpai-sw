@@ -113,12 +113,23 @@ static class ThlWeb
             try { return await JsonNode.ParseAsync(ctx.Request.Body) as JsonObject ?? new JsonObject(); }
             catch (System.Text.Json.JsonException) { return new JsonObject(); }
         }
-        // the details the person registered with Thalia, in this browser; those of another person who used the browser are not given
-        static JsonObject ProfileOf(HttpContext ctx)
+        // THE PERSON'S NAME AND ORGANISATION ARE KEPT BY THALIA WITH THE ACCOUNT (2026-12-29: kept only in the browser, a person who had registered was told to register): in
+        // Support\THL-Web\profiles, one file for each email the Service has confirmed. Without a sign-in, those given in this browser; another person's are never given.
+        string? ProfileFile(HttpContext ctx) => Session(ctx) is { } t && People.TryGetValue(t, out var person) && person.Email is { Length: > 0 } mail
+            ? Path.Combine(root, "Support", "THL-Web", "profiles", Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(mail.ToLowerInvariant()))) + ".json") : null;
+        static void Keep(string file, JsonObject p) { Directory.CreateDirectory(Path.GetDirectoryName(file)!); File.WriteAllText(file, p.ToJsonString()); }
+        JsonObject ProfileOf(HttpContext ctx)
         {
             var email = ctx.Request.Cookies[EmailCookie] ?? "";
+            var file = ProfileFile(ctx);
+            if (file is not null)
+            {
+                if (Session(ctx) is { } t && People.TryGetValue(t, out var person)) email = person.Email!;
+                if (File.Exists(file)) try { if (JsonNode.Parse(File.ReadAllText(file)) is JsonObject kept) return kept; } catch (System.Text.Json.JsonException) { }
+            }
             var p = Cookie(ctx, ProfileCookie);
             if (!string.Equals((string?)p["email"], email, StringComparison.OrdinalIgnoreCase)) p = new JsonObject { ["email"] = email };
+            else if (file is not null && Registered(p)) Keep(file, p);      // given in this browser before: Thalia keeps it from now on
             return p;
         }
         static bool Registered(JsonObject p) => (string?)p["first"] is { Length: > 0 } && (string?)p["last"] is { Length: > 0 };
@@ -776,7 +787,7 @@ static class ThlWeb
         });
 
         // ---- the person's details, the settings, the MMM -------------------------------------------------------------------------------------------------
-        app.MapGet("/api/profile", (HttpContext ctx) => { var p = ProfileOf(ctx); p["registered"] = Registered(p); return Results.Json(p); });
+        app.MapGet("/api/profile", async (HttpContext ctx) => { await SignedIn(ctx); var p = ProfileOf(ctx); p["registered"] = Registered(p); return Results.Json(p); });
         app.MapPost("/api/profile", async Task<IResult> (HttpContext ctx) =>
         {
             var given = await Given(ctx);
@@ -787,6 +798,8 @@ static class ThlWeb
                 if (v.Length == 0 || v.Length > 100) return Results.Json(new { ok = false, text = "Your first name, last name and organisation are all needed." });
                 p[k] = v;
             }
+            await SignedIn(ctx);
+            if (ProfileFile(ctx) is { } file) { p["email"] = People[Session(ctx)!].Email; Keep(file, p); }
             ctx.Response.Cookies.Append(ProfileCookie, p.ToJsonString(), Kept());
             return Results.Json(new { ok = true });
         });
