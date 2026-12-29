@@ -80,6 +80,20 @@ public sealed class CavWorld : IDisposable
     public Simulation Sim => sim;
     // What follows each step of the world, under its lock: where the vehicle now is goes elsewhere too (the Vehicle Item of an M-Instance the CAV drives in).
     public Action<Simulation>? Stepped { get; set; }
+    // A CAV WITH NO TRIP UNDER WAY TAKES NO PROCESSOR (2026-12-29: waiting, it sensed and perceived frame after frame, on two cores): where AtRest says so (no trip under way - never at a light on the
+    // way) and nobody has spoken for a minute, no frame is made until somebody speaks, the vehicle moves or Wake is called.
+    public Func<Simulation, bool>? AtRest { get; init; }
+    private long heardAt = Environment.TickCount64;
+    public void Wake() { lock (gate) heardAt = Environment.TickCount64; }
+    private async Task RestAsync(CancellationToken cancel)
+    {
+        while (!cancel.IsCancellationRequested && !safe)
+        {
+            bool rest; lock (sim) rest = sim.EgoSpeed < 0.05 && AtRest!(sim);
+            lock (gate) if (!rest || heard.Count > 0 || Environment.TickCount64 - heardAt < 60_000) return;
+            await Task.Delay(100, CancellationToken.None);
+        }
+    }
     // Completes when the drive is over: arrived, collided, the steps given, the CAV silent, or the vehicle brought to its safe state and stopped.
     public Task Finished => finished.Task;
     public string? Failure => failure;
@@ -93,7 +107,7 @@ public sealed class CavWorld : IDisposable
     // The name of the CAV: what the avatar that speaks for it carries (the MachineID of the Module).
     public string MachineName { get; init; } = "CAV";
     // A HUMAN PASSENGER (2026-11-28, M3329): what a human says in the cabin, as a Basic Audio Object - the voice its H-User sent the CAV Process - given to the CAV as the cabin's microphone gives it.
-    public void Hear(string who, string basicAudioObject) { lock (gate) heard.Enqueue((who, basicAudioObject)); }
+    public void Hear(string who, string basicAudioObject) { lock (gate) { heard.Enqueue((who, basicAudioObject)); heardAt = Environment.TickCount64; } }
     // How long the CAV took to decide on and command each frame, in milliseconds.
     public IReadOnlyList<double> StepMilliseconds { get { lock (gate) return stepMs.ToList(); } }
     // The decision of the Autonomous Motion Subsystem on the last frame.
@@ -163,6 +177,7 @@ public sealed class CavWorld : IDisposable
                         if (w.movedAt is null && w.sim.EgoS > 0.5) lock (w.gate) w.movedAt = w.sim.Time;
                     }
                     lock (w.gate) w.stepMs.Add(clock.Elapsed.TotalMilliseconds);
+                    if (w.AtRest is not null) await w.RestAsync(cancel);
                 }
                 w.StopTheVehicle();
             }

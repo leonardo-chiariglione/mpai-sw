@@ -481,7 +481,7 @@ if (!noAsr && whisper.Available)
         try
         {
             using var ollama = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:11434"), Timeout = TimeSpan.FromSeconds(120) };
-            using var loaded = await ollama.PostAsync("/api/generate", new StringContent(System.Text.Json.JsonSerializer.Serialize(new { model = llm, prompt = "", keep_alive = "30m" }), System.Text.Encoding.UTF8, "application/json"));
+            using var loaded = await ollama.PostAsync("/api/generate", new StringContent(System.Text.Json.JsonSerializer.Serialize(new { model = llm, prompt = "", keep_alive = "2m" }), System.Text.Encoding.UTF8, "application/json"));
             Console.WriteLine($"The language model {llm} is loaded; Whisper starts.");
         }
         catch (Exception e) { Console.WriteLine($"The language model {llm} could not be loaded ({e.Message}); Whisper starts anyway."); }
@@ -522,7 +522,7 @@ _ = Task.Run(async () => { while (true) { try { await createMeeting.PumpAsync();
 if (m.RequireCredentials)
 {
     aUserEars = !noAsr && whisper.Available ? whisper : null;
-    aUsers = new AUserAgents(m, inside, AUserAgents.PlacesOf(repo), AUserAgents.DoorsOf(repo), new OllamaModel(llm) { KeepAlive = "30m" }, new AUserAgents.Voice(summary), repo);
+    aUsers = new AUserAgents(m, inside, AUserAgents.PlacesOf(repo), AUserAgents.DoorsOf(repo), new OllamaModel(llm) { KeepAlive = "2m" }, new AUserAgents.Voice(summary), repo);
     aUsers.MaleVoice = new AUserAgents.Voice(summary, male: true);
     aUsers.OrdersFolder = kept is null ? null : Path.Combine(kept.Folder, "waiting-orders");
     if (args.Contains("--fresh") && aUsers.OrdersFolder is { } old && Directory.Exists(old)) Directory.Delete(old, true);
@@ -530,7 +530,7 @@ if (m.RequireCredentials)
     var taught = kept is null ? null : Path.Combine(kept.Folder, "taught.json");
     if (args.Contains("--fresh") && taught is not null && File.Exists(taught)) File.Move(taught, Path.Combine(kept!.Folder, $"taught-{DateTime.Now:yyyy-MM-dd-HHmmss}.json"));
     aUsers.Lessons = new Lessons(taught);
-    thaliaModel = new OllamaModel(llm) { KeepAlive = "30m" }; thaliaVoice = summary;
+    thaliaModel = new OllamaModel(llm) { KeepAlive = "2m" }; thaliaVoice = summary;
     aUsers.GrantSeat = async (user, persona, seat) => seatsGiver is not null && await seatsGiver.GrantSeatAsync(user, persona, seat);
     aUsers.CallCav = owner => personalCavs?.Call(owner);      // an A-User boards its human's CAV (2026-12-27)
     _ = Task.Run(() => aUsers.KeepAsync(app.Lifetime.ApplicationStopping));

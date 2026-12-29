@@ -449,7 +449,7 @@ try
     // The passenger asks, and agrees to whatever the CAV answers first; the drive ends on arrival.
     PassengerLine[] lines = listen ? [] : [new(null, $"Please take me to the {to}.", After: 3), new("", "Yes, let's go.")];
     using var cabin = new CavWorld(sim, lines, text => Passenger(root, text, voice),
-                                   AvatarUtterance.AvatarDatum("cav-avatar.glb"), maxSteps: listen ? 1_000_000 : 3000, endCue: null, decisionTimeout: listen ? TimeSpan.FromMinutes(30) : null) { Stepped = s => latest = Pose(s) };
+                                   AvatarUtterance.AvatarDatum("cav-avatar.glb"), maxSteps: listen ? 1_000_000 : 3000, endCue: null, decisionTimeout: listen ? TimeSpan.FromMinutes(30) : null) { Stepped = s => latest = Pose(s), AtRest = listen ? s => ride.StopAsked || s.Path.Length - s.EgoS <= 15 || s.EgoS < 0.5 && s.StopLines.Keys.All(k => k == "passenger-stop") : null };
     using var api = new ControllerApi(Path.Combine(root, "AIMs", "AMDs"), settings, store => new CompositeProvider(new EssProvider(root), new AmsProvider(), new MasProvider(), new HciProvider(store, root)));
     var devices = new DeviceRegistry()
         .RegisterDevice("Vehicle", cabin.Vehicle).RegisterDevice("Cabin", cabin.Cabin).RegisterDevice("Hearing", cabin.Hearing)
@@ -462,6 +462,7 @@ try
     // What the passenger writes to halt the drive or to go on: what the CAV answers, or null when the words are not that. "stop" ends the trip where the car stands; "pause" waits.
     string? Obey(string words)
     {
+        cabin.Wake();
         var m = System.Text.RegularExpressions.Regex.Match(words.Trim().TrimEnd('.', '!'), @"^(?:(?:cav|taxi)\s*[,:]?\s+)?(?:please\s+)?(?:(stop(?: the ride| the car| here)?)|(pause(?: the ride)?|wait)|(carry on|go on|continue|resume))$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         if (!m.Success) return null;
         lock (sim)

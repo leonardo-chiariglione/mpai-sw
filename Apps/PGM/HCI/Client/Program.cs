@@ -36,7 +36,7 @@ File.WriteAllText(settings, new JsonObject
     ["1PGM-PLN-V1.0-I01"] = new JsonObject { [PlnAim.KnowledgeSetting] = Path.Combine(repo, "Services", "ontologies", "AUTO", "V0.1", "planning"), [Ride.ProcessSetting] = "AMS" }
 }.ToJsonString());
 
-var model = new OllamaModel("llama3.2:3b") { KeepAlive = "30m" };
+var model = new OllamaModel("llama3.2:3b") { KeepAlive = "2m" };
 using var hci = new ControllerApi(amds, settings, store => new PgmProvider(store, model));
 using var ams = new ControllerApi(amds, settings, new AmsProvider());
 if (hci.StartFlow(Hci, out var h) is var a && a != AifError.OK) { Console.WriteLine($"{Hci} did not start: {a}"); return 1; }

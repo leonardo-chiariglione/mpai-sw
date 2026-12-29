@@ -128,6 +128,10 @@ public sealed class WhisperAsr : IDisposable
     private readonly HttpClient http;
     private Process? process;
     private readonly SemaphoreSlim one = new(1, 1);          // one utterance at a time: the CPU is not made for more
+    // NOT USED FOR 2 MINUTES, THE MODEL LEAVES THE GRAPHICS CARD (2026-12-29): whisper-server is ended, and started again at the next utterance
+    private static readonly TimeSpan Idle = TimeSpan.FromMinutes(2);
+    private System.Threading.Timer? idle;
+    private long used;
 
     public WhisperAsr(string root, int port = 18179)
     {
@@ -143,6 +147,8 @@ public sealed class WhisperAsr : IDisposable
     public void Start()
     {
         if (!Available || process is not null) return;
+        used = Environment.TickCount64;
+        idle ??= new System.Threading.Timer(_ => Unload(), null, TimeSpan.FromSeconds(15), TimeSpan.FromSeconds(15));
         // 2 threads: the program of the L3 is the build for CUDA (2026-11-19, the author: "no whisper on the processor"), the graphics card does the work.
         process = Process.Start(new ProcessStartInfo(program, $"-m \"{model}\" --host 127.0.0.1 --port {port} -t 2 -l auto")
         {
@@ -158,6 +164,19 @@ public sealed class WhisperAsr : IDisposable
             for (var i = 0; i < 60; i++) { try { await http.GetAsync("/"); break; } catch { await Task.Delay(1000); } }
             try { await RecognizeAsync(new byte[2 * 16000]); } catch { }
         });
+    }
+
+    private void Unload()
+    {
+        if (Environment.TickCount64 - used < Idle.TotalMilliseconds || !one.Wait(0)) return;
+        try
+        {
+            if (process is null || Environment.TickCount64 - used < Idle.TotalMilliseconds) return;
+            try { process.Kill(true); process.WaitForExit(5000); } catch { }
+            process = null;
+            Console.WriteLine($"Whisper not used for {Idle.TotalMinutes:0} minutes: its model is unloaded.");
+        }
+        finally { one.Release(); }
     }
 
     // WHISPER ENDS WITH ITS SERVER (2026-11-12): a server whose window was closed left its whisper-server running - three of them after one meeting, one taking 6 cores, and the next
@@ -212,10 +231,12 @@ public sealed class WhisperAsr : IDisposable
 
     public async Task<string> RecognizeAsync(byte[] pcm16k)
     {
-        if (!Available || process is null) return "";
+        if (!Available || idle is null) return "";      // never started: this world does not hear
         await one.WaitAsync();
         try
         {
+            used = Environment.TickCount64;
+            if (process is null || process.HasExited) { process = null; Start(); await ReadyAsync(); }
             async Task<string?> Ask(string? language)
             {
                 using var form = new MultipartFormDataContent();
@@ -266,7 +287,7 @@ public sealed class WhisperAsr : IDisposable
             else if (root.TryGetProperty("text", out var text)) kept.Append(text.GetString());
             return Clean(kept.ToString());
         }
-        finally { one.Release(); }
+        finally { used = Environment.TickCount64; one.Release(); }
     }
 
     // The languages the participants speak (ISO codes), from ABV_LANGS; whisper-server may name the language in full.

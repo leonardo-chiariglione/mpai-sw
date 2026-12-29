@@ -35,7 +35,7 @@ public sealed class OllamaModel : ILanguageModel
     public string Model => _model;
 
     // How long Ollama keeps the model loaded after an answer (its "keep_alive", e.g. "30m"); null: Ollama's default (5 minutes). A demonstration that waits between commands sets it.
-    public string? KeepAlive { get; init; }
+    public string? KeepAlive { get; init; } = "2m";      // a model not used for 2 minutes leaves the graphics card (2026-12-29)
 
     public static OllamaModel From(IReadOnlyDictionary<string, string> settings) =>
         new(settings.TryGetValue(ModelSetting, out var m) && m.Length > 0 ? m : throw new InvalidOperationException($"BKN needs the setting '{ModelSetting}'."),

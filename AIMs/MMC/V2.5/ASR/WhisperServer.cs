@@ -30,6 +30,11 @@ internal sealed class WhisperServer
     private readonly SemaphoreSlim _starting = new(1, 1);
     private Process? _process;
     private HttpClient? _http;
+    // NOT USED FOR 2 MINUTES, THE MODEL LEAVES THE GRAPHICS CARD (2026-12-29): the server is ended, and started again at the next request
+    private static readonly TimeSpan Idle = TimeSpan.FromMinutes(2);
+    private Timer? _idle;
+    private int _asking;
+    private long _used;
 
     private WhisperServer(string program, string model, int? threads, string? extraArguments) =>
         (_program, _model, _threads, _extra) = (program, model, threads, extraArguments);
@@ -39,9 +44,10 @@ internal sealed class WhisperServer
     {
         for (int attempt = 0; ; attempt++)
         {
-            var http = await RunningAsync().ConfigureAwait(false);
+            Interlocked.Increment(ref _asking);
             try
             {
+                var http = await RunningAsync().ConfigureAwait(false);
                 using var form = new MultipartFormDataContent
                 {
                     { new ByteArrayContent(wav), "file", "speech.wav" },
@@ -62,7 +68,21 @@ internal sealed class WhisperServer
             {
                 // The server went between two turns: started again, the turn asked again.
             }
+            finally { Volatile.Write(ref _used, Environment.TickCount64); Interlocked.Decrement(ref _asking); }
         }
+    }
+
+    private void Unload()
+    {
+        if (Volatile.Read(ref _asking) > 0 || Environment.TickCount64 - Volatile.Read(ref _used) < Idle.TotalMilliseconds || !_starting.Wait(0)) return;
+        try
+        {
+            if (Volatile.Read(ref _asking) > 0 || _process is not { HasExited: false } running) return;
+            try { running.Kill(true); running.WaitForExit(5000); } catch { }
+            _process = null;
+            Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [MMC-ASR-V2.5] not used for {Idle.TotalMinutes:0} minutes: {System.IO.Path.GetFileName(_model)} unloaded");
+        }
+        finally { _starting.Release(); }
     }
 
     private async Task<HttpClient> RunningAsync()
@@ -115,6 +135,8 @@ internal sealed class WhisperServer
 
             Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [MMC-ASR-V2.5] whisper-server ready on port {port} after {starting.ElapsedMilliseconds} ms: {System.IO.Path.GetFileName(_model)} kept loaded");
             (_process, _http) = (process, http);
+            Volatile.Write(ref _used, Environment.TickCount64);
+            _idle ??= new Timer(_ => Unload(), null, TimeSpan.FromSeconds(15), TimeSpan.FromSeconds(15));
             return http;
         }
         finally { _starting.Release(); }

@@ -19,7 +19,7 @@ namespace Mpai.Mas.Service;
 // data is a 16 kHz, 16 bit, mono WAV file), and PAF-PDX. The settings of the App (the door, the Persona, the Levels) are those of the instance's settings file.
 public sealed class PgmAuaProvider(AmdStore store, string root, string llm = "llama3.2:3b") : IAimProvider
 {
-    private readonly PgmProvider pgm = new(store, new OllamaModel(llm) { KeepAlive = "3h" }, null, new PiperVoice(root));
+    private readonly PgmProvider pgm = new(store, new OllamaModel(llm) { KeepAlive = "2m" }, null, new PiperVoice(root));
 
     public bool CanCreate(string aimName) => pgm.CanCreate(aimName) || aimName == "1PAF-PDX-V1.6-I01";
 

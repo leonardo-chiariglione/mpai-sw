@@ -67,7 +67,7 @@ public sealed class OllamaClient : IDisposable
     // context: tokens of prompt and answer. keepAliveSeconds: how long the model stays
     // loaded after a request; negative, for as long as Ollama runs.
     public OllamaClient(string model = "llama3.1", string baseUrl = "http://127.0.0.1:11434",
-                        int context = 4096, int keepAliveSeconds = 1800)
+                        int context = 4096, int keepAliveSeconds = 120)
     {
         _model = model;
         _context = context;

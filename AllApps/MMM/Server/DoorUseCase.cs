@@ -178,7 +178,7 @@ public sealed class DoorUseCase
         var folder = Path.Combine(Path.GetTempPath(), "door-a-user-" + Environment.ProcessId);
         Directory.CreateDirectory(folder);
         // The language model stays loaded for the whole demonstration (Ollama unloads an idle model after 5 minutes: the next command would wait for it to load again).
-        model = new OllamaModel(llm) { KeepAlive = "3h" };
+        model = new OllamaModel(llm) { KeepAlive = "2m" };
         // The Module is configured by the same host class as the MMM A-User's (AUserModule): its AIMs, their L3s and settings, the Domain Knowledge and the Rights of the door M-Instance.
         // The orders go through Planning (translation, read-back, acceptance), as for the MMM A-User: Planning has the State of the door M-Instance (DomainState), and this User Agent
         // runs the accepted Workflow (OrderWorkflow) and takes the "yes".
