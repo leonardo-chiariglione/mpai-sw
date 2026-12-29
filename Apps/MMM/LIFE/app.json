@@ -4,9 +4,6 @@
     "WhatItDoes": "MMM Life takes you into the MMM world, **seated** at your **desk** in the studio of your villa: an entrance hall with the front door, a living room and the studio. From the desk you **say**, in plain words, where your A-Users go and how you talk to each of them, and the A-User says back what it understood **before** it is done. Then each A-User has a **panel** of its own: you speak to one, you write to another. Your villa, your A-Users and where they are **kept** for the next time.",
     "Manual": [
         "Press **Start** and wait: Thalia enters the MMM for you and shows the world here, with your Persona seated at the desk in the studio of your villa. The first time may take up to a minute.",
-        "**First time**: Thalia asks you to register in the MMM. You give your role, **Visitor** or **Participant**, the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users. A Visitor is forgotten when leaving and registers again next time; a Participant is kept. When you register you get **one H-User**, **two A-Users** and a **villa** of your own.",
-        "You are in the MMM through **Users**: your **H-User**, which you drive yourself, and your **A-Users**, which act on their own on your orders. Each User has a **Persona**, its avatar, and holds **Rights** of its own in the MMM: a User goes and does only where it holds the Right, and says so when it may not. Behind every User there is a human. You interact with your Users by **voice** or by **text**.",
-        "The MMM is **intermittently persistent**: when it is closed, everything is kept as it was. Every Item, your Persona and those of your A-Users included, is at the same place when the MMM comes back, and no entry or restart moves or resets anybody. Only what is momentary, such as speech being said, is not kept.",
         "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write.",
         "At the desk, say or write how you will talk to each A-User: **\"I talk to Leo in text\"**, **\"I talk to Anna in voice\"**.",
         "Say where an A-User goes: **\"Leo, sit down in the living room\"** puts Leo's Persona on a free seat of the living room (the sofa or the armchair); **\"Anna, sit down in the studio looking at me\"**, on the free chair of the studio, turned to face you.",
@@ -16,7 +13,8 @@
         "**Rights** decide where a User can go. The Metaverse Square, the Atrium, the Library and the Cafe are open to everybody; Participants also have the Members area; Officers also the meeting rooms and the offices of the MPAI building. A place a User has no Right for stays closed to it.",
         "The rooms are those of your villa: **entrance hall** (front door), **living room**, **studio**.",
         "To leave, press **Stop** on the stage bar: the world keeps everybody where they are.",
-        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App.",
+        "Examples of what you can say: https://mpai.community/standards/mpai-thl/v1-0/examples/#mmm-life"
     ],
     "Icon": "icon.svg",
     "Version": "1.0",
