@@ -40,11 +40,11 @@ public sealed class CavHciAUser
 
     // process: the CAV as a Process of the M-Instance. vehicle: its Vehicle Item. stopTheCav: the CAV stops where it is, and says when it has (false: it could not).
     // moving: whether the vehicle is moving now. tell: what the A-User says to the passenger.
-    public CavHciAUser(string repo, MmmClient process, string vehicle, ILanguageModel model, Func<Task<bool>> stopTheCav, Func<bool> moving, Func<string, Task> tell)
+    public CavHciAUser(string repo, JsonObject world, MmmClient process, string vehicle, ILanguageModel model, Func<Task<bool>> stopTheCav, Func<bool> moving, Func<string, Task> tell)
     {
         (this.repo, this.process, this.vehicle, this.stopTheCav, this.moving, this.tell) = (repo, process, vehicle, stopTheCav, moving, tell);
         // THE GEOMETRY OF THE WORLD, which Domain Access holds for the A-User and answers from as its Location Service (2026-12-18): the one the A-Users of the MMM are given, built from the same data
-        geometry = Space.OfWorld(JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject(), "MI1", (_, _) => [], _ => false);
+        geometry = Space.OfWorld(world, "MI1", (_, _) => [], _ => false);
         var folder = Path.Combine(Path.GetTempPath(), "cav-hci-a-user", $"{vehicle}-{Environment.ProcessId}");
         // THE ONTOLOGIES IT READS: AUTO and, for the Actions every domain shares, MMM - the apartment's and the meeting's Actions are not those of a CAV
         foreach (var (domain, version, file) in new[] { ("AUTO", "V0.1", "automobile.vocabulary.json"), ("MMM4", "V3.0", "mmm.vocabulary.json") })

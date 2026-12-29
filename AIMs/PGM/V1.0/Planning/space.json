@@ -49,6 +49,14 @@
           "?d"
         ]
       ]
+    },
+    {
+      "Fact": ["hears", "?o", "?x"],
+      "From": [["at", "?o", "?b"], ["byDoor", "?b", "?d"], ["connects", "?d", "?l", "?m"], ["open", "?d"], ["at", "?x", "?m"]]
+    },
+    {
+      "Fact": ["hears", "?o", "?x"],
+      "From": [["at", "?x", "?b"], ["byDoor", "?b", "?d"], ["connects", "?d", "?l", "?m"], ["open", "?d"], ["at", "?o", "?m"]]
     }
   ],
   "Relations": {

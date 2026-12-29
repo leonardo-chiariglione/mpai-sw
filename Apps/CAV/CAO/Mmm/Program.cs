@@ -64,29 +64,6 @@ var test = Arg(args, "--test", "") is { Length: > 0 } testId ? Ground.TestOf(tes
 if (test is not null) (from, to) = ("Entrance Plaza", test.To);
 var record = test is not null ? new TestRecord() : null;
 
-// ---- the city and the Proving Ground, as the CAV's Offline Map, in the world's frame
-var world = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject();
-var env = ProvingGround.Environment(world) ?? throw new InvalidOperationException("world.json has no Proving Ground: run AllApps\\MMM\\World\\make_proving_ground.py");
-var (ex, ey) = ((double)env["x"]!, (double)env["y"]!);
-// THE PUBLIC BUILDINGS ARE PLACES (2026-12-18, the user: "the CAV's A-User gets spatial information from Domain Access's MMM Geometry"): the geometry of the world - the Location Object that Domain Access holds - says
-// where each public building is entered, and the map names the point of the roads that is nearest to that door by the name of the building (the Theatre), where nothing named it before
-var entrances = Space.Entrances(Space.OfWorld(world, "MI1", (_, _) => [], _ => false));
-// A PERSONAL CAV'S HOME IS ITS OWNER'S (2026-12-25): the point before the owner's front door is a place of this CAV's map, also called "home", and the drive starts there
-var home = personal ? World.HomeFront(world, homeId) : null;
-if (home is not null && from == "Apartment") from = home.Value.Name;
-IReadOnlyList<Geometry.Place> WithHome(IReadOnlyList<Geometry.Place> known) => home is not { } h ? known : [.. known, new Geometry.Place(h.Name, ["home", "my home"], h.Name, null, h.X, h.Y)];
-var map = CityMap.Of(world, env, WithHome(Geometry.Places(world)), entrances);
-var sq = world["square"]!; var square = (string)sq["id"]!;
-var origins = new Dictionary<string, (double X, double Y)> { [square] = ((double)sq["x"]!, (double)sq["y"]!), [ProvingGround.ID] = (ex, ey) };
-var pgBounds = env["bounds"]!.AsArray().Select(v => (double)v!).ToArray();
-string LocOf((double X, double Y, double Yaw) p) => p.X >= pgBounds[0] && p.X <= pgBounds[2] && p.Y >= pgBounds[1] && p.Y <= pgBounds[3] ? ProvingGround.ID : square;
-string Place(string name) => map.WayPoints.FirstOrDefault(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase))?.Id
-                             ?? throw new ArgumentException($"no place {name} on the map: {string.Join(", ", map.WayPoints.Where(w => w.Name is not null).Select(w => w.Name))}");
-var route = map.FastestRoute(Place(from), Place(to)) ?? throw new InvalidOperationException($"no Route from {from} to {to}");
-var sim = new Simulation(map, route, [], seed: 7);
-sim.Mechanical(seed: 9);
-Console.WriteLine($"The CAV of {who}: from {from} to {to}, {route.Count} road segments, {sim.Path.Length:0} m.");
-
 // ---- the CAV, a Process of the M-Instance: registered by its human, with no Persona; its Vehicle Item placed at the Proving Ground, or a taxi hired
 var cav = $"CAV-{who}";
 using var http = new HttpClient { BaseAddress = mmm };
@@ -114,14 +91,33 @@ else
 }
 var process = new MmmClient(http, cav, token);
 var vehicle = $"{cav}-Vehicle";
-// THE PLACES ARE THE GEOMETRY SERVICE'S (2026-12-12, the user: "the CAV should check with the MMM Geometry Service to know where the Proving Ground is"): asked of it with a Message, as the
-// Taxi Service is asked for a taxi. The map the CAV drives on is named from its answer; with no Service to answer (an M-Instance without one) the map keeps the names of world.json.
-if (await AskPlaces() is { } geometryPlaces)
-{
-    map = CityMap.Of(world, env, WithHome(geometryPlaces), entrances);
-    Console.WriteLine($"The Geometry Service named {geometryPlaces.Count} places: {string.Join(", ", geometryPlaces.Select(p => p.Name))}.");
-}
-else Console.WriteLine("No Geometry Service answered: the places are those of world.json.");
+// ---- the city and the Proving Ground, as the CAV's Offline Map, in the world's frame
+// ALL OF IT FROM MMM GEOMETRY (2026-12-29, "any spatial movement MUST BE BASED ON MMM GEOMETRY ... no shortcuts", RULES.md W46): the streets, lights, grounds, buildings and places are asked
+// of the Geometry Service; with no answer the CAV does not drive.
+if (await AskGeometry("map") is not JsonObject world || await AskGeometry("places") is not JsonArray placesGiven) { Console.WriteLine("MMM Geometry gives no map: the CAV does not drive."); return 1; }
+var geometryPlaces = placesGiven.Select(Geometry.Place.From).OfType<Geometry.Place>().ToList();
+var env = ProvingGround.Environment(world) ?? throw new InvalidOperationException("MMM Geometry gives no Proving Ground");
+var (ex, ey) = ((double)env["x"]!, (double)env["y"]!);
+// THE PUBLIC BUILDINGS ARE PLACES (2026-12-18, the user: "the CAV's A-User gets spatial information from Domain Access's MMM Geometry"): the geometry of the world - the Location Object that Domain Access holds - says
+// where each public building is entered, and the map names the point of the roads that is nearest to that door by the name of the building (the Theatre), where nothing named it before
+var entrances = Space.Entrances(Space.OfWorld(world, "MI1", (_, _) => [], _ => false));
+// A PERSONAL CAV'S HOME IS ITS OWNER'S (2026-12-25): the point before the owner's front door is a place of this CAV's map, also called "home", and the drive starts there
+var home = personal ? World.HomeFront(world, homeId) : null;
+if (home is not null && from == "Apartment") from = home.Value.Name;
+IReadOnlyList<Geometry.Place> WithHome(IReadOnlyList<Geometry.Place> known) => home is not { } h ? known : [.. known, new Geometry.Place(h.Name, ["home", "my home"], h.Name, null, h.X, h.Y)];
+var map = CityMap.Of(world, env, WithHome(geometryPlaces), entrances);
+var sq = world["square"]!; var square = (string)sq["id"]!;
+var origins = new Dictionary<string, (double X, double Y)> { [square] = ((double)sq["x"]!, (double)sq["y"]!), [ProvingGround.ID] = (ex, ey) };
+var pgBounds = env["bounds"]!.AsArray().Select(v => (double)v!).ToArray();
+string LocOf((double X, double Y, double Yaw) p) => p.X >= pgBounds[0] && p.X <= pgBounds[2] && p.Y >= pgBounds[1] && p.Y <= pgBounds[3] ? ProvingGround.ID : square;
+string Place(string name) => map.WayPoints.FirstOrDefault(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase))?.Id
+                             ?? throw new ArgumentException($"no place {name} on the map: {string.Join(", ", map.WayPoints.Where(w => w.Name is not null).Select(w => w.Name))}");
+var route = map.FastestRoute(Place(from), Place(to)) ?? throw new InvalidOperationException($"no Route from {from} to {to}");
+var sim = new Simulation(map, route, [], seed: 7);
+sim.Mechanical(seed: 9);
+Console.WriteLine($"The CAV of {who}: from {from} to {to}, {route.Count} road segments, {sim.Path.Length:0} m.");
+
+Console.WriteLine($"MMM Geometry gave the map and {geometryPlaces.Count} places: {string.Join(", ", geometryPlaces.Select(p => p.Name))}.");
 // THE VEHICLE STAYS WHERE IT WAS (2026-12-18, the user: "I restarted MMM self-drive and the CAV disappears"): the world is persistent, and so is the Vehicle Item of a personal CAV. Where it
 // is already in the world - the program ended when the drive was over, or was started again - the program takes it up where it stands (the nearest point of the map, within 60 m), and does not
 // place it again in front of the Apartment.
@@ -151,18 +147,19 @@ async Task<List<(string Persona, Pov At)>> PersonaeOf(string user)
     return found;
 }
 async Task<(double X, double Y, double Yaw)?> ExistingVehicle() => await PovAsync(vehicle) is { } v ? (v.X, v.Y, v.Yaw) : null;
-async Task<IReadOnlyList<Geometry.Place>?> AskPlaces()
+async Task<JsonNode?> AskGeometry(string what)
 {
     var known = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
-    var asked = await process.PerformAsync("MM-Send", Uc2.C($"Msg-{cav}-places-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: Geometry.Service, with: [Taxis.Message($"Msg-{cav}-places", "places")]));
+    var name = $"Msg-{cav}-{what}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
+    var asked = await process.PerformAsync("MM-Send", Uc2.C(name, to: Geometry.Service, with: [Taxis.Message(name, what)]));
     if (asked.Http != 200) return null;
-    for (var i = 0; i < 25; i++)
+    for (var i = 0; i < 150; i++)
     {
         await Task.Delay(200);
         foreach (var (id, sender) in await process.InboxAsync())
             if (sender == Geometry.Service && known.Add(id) && (await process.ReadAsync(id)).Item is { } item
-                && JsonNode.Parse(MessageText(item)) is JsonArray list)
-                return list.Select(Geometry.Place.From).OfType<Geometry.Place>().ToList();
+                && JsonNode.Parse(MessageText(item)) is { } answer && (what == "map") == (answer is JsonObject))
+                return answer;
     }
     return null;
 }
@@ -480,7 +477,7 @@ try
     {
         try
         {
-            hci = new CavHciAUser(root, process, vehicle, new OllamaModel(Environment.GetEnvironmentVariable("PGM_LLM_MODEL") is { Length: > 0 } llm ? llm : "llama3.2:3b"), StopTheCav,
+            hci = new CavHciAUser(root, world, process, vehicle, new OllamaModel(Environment.GetEnvironmentVariable("PGM_LLM_MODEL") is { Length: > 0 } llm ? llm : "llama3.2:3b"), StopTheCav,
                 () => { lock (sim) return sim.EgoSpeed >= 0.2; }, async words => { foreach (var to in ride.Riders.Keys) await ride.Tell(process, to, new JsonObject { ["Say"] = words }); });
             hci.Start();
         }
@@ -588,6 +585,11 @@ async Task TakeWhoIsOnBoard()
             if (speed > 0.3)
             {
                 followed = route; following?.Cancel(); following = new CancellationTokenSource();
+                // THE TAXI SAYS IT WHEN THE DRIVE IS LONG (2026-12-29: 520 m to a place 14 m away, and nothing said): the distance across and the distance by road, from the map
+                var (end, byRoad) = (map.WayPoints.First(w => w.Id == Place(to)), 0.0);
+                (double East, double North) here; lock (sim) { byRoad = sim.Path.Length - sim.EgoS; here = (sim.Mechanics!.East, sim.Mechanics!.North); }
+                var across = Math.Sqrt(Math.Pow(end.East - here.East, 2) + Math.Pow(end.North - here.North, 2));
+                if (byRoad > 100 && byRoad > 3 * across) await Announce($"{to} is {across:0} m from here, but by road it is {byRoad:0} m.");
                 void Halt(string why) { Console.WriteLine($"The CAV stops: {why}."); ride.StopAsked = true; lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + 1; }
                 if (Trajectory.Fault(map, route, Place(to)) is { } fault) { Halt($"the trajectory to {to} is not good: {fault}"); await Announce("I cannot drive that route on my map, so I am stopping here."); }
                 else

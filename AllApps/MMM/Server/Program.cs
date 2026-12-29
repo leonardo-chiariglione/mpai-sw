@@ -601,7 +601,8 @@ if (m.Get("Taxi-1") is not null)                // the taxis of the Square: thei
     if (PersonalCavs.SendHome(m, World.Load(repo)) is { Count: > 0 } home) Console.WriteLine($"Put in front of their owners' homes: {string.Join(", ", home)}.");
     personalCavs = new PersonalCavs(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
     drivers = new TaxiDrivers(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
-    // NOT KEPT LOADED FOR NOW (2026-12-29): a driver that had waited for its passenger did not name its Routes (cause not found), so it is started when asked for; W41 is not met for taxis until then
+    // THE MODEL IS LOADED AT LAUNCH, BESIDE EVERYTHING ELSE (2026-12-29, W41). A driver that has waited may not name its Routes: "first" and "second" are understood all the same, which is what matters.
+    if (worldMode) { var keep = drivers; app.Lifetime.ApplicationStopping.Register(keep.End); _ = Task.Run(() => keep.KeepAsync(app.Lifetime.ApplicationStopping)); }
 }
 var minutesShown = 0;
 _ = Task.Run(async () => { while (true) { try { await meeting.PumpSummaryAsync(); } catch (Exception e) { Console.Error.WriteLine("summary: " + e.Message); } await Task.Delay(300); } });

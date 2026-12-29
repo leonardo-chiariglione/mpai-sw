@@ -39,7 +39,9 @@ public static class OrderGoal
     // Null when the order is not made of these steps: Basic Knowledge then answers it as any other command.
     public static async Task<Order?> Of(ILanguageModel model, string order, PgmAim.Session session)
     {
-        var parts = Regex.Split(order, @"[,;.!]+|" + OrderVocabulary.Pattern("Joiners"), RegexOptions.IgnoreCase).Select(p => p.Trim()).Where(p => p.Length > 0).Take(8).ToList();
+        // "GO AND OPEN THE DOOR" IS TO OPEN THE DOOR (2026-12-29: cut at "and", a bare "go" was a step of its own, and the whole order was lost): the going is part of what follows it.
+        var whole = Regex.Replace(order, @"\b(go|come)\s+(and|then)\s+(?=\w)", "", RegexOptions.IgnoreCase);
+        var parts = Regex.Split(whole, @"[,;.!]+|" + OrderVocabulary.Pattern("Joiners"), RegexOptions.IgnoreCase).Select(p => p.Trim()).Where(p => p.Length > 0).Take(8).ToList();
         if (parts.Count == 0) return null;
         var labels = new JsonArray(Steps.Concat(["wait_for_bell", "only_a_condition"]).Select(l => (JsonNode)l).ToArray());
         var properties = new JsonObject();

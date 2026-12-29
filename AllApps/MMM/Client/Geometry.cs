@@ -6,6 +6,7 @@ namespace Mpai.Mmm.Client;
 // the Stadium, the Taxi Rank, the Proving Ground - are not a list the CAV keeps: the Geometry Service knows them (it is the one more qualifier entry of the Offline Map; PERSONAL-CAV.md),
 // and a Process asks it with a Message (MM-Send) as it asks the Taxi Service for a taxi:
 //   "places"        - the answer is a JSON array of every place;
+//   "map"           - the geometry of the world: the streets, their lights, the Proving Ground, the buildings with their rooms and doors. A CAV takes it from here and from nowhere else (RULES.md W46);
 //   "where <words>" - the answer is the place the words name (the longest name or alias in them), or "unknown".
 // A place: Name (what the map calls it), Aliases (other names for it: "Proving Ground" for the Entrance Plaza where the road from the city enters), BasicLocationObject (the name of its
 // Basic Location Object), LocationObject (the identifier of the M-Location it is, or null: the Stadium is only a space for now), X and Y (in the world's frame, metres) - the point of
@@ -56,6 +57,21 @@ public static class Geometry
         return places;
     }
 
+    // The geometry of the world, without what stands in the rooms.
+    public static JsonObject Map(JsonObject world)
+    {
+        static JsonObject Only(JsonObject of, params string[] keys) => new(keys.Where(k => of[k] is not null).Select(k => KeyValuePair.Create(k, of[k]?.DeepClone())));
+        var buildings = (world["buildings"] as JsonArray ?? []).OfType<JsonObject>().Select(b =>
+        {
+            var made = Only(b, "id", "name", "home", "public", "x", "y", "footprint", "doors");
+            made["rooms"] = new JsonArray((b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => (JsonNode)Only(r, "id", "name", "public", "kind", "x", "y", "footprint", "door", "seats")).ToArray());
+            return (JsonNode)made;
+        }).ToArray();
+        var map = Only(world, "square", "city", "environments");
+        map["buildings"] = new JsonArray(buildings);
+        return map;
+    }
+
     // The place the words name: the longest name or alias in them.
     public static Place? Named(IEnumerable<Place> places, string words) =>
         places.SelectMany(p => p.Aliases.Prepend(p.Name).Select(n => (Place: p, Term: n)))
@@ -80,6 +96,8 @@ public sealed class GeometryService(HttpClient http, MInstance m, JsonObject wor
             var text = Taxis.TextOf(m.Get(id)?.Body).Trim();
             if (text.Equals("places", StringComparison.OrdinalIgnoreCase))
                 await Reply(from, new JsonArray(places.Select(p => (JsonNode)p.ToJson()).ToArray()).ToJsonString());
+            else if (text.Equals("map", StringComparison.OrdinalIgnoreCase))
+                await Reply(from, Geometry.Map(world).ToJsonString());
             else if (text.StartsWith("where ", StringComparison.OrdinalIgnoreCase))
                 await Reply(from, Geometry.Named(places, text[6..]) is { } p ? p.ToJson().ToJsonString() : "unknown");
         }
