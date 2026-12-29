@@ -465,6 +465,14 @@ public sealed partial class AUserAgent
         if (seat is null) { NotDone($"There is no free seat in the {name}."); return false; }
         var id = (string)seat["id"]!;
         var yaw = (double)seat["yaw"]!;
+        // "next to me" (2026-12-29: the first free seat was taken, wherever it was): of the free seats, the one nearest the human
+        if (seatId is null && System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(next to|beside|close to|near) me\b") && await HumanAsync() is { } by)
+        {
+            double Away(JsonObject q) => Math.Sqrt(Math.Pow((double)q["x"]! - by.X, 2) + Math.Pow((double)q["y"]! - by.Y, 2));
+            seat = seats.Where(q => (string?)q["id"] == from || Free(q)).OrderBy(Away).FirstOrDefault() ?? seat;
+            id = (string)seat["id"]!;
+            yaw = (double)seat["yaw"]!;
+        }
         // "in front of me": of the free seats, the one the human is looking at most directly; and, as with "facing me", turned to the human
         var inFront = System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(in fron?t? of|opposite( to)?) me\b");
         if (inFront || said.Contains("looking at me") || said.Contains("facing me"))
@@ -996,6 +1004,7 @@ public sealed partial class AUserAgent
                 if (avatar is null) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                 // the place as the Module names it (the name the human says) is the M-Location of that name
                 var at = Of("AtItem") is { } place ? places.GetValueOrDefault(place, place) : null;
+                if (at is not null) at = World.EntranceOf(World.Load(repo), at) ?? at;      // "the Theatre" is entered by its foyer
                 // A SEAT IS GIVEN BY THE BUILDING SERVICE (2026-12-18, "return to your seat": "may not take Anna's Persona to MeetingRoom-S2"): going to a seat of a meeting room is taking it, as to sit is
                 if (at is not null && IsSeatOfAMeetingRoom(at))
                 {

@@ -1612,6 +1612,7 @@ async function takeMe(wanted, stand = false) {      // stand: told not to sit (M
   const rooms = p.building.rooms, through = [];
   for (let r = p.room; r?.door && through.length < 8; r = rooms.find(x => x.id === r.door.from)) through.unshift(r.door);
   for (const door of through) { const d = doors.find(q => q.id === door.id); if (d) await setDoor(d, true); }
+  await openWayOut(p.room.id);
   if (client.seated) await standUp();
   client.path = null; marker.visible = false;
   const [ox, oy] = origin[p.room.id] ?? [p.building.x + p.room.x, p.building.y + p.room.y], door = p.room.door;
@@ -1834,10 +1835,16 @@ async function openWayTo(building, room) {                      // the doors fro
 }
 async function moveTo(place, ox, oy, x, y, yaw) {
   if (client.seated) await standUp();
+  await openWayOut(place);
   client.path = null; marker.visible = false;
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: place, With: [spatial('SA-' + client.name + '-' + place, x - ox, y - oy, yaw)] });
   if (mv.http === 200) Object.assign(client, { loc: place, at: place, ox, oy, x, y, yaw, seated: false, sent: '' });
   return mv;
+}
+// THE DOORS OF THE BUILDING BEING LEFT ARE OPENED FIRST (2026-12-29: "Leo, go to the library" failed with the living room door closed): only the doors to where one was going were opened
+async function openWayOut(to) {
+  const here = roomOf(client.at);
+  if (here && here.b.id !== (roomOf(to)?.b.id ?? to)) await openWayTo(here.b, here.r);
 }
 async function goOutside() {
   if (client.aboard) { const out = outOfCar(); await leaveRide(); if (!roomOf(client.at)) return { ok: true, text: out }; }

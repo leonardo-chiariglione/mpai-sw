@@ -190,6 +190,15 @@ public static class World
         }
         return way;
     }
+    // A BUILDING OF MANY ROOMS IS ENTERED AT THE ROOM ITS DOOR FROM THE SQUARE LEADS INTO (2026-12-29: "Anna, come to the theatre" answered All right and nobody moved - the Theatre has no door
+    // of its own, only its foyer). Null: the place is itself a place a door leads into, or is not such a building.
+    public static string? EntranceOf(JsonObject world, string place)
+    {
+        var square = (string?)world["square"]?["id"];
+        var building = world["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (string?)b["id"] == place);
+        if (building is null || (building["doors"] as JsonArray ?? []).OfType<JsonObject>().Any(d => (string?)d["to"] == place)) return null;
+        return (string?)building["rooms"]!.AsArray().OfType<JsonObject>().FirstOrDefault(r => (string?)r["door"]?["from"] == square)?["id"];
+    }
     // Where the middle of a place is (metres of the world): a room, a building that is one room, the Square.
     // (2026-12-28: a doorstep, a seat and the Proving Ground had no centre and were taken to be at the origin: who turned or stepped there was put somewhere else.)
     public static (double X, double Y) CentreOf(JsonObject world, string place)

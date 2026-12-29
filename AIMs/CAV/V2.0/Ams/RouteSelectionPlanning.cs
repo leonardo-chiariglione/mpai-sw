@@ -98,7 +98,7 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
         {
             ["ItemID"] = "ChooseRoute", ["Name"] = "choose this route", ["Synonyms"] = new JsonArray(said.Select(x => (JsonNode)x).ToArray()),
             ["Reference"] = "HCIMessage.SelectedRouteID", ["Source"] = AmsTypes.Hci,
-            ["Text"] = "The passenger chooses one of the Routes proposed, and the car drives it at once."
+            ["Text"] = routes > 1 ? "The passenger chooses one of the Routes proposed, and the car drives it at once." : "There is one Route only: the car drives it, with nothing to choose."
         };
     }
 

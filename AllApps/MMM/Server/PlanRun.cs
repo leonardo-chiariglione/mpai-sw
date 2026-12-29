@@ -60,12 +60,23 @@ public sealed partial class AUserAgent
     private async Task<bool> HumanIsWithVisitorAsync()
     {
         if (m.HumanProcessOf(User) is not { } human || (string?)m.InfoOf(human)?["Persona"] is not { } persona || await SpatialServices.PoVAsync(inside, m, User, persona) is not { } there) return false;
+        if (await IsAtTheDoorWithTheVisitorAsync(human)) return true;
         if (await SpatialServices.InsideAsync(inside, m, User, there) is not { } room || (bool?)room["Home"] != true) return false;
         if (await SpatialServices.PoVAsync(inside, m, User, Persona) is not { } own || await SpatialServices.InsideAsync(inside, m, User, own) is not { } mine || (string?)mine["Building"] != (string?)room["Building"]) return false;
         foreach (var visitor in await VisitorsAsync((string)room["Building"]!))
             if (await SpatialServices.PoVAsync(inside, m, User, visitor) is { } at && await SpatialServices.InsideAsync(inside, m, User, at) is { } its
                 && (string?)its["Room"] == (string?)room["Room"] && Apart(there, at) <= With) return true;
         return false;
+    }
+    // A VISITOR WHO HAS NOT COME IN IS AT THE DOOR (2026-12-29: the H-User reached the entrance hall, the visitor stood on the doorstep and nothing was said): the H-User is with it when the
+    // front door is open and the H-User is in the entrance hall or on the doorstep (RULES.md W26).
+    private async Task<bool> IsAtTheDoorWithTheVisitorAsync(string human)
+    {
+        if (await HomeEntranceAsync() is not { } hall || (string?)FrontDoorOf(hall)?["id"] is not { } door || !IsOpen(door, hall)) return false;
+        var doorstep = hall + "-Doorstep";
+        if ((string?)m.InfoOf(human)?["Location"] is not { } at || at != hall && at != doorstep) return false;
+        if (keptCompany.Count == 0) await VisitorsAsync(HomeOf(hall) ?? hall);
+        return keptCompany.Any(v => (string?)m.InfoOf(v)?["Location"] == doorstep);
     }
     private static double Apart(JsonObject a, JsonObject b)
     {

@@ -459,6 +459,19 @@ try
     var interpreter = new WorkflowInterpreter(api.Async(), devices, line => { Console.WriteLine("  " + line); if (line.StartsWith("[C] started ", StringComparison.Ordinal)) moduleStarted.TrySetResult(); });
     // THE HCI AS AN A-USER (2026-12-18): what the passenger on board writes that the ontology (AUTO) knows as an order - "I want to get out" - is the A-User's; it says it back and, on the yes, the CAV
     // stops (a stop line ahead, which its perception obeys: as at a red light) and opens the door. Anything else is answered by the dialogue of the CAV, as before.
+    // What the passenger writes to halt the drive or to go on: what the CAV answers, or null when the words are not that. "stop" ends the trip where the car stands; "pause" waits.
+    string? Obey(string words)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(words.Trim().TrimEnd('.', '!'), @"^(?:(?:cav|taxi)\s*[,:]?\s+)?(?:please\s+)?(?:(stop(?: the ride| the car| here)?)|(pause(?: the ride)?|wait)|(carry on|go on|continue|resume))$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        if (!m.Success) return null;
+        lock (sim)
+        {
+            if (m.Groups[3].Success) { ride.StopAsked = false; sim.StopLines.Remove("passenger-stop", out _); return "We go on."; }
+            if (m.Groups[1].Success) ride.StopAsked = true;      // the door opens where the car stands
+            sim.StopLines["passenger-stop"] = sim.EgoS + sim.EgoSpeed * sim.EgoSpeed / (2 * Hard) + 3;
+        }
+        return m.Groups[1].Success ? "I am stopping, and the trip ends there." : "I am stopping. Say carry on to go on.";
+    }
     async Task<bool> StopTheCav()
     {
         double s0, v0; lock (sim) { s0 = sim.EgoS; v0 = sim.EgoSpeed; }
@@ -518,7 +531,7 @@ async Task TakeWhoIsOnBoard()
         var r = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: LocOf(spot), with: Attitude(spot, rider.Persona + "-seat")));
         if (r.Http == 200) rider.Loc = LocOf(spot);
         Console.WriteLine($"  {rider.Persona} moved onto its seat ({r.Http})");
-    }, moving.Token, hci, async user => await OwnerAboard(user), LetOff)) : Task.CompletedTask;
+    }, moving.Token, hci, async user => await OwnerAboard(user), LetOff, Obey)) : Task.CompletedTask;
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
@@ -875,7 +888,7 @@ static string Passenger(string root, string text, string voice)
 // GETTING IN (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the passenger's User also sends Messages in words - "open the door", then
 // "aboard <its Persona> <the M-Location it is in>" once its Persona sits in the taxi and it has given this Process the Right to move it for the ride, and "out" when it has got out.
 // The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
-static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<Rider, Task> seat, CancellationToken stop, CavHciAUser? hci = null, Func<string, Task<(string Persona, string Loc, (double X, double Y) Seat)?>>? aboardNow = null, Func<string, Task>? letOff = null)
+static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<Rider, Task> seat, CancellationToken stop, CavHciAUser? hci = null, Func<string, Task<(string Persona, string Loc, (double X, double Y) Seat)?>>? aboardNow = null, Func<string, Task>? letOff = null, Func<string, string?>? obey = null)
 {
     // WHAT IS SAID WHILE THE CAV STARTS IS HEARD (2026-12-27, "cav does not understand": "let me off", given to a program that was still loading, was taken as already heard): an order
     // (Taxi-Say-<user>-<when>) no older than a minute before this program started is not marked as heard
@@ -984,8 +997,13 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                 // WHAT THE PASSENGER ON BOARD SAYS TO THE CAV IN WRITING (2026-12-10, "Taxi, ..."; 2026-12-07 it took only a destination): the CAV hears it as the passenger's words
                 else if (words.Length > 0 && ride.Riders.ContainsKey(from))
                 {
-                    // an order of the ontology, or the yes to what the A-User said back, is the HCI A-User's (2026-12-18); anything else is for the dialogue of the CAV
-                    if (hci is not null && await hci.TakesAsync(words, from)) Console.WriteLine($"  {from}: {words} (written, for the HCI A-User)");
+                    // STOP, PAUSE AND CARRY ON ARE OBEYED AS WRITTEN (2026-12-29: written words are made into speech and heard again - "stop" was heard "talk" - and the car answered with other talk)
+                    if (obey?.Invoke(words) is { } obeyed)
+                    {
+                        Console.WriteLine($"  {from}: {words} (written, obeyed by the drive)");
+                        await ride.Tell(process, from, new JsonObject { ["Say"] = obeyed });
+                    }
+                    else if (hci is not null && await hci.TakesAsync(words, from)) Console.WriteLine($"  {from}: {words} (written, for the HCI A-User)");
                     else
                     {
                         cabin.Hear(from, Passenger(Root(), words, "en_GB-alan-medium"));
