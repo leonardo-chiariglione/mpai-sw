@@ -525,7 +525,8 @@ async Task TakeWhoIsOnBoard()
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
-    var said = 0; DateTime? standing = null; const double ArrivedWithin = 15;     // as CAV-RSP (AIMs\CAV\V2.0\Ams\RouteSelectionPlanning.cs)
+    IReadOnlyList<RoadSegment>? followed = null; CancellationTokenSource? following = null;
+    var said = 0; DateTime? standing = null; const double ArrivedWithin = 15;    // as CAV-RSP (AIMs\CAV\V2.0\Ams\RouteSelectionPlanning.cs)
     while (!cabin.Finished.IsCompleted && !run.IsCompleted && !stop.IsCancellationRequested)
     {
         // WHERE THE PASSENGER SAID TO GO (2026-11-29, N-52: "Please take me to the Park." - the CAV drove to the Park, but its simulation measured the drive along the Route to
@@ -580,6 +581,24 @@ async Task TakeWhoIsOnBoard()
             if (left <= ArrivedWithin && speed < 0.2 && sim.EgoS > 1) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(3)) { Console.WriteLine($"Standing {left:0} m from the end of the Route: arrived."); break; } }
             else standing = null;
         }
+        // THE TRAJECTORY AS A WORKFLOW (Trajectory.cs): once the vehicle sets off with its passenger, the Route is written as a Workflow, checked, and carried out leg by leg.
+        if (listen && ride.Boarded && !ride.StopAsked && !ReferenceEquals(followed, route))
+        {
+            double speed; lock (sim) speed = sim.EgoSpeed;
+            if (speed > 0.3)
+            {
+                followed = route; following?.Cancel(); following = new CancellationTokenSource();
+                void Halt(string why) { Console.WriteLine($"The CAV stops: {why}."); ride.StopAsked = true; lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + 1; }
+                if (Trajectory.Fault(map, route, Place(to)) is { } fault) { Halt($"the trajectory to {to} is not good: {fault}"); await Announce("I cannot drive that route on my map, so I am stopping here."); }
+                else
+                {
+                    var workflow = Trajectory.Workflow(route);
+                    Console.WriteLine($"The trajectory to {to} as a Workflow, checked:\n{workflow}");
+                    var until = following.Token;
+                    _ = Task.Run(async () => { try { await Trajectory.CarryOutAsync(workflow, map, () => latest, Halt, until); } catch (OperationCanceledException) { } catch (Exception e) { Halt($"its trajectory Workflow failed: {e.Message}"); } });
+                }
+            }
+        }
         // "TAXI, LET ME GET OUT" (2026-12-12): the passenger's words reached the HCI, which gave the AMS the Route Command Stop; Route Selection Planning halted the vehicle and told it
         // Stopped. Where it stands, the door opens as at an arrival: the passenger is told and gets out.
         if (listen && cabin.Decisions.Any(d => d.What.EndsWith(": Stopped", StringComparison.Ordinal)))
@@ -592,12 +611,13 @@ async Task TakeWhoIsOnBoard()
         if (listen && ride.StopAsked)
         {
             double speedNow; lock (sim) speedNow = sim.EgoSpeed;
-            if (speedNow < 0.2) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(2)) { Console.WriteLine("The CAV stopped at the passenger's order (the HCI A-User): the door opens."); break; } }
+            if (speedNow < 0.2) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(2)) { Console.WriteLine("The CAV stopped (ordered to, or past its destination): the door opens."); break; } }
         }
     }
     if (cabin.Failure is not null)       // which AIM did not do its part
         foreach (var x in api.Status(interpreter.ModuleId).Aims.Where(x => x.Status.ToString() is not ("Alive" or "Running") || x.Reports.Count > 0))
             Console.WriteLine($"  AIM {x.Aim}: {x.Status} {x.Reason} {string.Join("; ", x.Reports.TakeLast(3))}");
+    following?.Cancel();
     hci?.Stop();
     stop.Cancel();
     try { await run.WaitAsync(TimeSpan.FromSeconds(60)); } catch (Exception) { }

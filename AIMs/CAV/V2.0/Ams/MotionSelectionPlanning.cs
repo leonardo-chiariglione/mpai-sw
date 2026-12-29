@@ -108,7 +108,7 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
         var time = ms / 1000.0;
         var seen = Observe(fed, time, east, north, heading, speed);
         tracker.Update(time, seen);
-        var plan = spaceTimePlanner.Next(new EgoState(time, east, north, heading, speed), new PolyPath(path!.Select(q => (q.East, q.North))), desired, tracker.Objects, [0]);
+        var plan = spaceTimePlanner.Next(new EgoState(time, east, north, heading, speed), Stretch(east, north), desired, tracker.Objects, [0]);
         Keep(time, plan);
 
         return TrajectoryOf(ms, plan.Points.Take((int)Math.Round(Horizon / Step) + 1).Select(q => new TrajectoryPoint(q.T, q.Pose, q.Speed, q.Acceleration)).ToList());
@@ -199,10 +199,13 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
         return (a.East + f * (b.East - a.East), a.North + f * (b.North - a.North), b.Heading);
     }
 
-    // Where the CAV is along the Path: its nearest point.
+    // WHERE THE CAV IS ALONG THE PATH (2026-12-29: a taxi turned round before its destination). A Route round a block comes back along the road it began on, so the nearest
+    // point of the whole Path may be at its start: the CAV is looked for near where it was last placed, and only if it is not there, along the whole Path, the first place first.
+    private double placed;
     private double Along(double east, double north)
     {
-        var best = double.MaxValue; var at = 0.0;
+        const double Window = 30, Lost = 15;
+        (double D, double S)? near = null, first = null, any = null;
         for (var i = 0; i + 1 < path!.Count; i++)
         {
             var (a, b) = (path[i], path[i + 1]);
@@ -210,10 +213,32 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
             if (len <= 0) continue;
             var f = Math.Clamp(((east - a.East) * (b.East - a.East) + (north - a.North) * (b.North - a.North)) / (len * len), 0, 1);
             var (x, y) = (a.East + f * (b.East - a.East), a.North + f * (b.North - a.North));
-            var d = Math.Pow(east - x, 2) + Math.Pow(north - y, 2);
-            if (d < best) { best = d; at = a.S + f * len; }
+            var d = Math.Sqrt((east - x) * (east - x) + (north - y) * (north - y));
+            var at = a.S + f * len;
+            // within the window: of a long leg, only the part of it that is near where the CAV was
+            var g = Math.Clamp(f, Math.Clamp((placed - Window - a.S) / len, 0, 1), Math.Clamp((placed + Window - a.S) / len, 0, 1));
+            if (b.S >= placed - Window && a.S <= placed + Window)
+            {
+                var (u, v) = (a.East + g * (b.East - a.East), a.North + g * (b.North - a.North));
+                var w = Math.Sqrt((east - u) * (east - u) + (north - v) * (north - v));
+                if (near is null || w < near.Value.D) near = (w, a.S + g * len);
+            }
+            if (d <= Lost && first is null) first = (d, at);
+            if (any is null || d < any.Value.D) any = (d, at);
         }
-        return at;
+        return placed = near is { D: <= Lost } n ? n.S : (first ?? any)?.S ?? 0;
+    }
+
+    // The stretch of the Path the planner and its check see: from a little behind the CAV to as far ahead as they can use, so that no other part of a Route that comes back
+    // on itself is taken for the road ahead.
+    private PolyPath Stretch(double east, double north)
+    {
+        var at = Along(east, north);
+        var (from, to) = (Math.Max(0, at - 30), Math.Min(path![^1].S, at + 250));
+        var points = new List<(double, double)> { (At(from).East, At(from).North) };
+        points.AddRange(path.Where(q => q.S > from && q.S < to).Select(q => (q.East, q.North)));
+        points.Add((At(to).East, At(to).North));
+        return new PolyPath(points);
     }
 
     // The acceleration of the Intelligent Driver Model, behind something gap metres
@@ -254,7 +279,7 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
         (LastViolations, LastFallBack) = ([], null);
         if (path is null || path.Count < 2) return strategy;
         var limit = EssJson.Setting(settings, "DesiredSpeed", (double?)fed["RoadAhead"]?[0]?["SpeedLimit"] ?? 13.9);
-        var road = new RoadContext(new PolyPath(path.Select(q => (q.East, q.North))), [0], limit);
+        var road = new RoadContext(Stretch(east, north), [0], limit);
         var seen = Observe(fed, ms / 1000.0, east, north, heading, speed);
         var points = strategy["Trajectory"]!.AsArray().Select((point, k) =>
         {
