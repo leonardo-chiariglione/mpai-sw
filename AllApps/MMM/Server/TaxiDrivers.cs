@@ -25,9 +25,9 @@ public sealed class TaxiDrivers(MInstance m, string repo, string mmmUrl, string 
             // a taxi with a driver: one of another CAV Process, or the operator's own while its program runs (a driver whose program ended still holds the hire: it does not count,
             // and the next driver takes that taxi over - the Taxi Service gives the same CAV User the taxi it has)
             var alive = running is { HasExited: false };
-            if (alive && listening != running!.Id) return Answer("coming", "A driver is on the way, loading its models: it takes about a minute.");
+            if (alive && listening != running!.Id) return Answer("coming", "Model being loaded");
             if (DriverOfATaxi() is { } taxi && (alive || DriverHolding(taxi) != $"CAV-{Driver}")) return Answer("ready", $"{taxi} has a driver: walk to it and press Taxi.", taxi);
-            if (alive) return Answer("coming", "A driver is on the way: it takes about a minute.");
+            if (alive) return Answer("coming", "Model being loaded");
             var project = Path.Combine(repo, "Apps", "CAV", "CAO", "Mmm");
             if (!Directory.Exists(project)) return Answer("none", "This M-Instance has no CAV to drive its taxis.");
             var log = Path.Combine(Path.GetTempPath(), "MMM", $"taxi-driver-{DateTime.Now:yyyyMMdd-HHmmss}.log");
@@ -44,11 +44,35 @@ public sealed class TaxiDrivers(MInstance m, string repo, string mmmUrl, string 
                 running.ErrorDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
                 running.BeginOutputReadLine(); running.BeginErrorReadLine();
                 Console.WriteLine($"Taxis: a driver was called (its log: {log}).");
-                return Answer("coming", "A driver is on the way: it takes about a minute.");
+                return Answer("coming", "Model being loaded");
             }
             catch (Exception e) { return Answer("none", "The driver could not be started: " + e.Message); }
         }
     }
+
+    // THE MODEL IS LOADED BEFORE IT IS ASKED FOR (2026-12-29, RULES.md W41): while the world runs a driver is kept ready - from the start, and again after each ride, at whose end
+    // its program ends. A program that ends within half a minute is not started again for a minute.
+    public async Task KeepAsync(CancellationToken stop)
+    {
+        var started = DateTime.MinValue;
+        var last = 0;
+        while (!stop.IsCancellationRequested)
+        {
+            try
+            {
+                if (running is not { HasExited: false } && !(DateTime.UtcNow - started < TimeSpan.FromMinutes(1) && ExitedSoon())) Call();
+                if (running is { } p && p.Id != last) { last = p.Id; started = DateTime.UtcNow; }
+                await Task.Delay(3000, stop);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception e) { Console.Error.WriteLine("taxi driver: " + e.Message); await Task.Delay(TimeSpan.FromSeconds(60), CancellationToken.None); }
+        }
+    }
+
+    private bool ExitedSoon() { try { return running is { HasExited: true } p && p.ExitTime - p.StartTime < TimeSpan.FromSeconds(30); } catch (InvalidOperationException) { return false; } }
+
+    // The driver ends with the world.
+    public void End() { try { if (running is { HasExited: false } p) p.Kill(entireProcessTree: true); } catch (Exception e) { Console.Error.WriteLine("taxi driver: " + e.Message); } }
 
     private static JsonObject Answer(string state, string text, string? taxi = null) => new() { ["state"] = state, ["text"] = text, ["taxi"] = taxi };
 

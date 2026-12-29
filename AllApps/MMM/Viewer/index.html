@@ -3519,8 +3519,7 @@ function startTaxi() {
   client.boardMine = async () => {
     if (client.aboard) return { ok: true, text: 'I am already on board.' };
     if (roomOf(client.at)) { const out = await goOutside(); if (!out.ok) return out; }
-    client.say['CAV'] = 'Calling your CAV.';
-    return rideDo('board-mine');
+    return rideDo('board-mine');      // the server says "Model being loaded" when it is (W37, W41)
   };
 }
 // What the person did, told to its User Process; its answer is shown. Boarding one's own CAV may take two minutes: nothing waits longer.

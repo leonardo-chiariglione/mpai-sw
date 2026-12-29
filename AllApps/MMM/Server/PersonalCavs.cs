@@ -22,7 +22,7 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
         lock (gate)
         {
             if (running.TryGetValue(owner, out var p0) && !p0.HasExited && listening.Contains(p0.Id) && m.Get(VehicleOf(owner)) is not null) return Answer("ready", "Your CAV is in front of your home.");
-            if (running.TryGetValue(owner, out var p) && !p.HasExited) return Answer("coming", "Your CAV is loading its models: it takes about a minute.");
+            if (running.TryGetValue(owner, out var p) && !p.HasExited) return Answer("coming", "Model being loaded");
             var project = Path.Combine(repo, "Apps", "CAV", "CAO", "Mmm");
             if (!Directory.Exists(project)) return Answer("none", "This M-Instance has no CAV to call.");
             var who = Who(owner);
@@ -41,7 +41,7 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
                 started.BeginOutputReadLine(); started.BeginErrorReadLine();
                 running[owner] = started;
                 Console.WriteLine($"Personal CAV of {owner} called (its log: {log}).");
-                return Answer("coming", "Your CAV is on its way: it takes about a minute.");
+                return Answer("coming", "Model being loaded");
             }
             catch (Exception e) { return Answer("none", "Your CAV could not be started: " + e.Message); }
         }

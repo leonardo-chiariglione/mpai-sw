@@ -553,7 +553,7 @@ if (m.RequireCredentials)
                     var seen = m.HumanOf(user) is { } human && m.HumanSeen.TryGetValue(human, out var at) ? at : worldStarted;
                     if (now - seen > hibernateAfter) aUsers.Hibernate([user]);
                 }
-                var last = m.HumanSeen.Values.DefaultIfEmpty(worldStarted).Max();
+                var last = m.HumanSeen.Where(h => h.Key.EndsWith("-human", StringComparison.Ordinal) && h.Key != $"{TaxiDrivers.Driver}-human").Select(h => h.Value).DefaultIfEmpty(worldStarted).Max();      // people only: the Services and the taxi operator's driver, kept loaded, are nobody's presence
                 if (idleExit is { } ends && now - (last > worldStarted ? last : worldStarted) > ends && !aUsers.Any)
                 {
                     Console.WriteLine($"Nobody has been in the MMM for {ends.TotalMinutes:0} minutes: the world ends and frees its memory.");
@@ -601,6 +601,7 @@ if (m.Get("Taxi-1") is not null)                // the taxis of the Square: thei
     if (PersonalCavs.SendHome(m, World.Load(repo)) is { Count: > 0 } home) Console.WriteLine($"Put in front of their owners' homes: {string.Join(", ", home)}.");
     personalCavs = new PersonalCavs(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
     drivers = new TaxiDrivers(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
+    if (worldMode) { var keep = drivers; app.Lifetime.ApplicationStopping.Register(keep.End); _ = Task.Run(() => keep.KeepAsync(app.Lifetime.ApplicationStopping)); }      // the model is loaded when the App is launched (W41)
 }
 var minutesShown = 0;
 _ = Task.Run(async () => { while (true) { try { await meeting.PumpSummaryAsync(); } catch (Exception e) { Console.Error.WriteLine("summary: " + e.Message); } await Task.Delay(300); } });

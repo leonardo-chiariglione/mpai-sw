@@ -1,0 +1,35 @@
+# =============================================================================
+#  MMM-TaxiOrder.orch - an order given to a taxi before its driver is ready - 2026-12-29
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  The driver is loaded when the MMM starts. An order given before that is done is
+#  kept: the User is told "Model being loaded", and the order is carried out as
+#  soon as the model is loaded, without being asked for again. An order given when
+#  the model is loaded is carried out at once. It starts no Module: the steps are
+#  those of the User Process.
+# =============================================================================
+
+workflow MMM-TaxiOrder over 1MAS-APP-V1.1-I01
+
+on Start:
+
+    acquire Order (OSD-BTO-V1.5)
+    # something only while the model is being loaded
+    acquire Loading (OSD-BTO-V1.5)
+
+    branch on Loading {
+        set Answer = "Model being loaded"
+        display Answer
+        # ends when a taxi has its driver; nothing after three minutes
+        acquire Driver (OSD-BTO-V1.5)
+        branch on Driver {
+            present Order
+        } else {
+            set Answer = "No driver came"
+            display Answer
+        }
+    } else {
+        present Order
+    }
+
+on Stop:

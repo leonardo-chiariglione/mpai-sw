@@ -21,6 +21,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         public CancellationTokenSource? Listening;
         public DateTime Asked = DateTime.UtcNow;        // when the page last asked
         public DateTime Looked;                          // when the world was last looked at for a ride already going on
+        public string? Order;                            // what was asked of a taxi while the model was being loaded
     }
 
     private readonly ConcurrentDictionary<string, State> states = new(StringComparer.Ordinal);
@@ -203,13 +204,13 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
     // THE CAV OF THE USER: its program is started if need be; it takes about a minute to listen.
     private async Task<JsonObject?> CallOwnAsync(string user, State s)
     {
-        var started = DateTime.MinValue;
+        var told = false;
         for (var i = 0; i < 40; i++)
         {
             var called = cavs()?.Call(user);
             if (called is null || (string?)called["state"] == "none") return Answer(false, (string?)called?["text"] ?? "This M-Instance has no CAV to call.");
-            if ((string?)called["state"] == "coming" && started == DateTime.MinValue) { started = DateTime.UtcNow; Note(s, "CAV", "Calling your CAV."); }
-            if ((string?)called["state"] == "ready" && (started == DateTime.MinValue || DateTime.UtcNow - started > TimeSpan.FromSeconds(50))) return null;
+            if ((string?)called["state"] == "coming" && !told) { told = true; Note(s, "CAV", "Model being loaded"); }
+            if ((string?)called["state"] == "ready") return null;      // loaded: carried out at once (W41)
             await Task.Delay(2000);
         }
         return Answer(false, "The CAV did not come.");
@@ -232,7 +233,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         if (s.Aboard && s.Driver is { } on)
         {
             if (IsOwnKind(s.Taxi!) && (string?)cavs()?.Call(user)["state"] == "coming")
-                Note(s, "CAV", "I am loading my speech and language models: your order is heard, and answered in about a minute.");
+                Note(s, "CAV", "Model being loaded");
             return await SendAsync(user, on, "Say", words) ? Answer(true, silent: true) : Answer(false, "The taxi did not hear you.");
         }
         // beside a taxi: the nearest within reach that has a driver; if none has one, its operator is asked for one
@@ -247,20 +248,60 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
             {
                 var called = drivers()?.Call();
                 if (called is null) return Answer(false, "Taxi: The taxi operator does not answer.");
-                if ((string?)called["state"] == "coming") _ = Task.Run(() => AwaitDriverAsync(s));
-                return Answer((string?)called["state"] != "none", "Taxi: " + (string?)called["text"]);
+                if ((string?)called["state"] == "coming")
+                {
+                    // the order is kept and carried out when the model is loaded (W41): a later one takes its place
+                    var waiting = s.Order is not null; s.Order = words;
+                    if (waiting) return Answer(true, "Taxi: Model being loaded");
+                    _ = Task.Run(() => OrderAsync(user, s));
+                    return Answer(true, silent: true);
+                }
+                // a driver is loaded and waiting: the order goes to it at once, wherever at the rank the person stands (W41)
+                if ((string?)called["state"] == "ready" && (string?)called["taxi"] is { } free && DriverOf(free) is { } ready) found = (free, ready);
+                else return Answer((string?)called["state"] != "none", "Taxi: " + (string?)called["text"]);
             }
             Stop(s); (s.Taxi, s.Driver) = (found.ID, found.Driver); Listen(user, s);
         }
         return await SendAsync(user, s.Driver!, "Say", words) ? Answer(true, silent: true) : Answer(false, "The taxi did not hear you.");
     }
 
-    // A driver that was called: the person is told when a taxi has one (three minutes at most).
-    private async Task AwaitDriverAsync(State s)
+    // AN ORDER GIVEN WHILE THE MODEL IS BEING LOADED (2026-12-29, W41): the Workflow MMM-TaxiOrder.orch says what is done - the person is told, the order waits, and is carried out
+    // as soon as a taxi has its driver. Here are only the things its steps act on.
+    private async Task OrderAsync(string user, State s)
     {
-        if (await UntilAsync(() => Task.FromResult(Taxis.Bays.Any(b => DriverOf(b.ID) is not null) && (string?)drivers()?.Call()["state"] == "ready"), 180))
-            Note(s, "Taxi", $"{Taxis.Bays.First(b => DriverOf(b.ID) is not null).ID} has its driver now: say \"Taxi, take me to ...\".");
-        else Note(s, "Taxi", "No driver came: say \"Taxi, take me to ...\" to ask again.");
+        try
+        {
+            var read = 0;
+            static string Text(string t) => Mpai.Core.MpaiJson.ToJson(Mpai.Core.BasicTextObject.FromText(t));
+            async Task<string?> DriverAsync()
+            {
+                if (!await UntilAsync(() => Task.FromResult((string?)drivers()?.Call()["state"] == "ready" && Taxis.Bays.Any(b => DriverOf(b.ID) is not null)), 180)) return null;
+                await s.One.WaitAsync();
+                try
+                {
+                    // the taxi beside the person, or the one that has a driver
+                    var me = await PovAsync(user, PersonaOf(user));
+                    var taxis = (await Task.WhenAll(Taxis.Bays.Select(b => PovAsync(user, b.ID)))).OfType<Pov>();
+                    var near = me is null ? null : taxis.Where(t => DriverOf(t.Item) is not null).OrderBy(t => t.From(me.X, me.Y)).Select(t => t.Item).FirstOrDefault();
+                    var taxi = near ?? Taxis.Bays.First(b => DriverOf(b.ID) is not null).ID;
+                    Stop(s); (s.Taxi, s.Driver) = (taxi, DriverOf(taxi)); Listen(user, s);
+                    return Text(taxi);
+                }
+                finally { s.One.Release(); }
+            }
+            var devices = new Mpai.Ua.DeviceRegistry()
+                // the three things the Workflow acquires, in its order: the order, that the model is being loaded, and the driver
+                .RegisterAcquire("OSD-BTO-V1.5", async (bool _, string? _) => ++read switch { 1 => Text(s.Order ?? ""), 2 => Text("loading"), _ => await DriverAsync() })
+                .RegisterPresent("taxi", async shown =>
+                {
+                    if (shown.TryGetValue("Display", out var told)) Note(s, "Taxi", told);
+                    else if (s.Order is { } order && s.Driver is { } driver && !await SendAsync(user, driver, "Say", order)) Note(s, "Taxi", "The taxi did not hear you.");
+                });
+            var workflow = new Mpai.Wdl.WorkflowReader().Read(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "MMM-TaxiOrder.orch")));
+            await new Mpai.Ua.WorkflowInterpreter(null!, devices).RunAsync(workflow, CancellationToken.None);      // no step asks a Controller anything
+        }
+        catch (Exception e) { Console.Error.WriteLine($"ride of {user}: {e.Message}"); Note(s, "Taxi", "The order could not be carried out: " + e.Message); }
+        finally { s.Order = null; }
     }
 
     // THE FARE: asked of the person, who says yes or no; paid from the User's Wallet to the Taxi Service (Transact).
