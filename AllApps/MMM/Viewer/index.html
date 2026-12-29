@@ -1792,7 +1792,7 @@ async function modelStepsRead(said, aUsers) {
   if (steps && !/\b(proving|ground|test)\w*/i.test(said)) for (let i = steps.length - 1; i >= 0; i--) if (steps[i].do === 'go_to_place' && /proving ground/i.test(steps[i].target ?? '')) steps.splice(i, 1);
   // ONE THING SAID IS ONE STEP FOR THE SHOW (2026-12-23: "stop the show" was understood as that and four more steps nobody asked for, so nothing was done)
   // GETTING ON BOARD IS ONE STEP (2026-12-25: "get on board my CAV" came back as five other steps): the step does the calling and the going out itself
-  if (steps && /\b(board|aboard)\b|\b(get|hop|climb|step|sit)\s+(in|into|inside|on)\b.*\b(cav|car)\b/i.test(said) && /\b(cav|car)\b/i.test(said) && !/\b(and|then)\b|[,;.]\s*\w+\s+\w/i.test(said.replace(/^\s*\w+\s*,/, ''))) return [{ do: 'board_cav', target: '' }];
+  if (steps && /\b(board|aboard)\b|\b(get|hop|climb|step|sit)\s+(in|into|inside|on)\b.*\b(cav|car)\b/i.test(said) && /\b(cav|car)\b/i.test(said) && !/\b(and|then)\b|[,;.]\s*\w+\s+\w/i.test(said.replace(/^\s*\w+\s*[,.:!;]/, ''))) return [{ do: 'board_cav', target: '' }];
   if (['start_show', 'stop_show'].includes(steps?.[0]?.do) && !/\band\b|\bthen\b|screen|[,;.]\s*\w/i.test(said)) return [steps[0]];
   // the model adds screen steps to "start the show" and "let the show begin" (a full screen, a leaving of it): only words that speak of the screen ask for them
   // NOBODY LEAVES ITS BODY OR THE SCREEN UNASKED (2026-12-26: "make two steps back" was answered "I am in my body. Out of full screen.")
@@ -2484,6 +2484,7 @@ function mallFrame() {
 }
 
 async function deskUnderstand(said) {
+  said = said.replace(/\bonboard\b/gi, 'on board');      // one word or two
   let t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').replace(/^["'“‘](\w+)["'”’]/, '$1');   // a name in quotes is the name
   // WHAT IS SAID TO ONE'S OWN USER IS ITS OWN (2026-12-28: "Leo, leave your body" was answered by Anna): the shop hears what is said to nobody, to Anna or to Pete
   const toMyself = (w => !!client?.hName && w?.toLowerCase().replace(/(.)\1+/g, '$1') === client.hName.toLowerCase().replace(/(.)\1+/g, '$1'))(said.match(/^\W*([a-z]+)\b/i)?.[1]);
@@ -2501,6 +2502,8 @@ async function deskUnderstand(said) {
   // EVERY COMMAND HAS A DESTINATION AND AN INSTRUCTION (2026-12-07): "Thalia, ..." for what is asked of the application, "<A-User>, ..." for an A-User; the comma may be left out
   // (speech has none).
   // A PAUSE AFTER THE NAME ENDS WHAT IS HEARD (2026-12-23, "Anna ... return to the studio"): the name waits for the rest, 20 seconds
+  // A FULL STOP AFTER THE NAME IS THE COMMA (2026-12-29: "Leo. get onboard your CAV" was answered "Begin with who it is for"): speech is often written so
+  t = t.replace(/^(\w+)\s*[.!;]+\s+(?=\S)/, (whole, w) => named(w) || /^(thalia|taxi|taxy|cab|cav|secretar\w*)$/i.test(w) || client.hName && plain(w) === plain(client.hName) ? `${w}, ` : whole);
   const alone = t.match(/^(\w+)\s*[,:]?$/);
   if (alone && named(alone[1])) { heldName = { name: alone[1], until: Date.now() + 20000 }; return { ok: true, text: `${alone[1]} ...` }; }
   if (heldName && Date.now() < heldName.until && !named(t.split(/[\s,:]/)[0])) t = `${heldName.name}, ${t}`;
@@ -3534,7 +3537,10 @@ function startTaxi() {
   client.boardMine = async () => {
     if (client.aboard) return { ok: true, text: 'I am already on board.' };
     if (roomOf(client.at)) { const out = await goOutside(); if (!out.ok) return out; }
-    return rideDo('board-mine');      // the server says "Model being loaded" when it is (W37, W41)
+    const on = await rideDo('board-mine');      // the server says "Model being loaded" when it is (W37, W41)
+    // THE PAGE IS TO KNOW IT IS ABOARD BEFORE THE STEP IS CHECKED (2026-12-29: "I could not get on board: the world still has me on" the CAV)
+    for (let i = 0; on.ok && !client.aboard && i < 20; i++) { await follow(); if (!client.aboard) await new Promise(res => setTimeout(res, 250)); }
+    return on;
   };
 }
 // What the person did, told to its User Process; its answer is shown. Boarding one's own CAV may take two minutes: nothing waits longer.
