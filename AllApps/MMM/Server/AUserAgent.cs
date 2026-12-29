@@ -453,6 +453,8 @@ public sealed partial class AUserAgent
         var home = HomeOf(from);
         var target = all.Where(Named).OrderByDescending(r => (string?)r["Building"] == home).FirstOrDefault();
         if (seatId is not null && all.FirstOrDefault(r => Seats(r).Any(q => (string?)q["id"] == seatId)) is { } owning) target = owning;
+        // "A SEAT IN THE THEATRE" is a seat of the room of that building that has seats (2026-12-29: the auditorium was not found, and "Where shall I sit?" was asked)
+        target ??= all.FirstOrDefault(r => Seats(r).Count > 0 && (string?)r["BuildingName"] is { Length: > 0 } b && said.Contains(b, StringComparison.OrdinalIgnoreCase));
         if (target is null && said.Contains("sofa")) target = all.FirstOrDefault(r => (string?)r["Kind"] == "living");
         target ??= all.FirstOrDefault(r => Seats(r).Count > 0 && ((string?)r["Room"] == from || Seats(r).Any(q => (string?)q["id"] == from)));
         if (target is null) { NotDone("Where shall I sit? Say for example: sit down in the living room."); return false; }
@@ -461,6 +463,13 @@ public sealed partial class AUserAgent
         var mine = System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(on|in|at) my (own )?(chair|seat)\b");
         var seats = Seats(target).Where(q => seatId is not null || (bool)q["own"]! == mine).ToList();
         bool Free(JsonObject q) => !(bool)q["Taken"]!;
+        // "THE RIGHT-HAND SIDE" is that of who sits there, facing as the seats face
+        if (seatId is null && seats.Count > 0 && System.Text.RegularExpressions.Regex.Match(said, @"\b(right|left)([- ]?hand)? side\b") is { Success: true } side)
+        {
+            var (mx, my) = (seats.Average(q => (double)q["x"]!), seats.Average(q => (double)q["y"]!));
+            var turn = side.Groups[1].Value == "right" ? 1 : -1;
+            seats = seats.Where(q => { var a = (double)q["yaw"]! * Math.PI / 180; return turn * (Math.Cos(a) * ((double)q["x"]! - mx) + Math.Sin(a) * ((double)q["y"]! - my)) > 0; }).ToList();
+        }
         var seat = (seatId is not null ? seats.FirstOrDefault(q => (string?)q["id"] == seatId) : null) ?? seats.FirstOrDefault(q => (string?)q["id"] == from) ?? seats.FirstOrDefault(Free);
         if (seat is null) { NotDone($"There is no free seat in the {name}."); return false; }
         var id = (string)seat["id"]!;

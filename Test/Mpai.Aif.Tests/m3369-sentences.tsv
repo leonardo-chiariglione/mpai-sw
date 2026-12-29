@@ -178,3 +178,5 @@ D6	-		Pete, make a step back from the desk.	instruct	Pete: make 1 step away from
 W30	-		Anna, close the doord.	instruct	Anna: close > door	
 W30	-		Anna, close the front doro.	instruct	Anna: close > front door	
 W30	-		Anna, open the chiar.	instruct	Anna: open > chair	
+N1	-		Anna, you can take any seat on the right-hand side of the theatre.	request	Anna: sit in > right-hand side of the theatre	
+N2	-		Anna, take a seat in the theatre.	instruct	Anna: sit in > theatre	

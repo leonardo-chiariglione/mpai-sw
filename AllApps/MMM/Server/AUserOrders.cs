@@ -257,8 +257,8 @@ public sealed partial class AUserAgent
                 return true;
             case "wait": Say("A-User", "All right: I am waiting."); return true;
             case "sit" or "sit in":
-                if (await SeatedAsync() is { } seat && (target.Length == 0 || await RoomNamedAsync(target) is not { } wanted || wanted == RoomOf(seat))) { Say("A-User", "I am already sitting."); return true; }
-                var sitsIn = target.Length > 0 ? await RoomNamedAsync(target) : null;
+                if (await SeatedAsync() is { } seat && (target.Length == 0 || await SittingRoomAsync(target) is not { } wanted || wanted == RoomOf(seat))) { Say("A-User", "I am already sitting."); return true; }
+                var sitsIn = target.Length > 0 ? await SittingRoomAsync(target) : null;
                 Propose(Regex.Replace(p.Words, @"\b(me|my)\b", x => x.Value.ToLowerInvariant() == "me" ? "you" : "your", RegexOptions.IgnoreCase), async () =>
                 {
                     try { if (sitsIn is null || await ToPlaceAsync(sitsIn, false)) await SitAsync(p.Words.ToLowerInvariant()); }
@@ -325,6 +325,10 @@ public sealed partial class AUserAgent
         var home = await WhereAsync() is { } at ? HomeOf(at) : null;
         return (string?)(rooms.FirstOrDefault(r => (string?)r["Building"] == home) ?? rooms.FirstOrDefault())?["Room"];
     }
+
+    // The room to sit in: the one named; else, where a building is named ("the theatre"), its room that has seats.
+    private async Task<string?> SittingRoomAsync(string words) => await RoomNamedAsync(words)
+        ?? (string?)(await PlanAsync()).FirstOrDefault(r => r["Seats"] is JsonArray { Count: > 0 } && (string?)r["BuildingName"] is { Length: > 0 } b && words.Contains(b, StringComparison.OrdinalIgnoreCase))?["Room"];
 
     // Up from the seat, one step in front of it, in the room it is in.
     private async Task StandUpAsync(string seat)

@@ -194,6 +194,10 @@ public sealed class SentenceReader
             if (asked.Count == 0 || !IsVerb(asked[0], any: true) || EnglishVerbs.Of(asked[0].Low)!.Value.Verb is "see" or "have" or "be" or "do" or "learn") return Question("propositionalQuestion", rest, to, context);
             (function, t) = ("request", asked);
         }
+        // "YOU CAN ..." GIVES THE PERMISSION, AND IS AN ORDER (2026-12-29: "you can take any seat" was read as a statement, and nothing was answered)
+        else if (!asks && rest[0].Low == "you" && rest.Count > 2 && rest[1].Low is "can" or "may"
+                 && rest.Skip(2).SkipWhile(x => x.Mark == 1 || Fillers.Contains(x.Low) || x.Low is "now" or "also").ToList() is { Count: > 0 } allowed
+                 && IsVerb(allowed[0], any: true) && EnglishVerbs.Of(allowed[0].Low)!.Value.Verb is not ("see" or "be" or "do" or "learn")) (function, t) = ("request", allowed);
         else if (Regex.IsMatch(plain, @"^i(?: would|'d)? (?:want|need|like) you to ") && rest.FindIndex(x => x.Low == "to") is var from and > 0) (function, t) = ("request", rest[(from + 1)..]);
         // "I WANT TO KNOW ..." asks a question (2026-12-27): what follows is the question, or what is asked about
         else if (Regex.IsMatch(plain, @"^i(?: would|'d)? (?:want|need|wish|like) to know\b") && rest.FindIndex(x => x.Low == "know") is var known and >= 0 && known + 1 < rest.Count)
@@ -611,8 +615,8 @@ public sealed class SentenceReader
         if (Paces(verb, rest) is { } paces) return One(paces);
         switch (verb)
         {
-            case "sit" or "take" or "have" when verb == "sit" || Starts("a", "seat") || Starts("seat"):
-                if (verb != "sit") rest = rest.SkipWhile(x => x.Low is "a" or "seat").ToList();
+            case "sit" or "take" or "have" when verb == "sit" || Starts("a", "seat") || Starts("any", "seat") || Starts("seat"):
+                if (verb != "sit") rest = rest.SkipWhile(x => x.Low is "a" or "any" or "seat").ToList();
                 if (rest.Count > 0 && rest[0].Low == "down") rest = rest[1..];
                 if (rest.Count == 0 || rest is [{ Low: "here" }] || rest is [{ Low: "there" }] && _place is null) return One("sit", said: "sit down");
                 if (rest is [{ Low: "there" }]) { var (p, t) = Thing(rest, me, c, "sit in"); return One("sit in", p, "sit down in " + t); }
