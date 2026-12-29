@@ -25,6 +25,7 @@ public sealed class PlnAim : PgmAim
     public const string LeadsInto = Mmm + "leadsInto", LeadsOutTo = Mmm + "leadsOutTo";
     // The context a place or an Item is in: a Doorway within the Room, a Room within the M-Instance.
     public const string Within = Mmm + "within", PlaceOf = Mmm + "placeOf";
+    public const string AwayFrom = Mmm + "awayFrom";     // the one served is not in that home: nothing that sounds there is heard
 
     private readonly string _goalIn, _stateIn, _rulesIn, _rightsIn, _obstacleIn, _execIn, _onqIn, _auc, _workflow, _nun, _onqOut, _aucOut;
     private readonly Planning _planner;
@@ -192,6 +193,7 @@ public sealed class PlnAim : PgmAim
             else if (kind == OpenState && value == "Open") facts.Add(["open", subject]);
             else if (kind == Within) facts.Add(["within", subject, value]);
             else if (kind == PlaceOf) facts.Add(["placeOf", subject, value]);
+            else if (kind == AwayFrom) facts.Add(["away", subject, value]);
             else if (kind == Serves) { me = subject; human = value; }
             else if (kind == LeadsInto) (door, hall) = (subject, value);
             else if (kind == LeadsOutTo) (door, doorstep) = (subject, value);

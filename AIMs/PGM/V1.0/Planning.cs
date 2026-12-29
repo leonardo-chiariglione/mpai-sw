@@ -50,6 +50,9 @@ public sealed class Planning
             for (var i = 0; i < asking.Count; i++)
                 if (asking[i] is { Action: "GoToAThing" } go && go.Parameters.TryGetValue("to", out var to))
                     asking[i] = (go.Action, new Dictionary<string, string>(go.Parameters) { ["to"] = Named(to, named) });
+            // A PLACE NOT KNOWN IS SAID BY ITS NAME (2026-12-29: "entrance halll" was answered "I do not know how to: go to a place or to a thing")
+            if (asking.FirstOrDefault(x => x.Action == "GoToAThing" && x.Parameters.TryGetValue("to", out var t) && t.Length > 0 && !named.Contains(t)) is { Action: not null } lost)
+                return new Result(null, $"I do not know a place called \"{lost.Parameters["to"]}\"", false, [], []);
             var made = new JsonArray();
             foreach (var a in actions.OfType<JsonObject>())
             {
@@ -91,6 +94,12 @@ public sealed class Planning
             if (EventOf(when) is not { } later) return No("I do not know the event to wait for");
             facts.RemoveWhere(f => f.StartsWith("open|", StringComparison.Ordinal));
             foreach (var a in later["Assume"]!.AsArray()) facts.Add(Key(Filled(Words(a), here)));
+            // WHAT IS WAITED FOR MUST BE HEARD (2026-12-29: Anna waited on the Square for a bell she could not hear): away from the home, the plan goes in first
+            if (later["Reach"] is not null && facts.Any(f => f.StartsWith("away|" + me + "|", StringComparison.Ordinal)))
+            {
+                lines.AddRange(Texts(later["Reach"]).Select(l => l.Replace("?hall", here.GetValueOrDefault("?hall") ?? "?hall")));
+                needs.Add($"MM-Animate \"{here.GetValueOrDefault("?hall")}\"");
+            }
             lines.AddRange(Texts(later["Wait"]));
             waits = true;
         }

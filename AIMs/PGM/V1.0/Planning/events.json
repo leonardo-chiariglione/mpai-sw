@@ -13,6 +13,9 @@
       "Wait": [
         "offer Bell (MMM-EVT-V3.0) from device \"Bell\""
       ],
+      "Reach": [
+        "perform (MMM-PAT-V3.0) MM-Animate At \"?hall\""
+      ],
       "Assume": [
         [
           "at",

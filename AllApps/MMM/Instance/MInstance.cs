@@ -1286,7 +1286,23 @@ public sealed class MInstance
         string TopOf(string l) { for (var d = 0; d < 8 && items.GetValueOrDefault(l)?.Location is { } up; d++) l = up; return l; }
         // ...and what is said on the other side of an open door
         bool ThroughADoor(JsonObject t) => (string?)t["Kind"] == "Speech" && items.TryGetValue((string)t["ID"]!, out var said) && HeardThroughADoor(source, said);
-        var scene = things.Where(t => (Inside(t) || ThroughADoor(t) || DoorOfIt(t)) && Knows(source, (string)t["ID"]!) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
+        // ...AND WHO IS SEEN THROUGH AN OPEN FRONT DOOR (2026-12-29: the street was seen from the hall and the person standing in it was not - a spatial inconsistency): from the room
+        // behind an open front door, what stands outside - on the Square or on a doorstep, a person or a thing; not what sounds there.
+        var looksOut = items.Values.Any(d => d.Kind == "Door" && d.Location == "MVS" && d.Leads == c.At && (string?)d.Properties.GetValueOrDefault("OpenState") != "Closed");
+        bool Outdoors(JsonObject t)
+        {
+            if ((string?)t["Kind"] is "Speech" or "Audio" or "Door" or "Location" or "Screen") return false;
+            var at = (string?)t["At"];
+            for (var depth = 0; depth < 8 && at is not null; depth++)
+            {
+                if (at == "MVS" || at.EndsWith("-Doorstep", StringComparison.Ordinal)) return true;
+                var holder = things.FirstOrDefault(x => (string?)x["ID"] == at);      // a seat, in a car, on the Square
+                if (holder is null || (string?)holder["Kind"] == "Location") return false;
+                at = (string?)holder["At"];
+            }
+            return false;
+        }
+        var scene = things.Where(t => (Inside(t) || ThroughADoor(t) || DoorOfIt(t) || looksOut && Outdoors(t)) && Knows(source, (string)t["ID"]!) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
         var item = new JsonObject
         {
             ["ItemName"] = $"Scene-{c.At}", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID,

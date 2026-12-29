@@ -113,6 +113,8 @@ public sealed partial class AUserAgent
             ["Relation"] = new JsonObject { ["Subject"] = subject, ["Relation"] = relation, ["Object"] = value }, ["Source"] = "captured"
         });
         Is(me_, PlnAim.At, at == doorstep ? doorstep : hall);
+        // away from the home, what sounds in it is not heard: said, so that a plan that waits for the bell goes in first
+        if (at != doorstep && HomeOf(RoomOf(at)) != HomeOf(hall)) Is(me_, PlnAim.AwayFrom, HomeOf(hall) ?? hall);
         Is(me_, PlnAim.Serves, HUserName());
         Is(door, PlnAim.OpenState, IsOpen(door, hall) ? "Open" : "Closed");
         Is(door, PlnAim.LeadsInto, hall);
