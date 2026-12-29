@@ -105,7 +105,15 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         foreach (var to in emails)
         {
             var body = $"Hello,\r\n\r\nI am {user}, the H-User of {from} in the MPAI Metaverse Model, and I invite you to a meeting{(title.Length > 0 ? $" on \"{title}\"" : "")} in the MPAI building, {(start > now ? $"starting at {start:yyyy-MM-dd HH:mm} UTC" : "open now")}.\r\n\r\n" + message +
-                       $"Open Thalia at {address} and register or sign in with this email address ({to}): you are invited, so no further approval is needed. Choose your role, Visitor or Participant: both sit in the meeting. Then press \"MMM meeting\" under Metaverse.\r\n\r\nA reply to this email reaches {from}.\r\n";
+                       // HOW TO COME IN, step by step (2026-12-29: "register or sign in" told somebody new nothing)
+                       $"HOW TO COME IN\r\n\r\n" +
+                       $"1. Open {address}\r\n" +
+                       $"2. If you have a Thalia account with this email address ({to}), sign in. If you do not, press \"I have no account\", give this email address and a password of at least 8 characters, and press Register. " +
+                       "A six-digit code is sent to you: type it within 15 minutes and press \"Make my account\".\r\n" +
+                       "3. Choose Metaverse, then \"MMM meeting\", and press Start.\r\n" +
+                       "4. The first time, give your first name, last name and organisation.\r\n" +
+                       "5. In the MMM, the first time, choose your role and your avatar. Visitor is the quickest. A Participant is also offered two A-Users (assistants), which can be left for later. Both roles sit in the meeting.\r\n\r\n" +
+                       $"You are invited, so no further approval is needed.\r\n\r\nA reply to this email reaches {from}.\r\n";
             try { send(to, subject, body, m.EmailOf(from)); } catch (Exception e) { failed.Add($"{to} ({e.Message})"); }
         }
         return made + $" {user} sent {emails.Count - failed.Count} invitation{(emails.Count - failed.Count == 1 ? "" : "s")}{(failed.Count > 0 ? $"; not sent to {string.Join(", ", failed)}" : "")}.";
