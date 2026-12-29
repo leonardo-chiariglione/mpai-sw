@@ -79,10 +79,10 @@
   /* M3374 (2026-12-27): the categories, the card of the category, its Apps; the first screen is About Thalia beside the sign-in */
   .pcat { width:clamp(280px, 24vw, 400px); padding:12px 18px; border-right:1px solid var(--line); line-height:1.5; } .pcat[hidden] { display:none; } .pcat h3 { margin:0 0 8px; } .pcat p { margin:0 0 10px; }
   /* ONE SIZE FOR EVERY CARD (2026-12-27, the user: "vitally important the size of the fonts in the cards should always be the same"): About Thalia, sign-in, category and App */
-  .pcat, .pabout, .aboutcard .desc, .signpage .card .desc, .pdetail .card .desc { font-size:17px; line-height:1.5; color:var(--ink); }
-  .pcat h3, .aboutcard > b, .signpage .card > b, .pdetail .card .head h3 { font-size:24px; }
+  .pcat, .pabout, .aboutcard .desc, .signpage .card .desc, .pdetail .card .desc { font-size:15px; line-height:1.5; color:var(--ink); }
+  .pcat h3, .aboutcard > b, .signpage .card > b, .pdetail .card .head h3 { font-size:22px; }
   /* and nothing in a card is grey or smaller (2026-12-27, the user: "why do you use grey?") */
-  .pdetail .card :is(.head .id, .label, .status, details, .desc:not(.warning)), .signpage .card :is(label, .desc) { font-size:17px; color:var(--ink); }
+  .pdetail .card :is(.head .id, .label, .status, details, .desc:not(.warning)), .signpage .card :is(label, .desc) { font-size:15px; color:var(--ink); }
   .content:has(.signpage) { width:min(1580px, 100%); }
   .signpage { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; } .signpage > .card:first-child { flex:0 0 auto; width:620px; max-width:100%; } .signpage > .card:last-child { flex:0 1 420px; }
   .picker { display:grid; grid-template-columns:max-content max-content max-content; background:var(--panel); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(10px); }
@@ -93,11 +93,11 @@
   .pickrow > .picker { flex:0 0 auto; max-width:100%; }
   .pickrow > .pdetail { flex:1 1 390px; min-width:min(390px, 100%); }
   .pickrow > .pdetail:not(:empty) { margin-top:0; }
-  .pdetail .card { font-size:17px; gap:12px; padding:18px; }
-  .pdetail .head img { width:52px; height:52px; } .pdetail .head h3 { font-size:24px; } .pdetail .head .id { font-size:14px; }
-  .pdetail .desc { font-size:17px; line-height:1.5; } .pdetail .label { font-size:16px; } .pdetail .status { font-size:16px; white-space:nowrap; }
-  .pdetail button.act, .pdetail a.btn { font-size:16px; padding:8px 18px; } .pdetail button.act.go:not(:disabled) { font-size:19px; padding:9px 34px; }
-  .pdetail details { font-size:15px; }
+  .pdetail .card { font-size:15px; gap:12px; padding:18px; }
+  .pdetail .head img { width:52px; height:52px; } .pdetail .head h3 { font-size:22px; } .pdetail .head .id { font-size:12px; }
+  .pdetail .desc { font-size:15px; line-height:1.5; } .pdetail .label { font-size:14px; } .pdetail .status { font-size:14px; white-space:nowrap; }
+  .pdetail button.act, .pdetail a.btn { font-size:14px; padding:8px 18px; } .pdetail button.act.go:not(:disabled) { font-size:17px; padding:9px 34px; }
+  .pdetail details { font-size:13px; }
   .ptypes { border-right:1px solid var(--line); padding:10px; display:flex; flex-direction:column; gap:4px; background:linear-gradient(180deg,#f4f7ff,#ffffff); }
   .ptype { display:flex; align-items:center; gap:10px; padding:7px 12px 7px 8px; border-radius:11px; cursor:pointer; color:var(--ink); font-weight:600; border:1px solid transparent; transition:background .12s, transform .12s; }
   .ptype span { white-space:nowrap; }      /* a Type is one line: the column is as wide as its longest name */
