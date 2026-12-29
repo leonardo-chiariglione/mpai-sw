@@ -12,7 +12,8 @@
         "The avatar tells you that you are registered, and the App ends.",
         "As the avatar says, your descriptors will be **deleted** 24 hours after you registered them.",
         "Now run **Qualify for access** to be recognised.",
-        "Press Stop to end the App before it has finished."
+        "Press Stop to end the App before it has finished.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "none",

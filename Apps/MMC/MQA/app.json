@@ -13,7 +13,8 @@
         "**Questions you can ask**: what the object is, and general questions about that kind of object, such as what it is used for or what it is made of.",
         "**Questions it cannot answer**: questions about this particular picture beyond what the object is, such as its colour, its number, its position or what is written on it, and objects outside the 80 categories. If it does not know enough, it says what the object is and that it cannot tell more.",
         "The avatar asks whether you want to ask about **another picture**: yes, and you choose the next one; no, and the App ends.",
-        "Press **Stop** to end the App before it has finished."
+        "Press **Stop** to end the App before it has finished.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",

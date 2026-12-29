@@ -11,7 +11,8 @@
         "W and S walk, A and D turn; Q stands up, E sits.",
         "Ask the Secretary for the summary: every participant receives it, in the language each chose.",
         "End the meeting for everyone with the button at the bottom left (two clicks): the Rights end and the Personae go back to the Square. The meeting also ends by itself at its time.",
-        "Press Stop on the App's card to close the server and take the meeting off Tailscale or Cloudflare."
+        "Press Stop on the App's card to close the server and take the meeting off Tailscale or Cloudflare.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",

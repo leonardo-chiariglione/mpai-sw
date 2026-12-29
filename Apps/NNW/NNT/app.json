@@ -16,7 +16,8 @@
         "**The method**: the watermark is **NCT** (No-Constraint Traceability, Institut Mines-Telecom), made available by Institut Mines-Telecom for demonstration only, with the reference software of MPAI-NNW NNT V1.2.",
         "**What it is**: a **demonstration** on a small network and **synthetic chest-like images**, not on a real clinical network. **Do not expect too much**: the numbers show how the test works, not how a real network would behave.",
         "**What not to expect**: results on **your own network or images**: you cannot give them. A strong modification can erase the watermark, and a Payload read back with some Symbols wrong is a normal outcome of the test, not an error.",
-        "**Nothing is kept** of your run: the App keeps no data of yours."
+        "**Nothing is kept** of your run: the App keeps no data of yours.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Warning": "A demonstration with a small network and synthetic chest-like images. The watermark method is NCT, made available by Institut Mines-Telecom for demonstration purposes only.",
     "Keywords": [

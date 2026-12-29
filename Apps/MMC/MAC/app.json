@@ -9,7 +9,8 @@
         "The avatar welcomes you: **look** at the camera.",
         "When asked, **say** a short sentence.",
         "The avatar says whether you are recognised.",
-        "The App then ends; press Stop to end it earlier."
+        "The App then ends; press Stop to end it earlier.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "none",

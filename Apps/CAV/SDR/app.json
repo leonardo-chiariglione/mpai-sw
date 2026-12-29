@@ -14,7 +14,8 @@
         "On arrival the door opens and your Persona gets out. Say **\"CAV, take me out for a ride\"** again for another ride.",
         "The ride is recorded by the CAV in its own data, the CAV's **black box**: it is not yours, and nothing is kept for you.",
         "The MMM is **intermittently persistent**: when it is closed, everything is kept as it was. Every Item, your Persona and those of your A-Users included, is at the same place when the MMM comes back, and no entry or restart moves or resets anybody. Only what is momentary, such as speech being said, is not kept.",
-        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write."
+        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

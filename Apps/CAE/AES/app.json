@@ -16,7 +16,8 @@
         "**The method**: the emotion is produced by a **table of rules** that takes the place of a neural network. It changes how the voice is spoken, not what is said.",
         "**What to expect**: a flat sentence in **English**, a few seconds long, spoken clearly. The same sentence with different emotions lets you hear the difference; a strong degree gives a stronger, less natural result.",
         "**What not to expect**: the result is **not a real actor**: it may sound artificial, and some emotions will be more convincing than others. A noisy recording or a sentence that already has an emotion gives a poor result.",
-        "Press **Stop** to end the App. **Nothing is kept**."
+        "Press **Stop** to end the App. **Nothing is kept**.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

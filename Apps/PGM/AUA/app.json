@@ -12,7 +12,8 @@
         "Or press Speak, speak, press Stop, and then Send command (Speak works only where this machine has speech recognition).",
         "Press Visitor comes and rings the bell, or Visitor comes and knocks, to bring the Visitor.",
         "Press New scene to start again with the door closed.",
-        "Press Stop in Thalia to end the App."
+        "Press Stop in Thalia to end the App.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",

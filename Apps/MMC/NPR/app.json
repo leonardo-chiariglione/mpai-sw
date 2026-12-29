@@ -13,7 +13,8 @@
         "**What to expect**: the App reads the **lines near your click**, not the whole page, and takes the text of the column you clicked. Click **at the top** of the column, on its text, not on a picture or between columns.",
         "**What not to expect**: on a dense page, a poor scan or very small print, words can be **misread**, lines can be **missed**, and text of a neighbouring column can be **mixed in**. Headlines, captions and advertisements may be read badly. It reads **printed English** in Latin script: not handwriting, and not other scripts.",
         "The pages are **kept on the server**: you cannot give a page of your own.",
-        "Press **Stop** to end the App."
+        "Press **Stop** to end the App.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",

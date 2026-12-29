@@ -10,7 +10,8 @@
         "The avatar answers aloud, with a feeling of its own.",
         "Go on talking: the avatar remembers what was said earlier in this conversation.",
         "Press Stop in the App to end the conversation: its memory is discarded, and Start begins a new one.",
-        "Stop on Thalia's stage bar closes the App."
+        "Stop on Thalia's stage bar closes the App.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

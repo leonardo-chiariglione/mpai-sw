@@ -12,7 +12,8 @@
         "The foyer and the auditorium are open to **everybody**: no special Right is needed to see a show. The stage is reserved to the performers' Rights.",
         "The MMM is **intermittently persistent**: when it is closed, everything is kept as it was. Every Item, your Persona and those of your A-Users included, is at the same place when the MMM comes back, and no entry or restart moves or resets anybody. Only what is momentary, such as speech being said, is not kept.",
         "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write.",
-        "To **leave**, say where you want to go, for example: **\"Thalia, take me to my studio\"**. Or press **Stop** on the stage bar: the world keeps everybody where they are."
+        "To **leave**, say where you want to go, for example: **\"Thalia, take me to my studio\"**. Or press **Stop** on the stage bar: the world keeps everybody where they are.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

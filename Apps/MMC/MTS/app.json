@@ -11,7 +11,8 @@
         "The App's languages are English, Italian, Spanish, Portuguese, French and German; Japanese and Chinese are in the list but are not spoken.",
         "**Note**: the first Start may take a minute or two because the Models have to be loaded.",
         "**Privacy**: nothing is kept; what you say and the translations are not stored.",
-        "To end, **press** Stop in the App (Start begins again) or Stop on Thalia's stage bar to close the App."
+        "To end, **press** Stop in the App (Start begins again) or Stop on Thalia's stage bar to close the App.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "normal",

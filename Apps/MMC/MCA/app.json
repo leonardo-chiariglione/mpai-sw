@@ -9,6 +9,7 @@
         "The avatar **answers** aloud.",
         "Go on talking: the avatar **remembers** what was said earlier in this conversation.",
         "Press **Stop** to end the conversation: its memory is discarded, and Start begins a new one.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App.",
         "**Privacy**: no identity is asked for and nothing is kept."
     ],
     "Icon": "icon.svg",

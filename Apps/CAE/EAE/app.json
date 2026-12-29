@@ -8,7 +8,8 @@
         "Press **Separate the voices**: each voice found is given with the direction it comes from, and you can play it. It takes about half a minute.",
         "**The method**: there is no neural network and no language model. The voices are told apart by the **direction** they come from at the microphone array, and the noise is measured where nobody speaks and taken away. The software does not understand what is said and cannot tell a voice from another sound that comes from a direction of its own.",
         "**Limits**: a recording of at most one minute, not a live conference; a small array (the demonstration array is 12 mm in radius); voices from the same direction are not separated. Compressed audio, such as AAC or Opus, may spoil the separation.",
-        "**Demonstration**: the recordings offered are made from real speech placed around an array in a simulated noisy room."
+        "**Demonstration**: the recordings offered are made from real speech placed around an array in a simulated noisy room.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Manual": [
         "Press Start: the App asks its questions in dialog windows of its own, in front of Thalia, and Thalia's stage shows what it is doing.",
@@ -20,7 +21,8 @@
         "The first time, the App is built before it runs, which takes a while; then its Module does the work.",
         "The results are in your Downloads folder, in a folder named by the date and time: the audio scene (each speaker, the direction and when each speaks) and a recording of each speaker; a demonstration also leaves the simulated recording and the array.",
         "The folder opens in Windows; Show the results on Thalia's stage plays the recordings and reads the audio scene.",
-        "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time."
+        "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

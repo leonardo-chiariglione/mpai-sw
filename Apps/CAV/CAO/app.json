@@ -13,7 +13,8 @@
         "Say where you want to go: the Proving Ground, the Roundabout, the Park, the North-West Corner, the South-East Corner or the Taxi Rank.",
         "What the CAV says is shown and spoken; answer it by voice.",
         "On arrival the door opens and your Persona gets out onto the pavement.",
-        "Press Taxi: speaking to stop speaking to the taxi, and close the MMM window to leave."
+        "Press Taxi: speaking to stop speaking to the taxi, and close the MMM window to leave.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

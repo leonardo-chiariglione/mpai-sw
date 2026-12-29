@@ -15,7 +15,8 @@
         "An A-User acts only within its **orders** and its own **Rights**: if what it is told goes against its order or beyond its Rights, it says it may not do that. It never does more than it was told.",
         "**Rights** decide where a User can go. The Metaverse Square, the Atrium, the Library and the Cafe are open to everybody; Participants also have the Members area; Officers also the meeting rooms and the offices of the MPAI building. A place a User has no Right for stays closed to it.",
         "The rooms are those of your villa: **entrance hall** (front door), **living room**, **studio**.",
-        "To leave, press **Stop** on the stage bar: the world keeps everybody where they are."
+        "To leave, press **Stop** on the stage bar: the world keeps everybody where they are.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

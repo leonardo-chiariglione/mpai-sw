@@ -10,7 +10,8 @@
         "**Drag** a sound, or the listener, in the drawing of the room to move it.",
         "**Press** Hear the scene to hear it as the listener does; Room acoustics shows the acoustics of the room; Sound output chooses where and how the scene is played.",
         "**Say** save the scene as a name to keep it: at the next start, what was not saved is deleted and the scene saved last is opened.",
-        "Press **Stop speaking** (or Esc) to silence the avatar; press Stop to end the App."
+        "Press **Stop speaking** (or Esc) to silence the avatar; press Stop to end the App.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",

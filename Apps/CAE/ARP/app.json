@@ -15,7 +15,8 @@
         "The results are the Access Copy and the Preservation Master, in your Downloads folder, in a folder named by the date and time. The demonstration tapes come with the results ARP should give, to compare.",
         "Listen to the tape as digitised and then to the Access Copy: where the speed changed, the Access Copy plays the music at one speed. The Preservation Master keeps the recording as it is, with what was found in it and what was restored.",
         "The folder opens in Windows; Show the results on Thalia's stage lists the files, plays the audio and reads the descriptions.",
-        "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time."
+        "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "WebManual": [
         "The page offers **demonstration tapes**, each with a player for the tape as it was digitised. **Choose** one, or give your own: a **16-bit WAV file** of at most 10 MB, audio alone.",
@@ -24,7 +25,8 @@
         "**What is restored**: a **change of speed** is corrected and **clicks** are repaired. Any other irregularity, a dropout for example, is documented in the table and left as it is.",
         "**Listen** to the tape as digitised and then to the Access Copy: where the speed changed, the Access Copy plays the music at one speed.",
         "**Take** the Access Copy and each file of the Preservation Master, which keeps the recording as it is with what was found in it.",
-        "The page works on the audio alone, **without a film** of the playback head."
+        "The page works on the audio alone, **without a film** of the playback head.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

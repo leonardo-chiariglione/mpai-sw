@@ -5,7 +5,8 @@
     "Manual": [
         "Start the language model (Ollama) on this PC.",
         "Run the program in Apps/PGM/HCI/Client.",
-        "Type what you say to the CAV and press Enter; an empty line ends."
+        "Type what you say to the CAV and press Enter; an empty line ends.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "0.1",

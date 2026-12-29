@@ -14,7 +14,8 @@
         "**The method**: the App measures **how the model is spoken** (its prosody: the pitch, the rhythm, the loudness) and applies it to your sentence. Your sentence keeps its words and its voice.",
         "**What to expect**: a flat sentence and a model with a **clear emotion**, in **English**. The better the model shows the emotion, the better the result.",
         "**What not to expect**: the result is **not the voice of the model**, and it does not make a flat voice into an actor: a weak or noisy model, or a model whose emotion you name wrongly, gives a poor result.",
-        "Press **Stop** to end the App. **Nothing is kept**."
+        "Press **Stop** to end the App. **Nothing is kept**.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

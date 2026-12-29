@@ -15,7 +15,8 @@
         "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write.",
         "The MMM is **intermittently persistent**: when it is closed, everything is kept as it was. Every Item, your Persona and those of your A-Users included, is at the same place when the MMM comes back, and no entry or restart moves or resets anybody. Only what is momentary, such as speech being said, is not kept.",
         "When the meeting ends, the people who took part hold no more **Rights** in the room: the Rights were given for the meeting only.",
-        "To leave, press **Stop** on the stage bar: the world keeps everybody where they are."
+        "To leave, press **Stop** on the stage bar: the world keeps everybody where they are.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

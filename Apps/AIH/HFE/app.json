@@ -4,7 +4,8 @@
     "WebManual": [
         "**Choose the AIM.** Currently only a Fall detection AIM is available. It is taken from the MPAI Store and run on the server. Other AIMs will be added later.",
         "**Choose the data.** Two selections should be made (note that these are public data sets, not data of yours). The data set is a collection of health recordings made in one of two studies, Erciyes and UMAFall. The number in brackets indicates the number of End Users it contains. The End User is one person who took part in the selected study. People are shown only by a number, never by name. Your Front End uses the recordings of that one End User.",
-        "**Join the next round.** A round is one step of federated learning. When the round starts, each Front End that has joined trains the neural network inside the AIM with the data it has chosen, and sends the trained AIM back. The Health Back End combines the neural networks it has collected into an improved one and uploads the improved AIM to the MPAI Store. The Manager sets when the round starts. Until then you can change your choice or withdraw."
+        "**Join the next round.** A round is one step of federated learning. When the round starts, each Front End that has joined trains the neural network inside the AIM with the data it has chosen, and sends the trained AIM back. The Health Back End combines the neural networks it has collected into an improved one and uploads the improved AIM to the MPAI Store. The Manager sets when the round starts. Until then you can change your choice or withdraw.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Warning": "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.",
     "Icon": "icon.svg",

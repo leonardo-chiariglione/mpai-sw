@@ -8,7 +8,8 @@
         "Watch the two venues: the line below them gives the Cue, where its Condition comes from and the Condition met.",
         "The audience is heard, not drawn.",
         "When the show is over, the last picture stays on the screen.",
-        "Press Close (top right) to end the App; Stop in Thalia also ends it."
+        "Press Close (top right) to end the App; Stop in Thalia also ends it.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

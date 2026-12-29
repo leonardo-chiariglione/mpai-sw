@@ -10,7 +10,8 @@
         "The stage shows what the App is doing and, for each turn, what the machine says and how it feels; the machine also says its answer aloud.",
         "At the end, the folder of the answers opens in your Downloads folder (a folder for each run), with the Portable Avatar and the spoken answer of each turn.",
         "Press \"Show the results\" on the stage to play the answers and read the Portable Avatars in Thalia.",
-        "Press Stop on Thalia's stage bar to end the App earlier."
+        "Press Stop on Thalia's stage bar to end the App earlier.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",

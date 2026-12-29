@@ -13,7 +13,8 @@
         "**Questions you can ask**: short questions about what is visible, such as what the picture shows, how many people or things there are, what colour something is, whether something is there, what someone is doing. Expect an answer of a word or a few words.",
         "**Questions it cannot answer well**: questions that need reading small text, knowing who a person is, counting many things, judging, explaining or reasoning, or knowledge that the picture does not show. It may answer anyway, and the answer may be wrong.",
         "The avatar asks whether you want to ask about **another picture**: yes, and you choose the next one; no, and the App ends.",
-        "Press **Stop** to end the App before it has finished."
+        "Press **Stop** to end the App before it has finished.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",

@@ -11,7 +11,8 @@
         "In the Organiser panel: **Secretary** on or off decides whether the minutes are taken; **Ask to leave** removes a participant.",
         "The minutes and the chat are on the right; everybody sees the minutes grow.",
         "**End the conference**: everybody sees the minutes and can download them; your copy is kept in your Downloads folder.",
-        "Press **Stop** on the App's card to close the server: nobody can join any more. One conference is held at a time."
+        "Press **Stop** on the App's card to close the server: nobody can join any more. One conference is held at a time.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",

@@ -14,7 +14,8 @@
         "**The models**: each network is a neural voice generator **trained on minutes of one speaker**, from 1 to 60. The more minutes it heard, the closer its voice is expected to be to hers; LJ-00min has not heard her at all.",
         "**What to expect**: **English** speech of the **same speaker** (the LJ Speech reader), and a table that gives the **words said** in each damaged section. The sections have to be right: if the words are wrong, the restored words are wrong.",
         "**What not to expect**: it does **not recognise** the lost words: **you give them**. It does not restore **another speaker**, and a network trained on little speech sounds less like her. The restored words may sound different from the rest of the recording.",
-        "Press **Stop** to end the App. **Nothing is kept**."
+        "Press **Stop** to end the App. **Nothing is kept**.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.1",

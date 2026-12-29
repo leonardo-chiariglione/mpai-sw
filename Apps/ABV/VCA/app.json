@@ -10,7 +10,8 @@
         "Speak: the others hear you from your seat. **Mute** silences your microphone; the chat is on the right.",
         "Drag with the mouse, or use the arrow keys, to look left or right.",
         "When the organiser ends the conference, the minutes are shown: **Download the minutes** keeps them.",
-        "**Leave** takes you out of the conference at any time."
+        "**Leave** takes you out of the conference at any time.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",

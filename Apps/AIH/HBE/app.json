@@ -4,7 +4,8 @@
     "WebManual": [
         "You see the **status** of the next round: waiting, scheduled, running or closed.",
         "You see **when** the round starts and **how many** Health Front Ends have joined it. Nobody is named.",
-        "Only the **Manager** sets the time of the round."
+        "Only the **Manager** sets the time of the round.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Warning": "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.",
     "Icon": "icon.svg",

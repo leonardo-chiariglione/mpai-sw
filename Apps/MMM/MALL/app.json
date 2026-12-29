@@ -12,7 +12,8 @@
         "Say **\"I'll take it\"** or **\"I'll leave it\"**.",
         "All you can say, with examples: https://mpai.community/standards/mpai-thl/v1-0/examples/",
         "To leave, say where you want to go, for example **\"Leo, go home\"**.",
-        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write."
+        "Press **Voice** under the avatar to speak (it must be blue: the microphone is opened only then) or **Text** to write.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Icon": "icon.svg",
     "Version": "1.0",
