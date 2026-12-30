@@ -270,13 +270,14 @@ else
 // THE PASSENGER ON BOARD (2026-11-28, the author: "make my persona get in"): its Persona sits in the taxi, and this Process - with the Right its User gave it for the ride - moves the
 // Persona with the taxi, at the seat, each time it moves the taxi.
 var ride = new Ride();
-// An announcement to the passenger on board: its words, and its speech when the TTS gives it.
-async Task Announce(string text)
+// An announcement to the passenger on board: its words, and its speech when the TTS gives it. Returns how long the speech lasts, in seconds.
+async Task<double> Announce(string text)
 {
-    if (ride.Riders.IsEmpty) return;
+    if (ride.Riders.IsEmpty) return 0;
     var say = new JsonObject { ["Say"] = text };
     if (await Task.Run(() => Announcement(root, text)) is { } pcm) say["Speech"] = Convert.ToBase64String(pcm);
     foreach (var to in ride.Riders.Keys) Console.WriteLine($"  announced to {to}: '{text}' ({await ride.Tell(process, to, (JsonObject)say.DeepClone())})");
+    return say["Speech"] is { } speech ? Convert.FromBase64String((string)speech!).Length / 32000.0 : 0;      // 16 kHz, 16-bit mono
 }
 (double X, double Y, double Yaw) SeatOf((double X, double Y, double Yaw) taxi, Rider rider) { var s = Taxis.Beside(taxi.X, taxi.Y, taxi.Yaw, rider.Seat); return (s.X, s.Y, taxi.Yaw); }
 var moving = new CancellationTokenSource();
@@ -649,9 +650,13 @@ finally
     {
         // ARRIVED: the door opens and every passenger is told; its User takes its Persona out and says "out". One that says nothing in two minutes is set down on the pavement
         // beside the door by this Process - which still has the Right for its ride.
+        // THE CAV SAYS WHERE IT HAS COME BEFORE ANYBODY IS PUT OUT (2026-12-30: its own owner was set down at once, without a word). The door opens when it has said it.
+        double toGo; lock (sim) toGo = sim.Path.Length - sim.EgoS;
+        var lasts = await Announce(toGo <= 15 ? $"We have arrived at {to}." : "We have stopped here.");
+        await Task.Delay(TimeSpan.FromSeconds(lasts > 0 ? lasts + 1 : 0));
         await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
         var here = latest ?? Pose(sim);
-        // the arrival is said by the CAV (N-70); the door is this program's: it says only that
+        // the arrival is said above; here only the door
         foreach (var user in ride.Riders.Keys)
         {
             await ride.Tell(process, user, new JsonObject { ["Say"] = "The door is open: you may get out.", ["Arrived"] = true });
