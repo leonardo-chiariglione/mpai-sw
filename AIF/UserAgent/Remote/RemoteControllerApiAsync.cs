@@ -56,6 +56,9 @@ public sealed class RemoteControllerApiAsync : IAsyncControllerApi, IAsyncDispos
             this.http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
     }
 
+    // A PAGE CAN BE CLOSED before any code of its own runs: it is told of each SCI made (true) and deleted (false), so that it can delete those left when it goes.
+    public static Func<string, bool, Task>? SessionChanged { get; set; }
+
     private async Task<string> ControllerAsync()
     {
         if (controllerId is not null) return controllerId;
@@ -76,6 +79,7 @@ public sealed class RemoteControllerApiAsync : IAsyncControllerApi, IAsyncDispos
         if (json["anchor"] is JsonObject anchor && (string?)anchor["Header"] == "PTF-TRA-V1.0" && (string?)anchor["PublicKey"]?["KeyValue"] is { } spki)
             sciKey = await KeyFromSpki(Convert.FromHexString(spki));
         Credential = json["credential"] as JsonObject;
+        if (SessionChanged is { } made) await made($"{prefix.TrimStart('/')}/Controller/{controllerId}", true);
         return controllerId;
     }
 
@@ -89,6 +93,7 @@ public sealed class RemoteControllerApiAsync : IAsyncControllerApi, IAsyncDispos
         {
             using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(5));
             await http.DeleteAsync($"{prefix.TrimStart('/')}/Controller/{id}", limit.Token);
+            if (SessionChanged is { } gone) await gone($"{prefix.TrimStart('/')}/Controller/{id}", false);
         }
         catch { /* a Controller that is gone holds nothing to release */ }
         modules.Clear();

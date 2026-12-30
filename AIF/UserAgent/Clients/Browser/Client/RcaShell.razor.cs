@@ -290,7 +290,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             var workflow = new WorkflowReader().Read(text);
             if (appId != "MAS") _sourceLanguage = null;
 
-            // AN APP RUNS UNDER A CONTROLLER OF ITS OWN, kept for when it is chosen again.
+            // AN APP RUNS UNDER A CONTROLLER OF ITS OWN, until it ends.
             if (!_controllers.TryGetValue(appId, out var north))
                 _controllers[appId] = north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
 
@@ -309,6 +309,8 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             finally
             {
                 _appStopping = null;
+                // THE APP HAS ENDED: its Controller Instance is deleted (MPAI-MAS V1.1, API 4.2); the next run makes a new one. MPAI-MAS itself stays.
+                if (appId != "MAS" && _controllers.Remove(appId, out var ended) && ended is IAsyncDisposable release) await release.DisposeAsync();
                 // THE LANGUAGE AN APP WAS GIVEN IS THAT APP'S: what the person says to
                 // MPAI-MAS after it is in no language chosen for it.
                 if (appId != "MAS") _sourceLanguage = null;

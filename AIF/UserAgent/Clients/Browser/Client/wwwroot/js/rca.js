@@ -91,6 +91,15 @@ window.rca = (() => {
   // PRESENT WHILE OPEN, GONE WHEN CLOSED. The Service counts this client while it
   // hears from it: a request every 30 seconds keeps it counted, and closing or
   // reloading the page says goodbye - with keepalive, so the request outlives the page.
+  // THE CONTROLLER INSTANCES THIS PAGE HAS MADE and not yet deleted (MPAI-MAS V1.1, API 4.2). A page that is closed, or blanked by Thalia's Stop, runs no code of
+  // its App's: they are deleted here, with keepalive, so that the requests outlive the page.
+  const sessions = new Set();
+  function session(path, open) { if (open) sessions.add(path); else sessions.delete(path); }
+  window.addEventListener('pagehide', () => {
+    for (const path of sessions) try { fetch(path, { method: 'DELETE', keepalive: true }); } catch (e) {}
+    sessions.clear();
+  });
+
   let presenceTimer = null;
   function presence(clientId) {
     const headers = { 'MPAI-Client': clientId };
@@ -157,5 +166,5 @@ window.rca = (() => {
   function localTime(iso) { return new Date(iso).toLocaleString([], { dateStyle: 'full', timeStyle: 'short' }); }
   function localInput(iso) { const d = new Date(iso), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function toUtc(local) { const t = Date.parse(local); return isNaN(t) ? '' : new Date(t).toISOString(); }
-  return { mmmStart, localTime, localInput, toUtc, paneWords, paneListen, stopWav, renderScene, playScene, stopScene, svgPoint, unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
+  return { session, mmmStart, localTime, localInput, toUtc, paneWords, paneListen, stopWav, renderScene, playScene, stopScene, svgPoint, unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
 })();

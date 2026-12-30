@@ -1,3 +1,4 @@
+using Microsoft.JSInterop;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Mpai.RcaWeb;
 
@@ -25,4 +26,10 @@ builder.Services.AddScoped(_ =>
 AppDomain.CurrentDomain.UnhandledException += (_, e) => Console.Error.WriteLine("UNHANDLED: " + e.ExceptionObject);
 TaskScheduler.UnobservedTaskException += (_, e) => { Console.Error.WriteLine("UNOBSERVED: " + e.Exception); e.SetObserved(); };
 
-await builder.Build().RunAsync();
+var host = builder.Build();
+
+// The page's script is told of each Controller Instance, to delete those left when the page goes.
+var js = host.Services.GetRequiredService<Microsoft.JSInterop.IJSRuntime>();
+Mpai.Mas.Client.RemoteControllerApiAsync.SessionChanged = (path, open) => js.InvokeVoidAsync("rca.session", path, open).AsTask();
+
+await host.RunAsync();
