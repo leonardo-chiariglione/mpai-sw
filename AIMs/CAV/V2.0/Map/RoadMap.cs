@@ -124,12 +124,20 @@ public sealed class RoadMap
     public JsonObject ToGeoJson()
     {
         JsonArray Position(WayPoint w) { var (lat, lon) = Geodetic(w.East, w.North); return new JsonArray(Math.Round(lon, 8), Math.Round(lat, 8)); }
+        // A PLACE KEEPS ITS OTHER NAMES (2026-12-30: "take me to the Proving Ground" was not understood - the map carried "Entrance Plaza" alone)
+        JsonObject Properties(WayPoint w)
+        {
+            var p = new JsonObject { ["WayPointID"] = w.Id };
+            if (w.Name is not null) p["Name"] = w.Name;
+            if (w.Aliases is { Count: > 0 } a) p["Aliases"] = new JsonArray(a.Select(x => (JsonNode)x).ToArray());
+            return p;
+        }
         var features = new JsonArray();
         foreach (var w in WayPoints)
             features.Add(new JsonObject
             {
                 ["type"] = "Feature", ["geometry"] = new JsonObject { ["type"] = "Point", ["coordinates"] = Position(w) },
-                ["properties"] = w.Name is null ? new JsonObject { ["WayPointID"] = w.Id } : new JsonObject { ["WayPointID"] = w.Id, ["Name"] = w.Name }
+                ["properties"] = Properties(w)
             });
         foreach (var s in Segments)
             features.Add(new JsonObject
@@ -163,7 +171,7 @@ public sealed class RoadMap
             var (lon, lat) = ((double)c[0]!, (double)c[1]!);
             return new WayPoint((string)f["properties"]!["WayPointID"]!,
                 Math.Round((lon - lon0) * Math.PI / 180 * earth * Math.Cos(lat0 * Math.PI / 180), 3), Math.Round((lat - lat0) * Math.PI / 180 * earth, 3),
-                (string?)f["properties"]!["Name"]);
+                (string?)f["properties"]!["Name"], (f["properties"]!["Aliases"] as JsonArray)?.Select(a => (string)a!).ToList());
         }).ToList();
         var segments = features.Where(f => (string)f!["geometry"]!["type"]! == "LineString").Select(f =>
         {
