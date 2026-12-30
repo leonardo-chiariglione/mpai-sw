@@ -80,6 +80,7 @@ public sealed class CavWorld : IDisposable
     public Simulation Sim => sim;
     // What follows each step of the world, under its lock: where the vehicle now is goes elsewhere too (the Vehicle Item of an M-Instance the CAV drives in).
     public Action<Simulation>? Stepped { get; set; }
+    public bool Camera { get; set; } = true;     // false: no camera picture is drawn - a CAV whose devices would throw it away (City.orch)
     // A CAV WITH NO TRIP UNDER WAY TAKES NO PROCESSOR (2026-12-29: waiting, it sensed and perceived frame after frame, on two cores): where AtRest says so (no trip under way - never at a light on the
     // way) and nobody has spoken for a minute, no frame is made until somebody speaks, the vehicle moves or Wake is called.
     public Func<Simulation, bool>? AtRest { get; init; }
@@ -159,7 +160,7 @@ public sealed class CavWorld : IDisposable
                     lock (w.sim)
                     {
                         if (w.sim.Collided || w.steps >= w.maxSteps || w.safe || (w.endCue is null ? w.sim.Arrived : w.arrivedAt is not null)) break;
-                        sensed = w.sim.Sense();
+                        sensed = w.sim.Sense(w.Camera);
                         lock (w.gate) w.overLimit = Math.Max(w.overLimit, (double)sensed.Truth["Ego"]!["Speed"]! - (double)sensed.Truth["Ego"]!["SpeedLimit"]!);
                     }
                     foreach (var r in responses) yield return r;
