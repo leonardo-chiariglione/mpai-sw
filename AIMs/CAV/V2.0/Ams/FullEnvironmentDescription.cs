@@ -14,9 +14,9 @@ namespace Mpai.Cav.Ams;
 // lane to its left. The Full Environment Descriptors V2.0, at the instant of the
 // Basic Environment Descriptors they were made from, one for each of them.
 //
-// THE REMOTE CAVs (M3241 3.3). A CAV given its identity (the setting CAVID) sends its
-// Full Environment Descriptors - what it perceives itself - to the CAVs in range, as
-// an Ego-Remote AMS Message Response, at most one each SendEvery ms. What another CAV
+// THE REMOTE CAVs (M3241 3.3). A CAV given its identity (the setting CAVID) tells the others, unasked, only what CAV-TEC V2.0 gives it to tell: a Sender Info message - its identifier and
+// the Trajectory it intends to adopt - at most one each SendEvery ms. The Trajectory begins where it is: from it the CAV that hears places the sender. (2026-12-30: it had also sent its own
+// Full Environment Descriptors unasked, red lights with them; those are the Response to a Request, which no CAV here makes yet.) What another CAV
 // sends is placed on the map as this CAV's own are: each object where the other CAV
 // says it is - that CAV's Spatial Attitude and the object's place relative to it,
 // on the map's frame both share - predicted by its velocity to this instant; marked
@@ -75,7 +75,6 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
             var fed = Describe(json);
             await ports.WriteAsync(AmsTypes.Fed, 1, fed.ToJsonString());
             await ports.WriteAsync(AmsTypes.Bms, 1, SceneDescriptors(fed).ToJsonString());
-            if (ToSend(fed) is { } message) await ports.WriteAsync(Remote, 1, message.ToJsonString());
         }
     }
 
@@ -125,6 +124,11 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
                 if (!intended.ContainsKey(sender)) Console.WriteLine($"CAVs: first report from {sender} - where it is going.");     // the log says that reports arrive, not only that CAVs are linked
                 intended[sender] = said.DeepClone();
                 clockOffset[sender] = receipt && ownMs != 0 ? ownMs - AmsTypes.Ms(message["EgoRemoteAMSMessageTime"]) : 0;
+                // WHERE THE SENDER IS: where its Trajectory begins (unless a Response of its own has told more)
+                if ((!reported.ContainsKey(sender) || placed.Contains(sender)) && WhereBegins(said, AmsTypes.Ms(message["EgoRemoteAMSMessageTime"]), sender) is { } there)
+                {
+                    reported[sender] = there; heardAt[sender] = Environment.TickCount64; placed.Add(sender);
+                }
             }
             return null;
         }
@@ -135,11 +139,32 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
         {
             reported[from] = fed;
             heardAt[from] = Environment.TickCount64;
+            placed.Remove(from);
         }
         return null;
     }
 
     private long? lastIntention;
+    // The sender of a Trajectory as a thing that is there: at its first point, heading where it moves - or, standing, where the Trajectory goes next - and with no object of its own.
+    private readonly HashSet<string> placed = new(StringComparer.Ordinal);      // those placed by their Trajectory
+    private static JsonNode? WhereBegins(JsonNode trajectory, long ms, string sender)
+    {
+        var points = (trajectory["Trajectory"]?.AsArray() ?? []).Select(q => q?["ExpectedSpaceTime"]?["SpatialAttitude1"]?["Position"]).Where(q => q is not null && EssJson.Vector(q["CartPosition"]) is not null).ToList();
+        if (points.Count == 0) return null;
+        var at = EssJson.Vector(points[0]!["CartPosition"])!.Value;
+        var v = EssJson.Vector(points[0]!["CartVelocity"]) ?? (0, 0, 0);
+        var (dx, dy) = (v.X, v.Y);
+        if (Math.Sqrt(dx * dx + dy * dy) < 0.1) { var next = EssJson.Vector(points[^1]!["CartPosition"])!.Value; (dx, dy) = (next.X - at.X, next.Y - at.Y); }
+        var id = $"{sender}-{ms}";
+        var orientation = new JsonObject { ["Header"] = "OSD-OOR-V1.5", ["OrientationID"] = id + "-O", ["Orientation"] = EssJson.YawPitchRoll(Math.Atan2(dy, dx) * 180 / Math.PI) };
+        return new JsonObject
+        {
+            ["FullEnvironmentDescriptorsTime"] = EssJson.SimpleTime(id + "-T", ms),
+            ["EgoSpatialAttitude"] = EssJson.Attitude(id, ms, (at.X, at.Y, 0), (1, 1, 1), (v.X, v.Y, 0), orientation, EssJson.EnuQualifier("the origin of the Offline Map of the CAV")),
+            ["FullEnvironmentObjects"] = new JsonArray()
+        };
+    }
+
     public JsonObject? Intention(JsonNode trajectory)
     {
         var ms = AmsTypes.Ms(trajectory["TrajectoryTime"]);
