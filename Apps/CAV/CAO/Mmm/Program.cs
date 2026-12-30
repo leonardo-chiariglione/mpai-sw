@@ -1039,8 +1039,13 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                     else if (hci is not null && await hci.TakesAsync(words, from)) Console.WriteLine($"  {from}: {words} (written, for the HCI A-User)");
                     else
                     {
-                        cabin.Hear(from, Passenger(Root(), words, "en_GB-alan-medium"));
-                        Console.WriteLine($"  {from}: {words} (written)");
+                        // A ROUTE NAMED BY ITS NUMBER IS CHOSEN (2026-12-30: "coose the second route" was only said back and waited for a yes): however the verb is typed, or with none,
+                        // the CAV hears the words that choose it - unless a question is asked or the Route is refused.
+                        var pick = System.Text.RegularExpressions.Regex.Match(words, @"^(?!\s*(how|what|why|which|is|are|does|do|where|when|can|could|tell)\b)(?!.*(\?|\bnot\b|n't\b)).*?\b(first|second|third|fourth|other)\s+(?:proposed\s+)?(?:route|one)\b",
+                                                                            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                        var heardAs = pick.Success ? $"Take the {pick.Groups[3].Value.ToLowerInvariant()} route." : words;
+                        cabin.Hear(from, Passenger(Root(), heardAs, "en_GB-alan-medium"));
+                        Console.WriteLine($"  {from}: {words} (written{(pick.Success ? $", heard as \"{heardAs}\"" : "")})");
                     }
                 }
                 // NOT YET ON BOARD, THE FARE PAID (2026-12-10, "Taxi, take me to ..." said beside the taxi): kept, and the passenger is asked to get on - it touches the door
