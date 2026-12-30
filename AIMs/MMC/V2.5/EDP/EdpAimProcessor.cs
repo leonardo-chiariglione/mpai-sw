@@ -198,6 +198,8 @@ public sealed class EdpAimProcessor : IAimProcessor
         if (news.Count == 0) return none;
 
         const char Nl = (char)10;
+        // WHAT IS TO BE SAID AS IT IS (2026-12-30): an item whose ItemID ends in "/said" carries the very words; where such items are news, they are the whole message and no language model words it
+        var asItIs = now.Where(kv => kv.Key.EndsWith("/said", StringComparison.Ordinal) && (!before!.TryGetValue(kv.Key, out var had) || had != kv.Value)).Select(kv => kv.Value).ToList();
         var system =
             $"You are {_persona}, a courteous conversational machine. Something has just changed in what you are part of, and you tell the person aloud, without being asked. " +
             "Say it in one or two short, plain sentences, from the facts given and nothing else: never add a place, a time, a distance or a fact that is not in them; say the numbers as they are, rounded as a person would say them. " +
@@ -207,7 +209,8 @@ public sealed class EdpAimProcessor : IAimProcessor
         prompt.AppendLine("What is new:");
         foreach (var n in news) prompt.AppendLine("- " + n);
         string reply;
-        try { reply = _llm.ChatAsync(system, prompt.ToString()).GetAwaiter().GetResult().Trim(); }
+        if (asItIs.Count > 0) { news = asItIs; reply = string.Join(" ", asItIs); }
+        else try { reply = _llm.ChatAsync(system, prompt.ToString()).GetAwaiter().GetResult().Trim(); }
         catch (Exception ex) { AimLog.Write(_instanceId, $"[news] the language model did not answer ({ex.Message}): the facts are said as they are"); reply = string.Join(" ", news); }
         if (reply.Length == 0) reply = string.Join(" ", news);
         // NO NAME LOST (2026-12-05): "The car has arrived at the Central Station." was said "It has arrived." - the place, what the news is about, gone. A word of the facts written

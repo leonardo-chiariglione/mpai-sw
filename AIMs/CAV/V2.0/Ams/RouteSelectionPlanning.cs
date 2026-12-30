@@ -102,6 +102,8 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
         };
     }
 
+    private string SaidOf(int index, IReadOnlyList<RoadSegment> route) => $"Route {index + 1}: {map!.TravelTime(route):0} seconds.";
+
     // The knowledge of now: that of the map, the Routes proposed, the state of the Route driven.
     private JsonObject Now()
     {
@@ -113,6 +115,10 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
             var (id, segments) = candidates[i];
             items.Add(RouteItem(id, i, Named(destination!), segments.Sum(s => map!.Length(s)), map!.TravelTime(segments), criteriaOf.GetValueOrDefault(id)));
         }
+        // WHAT IS SAID OF THE ROUTES PROPOSED (2026-12-30: "It would be sufficient to say route 1 (not RTE0001) xx s and route 2 yy s"): an item the conversation says as it is; the distance and the
+        // kind of each Route stay in its own item, for when the passenger asks
+        for (var i = 0; i < candidates.Count; i++) items.Add(new JsonObject { ["ItemID"] = candidates[i].Item1 + "/said", ["Source"] = AmsTypes.Hci, ["Text"] = SaidOf(i, candidates[i].Item2) });
+        if (candidates.Count > 0 && note is not null) items.Add(new JsonObject { ["ItemID"] = "RouteNote/said", ["Source"] = AmsTypes.Hci, ["Text"] = note });
         if (candidates.Count > 0) items.Add(ChoiceItem(candidates.Count));
         if (note is not null) items.Add(new JsonObject { ["ItemID"] = "RouteNote", ["Source"] = AmsTypes.Hci, ["Text"] = note });
         if (status is not null && destination is not null) items.Add(StateItem(status, Named(destination), routeId));

@@ -100,11 +100,10 @@ public sealed partial class RouteSelectionPlanning
         string words;
         if (amsMessage["RouteList"] is JsonArray list)
             words = list.Count == 0 ? $"There is no route to the {Named(destination)}."
-                : string.Join(' ', candidates.Select((c, i) => (string?)RouteItem(c.Id, i, Named(destination), c.Segments.Sum(s => map!.Length(s)), map!.TravelTime(c.Segments), criteriaOf.GetValueOrDefault(c.Id))["Text"])) + (note is null ? "" : " " + note);
+                : string.Join(' ', candidates.Select((c, i) => SaidOf(i, c.Segments))) + (note is null ? "" : " " + note);
         else if ((string?)amsMessage["RouteStatus"]?["Status"] is { } state)
             words = (string)StateItem(state, Named(destination), routeId)["Text"]!;
         else return;
-        words = Regex.Replace(words, @"Route RTE\d+, proposed", "A route");
         var id = $"PA-RSP{++messages:D4}";
         await Send(ports, ms, new JsonObject
         {
