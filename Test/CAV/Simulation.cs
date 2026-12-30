@@ -126,6 +126,14 @@ public sealed class Simulation
 
     public sealed record Sensed(IReadOnlyList<(string DataType, string Json)> Messages, JsonObject Truth, long FrameMs);
 
+    private List<(ScenarioVehicle Spec, double Ahead)> InView() => others.Select(o => (o.Spec, Ahead: o.S - EgoS - VehicleLength)).Where(o => o.Ahead > 2 && o.Ahead < 90)
+        .Concat(StopLines.Select(l => (Spec: LineLook(l.Key), Ahead: l.Value - EgoS - VehicleLength / 2)).Where(o => o.Ahead > 0.3 && o.Ahead < 90)).ToList();
+
+    // WHAT STANDS OR GOES AHEAD, without a picture (2026-12-30: a CAV with no passenger went through red lights): what the camera would be shown - each vehicle and each stop line, how far ahead,
+    // how far left, and its own speed. For a CAV that draws no picture.
+    public IReadOnlyList<(string Id, double Ahead, double Left, double Speed)> Ahead() => InView()
+        .Select(o => (o.Spec.Id, o.Ahead, -o.Spec.LaneAt(Time) * RoadMap.LaneWidth + EgoOffset, others.FirstOrDefault(x => x.Spec == o.Spec).Speed)).ToList();
+
     // camera: false where nothing looks at the frame (perfect perception): the
     // Messages then have none, and the truth's boxes are empty.
     public Sensed Sense(bool camera = true)
@@ -151,8 +159,7 @@ public sealed class Simulation
         // Positions are of each vehicle's centre; the camera is at the ego's front, so
         // it sees another's rear at the distance between centres less a length -
         // for a vehicle in the ego's lane, the gap between them.
-        var inView = others.Select(o => (o.Spec, Ahead: o.S - EgoS - VehicleLength)).Where(o => o.Ahead > 2 && o.Ahead < 90)
-                           .Concat(StopLines.Select(l => (Spec: LineLook(l.Key), Ahead: l.Value - EgoS - VehicleLength / 2)).Where(o => o.Ahead > 0.3 && o.Ahead < 90)).ToList();
+        var inView = InView();
         var boxes = new (int X, int Y, int W, int H)[inView.Count];
         if (camera)
         {

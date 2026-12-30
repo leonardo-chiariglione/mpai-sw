@@ -122,6 +122,7 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
         {
             if (sender != cav)
             {
+                if (!intended.ContainsKey(sender)) Console.WriteLine($"CAVs: first report from {sender} - where it is going.");     // the log says that reports arrive, not only that CAVs are linked
                 intended[sender] = said.DeepClone();
                 clockOffset[sender] = receipt && ownMs != 0 ? ownMs - AmsTypes.Ms(message["EgoRemoteAMSMessageTime"]) : 0;
             }

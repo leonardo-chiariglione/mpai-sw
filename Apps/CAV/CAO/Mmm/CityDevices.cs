@@ -10,7 +10,7 @@ using Mpai.Ua;
 
 namespace Mpai.Cav.Mmm;
 
-// THE DEVICES OF A CAV WITH NO PASSENGER (City.orch): the vehicle without its camera and GNSS; at each of its frames, where it is - a Basic Environment Descriptors with no object,
+// THE DEVICES OF A CAV WITH NO PASSENGER (City.orch): the vehicle without its camera and GNSS; at each of its frames, where it is - a Basic Environment Descriptors with the red lights and vehicles ahead,
 // from the position MMM Geometry gave when the drive began and the vehicle's own motion since; and the order of the Taxi Co. service: the Route to the destination, to be driven.
 public sealed class CityDevices
 {
@@ -35,8 +35,10 @@ public sealed class CityDevices
     private string Where(Simulation sim)
     {
         double east, north, yaw, speed; long ms;
+        IReadOnlyList<(string Id, double Ahead, double Left, double Speed)> seen;
         lock (sim)
         {
+            seen = sim.Ahead();
             (east, north, yaw, speed) = (sim.Mechanics!.East, sim.Mechanics!.North, sim.Mechanics!.Heading, sim.EgoSpeed);
             ms = (sim.Start + TimeSpan.FromSeconds(sim.Time)).ToUnixTimeMilliseconds();
         }
@@ -48,7 +50,15 @@ public sealed class CityDevices
             ["BasicEnvironmentDescriptorsTime"] = EssJson.SimpleTime(id + "-T", ms),
             ["EgoSpatialAttitude"] = EssJson.Attitude(id + "-ego", ms, (east, north, 0), (1, 1, 1), (speed * Math.Cos(yaw), speed * Math.Sin(yaw), 0), heading,
                                                       EssJson.EnuQualifier("the origin of the Offline Map of the CAV")),
-            ["BasicEnvironmentObjectCount"] = 0, ["BasicEnvironmentObjects"] = new JsonArray()
+            ["BasicEnvironmentObjectCount"] = seen.Count,
+            // the red lights (stop lines) and the vehicles ahead, as the Environment Sensing Subsystem would give them: ahead and left of the CAV, the velocity relative to its own
+            ["BasicEnvironmentObjects"] = new JsonArray(seen.Select(o => (JsonNode)new JsonObject
+            {
+                ["BasicEnvironmentObjectID"] = o.Id, ["InstanceIdentifier"] = EssJson.Identifier("car", 1),
+                ["SpatialAttitude"] = EssJson.Attitude($"{id}-{o.Id}", ms, (o.Ahead, o.Left, 0), (0.5, 0.5, 0.1), (o.Speed - speed, 0, 0), qualifier: EssJson.EgoQualifier()),
+                ["ExistenceConfidence"] = 1.0, ["Motion"] = "Dynamic",
+                ["Contributions"] = new JsonArray(new JsonObject { ["Technology"] = "Visual" })
+            }).ToArray())
         }.ToJsonString();
     }
 
