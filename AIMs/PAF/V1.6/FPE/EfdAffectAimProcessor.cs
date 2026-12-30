@@ -8,11 +8,13 @@ using System.Threading.Tasks;
 
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using SixLabors.ImageSharp.Processing;
 
 using AIF.Controller;
 
 using Mpai.Core;
 using Mpai.Core.OSD;
+using Mpai.Osd.VisualScene;
 
 namespace Mpai.Paf.Fpe;
 
@@ -29,9 +31,11 @@ public sealed class EfdAffectAimProcessor : IAimProcessor
     private readonly string _inPort, _outPort;
     public string InstanceId { get; }
 
-    public EfdAffectAimProcessor(string instanceId, HSEmotionEstimator hse, AimPortReader ports)
+    private readonly ScrfdFaceDetector? _detector;     // where given, the face is found in the picture first
+
+    public EfdAffectAimProcessor(string instanceId, HSEmotionEstimator hse, AimPortReader ports, ScrfdFaceDetector? detector = null)
     {
-        InstanceId = instanceId; _hse = hse;
+        InstanceId = instanceId; _hse = hse; _detector = detector;
         _inPort = ports.Input("OSD-BVO-V1.5");
         _outPort = ports.Output("PAF-FDO-V1.6");
     }
@@ -44,7 +48,17 @@ public sealed class EfdAffectAimProcessor : IAimProcessor
         if (visual is null || visual.Data.Length == 0)
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, "PAF-EFD-V1.6: the Face Object holds no picture."));
         FaceAffect a;
-        using (var image = Image.Load<Rgb24>(visual.Data)) a = _hse.Estimate(image);
+        using (var image = Image.Load<Rgb24>(visual.Data))
+        {
+            // A picture with more in it than a face - a camera's - is cut to its largest face. A picture that is a face already, or in which none is found, is taken whole.
+            var face = _detector?.Detect(image).OrderByDescending(f => (f.X2 - f.X1) * (f.Y2 - f.Y1)).FirstOrDefault();
+            if (face is not null && (face.X2 - face.X1) * (face.Y2 - face.Y1) < 0.5f * image.Width * image.Height)
+            {
+                int x = Math.Max(0, (int)face.X1), y = Math.Max(0, (int)face.Y1), w = Math.Min(image.Width, (int)Math.Ceiling(face.X2)) - x, h = Math.Min(image.Height, (int)Math.Ceiling(face.Y2)) - y;
+                if (w > 8 && h > 8) image.Mutate(c => c.Crop(new Rectangle(x, y, w, h)));
+            }
+            a = _hse.Estimate(image);
+        }
         var numbers = HSEmotionEstimator.EmotionLabels.Select(l => a.Probabilities[l]).Concat(new[] { a.Valence, a.Arousal }).ToArray();
         var outJson = MpaiJson.ToJson(FaceDescriptorsObject.FromEmbedding(numbers, DescriptorFormat));
         return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = message.MessageType, Ports = new Dictionary<string, string> { [_outPort] = outJson } });

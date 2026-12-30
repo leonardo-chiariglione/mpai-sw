@@ -11,6 +11,7 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.FileProviders;
 
+using Mpai.Abv.Client;
 using Mpai.Abv.Server;
 
 // THE AVATAR VIDEOCONFERENCE SERVER OF THE LIVE DEMO. HTTP on 5180 and HTTPS on 5181 (browsers allow the microphone only on localhost or over HTTPS: the certificate is the server's own,
@@ -26,7 +27,7 @@ Directory.CreateDirectory(avatarDir); Directory.CreateDirectory(Path.Combine(sit
 var labels = new Dictionary<string, string> { ["Persona2"] = "Man 1", ["Male03"] = "Man 2", ["Male05"] = "Man 3", ["Male08"] = "Man 4", ["Persona1"] = "Woman" };
 var offered = labels.Keys.ToList();
 var avatars = Directory.EnumerateFiles(avatarDir, "*.glb").Select(Path.GetFileNameWithoutExtension).Where(n => n is not null && offered.Contains(n!)).OrderBy(n => offered.IndexOf(n!))
-    .Select(n => new Meeting.AvatarInfo(n!, "/avatars/" + n + ".glb", labels[n!])).ToList();
+    .Select(n => new AvatarInfo(n!, "/avatars/" + n + ".glb", labels[n!])).ToList();
 if (avatars.Count == 0) { Console.WriteLine($"[ABV] no avatars (*.glb) in {avatarDir}"); return 1; }
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = args, ContentRootPath = siteRoot, WebRootPath = Path.Combine(siteRoot, "wwwroot") });
@@ -55,10 +56,26 @@ var meetingCode = Environment.GetEnvironmentVariable("ABV_CODE") ?? "";       //
 var chairKey = Environment.GetEnvironmentVariable("ABV_CHAIR_KEY") ?? "";
 var organiser = Environment.GetEnvironmentVariable("ABV_ORGANISER") ?? "";
 var minutesDir = Environment.GetEnvironmentVariable("ABV_MINUTES_DIR");
-var whisper = new Whisper(root);
-var meeting = new Meeting(root, avatars, whisper);
+// THE PARTS (2026-12-30): the AVS (Avs.cs) - the server of the conference; for each browser a client with its TX/RX terminal (Apps/ABV/Client), hosted here in Thalia-web; the
+// Virtual Meeting Secretary (Apps/ABV/VMS/App), a program of its own. Client and Secretary speak to the AVS over a connection, in Portable Avatars.
+var avs = new Avs(root, offered, chairKey) { MinutesFolder = minutesDir };
+var subtitles = new Subtitles(root);
+var linkKey = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
+var avsAddress = new Uri($"ws://127.0.0.1:{httpPort}/avs?key={linkKey}");
+var clients = new System.Collections.Concurrent.ConcurrentDictionary<ParticipantClient, bool>();
+var languages = new[] { "it", "en", "fr", "pt", "es", "de" };
+// TWO MICROPHONES IN ONE ROOM: the louder microphone is the speaker's; what reaches the quieter one, while the other is clearly louder (3 times), is not its owner's speech.
+var services = new ClientServices(
+    (text, from, to) => subtitles.TranslateAsync(text, from, to),
+    me => clients.Keys.Any(c => c != me && Environment.TickCount64 - c.LastRelayed < 300 && c.Level > me.Level * 3));
 var app = builder.Build();
-app.Lifetime.ApplicationStopping.Register(meeting.Dispose);       // the Modules of the conference stop with the server
+System.Diagnostics.Process? secretary = null;
+app.Lifetime.ApplicationStopping.Register(() =>                    // the Modules of the conference stop with the server
+{
+    try { if (secretary is { HasExited: false }) secretary.Kill(true); } catch { }
+    foreach (var c in clients.Keys) c.Dispose();
+    subtitles.Dispose(); avs.Dispose();
+});
 app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(20) });
 app.UseDefaultFiles();
 var types = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider(); types.Mappings[".glb"] = "model/gltf-binary"; types.Mappings[".mjs"] = "text/javascript";
@@ -83,11 +100,11 @@ app.MapPost("/api/thumb/{id}", async (string id, HttpRequest request) =>
     return Results.Ok();
 });
 
-app.MapGet("/api/info", () => Results.Json(new { codeRequired = meetingCode.Length > 0, open = !meeting.Ended, ended = meeting.Ended, title = meeting.Title, organiser, participants = meeting.Humans().Count() }));
+app.MapGet("/api/info", () => Results.Json(new { codeRequired = meetingCode.Length > 0, open = !avs.Ended, ended = avs.Ended, title = avs.Title, organiser, participants = avs.People }));
 
 // The minutes, once the conference has ended: for every participant to take.
-app.MapGet("/api/minutes", () => meeting.Ended
-    ? Results.File(Encoding.UTF8.GetBytes(meeting.MinutesText() + "\n"), "text/plain; charset=utf-8", $"Minutes {DateTime.Now:yyyy-MM-dd}.txt")
+app.MapGet("/api/minutes", () => avs.Ended
+    ? Results.File(Encoding.UTF8.GetBytes(avs.MinutesText() + "\n"), "text/plain; charset=utf-8", $"Minutes {DateTime.Now:yyyy-MM-dd}.txt")
     : Results.NotFound());
 
 app.MapGet("/api/avatars", () => Results.Json(avatars.Select(a => new { id = a.Id, file = a.File, label = a.Label })));
@@ -114,7 +131,7 @@ app.MapPost("/api/invite", async (HttpRequest r) =>
 {
     var j = await System.Text.Json.Nodes.JsonNode.ParseAsync(r.Body) as System.Text.Json.Nodes.JsonObject;
     if (j is null || !IsChair((string?)j["chair"])) return Results.StatusCode(403);
-    var title = ((string?)j["title"] ?? "").Trim(); if (title.Length > 0) meeting.Title = title.Length > 100 ? title[..100] : title;
+    var title = ((string?)j["title"] ?? "").Trim(); if (title.Length > 0) avs.Title = title.Length > 100 ? title[..100] : title;
     var note = ((string?)j["message"] ?? "").Trim(); if (note.Length > 2000) note = note[..2000];
     var people = People();
     var to = new List<(string Name, string Email)>();
@@ -124,13 +141,13 @@ app.MapPost("/api/invite", async (HttpRequest r) =>
         if (System.Text.RegularExpressions.Regex.IsMatch(e, @"^[\w.+-]+@[\w.-]+\.\w+$")) to.Add((e, e));
     to = to.GroupBy(x => x.Email, StringComparer.OrdinalIgnoreCase).Select(g => g.First()).ToList();
     if (to.Count == 0) return Results.Json(new { ok = false, problem = "Nobody to invite: tick a person or give an email." });
-    var heading = meeting.Title.Length > 0 ? $"the avatar conference \"{meeting.Title}\"" : "an avatar conference";
+    var heading = avs.Title.Length > 0 ? $"the avatar conference \"{avs.Title}\"" : "an avatar conference";
     string Body(string name) =>
         $"Dear {name},\r\n\r\n{(organiser.Length > 0 ? organiser : "The organiser")} invites you to {heading}, held now at a round table where you sit as an avatar and hear the others from where they sit; a Secretary writes the minutes.\r\n\r\n"
         + (note.Length > 0 ? note + "\r\n\r\n" : "")
         + "To take part:\r\n  1. Go to Thalia (https://thalia.mpai.community:4443) and sign in.\r\n  2. Click Apps, then Avatar, then the Avatar Conference App, and press Start.\r\n"
         + "  3. Choose your avatar and your language and press Join. Allow the microphone when the browser asks.\r\n\r\nThe conference is open only while the organiser holds it.\r\n";
-    var mails = to.Select(x => (To: x.Email, Subject: (meeting.Title.Length > 0 ? meeting.Title + " - " : "") + "Invitation to an avatar conference", Body: Body(x.Name == x.Email ? "colleague" : x.Name.Split(' ')[0]))).ToArray();
+    var mails = to.Select(x => (To: x.Email, Subject: (avs.Title.Length > 0 ? avs.Title + " - " : "") + "Invitation to an avatar conference", Body: Body(x.Name == x.Email ? "colleague" : x.Name.Split(' ')[0]))).ToArray();
     // THROUGH THE MAILBOX OF THE SERVICE (mail.json of the Windows user who runs it, as MPAI as a Service sends its codes); the replies come to the organiser.
     // A PC with no such mailbox (Thalia of a desktop): the emails are saved as drafts in Outlook, never sent without the organiser reading them.
     var mailFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MAS", "mail.json");
@@ -164,94 +181,76 @@ app.MapPost("/api/invite", async (HttpRequest r) =>
     return Results.Json(new { ok = true, sent, invited = to.Select(x => x.Name).ToArray() });
 });
 
+// THE AVS'S OWN DOOR: clients and the Secretary, with the key of this run.
+app.Map("/avs", async context =>
+{
+    if (!context.WebSockets.IsWebSocketRequest || context.Request.Query["key"] != linkKey) { context.Response.StatusCode = 403; return; }
+    using var ws = await context.WebSockets.AcceptWebSocketAsync();
+    var link = new Link(ws);
+    await avs.Serve(link);
+    await link.Close("left");
+});
+
+// THE BROWSER'S DOOR: it talks to its client, which is here on the server.
 app.Map("/ws", async context =>
 {
     if (!context.WebSockets.IsWebSocketRequest) { context.Response.StatusCode = 400; return; }
     using var ws = await context.WebSockets.AcceptWebSocketAsync();
-    Meeting.Participant? who = null;
-    var buffer = new byte[64 * 1024];
+    var page = new Link(ws);
+    ParticipantClient? client = null;
     try
     {
-        while (ws.State == WebSocketState.Open)
+        await page.Receive(async json =>
         {
-            using var message = new MemoryStream();
-            WebSocketReceiveResult received;
-            do
+            switch ((string?)json["t"])
             {
-                received = await ws.ReceiveAsync(buffer, CancellationToken.None);
-                if (received.MessageType == WebSocketMessageType.Close) break;
-                message.Write(buffer, 0, received.Count);
-            } while (!received.EndOfMessage);
-            if (received.MessageType == WebSocketMessageType.Close) break;
-            var bytes = message.ToArray();
-
-            if (received.MessageType == WebSocketMessageType.Binary)
-            {
-                if (who is { QualifierOk: true } && bytes.Length > 1 && bytes[0] == 1) await meeting.Audio(who, bytes[1..]);
-                continue;
-            }
-
-            JsonNode? json; try { json = JsonNode.Parse(Encoding.UTF8.GetString(bytes)); } catch (JsonException) { continue; }
-            switch ((string?)json?["t"])
-            {
-                case "join" when who is null && meetingCode.Length > 0 && !CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(((string?)json["code"] ?? "").Trim().ToUpperInvariant()), Encoding.UTF8.GetBytes(meetingCode.ToUpperInvariant())):
+                case "join" when client is null && meetingCode.Length > 0 && !CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(((string?)json["code"] ?? "").Trim().ToUpperInvariant()), Encoding.UTF8.GetBytes(meetingCode.ToUpperInvariant())):
                     Console.WriteLine("[ABV] a join was refused: wrong meeting code");
-                    await Meeting.SendText(new Meeting.Participant { Ws = ws }, new JsonObject { ["t"] = "error", ["text"] = "wrong meeting code" });
+                    page.Send(new JsonObject { ["t"] = "error", ["text"] = "wrong meeting code" });
                     break;
-                case "join" when who is null:
-                    var asChair = chairKey.Length > 0 && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes((string?)json["chair"] ?? ""), Encoding.UTF8.GetBytes(chairKey));
-                    var (joined, error) = meeting.Join((string?)json["name"] ?? "", (string?)json["avatar"] ?? "", ws, (string?)json["lang"], asChair);
-                    if (joined is null)
+                case "join" when client is null:
+                    try
                     {
-                        await Meeting.SendText(new Meeting.Participant { Ws = ws }, new JsonObject { ["t"] = "error", ["text"] = error });
-                        break;
+                        var lang = (string?)json["lang"] ?? "auto";
+                        client = await ParticipantClient.Join(root, avsAddress, page, services, (string?)json["name"] ?? "", (string?)json["avatar"] ?? "",
+                                                              languages.Contains(lang) ? lang : "auto", (string?)json["chair"]);
+                        if (client is not null) { clients[client] = true; if (client.Language != "auto" && clients.Keys.Any(c => c.Language != "auto" && c.Language != client.Language)) _ = subtitles.Start(); }
                     }
-                    who = joined;
-                    Console.WriteLine($"[ABV] {who.Id} joins at seat {who.Seat} as {who.Avatar}, speaking {who.Lang}");
-                    await Meeting.SendText(who, meeting.Welcome(who));
-                    await meeting.BroadcastScenes();
-                    await Meeting.SendText(who, new JsonObject { ["t"] = "minutes", ["text"] = meeting.MinutesText() });
+                    catch (Exception e) { Console.WriteLine("[ABV] join: " + e.Message); page.Send(new JsonObject { ["t"] = "error", ["text"] = "Your terminal did not start: " + e.GetBaseException().Message }); }
                     break;
-                case "audio-qualifier" when who is not null:
+                case "audio-qualifier" when client is not null:
                     var refusal = AudioQualifierGate.Check(json["Qualifier"]);
-                    who.QualifierOk = refusal is null;
-                    if (refusal is not null) await Meeting.SendText(who, new JsonObject { ["t"] = "error", ["text"] = refusal });
+                    client.AudioAccepted = refusal is null;
+                    if (refusal is not null) page.Send(new JsonObject { ["t"] = "error", ["text"] = refusal });
                     break;
-                case "chat" when who is not null:
-                    await meeting.Chat(who, (string?)json["text"] ?? "");
-                    break;
-                case "secretary" when who is { Chair: true }:
-                    await meeting.SetSecretary((bool?)json["on"] ?? true);
-                    break;
-                case "remove" when who is { Chair: true }:
-                    await meeting.Remove((string?)json["id"] ?? "");
-                    break;
-                case "end" when who is { Chair: true }:
-                    Console.WriteLine("[ABV] the organiser ends the conference");
-                    await meeting.End(minutesDir);
-                    if (meeting.MinutesFile is { } f) Console.WriteLine("[ABV] minutes: " + f);
-                    break;
+                case "chat" when client is not null: client.Chat((string?)json["text"] ?? ""); break;
+                case "secretary" or "remove" or "end" when client is not null: client.Control(json); break;
             }
-        }
+        }, bytes =>
+        {
+            if (client is { AudioAccepted: true } && bytes.Length > 1 && bytes[0] == 1) client.Audio(bytes[1..]);
+            else if (client is not null && bytes.Length > 1 && bytes[0] == 3) client.Picture(bytes[1..]);      // a camera picture (JPEG)
+            return Task.CompletedTask;
+        });
     }
-    catch (Exception e) when (e is WebSocketException or OperationCanceledException or IOException) { }
     finally
     {
-        if (who is not null)
-        {
-            Console.WriteLine($"[ABV] {who.Id} leaves");
-            meeting.Leave(who);
-            await meeting.BroadcastScenes();
-        }
+        if (client is not null) { clients.TryRemove(client, out _); client.Dispose(); }
+        await page.Close("left");
     }
 });
 
-_ = Task.Run(async () =>
+// The Secretary, once this server listens.
+app.Lifetime.ApplicationStarted.Register(() =>
 {
-    while (true) { await Task.Delay(150); try { await meeting.Tick(); } catch (Exception e) { Console.WriteLine("[ABV] tick: " + e.Message); } }
+    var dll = Path.Combine(AppContext.BaseDirectory, "Mpai.Abv.Vms.dll");
+    if (!File.Exists(dll)) { Console.WriteLine("[ABV] the Secretary is not installed: the minutes are the words as recognised."); return; }
+    var start = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true };
+    start.ArgumentList.Add(dll);
+    start.Environment["ABV_AVS"] = avsAddress.ToString();
+    try { secretary = System.Diagnostics.Process.Start(start); } catch (Exception e) { Console.WriteLine("[ABV] the Secretary did not start: " + e.Message); }
 });
 
-whisper.Start();
 Console.WriteLine($"[ABV] Avatars: {string.Join(", ", avatars.Select(a => a.Id))}");
 Console.WriteLine($"[ABV] Open  http://localhost:{httpPort}/   (this PC only)");
 if (Environment.GetEnvironmentVariable("ABV_LAN") == "1")
@@ -259,7 +258,6 @@ if (Environment.GetEnvironmentVariable("ABV_LAN") == "1")
     Console.WriteLine("[ABV] OPEN TO THE NETWORK (ABV_LAN=1): the others open one of");
     foreach (var ip in Addresses()) Console.WriteLine($"[ABV]   https://{ip}:{httpsPort}/   (accept the certificate warning once)");
 }
-AppDomain.CurrentDomain.ProcessExit += (_, _) => whisper.Dispose();
 await app.RunAsync();
 return 0;
 
@@ -300,3 +298,5 @@ static X509Certificate2 Certificate(string path)
     File.WriteAllBytes(path, made.Export(X509ContentType.Pfx, "abv"));
     return X509CertificateLoader.LoadPkcs12FromFile(path, "abv", X509KeyStorageFlags.Exportable);
 }
+
+record AvatarInfo(string Id, string File, string Label);

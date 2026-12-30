@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- THE VIRTUAL MEETING SECRETARY, an App of its own: the Module 1PAF-VMS under its Controller, driven by PAF-VMS.orch, taking part in a conference through the AVS. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Mpai.Abv.Vms</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Client\Mpai.Abv.Client.csproj" />
+    <ProjectReference Include="..\..\..\..\AIMs\Providers\Mpai.Providers.csproj" />
+    <ProjectReference Include="..\..\..\..\AIF\UserAgent\Rca\Mpai.Rca.csproj" />
+  </ItemGroup>
+
+</Project>

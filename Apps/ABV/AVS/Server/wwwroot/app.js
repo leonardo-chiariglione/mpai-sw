@@ -68,6 +68,72 @@ function aim(root, bone, child, dir) {
   root.updateMatrixWorld(true);
 }
 const ARM_DIR = new THREE.Vector3(0, -1, 0.28), FORE_DIR = new THREE.Vector3(0, -0.2, 1);
+
+// THE FACE AND THE BODY OF AN AVATAR, moved by what its Portable Avatar carries. Face Descriptors: the probabilities of eight emotions (Anger, Contempt, Disgust, Fear, Happiness,
+// Neutral, Sadness, Surprise), valence, arousal. Body Descriptors: 33 points of the body (x, y, z, visibility) as the camera saw them.
+const FACE = [                                                                  // for each emotion, the shapes of the face that show it
+  [['BrowDownLeft', 1], ['BrowDownRight', 1], ['MouthPressLeft', .7], ['MouthPressRight', .7], ['NoseSneerLeft', .4], ['NoseSneerRight', .4]],
+  [['MouthSmileLeft', .5], ['MouthDimpleLeft', .8]],
+  [['NoseSneerLeft', 1], ['NoseSneerRight', 1], ['MouthUpperUpLeft', .7], ['MouthUpperUpRight', .7]],
+  [['EyeWideLeft', .9], ['EyeWideRight', .9], ['BrowInnerUp', .9], ['MouthStretchLeft', .6], ['MouthStretchRight', .6]],
+  [['MouthSmileLeft', 1], ['MouthSmileRight', 1], ['CheekSquintLeft', .6], ['CheekSquintRight', .6]],
+  [],
+  [['MouthFrownLeft', 1], ['MouthFrownRight', 1], ['BrowInnerUp', .8]],
+  [['BrowInnerUp', .8], ['BrowOuterUpLeft', 1], ['BrowOuterUpRight', 1], ['EyeWideLeft', .7], ['EyeWideRight', .7]]
+];
+function faceShapes(root) {
+  const shapes = new Map();                                                     // shape name -> where it is in each mesh
+  root.traverse(o => {
+    if (!o.isMesh || !o.morphTargetDictionary) return;
+    for (const names of FACE) for (const [name] of names)
+      for (const [k, i] of Object.entries(o.morphTargetDictionary))
+        if (k.endsWith(name)) { if (!shapes.has(name)) shapes.set(name, new Map()); shapes.get(name).set(o, i); }
+  });
+  return shapes;
+}
+function movingBones(root) {
+  let head = null; root.traverse(o => { if (!head && o.isBone && /(^|[ _.:])Head$/.test(o.name)) head = o; });
+  const list = [];
+  if (head) list.push({ kind: 'head', bone: head, rest: head.quaternion.clone() });
+  for (const [side, s, e, w] of [['L', 11, 13, 15], ['R', 12, 14, 16]]) {
+    const ar = sideBone(root, 'arm', side), fo = sideBone(root, 'fore', side), ha = sideBone(root, 'hand', side);
+    if (ar && fo) list.push({ kind: 'limb', bone: ar, child: fo, from: s, to: e, rest: ar.quaternion.clone() });
+    if (fo && ha) list.push({ kind: 'limb', bone: fo, child: ha, from: e, to: w, rest: fo.quaternion.clone() });
+  }
+  return list;
+}
+function moveFace(p, dt) {
+  if (!p.shapes) return;
+  const want = new Map();
+  if (p.face) FACE.forEach((names, e) => { for (const [name, much] of names) want.set(name, Math.min(1, (want.get(name) || 0) + much * p.face[e])); });
+  for (const [name, meshes] of p.shapes) for (const [mesh, i] of meshes) {
+    const now = mesh.morphTargetInfluences[i];
+    mesh.morphTargetInfluences[i] = now + ((want.get(name) || 0) - now) * Math.min(1, dt * 8);
+  }
+}
+function moveBody(p, dt) {
+  if (!p.bones || p.typing) return;                                             // with no body, or a part not seen, back to rest
+  const k = p.body || [], at3 = i => new THREE.Vector3(k[4 * i], k[4 * i + 1], k[4 * i + 2]), seen = i => k[4 * i + 3] > 0.5;
+  const facing = p.group.quaternion;                                            // the avatar's own frame: Y up, Z ahead, X to its left
+  for (const b of p.bones) {
+    const now = b.bone.quaternion.clone();
+    b.bone.quaternion.copy(b.rest);
+    if (b.kind === 'head' && seen(0) && seen(7) && seen(8)) {
+      const nose = at3(0), left = at3(7), right = at3(8), mid = left.clone().add(right).multiplyScalar(0.5), wide = Math.max(1e-3, Math.hypot(left.x - right.x, left.y - right.y));
+      const limit = (v, m) => Math.max(-m, Math.min(m, v));
+      const turnOf = new THREE.Euler(limit(((nose.y - mid.y) / wide - 0.3) * 0.8, 0.5), limit((nose.x - mid.x) / wide, 0.9), limit(-Math.atan2(left.y - right.y, left.x - right.x), 0.6), 'YXZ');
+      p.group.updateMatrixWorld(true);
+      const world = facing.clone().multiply(new THREE.Quaternion().setFromEuler(turnOf)).multiply(facing.clone().invert());
+      const parent = b.bone.parent.getWorldQuaternion(new THREE.Quaternion());
+      b.bone.quaternion.premultiply(parent.clone().invert().multiply(world).multiply(parent));
+    } else if (b.kind === 'limb' && seen(b.from) && seen(b.to)) {
+      const d = at3(b.to).sub(at3(b.from));                                     // the picture: x to the person's left, y down, z away from the camera
+      aim(p.group, b.bone, b.child, new THREE.Vector3(d.x, -d.y, Math.max(0.1 * d.length(), -d.z)).applyQuaternion(facing));     // never behind the body: the depth a camera gives is the least certain
+    }
+    const target = b.bone.quaternion.clone();
+    b.bone.quaternion.copy(now).slerp(target, Math.min(1, dt * 8));
+  }
+}
 function sit(root) {
   for (const side of ['L', 'R']) {
     const th = sideBone(root, 'thigh', side), ca = sideBone(root, 'calf', side), ft = sideBone(root, 'foot', side);
@@ -304,6 +370,7 @@ async function addPerson(s) {
     const typist = s.id === 'Secretary';
     const av = await makeAvatar(at((avatarList.find(a => a.id === s.avatar) || {}).file || `/avatars/${s.avatar}.glb`), true, typist);
     if (people.get(s.id) !== p) return;
+    p.shapes = faceShapes(av.group); p.bones = movingBones(av.group);
     p.group = av.group; p.jaws = av.jaws; p.typing = av.group.userData.typing; p.typeAmp = 0;
     if (typist) av.group.add(makeLaptop());
     const el = document.createElement('div'); el.className = 'label'; el.textContent = s.id;
@@ -315,6 +382,7 @@ async function addPerson(s) {
 }
 function placePerson(p) {
   const s = seats.find(x => x.id === p.id); if (!s) return;
+  p.face = s.face || null; p.body = s.body || null;
   p.chair.position.copy(toThree(s.x, s.y, s.z || 0)); p.chair.rotation.y = yawToRotY(s.yaw);
   if (!p.group) return;
   p.group.position.copy(toThree(s.x, s.y, s.z || 0));
@@ -411,6 +479,23 @@ async function startMic() {
   mic.onBlock(b => { if (!muted) sendPcm(b); });
 }
 // synthetic speech-like signal for ?bot=: bursts of band-limited noise, ~1 s on, ~2 s off
+// THE CAMERA: a picture a little more than once a second, for the Transmitter to read the face and the body from. It is not shown and not sent to anyone.
+async function startCamera() {
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+  const video = document.createElement('video'); video.muted = true; video.srcObject = stream; await video.play();
+  const canvas = document.createElement('canvas'); canvas.width = 640; canvas.height = 480;
+  const socket = ws;
+  const timer = setInterval(() => {
+    if (socket !== ws || socket.readyState > 1) { clearInterval(timer); stream.getTracks().forEach(t => t.stop()); return; }
+    if (socket.readyState !== 1) return;
+    canvas.getContext('2d').drawImage(video, 0, 0, 640, 480);
+    canvas.toBlob(async blob => {
+      if (!blob || socket.readyState !== 1) return;
+      const jpeg = new Uint8Array(await blob.arrayBuffer()), frame = new Uint8Array(1 + jpeg.length);
+      frame[0] = 3; frame.set(jpeg, 1); socket.send(frame);
+    }, 'image/jpeg', 0.8);
+  }, 700);
+}
 function startBot() {
   let t = Math.random() * 3, lp1 = 0, lp2 = 0, ph = 0;
   setInterval(() => {
@@ -461,7 +546,7 @@ function start(name, avatar, withMic) {
       if (m.minutes) $('minutes').textContent = m.minutes;
       iAmChair = !!m.chair; chairPanel(m.secretary !== false); chairRoster(seats || []);
       if (BOT) { audio(); startBot(); $('muteBtn').textContent = 'Mute'; }
-      else if (withMic) startMic().catch(e => { console.warn('microphone', e); status('no microphone: ' + e.message); });
+      else if (withMic) { startMic().catch(e => { console.warn('microphone', e); status('no microphone: ' + e.message); }); startCamera().catch(e => { console.warn('camera', e); status('no camera: ' + e.message); }); }
     } else if (m.t === 'scene') onScene(m);
     else if (m.t === 'chat') log(m.from, m.text);
     else if (m.t === 'subtitle') subtitle(m);
@@ -558,6 +643,7 @@ function frame() {
     const lvl = levelOf(p.id);
     const target = Math.min(1, lvl * 9);
     p.jaw += (target - p.jaw) * Math.min(1, dt * 18);
+    moveFace(p, dt); moveBody(p, dt);
     for (const [mesh, i] of p.jaws) mesh.morphTargetInfluences[i] = p.jaw * 0.8;
   }
   $('meter').firstChild.style.width = Math.round(Math.min(1, micLevel * 1.5) * 100) + '%'; micLevel *= 0.85;

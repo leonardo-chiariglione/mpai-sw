@@ -37,6 +37,7 @@ public sealed class PoseLandmarker : IDisposable
     // The keypoints as 33 x (x, y, z, visibility): x and y are fractions of the square (0 to 1, from the top left; the same unit on both axes, so the shapes are not stretched), z in the same unit,
     // the visibility a probability. Null if the model does not find a body (probability below MinPresence).
     public const float MinPresence = 0.5f;
+    public const float MinShoulders = 0.1f;   // the least distance across the picture between the shoulders, as a fraction of the square
     public float[]? Detect(byte[] picture)
     {
         using var image = Image.Load<Rgb24>(picture);
@@ -66,7 +67,14 @@ public sealed class PoseLandmarker : IDisposable
         {
             points[i * 4] = landmarks[i * 5] / Size; points[i * 4 + 1] = landmarks[i * 5 + 1] / Size; points[i * 4 + 2] = landmarks[i * 5 + 2] / Size;
             points[i * 4 + 3] = (float)(1.0 / (1.0 + Math.Exp(-landmarks[i * 5 + 3])));
+            // A keypoint the model places outside the picture - in the margin that makes the square, or beyond it - was not seen: the model guesses it.
+            float px = points[i * 4] * side - (side - image.Width) / 2f, py = points[i * 4 + 1] * side - (side - image.Height) / 2f;
+            if (px < 0 || py < 0 || px > image.Width || py > image.Height) points[i * 4 + 3] = 0;
         }
+        // An arm was seen only whole - shoulder, elbow and wrist - and between two shoulders a believable distance apart: from a close-up of a face the model makes up the rest.
+        bool apart = Math.Abs(points[LeftShoulder * 4] - points[RightShoulder * 4]) >= MinShoulders;
+        foreach (var (s, e, w) in new[] { (LeftShoulder, LeftElbow, LeftWrist), (RightShoulder, RightElbow, RightWrist) })
+            if (!apart || points[s * 4 + 3] <= 0.5f || points[e * 4 + 3] <= 0.5f || points[w * 4 + 3] <= 0.5f) points[e * 4 + 3] = points[w * 4 + 3] = 0;
         return points;
     }
 

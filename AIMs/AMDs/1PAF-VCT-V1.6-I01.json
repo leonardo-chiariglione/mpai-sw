@@ -1,0 +1,328 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "PAF-VCT-V1.6-I01",
+    "AIMInstID": "1PAF-VCT-V1.6-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "PAF-VCT-V1.6",
+  "APIProfile": "Basic",
+  "Execution": "Exchange",
+  "OnDegraded": "Continue",
+  "Description": "Videoconference Client Transmitter of the Avatar-Based Videoconference, run by the workflow Apps/ABV/VTX/PAF-VTX.orch an exchange at a time: Automatic Speech Recognition, Personal Status Extraction, Entity Face Description, Entity Body Description and Portable Avatar Multiplexing. A sentence that has been said is recognised and interpreted; a speech that is starting goes into the Portable Avatar as a reference and its samples travel apart from it; a camera picture gives the Face and Body Descriptors and the Personal Status. Differences from the L2: no Multimodal Frontend Description (the User Agent gives the speech and the picture directly, and the face is found by Entity Face Description); execution by exchanges and not continuous; the Speech and Face Objects are not given out.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "InputSpeech",
+      "Direction": "Input",
+      "DataType": "OSD-BSO-V1.5",
+      "PortNumber": 1,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "StreamedSpeech",
+      "Direction": "Input",
+      "DataType": "OSD-BSO-V1.5",
+      "PortNumber": 2,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "InputVisual",
+      "Direction": "Input",
+      "DataType": "OSD-BVO-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "InputText",
+      "Direction": "Input",
+      "DataType": "OSD-BTO-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AvatarModel",
+      "Direction": "Input",
+      "DataType": "OSD-B3O-V1.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ParticipantID",
+      "Direction": "Input",
+      "DataType": "string",
+      "IsOptional": false,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ParticipantPortableAvatar",
+      "Direction": "Output",
+      "DataType": "PAF-PAV-V1.6",
+      "IsOptional": false,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "MMC-ASR-V2.5-I01",
+        "AIMInstID": "1MMC-ASR-V2.5-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "MMC-PSE-V2.5-I02",
+        "AIMInstID": "1MMC-PSE-V2.5-I02",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PAF-EFD-V1.6-I02",
+        "AIMInstID": "1PAF-EFD-V1.6-I02",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PAF-EBD-V1.6-I01",
+        "AIMInstID": "1PAF-EBD-V1.6-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PAF-PMX-V1.6-I02",
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "Relation": "Internal"
+      }
+    }
+  ],
+  "Topology": [
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-ASR-V2.5-I01",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PSE-V2.5-I02",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-ASR-V2.5-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PSE-V2.5-I02",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BVO-V1.5"
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PSE-V2.5-I02",
+        "DataType": "OSD-BVO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BVO-V1.5"
+      },
+      "Input": {
+        "AIMInstID": "1MMC-PSE-V2.5-I02",
+        "DataType": "OSD-BVO-V1.5",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BVO-V1.5"
+      },
+      "Input": {
+        "AIMInstID": "1PAF-EFD-V1.6-I02",
+        "DataType": "OSD-BVO-V1.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BVO-V1.5"
+      },
+      "Input": {
+        "AIMInstID": "1PAF-EBD-V1.6-I01",
+        "DataType": "OSD-BVO-V1.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "string"
+      },
+      "Input": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "string"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-B3O-V1.5"
+      },
+      "Input": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "OSD-B3O-V1.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BSO-V1.5",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "OSD-BSO-V1.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BTO-V1.5"
+      },
+      "Input": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-ASR-V2.5-I01",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PAF-EFD-V1.6-I02",
+        "DataType": "PAF-FDO-V1.6"
+      },
+      "Input": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "PAF-FDO-V1.6"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PAF-EBD-V1.6-I01",
+        "DataType": "PAF-BDO-V1.6"
+      },
+      "Input": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "PAF-BDO-V1.6"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1MMC-PSE-V2.5-I02",
+        "DataType": "MMC-EPS-V2.5"
+      },
+      "Input": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "MMC-EPS-V2.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PAF-PMX-V1.6-I02",
+        "DataType": "PAF-PAV-V1.6"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PAF-PAV-V1.6"
+      }
+    }
+  ],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PAF-VCT-V1.6-I01.json",
+      "BinaryName": "Mpai.Abv.Client",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.6",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "4 GB",
+      "Request": "8 GB",
+      "Maximum": "16 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Medium",
+      "Request": "High",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-paf/v1-6/"
+    }
+  ]
+}

@@ -2,12 +2,15 @@
 #  PAF-AVS.orch - Avatar Videoconference Server (Avatar-Based Videoconference)
 #  Workflow Description Language v0.3, AIF V3.0
 #
-#  The organiser's App. One Controller, one Module - the Avatar Videoconference
-#  Server - which runs continuously: the Portable Avatar of each participant
-#  comes in, goes out to every participant with the room and the seat added,
-#  and the Summary of the Virtual Meeting Secretary goes to every participant.
-#  The server is a program with its page (Apps/ABV/AVS/Server); Thalia starts
-#  it on this PC and offers it on the Tailscale network at port 8444.
+#  One User Agent (the server program, Apps/ABV/AVS/Server), one Controller,
+#  one Module - the Avatar Videoconference Server - which runs continuously.
+#  The User Agent binds its devices to the boundary of the Module:
+#    Participants - everyone in the conference: what comes from each, in order
+#                   (the room, the seat, the Portable Avatar; the Summary of
+#                   the Virtual Meeting Secretary), and the Portable Avatars
+#                   that go to all of them
+#    Minutes      - the Summary that passes through, shown to all
+#  It names no AIM.
 # =============================================================================
 
 workflow PAF-AVS over 1PAF-AVS-V1.6-I01
@@ -16,11 +19,14 @@ on Start:
 
     ask Controller to start
 
-    stream  Participants (PAF-PAV-V1.6) from device "Participants"
-    deliver Participants (PAF-PAV-V1.6) to device "Participants"
+    stream  Room (OSD-BMS-V1.5) from device "Participants"
+    stream  Seat (OSD-OSA-V1.5) from device "Participants"
+    stream  Received (PAF-PAV-V1.6) from device "Participants"
+    stream  Summary (MMC-SUM-V2.5) from device "Participants"
+    deliver Avatar (PAF-PAV-V1.6) to device "Participants"
     deliver Minutes (MMC-SUM-V2.5) to device "Minutes"
 
-    prompt "The conference is open. The people you invited can join from their Thalia."
+    prompt "The conference is open."
 
     loop until Stop:
         wait 1s

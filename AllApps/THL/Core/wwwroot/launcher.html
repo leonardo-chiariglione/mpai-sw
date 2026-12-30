@@ -637,7 +637,9 @@ function typePicker(items) {
     right.innerHTML = ''; about.innerHTML = ''; about.hidden = !TYPE_TEXT[t];
     if (TYPE_TEXT[t]) { about.innerHTML = '<h3></h3>'; about.firstChild.textContent = `${TYPE_ICON[t] ?? ''} ${t}`; paragraphs(about, TYPE_TEXT[t]); }
     if (t === ABOUT_THALIA) { const a = document.createElement('div'); a.className = 'pabout'; paragraphs(a, ABOUT_THALIA_TEXT); right.appendChild(a); return; }
-    for (const i of items.filter(i => typeOf(i.id) === t).sort((x, y) => x.name.localeCompare(y.name))) {
+    // by name, except where one App is used before another: one registers for access (ACR) before one qualifies (2026-12-30)
+    const before = { ACR: -1 };
+    for (const i of items.filter(i => typeOf(i.id) === t).sort((x, y) => (before[x.id] ?? 0) - (before[y.id] ?? 0) || x.name.localeCompare(y.name))) {
       const b = document.createElement('div'); b.className = 'papp'; b.textContent = i.name; b.title = i.id;
       b.classList.toggle('on', i.id === pickedApp); b.onclick = () => open(i, b); b.onmouseenter = () => explain(i.id); right.appendChild(b);
     }

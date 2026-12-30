@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- THE CLIENT OF THE AVATAR CONFERENCE: one participant's TX/RX terminal (VTX and VRX) and its link to the AVS. In Thalia-web it is hosted on the server and the browser
+       does input and output; in a Thalia app it runs on the participant's computer. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Mpai.Abv.Client</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\AIMs\Providers\Mpai.Providers.csproj" />
+    <ProjectReference Include="..\..\..\AIF\UserAgent\Rca\Mpai.Rca.csproj" />
+    <ProjectReference Include="..\..\..\AIF\Controller\AIF.Controller.csproj" />
+    <ProjectReference Include="..\..\..\Store\AIF.Store.csproj" />
+    <ProjectReference Include="..\..\..\AIF\ControllerApi\Mpai.Aif.Api.csproj" />
+    <ProjectReference Include="..\..\..\AIMs\PAF\V1.6\PDX\Mpai.Paf.Pdx.csproj" />
+    <ProjectReference Include="..\..\..\AIMs\PAF\V1.6\PMX\Mpai.Paf.Pmx.csproj" />
+    <ProjectReference Include="..\..\..\AIMs\PAF\V1.6\VCR\Mpai.Paf.Vcr.csproj" />
+  </ItemGroup>
+
+</Project>

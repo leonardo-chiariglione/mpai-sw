@@ -1,53 +1,92 @@
+using System.Net;
+using System.Net.Sockets;
 using System.Text.Json.Nodes;
+using System.Threading.Channels;
 
+using Mpai.Abv.Client;
 using Mpai.Abv.Server;
 
 namespace Mpai.Aif.Tests;
 
-// THE CONFERENCE SERVER OF THE AVATAR-BASED VIDEOCONFERENCE RUNS ITS AIMs AS MODULES (MPAI-AIF V3.0, audit item 3): the Avatar Videoconference Server is one Module of Portable
-// Avatar Demultiplexing and Multiplexing, run by a Controller of its own; each participant has a Module of Portable Avatar Multiplexing (its Transmitter) and a Videoconference Client
-// Receiver. The program of the server only gives them data at their Ports and takes what they give out.
+// THE PARTS OF THE AVATAR-BASED VIDEOCONFERENCE: the AVS is a Module under a Controller of its own, joined over a connection by those who take part; each participant has a
+// terminal of two Modules (VTX, VRX). Speech travels inside the Portable Avatar.
 public class AbvServerTests
 {
-    private static Meeting Open() => new(Repository.Root,
-        [new Meeting.AvatarInfo("Persona1", "/avatars/Persona1.glb", "one"), new Meeting.AvatarInfo("Persona2", "/avatars/Persona2.glb", "two")],
-        new Whisper(Repository.Root));
-
-    [Fact]
-    public void ParticipantsSitAtTheTableAndSeeEachOther()
+    // The AVS listening on this machine, and those who join it.
+    private sealed class Room : IDisposable
     {
-        using var meeting = Open();
-        var (anna, e1) = meeting.Join("anna", "Persona1", null!);
-        var (bruno, e2) = meeting.Join("bruno", "Persona2", null!);
-        Assert.Null(e1); Assert.Null(e2);
-        var seen = meeting.SceneFor(bruno!)["seats"]!.AsArray().Select(s => (string)s!["id"]!).ToList();
-        Assert.Contains("anna", seen); Assert.Contains("bruno", seen); Assert.Contains(Meeting.SecretaryId, seen);
-        var annaSeat = meeting.SceneFor(bruno!)["seats"]!.AsArray().First(s => (string)s!["id"]! == "anna")!;
-        Assert.Equal("Persona1", (string)annaSeat["avatar"]!);
-        Assert.NotEqual(0.0, Math.Abs((double)annaSeat["x"]!) + Math.Abs((double)annaSeat["y"]!));        // she is seated: she has a place in the room
-        meeting.Leave(anna!); meeting.Leave(bruno!);
+        private readonly HttpListener listener = new();
+        private readonly Uri address;
+        public Avs Avs { get; } = new(Repository.Root, ["Persona1", "Persona2"], "key");
+
+        public Room()
+        {
+            var probe = new TcpListener(IPAddress.Loopback, 0); probe.Start();
+            var port = ((IPEndPoint)probe.LocalEndpoint).Port; probe.Stop();
+            listener.Prefixes.Add($"http://127.0.0.1:{port}/"); listener.Start();
+            address = new Uri($"ws://127.0.0.1:{port}/");
+            _ = Task.Run(async () =>
+            {
+                while (listener.IsListening)
+                {
+                    HttpListenerContext context;
+                    try { context = await listener.GetContextAsync(); } catch { return; }
+                    var socket = await context.AcceptWebSocketAsync(null);
+                    _ = Avs.Serve(new Link(socket.WebSocket));
+                }
+            });
+        }
+
+        public async Task<(Link Link, Channel<JsonObject> Got)> Join(string name, string avatar)
+        {
+            var link = await Link.Connect(address);
+            var got = Channel.CreateUnbounded<JsonObject>();
+            _ = Task.Run(() => link.Receive(m => { got.Writer.TryWrite(m); return Task.CompletedTask; }));
+            link.Send(new JsonObject { ["t"] = "join", ["role"] = "participant", ["name"] = name, ["avatar"] = avatar });
+            return (link, got);
+        }
+
+        public void Dispose() { listener.Close(); Avs.Dispose(); }
+    }
+
+    private static async Task<JsonObject> Next(Channel<JsonObject> got, string kind)
+    {
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        while (true) { var m = await got.Reader.ReadAsync(limit.Token); if ((string?)m["t"] == kind) return m; }
     }
 
     [Fact]
-    public async Task AParticipantWhoSpeaksIsSeenSpeaking()
+    public async Task SpeechTravelsInsideThePortableAvatarAndTheSpeakerIsSeated()
     {
-        using var meeting = Open();
-        var (anna, _) = meeting.Join("anna", "Persona1", null!);
-        var (bruno, _) = meeting.Join("bruno", "Persona2", null!);
-        anna!.LastRelayed = Environment.TickCount64;
-        await meeting.Tick();
-        var speaking = meeting.SceneFor(bruno!)["seats"]!.AsArray().First(s => (string)s!["id"]! == "anna")!["speaking"]!.GetValue<bool>();
-        Assert.True(speaking);
-        meeting.Leave(anna); meeting.Leave(bruno!);
+        using var room = new Room();
+        using var annas = new Transmitter(Repository.Root, "anna");
+        var rendered = System.Threading.Channels.Channel.CreateUnbounded<(JsonObject Arrived, JsonObject Avatar)>();
+        using var brunos = new Receiver(Repository.Root, (pav, _, avatar) => { rendered.Writer.TryWrite((pav, avatar)); return Task.CompletedTask; });
+        var (anna, _) = await room.Join("anna", "Persona1");
+        var (bruno, got) = await room.Join("bruno", "Persona2");
+        await Next(got, "welcome");
+
+        void ToServer(JsonObject pav) => anna.Send(new JsonObject { ["t"] = "pav", ["pav"] = pav });
+        annas.Give(new TransmitterEvent(ToServer) { Model = "Persona1" });
+        annas.Give(new TransmitterEvent(ToServer) { Speech = Pav.SpeechReference("s1"), Starting = true });
+
+        var introduced = (JsonObject)(await Next(got, "pav"))["pav"]!;
+        var speaking = (JsonObject)(await Next(got, "pav"))["pav"]!;
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        brunos.Receive(introduced, 0);
+        Assert.NotNull((await rendered.Reader.ReadAsync(limit.Token)).Avatar["AvatarSpatialAttitude"]);   // the workflow of the receiver gives her a place in the room
+        brunos.Receive(speaking, 0);
+        Assert.Equal("stream:s1", (string?)(await rendered.Reader.ReadAsync(limit.Token)).Arrived["SPOOrSPOID"]![0]!["DataURI"]);   // her Portable Avatar carries the reference to her speech
     }
 
     [Fact]
-    public void AnInvalidNameOrAvatarIsRefusedBeforeItReachesAModule()
+    public async Task AnInvalidNameOrAvatarIsRefused()
     {
-        using var meeting = Open();
-        Assert.NotNull(meeting.Join("", "Persona1", null!).Error);
-        Assert.NotNull(meeting.Join("anna<script>", "Persona1", null!).Error);
-        Assert.NotNull(meeting.Join("anna", "NoSuchAvatar", null!).Error);
-        Assert.NotNull(meeting.Join(Meeting.SecretaryId, "Persona1", null!).Error);
+        using var room = new Room();
+        foreach (var (name, avatar) in new[] { ("", "Persona1"), ("anna<script>", "Persona1"), ("anna", "NoSuchAvatar"), (Avs.SecretaryId, "Persona1") })
+        {
+            var (_, got) = await room.Join(name, avatar);
+            await Next(got, "error");
+        }
     }
 }

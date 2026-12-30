@@ -1,0 +1,27 @@
+# =============================================================================
+#  PAF-VRX.orch - Videoconference Client Receiver
+#  Workflow Description Language, AIF V3.0
+#
+#  The receiving half of a participant's TX/RX terminal: one User Agent, one
+#  Controller, one Module, run an exchange at a time. The User Agent obtains
+#  each Portable Avatar the Avatar Videoconference Server sends, gives it to the
+#  Module, and renders what the Module returns: the avatars of the meeting in
+#  their places, what they say and what they write.
+#  It names no AIM.
+# =============================================================================
+
+workflow PAF-VRX over 1PAF-VCR-V1.6-I02
+
+on Start:
+
+    ask Controller to start
+
+    loop until Stop:
+        acquire Received (PAF-PAV-V1.6)
+        offer   Received (PAF-PAV-V1.6)
+        ask     Avatar (PAF-PAV-V1.6)
+        present Avatar
+
+on Stop:
+
+    ask Controller to stop

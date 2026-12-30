@@ -1,0 +1,53 @@
+# =============================================================================
+#  PAF-VTX.orch - Videoconference Client Transmitter
+#  Workflow Description Language, AIF V3.0
+#
+#  The transmitting half of a participant's TX/RX terminal: one User Agent, one
+#  Controller, one Module, run an exchange at a time. The User Agent obtains
+#  from the participant's microphone, camera and keyboard one thing at a time,
+#  gives it to the Module with the participant's ID, and sends the Portable
+#  Avatar the Module returns to the Avatar Videoconference Server.
+#    a speech that is starting - a reference goes into the Portable Avatar, its
+#      samples travel beside it
+#    a sentence that has been said - recognised, and its Personal Status read
+#    a camera picture - Face and Body Descriptors and Personal Status
+#    a typed text, and at the start the Avatar Model
+#  It names no AIM.
+# =============================================================================
+
+workflow PAF-VTX over 1PAF-VCT-V1.6-I01
+
+on Start:
+
+    ask Controller to start
+
+    loop until Stop:
+        acquire ID (string)
+        acquire Model (OSD-B3O-V1.5)
+        acquire Speech (OSD-BSO-V1.5)
+        acquire Starting (OSD-SEL-V1.5)
+        acquire Picture (OSD-BVO-V1.5)
+        acquire Written (OSD-BTO-V1.5)
+        offer ID (string)
+        branch on Model {
+            offer Model (OSD-B3O-V1.5)
+        }
+        branch on Starting {
+            offer Speech (OSD-BSO-V1.5:2)
+        } else {
+            branch on Speech {
+                offer Speech (OSD-BSO-V1.5:1)
+            }
+        }
+        branch on Picture {
+            offer Picture (OSD-BVO-V1.5)
+        }
+        branch on Written {
+            offer Written (OSD-BTO-V1.5)
+        }
+        ask     Avatar (PAF-PAV-V1.6)
+        present Avatar
+
+on Stop:
+
+    ask Controller to stop
