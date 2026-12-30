@@ -1,6 +1,6 @@
 # Speak Model with Emotion
 
-Gives emotionless speech the emotion of a model utterance, by its prosody (CAE-SME of CAE-USC V2.5).
+Gives emotionless speech the emotion of a model utterance (CAE-SME of CAE-USC V2.5). Prosodic Emotion Insertion recognises the words (Whisper) and speaks them anew with IndexTTS 2.5, the emotion taken from the model, which goes to it with the prosodic features.
 
 | Part | What |
 |---|---|

@@ -29,6 +29,25 @@ public sealed class IndexTts(string home, string whisper, string whisperModel)
 
     public Audio Speak(Audio speech, string category, double degree)
     {
+        var emotion = new double[8];
+        emotion[Index.GetValueOrDefault(category, 7)] = Math.Clamp(degree, 0.1, 1.0);
+        return Say(speech, (request, _) => request["emotion"] = new JsonArray(emotion.Select(v => (JsonNode)JsonValue.Create(v)!).ToArray()));
+    }
+
+    // The emotion taken from a model recording (Speak Model with Emotion). Medium (0.5) is 0.8 of the model's emotion, 1 is all of it.
+    public Audio SpeakAs(Audio speech, Audio model, double degree)
+    {
+        var alpha = degree < 0.5 ? degree * 1.6 : 0.8 + (degree - 0.5) * 0.4;
+        return Say(speech, (request, work) =>
+        {
+            var path = Path.Combine(work, "model.wav");
+            File.WriteAllBytes(path, model.ToWav());
+            request["model"] = path; request["alpha"] = Math.Clamp(alpha, 0.1, 1.0);
+        });
+    }
+
+    private Audio Say(Audio speech, Action<JsonObject, string> how)
+    {
         var work = Path.Combine(Path.GetTempPath(), "indextts-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(work);
         try
@@ -37,9 +56,9 @@ public sealed class IndexTts(string home, string whisper, string whisperModel)
             File.WriteAllBytes(input, speech.ToWav());
             var words = Words(input);
             if (words.Length == 0) throw new InvalidOperationException("No words were recognised in the speech.");
-            var emotion = new double[8];
-            emotion[Index.GetValueOrDefault(category, 7)] = Math.Clamp(degree, 0.1, 1.0);
-            Ask(new JsonObject { ["wav"] = input, ["text"] = words, ["emotion"] = new JsonArray(emotion.Select(v => (JsonNode)JsonValue.Create(v)!).ToArray()), ["out"] = output });
+            var request = new JsonObject { ["wav"] = input, ["text"] = words, ["out"] = output };
+            how(request, work);
+            Ask(request);
             return Audio.FromWav(File.ReadAllBytes(output));
         }
         finally { try { Directory.Delete(work, true); } catch { } }

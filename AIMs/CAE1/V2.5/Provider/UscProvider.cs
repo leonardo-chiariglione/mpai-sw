@@ -43,6 +43,9 @@ public sealed class UscProvider : IAimProvider
     // Modelling whose Speech Object has the name of one of them are given that network, whatever the setting "SpeechModel"; other segments are modelled as that setting says.
     private static string SpeechNetworks(IReadOnlyDictionary<string, string> settings) => Mpai.Core.MpaiPaths.Resolve(settings.GetValueOrDefault("SpeechNetworks", "Models/SRS-LJ"));
 
+    private static IndexTts? Network(IReadOnlyDictionary<string, string> settings) => settings.GetValueOrDefault("EmotionModel") == "indextts"
+        ? new IndexTts(Mpai.Core.MpaiPaths.Resolve(settings["IndexTtsHome"]), settings["WhisperExecutable"], settings["WhisperModel"]) : null;
+
     public bool CanCreate(string aimName) => aimName is Smc or Sra or Tts or Sfa or Sfb or Efp or Pei or Nei or Aap or Vap or Tic or Tar or Pap or Sft or Sfd or Sds or Ncm or Ast or Amx;
 
     // THE BINARY THAT IMPLEMENTS AN AIM, which the Controller has measured and the Store approved (the L3 names it by BinaryName): the project of the AIM, not of this provider.
@@ -74,13 +77,13 @@ public sealed class UscProvider : IAimProvider
                                         : new TextByTextTtsAimProcessor(new TtsAimProcessor(aimName, TtsFactory.Create(settings), ports), ports.Input("OSD-BTO-V1.5"), ports.Output("OSD-BSO-V1.5"))
                 : new StandInTtsAimProcessor(aimName, ports),
             // Emotion Enhanced Speech: each Port is found by its Data Type (and its ordinal, where an AIM has several of the same).
-            Sfa => new SfaAimProcessor(aimName, ports.Input("OSD-SEL-V1.5"), ports.Input("OSD-BSO-V1.5"), ports.Output("MMC-SDO-V2.5")),
+            Sfa => new SfaAimProcessor(aimName, ports.Input("OSD-SEL-V1.5"), ports.Input("OSD-BSO-V1.5"), ports.Output("MMC-SDO-V2.5"), settings.GetValueOrDefault("CarryModel") == "true"),
             Sfb => new SfbAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Output("MMC-SDO-V2.5")),
             Efp => new EfpAimProcessor(aimName, ports.Input("MMC-SDO-V2.5"), ports.Input("OSD-SEL-V1.5"), ports.Input("MMC-EEM-V2.5"), ports.Output("MMC-SDO-V2.5")),
-            Pei => new PeiAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Input("MMC-SDO-V2.5"), ports.Input("MMC-EEM-V2.5"), ports.Output("OSD-BSO-V1.5")),
+            Pei => new PeiAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Input("MMC-SDO-V2.5"), ports.Input("MMC-EEM-V2.5"), ports.Output("OSD-BSO-V1.5"), Network(settings)),
             // The setting "EmotionModel": "indextts" speaks the words anew with the emotion (IndexTTS 2.5); without it the rule of the three numbers.
             Nei => new NeiAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Input("MMC-SDO-V2.5"), ports.Output("OSD-BSO-V1.5"),
-                                       settings.GetValueOrDefault("EmotionModel") == "indextts" ? new IndexTts(Mpai.Core.MpaiPaths.Resolve(settings["IndexTtsHome"]), settings["WhisperExecutable"], settings["WhisperModel"]) : null),
+                                       Network(settings)),
             // Audio Recording Preservation (the Ports of an AIM that has several of a Data Type are told by their number).
             Aap => new AapAimProcessor(aimName, ports.Input("OSD-BAO-V1.5"), ports.Input("OSD-BMO-V1.5"), ports.Input("CAE-IRR-V2.5"), ports.Output("OSD-BAO-V1.5"), ports.Output("CAE-IRR-V2.5"),
                                        // N-76: the spectral speed detector is the file the Controller obtained from Access (AccessSources of the L3, Setting "SpeedModel"); without it no tape is judged wrong from its start.

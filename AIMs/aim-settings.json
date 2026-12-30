@@ -39,6 +39,13 @@
                               "EmotionModel":  "indextts",
                               "IndexTtsHome":  "Support/IndexTTS"
                           },
+    "1CAE-SFA-V2.5-I01":  {
+                              "CarryModel":    "true"
+                          },
+    "1CAE-PEI-V2.5-I01":  {
+                              "EmotionModel":  "indextts",
+                              "IndexTtsHome":  "Support/IndexTTS"
+                          },
     "1CAE-ASI-V2.5-I01":  {
 
                           },

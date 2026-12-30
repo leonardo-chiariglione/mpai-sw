@@ -36,6 +36,20 @@ public static class SpeechDescriptors
         if (category is not null) made["SpeechDescriptorsData"]!.AsArray().Add(new JsonObject { ["Data"] = new JsonObject { ["EmotionCategory"] = category, ["Degree"] = degree }.ToJsonString() });
         return made.ToJsonString();
     }
+    // The model utterance goes with its prosodic features, as a second piece of data: a Prosodic Emotion Insertion that is a network takes the emotion from the voice itself.
+    public static string WithModel(string json, Audio model)
+    {
+        var made = JsonNode.Parse(json)!;
+        made["SpeechDescriptorsData"]!.AsArray().Add(new JsonObject { ["Data"] = new JsonObject { ["ModelUtterance"] = Convert.ToBase64String(model.ToWav()) }.ToJsonString() });
+        return made.ToJsonString();
+    }
+    public static Audio? ModelIn(string json)
+    {
+        foreach (var o in (JsonNode.Parse(json)?["SpeechDescriptorsData"] as JsonArray)?.OfType<JsonObject>() ?? [])
+            if (o["Data"]?.GetValue<string>() is { } text && JsonNode.Parse(text) is JsonObject d && d["ModelUtterance"] is { } wav)
+                return Audio.FromWav(Convert.FromBase64String(wav.GetValue<string>()));
+        return null;
+    }
     public static (string? Category, double Degree) EmotionIn(string json)
     {
         foreach (var o in (JsonNode.Parse(json)?["SpeechDescriptorsData"] as JsonArray)?.OfType<JsonObject>() ?? [])
@@ -134,7 +148,7 @@ internal static class Insertion
 
 // CAE-SFA-V2.5, Speech Feature Analysis 1: the Model Utterance (a speech segment that shows the emotion) in, its prosodic speech features out. Runs when it has the Mode Selector
 // (which says the prosodic pathway is the one asked for) and the Model Utterance.
-public sealed class SfaAimProcessor(string instanceId, string selectorKey, string utteranceKey, string outputKey) : IAimProcessor
+public sealed class SfaAimProcessor(string instanceId, string selectorKey, string utteranceKey, string outputKey, bool carryModel = false) : IAimProcessor
 {
     public string InstanceId { get; } = instanceId;
 
@@ -144,8 +158,10 @@ public sealed class SfaAimProcessor(string instanceId, string selectorKey, strin
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-SFA-V2.5: it needs the Mode Selector and the Model Utterance."));
         try
         {
-            var f = Prosody.Measure(SpeechObject.Read(utterance).Single());
-            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.MakeProsodic(f)));
+            var model = SpeechObject.Read(utterance).Single();
+            var made = SpeechDescriptors.MakeProsodic(Prosody.Measure(model));
+            if (carryModel) made = SpeechDescriptors.WithModel(made, model);
+            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", made));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-SFA-V2.5: " + ex.Message)); }
     }
@@ -192,7 +208,7 @@ public sealed class EfpAimProcessor(string instanceId, string featuresKey, strin
 
 // CAE-PEI-V2.5, Prosodic Emotion Insertion: the Emotionless Speech and the Prosodic Speech Features of the model utterance in; the speech with the model's pitch, level and rate
 // out. The Emotion List says how far: the Medium degree is all the way, a lower one part of the way, a higher one (to 1) a little beyond.
-public sealed class PeiAimProcessor(string instanceId, string speechKey, string featuresKey, string emotionKey, string outputKey) : IAimProcessor
+public sealed class PeiAimProcessor(string instanceId, string speechKey, string featuresKey, string emotionKey, string outputKey, IndexTts? network = null) : IAimProcessor
 {
     public string InstanceId { get; } = instanceId;
 
@@ -202,8 +218,10 @@ public sealed class PeiAimProcessor(string instanceId, string speechKey, string 
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-PEI-V2.5: it needs the Emotionless Speech and the Prosodic Speech Features."));
         try
         {
-            var mix = Insertion.Get(message, emotionKey) is string e ? Math.Clamp(EmotionOf.Read(e).Degree / 0.5, 0, 1.5) : 1.0;
-            var result = Insertion.Apply(SpeechObject.Read(speech).Single(), SpeechDescriptors.Read(features), mix, Insertion.Model);
+            var degree = Insertion.Get(message, emotionKey) is string e ? EmotionOf.Read(e).Degree : 0.5;
+            var given = SpeechObject.Read(speech).Single();
+            var result = network is not null && SpeechDescriptors.ModelIn(features) is { } model ? network.SpeakAs(given, model, degree)
+                       : Insertion.Apply(given, SpeechDescriptors.Read(features), Math.Clamp(degree / 0.5, 0, 1.5), Insertion.Model);
             return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, SpeechObject.Header, SpeechObject.Make("pei-" + Guid.NewGuid().ToString("N")[..12], result)));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-PEI-V2.5: " + ex.Message)); }
