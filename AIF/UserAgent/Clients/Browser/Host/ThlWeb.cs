@@ -573,6 +573,16 @@ static class ThlWeb
             return name is "original" or "happiness" or "anger" or "sadness" && File.Exists(file) ? Results.File(file, "audio/wav", enableRangeProcessing: true) : Results.NotFound();
         });
 
+        // THE READY-MADE EXAMPLES AND MODELS OF SPEAK MODEL WITH EMOTION (2026-12-30): the App's Files
+        app.MapGet("/api/sme/listen/{name}", async Task<IResult> (string name, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            var files = Path.Combine(root, "Apps", "CAE", "SME", "Files");
+            var file = name is "original" or "happiness" or "anger" or "sadness" ? Path.Combine(files, "examples", name + ".wav")
+                     : name is "model-happiness" or "model-anger" or "model-sadness" or "model-fear" ? Path.Combine(files, "models", name[6..] + ".wav") : null;
+            return file is not null && File.Exists(file) ? Results.File(file, "audio/wav", enableRangeProcessing: true) : Results.NotFound();
+        });
+
         app.MapGet("/api/arp/tapes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(TapeFiles().Keys));
         app.MapGet("/api/arp/tapes/{name}", async Task<IResult> (string name, HttpContext ctx) =>
         {

@@ -126,6 +126,13 @@ app.MapGet("/aes/AES.orch", () =>
     return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
 });
 
+// THE WORKFLOW OF SPEAK MODEL WITH EMOTION, which its page in the browser runs (Client\Sme), from the App's folder.
+app.MapGet("/sme/SME.orch", () =>
+{
+    var file = Path.Combine(root, "Apps", "CAE", "SME", "SME.orch");
+    return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
+});
+
 // THE WORKFLOW OF AUDIO RECORDING PRESERVATION, which its page in the browser runs (Client\Arp), from the App's folder.
 app.MapGet("/arp/ARP.orch", () =>
 {

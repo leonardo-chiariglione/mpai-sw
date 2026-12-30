@@ -1,0 +1,82 @@
+@namespace Mpai.RcaWeb.Sme
+@using Microsoft.AspNetCore.Components.Forms
+
+@* SPEAK MODEL WITH EMOTION IN A BROWSER (page of the usual format, as Add Emotion to Speech, 2026-12-30): the title and the description of the App on top, numbered boxes on the left (listen to
+   the ready-made examples, give your own sentence, give the model), How to use it on the right. See SmeShell.razor.cs. *@
+
+<div class="asm hfe arp">
+  <header>
+    <h1>@name</h1>
+    @foreach (var line in what.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <p>@BoldText.Of(line)</p> }
+  </header>
+  <div class="said"><div class="answer">@said</div></div>
+
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own">
+      <h2>1. Listen to the examples</h2>
+      <p class="note">“Nor is Mr. Quilter's manner less interesting than his matter.”</p>
+      <div class="voice"><b>The sentence, with no emotion</b><audio controls preload="none" src="api/sme/listen/original"></audio></div>
+      @foreach (var x in Examples)
+      {
+        <div class="voice">
+          <b>@x.Label</b>
+          <div>the model: <audio controls preload="none" src="@($"api/sme/listen/model-{x.File}")"></audio></div>
+          <div>the sentence with its emotion: <audio controls preload="none" src="@($"api/sme/listen/{x.File}")"></audio></div>
+        </div>
+      }
+    </div>
+
+    <div class="own">
+      <h2>2. Give your own sentence</h2>
+      <div class="picks">
+        @if (recording == "sentence") { <button class="act go" @onclick="StopRecording">Cancel recording</button> }
+        else { <button class="act" disabled="@Busy" @onclick="() => Record(false)">Record a sentence</button> }
+        <label class="act">Your file (WAV)...<InputFile OnChange="e => Chosen(e, false)" accept=".wav" disabled="@Busy" /></label>
+      </div>
+      @if (speech.Listen is { } s) { <audio controls preload="none" src="@s" @key="@s"></audio> }
+      <p class="note">One sentence in English, without emotion, a few seconds long (a WAV file of at most 1 MB). The recording ends when you stop speaking.</p>
+    </div>
+
+    <div class="own">
+      <h2>3. Give the model, a sentence with a clear emotion</h2>
+      <div class="picks">
+        <select value="@picked" disabled="@Busy" @onchange="PickModel">
+          <option value="">Choose a ready model...</option>
+          @foreach (var x in Models) { <option value="@x.File">@x.Label</option> }
+        </select>
+        @if (recording == "model") { <button class="act go" @onclick="StopRecording">Cancel recording</button> }
+        else { <button class="act" disabled="@Busy" @onclick="() => Record(true)">Record a model</button> }
+        <label class="act">Your model (WAV)...<InputFile OnChange="e => Chosen(e, true)" accept=".wav" disabled="@Busy" /></label>
+      </div>
+      @if (model.Listen is { } m) { <audio controls preload="none" src="@m" @key="@m"></audio> }
+    </div>
+
+    <div class="own">
+      <h2>4. Speak your sentence with the model's emotion</h2>
+      <div class="picks">
+        <label>How strong: @((degree * 100).ToString("0"))%
+          <input type="range" min="0.1" max="1" step="0.1" value="@degree.ToString(System.Globalization.CultureInfo.InvariantCulture)" disabled="@Busy" @onchange="SetDegree" />
+        </label>
+        <button class="act go" disabled="@(Busy || speech.Object is null || model.Object is null)" @onclick="SpeakAsync">@(busy ? "Please wait..." : "Speak with its emotion")</button>
+      </div>
+      <p class="note">The first time takes about a minute.</p>
+      @if (result is not null)
+      {
+        <p><b>Your sentence with the emotion of the model</b></p>
+        <audio controls autoplay src="@result" @key="@result"></audio>
+        <p><a href="@result" download="speech-with-emotion.wav">speech-with-emotion.wav</a></p>
+      }
+    </div>
+  <Mpai.RcaWeb.MkgRef App="SME" />
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in manual) { <li>@BoldText.Of(line)</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
+  </div>
+</div>

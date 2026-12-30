@@ -2,6 +2,16 @@
     "Name": "Speak Model with Emotion",
     "Description": "**Speak Model with Emotion** gives a sentence spoken in a flat voice the **emotion of another sentence**, the **model**, with a neural network (**IndexTTS 2.5**) that speaks your words again. You hear your sentence again with the emotion of the model, and you can try **other models** as many times as you like. It is a **demonstration**: it takes the emotion of the model, not its voice or its words, and **you should not expect too much** from the result.",
     "WhatItDoes": "**Speak Model with Emotion** gives a sentence spoken in a flat voice the **emotion of another sentence**, the **model**, with a neural network (**IndexTTS 2.5**) that speaks your words again. You hear your sentence again with the emotion of the model, and you can try **other models** as many times as you like. It is a **demonstration**: it takes the emotion of the model, not its voice or its words, and **you should not expect too much** from the result.",
+    "WebManual": [
+        "**Listen** to the examples: one sentence without emotion, then for **happiness**, **anger** and **sadness** the **model** and the same sentence with the model's emotion. They are ready: just press play.",
+        "To use **your own** sentence, press **Record a sentence** and say it in **English** without emotion, or choose a **WAV file** of at most 1 MB.",
+        "Give the **model**: choose a ready one, or record or choose a sentence spoken with a **clear emotion**.",
+        "Set **how strong** the emotion is and press **Speak with its emotion**. The first time takes about a minute; later a few seconds.",
+        "**Play** the result, or take it as a file.",
+        "**The method**: the App **recognises your words** and a neural network (**IndexTTS 2.5**) **speaks them again** in a copy of your voice, taking the emotion from the **model's voice**.",
+        "**What to expect**: a new performance, not your recording: the timing and the melody change and a word wrongly recognised is wrongly spoken. A weak or noisy model gives a poor result.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
+    ],
     "Manual": [
         "Press **Start** and wait until the App shows its own Start button (starting may take a minute or two).",
         "Press **Start**. The microphone opens only when you choose **Voice** (Thalia gives the App the microphone chosen in **Devices**).",
