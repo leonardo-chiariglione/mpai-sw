@@ -43,6 +43,7 @@ public sealed class AmsMasMessageInterpretation(string instanceId, IReadOnlyDict
     private string? acting;                                   // "motor" or "brake"
     private double lastAngle;
     private long count;
+    private bool braked;
 
     public string InstanceId { get; } = instanceId;
     public Task<Message> ProcessAsync(Message message) => throw new NotSupportedException("CAV-AMI runs continuously.");
@@ -131,6 +132,12 @@ public sealed class AmsMasMessageInterpretation(string instanceId, IReadOnlyDict
         else
             Act(commands, "brake", id, ms, MasTypes.Brake("BRC" + id, ms, -wanted));
 
+        // A STOPPED CAV IS OBLIGED TO COMPLETE ITS LEG (2026-12-30: "when the cause of stop vanishes CAV IS OBLIGED TO COMPLETE THE EXECUTION OF THE LEG"): the brakes were released
+        // once, when the motor took over; a release that did not reach them would hold the CAV for good. While the motor is to move a CAV that has braked and stands, the brakes are
+        // released again with each command.
+        if (acting == "motor" && braked && speed < 0.5 && !commands.Any(c => c.Item1 == MasTypes.BrakeCommand))
+            commands.Add((MasTypes.BrakeCommand, MasTypes.Brake("BRC" + id + "R", ms, 0)));
+
         // Laterally: pure pursuit of the point a look-ahead beyond the nearest.
         var lookahead = Math.Max(minimumLookahead, lookaheadTime * speed);
         var (tx, ty) = Ahead(east, north, lookahead);
@@ -153,6 +160,7 @@ public sealed class AmsMasMessageInterpretation(string instanceId, IReadOnlyDict
                 ? (MasTypes.BrakeCommand, MasTypes.Brake("BRC" + id + "R", ms, 0))
                 : (MasTypes.MotorCommand, MasTypes.Motor("MRC" + id + "R", ms, "torque", 0)));
         acting = device;
+        braked |= device == "brake";
         commands.Add((device == "brake" ? MasTypes.BrakeCommand : MasTypes.MotorCommand, command));
     }
 
