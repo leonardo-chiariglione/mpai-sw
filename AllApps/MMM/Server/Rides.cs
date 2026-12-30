@@ -132,7 +132,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
                 "say" when words is { Length: > 0 } => await SayAsync(user, s, words),
                 "board-mine" => await BoardMineAsync(user, s),
                 "send-mine" when words is { Length: > 0 } => await SendMineAsync(user, s, words),
-                "touch" => await TouchAsync(user, s),
+                "touch" => await TouchAsync(user, s, words),
                 "leave" => await LeaveAsync(user, s),
                 "pay" => await PayAsync(user, s, yes),
                 _ => Answer(false, "Nothing was asked.")
@@ -199,10 +199,16 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         return Answer(true, silent: true);
     }
 
-    private async Task<JsonObject> TouchAsync(string user, State s)
+    // THE DOOR OF ANY CAR ANSWERS A TOUCH (W55): invited, one gets in; one's own CAV is got on board at any time (it is called and loaded if need be); a taxi is asked to open, and asks
+    // for its fare first; a car that is somebody else's says so.
+    private async Task<JsonObject> TouchAsync(string user, State s, string? car)
     {
         if (s.Aboard) return s.MayAlight ? await LeaveAsync(user, s) : Answer(true, silent: true);
-        return s.MayBoard ? await BoardAsync(user, s) : Answer(true, silent: true);
+        if (s.MayBoard && (car is null || car == s.Taxi)) return await BoardAsync(user, s);
+        if (car is null) return Answer(true, silent: true);
+        if (!IsTaxi(car) && car != PersonalCavs.VehicleOf(user)) return Answer(false, "That CAV is not yours.");
+        if (await PovAsync(user, PersonaOf(user)) is not { } me || await PovAsync(user, car) is not { } it || it.From(me.X, me.Y) > 6) return Answer(false, "Go closer to touch its door.");
+        return IsTaxi(car) ? await SayAsync(user, s, "open the door") : new JsonObject { ["ok"] = true, ["board"] = true };
     }
 
     private async Task<JsonObject> LeaveAsync(string user, State s)

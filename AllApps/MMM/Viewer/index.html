@@ -3676,14 +3676,19 @@ const besideTaxi = (t, [ox, oy]) => { const a = (t.Yaw ?? 0) * Math.PI / 180; re
 const pause = ms => new Promise(ok => setTimeout(ok, ms));
 // the car whose body this Persona is in, if any (for the height of the eyes)
 const carAround = () => (client.things ?? []).find(t => isRide(t.ID) && Math.hypot(t.X - client.x, t.Y - client.y) < 1.0);
-// A TOUCH ON THE DOOR: told to the User Process (get in when the CAV has said so, get out when it has arrived). True when the click was on that car.
+// A TOUCH ON THE DOOR: told to the User Process, with the car touched; what it means is decided there. On board, only the car one is in, once it has arrived. True when the click was on a car.
+// (2026-12-30: "i touch the door where i want to get in but the door does not open" - a touch counted only after the car had already asked its person to get in.)
 function touchTaxi(e) {
-  const wanted = client.aboard ? client.mayAlight : client.mayBoard?.taxi;
-  const object = wanted && drawn.get(wanted)?.object; if (!object) return false;
+  const cars = client.aboard ? (client.mayAlight ? [client.mayAlight] : []) : (client.things ?? []).filter(t => isRide(t.ID)).map(t => t.ID);
+  if (!cars.length) return false;
   const rect = renderer.domElement.getBoundingClientRect(), ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
   const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera);
-  if (!ray.intersectObject(object, true).length) return false;
-  if (!client.touching) { client.touching = true; rideDo('touch').then(a => { client.touching = false; if (a.text) client.say['User'] = a.text; }); }
+  const hit = cars.map(id => ({ id, at: drawn.get(id)?.object && ray.intersectObject(drawn.get(id).object, true)[0]?.distance })).filter(h => h.at).sort((x, y) => x.at - y.at)[0];
+  if (!hit) return false;
+  if (!client.touching) {
+    client.touching = true;
+    rideDo('touch', hit.id).then(async a => { if (a.board) a = await client.boardMine(); client.touching = false; if (a.text) client.say['User'] = a.text; });
+  }
   return true;
 }
 
