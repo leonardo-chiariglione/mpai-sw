@@ -9,7 +9,7 @@
 <div class="asm hfe acc">
   <header>
     <h1>@(name.Length > 0 ? name : App)</h1>
-    <p>@BoldText.Of(what)</p>
+    <p>@BoldText.Of(what) @BoldText.Of(examples)</p>   @* the link to the examples ends what the App does: at the foot of How to use it few would reach it *@
   </header>
   <div class="said"><div class="answer">Press Start: Thalia enters the MMM for you.</div></div>
   <div class="hfebody">
@@ -46,7 +46,7 @@
 
 @code {
     [Parameter] public string App { get; set; } = "";
-    private string name = "", what = "";
+    private string name = "", what = "", examples = "";
     private List<string> manual = [];
 
     protected override async Task OnInitializedAsync()
@@ -57,6 +57,8 @@
             name = (string?)d["name"] ?? "";
             what = (string?)d["whatItDoes"] ?? "";
             manual = [.. d["manual"]!.AsArray().Select(x => (string)x!)];
+            examples = manual.FirstOrDefault(l => l.StartsWith("Examples of what you can say:")) ?? "";
+            manual.Remove(examples);
         }
         catch { }
     }

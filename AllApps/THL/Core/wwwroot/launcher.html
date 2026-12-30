@@ -414,7 +414,9 @@ async function guideView() {
   card.querySelector('h3').textContent = a?.name || app;
   let d = {}; try { d = await (await fetch('/api/appinfo/' + encodeURIComponent(app), { cache: 'no-store' })).json(); } catch { }
   if (!card.isConnected) return;
-  what.textContent = ''; withBold(what, d.whatItDoes || a?.description || ''); what.style.whiteSpace = 'pre-line';
+  // the link to the examples ends what the App does: at the foot of How to use it few would reach it
+  const examples = (d.manual || []).find(l => l.startsWith('Examples of what you can say:')); if (examples) d.manual = d.manual.filter(l => l !== examples);
+  what.textContent = ''; withBold(what, [d.whatItDoes || a?.description || '', examples].filter(Boolean).join(' ')); what.style.whiteSpace = 'pre-line';
   if (d.warning) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '\u26a0 ' + d.warning; card.appendChild(w); }
   if (Array.isArray(d.manual) && d.manual.length) {
     const h = document.createElement('b'); h.textContent = 'How to use it'; card.appendChild(h);
