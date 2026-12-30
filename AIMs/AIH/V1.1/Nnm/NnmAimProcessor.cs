@@ -32,7 +32,7 @@ public sealed class NnmAimProcessor : IAimProcessor
     private readonly string _modelId;
     private float[]? _fall;                                                   // the fall network the AIM holds (null: the AIM wraps the stand-in model)
     private readonly Random _rng = new(20261218);
-    public const int FallEpochs = 50;
+    public const int FallEpochs = 100;          // the setting of the tests of M3306
     private float[]? _fallStart;                                              // the weights of the model it wraps: training always starts from them
     private readonly List<float[]> _seen = new(); private readonly List<float> _seenLabels = new();   // the labelled windows it processed, standardised
     public const int FallFeatures = 32;
@@ -40,9 +40,14 @@ public sealed class NnmAimProcessor : IAimProcessor
 
     public string InstanceId { get; }
 
-    public NnmAimProcessor(string instanceId, AimPortReader ports, string modelPath)
+    // MEASURING (2026-12-30, the setting Measure): the fall network does not learn from what it processes; the model it gives carries, as its description, how it did on the
+    // labelled windows of the AIH Data: {"falls": windows that are a fall, "found": of those, the ones it found, "others": the other windows, "alarms": of those, the ones it took for a fall}.
+    private readonly bool _measure;
+
+    public NnmAimProcessor(string instanceId, AimPortReader ports, string modelPath, bool measure = false)
     {
         InstanceId = instanceId;
+        _measure = measure;
         _in  = ports.Input(AihJson.AihData);
         _out = ports.Output(AihJson.AihData);
         _modelOut = ports.Output("AIP-MLO-V1.0");
@@ -127,6 +132,23 @@ public sealed class NnmAimProcessor : IAimProcessor
         content["ParentAIHDataID"] = id;
         content["ARAData"] = found;
         var text = result.ToJsonString();
+        if (_measure)
+        {
+            int actual = 0, hit = 0, others = 0, alarms = 0;
+            for (var i = 0; i < x.Count; i++)
+            {
+                if (labels[i] is not { } label) continue;
+                var said = FlFall.Mlp.Logit(_fall!, x[i]) > 0;
+                if (label >= 0.5f) { actual++; if (said) hit++; } else { others++; if (said) alarms++; }
+            }
+            var measured = TrainedFall();
+            measured["DescrMetadata"] = new JsonObject { ["falls"] = actual, ["found"] = hit, ["others"] = others, ["alarms"] = alarms }.ToJsonString();
+            return new Message
+            {
+                MessageId = message.MessageId, MessageType = "AIHData", DataType = AihJson.AihData, Payload = text,
+                Ports = new Dictionary<string, string> { [_out] = text, [_modelOut] = measured.ToJsonString() }
+            };
+        }
         // It learns from what it processed: the windows with a label, from the weights it holds.
         // Training always starts from the model the AIM wraps and runs over every labelled window it has processed (a few windows at a time make a network forget).
         var labelled = Enumerable.Range(0, x.Count).Where(i => labels[i] is not null).ToList();

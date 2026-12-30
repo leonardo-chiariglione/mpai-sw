@@ -56,6 +56,7 @@ public sealed class AihProvider : IAimProvider, ISecurityAware
     private static Hfl.HflAimProcessor Federated(string aimName, AimPortReader ports, IReadOnlyDictionary<string, string> settings)
     {
         var hfl = new Hfl.HflAimProcessor(aimName, ports);
+        if (settings.GetValueOrDefault("Seed") is { Length: > 0 } seed) hfl.Seed = int.Parse(seed);
         if (settings.GetValueOrDefault("Method") is { Length: > 0 } method) hfl.Method = Enum.Parse<Hfl.FlMethod>(method);
         if (settings.GetValueOrDefault("ModelPath") is { Length: > 0 } model)
             hfl.StartFrom(System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(model))!.AsObject());
@@ -132,7 +133,7 @@ public sealed class AihProvider : IAimProvider, ISecurityAware
             // Method: how the new model is made (FlMethod); ModelPath: the Back End's current model, from which the round starts
             Hfl => Federated(aimName, ports, settings),
             // its model is data of Access: the Controller obtained it and gives its file as the ModelPath setting (AccessSources of the L3)
-            _ when IsModel(aimName) => new Nnm.NnmAimProcessor(aimName, ports, settings.GetValueOrDefault("ModelPath") ?? throw new InvalidOperationException($"{aimName} wraps a model, and its Access gave none (ModelPath).")),
+            _ when IsModel(aimName) => new Nnm.NnmAimProcessor(aimName, ports, settings.GetValueOrDefault("ModelPath") ?? throw new InvalidOperationException($"{aimName} wraps a model, and its Access gave none (ModelPath)."), settings.GetValueOrDefault("Measure") == "true"),
             _ => throw new ArgumentException($"{aimName} is not an AIM this provider builds.")
         };
     }

@@ -6,6 +6,9 @@
 #  (AIH-NNM). It is given the Back End's current network and the End User's
 #  labelled AIH Data; it trains the network and gives it back. The AIH Data goes
 #  no further than this Module.
+#
+#  The Back End also runs it to measure a network: the AIM, set to measure, does
+#  not learn, and the network it gives back says how it did.
 # =============================================================================
 
 workflow FrontEndTraining over 1AIH-NNM-V1.1-I01

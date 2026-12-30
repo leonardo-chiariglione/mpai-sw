@@ -38,6 +38,7 @@ public sealed class HflAimProcessor : IAimProcessor
     // HOW THE NEW NN MODEL IS MADE: an Implementer's choice (the specification says only "produces a new NN Model"); see FlMethods. Average waits for the answers of a
     // round (the first slice's behaviour); the other methods make a new model from the current one and EACH trained AIM as it arrives, as AIH-HSP works.
     public FlMethod Method { get; set; } = FlMethod.Average;
+    public int Seed { get; set; } = 65537;            // Distill: the made-up inputs are drawn from it (a new one at every arrival, as in the tests of M3306)
     public double Alpha { get; set; } = 0.5;                                         // FedAsync: the share of a fresh AIM
     public FlLabelBank? Bank { get; set; }                                           // LabelBank: the Back End's inputs and their labels
     public string LastNote { get; private set; } = "";
@@ -93,7 +94,7 @@ public sealed class HflAimProcessor : IAimProcessor
                 next = FlMethods.AddLearning(Current, weights, from, step); LastNote = $"its learning added with a step of {step:P1} (started from a model {stale} behind)"; break;
             }
             case FlMethod.Distill:
-                next = FlMethods.Distill(Current, weights, 65537 + _round); LastNote = $"the trained AIM taught the Back End's model on {FlMethods.MadeUpInputs} made-up inputs"; break;
+                next = FlMethods.Distill(Current, weights, Seed + _round); LastNote = $"the trained AIM taught the Back End's model on {FlMethods.MadeUpInputs} made-up inputs"; break;
             default: throw new InvalidOperationException("not a per-arrival method: " + Method);
         }
         var candidate = ModelOf("candidate", next, cases);

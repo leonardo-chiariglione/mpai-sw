@@ -33,7 +33,9 @@ var downloaded = File.ReadAllText(modelFile);                       // every Fro
 var work = Path.Combine(state, "work");
 Directory.CreateDirectory(work);
 var settings = Path.Combine(work, "aim-settings.json");
-File.WriteAllText(settings, new JsonObject { ["1AIH-HFL-V1.1-I01"] = new JsonObject { ["Method"] = "Distill", ["ModelPath"] = modelFile } }.ToJsonString());
+void Settings(int seed) => File.WriteAllText(settings, new JsonObject { ["1AIH-HFL-V1.1-I01"] = new JsonObject
+    { ["Method"] = "Distill", ["ModelPath"] = Path.Combine(work, "current.json"), ["Seed"] = seed.ToString() } }.ToJsonString());
+Settings(65537);
 ControllerApi Controller() => new(amds, settings, store => new AihProvider(store));
 
 static JsonObject Learn(JsonArray items) => new()
@@ -43,45 +45,87 @@ static JsonObject Learn(JsonArray items) => new()
 static string Take(ModuleSession s, string device, int seconds, string what) =>
     s.Receive(device, seconds * 1000) ?? throw new TimeoutException($"{what}: nothing came in {seconds} s.");
 
+// ONE RUN OF A MODULE FOR EACH RESULT. Both Modules are one AIM that is not Continuous, and only the first result at an output can be read from a running one: so
+// the Back End's Module is started for each network that arrives (from the network it made last), and the measure for each End User.
+// THE FEDERATION AS IN THE TESTS OF M3306 (Test\FlFall): 25 rounds; in each, every Front End trains from the network the Back End has at the start of the round, and the
+// trained networks arrive one at a time in random order, each the teacher of the Back End's network on made-up inputs of its own.
+const int Rounds = 25;
 var windows = 0;
-string? made = null;
-using (var backEnd = new ModuleSession(Controller(), Path.Combine(root, "Apps", "AIH", "HBE", "Round.orch"), Path.Combine(work, "hbe"), null,
-           ("LearnIn", "AIH-FDL-V1.1"), ("RequestOut", ""), ("ModelOut", "")))
+string? made = downloaded;
+var current = Path.Combine(work, "current.json");              // the Back End's network as the federation goes on
+File.WriteAllText(current, downloaded);
+var earlier = File.Exists(Path.Combine(state, "result.json")) ? (int?)JsonNode.Parse(File.ReadAllText(Path.Combine(state, "result.json")))!["rounds"] ?? 0 : 0;
+var order = new Random(1009 + earlier);
+var frontEnds = joins.Select((j, i) => (Id: $"hfe-{i + 1}", j.Set, j.User)).Select(f => { var (data, n) = AihData(f.Set, f.User, f.Id); windows += n; return (f.Id, f.Set, Data: data, Windows: n); }).ToList();
+foreach (var f in frontEnds) Console.WriteLine($"{f.Id}: {f.Windows} windows of {f.Set}.");
+for (var r = 0; r < Rounds; r++)
 {
-    backEnd.Start();
-    var ids = joins.Select((_, i) => $"hfe-{i + 1}").ToList();
-    backEnd.Send("LearnIn", Learn(new JsonArray(ids.Select(id => (JsonNode)new JsonObject { ["Request"] = new JsonObject { ["HFEID"] = id, ["PreLearnNNModelID"] = "fall" } }).ToArray())).ToJsonString());
-    foreach (var id in ids) Take(backEnd, "RequestOut", 60, "the request of " + id);
-
-    for (var i = 0; i < joins.Count; i++)
+    var start = made!;
+    var sent = new string[frontEnds.Count];
+    for (var i = 0; i < frontEnds.Count; i++)
     {
-        var (set, user) = joins[i];
-        var (data, n) = AihData(set, user, ids[i]);
-        string trained;
-        using (var frontEnd = new ModuleSession(Controller(), Path.Combine(root, "Apps", "AIH", "HFE", "Train.orch"), Path.Combine(work, ids[i]), null,
-                   ("ModelIn", "AIP-MLO-V1.0"), ("DataIn", "AIH-AHD-V1.1"), ("DataOut", ""), ("ModelOut", "")))
-        {
-            frontEnd.Start();
-            frontEnd.Send("ModelIn", downloaded);
-            frontEnd.Send("DataIn", data);
-            trained = Take(frontEnd, "ModelOut", 300, "the training of " + ids[i]);
-        }
-        backEnd.Send("LearnIn", Learn(new JsonArray(new JsonObject { ["Response"] = new JsonObject { ["AIHDataID"] = "aih-" + ids[i], ["PostLearnNNModel"] = JsonNode.Parse(trained) } })).ToJsonString());
-        made = Take(backEnd, "ModelOut", 300, "what the Back End learned from " + ids[i]);
-        windows += n;
-        Console.WriteLine($"{ids[i]}: {n} windows of {set}; the Back End learned from its network.");
+        var f = frontEnds[i];
+        using var frontEnd = new ModuleSession(Controller(), Path.Combine(root, "Apps", "AIH", "HFE", "Train.orch"), Path.Combine(work, f.Id), null,
+            ("ModelIn", "AIP-MLO-V1.0"), ("DataIn", "AIH-AHD-V1.1"), ("DataOut", ""), ("ModelOut", ""));
+        frontEnd.Start();
+        frontEnd.Send("ModelIn", start);
+        frontEnd.Send("DataIn", f.Data);
+        sent[i] = Take(frontEnd, "ModelOut", 600, "the training of " + f.Id);
     }
+    foreach (var i in Enumerable.Range(0, frontEnds.Count).OrderBy(_ => order.Next()))
+    {
+        var id = frontEnds[i].Id;
+        Settings(65537 * (earlier + r + 1) + 257 + i);
+        using var backEnd = new ModuleSession(Controller(), Path.Combine(root, "Apps", "AIH", "HBE", "Round.orch"), Path.Combine(work, "hbe"), null,
+            ("LearnIn", "AIH-FDL-V1.1"), ("RequestOut", ""), ("ModelOut", ""));
+        backEnd.Start();
+        backEnd.Send("LearnIn", Learn(new JsonArray(new JsonObject { ["Request"] = new JsonObject { ["HFEID"] = id, ["PreLearnNNModelID"] = "fall" } })).ToJsonString());
+        Take(backEnd, "RequestOut", 60, "the request of " + id);
+        backEnd.Send("LearnIn", Learn(new JsonArray(new JsonObject { ["Response"] = new JsonObject { ["AIHDataID"] = "aih-" + id, ["PostLearnNNModel"] = JsonNode.Parse(sent[i]) } })).ToJsonString());
+        made = Take(backEnd, "ModelOut", 600, "what the Back End learned from " + id);
+        File.WriteAllText(current, made);
+    }
+    Console.WriteLine($"{DateTime.Now:HH:mm:ss} round {r + 1} of {Rounds} done.");
 }
+
+// HOW WELL IT DETECTS FALLS, before and after the round: the same AIM, set to measure and not to learn, on the End Users of the repository who did not join. Their data
+// only measure; nothing is learned from them.
+var joined = joins.Select(j => (j.Set, j.User)).ToHashSet();
+var others = joins.Select(j => j.Set).Distinct().SelectMany(set => Windows(set).Select(u => (Set: set, User: u))).Where(u => !joined.Contains((u.Set, u.User))).ToList();
+var measuring = Path.Combine(work, "measure-settings.json");
+File.WriteAllText(measuring, new JsonObject { ["1AIH-NNM-V1.1-I01"] = new JsonObject { ["Measure"] = "true" } }.ToJsonString());
+JsonObject Measure(string network, string name)
+{
+    var sum = new JsonObject { ["falls"] = 0, ["found"] = 0, ["others"] = 0, ["alarms"] = 0 };
+    foreach (var (set, user) in others)
+    {
+        using var session = new ModuleSession(new ControllerApi(amds, measuring, store => new AihProvider(store)), Path.Combine(root, "Apps", "AIH", "HFE", "Train.orch"),
+            Path.Combine(work, name), null, ("ModelIn", "AIP-MLO-V1.0"), ("DataIn", "AIH-AHD-V1.1"), ("DataOut", ""), ("ModelOut", ""));
+        session.Start();
+        session.Send("ModelIn", network);
+        session.Send("DataIn", AihData(set, user, name).Json);
+        var counts = JsonNode.Parse((string)JsonNode.Parse(Take(session, "ModelOut", 120, $"the measure on End User {user} of {set}"))!["DescrMetadata"]!)!;
+        foreach (var key in new[] { "falls", "found", "others", "alarms" }) sum[key] = (int)sum[key]! + (int)counts[key]!;
+    }
+    return sum;
+}
+var measuredBefore = Measure(downloaded, "before");
+var measuredAfter = Measure(made!, "after");
+Console.WriteLine($"Measured on {others.Count} End Users who did not join: before {measuredBefore.ToJsonString()}, after {measuredAfter.ToJsonString()}.");
 
 File.WriteAllText(modelFile + ".new", made!);
 File.Move(modelFile + ".new", modelFile, true);
-var before = File.Exists(Path.Combine(state, "result.json")) ? (int?)JsonNode.Parse(File.ReadAllText(Path.Combine(state, "result.json")))!["rounds"] ?? 0 : 0;
 File.WriteAllText(Path.Combine(state, "result.json"), new JsonObject
 {
-    ["finished"] = DateTime.UtcNow.ToString("o"), ["rounds"] = before + 1, ["frontEnds"] = joins.Count, ["windows"] = windows,
-    ["seconds"] = (int)(DateTime.UtcNow - started).TotalSeconds
+    ["finished"] = DateTime.UtcNow.ToString("o"), ["rounds"] = earlier + Rounds, ["frontEnds"] = joins.Count, ["windows"] = windows,
+    ["seconds"] = (int)(DateTime.UtcNow - started).TotalSeconds,
+    ["testUsers"] = others.Count, ["before"] = measuredBefore, ["after"] = measuredAfter
 }.ToJsonString());
 return 0;
+
+// the End Users of a data set of the repository
+IEnumerable<string> Windows(string set) =>
+    File.ReadLines(Path.Combine(root, "Test", "Data", "Fall", Path.GetFileName(set) + "-windows.csv")).Skip(1).Select(l => l[..l.IndexOf(',')]).Distinct().ToList();
 
 // The labelled windows of one End User of the repository, as AIH Data: each Data item is a label and 32 features (32-bit floats).
 (string Json, int Windows) AihData(string set, string user, string hfe)

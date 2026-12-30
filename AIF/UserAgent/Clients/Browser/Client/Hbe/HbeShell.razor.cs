@@ -15,7 +15,7 @@ public partial class HbeShell : ComponentBase
     [Inject] private IJSRuntime Js { get; set; } = default!;
 
     private string said = "Here is the status of the next federated learning round.";
-    private string status = "waiting", disclaimer = "", atText = "", chosen = "", lastText = "";
+    private string status = "waiting", disclaimer = "", atText = "", chosen = "", lastText = "", measureText = "";
     private string? at;
     private int joined;
     private bool manager, busy;
@@ -63,6 +63,13 @@ public partial class HbeShell : ComponentBase
         var last = state["last"];
         lastText = last is null ? "" : (string?)last["error"] is { } why ? $"not completed. {why}"
             : $"{await Js.InvokeAsync<string>("rca.localTime", (string)last["finished"]!)}: the Back End's network learned from {(int)last["frontEnds"]!} Health Front End(s), trained on {(int)last["windows"]!} windows of health data, in {(int)last["seconds"]!} seconds. Rounds so far: {(int)last["rounds"]!}.";
+        measureText = "";
+        if (last?["after"] is { } after && last["before"] is { } before)
+        {
+            static string Percent(JsonNode m, string part, string whole) => (int)m[whole]! == 0 ? "-" : $"{100.0 * (int)m[part]! / (int)m[whole]!:0}%";
+            measureText = $"falls found {Percent(after, "found", "falls")} (before the round {Percent(before, "found", "falls")}), false alarms {Percent(after, "alarms", "others")} (before {Percent(before, "alarms", "others")}). "
+                          + $"Measured on {(int)last["testUsers"]!} End Users who did not join, {(int)after["falls"]!} windows with a fall and {(int)after["others"]!} without; their data only measure the network.";
+        }
         said = status switch
         {
             "scheduled" => $"The next round starts {atText}. {joined} Health Front End(s) have joined.",

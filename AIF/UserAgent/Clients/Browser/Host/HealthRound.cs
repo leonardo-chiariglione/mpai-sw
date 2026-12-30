@@ -11,7 +11,7 @@ static class HealthRound
     private static readonly object Hold = new();
     private static string file = "", home = "";
     private static bool running;
-    private static readonly TimeSpan Longest = TimeSpan.FromMinutes(30);
+    private static readonly TimeSpan Longest = TimeSpan.FromMinutes(90);
 
     public static void Start(string root)
     {
