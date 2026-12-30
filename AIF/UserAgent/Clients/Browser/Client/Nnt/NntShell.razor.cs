@@ -138,7 +138,7 @@ public partial class NntShell : ComponentBase
     private async Task RunWorkflowAsync(string app, Dictionary<string, IDevice> given, Func<bool> done)
     {
         var workflow = new WorkflowReader().Read(await new WebAppDirectory(Http).WorkflowAsync(app));
-        var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+        await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
         var devices = new DeviceRegistry();
         foreach (var (name, device) in given) devices.RegisterDevice(name, device);
         stop = new CancellationTokenSource(Longest);

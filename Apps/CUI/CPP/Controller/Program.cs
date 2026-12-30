@@ -52,7 +52,7 @@ internal static class Program
         // ONE CONTROLLER FOR EACH MODULE (AIF V3.0 CTR-1): every Module a client starts runs in a Controller of its own, made here; the Controller above only answers for the Modules started at load.
         var runner = new ControllerApiRunner(north, store, () => new ControllerApi(amds, settings, new CuiProvider()));
         runner.Started += module => Console.WriteLine($"  {module}: started");
-        var server = new MasServer(runner, PortDataCodecs.Default(), url);
+        var server = new MasServer(runner, PortDataCodecs.Default(), url) { ExclusiveControl = true };   // one App, one User: Pause and Resume act on the Module
         Console.WriteLine($"  Listening:   {url}");
         Console.WriteLine($"  Model:       {(model is null ? "from the address in the Metadata (the AIMs use their reference model where it cannot be obtained)" : model)}");
         Console.WriteLine("The Controller is ready; the User Agent starts 1CUI-CPP-V2.1-I01.");

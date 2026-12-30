@@ -108,7 +108,7 @@ public partial class NprShell : ComponentBase, IAsyncDisposable
         try
         {
             var workflow = new WorkflowReader().Read(await Http.GetStringAsync("npr/MMC-NPR.orch"));
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             await new WorkflowInterpreter(north, Devices(stop.Token), line => Console.WriteLine("[workflow] " + line)).RunAsync(workflow, stop.Token);
             if (!stop.IsCancellationRequested) status = "Reading ended. Choose a page.";
         }
@@ -221,7 +221,7 @@ public partial class NprShell : ComponentBase, IAsyncDisposable
     {
         try
         {
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             var (started, moduleId) = await north.StartFlowAsync(VoiceModule);
             if (started != AifError.OK) return null;
             var text = BasicTextObject.FromText(words, language is not ("en" or "fr" or "de" or "es" or "pt" or "it" or "el") ? null : new TextQualifier

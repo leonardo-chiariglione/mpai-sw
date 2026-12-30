@@ -103,7 +103,7 @@ internal static class Program
                 Console.WriteLine($"  What is stored from now on is kept until {keepUntil}: {api.SharedStorageKeep(storage, "Data", AIF.SharedStorage.StorageTime.Parse("until " + keepUntil))}");
         };
 
-        var server = new MasServer(runner, PortDataCodecs.Default(), url);
+        var server = new MasServer(runner, PortDataCodecs.Default(), url) { ExclusiveControl = true };   // one App, one User: Pause and Resume act on the Module
         Console.WriteLine($"  Listening:   {url}");
         Console.WriteLine($"  Language model: {(live ? "on (live)" : "off (the grammar alone understands)")}");
         Console.WriteLine($"  Scene:       {scene}");

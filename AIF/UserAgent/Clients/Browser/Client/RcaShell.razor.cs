@@ -20,8 +20,15 @@ namespace Mpai.RcaWeb;
 // MPAI-MAS, the client's own workflow, and MPAI-MAS runs the App the person
 // chooses. Its sources and presenters are the desktop RCA's, with the browser
 // doing the capturing and the rendering.
-public partial class RcaShell : ComponentBase
+public partial class RcaShell : ComponentBase, IAsyncDisposable
 {
+    // The Controller Instances kept for the Apps are released when the page goes (MPAI-MAS V1.1, API 4.2).
+    public async ValueTask DisposeAsync()
+    {
+        foreach (var north in _controllers.Values) if (north is IAsyncDisposable release) await release.DisposeAsync();
+        _controllers.Clear();
+    }
+
     [Inject] private HttpClient Http { get; set; } = default!;
     [Inject] private IJSRuntime Js   { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
@@ -376,7 +383,7 @@ public partial class RcaShell : ComponentBase
         if (!voiceOn) return;           // in Text the avatar writes and does not speak (2026-12-06): what she says is on the page
         try
         {
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             var (started, moduleId) = await north.StartFlowAsync(MasModule);
             if (started != AifError.OK) return;
             var said = await north.AdvanceAsync(moduleId, new List<ControllerApi.Datum>
@@ -406,7 +413,7 @@ public partial class RcaShell : ComponentBase
     {
         try
         {
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             var (started, moduleId) = await north.StartFlowAsync(MasModule);
             if (started != AifError.OK) return null;
             var said = await north.AdvanceAsync(moduleId, new List<ControllerApi.Datum> { new ControllerApi.Datum("OSD-BSO-V1.5", 1, MpaiJson.ToJson(speech)) });

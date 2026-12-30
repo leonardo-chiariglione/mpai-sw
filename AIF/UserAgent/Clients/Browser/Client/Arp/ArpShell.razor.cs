@@ -120,7 +120,7 @@ public partial class ArpShell : ComponentBase
                 tape.Object = got.Object;
             }
             var workflow = new WorkflowReader().Read(await Http.GetStringAsync("arp/ARP.orch"));
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             var devices = new DeviceRegistry();
             devices.RegisterDevice("TapeIn", new Source("OSD-BAO-V1.5", tape.Object));
             devices.RegisterDevice("FilmIn", new Source("OSD-BMO-V1.5", null));                              // no film of the playback head

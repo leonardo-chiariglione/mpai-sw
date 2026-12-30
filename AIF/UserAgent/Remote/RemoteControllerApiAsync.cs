@@ -1,3 +1,4 @@
+using System.Threading;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +18,7 @@ namespace Mpai.Mas.Client;
 // awaited instead of blocked on. The HttpClient is the page's own: its base
 // address is the origin that served the client, which forwards /MPAI/AIFU to
 // the Service, so the browser never makes a cross-origin call.
-public sealed class RemoteControllerApiAsync : IAsyncControllerApi
+public sealed class RemoteControllerApiAsync : IAsyncControllerApi, IAsyncDisposable
 {
     private readonly HttpClient     http;
     private readonly PortDataCodecs codecs = PortDataCodecs.Default();
@@ -76,6 +77,22 @@ public sealed class RemoteControllerApiAsync : IAsyncControllerApi
             sciKey = await KeyFromSpki(Convert.FromHexString(spki));
         Credential = json["credential"] as JsonObject;
         return controllerId;
+    }
+
+    // THE SCI IS DELETED when the client is done with it (MPAI-MAS V1.1, API 4.2). The HttpClient is the caller's and stays.
+    public async ValueTask DisposeAsync()
+    {
+        if (controllerId is null) return;
+        var id = controllerId;
+        controllerId = null;
+        try
+        {
+            using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            await http.DeleteAsync($"{prefix.TrimStart('/')}/Controller/{id}", limit.Token);
+        }
+        catch { /* a Controller that is gone holds nothing to release */ }
+        modules.Clear();
+        started.Clear();
     }
 
     private async Task<string> RootAsync() => $"{prefix.TrimStart('/')}/{await ControllerAsync()}/MODULE";

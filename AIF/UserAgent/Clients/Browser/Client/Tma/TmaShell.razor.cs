@@ -119,7 +119,7 @@ public partial class TmaShell : ComponentBase
             said = $"{programme}: {(int)split["pictures"]!} pictures and {(double)split["played"]!:0.#} seconds of sound given to the Module. Analysing (it takes a while)..."; StateHasChanged();
 
             var workflow = new WorkflowReader().Read(await Http.GetStringAsync("tma/OSD-TMA.orch"));
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             var devices = new DeviceRegistry();
             devices.RegisterDevice("Programme", new Programme(text, visual, speech));
             devices.RegisterDevice("Events", new Sink(json =>

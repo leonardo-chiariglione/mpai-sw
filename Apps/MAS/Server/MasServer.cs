@@ -620,7 +620,7 @@ public sealed class MasServer
         var module = new ModuleInstance { Id = id, Name = name!, Key = own ? id : name! };
         sci.Modules[module.Id] = module;
 
-        Console.WriteLine($"{Stamp} [MAS] Module {name} started as {module.Id}");
+        Console.WriteLine($"{Stamp} [MAS] Module {name} started as {module.Id} in Controller Instance {sci.Id}");
 
         await WriteState(ctx, sci, module);
     }

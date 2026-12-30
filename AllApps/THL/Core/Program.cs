@@ -831,17 +831,22 @@ async Task<IResult> Control(string id, string verb)
 {
     if (!running.TryGetValue($"local:{id}", out var run) || !run.Alive || run.Controller is null || run.Phase != "running")
         return Results.BadRequest(new { error = $"{id} is not running on this machine." });
-    var module = AppCatalogue.Scan(appsRoot, new[] { id }).Apps.FirstOrDefault()?.Module ?? AppCatalogue.Scan(userApps, new[] { id }).Apps.FirstOrDefault()?.Module;
-    if (module is null) return Results.BadRequest(new { error = $"{id} names no Module." });
+    // THE MODULES THE APP ITSELF RUNS (2026-12-30): each start gives a Module of its own, so Pause and Resume are asked for those the App's User Agent
+    // started, which its Controller says as it starts them - a Module started here would be a copy nobody uses.
+    var modules = run.Modules.ToArray();
+    if (modules.Length == 0) return Results.BadRequest(new { error = $"{id} has started no Module yet: there is nothing to {verb.ToLowerInvariant()}." });
     try
     {
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-        var made = JsonNode.Parse(await (await http.PostAsync(new Uri(run.Controller, "MPAI/AIFU/Controller"), new StringContent("{}", System.Text.Encoding.UTF8, "application/json"))).Content.ReadAsStringAsync())!;
-        var cid = (string)made["id"]!;
-        var started = await http.PostAsync(new Uri(run.Controller, $"MPAI/AIFU/{cid}/MODULE/Start"), new StringContent(new JsonObject { ["module"] = module }.ToJsonString(), System.Text.Encoding.UTF8, "application/json"));
-        var mid = (string)JsonNode.Parse(await started.Content.ReadAsStringAsync())!["id"]!;
-        var r = await http.GetAsync(new Uri(run.Controller, $"MPAI/AIFU/{cid}/MODULE/{mid}/{verb}"));
-        if (!r.IsSuccessStatusCode) return Results.Json(new { error = $"The Controller did not {verb.ToLowerInvariant()} the Module: {(await r.Content.ReadAsStringAsync()).Trim()}" }, statusCode: 502);
+        var done = 0;
+        foreach (var (cid, mid) in modules)
+        {
+            var r = await http.GetAsync(new Uri(run.Controller, $"MPAI/AIFU/{cid}/MODULE/{mid}/{verb}"));
+            if (r.StatusCode == System.Net.HttpStatusCode.NotFound) continue;   // that Module has ended
+            if (!r.IsSuccessStatusCode) return Results.Json(new { error = $"The Controller did not {verb.ToLowerInvariant()} the Module: {(await r.Content.ReadAsStringAsync()).Trim()}" }, statusCode: 502);
+            done++;
+        }
+        if (done == 0) return Results.BadRequest(new { error = $"{id} has no Module running: there is nothing to {verb.ToLowerInvariant()}." });
         run.Paused = verb == "Pause";
         return Results.Json(run.Json());
     }
@@ -997,6 +1002,7 @@ sealed class Run(string key, string app, string where)
     public bool Cancelled { get; private set; }
     public bool Alive => !Cancelled && !Phase.StartsWith("failed", StringComparison.Ordinal);
     public ConcurrentQueue<string> Lines { get; } = new();
+    public ConcurrentQueue<(string Controller, string Module)> Modules { get; } = new();   // those this App's local Controller started
     private readonly List<(Process P, bool Keep)> processes = new();
     private readonly ConcurrentDictionary<Process, string> last = new();
 
@@ -1005,7 +1011,13 @@ sealed class Run(string key, string app, string where)
         var info = new ProcessStartInfo(file, arguments) { WorkingDirectory = workDir, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
         if (env is not null) foreach (var (k, v) in env) info.Environment[k] = v;
         var p = Process.Start(info) ?? throw new InvalidOperationException($"{name} could not be started");
-        void Line(string? s) { if (s is null) return; last[p] = s; Lines.Enqueue($"[{name}] {s}"); while (Lines.Count > 2000) Lines.TryDequeue(out _); }
+        void Line(string? s)
+        {
+            if (s is null) return;
+            last[p] = s; Lines.Enqueue($"[{name}] {s}"); while (Lines.Count > 2000) Lines.TryDequeue(out _);
+            if (name == "controller" && System.Text.RegularExpressions.Regex.Match(s, @"\[MAS\] Module \S+ started as (\S+) in Controller Instance (\S+)") is { Success: true } started)
+                Modules.Enqueue((started.Groups[2].Value, started.Groups[1].Value));
+        }
         p.OutputDataReceived += (_, e) => Line(e.Data);
         p.ErrorDataReceived  += (_, e) => Line(e.Data);
         p.BeginOutputReadLine(); p.BeginErrorReadLine();

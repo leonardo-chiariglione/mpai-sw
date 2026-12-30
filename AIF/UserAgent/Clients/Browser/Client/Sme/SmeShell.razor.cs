@@ -118,7 +118,7 @@ public partial class SmeShell : ComponentBase
         try
         {
             var workflow = new WorkflowReader().Read(await Http.GetStringAsync("sme/SME.orch"));
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             using var stop = new CancellationTokenSource(Longest);
             var asked = 0;
             var devices = new DeviceRegistry()

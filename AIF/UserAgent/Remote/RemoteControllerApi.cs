@@ -79,6 +79,7 @@ public sealed class RemoteControllerApi : IControllerApi, IDisposable
             Timeout = timeout ?? TimeSpan.FromSeconds(180)
         };
 
+        AppDomain.CurrentDomain.ProcessExit += AtExit;
         codecs = PortDataCodecs.Default();
         http.DefaultRequestHeaders.Add("MPAI-Client", MasClientIdentity.Id);
         http.DefaultRequestHeaders.Accept.ParseAdd("application/json");
@@ -432,5 +433,32 @@ public sealed class RemoteControllerApi : IControllerApi, IDisposable
 
     private bool codecsKnow(string dataType) => codecs.Knows(dataType);
 
-    public void Dispose() => http.Dispose();
+    // THE SCI IS DELETED when the client is done with it (MPAI-MAS V1.1, API 4.2), or when the program ends without having said so.
+    private bool disposed;
+
+    private void Release()
+    {
+        if (controllerId is null) return;
+        var id = controllerId;
+        controllerId = null;
+        try
+        {
+            using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            http.DeleteAsync($"{prefix.TrimStart('/')}/Controller/{id}", limit.Token).GetAwaiter().GetResult();
+        }
+        catch { /* a Controller that is gone holds nothing to release */ }
+        modules.Clear();
+        started.Clear();
+    }
+
+    private void AtExit(object? sender, EventArgs e) => Release();
+
+    public void Dispose()
+    {
+        if (disposed) return;
+        disposed = true;
+        AppDomain.CurrentDomain.ProcessExit -= AtExit;
+        Release();
+        http.Dispose();
+    }
 }

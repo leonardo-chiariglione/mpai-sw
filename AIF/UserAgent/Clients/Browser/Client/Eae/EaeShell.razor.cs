@@ -129,7 +129,7 @@ public partial class EaeShell : ComponentBase
                 mix.Capture = got.Capture;
             }
             var workflow = new WorkflowReader().Read(await Http.GetStringAsync("eae/EAE.orch"));
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             var devices = new DeviceRegistry();
             devices.RegisterDevice("Capture", new Once("OSD-BAO-V1.5", mix.Capture!));
             devices.RegisterPresent("screen", d => { if (d.TryGetValue("OSD-BAS-V1.5", out var s)) scene = s; return Task.CompletedTask; });

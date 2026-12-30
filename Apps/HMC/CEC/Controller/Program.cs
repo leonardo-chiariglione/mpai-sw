@@ -38,7 +38,7 @@ internal static class Program
         using var north = new ControllerApi(amds, settings, s => HmcProviders.For(s, MpaiPaths.Root));
         // ONE CONTROLLER FOR EACH MODULE (AIF V3.0 CTR-1): every Module a client starts runs in a Controller of its own, made here; the Controller above only answers for the Modules started at load.
         var runner = new ControllerApiRunner(north, store, () => new ControllerApi(amds, settings, s => HmcProviders.For(s, MpaiPaths.Root)));
-        var server = new MasServer(runner, PortDataCodecs.Default(), url);
+        var server = new MasServer(runner, PortDataCodecs.Default(), url) { ExclusiveControl = true };   // one App, one User: Pause and Resume act on the Module
         Console.WriteLine($"  Listening:   {url}");
         Console.WriteLine($"  AMDs:        {amds}");
         Console.WriteLine("The Controller is ready; the App starts its Module.");

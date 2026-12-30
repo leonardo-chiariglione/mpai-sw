@@ -101,7 +101,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
         {
             var text = await Http.GetStringAsync("asm/ASM-VCI.orch");
             var workflow = new WorkflowReader().Read(text);
-            var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
+            await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             stopping = new CancellationTokenSource();
             var interpreter = new WorkflowInterpreter(north, Devices(), Said);
             await interpreter.RunAsync(workflow, stopping.Token);
