@@ -582,7 +582,8 @@ async Task TakeWhoIsOnBoard()
                 double speedThen; lock (sim) speedThen = sim.EgoSpeed;
                 Console.WriteLine($"  from {route[0].From}, at {ego:0.0} m and {speedThen:0.0} m/s; its Path: {string.Join(" ", along.OfType<JsonObject>().Select(p => p["PointOfView"]?["CartPosition"] is JsonArray { Count: >= 2 } c ? $"{(double)c[0]!:0.#},{(double)c[1]!:0.#}" : "?"))}");
                 ride.StopAsked = true;
-                lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + 1;
+                // a line the car can stop at, as for a passenger's order (2026-12-30: one 1 m ahead was driven past, and the car went all the way)
+                lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + sim.EgoSpeed * sim.EgoSpeed / (2 * Hard) + 3;
                 await Announce("I cannot drive that route on my map, so I am stopping here.");
             }
             if (driven is not null && !driven.SequenceEqual(route))
@@ -617,7 +618,7 @@ async Task TakeWhoIsOnBoard()
                 (double East, double North) here; lock (sim) { byRoad = sim.Path.Length - sim.EgoS; here = (sim.Mechanics!.East, sim.Mechanics!.North); }
                 var across = Math.Sqrt(Math.Pow(end.East - here.East, 2) + Math.Pow(end.North - here.North, 2));
                 if (byRoad > 100 && byRoad > 3 * across) await Announce($"{to} is {across:0} m from here, but by road it is {byRoad:0} m.");
-                void Halt(string why) { Console.WriteLine($"The CAV stops: {why}."); ride.StopAsked = true; lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + 1; }
+                void Halt(string why) { Console.WriteLine($"The CAV stops: {why}."); ride.StopAsked = true; lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + sim.EgoSpeed * sim.EgoSpeed / (2 * Hard) + 3; }
                 if (Trajectory.Fault(map, route, Place(to)) is { } fault) { Halt($"the trajectory to {to} is not good: {fault}"); await Announce("I cannot drive that route on my map, so I am stopping here."); }
                 else
                 {
@@ -798,6 +799,16 @@ IReadOnlyList<RoadSegment>? RouteAlong(JsonArray points)
 {
     var xy = points.OfType<JsonObject>().Select(p => p["PointOfView"]?["CartPosition"] as JsonArray).Where(c => c is { Count: >= 2 }).Select(c => (E: (double)c![0]!, N: (double)c[1]!)).ToList();
     if (xy.Count < 2) return null;
+    // THE PATH NEED NOT BEGIN WHERE THE VEHICLE STANDS (2026-12-30: "I cannot drive that route on my map": standing at J-35_20 the CAV took itself to be on the street behind it, and its Path
+    // began at 13,20 and went past the vehicle). It is followed from where it passes the vehicle; where it does not pass it, from the vehicle straight to where it begins.
+    var start = map.WayPoints.First(w => w.Id == route[0].From);
+    var passes = xy.Zip(xy.Skip(1)).Any(p =>
+    {
+        var (a, b) = p; var (dx, dy) = (b.E - a.E, b.N - a.N); var l2 = dx * dx + dy * dy;
+        var t = l2 <= 0 ? 0 : Math.Clamp(((start.East - a.E) * dx + (start.North - a.N) * dy) / l2, 0, 1);
+        return Math.Sqrt(Math.Pow(a.E + t * dx - start.East, 2) + Math.Pow(a.N + t * dy - start.North, 2)) <= 6;
+    });
+    if (!passes) xy.Insert(0, (start.East, start.North));
     var arc = new double[xy.Count];
     for (var i = 1; i < xy.Count; i++) arc[i] = arc[i - 1] + Math.Sqrt(Math.Pow(xy[i].E - xy[i - 1].E, 2) + Math.Pow(xy[i].N - xy[i - 1].N, 2));
     var total = arc[^1];
@@ -834,7 +845,7 @@ IReadOnlyList<RoadSegment>? RouteAlong(JsonArray points)
         }
         return false;
     }
-    return Follow(route[0].From, 0) ? way : null;
+    return Follow(route[0].From, Near(start.East, start.North, 0, total).S) ? way : null;
 }
 
 // A place of the map named in what the passenger said (the longest name that fits, so that "North-West Corner" is not taken for something shorter), not where the taxi stands.
