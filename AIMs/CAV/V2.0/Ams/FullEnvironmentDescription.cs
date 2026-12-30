@@ -54,6 +54,22 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
     private long count, sent, scenes;
     private long? lastSent;
     private JsonObject? lastFed;
+    private readonly bool actOnRemote = !(settings?.TryGetValue("ActOnRemote", out var act) == true && act == "false");
+    private readonly Dictionary<string, long> saidAhead = new(StringComparer.Ordinal);
+
+    // What stands within 30 m ahead in the CAV's way, said in the log at most every 5 s: why a CAV stands can be read there.
+    private void Ahead(string how, IEnumerable<JsonObject> entries)
+    {
+        foreach (var e in entries)
+        {
+            if (EssJson.Vector(e["BasicEnvironmentObject"]?["SpatialAttitude"]?["Position"]?["CartPosition"]) is not { } p || p.X <= 0 || p.X > 30 || Math.Abs(p.Y) > 3) continue;
+            var now = Environment.TickCount64;
+            if (saidAhead.TryGetValue(how, out var before) && now - before < 5000) return;
+            saidAhead[how] = now;
+            Console.WriteLine($"{cav} {how} {(string?)e["BasicEnvironmentObject"]?["BasicEnvironmentObjectID"]} {p.X:0.0} m ahead, {p.Y:0.0} m left.");
+            return;
+        }
+    }
     // CAVs THAT ARE PROGRAMS OF THEIR OWN DO NOT SHARE A CLOCK (2026-12-30, "this must be implemented"): with RemoteClock = Receipt what another CAV sends is aged from when it is heard,
     // and the times of its Trajectory are brought onto this CAV's clock. With KeepRight = true a CAV coming the other way is in the other lane: vehicles keep to the right.
     private readonly bool receipt = settings?.TryGetValue("RemoteClock", out var clock) == true && clock == "Receipt",
@@ -293,7 +309,10 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
             seen.Add((p.Value.X, p.Value.Y, entry));
             objects.Add(entry);
         }
-        foreach (var entry in FromRemote(ms, east, north, heading, attitude, ego?.Left ?? 0, seen)) objects.Add(entry);
+        Ahead("sees", objects.OfType<JsonObject>());
+        var others = FromRemote(ms, east, north, heading, attitude, ego?.Left ?? 0, seen).ToList();
+        Ahead("is told of", others);
+        if (actOnRemote) foreach (var entry in others) objects.Add(entry);      // ActOnRemote = false: what the others say is received and logged, not driven by (2026-12-30: a CAV stood still)
 
         var fed = new JsonObject
         {

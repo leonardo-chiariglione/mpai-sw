@@ -448,7 +448,7 @@ all[MasProvider.Msa] = new JsonObject { ["InitialHeading"] = (sim.Path.At(0).Hea
 all[EssProvider.Bed] = all[EssProvider.Bed] is JsonObject bed ? bed : new JsonObject();
 all[EssProvider.Bed]!["KeepFor"] = "2000";
 // EVERY CAV TELLS THE OTHERS WHERE IT IS AND WHERE IT IS GOING (2026-12-30; W55: the personal, the taxi, the test and the city CAVs alike)
-all["1CAV-FED-V2.0-I01"] = new JsonObject { ["CAVID"] = cav, ["RemoteClock"] = "Receipt", ["KeepRight"] = "true", ["MaxAge"] = "3000" };
+all["1CAV-FED-V2.0-I01"] = new JsonObject { ["CAVID"] = cav, ["RemoteClock"] = "Receipt", ["KeepRight"] = "true", ["MaxAge"] = "3000", ["ActOnRemote"] = "false" };
 if (profileName.Length > 0) { all[AmsProvider.Msp] = Ground.Profile(profileName).Msp.DeepClone(); Console.WriteLine($"{cav}: Motion Selection Planning {all[AmsProvider.Msp]!.ToJsonString()}"); }
 // the grip of the test (ice): set on the Proving Ground for the drive (the CAV's User has the Right to change its conditions), and set back after it
 double? gripBefore = null;
