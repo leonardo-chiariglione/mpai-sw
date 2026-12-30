@@ -27,6 +27,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
 
     private readonly ConcurrentDictionary<string, State> states = new(StringComparer.Ordinal);
     private static readonly TimeSpan Short = TimeSpan.FromSeconds(10);
+    public bool AnyoneRiding => states.Values.Any(s => s.Aboard);      // the other CAVs of the city drive only then
 
     private State Of(string user) => states.GetOrAdd(user, _ => new State());
     private MmmClient Me(string user) => new(inside, user, m.TokenOf(user));

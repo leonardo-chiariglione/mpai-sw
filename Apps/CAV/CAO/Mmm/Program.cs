@@ -46,6 +46,7 @@ var asTaxi = args.Contains("--taxi");
 // THE PERSONAL CAV (2026-12-12, PERSONAL-CAV.md): --personal --owner <name> - a CAV of its own, called by its owner (Pete: "call my CAV"); its vehicle waits in front of the Apartment, no fare, no taxi hired;
 // it opens its door to its owner when its outside camera sees the owner's Persona near it and the owner speaks to it.
 var personal = args.Contains("--personal");
+var city = args.Contains("--city");      // another CAV of the city, with no passenger: it drives from where it stands to --to (the MMM's CityCavs)
 var owner = Arg(args, "--owner", "");
 CallName.Owner = owner; CallName.Called = Arg(args, "--call-owner", owner);      // what the owner is called ("Leo"), as the M-Instance has it for its H-User: the CAV says that, not the login name
 var listen = args.Contains("--listen");
@@ -122,11 +123,11 @@ Console.WriteLine($"MMM Geometry gave the map and {geometryPlaces.Count} places:
 // is already in the world - the program ended when the drive was over, or was started again - the program takes it up where it stands (the nearest point of the map, within 60 m), and does not
 // place it again in front of the Apartment.
 var kept = false;
-if (personal && !asTaxi && !waiting && !parked && test is null && await ExistingVehicle() is { } stood
+if ((personal || city) && !asTaxi && !waiting && !parked && test is null && await ExistingVehicle() is { } stood
     && map.WayPoints.OrderBy(w => Math.Pow(w.East - stood.X, 2) + Math.Pow(w.North - stood.Y, 2)).First() is var near
     && Math.Sqrt(Math.Pow(near.East - stood.X, 2) + Math.Pow(near.North - stood.Y, 2)) <= 60)
 {
-    var target = near.Id == Place(to) ? Place(home?.Name ?? "Apartment") : Place(to);
+    var target = near.Id == Place(to) ? Place(home?.Name ?? (city ? "Entrance Plaza" : "Apartment")) : Place(to);
     if (map.FastestRoute(near.Id, target) is { } fromHere)
     {
         (route, kept) = (fromHere, true);
@@ -284,10 +285,15 @@ var moving = new CancellationTokenSource();
 var mover = Task.Run(async () =>
 {
     var departed = false;
+    var shut = false;
     (double X, double Y, double Yaw)? sent = null;
     while (!moving.IsCancellationRequested)
     {
         var p = latest;
+        // NO CAV DRIVES WITH A DOOR OPEN (2026-12-30: it left by itself with the door its owner had got off by still open): every time it sets off, carrying or not, its door is shut
+        double v; lock (sim) v = sim.EgoSpeed;
+        if (v < 0.05) shut = false;
+        else if (v > 0.3 && !shut) { shut = true; await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")])); }
         // a taxi with a human passenger moves once the passenger is on board and the vehicle sets off (2026-11-29, N-52: at "aboard" it jumped from its bay to where the
         // drive starts while the passenger was still saying where to go)
         if (!departed && ridden && ride.Boarded) { lock (sim) departed = sim.EgoSpeed > 0.3; }
@@ -968,6 +974,7 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                     else
                     {
                         (ride.Alone, ride.SaidAtOrder, ride.Boarded) = (from, cabin.Said.Count, true);
+                        await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));      // sent by itself: the door is shut at once
                         cabin.Hear(from, Passenger(Root(), order, "en_GB-alan-medium"));
                         await ride.Tell(process, from, new JsonObject { ["Say"] = "I am going by myself." });
                         Console.WriteLine($"  {from}: {order} - by itself");

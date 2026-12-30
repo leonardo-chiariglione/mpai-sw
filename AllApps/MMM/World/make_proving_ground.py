@@ -298,19 +298,12 @@ for k, name in enumerate(('Alpha', 'Beta', 'Gamma')):
         quad('marking', a, b, 0.18, 0.05, 0.065)
     board(name.lower(), name, x, 14.4, 1.3, 2.6, 0.8, 'south')
 
-# THE TEST AREA on the south side of the Plaza: a slalom of cones, a skid patch with its cones, and a crash-test dummy by a crossing.
+# THE TEST AREA on the south side of the Plaza: a slalom of cones, a skid patch with its cones, and a crossing (who crosses it is a Persona).
 for k in range(6): cone(-312 + 3.6 * k, -8.2 if k % 2 == 0 else -11.0)
 m.box('skid', -289, -13.5, 0.05, -279, -6.0, 0.062)
 for x in (-289.4, -278.6):
     for y in (-13.9, -9.7, -5.6): cone(x, y)
 for k in range(6): quad('marking', (-276.9, -3.0 + k * 1.2), (-275.6, -3.0 + k * 1.2), 0.55, Z_ROAD, Z_MARK)     # the zebra
-dx, dy = -276.3, -4.6
-for k in (-1, 1): m.box('dummy', dx + k * 0.12 - 0.08, dy - 0.09, 0.05, dx + k * 0.12 + 0.08, dy + 0.09, 0.85)
-m.box('dummy', dx - 0.27, dy - 0.14, 0.85, dx + 0.27, dy + 0.14, 1.5)
-m.box('screen', dx - 0.28, dy - 0.15, 1.1, dx + 0.28, dy + 0.15, 1.24)
-disc('dummy', dx, dy, 0.16, 1.55, 1.88, 12)
-m.box('screen', dx - 0.17, dy - 0.17, 1.69, dx + 0.17, dy + 0.17, 1.75)
-solids.append([dx - 0.3, dy - 0.2, dx + 0.3, dy + 0.2])
 board('test-area', 'TEST AREA', -296, -14.6, 1.6, 4.0, 1.0, 'north', colour=(170, 90, 0))
 for k in range(14): cone(CP[0] + 8 + 4.5 * k, -177.5 if k % 2 == 0 else -180.0)        # the slalom of the Car Park
 

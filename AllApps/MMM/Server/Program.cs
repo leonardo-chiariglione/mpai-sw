@@ -608,6 +608,9 @@ if (m.Get("Taxi-1") is not null)                // the taxis of the Square: thei
     if (PersonalCavs.SendHome(m, World.Load(repo)) is { Count: > 0 } home) Console.WriteLine($"Put in front of their owners' homes: {string.Join(", ", home)}.");
     personalCavs = new PersonalCavs(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
     drivers = new TaxiDrivers(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
+    // two other CAVs drive about while somebody is riding (CityCavs)
+    var city = new CityCavs(repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"), () => rides?.AnyoneRiding == true);
+    _ = Task.Run(async () => { while (true) { try { city.Pump(); } catch (Exception e) { Console.Error.WriteLine("city CAVs: " + e.Message); } await Task.Delay(5000); } });
     // THE MODEL IS LOADED AT LAUNCH, BESIDE EVERYTHING ELSE (2026-12-29, W41). A driver that has waited may not name its Routes: "first" and "second" are understood all the same, which is what matters.
     if (worldMode) { var keep = drivers; app.Lifetime.ApplicationStopping.Register(keep.End); _ = Task.Run(() => keep.KeepAsync(app.Lifetime.ApplicationStopping)); }
 }
