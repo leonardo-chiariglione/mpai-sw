@@ -1089,9 +1089,10 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                     {
                         // A ROUTE NAMED BY ITS NUMBER IS CHOSEN (2026-12-30: "coose the second route" was only said back and waited for a yes): however the verb is typed, or with none,
                         // the CAV hears the words that choose it - unless a question is asked or the Route is refused.
-                        var pick = System.Text.RegularExpressions.Regex.Match(words, @"^(?!\s*(how|what|why|which|is|are|does|do|where|when|can|could|tell)\b)(?!.*(\?|\bnot\b|n't\b)).*?\b(first|second|third|fourth|other)\s+(?:proposed\s+)?(?:route|one)\b",
+                        // "Route" need not be said: "i choose the first", or "second" alone, chooses it too (2026-12-30: said three times, and the CAV stood).
+                        var pick = System.Text.RegularExpressions.Regex.Match(words, @"^(?!\s*(how|what|why|which|is|are|does|do|where|when|can|could|tell)\b)(?!.*(\?|\bnot\b|n't\b)).*?(?:\b(?<n>first|second|third|fourth|other)\s+(?:proposed\s+)?(?:route|one)\b|(?:\bthe\s+|^\s*)(?<n>first|second|third|fourth|other)(?=(?:\s+please)?\s*[.!]*\s*$))",
                                                                             System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-                        var heardAs = pick.Success ? $"Take the {pick.Groups[3].Value.ToLowerInvariant()} route." : words;
+                        var heardAs = pick.Success ? $"Take the {pick.Groups["n"].Value.ToLowerInvariant()} route." : words;
                         cabin.Hear(from, Passenger(Root(), heardAs, "en_GB-alan-medium"));
                         Console.WriteLine($"  {from}: {words} (written{(pick.Success ? $", heard as \"{heardAs}\"" : "")})");
                     }
