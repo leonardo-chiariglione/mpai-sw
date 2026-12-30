@@ -32,7 +32,7 @@ public sealed class SecretaryInterpreter(string root, string model = "llama3.2:3
             var configuration = new JsiConfiguration(SchemaUri, CommandSchemaFile(root), SchemaUri, CommandSchemaFile(root), ContextFile(root), Path.Combine(root, "Services", "schemas"), CommandDataType: CommandType);
             StructuredModel structured = (system, turns, schema) => llm.Value.ChatSchemaAsync(system, turns, schema);
             return byUser[user] = new AimModule(root, Aim, new Dictionary<string, string>(),
-                (store, name, _) => new JsiAimProcessor(Aim + "/" + user, AimPortReader.Load(store, name), configuration, structured));
+                (store, name, _) => new JsiAimProcessor(Aim, AimPortReader.Load(store, name), configuration, structured));
         }
     }
 

@@ -79,7 +79,7 @@
     {
       "Name": "ApplicationContext",
       "Uri": "https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/MMM/SecretaryApplicationContext.json",
-      "Sha256": "4AC40EEFC811D8E076D39FB18F9F6BEE12230943B27F39831A94AC07BE651077",
+      "Sha256": "56E8D9845996ED4495177437C3D4E6C9B7DC1C4DDB04B96CFFC15FAF2D0DBB16",
       "Setting": "ApplicationContext",
       "Terms": {
         "Licence": "BSD-3-Clause",
