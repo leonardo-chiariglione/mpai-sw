@@ -1,0 +1,31 @@
+// A CAV OF THE CITY, WITH NO PASSENGER (2026-12-30: "these cavs dont talk to passengers, so, they dont need the PGM-HCI, they dont capture the environment, so they dont need the CAV-ESS").
+// The Module 1CAV-CAO-V2.0-I02: the Autonomous Motion Subsystem and the Motion Actuation Subsystem. Where it is comes from the position MMM Geometry gave, where it goes from the Taxi Co.
+// service that sends it; the other CAVs through its External Ports.
+workflow City over 1CAV-CAO-V2.0-I02
+
+on Start:
+
+    type    Storage (OSD-BTO-V1.5)
+    ask Controller to start
+    ask Controller to keep storage in "{Storage}"
+
+    stream  SpatialData    (CAV-SPD-V2.0)    from device "Vehicle"
+    stream  Weather        (CAV-WDT-V2.0)    from device "Vehicle"
+    stream  BrakeResponse  (CAV-BRR-V2.0)    from device "Vehicle"
+    stream  MotorResponse  (CAV-MRP-V2.0)    from device "Vehicle"
+    stream  WheelResponse  (CAV-WHR-V2.0)    from device "Vehicle"
+    deliver BrakeCommand   (CAV-BRC-V2.0)    to device "Vehicle"
+    deliver MotorCommand   (CAV-MRC-V2.0)    to device "Vehicle"
+    deliver WheelCommand   (CAV-WHC-V2.0)    to device "Vehicle"
+
+    stream  OfflineMap     (OSD-BOO-V1.5)    from device "Map"
+    stream  Position       (CAV-BED-V2.0)    from device "Position"
+    stream  Order          (CAV-AHM-V2.0)    from device "TaxiCo"
+
+    deliver Decision       (CAV-AMD-V2.0)    to device "Journal"
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+    ask Controller to stop

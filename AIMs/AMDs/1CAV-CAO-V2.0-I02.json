@@ -1,0 +1,375 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "CAV-CAO-V2.0-I02",
+    "AIMInstID": "1CAV-CAO-V2.0-I02"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "CAV-CAO-V2.0",
+  "APIProfile": "Basic",
+  "Description": "Connected Autonomous Operation of a CAV with no passenger: the Autonomous Motion Subsystem and the Motion Actuation Subsystem only (no Human-CAV Interaction, no Environment Sensing Subsystem). Where the CAV is comes as Basic Environment Descriptors with no objects, made from the position MMM Geometry gives; where it goes as an AMS-HCI Message of the Taxi Co. service that sends it; the other CAVs as Ego-Remote AMS Messages.",
+  "Execution": "Continuous",
+  "OnDegraded": "Continue",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "AMSHCIMessage",
+      "Direction": "Input",
+      "DataType": "CAV-AHM-V2.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "BasicEnvironmentDescriptors",
+      "Direction": "Input",
+      "DataType": "CAV-BED-V2.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "BasicOfflineMapObject",
+      "Direction": "Input",
+      "DataType": "OSD-BOO-V1.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "SpatialDataXM",
+      "Direction": "Input",
+      "DataType": "CAV-SPD-V2.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "WeatherDataXM",
+      "Direction": "Input",
+      "DataType": "CAV-WDT-V2.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "BrakeResponseXM",
+      "Direction": "Input",
+      "DataType": "CAV-BRR-V2.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "MotorResponseXM",
+      "Direction": "Input",
+      "DataType": "CAV-MRP-V2.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "WheelResponseXM",
+      "Direction": "Input",
+      "DataType": "CAV-WHR-V2.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "EgoRemoteAMSMessageRA",
+      "Direction": "Input",
+      "DataType": "CAV-ERA-V2.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": true,
+      "Bout": true
+    },
+    {
+      "Name": "BrakeCommandMX",
+      "Direction": "Output",
+      "DataType": "CAV-BRC-V2.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "MotorCommandMX",
+      "Direction": "Output",
+      "DataType": "CAV-MRC-V2.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "WheelCommandMX",
+      "Direction": "Output",
+      "DataType": "CAV-WHC-V2.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AMSDataAN",
+      "Direction": "Output",
+      "DataType": "CAV-AMD-V2.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "EgoRemoteAMSMessageAR",
+      "Direction": "Output",
+      "DataType": "CAV-ERA-V2.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": true,
+      "Bout": true
+    }
+  ],
+  "SubAIMs": [
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "CAV-AMS-V2.0-I01",
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "CAV-MAS-V2.0-I01",
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "Relation": "Internal"
+      }
+    }
+  ],
+  "Topology": [
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "CAV-AHM-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "CAV-AHM-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "CAV-BED-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "CAV-BED-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "OSD-BOO-V1.5",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "OSD-BOO-V1.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "CAV-SPD-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-SPD-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "CAV-WDT-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-WDT-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "CAV-BRR-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-BRR-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "CAV-MRP-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-MRP-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "CAV-WHR-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-WHR-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "CAV-ERA-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "CAV-ERA-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "CAV-AMM-V2.0"
+      },
+      "Input": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-AMM-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-AMM-V2.0",
+        "PortNumber": 1
+      },
+      "Input": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "CAV-AMM-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-AMM-V2.0",
+        "PortNumber": 2
+      },
+      "Input": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "CAV-AMM-V2.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-BRC-V2.0"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "CAV-BRC-V2.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-MRC-V2.0"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "CAV-MRC-V2.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1CAV-MAS-V2.0-I01",
+        "DataType": "CAV-WHC-V2.0"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "CAV-WHC-V2.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "CAV-AMD-V2.0"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "CAV-AMD-V2.0",
+        "PortNumber": 1
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1CAV-AMS-V2.0-I01",
+        "DataType": "CAV-ERA-V2.0"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "CAV-ERA-V2.0",
+        "PortNumber": 1
+      }
+    }
+  ],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1CAV-CAO-V2.0-I02.json",
+      "BinaryName": "Mpai.Cav.Hci",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.1",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "4 GB",
+      "Request": "8 GB",
+      "Maximum": "16 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Medium",
+      "Request": "High",
+      "Maximum": "High"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-cav/"
+    }
+  ]
+}

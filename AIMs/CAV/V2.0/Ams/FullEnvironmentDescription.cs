@@ -49,6 +49,12 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
     private RoadMap? map;
     private long count, sent, scenes;
     private long? lastSent;
+    // CAVs THAT ARE PROGRAMS OF THEIR OWN DO NOT SHARE A CLOCK (2026-12-30, "this must be implemented"): with RemoteClock = Receipt what another CAV sends is aged from when it is heard,
+    // and the times of its Trajectory are brought onto this CAV's clock. With KeepRight = true a CAV coming the other way is in the other lane: vehicles keep to the right.
+    private readonly bool receipt = settings?.TryGetValue("RemoteClock", out var clock) == true && clock == "Receipt",
+                          keepRight = settings?.TryGetValue("KeepRight", out var right) == true && right == "true";
+    private readonly Dictionary<string, long> heardAt = new(StringComparer.Ordinal), clockOffset = new(StringComparer.Ordinal);
+    private long ownMs;
     private readonly Dictionary<string, JsonNode> reported = new(StringComparer.Ordinal);    // the latest of each Remote CAV
     private readonly Dictionary<string, JsonNode> intended = new(StringComparer.Ordinal);    // the Trajectory each Remote CAV last said it will follow
 
@@ -57,12 +63,14 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
 
     public async Task RunAsync(IAimPorts ports, AimContext context)
     {
-        while (await ports.SelectAsync(-1, (AmsTypes.Map, 1), (Remote, 1), (AmsTypes.Bed, 1)) is { } port)
+        while (await ports.SelectAsync(-1, (AmsTypes.Map, 1), (Remote, 1), (AmsTypes.Bed, 1), (AmsTypes.Trajectory, 1)) is { } port)
         {
             if (await ports.ReadAsync(port.DataType, 1, 0) is not { } m) continue;
             var json = JsonNode.Parse(m.Json)!;
             if (port.DataType == AmsTypes.Map) { map = RoadMap.FromOfflineMapObject(json); continue; }
             if (port.DataType == Remote) { if (Heard(json) is { } why) context.Report(why); continue; }
+            // WHERE THIS CAV INTENDS TO GO, told to the others: a Sender Info message with the Trajectory its Motion Selection Planning gives (M3241)
+            if (port.DataType == AmsTypes.Trajectory) { if (Intention(json) is { } intention) await ports.WriteAsync(Remote, 1, intention.ToJsonString()); continue; }
             if (map is null) { context.Report("Basic Environment Descriptors before the Offline Map: not placed."); continue; }
             var fed = Describe(json);
             await ports.WriteAsync(AmsTypes.Fed, 1, fed.ToJsonString());
@@ -112,7 +120,11 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
     {
         if (message["Message"]?["Trajectory"] is { } said && (string?)message["Message"]?["EgoCAVID"] is { } sender)        // Sender Info: where it goes
         {
-            if (sender != cav) intended[sender] = said.DeepClone();
+            if (sender != cav)
+            {
+                intended[sender] = said.DeepClone();
+                clockOffset[sender] = receipt && ownMs != 0 ? ownMs - AmsTypes.Ms(message["EgoRemoteAMSMessageTime"]) : 0;
+            }
             return null;
         }
         if (message["Message"]?["RemoteFED"] is not JsonObject fed || (string?)message["Message"]?["RemoteCAVID"] is not { } from)
@@ -121,8 +133,24 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
         if (!reported.TryGetValue(from, out var known) || AmsTypes.Ms(known["FullEnvironmentDescriptorsTime"]) <= AmsTypes.Ms(fed["FullEnvironmentDescriptorsTime"]))
         {
             reported[from] = fed;
+            heardAt[from] = Environment.TickCount64;
         }
         return null;
+    }
+
+    private long? lastIntention;
+    public JsonObject? Intention(JsonNode trajectory)
+    {
+        var ms = AmsTypes.Ms(trajectory["TrajectoryTime"]);
+        if (cav is null || lastIntention is { } before && ms - before < sendEvery) return null;
+        lastIntention = ms;
+        var id = $"ERT{++sent:D6}";
+        return new JsonObject
+        {
+            ["Header"] = Remote, ["EgoRemoteAMSMessageID"] = $"{cav}-{id}",
+            ["EgoRemoteAMSMessageTime"] = EssJson.SimpleTime($"{cav}-{id}-T", ms), ["CAVIdentifier"] = cav,
+            ["Message"] = new JsonObject { ["EgoCAVID"] = cav, ["Trajectory"] = trajectory.DeepClone() }
+        };
     }
 
     // What this CAV sends, where it has an identity and it is time: its own perception.
@@ -151,6 +179,7 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
         var (east, north, heading, _) = AmsTypes.Ego(attitude);
         var ego = AmsTypes.Match(map!, east, north, heading);
         var ms = AmsTypes.Ms(bed["BasicEnvironmentDescriptorsTime"]);
+        ownMs = ms;
 
         var objects = new JsonArray();
         var seen = new List<(double X, double Y, JsonObject Entry)>();
@@ -288,7 +317,7 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
         var own = EssJson.Vector(attitude["Position"]?["CartVelocity"]) ?? (0, 0, 0);
         foreach (var (from, fed) in reported)
         {
-            var age = ms - AmsTypes.Ms(fed["FullEnvironmentDescriptorsTime"]);
+            var age = receipt ? Environment.TickCount64 - heardAt[from] : ms - AmsTypes.Ms(fed["FullEnvironmentDescriptorsTime"]);
             if (age > maxAge || age < -maxAge) continue;
             var dt = age / 1000.0;
             var remote = fed["EgoSpatialAttitude"]!;
@@ -318,13 +347,13 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
                 var here = seen.FirstOrDefault(s => Math.Abs(s.X - x) < 3 && Math.Abs(s.Y - y) < 2);
                 if (here.Entry is not null)                                                      // perceived here too: what it says of where it goes is its
                 {
-                    if (objectId == from && intended.TryGetValue(from, out var told) && PredictedPath(told, ms) is { } said) here.Entry["PredictedPath"] = said;
+                    if (objectId == from && intended.TryGetValue(from, out var told) && PredictedPath(told, ms - clockOffset.GetValueOrDefault(from)) is { } said) here.Entry["PredictedPath"] = said;
                     continue;
                 }
                 var (rvx, rvy) = (velocity.X - own.X, velocity.Y - own.Y);
                 var relative = (rvx * Math.Cos(heading) + rvy * Math.Sin(heading), -rvx * Math.Sin(heading) + rvy * Math.Cos(heading), 0.0);
                 var reportedId = $"{from}/{objectId}";
-                var path = objectId == from && intended.TryGetValue(from, out var trajectory) ? PredictedPath(trajectory, ms) : null;
+                var path = objectId == from && intended.TryGetValue(from, out var trajectory) ? PredictedPath(trajectory, ms - clockOffset.GetValueOrDefault(from)) : null;
                 var entry = new JsonObject
                 {
                     ["BasicEnvironmentObject"] = new JsonObject
@@ -338,7 +367,7 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
                     ["Source"] = "Remote"
                 };
                 if (path is not null) entry["PredictedPath"] = path;
-                if (AmsTypes.Match(map!, wx, wy, heading) is { } q) entry["Placement"] = AmsTypes.Placement(q.Segment, q.Along, AmsTypes.LaneOf(q.Left - egoLeft));
+                if (AmsTypes.Match(map!, wx, wy, heading) is { } q) entry["Placement"] = AmsTypes.Placement(q.Segment, q.Along, keepRight && objectId == from && Math.Cos(rh - heading) < -0.7 ? 1 : AmsTypes.LaneOf(q.Left - egoLeft));
                 yield return entry;
             }
         }

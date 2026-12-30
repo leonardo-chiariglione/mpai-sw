@@ -438,6 +438,8 @@ all[MasProvider.Msa] = new JsonObject { ["InitialHeading"] = (sim.Path.At(0).Hea
 // up to the line (CameraRenderer.StopLine) and there are no other vehicles: an unseen object close ahead is kept 2 s.
 all[EssProvider.Bed] = all[EssProvider.Bed] is JsonObject bed ? bed : new JsonObject();
 all[EssProvider.Bed]!["KeepFor"] = "2000";
+// EVERY CAV TELLS THE OTHERS WHERE IT IS AND WHERE IT IS GOING (2026-12-30; W55: the personal, the taxi, the test and the city CAVs alike)
+all["1CAV-FED-V2.0-I01"] = new JsonObject { ["CAVID"] = cav, ["RemoteClock"] = "Receipt", ["KeepRight"] = "true", ["MaxAge"] = "3000" };
 if (profileName.Length > 0) { all[AmsProvider.Msp] = Ground.Profile(profileName).Msp.DeepClone(); Console.WriteLine($"{cav}: Motion Selection Planning {all[AmsProvider.Msp]!.ToJsonString()}"); }
 // the grip of the test (ice): set on the Proving Ground for the drive (the CAV's User has the Right to change its conditions), and set back after it
 double? gripBefore = null;
@@ -454,14 +456,21 @@ const string voice = "en_GB-alan-medium";
 try
 {
     // The passenger asks, and agrees to whatever the CAV answers first; the drive ends on arrival.
-    PassengerLine[] lines = listen ? [] : [new(null, $"Please take me to the {to}.", After: 3), new("", "Yes, let's go.")];
+    PassengerLine[] lines = listen || city ? [] : [new(null, $"Please take me to the {to}.", After: 3), new("", "Yes, let's go.")];
     using var cabin = new CavWorld(sim, lines, text => Passenger(root, text, voice),
                                    AvatarUtterance.AvatarDatum("cav-avatar.glb"), maxSteps: listen ? 1_000_000 : 3000, endCue: null, decisionTimeout: listen ? TimeSpan.FromMinutes(30) : null) { Stepped = s => latest = Pose(s), AtRest = listen ? s => ride.StopAsked || s.Path.Length - s.EgoS <= 15 || s.EgoS < 0.5 && s.StopLines.Keys.All(k => k == "passenger-stop") : null };
-    using var api = new ControllerApi(Path.Combine(root, "AIMs", "AMDs"), settings, store => new CompositeProvider(new EssProvider(root), new AmsProvider(), new MasProvider(), new HciProvider(store, root)));
+    using var api = new ControllerApi(Path.Combine(root, "AIMs", "AMDs"), settings, store => city ? new CompositeProvider(new AmsProvider(), new MasProvider())
+                                                                                       : new CompositeProvider(new EssProvider(root), new AmsProvider(), new MasProvider(), new HciProvider(store, root)));
     var devices = new DeviceRegistry()
         .RegisterDevice("Vehicle", cabin.Vehicle).RegisterDevice("Cabin", cabin.Cabin).RegisterDevice("Hearing", cabin.Hearing)
         .RegisterDevice("Map", cabin.Map).RegisterDevice("PointOfView", cabin.PointOfView).RegisterDevice("Journal", cabin.Journal)
         .RegisterAcquire("OSD-BTO-V1.5", (bool _, string? _) => Task.FromResult<string?>(MpaiJson.ToJson(BasicTextObject.FromText(storage))));
+    // A CAV OF THE CITY, WITH NO PASSENGER, IS ITS AMS AND MAS ONLY (2026-12-30): City.orch and its devices
+    if (city)
+    {
+        var own = new Mpai.Cav.Mmm.CityDevices(cabin, sim, Place(to), map.Id);
+        devices.RegisterDevice("Vehicle", own.Vehicle).RegisterDevice("Position", own.Position).RegisterDevice("TaxiCo", own.TaxiCo);
+    }
     var moduleStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);      // the Module's start loads the models
     var interpreter = new WorkflowInterpreter(api.Async(), devices, line => { Console.WriteLine("  " + line); if (line.StartsWith("[C] started ", StringComparison.Ordinal)) moduleStarted.TrySetResult(); });
     // THE HCI AS AN A-USER (2026-12-18): what the passenger on board writes that the ontology (AUTO) knows as an order - "I want to get out" - is the A-User's; it says it back and, on the yes, the CAV
@@ -543,7 +552,8 @@ async Task TakeWhoIsOnBoard()
     }, moving.Token, hci, async user => await OwnerAboard(user), LetOff, Obey)) : Task.CompletedTask;
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
-    var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
+    var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", city ? "City.orch" : "CAV.orch"))), stop.Token));
+    _ = Task.Run(async () => { await moduleStarted.Task; await Mpai.Cav.Mmm.CavLinks.KeepAsync(api, interpreter.ModuleId, cav, stop.Token); });
     IReadOnlyList<RoadSegment>? followed = null; CancellationTokenSource? following = null;
     var said = 0; var agreed = false; DateTime? standing = null; const double ArrivedWithin = 15;    // as CAV-RSP (AIMs\CAV\V2.0\Ams\RouteSelectionPlanning.cs)
     while (!cabin.Finished.IsCompleted && !run.IsCompleted && !stop.IsCancellationRequested)
