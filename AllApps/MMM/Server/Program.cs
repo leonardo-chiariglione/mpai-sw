@@ -587,6 +587,10 @@ if (m.Get(ProvingGround.ID) is not null)        // the CAV Proving Ground: its S
     _ = Task.Run(async () => { while (true) { try { await provingGround.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("proving ground: " + e.Message); } await Task.Delay(500); } });
     Console.WriteLine("CAV Proving Ground: at the east end of Street y=-66 of the city.");
     groundCavs = new GroundCavs(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
+    // ALPHA, BETA AND GAMMA STAND AT THEIR BAYS FROM THE START (2026-12-30): the button that asked for them is gone, so the operator brings them once the M-Instance listens,
+    // and again should one of them have stopped.
+    var ground = groundCavs;
+    _ = Task.Run(async () => { await Task.Delay(TimeSpan.FromSeconds(30)); while (true) { try { var a = ground.Call(); if ((string?)a["state"] == "none") Console.Error.WriteLine("proving ground CAVs: " + a["text"]); } catch (Exception e) { Console.Error.WriteLine("proving ground CAVs: " + e.Message); } await Task.Delay(TimeSpan.FromMinutes(2)); } });
 }
 if (m.TokenOf(Geometry.Service) is not null)    // the Geometry Service answers the places of the world to a Process that asks (the CAV: where the Proving Ground is)
 {

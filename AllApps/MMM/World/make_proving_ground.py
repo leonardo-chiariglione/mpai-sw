@@ -20,6 +20,8 @@ Axes: x east, y north, z up, metres (AllApps/MMM/Docs/AXES.md). The glTF's origi
 """
 import json, math, os, random
 
+from PIL import Image, ImageDraw, ImageFont
+
 from meshes import Mesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -238,6 +240,88 @@ road('Car-Park', 'Car Park', 'parking', [(CP[0], CP[1]), (CP[2], CP[1]), (CP[2],
 PLAZA = (-318.0, -15.0, -275.0, 15.0)
 m.box('plaza', PLAZA[0], PLAZA[1], 0, PLAZA[2], -HALF, 0.05); m.box('plaza', PLAZA[0], HALF, 0, PLAZA[2], PLAZA[3], 0.05)
 
+# ------------------------------------------------------------------ what says that this is a proving ground (2026-12-30: "I see nothing that looks like a proving ground")
+signs = []                                 # boards with words, relative to the centre: the viewer draws their pictures (world.json "signs")
+
+
+def post(x, y, h, mat='fence', r=0.09): m.box(mat, x - r, y - r, 0, x + r, y + r, h)
+
+
+def board(name, words, x, y, z, width, height, facing, posts=True, colour=(12, 44, 92)):
+    """A board with words on it, readable from both sides, on two posts."""
+    image = f'world/pg-{name}.png'
+    px, py = 220, int(220 * height)
+    im = Image.new('RGB', (int(px * width), py), colour); d = ImageDraw.Draw(im)
+    size = int(py * 0.6)
+    while True:
+        font = ImageFont.truetype(r'C:/Windows/Fonts/arialbd.ttf', size)
+        if d.textlength(words, font=font) <= im.width * 0.92: break
+        size -= 4
+    d.rectangle([6, 6, im.width - 7, py - 7], outline=(255, 255, 255), width=8)
+    d.text((im.width / 2, py / 2), words, font=font, fill=(255, 255, 255), anchor='mm')
+    im.save(os.path.join(OUT, '..', image))
+    along_y = facing in ('west', 'east')
+    other = dict(west='east', east='west', north='south', south='north')[facing]
+    step = dict(west=(-0.03, 0), east=(0.03, 0), north=(0, 0.03), south=(0, -0.03))
+    for f in (facing, other):
+        signs.append(dict(image=image, x=x + step[f][0], y=y + step[f][1], z=z, width=width, height=height, facing=f))
+    if posts:
+        for k in (-1, 1):
+            p = (x, y + k * (width / 2 - 0.15)) if along_y else (x + k * (width / 2 - 0.15), y)
+            post(p[0], p[1], z + 0.05)
+            solids.append([p[0] - 0.1, p[1] - 0.1, p[0] + 0.1, p[1] + 0.1])
+
+
+def cone(x, y):
+    m.box('cone', x - 0.25, y - 0.25, Z_WALK * 0, x + 0.25, y + 0.25, 0.06)
+    for r, z0, z1, mat in ((0.17, 0.06, 0.3, 'cone'), (0.12, 0.3, 0.46, 'marking'), (0.07, 0.46, 0.72, 'cone')):
+        disc(mat, x, y, r, z0, z1, 10)
+
+
+# THE ENTRANCE: an arch over the street with the name, a raised barrier, and a fence along the whole western edge - the city's side.
+for y in (-6.5, 6.5):
+    post(-318, y, 6.0, r=0.22); solids.append([-318.22, y - 0.22, -317.78, y + 0.22])
+m.box('warning', -318.25, -6.72, 5.3, -317.75, 6.72, 5.65)
+board('entrance', 'CAV PROVING GROUND', -318, 0, 5.75, 12.0, 2.0, 'west', posts=False, colour=(150, 20, 20))
+post(-314, -5.2, 1.2, 'warning', 0.22); solids.append([-314.22, -5.42, -313.78, -4.98])
+for k in range(8):                                                       # the arm of the barrier, raised: red and white
+    m.box('warning' if k % 2 == 0 else 'marking', -314.08, -5.28, 1.2 + k * 0.45, -313.92, -5.12, 1.2 + (k + 1) * 0.45)
+for y0, y1 in ((EXT[1], -6.72), (6.72, EXT[3])):
+    for k in range(int((y1 - y0) // 4) + 1): post(-319.4, y0 + k * 4, 1.5)
+    for z in (0.7, 1.35): m.box('fence', -319.45, y0, z, -319.35, y1, z + 0.08)
+    solids.append([-319.5, y0, -319.3, y1])
+
+# THE BAYS OF THE THREE TEST CAVs (Apps\CAV\CAO\Mmm\Ground.cs: Bay), each with its name behind it.
+for k, name in enumerate(('Alpha', 'Beta', 'Gamma')):
+    x = -308 + 8 * k
+    for a, b in (((x - 1.7, 6.8), (x - 1.7, 13.2)), ((x + 1.7, 6.8), (x + 1.7, 13.2)), ((x - 1.7, 13.2), (x + 1.7, 13.2)), ((x - 1.7, 6.8), (x + 1.7, 6.8))):
+        quad('marking', a, b, 0.18, 0.05, 0.065)
+    board(name.lower(), name, x, 14.4, 1.3, 2.6, 0.8, 'south')
+
+# THE TEST AREA on the south side of the Plaza: a slalom of cones, a skid patch with its cones, and a crash-test dummy by a crossing.
+for k in range(6): cone(-312 + 3.6 * k, -8.2 if k % 2 == 0 else -11.0)
+m.box('skid', -289, -13.5, 0.05, -279, -6.0, 0.062)
+for x in (-289.4, -278.6):
+    for y in (-13.9, -9.7, -5.6): cone(x, y)
+for k in range(6): quad('marking', (-276.9, -3.0 + k * 1.2), (-275.6, -3.0 + k * 1.2), 0.55, Z_ROAD, Z_MARK)     # the zebra
+dx, dy = -276.3, -4.6
+for k in (-1, 1): m.box('dummy', dx + k * 0.12 - 0.08, dy - 0.09, 0.05, dx + k * 0.12 + 0.08, dy + 0.09, 0.85)
+m.box('dummy', dx - 0.27, dy - 0.14, 0.85, dx + 0.27, dy + 0.14, 1.5)
+m.box('screen', dx - 0.28, dy - 0.15, 1.1, dx + 0.28, dy + 0.15, 1.24)
+disc('dummy', dx, dy, 0.16, 1.55, 1.88, 12)
+m.box('screen', dx - 0.17, dy - 0.17, 1.69, dx + 0.17, dy + 0.17, 1.75)
+solids.append([dx - 0.3, dy - 0.2, dx + 0.3, dy + 0.2])
+board('test-area', 'TEST AREA', -296, -14.6, 1.6, 4.0, 1.0, 'north', colour=(170, 90, 0))
+for k in range(14): cone(CP[0] + 8 + 4.5 * k, -177.5 if k % 2 == 0 else -180.0)        # the slalom of the Car Park
+
+# THE NAME OF EACH SECTION.
+board('town', 'TOWN', XS[0] - 9, 9, 2.6, 4.0, 1.1, 'west')
+board('roundabout', 'ROUNDABOUT', RB[0] - R_OUT - 6, 9, 2.6, 6.0, 1.1, 'west')
+board('straight', 'TEST STRAIGHT', RB[0] + R_OUT + 10, 11, 2.6, 7.0, 1.1, 'west')
+board('motorway', 'MOTORWAY', RB[0] + 9, MY - 20, 2.6, 6.0, 1.1, 'south')
+board('country', 'WINDING ROAD', RB[0] + 10, -R_OUT - 12, 2.6, 6.5, 1.1, 'north')
+board('carpark', 'CAR PARK', 236, -165, 2.6, 4.5, 1.1, 'north')
+
 m.glb(os.path.join(OUT, 'proving-ground.glb'))
 
 # ------------------------------------------------------------------ the Vehicle: a car of 4.5 x 1.8 m, an Item that a Process - the CAV - moves (vehicle.glb). It faces south in its own frame, as the
@@ -260,7 +344,8 @@ env = dict(id='ProvingGround', name='CAV Proving Ground', model='world/proving-g
            spawn=dict(x=AT[0] - 290, y=AT[1] + 8, radius=3.0, yaw=270),
            conditions=dict(TimeOfDay=12, Weather='Clear', Friction=0.9),
            solids=[[round(v, 3) for v in (r[0] + AT[0], r[1] + AT[1], r[2] + AT[0], r[3] + AT[1])] for r in solids],
-           roads=roads, signals=signals)
+           roads=roads, signals=signals,
+           signs=[dict(g, x=round(g['x'] + AT[0], 3), y=round(g['y'] + AT[1], 3)) for g in signs])
 # No Gate (2026-11-28): the Proving Ground is entered by walking or driving across its west edge, from Street y=-66 of the city.
 
 path = os.path.join(OUT, 'world.json')
