@@ -15,7 +15,9 @@ namespace Mpai.Cav.Ams;
 // Basic Environment Descriptors they were made from, one for each of them.
 //
 // THE REMOTE CAVs (M3241 3.3). A CAV given its identity (the setting CAVID) tells the others, unasked, only what CAV-TEC V2.0 gives it to tell: a Sender Info message - its identifier and
-// the Trajectory it intends to adopt - at most one each SendEvery ms. The Trajectory begins where it is: from it the CAV that hears places the sender. (2026-12-30: it had also sent its own
+// the Trajectory it intends to adopt - at most one each SendEvery ms. The Trajectory begins where it is: from it the CAV that hears places the sender. It also asks, at most one each
+// AskEvery ms, for what the others see where it is going (a Request: its identifier and the U-Location); a CAV that sees something there answers (a Response: its Full Environment
+// Descriptors, those objects only), and says nothing where it sees nothing there. (2026-12-30: it had also sent its own
 // Full Environment Descriptors unasked, red lights with them; those are the Response to a Request, which no CAV here makes yet.) What another CAV
 // sends is placed on the map as this CAV's own are: each object where the other CAV
 // says it is - that CAV's Spatial Attitude and the object's place relative to it,
@@ -43,12 +45,15 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
                             turnRadius = EssJson.Setting(settings ?? new Dictionary<string, string>(), "TurnRadius", 10),
                             turnSpeed = EssJson.Setting(settings ?? new Dictionary<string, string>(), "TurnSpeed", 7),
                             decelerationToTurn = EssJson.Setting(settings ?? new Dictionary<string, string>(), "DecelerationToTurn", 2),
+                            askEvery = EssJson.Setting(settings ?? new Dictionary<string, string>(), "AskEvery", 500),
+                            askWidth = EssJson.Setting(settings ?? new Dictionary<string, string>(), "AskWidth", 5),
                             indicatorMemory = EssJson.Setting(settings ?? new Dictionary<string, string>(), "IndicatorMemory", 1000),
                             roadLaneWidth = EssJson.Setting(settings ?? new Dictionary<string, string>(), "RoadLaneWidth", RoadMap.LaneWidth);
     private readonly Dictionary<string, (string Turn, long Seen)> signalling = new(StringComparer.Ordinal);    // each vehicle that shows an indicator, and when it last did
     private RoadMap? map;
     private long count, sent, scenes;
     private long? lastSent;
+    private JsonObject? lastFed;
     // CAVs THAT ARE PROGRAMS OF THEIR OWN DO NOT SHARE A CLOCK (2026-12-30, "this must be implemented"): with RemoteClock = Receipt what another CAV sends is aged from when it is heard,
     // and the times of its Trajectory are brought onto this CAV's clock. With KeepRight = true a CAV coming the other way is in the other lane: vehicles keep to the right.
     private readonly bool receipt = settings?.TryGetValue("RemoteClock", out var clock) == true && clock == "Receipt",
@@ -68,11 +73,22 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
             if (await ports.ReadAsync(port.DataType, 1, 0) is not { } m) continue;
             var json = JsonNode.Parse(m.Json)!;
             if (port.DataType == AmsTypes.Map) { map = RoadMap.FromOfflineMapObject(json); continue; }
-            if (port.DataType == Remote) { if (Heard(json) is { } why) context.Report(why); continue; }
+            if (port.DataType == Remote)
+            {
+                if (Heard(json) is { } why) context.Report(why);
+                else if (lastFed is not null && Answer(json, lastFed) is { } answer) await ports.WriteAsync(Remote, 1, answer.ToJsonString());
+                continue;
+            }
             // WHERE THIS CAV INTENDS TO GO, told to the others: a Sender Info message with the Trajectory its Motion Selection Planning gives (M3241)
-            if (port.DataType == AmsTypes.Trajectory) { if (Intention(json) is { } intention) await ports.WriteAsync(Remote, 1, intention.ToJsonString()); continue; }
+            if (port.DataType == AmsTypes.Trajectory)
+            {
+                if (Intention(json) is { } intention) await ports.WriteAsync(Remote, 1, intention.ToJsonString());
+                if (Asking(json) is { } ask) await ports.WriteAsync(Remote, 1, ask.ToJsonString());
+                continue;
+            }
             if (map is null) { context.Report("Basic Environment Descriptors before the Offline Map: not placed."); continue; }
             var fed = Describe(json);
+            lastFed = fed;
             await ports.WriteAsync(AmsTypes.Fed, 1, fed.ToJsonString());
             await ports.WriteAsync(AmsTypes.Bms, 1, SceneDescriptors(fed).ToJsonString());
         }
@@ -117,6 +133,7 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
     // Descriptors is kept, the latest of each CAV. Null where it is; else why not.
     public string? Heard(JsonNode message)
     {
+        if (message["Message"]?["ULocation"] is not null) return null;        // a Request: answered (Answer), nothing to keep
         if (message["Message"]?["Trajectory"] is { } said && (string?)message["Message"]?["EgoCAVID"] is { } sender)        // Sender Info: where it goes
         {
             if (sender != cav)
@@ -124,29 +141,26 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
                 if (!intended.ContainsKey(sender)) Console.WriteLine($"CAVs: first report from {sender} - where it is going.");     // the log says that reports arrive, not only that CAVs are linked
                 intended[sender] = said.DeepClone();
                 clockOffset[sender] = receipt && ownMs != 0 ? ownMs - AmsTypes.Ms(message["EgoRemoteAMSMessageTime"]) : 0;
-                // WHERE THE SENDER IS: where its Trajectory begins (unless a Response of its own has told more)
-                if ((!reported.ContainsKey(sender) || placed.Contains(sender)) && WhereBegins(said, AmsTypes.Ms(message["EgoRemoteAMSMessageTime"]), sender) is { } there)
-                {
-                    reported[sender] = there; heardAt[sender] = Environment.TickCount64; placed.Add(sender);
-                }
+                // WHERE THE SENDER IS: where its Trajectory begins
+                if (WhereBegins(said, AmsTypes.Ms(message["EgoRemoteAMSMessageTime"]), sender) is { } there) { reported[sender] = there; heardAt[sender] = Environment.TickCount64; }
             }
             return null;
         }
         if (message["Message"]?["RemoteFED"] is not JsonObject fed || (string?)message["Message"]?["RemoteCAVID"] is not { } from)
             return $"{(string?)message["EgoRemoteAMSMessageID"]}: not a Response with Full Environment Descriptors - not used in Stage 1.";
         if (from == cav) return null;
-        if (!reported.TryGetValue(from, out var known) || AmsTypes.Ms(known["FullEnvironmentDescriptorsTime"]) <= AmsTypes.Ms(fed["FullEnvironmentDescriptorsTime"]))
+        if (!answers.TryGetValue(from, out var known) || AmsTypes.Ms(known["FullEnvironmentDescriptorsTime"]) <= AmsTypes.Ms(fed["FullEnvironmentDescriptorsTime"]))
         {
-            reported[from] = fed;
-            heardAt[from] = Environment.TickCount64;
-            placed.Remove(from);
+            answers[from] = fed;
+            answeredWhen[from] = Environment.TickCount64;
         }
         return null;
     }
 
     private long? lastIntention;
     // The sender of a Trajectory as a thing that is there: at its first point, heading where it moves - or, standing, where the Trajectory goes next - and with no object of its own.
-    private readonly HashSet<string> placed = new(StringComparer.Ordinal);      // those placed by their Trajectory
+    private readonly Dictionary<string, JsonNode> answers = new(StringComparer.Ordinal);       // the latest Response of each Remote CAV
+    private readonly Dictionary<string, long> answeredWhen = new(StringComparer.Ordinal);
     private static JsonNode? WhereBegins(JsonNode trajectory, long ms, string sender)
     {
         var points = (trajectory["Trajectory"]?.AsArray() ?? []).Select(q => q?["ExpectedSpaceTime"]?["SpatialAttitude1"]?["Position"]).Where(q => q is not null && EssJson.Vector(q["CartPosition"]) is not null).ToList();
@@ -164,6 +178,63 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
             ["FullEnvironmentObjects"] = new JsonArray()
         };
     }
+
+    // WHAT DO YOU SEE WHERE I AM GOING: a Request - this CAV and the U-Location, the stretch from where its Trajectory begins to where it ends.
+    private long? lastAsk;
+    public JsonObject? Asking(JsonNode trajectory)
+    {
+        var ms = AmsTypes.Ms(trajectory["TrajectoryTime"]);
+        var attitudes = (trajectory["Trajectory"]?.AsArray() ?? []).Select(q => q?["ExpectedSpaceTime"]?["SpatialAttitude1"]).Where(a => EssJson.Vector(a?["Position"]?["CartPosition"]) is not null).ToList();
+        if (cav is null || attitudes.Count < 2 || lastAsk is { } before && ms - before < askEvery) return null;
+        lastAsk = ms;
+        var id = $"ERQ{++sent:D6}";
+        var spaceTime = EssJson.SpaceTime($"{cav}-{id}-ST", ms, attitudes[0]!.DeepClone().AsObject());
+        spaceTime["SpatialAttitude2"] = attitudes[^1]!.DeepClone();
+        return Message(id, ms, new JsonObject
+        {
+            ["EgoCAVID"] = cav,
+            ["ULocation"] = new JsonObject { ["Header"] = "OSD-LOC-V1.5", ["LocationObjectID"] = $"{cav}-{id}-L", ["LocationObjectSpaceTime"] = spaceTime }
+        });
+    }
+
+    // WHAT IS SEEN THERE: a Response with the Full Environment Descriptors, of their objects those this CAV sees itself within AskWidth m of the stretch asked about - not the asker,
+    // and not what stands in the M-Instance without being a road user (NotARoadUser: the MMM's red lights, which CAV-TEC has no part in). Null where there is none.
+    private readonly Dictionary<string, long> answeredAt = new(StringComparer.Ordinal);
+    public static Func<double, double, bool>? NotARoadUser { get; set; }
+    public JsonObject? Answer(JsonNode request, JsonObject fed)
+    {
+        var st = request["Message"]?["ULocation"]?["LocationObjectSpaceTime"];
+        var from = EssJson.Vector(st?["SpatialAttitude1"]?["Position"]?["CartPosition"]);
+        var to = EssJson.Vector(st?["SpatialAttitude2"]?["Position"]?["CartPosition"]);
+        if (cav is null || (string?)request["Message"]?["EgoCAVID"] is not { } asker || asker == cav || from is null || to is null) return null;
+        var now = Environment.TickCount64;
+        if (answeredAt.TryGetValue(asker, out var before) && now - before < askEvery) return null;
+        var (east, north, heading, _) = AmsTypes.Ego(fed["EgoSpatialAttitude"]!);
+        var (ax, ay, bx, by) = (from.Value.X, from.Value.Y, to.Value.X, to.Value.Y);
+        var length2 = (bx - ax) * (bx - ax) + (by - ay) * (by - ay);
+        bool There(JsonNode? entry)
+        {
+            if ((string?)entry?["Source"] != "Ego" || EssJson.Vector(entry["BasicEnvironmentObject"]?["SpatialAttitude"]?["Position"]?["CartPosition"]) is not { } p) return false;
+            var (x, y) = (east + p.X * Math.Cos(heading) - p.Y * Math.Sin(heading), north + p.X * Math.Sin(heading) + p.Y * Math.Cos(heading));
+            if (NotARoadUser?.Invoke(x, y) == true || Math.Sqrt((x - ax) * (x - ax) + (y - ay) * (y - ay)) < 6) return false;
+            var t = length2 > 0 ? Math.Clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / length2, 0, 1) : 0;
+            var (dx, dy) = (x - (ax + t * (bx - ax)), y - (ay + t * (by - ay)));
+            return Math.Sqrt(dx * dx + dy * dy) <= askWidth;
+        }
+        var objects = new JsonArray((fed["FullEnvironmentObjects"]?.AsArray() ?? []).Where(There).Select(o => o!.DeepClone()).ToArray());
+        if (objects.Count == 0) return null;
+        answeredAt[asker] = now;
+        var own = fed.DeepClone().AsObject();
+        own["FullEnvironmentObjects"] = objects;
+        own["FullEnvironmentObjectCount"] = objects.Count;
+        return Message($"ERA{++sent:D6}", AmsTypes.Ms(fed["FullEnvironmentDescriptorsTime"]), new JsonObject { ["RemoteCAVID"] = cav, ["RemoteFED"] = own });
+    }
+
+    private JsonObject Message(string id, long ms, JsonObject message) => new()
+    {
+        ["Header"] = Remote, ["EgoRemoteAMSMessageID"] = $"{cav}-{id}",
+        ["EgoRemoteAMSMessageTime"] = EssJson.SimpleTime($"{cav}-{id}-T", ms), ["CAVIdentifier"] = cav, ["Message"] = message
+    };
 
     public JsonObject? Intention(JsonNode trajectory)
     {
@@ -341,18 +412,20 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
     private IEnumerable<JsonObject> FromRemote(long ms, double east, double north, double heading, JsonNode attitude, double egoLeft, List<(double X, double Y, JsonObject Entry)> seen)
     {
         var own = EssJson.Vector(attitude["Position"]?["CartVelocity"]) ?? (0, 0, 0);
-        foreach (var (from, fed) in reported)
+        // where each is, by its Trajectory, then what each answered it sees (the sender itself only once)
+        bool Fresh(long when, JsonNode f) { var a = receipt ? Environment.TickCount64 - when : ms - AmsTypes.Ms(f["FullEnvironmentDescriptorsTime"]); return a <= maxAge && a >= -maxAge; }
+        var senders = reported.Select(r => (From: r.Key, Fed: r.Value, When: heardAt[r.Key], Itself: true))
+            .Concat(answers.Select(r => (From: r.Key, Fed: r.Value, When: answeredWhen[r.Key], Itself: !(reported.TryGetValue(r.Key, out var at) && Fresh(heardAt[r.Key], at))))).ToList();
+        foreach (var (from, fed, when, itself) in senders)
         {
-            var age = receipt ? Environment.TickCount64 - heardAt[from] : ms - AmsTypes.Ms(fed["FullEnvironmentDescriptorsTime"]);
+            var age = receipt ? Environment.TickCount64 - when : ms - AmsTypes.Ms(fed["FullEnvironmentDescriptorsTime"]);
             if (age > maxAge || age < -maxAge) continue;
             var dt = age / 1000.0;
             var remote = fed["EgoSpatialAttitude"]!;
             var (re, rn, rh, _) = AmsTypes.Ego(remote);
             var rv = EssJson.Vector(remote["Position"]?["CartVelocity"]) ?? (0, 0, 0);
-            var reports = new List<(string Id, JsonNode Object, (double X, double Y) World, (double X, double Y) Velocity)>
-            {
-                (from, remote, (re, rn), (rv.X, rv.Y))                                          // the Remote CAV itself
-            };
+            var reports = new List<(string Id, JsonNode Object, (double X, double Y) World, (double X, double Y) Velocity)>();
+            if (itself) reports.Add((from, remote, (re, rn), (rv.X, rv.Y)));                    // the Remote CAV itself
             foreach (var o in fed["FullEnvironmentObjects"]?.AsArray() ?? [])
             {
                 var b = o?["BasicEnvironmentObject"];

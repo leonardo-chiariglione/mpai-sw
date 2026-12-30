@@ -347,6 +347,15 @@ Console.WriteLine($"Traffic lights on the Route: {(stops.Count == 0 ? "none" : s
 return stops;
 }
 var stops = StopsOnRoute();
+// THE MMM'S RED LIGHTS STAY IN THE MMM (2026-12-30: CAV-TEC does not support red lights): a red light is a car standing at its line to the CAV's sensing; it is not told to the other CAVs.
+var lightsAt = new System.Collections.Concurrent.ConcurrentDictionary<string, long>();      // a line, and when it last held the CAV (the sensing keeps it a little longer)
+Mpai.Cav.Ams.FullEnvironmentDescription.NotARoadUser = (x, y) =>
+{
+    var now = Environment.TickCount64;
+    foreach (var key in sim.StopLines.Keys) lightsAt[key] = now;
+    return lightsAt.Any(l => now - l.Value < 3000 && stops.Any(st => $"{st.Signal}@{st.S:0}" == l.Key
+        && sim.Path.At(st.S) is var at && Math.Sqrt((x - at.East) * (x - at.East) + (y - at.North) * (y - at.North)) < 8));
+};
 
 // ---- the conditions of the Proving Ground, read from the M-Instance every half second: the grip of the road and the weather the vehicle's sensors report, and its traffic lights
 var reading = Task.Run(async () =>
