@@ -135,6 +135,13 @@ window.rca = (() => {
   const sendWords = () => { if (thalia && words) window.parent.postMessage(words, thalia); };
   function paneWords(heard, answered, voice, canVoice, chosen, ask) { words = { Kind: 'thalia-words', Heard: heard, Answered: answered, Voice: voice, CanVoice: canVoice, Chosen: chosen !== false, Ask: !!ask }; sendWords(); }
   function paneListen(page) { paneVoice = page; }
+  // TYPED LETTERS ARE FOR THALIA: one typed here, outside a box of this page, goes to her My Command
+  if (window.parent !== window) window.addEventListener('keydown', e => {
+    const t = e.target;
+    if (e.key.length !== 1 || e.key === ' ' || e.metaKey || ((e.ctrlKey || e.altKey) && !e.getModifierState('AltGraph')) || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || !thalia) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    window.parent.postMessage({ type: 'thalia-key', key: e.key }, thalia);
+  }, true);
   window.addEventListener('message', e => {
     if (e.source !== window.parent || window.parent === window || !trusted(e.origin) || !e.data) return;
     if (e.data.Kind === 'thalia-lady-here') { thalia = e.origin; document.body.classList.add('lady-in-pane'); sendWords(); }

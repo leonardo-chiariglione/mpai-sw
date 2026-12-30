@@ -663,6 +663,13 @@ setInterval(() => { for (const b of boards.values()) if (b.group.visible) drawBo
 let manual = false;
 const nextStep = () => { if (manual) fetch('next', { method: 'POST' }).catch(() => {}); };
 const backStep = () => { if (manual) fetch('back', { method: 'POST' }).catch(() => {}); };
+// IN THALIA, TYPED LETTERS ARE FOR THALIA (2026-12-30): a letter typed here, outside a box of this page, goes to My Command; one walks with the arrows (Shift: run). Registered
+// before every other listener, so no letter also walks or acts.
+if (window.parent !== window) addEventListener('keydown', e => {
+  if (e.key.length !== 1 || e.key === ' ' || e.metaKey || ((e.ctrlKey || e.altKey) && !e.getModifierState('AltGraph')) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  window.parent.postMessage({ type: 'thalia-key', key: e.key }, '*');
+}, true);
 addEventListener('keydown', e => {
   if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); nextStep(); }
   else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); backStep(); }

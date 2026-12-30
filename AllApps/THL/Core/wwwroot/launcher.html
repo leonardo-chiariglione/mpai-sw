@@ -390,10 +390,19 @@ const takesText = el => !!el && (/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(el.tagN
 function readyToType() {
   const box = $('#myCommand'), held = document.activeElement;
   if (matchMedia('(pointer: coarse)').matches || (held && held.tagName !== 'IFRAME' && takesText(held))) return;      // a form being filled keeps the keys
-  box.focus({ preventScroll: true });
+  takeKeys();
 }
+// the keyboard is taken from the App's frame, not only the cursor shown in the box (a box focused while a frame has the keys looks ready and receives nothing)
+function takeKeys() { const box = $('#myCommand'); if (document.activeElement?.tagName === 'IFRAME' || !document.hasFocus()) document.activeElement?.blur(); else box.blur(); window.focus(); box.focus({ preventScroll: true }); }
 const readySoon = () => setTimeout(readyToType, 400);      // after the App's page has taken whatever it takes by itself
 addEventListener('keydown', e => { if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.altKey && !e.metaKey && !takesText(document.activeElement)) $('#myCommand').focus({ preventScroll: true }); });
+// A LETTER TYPED WHILE THE APP HAS THE KEYS (2026-12-30: "when i type nothing appears in the command box" - after a click in the MMM view): the App's page hands it over, and the
+// cursor is in My Command for the letters that follow.
+addEventListener('message', e => {
+  if (e.data?.type !== 'thalia-key' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin || typeof e.data.key !== 'string' || e.data.key.length !== 1) return;
+  const box = $('#myCommand'); takeKeys();
+  box.setRangeText(e.data.key, box.selectionStart, box.selectionEnd, 'end');
+});
 function heardIs(words) { if (words && words !== heardLast) { heardLast = words; $('#myCommand').value = words; remember(words); } }
 // "THALIA, BACK TO GUIDE" AND "THALIA, BACK TO APP" (2026-12-29): in any App. The guide is the App's own - what it does and how to use it (its app.json) - never its category.
 // Thalia's Workflow (THL-Guide.orch) says which of the two is wanted; the screen only swaps them. The App keeps running.
