@@ -578,6 +578,9 @@ async Task TakeWhoIsOnBoard()
             if (ego < 20 && driven is null)
             {
                 Console.WriteLine("The Route the CAV selected is not joined by the road segments of the map: the CAV does not drive it.");
+                // THE ROUTE REFUSED IS KEPT IN THE LOG (2026-12-30: "I cannot drive that route on my map" on the second Route, and nothing left to say why: the CAV's store goes with the drive)
+                double speedThen; lock (sim) speedThen = sim.EgoSpeed;
+                Console.WriteLine($"  from {route[0].From}, at {ego:0.0} m and {speedThen:0.0} m/s; its Path: {string.Join(" ", along.OfType<JsonObject>().Select(p => p["PointOfView"]?["CartPosition"] is JsonArray { Count: >= 2 } c ? $"{(double)c[0]!:0.#},{(double)c[1]!:0.#}" : "?"))}");
                 ride.StopAsked = true;
                 lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + 1;
                 await Announce("I cannot drive that route on my map, so I am stopping here.");
