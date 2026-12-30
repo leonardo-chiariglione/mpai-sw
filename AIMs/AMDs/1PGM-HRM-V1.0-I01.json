@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-HRM-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "Harmoniser",
   "InternalTypes": [],
   "ExternalPorts": [{"Name": "AMSHCIMessage", "Direction": "Output", "DataType": "PGM-AHM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},

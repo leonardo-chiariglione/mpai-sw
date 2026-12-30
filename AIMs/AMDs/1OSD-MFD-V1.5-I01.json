@@ -303,7 +303,7 @@
       }
     }
   ],
-  "Implementations": [],
+  "Implementations": [ {"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1OSD-MFD-V1.5-I01.json", "MASPort": 443, "BinaryName": "Mpai.Osd.Mfd", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "1.5", "Source": "AIMStorage"} ],
   "ResourcePolicies": [
     {
       "Name": "Memory",

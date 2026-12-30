@@ -36,7 +36,7 @@
                        {"Output":{"AIMInstID":"","DataType":"OSD-B3O-V1.5"},"Input":{"AIMInstID":"1PAF-PMX-V1.6-I02","DataType":"OSD-B3O-V1.5"}},
                        {"Output":{"AIMInstID":"1PAF-PMX-V1.6-I02","DataType":"PAF-PAV-V1.6"},"Input":{"AIMInstID":"","DataType":"PAF-PAV-V1.6"}}],
 
-  "Implementations":  [],
+  "Implementations":  [ {"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PAF-PSD-V1.6-I01.json", "MASPort": 443, "BinaryName": "Mpai.Paf.Psd", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "1.6", "Source": "AIMStorage"} ],
 
   "ResourcePolicies": [{"Name": "Memory",    "Minimum": "0.1 GB", "Request": "0.2 GB", "Maximum": "0.5 GB"},
                        {"Name": "CPU:Class", "Minimum": "Low",    "Request": "Low",    "Maximum": "Medium"}],

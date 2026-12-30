@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-WHR-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "W-Harmoniser: decides which sentence the A-User utters. It receives the Action and the Process Action Request that the A-Harmoniser has decided the A-User performs, and the sentences of Basic Knowledge, of Read-back and Acceptance, and of Execution. When an Action or a Process Action is performed, the sentence that goes with it is uttered; when none is, the W-Harmoniser decides which sentence is uttered.",
   "InternalTypes": [],
   "ExternalPorts": [

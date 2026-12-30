@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-MIH-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "The Multimodal Input Harmonisation (PGM-MIH) AI Module assembles the audio, visual, textual, and paralinguistic evidence available about a scene into a single Harmonised Multimodal Context, in which each item of evidence is placed on a common time base and attributed to the User that produced it, by",
   "InternalTypes": [],
   "ExternalPorts": [

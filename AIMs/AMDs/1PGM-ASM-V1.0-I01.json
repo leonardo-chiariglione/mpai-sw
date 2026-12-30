@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-ASM-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "The Audio Salience Mapping (PGM-ASM) AI Module determines the perceptual importance of audio objects within a scene by",
   "InternalTypes": [],
   "ExternalPorts": [

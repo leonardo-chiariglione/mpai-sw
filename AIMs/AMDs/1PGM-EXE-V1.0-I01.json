@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-EXE-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "Execution",
   "InternalTypes": [],
   "ExternalPorts": [

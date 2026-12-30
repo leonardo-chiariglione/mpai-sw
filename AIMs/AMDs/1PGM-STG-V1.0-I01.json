@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-STG-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "State Generation",
   "InternalTypes": [],
   "ExternalPorts": [

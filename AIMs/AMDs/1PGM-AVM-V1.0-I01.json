@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-AVM-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "Audio-Visual Scene Descriptors Multiplexing",
   "InternalTypes": [],
   "ExternalPorts": [

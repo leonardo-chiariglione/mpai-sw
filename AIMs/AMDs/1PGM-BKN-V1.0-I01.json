@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-BKN-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "Basic Knowledge",
   "InternalTypes": [],
   "ExternalPorts": [
@@ -177,9 +176,9 @@
     },
     {
       "Name": "GPU:Number",
-      "Minimum": "0",
-      "Request": "1",
-      "Maximum": "1"
+      "Minimum": 0,
+      "Request": 1,
+      "Maximum": 1
     }
   ],
   "DataXMData": {},

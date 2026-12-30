@@ -2,7 +2,6 @@
   "Header":           "AIF-AMM-V3.0",
   "AIMType":          "PGM-RSP-V1.0",
   "APIProfile":       "Basic",
-  "Execution":        "Continuous",
   "Description":      "Route Selection Planning: an AMS-HCI Message brings Process Actions whose text asks for a place, a kind of route or a command. The routes proposed and the state of the route driven go back in an AMS-HCI Message. What the Offline Map does not name is asked of the Domain Access of Human-CAV Interaction.",
   "InternalTypes":    [],
   "ExternalPorts":    [{"Name": "DomainRequest", "Direction": "Output", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},

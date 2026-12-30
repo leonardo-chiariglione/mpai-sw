@@ -467,7 +467,7 @@
       }
     }
   ],
-  "Implementations": [],
+  "Implementations": [ {"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1HMC-ECU-V2.2-I01.json", "MASPort": 443, "BinaryName": "Mpai.Hmc.Ecu", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "2.2", "Source": "AIMStorage"} ],
   "ResourcePolicies": [
     {
       "Name": "Memory",

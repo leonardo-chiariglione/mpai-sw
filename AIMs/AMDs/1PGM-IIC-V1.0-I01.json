@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-IIC-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "Interpretation in Context",
   "InternalTypes": [],
   "ExternalPorts": [

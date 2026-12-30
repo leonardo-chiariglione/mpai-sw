@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-USC-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "User State Creation",
   "InternalTypes": [],
   "ExternalPorts": [

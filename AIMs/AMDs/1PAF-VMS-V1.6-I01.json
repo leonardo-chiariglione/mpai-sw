@@ -41,7 +41,7 @@
                        {"Output":{"AIMInstID":"","DataType":"string"},"Input":{"AIMInstID":"1PAF-PSD-V1.6-I01","DataType":"string"}},
                        {"Output":{"AIMInstID":"1PAF-PSD-V1.6-I01","DataType":"PAF-PAV-V1.6"},"Input":{"AIMInstID":"","DataType":"PAF-PAV-V1.6"}}],
 
-  "Implementations":  [],
+  "Implementations":  [ {"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PAF-VMS-V1.6-I01.json", "MASPort": 443, "BinaryName": "Mpai.Paf.Vms", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "1.6", "Source": "AIMStorage"} ],
 
   "ResourcePolicies": [{"Name": "Memory",    "Minimum": "0.1 GB", "Request": "0.2 GB", "Maximum": "0.5 GB"},
                        {"Name": "CPU:Class", "Minimum": "Low",    "Request": "Low",    "Maximum": "Medium"}],

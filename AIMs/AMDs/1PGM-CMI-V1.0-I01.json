@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-CMI-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "The Cross-Modal Interpretation (PGM-CMI) AI Module integrates the evidence derived separately from the words, the delivery, and the conduct of an Entity. It composes a single reading supported by that evidence, taken together. It does so by:",
   "InternalTypes": [],
   "ExternalPorts": [

@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-DEX-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "Deliberation Exchange",
   "InternalTypes": [],
   "ExternalPorts": [

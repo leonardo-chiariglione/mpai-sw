@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-LPA-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "The Linguistic-Paralinguistic Analysis (PGM-LPA) AI Module derives, from the utterances of the Harmonised Multimodal Context, the evidence carried by the utterance and by the manner in which it was said, by",
   "InternalTypes": [],
   "ExternalPorts": [

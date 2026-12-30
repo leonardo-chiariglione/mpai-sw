@@ -32,7 +32,7 @@
                        {"Output": {"AIMInstID": "1CUI-CAP-V2.1-I01", "DataType": "CUI-ORD-V2.1"}, "Input": {"AIMInstID": "", "DataType": "CUI-ORD-V2.1", "PortNumber": 1}},
                        {"Output": {"AIMInstID": "1CUI-CAP-V2.1-I01", "DataType": "CUI-DSD-V2.1"}, "Input": {"AIMInstID": "", "DataType": "CUI-DSD-V2.1", "PortNumber": 1}},
                        {"Output": {"AIMInstID": "1CUI-PRP-V2.1-I01", "DataType": "number"}, "Input": {"AIMInstID": "", "DataType": "number", "PortNumber": 1}}],
-  "Implementations":  [],
+  "Implementations":  [ {"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1CUI-CPP-V2.1-I01.json", "MASPort": 443, "BinaryName": "Mpai.Cui.Cpp", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "2.1", "Source": "AIMStorage"} ],
   "ResourcePolicies": [{"Name": "Memory", "Minimum": "1 GB", "Request": "2 GB", "Maximum": "4 GB"},
                        {"Name": "CPU:Class", "Minimum": "Low", "Request": "Medium", "Maximum": "High"}],
   "DataXMData":       {},

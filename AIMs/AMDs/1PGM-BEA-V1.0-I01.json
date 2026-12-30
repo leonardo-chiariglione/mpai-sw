@@ -7,7 +7,6 @@
   "Header": "AIF-AMM-V3.0",
   "AIMType": "PGM-BEA-V1.0",
   "APIProfile": "Basic",
-  "OnDegraded": "Continue",
   "Description": "The Behavioural and Expressive Analysis (PGM-BEA) AI Module derives the indicators carried by Entity actions and bodily expressions. For this purpose, it uses the bodily evidence of the Harmonised Multimodal Context. It produces the Behavioural and Expressive Indicators by",
   "InternalTypes": [],
   "ExternalPorts": [
