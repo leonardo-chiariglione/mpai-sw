@@ -717,7 +717,8 @@ finally
             var r = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: LocOf(spot), with: Attitude(spot, rider.Persona + "-out")));
             Console.WriteLine($"  {user} did not get out: {rider.Persona} set down beside the door ({r.Http})");
         }
-        ride.Riders.Clear(); await ride.Keep(process, vehicle);
+        foreach (var user in ride.Riders.Keys) ride.Leave(user);
+        await ride.Keep(process, vehicle);
         await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));
     }
     if (asTaxi)
@@ -961,7 +962,6 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
         .Where(id => !(id.StartsWith("Taxi-Say-", StringComparison.Ordinal) && long.TryParse(id[(id.LastIndexOf('-') + 1)..], out var at) && at >= since)).ToHashSet();
     ride.Seen = seen;
     var told = 0; var heardSpeech = 0; DateTime? waitingSince = null;
-    var paid = new HashSet<string>();                                              // the passengers that paid the fare
     // IT LISTENS ONLY WHEN IT HAS LOADED (2026-12-28: "it should load period"): the Modules load their models as the CAV's Module is started; until then this program has not said it listens, so whoever
     // started it says it is loading - and that is so (RULES.md W37). What is written meanwhile waits and is read then.
     await Task.WhenAny(ready, Task.Delay(Timeout.Infinite, stop));
@@ -980,7 +980,7 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
             if (item is null) continue;
             var speech = item.ToJsonString().Contains("OSD-BSO-V1.5");
             // THE FARE (2026-11-28): a passenger is taken only once it has paid the Taxi Service; asked the first time it speaks or asks for the door
-            if (recognise is null && !paid.Contains(from))
+            if (recognise is null && !ride.Paid.Contains(from))
             {
                 var answer = await AskTaxiService(process, seen, $"paid {from}");
                 if (answer != "paid")
@@ -991,7 +991,7 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                     Console.WriteLine($"  {from} has not paid the fare ({answer ?? "no answer"}): told so");
                     continue;
                 }
-                paid.Add(from);
+                ride.Paid.Add(from);
                 Console.WriteLine($"  {from} paid the fare ({Taxis.Fare} MV$)");
             }
             if (!speech)
@@ -1074,7 +1074,7 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                     await ride.Tell(process, from, new JsonObject { ["Say"] = wanted is null ? "Welcome aboard. Where would you like to go?" : "Welcome aboard." });
                     if (wanted is not null) { cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium")); }
                 }
-                else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) { if (ride.Riders.TryRemove(from, out _)) await ride.Keep(process, vehicle); }
+                else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) { if (ride.Leave(from)) await ride.Keep(process, vehicle); }
                 // WHAT THE PASSENGER ON BOARD SAYS TO THE CAV IN WRITING (2026-12-10, "Taxi, ..."; 2026-12-07 it took only a destination): the CAV hears it as the passenger's words
                 else if (words.Length > 0 && ride.Riders.ContainsKey(from))
                 {
@@ -1304,6 +1304,9 @@ sealed class Ride
     public readonly System.Collections.Concurrent.ConcurrentDictionary<string, Rider> Riders = new(StringComparer.OrdinalIgnoreCase);     // the passengers on board, by User
     public volatile bool Boarded;                      // somebody has got on: the drive may start
     public void Board(string user, Rider rider) { Riders[user] = rider; Boarded = true; }
+    // ONE FARE, ONE RIDE (2026-12-30: "i should pay every time a get onboard a taxi"): who has paid and not yet got out; getting out ends what was paid for.
+    public readonly HashSet<string> Paid = [];
+    public bool Leave(string user) { Paid.Remove(user); return Riders.TryRemove(user, out _); }
     // who sits where, written on the Vehicle Item at every change
     public async Task Keep(MmmClient process, string vehicle)
     {
@@ -1337,7 +1340,7 @@ sealed class Ride
     public async Task Read(MmmClient process)
     {
         foreach (var (id, from) in await process.InboxAsync())
-            if (Seen.Add(id) && Riders.ContainsKey(from) && (await process.ReadAsync(id)).Item is { } item && item.ToJsonString().Contains("\"out\"", StringComparison.OrdinalIgnoreCase)) Riders.TryRemove(from, out _);
+            if (Seen.Add(id) && Riders.ContainsKey(from) && (await process.ReadAsync(id)).Item is { } item && item.ToJsonString().Contains("\"out\"", StringComparison.OrdinalIgnoreCase)) Leave(from);
     }
 }
 
