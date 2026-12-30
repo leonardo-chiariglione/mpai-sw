@@ -1749,7 +1749,6 @@ const THERE = /\b((?:take|drive|bring)\s+(?:me|us)|go|drive)((?:\s+\w+){0,2}?)\s
 async function toMyCav(words) {
   if (client.aboard) return toTaxiCav(words);
   if (!client.boardMine) return { ok: false, text: 'The CAVs are not ready yet.' };
-  client.say['CAV'] = 'Your car is being called: it takes about a minute.';
   if (/^\s*(please\s+)?(come( here| to me| to the door)?|pick me up)\s*(please)?\s*[.!]*$/i.test(words)) return callMyCav();
   const sent = await rideDo('send-mine', words);      // "... by yourself": the User Process sends it without its owner
   if (!sent.board) return sent;

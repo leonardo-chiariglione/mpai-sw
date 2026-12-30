@@ -21,6 +21,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         public CancellationTokenSource? Listening;
         public DateTime Asked = DateTime.UtcNow;        // when the page last asked
         public DateTime Looked;                          // when the world was last looked at for a ride already going on
+        public DateTime LoadingSaid;
         public string? Order;                            // what was asked of a taxi while the model was being loaded
     }
 
@@ -102,10 +103,25 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
 
     private static JsonObject Answer(bool ok, string? text = null, bool silent = false) => new() { ["ok"] = ok, ["text"] = text, ["silent"] = silent };
 
+    // ONE RULE FOR WHOEVER IS SPOKEN TO (W41; 2026-12-30: "this is a general rule whenever i start talking to a cav"): own CAV or taxi, on board or not, a program that is
+    // still loading is announced at once, before anything is understood or waited for; the words are then carried out when it has loaded. Every way of speaking passes here.
+    private void SayIfLoading(string user, State s, string what)
+    {
+        var own = what is "board-mine" or "send-mine" || s.Taxi is { } t && IsOwnKind(t);
+        if ((string?)(own ? cavs()?.Call(user) : drivers()?.Call())?["state"] == "coming") Loading(s, own ? "CAV" : "Taxi");
+    }
+    private void Loading(State s, string who)
+    {
+        if (DateTime.UtcNow - s.LoadingSaid < TimeSpan.FromSeconds(5)) return;      // said once for one request
+        s.LoadingSaid = DateTime.UtcNow;
+        Note(s, who, "Model being loaded");
+    }
+
     // What the person did: "say" (words to a taxi or to its own CAV), "board-mine", "touch" (the door), "leave", "pay" (yes or no).
     public async Task<JsonObject> DoAsync(string user, string what, string? words, bool yes)
     {
         var s = Of(user); s.Asked = DateTime.UtcNow;
+        if (what is "say" or "board-mine" or "send-mine") SayIfLoading(user, s, what);
         if (!await s.One.WaitAsync(TimeSpan.FromSeconds(90))) return Answer(false, "The ride is still busy with what was asked before.");
         try
         {
@@ -210,7 +226,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         {
             var called = cavs()?.Call(user);
             if (called is null || (string?)called["state"] == "none") return Answer(false, (string?)called?["text"] ?? "This M-Instance has no CAV to call.");
-            if ((string?)called["state"] == "coming" && !told) { told = true; Note(s, "CAV", "Model being loaded"); }
+            if ((string?)called["state"] == "coming" && !told) { told = true; Loading(s, "CAV"); }
             if ((string?)called["state"] == "ready") return null;      // loaded: carried out at once (W41)
             await Task.Delay(2000);
         }
@@ -248,8 +264,6 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         if (s.Aboard && s.Driver is { } on)
         {
             if (IsOwnKind(s.Taxi!) && ByItself.IsMatch(words)) return Answer(false, "You are on board: get out first, then send the CAV.");
-            if (IsOwnKind(s.Taxi!) && (string?)cavs()?.Call(user)["state"] == "coming")
-                Note(s, "CAV", "Model being loaded");
             return await SendAsync(user, on, "Say", words) ? Answer(true, silent: true) : Answer(false, "The taxi did not hear you.");
         }
         // beside a taxi: the nearest within reach that has a driver; if none has one, its operator is asked for one
