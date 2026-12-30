@@ -526,6 +526,7 @@ async Task TakeWhoIsOnBoard()
         await ride.Keep(process, vehicle);
         await ride.Tell(process, user, new JsonObject { ["Say"] = "You are out of the car.", ["LetOff"] = true });
     }
+    ride.PlaceIn = SaidPlace;
     var talking = listen ? Task.Run(() => Dialogue(moduleStarted.Task, process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async rider =>
     {   // the passenger on board is moved onto its seat by the CAV, under the Right its User gave it (2026-12-10)
         // where the vehicle IS (2026-12-12: from the start of the route it put Philip at the north end of Rank Street, behind the taxis): its Item, as the M-Instance has it
@@ -538,7 +539,7 @@ async Task TakeWhoIsOnBoard()
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
     IReadOnlyList<RoadSegment>? followed = null; CancellationTokenSource? following = null;
-    var said = 0; DateTime? standing = null; const double ArrivedWithin = 15;    // as CAV-RSP (AIMs\CAV\V2.0\Ams\RouteSelectionPlanning.cs)
+    var said = 0; var agreed = false; DateTime? standing = null; const double ArrivedWithin = 15;    // as CAV-RSP (AIMs\CAV\V2.0\Ams\RouteSelectionPlanning.cs)
     while (!cabin.Finished.IsCompleted && !run.IsCompleted && !stop.IsCancellationRequested)
     {
         // WHERE THE PASSENGER SAID TO GO (2026-11-29, N-52: "Please take me to the Park." - the CAV drove to the Park, but its simulation measured the drive along the Route to
@@ -559,6 +560,8 @@ async Task TakeWhoIsOnBoard()
                 Console.WriteLine($"The passenger said \"{heard}\": the Route is now from {from} to {to}, {other.Count} road segments, {sim.Path.Length:0} m.");
             }
         }
+        // NOBODY ON BOARD TO SAY YES: once the CAV has proposed its Routes to the place it was sent to, the order to go is the yes
+        if (ride.Alone is { } sender && !agreed && ride.Riders.IsEmpty && cabin.Said.Count > ride.SaidAtOrder) { agreed = true; cabin.Hear(sender, Passenger(Root(), "yes", "en_GB-alan-medium")); }
         // THE ROUTE THE CAV SELECTED (2026-11-29, N-52: to the Park there are two Routes of 150 m from the rank; the passenger's "yes" may select either): the Path of its Path
         // Selection Planning, in the AMS Data its Journal gives, goes through the way points of that Route - the simulation is measured along those, while the vehicle is near its start.
         if (listen && cabin.Decision?["Path"]?["Path"] is JsonArray along && along.Count >= 2 && !ride.StopAsked)
@@ -656,6 +659,7 @@ finally
         await Task.Delay(TimeSpan.FromSeconds(lasts > 0 ? lasts + 1 : 0));
         await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
         var here = latest ?? Pose(sim);
+        if (ride.Alone is { } away) await ride.Tell(process, away, new JsonObject { ["Say"] = toGo <= 15 ? $"I am at {to}." : "I have stopped on the way." });
         // the arrival is said above; here only the door
         foreach (var user in ride.Riders.Keys)
         {
@@ -954,6 +958,22 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                     await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));
                     await ride.Tell(process, from, new JsonObject { ["Say"] = "You are on board.", ["Aboard"] = true });
                 }
+                // SENT BY ITSELF ("... go by yourself"): no door and no passenger; it drives where the owner says
+                if (recognise is not null && words.StartsWith("alone ", StringComparison.OrdinalIgnoreCase)
+                    && (string.Equals(from, CallName.Owner, StringComparison.OrdinalIgnoreCase) || from.EndsWith("-" + CallName.Owner, StringComparison.OrdinalIgnoreCase)))
+                {
+                    var order = words[6..].Trim();
+                    if (!ride.Riders.IsEmpty) await ride.Tell(process, from, new JsonObject { ["Say"] = "Somebody is on board: I do not drive off by myself." });
+                    else if (ride.PlaceIn?.Invoke(order) is null) await ride.Tell(process, from, new JsonObject { ["Say"] = "Tell me where to go: for example, return to the apartment by yourself." });
+                    else
+                    {
+                        (ride.Alone, ride.SaidAtOrder, ride.Boarded) = (from, cabin.Said.Count, true);
+                        cabin.Hear(from, Passenger(Root(), order, "en_GB-alan-medium"));
+                        await ride.Tell(process, from, new JsonObject { ["Say"] = "I am going by myself." });
+                        Console.WriteLine($"  {from}: {order} - by itself");
+                    }
+                    continue;
+                }
                 // THE PERSONAL CAV (2026-12-12): its owner speaks to it from outside; its outside camera must see the owner's Persona near it before the door opens
                 if (recognise is not null && !ride.Riders.ContainsKey(from) && words.Length > 0 && !words.Equals("open the door", StringComparison.OrdinalIgnoreCase)
                     && !words.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) && !words.Equals("out", StringComparison.OrdinalIgnoreCase)
@@ -1217,6 +1237,10 @@ sealed class Rider(string persona, string loc, (double X, double Y) seat)
 
 sealed class Ride
 {
+    // THE CAV GOES BY ITSELF (2026-12-30: "i wanted the cav to go back. i did not say with me"): the owner who sent it, with nobody on board
+    public volatile string? Alone;
+    public int SaidAtOrder;                            // what the CAV had said when it was sent: its next words are the Routes it proposes
+    public Func<string, string?>? PlaceIn;             // the place of the map that some words name
     public readonly System.Collections.Concurrent.ConcurrentDictionary<string, Rider> Riders = new(StringComparer.OrdinalIgnoreCase);     // the passengers on board, by User
     public volatile bool Boarded;                      // somebody has got on: the drive may start
     public void Board(string user, Rider rider) { Riders[user] = rider; Boarded = true; }

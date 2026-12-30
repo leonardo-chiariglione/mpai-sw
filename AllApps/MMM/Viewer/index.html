@@ -1751,6 +1751,8 @@ async function toMyCav(words) {
   if (!client.boardMine) return { ok: false, text: 'The CAVs are not ready yet.' };
   client.say['CAV'] = 'Your car is being called: it takes about a minute.';
   if (/^\s*(please\s+)?(come( here| to me| to the door)?|pick me up)\s*(please)?\s*[.!]*$/i.test(words)) return callMyCav();
+  const sent = await rideDo('send-mine', words);      // "... by yourself": the User Process sends it without its owner
+  if (!sent.board) return sent;
   const on = await client.boardMine(); if (!on.ok) return on;
   return toTaxiCav(words);
 }

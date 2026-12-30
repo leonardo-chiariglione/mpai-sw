@@ -114,6 +114,7 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
             {
                 "say" when words is { Length: > 0 } => await SayAsync(user, s, words),
                 "board-mine" => await BoardMineAsync(user, s),
+                "send-mine" when words is { Length: > 0 } => await SendMineAsync(user, s, words),
                 "touch" => await TouchAsync(user, s),
                 "leave" => await LeaveAsync(user, s),
                 "pay" => await PayAsync(user, s, yes),
@@ -228,10 +229,25 @@ public sealed class Rides(MInstance m, HttpClient inside, string repo, Func<Pers
         return boarded["ok"]!.GetValue<bool>() ? Answer(true, "I am on board your CAV: say where you want to go.") : boarded;
     }
 
+    // THE CAV GOES WITHOUT ITS OWNER ONLY WHEN SO TOLD (2026-12-30): "by yourself", "on your own", "alone", "without me"; any other order given from outside puts its owner on board.
+    private static readonly System.Text.RegularExpressions.Regex ByItself =
+        new(@"[\s,]*(\b(and|then)\s+)?(\bgo\s+)?\b(by (yourself|itself)|on your own|alone|without me)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    private async Task<JsonObject> SendMineAsync(string user, State s, string words)
+    {
+        if (!ByItself.IsMatch(words)) return new JsonObject { ["ok"] = true, ["board"] = true };
+        if (s.Aboard) return Answer(false, "You are on board: get out first, then send the CAV.");
+        if (await CallOwnAsync(user, s) is { } failed) return failed;
+        var vehicle = PersonalCavs.VehicleOf(user); var driver = vehicle[..^"-Vehicle".Length];
+        Stop(s); (s.Taxi, s.Driver) = (vehicle, driver); Listen(user, s);
+        return await SendAsync(user, driver, "Say", "alone " + ByItself.Replace(words, "").Trim()) ? Answer(true, silent: true) : Answer(false, "The CAV did not hear you.");
+    }
+
     private async Task<JsonObject> SayAsync(string user, State s, string words)
     {
         if (s.Aboard && s.Driver is { } on)
         {
+            if (IsOwnKind(s.Taxi!) && ByItself.IsMatch(words)) return Answer(false, "You are on board: get out first, then send the CAV.");
             if (IsOwnKind(s.Taxi!) && (string?)cavs()?.Call(user)["state"] == "coming")
                 Note(s, "CAV", "Model being loaded");
             return await SendAsync(user, on, "Say", words) ? Answer(true, silent: true) : Answer(false, "The taxi did not hear you.");
