@@ -1,0 +1,73 @@
+@namespace Mpai.RcaWeb.Aes
+@using Microsoft.AspNetCore.Components.Forms
+
+@* ADD EMOTION TO SPEECH IN A BROWSER (page of the usual format, as ARP and EAE, 2026-12-30): the title and the description of the App on top, numbered boxes on the left (listen to the
+   ready-made samples, give your own speech, choose the emotion), How to use it on the right. See AesShell.razor.cs. *@
+
+<div class="asm hfe arp">
+  <header>
+    <h1>@name</h1>
+    @foreach (var line in what.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <p>@BoldText.Of(line)</p> }
+  </header>
+  <div class="said"><div class="answer">@said</div></div>
+
+  <div class="hfebody">
+  <div class="cols">
+  <div class="main">
+    <div class="own">
+      <h2>1. Listen to a sample</h2>
+      <p class="note">“Nor is Mr. Quilter's manner less interesting than his matter.”</p>
+      @foreach (var s in Samples)
+      {
+        <div class="voice">
+          <b>@s.Label</b>
+          <audio controls preload="none" src="@($"api/aes/listen/{s.File}")"></audio>
+        </div>
+      }
+    </div>
+
+    <div class="own">
+      <h2>2. Or give your own speech</h2>
+      <div class="picks">
+        @if (recording) { <button class="act go" @onclick="StopRecording">Cancel recording</button> }
+        else { <button class="act" disabled="@busy" @onclick="Record">Record a sentence</button> }
+        <label class="act">Your file (WAV)...<InputFile OnChange="OwnChosen" accept=".wav" disabled="@(busy || recording)" /></label>
+      </div>
+      @if (ownListen is not null)
+      {
+        <p class="note">Your sentence:</p>
+        <audio controls preload="none" src="@ownListen" @key="@ownListen"></audio>
+      }
+      <p class="note">One sentence in English, a few seconds long (a WAV file of at most 1 MB). The recording ends when you stop speaking.</p>
+    </div>
+
+    <div class="own">
+      <h2>3. Choose the emotion</h2>
+      <div class="picks">
+        <select value="@emotion" disabled="@busy" @onchange="e => emotion = e.Value?.ToString() ?? emotion">
+          @foreach (var e in Emotions) { <option value="@e.Category">@e.Label</option> }
+        </select>
+        <label>How strong: @((degree * 100).ToString("0"))%
+          <input type="range" min="0.1" max="1" step="0.1" value="@degree.ToString(System.Globalization.CultureInfo.InvariantCulture)" disabled="@busy" @onchange="SetDegree" />
+        </label>
+        <button class="act go" disabled="@(busy || own is null)" @onclick="AddEmotionAsync">@(busy ? "Please wait..." : "Add the emotion")</button>
+      </div>
+      <p class="note">The first time takes about a minute.</p>
+      @if (result is not null)
+      {
+        <p><b>Your sentence with @resultOf</b></p>
+        <audio controls autoplay src="@result" @key="@result"></audio>
+        <p><a href="@result" download="speech-with-emotion.wav">speech-with-emotion.wav</a></p>
+      }
+    </div>
+  <Mpai.RcaWeb.MkgRef App="AES" />
+  </div>
+  <aside class="how">
+    <h2>How to use it</h2>
+    @if (manual.Count == 0) { <p>Not written yet.</p> }
+    else { <ol>@foreach (var line in manual) { <li>@BoldText.Of(line)</li> }</ol> }
+    <p class="where">Thalia-web offers MPAI applications packaged per the MPAI as a Service V1.0 standard. Therefore, the client is not executed locally but on the server.</p>
+  </aside>
+  </div>
+  </div>
+</div>

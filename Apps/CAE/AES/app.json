@@ -5,6 +5,15 @@
     "Start": "Choose Voice or Text in the right pane, then press Start.",
     "Description": "**Add Emotion to Speech** takes a **sentence** (one of three readings, or your own) and gives it the **emotion** you choose, as **strong** as you want. You hear the sentence again, spoken with that emotion in a copy of the voice, and you can try **other emotions** and other sentences as many times as you like. The App works in **English**, and a neural network (**IndexTTS 2.5**) makes the speech: it is a **new performance**, not your recording, and some emotions are more convincing than others.",
     "WhatItDoes": "**Add Emotion to Speech** takes a **sentence** (one of three readings, or your own) and gives it the **emotion** you choose, as **strong** as you want. You hear the sentence again, spoken with that emotion in a copy of the voice, and you can try **other emotions** and other sentences as many times as you like. The App works in **English**, and a neural network (**IndexTTS 2.5**) makes the speech: it is a **new performance**, not your recording, and some emotions are more convincing than others.",
+    "WebManual": [
+        "**Listen** to the samples: one sentence without emotion, then the same sentence with **happiness**, **anger** and **sadness**. They are ready: just press play.",
+        "To use **your own** sentence, press **Record a sentence** and say it in **English**, or choose a **WAV file** of at most 1 MB.",
+        "Choose the **emotion** and **how strong** it is, then press **Add the emotion**. The first time takes about a minute; later a few seconds.",
+        "**Play** the result, or take it as a file.",
+        "**The method**: the App **recognises your words** and a neural network (**IndexTTS 2.5**) **speaks them again** with the emotion, in a copy of the voice.",
+        "**What to expect**: a new performance, not your recording: the timing and the melody change, a word wrongly recognised is wrongly spoken, and some emotions are more convincing than others.",
+        "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
+    ],
     "Manual": [
         "Press **Start** and wait until the App shows its own Start button (starting may take a minute or two).",
         "Press **Start**. The microphone opens only when you choose **Voice** (Thalia gives the App the microphone chosen in **Devices**).",

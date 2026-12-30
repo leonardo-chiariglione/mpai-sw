@@ -119,6 +119,13 @@ app.MapGet("/npr/MMC-NPR.orch", () =>
     return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
 });
 
+// THE WORKFLOW OF ADD EMOTION TO SPEECH, which its page in the browser runs (Client\Aes), from the App's folder.
+app.MapGet("/aes/AES.orch", () =>
+{
+    var file = Path.Combine(root, "Apps", "CAE", "AES", "AES.orch");
+    return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
+});
+
 // THE WORKFLOW OF AUDIO RECORDING PRESERVATION, which its page in the browser runs (Client\Arp), from the App's folder.
 app.MapGet("/arp/ARP.orch", () =>
 {

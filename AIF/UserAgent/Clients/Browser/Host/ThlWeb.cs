@@ -565,6 +565,14 @@ static class ThlWeb
                 ? Results.Text(whole, "application/json") : Results.Text("A picture or a sound of these descriptors is no longer kept here: run the analysis again.", statusCode: 422);
         });
 
+        // THE READY-MADE SAMPLES OF ADD EMOTION TO SPEECH (2026-12-30): the App's Files
+        app.MapGet("/api/aes/listen/{name}", async Task<IResult> (string name, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            var file = Path.Combine(root, "Apps", "CAE", "AES", "Files", name + ".wav");
+            return name is "original" or "happiness" or "anger" or "sadness" && File.Exists(file) ? Results.File(file, "audio/wav", enableRangeProcessing: true) : Results.NotFound();
+        });
+
         app.MapGet("/api/arp/tapes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(TapeFiles().Keys));
         app.MapGet("/api/arp/tapes/{name}", async Task<IResult> (string name, HttpContext ctx) =>
         {
