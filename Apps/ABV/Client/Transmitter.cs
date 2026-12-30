@@ -39,8 +39,8 @@ public sealed class Transmitter : IDisposable
         var devices = new Mpai.Ua.DeviceRegistry()
             .RegisterAcquire("string", new Mpai.Ua.DeviceRegistry.Acquire(async (_, _) =>        // the participant's ID: it is given when there is something to send
             {
-                try { current = await events.Reader.ReadAsync(stop.Token); }
-                catch (Exception e) when (e is OperationCanceledException or ChannelClosedException) { return null; }
+                try { current = await events.Reader.ReadAsync(); }          // no token: Dispose stops the workflow first, then ends the channel
+                catch (ChannelClosedException) { return null; }
                 if (current.Picture is not null) Interlocked.Decrement(ref pictures);
                 return JsonValue.Create(participantId)!.ToJsonString();
             }))

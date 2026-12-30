@@ -25,8 +25,8 @@ public sealed class Receiver : IDisposable
         var devices = new Mpai.Ua.DeviceRegistry()
             .RegisterAcquire("PAF-PAV-V1.6", new Mpai.Ua.DeviceRegistry.Acquire(async (_, _) =>
             {
-                try { current = await arrived.Reader.ReadAsync(stop.Token); }
-                catch (Exception e) when (e is OperationCanceledException or ChannelClosedException) { return null; }
+                try { current = await arrived.Reader.ReadAsync(); }          // no token: Dispose stops the workflow first, then ends the channel
+                catch (ChannelClosedException) { return null; }
                 return current.Pav.ToJsonString();
             }))
             .RegisterPresent("Screen", async byType =>
