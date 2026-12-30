@@ -94,6 +94,8 @@
   .pickrow > .pdetail { flex:1 1 390px; min-width:min(390px, 100%); }
   .pickrow > .pdetail:not(:empty) { margin-top:0; }
   .pdetail .card { font-size:15px; gap:12px; padding:18px; }
+  /* THE METAVERSE TEXT IN ONE PAGE (2026-12-30): its column is widened until it fits (fitCategory) and the card that runs the App gives it the room */
+  .pickrow:has(.pcat[data-t="Metaverse"]) > .pdetail { flex-basis:300px; min-width:min(300px, 100%); }
   .pdetail .head img { width:52px; height:52px; } .pdetail .head h3 { font-size:22px; } .pdetail .head .id { font-size:12px; }
   .pdetail .desc { font-size:15px; line-height:1.5; } .pdetail .label { font-size:14px; } .pdetail .status { font-size:14px; white-space:nowrap; }
   .pdetail button.act, .pdetail a.btn { font-size:14px; padding:8px 18px; } .pdetail button.act.go:not(:disabled) { font-size:17px; padding:9px 34px; }
@@ -611,6 +613,23 @@ function fitAbout() {
   }
 }
 setInterval(fitAbout, 400); addEventListener('resize', fitAbout);
+// THE METAVERSE TEXT IN ONE PAGE (2026-12-30, the user: "widen the Metaverse description so that it stays in one page. You can shrink the card that runs the apps"): the narrowest column,
+// from its usual width up, at which the whole text is above the foot of the window; where the window has no room for that, the widest that leaves the card 300 px.
+function fitCategory() {
+  const column = document.querySelector('.content'), el = document.querySelector('.pcat[data-t="Metaverse"]');
+  if (!column || !el || !el.offsetParent) return;
+  const picker = el.parentElement, foot = column.getBoundingClientRect().bottom - 18, top = el.getBoundingClientRect().top + column.scrollTop;
+  const others = picker.querySelector('.ptypes').offsetWidth + picker.querySelector('.papps').offsetWidth + 4;
+  const usual = Math.max(280, Math.min(400, innerWidth * 0.24)), widest = Math.max(usual, column.clientWidth - 48 - others - 314), key = `${Math.round(usual)}/${Math.round(widest)}/${Math.round(foot - top)}`;
+  if (el.dataset.fit === key) return;
+  el.dataset.fit = key;
+  const tooTall = w => { el.style.width = w + 'px'; return el.scrollHeight > foot - top; };
+  let low = usual, high = widest;
+  if (!tooTall(low)) return;
+  while (high - low > 8) { const middle = (low + high) >> 1; if (tooTall(middle)) low = middle; else high = middle; }
+  el.style.width = high + 'px';
+}
+setInterval(fitCategory, 400); addEventListener('resize', fitCategory);
 // THE LIST OF TYPES, MADE TO LOOK LIKE ONE (2026-12-19, the user: "a little spartan"): a picture, the name and how many Apps it holds, in a tile
 const TYPE_ICON = { [ABOUT_THALIA]: 'ℹ️', Access: '🔑', Audio: '🎧', Automobile: '🚗', Avatar: '👥', Conversation: '💬', Finance: '📈', Health: '❤️', Metaverse: '🌐', Performance: '🎭', Search: '🔎', Speech: '🎙️', Television: '📺', Text: '📰', Watermarking: '💧' };
 const TYPE_ORDER = ['Access', 'Audio', 'Automobile', 'Avatar', 'Conversation', 'Finance', 'Health', 'Metaverse', 'Performance', 'Search', 'Speech', 'Television', 'Text', 'Watermarking', 'Other'];
@@ -629,12 +648,13 @@ function typePicker(items) {
   const right = document.createElement('div'); right.className = 'papps';
   const about = document.createElement('div'); about.className = 'pcat';
   const detail = document.createElement('div'); detail.className = 'pdetail';
-  const open = (i, b) => { pickedApp = i.id; right.querySelectorAll('.papp').forEach(x => x.classList.toggle('on', x === b)); detail.innerHTML = ''; detail.appendChild(i.card()); const col = document.querySelector('.content'), under = detail.getBoundingClientRect().bottom - col.getBoundingClientRect().bottom; if (under > 0) col.scrollTop += under + 8; };
+  const open = (i, b) => { setTimeout(fitCategory); pickedApp = i.id; right.querySelectorAll('.papp').forEach(x => x.classList.toggle('on', x === b)); detail.innerHTML = ''; detail.appendChild(i.card()); const col = document.querySelector('.content'), under = detail.getBoundingClientRect().bottom - col.getBoundingClientRect().bottom; if (under > 0) col.scrollTop += under + 8; };
   const show = t => {
     pickedType = t;
     if (pickedApp && typeOf(pickedApp) !== t) { pickedApp = null; detail.innerHTML = ''; }          // the card of an App belongs to its own category (2026-12-19, the user: Register for access stayed under About Thalia)
     left.querySelectorAll('.ptype').forEach(d => d.classList.toggle('on', d.dataset.t === t));
     right.innerHTML = ''; about.innerHTML = ''; about.hidden = !TYPE_TEXT[t];
+    about.dataset.t = t; about.style.width = ''; delete about.dataset.fit;
     if (TYPE_TEXT[t]) { about.innerHTML = '<h3></h3>'; about.firstChild.textContent = `${TYPE_ICON[t] ?? ''} ${t}`; paragraphs(about, TYPE_TEXT[t]); }
     if (t === ABOUT_THALIA) { const a = document.createElement('div'); a.className = 'pabout'; paragraphs(a, ABOUT_THALIA_TEXT); right.appendChild(a); return; }
     // by name, except where one App is used before another: one registers for access (ACR) before one qualifies (2026-12-30)
