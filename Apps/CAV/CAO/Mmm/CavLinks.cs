@@ -18,6 +18,8 @@ public static class CavLinks
         api.ExternalAnchorFile = Path.Combine(folder, "authority-key.json");      // the same anchor whoever is the Authority
         FileStream? held = null;
         string? joined = null, told = null;
+        // EACH RUN JOINS UNDER ITS OWN NAME (2026-12-30): a CAV starts afresh for each drive, with a new key, and was refused because the Authority remembered its name with the old one.
+        var run = $"{cav}-{Guid.NewGuid():N}";
         void Say(string what) { if (what != told) Console.WriteLine($"CAVs: {told = what}"); }
         try
         {
@@ -45,7 +47,7 @@ public static class CavLinks
                                  && System.Text.Json.Nodes.JsonNode.Parse(text) is { } at)
                         {
                             if (joined is not null) { api.ExternalLeave(module); joined = null; }
-                            var admitted = api.ExternalJoin(module, (string)at["Anchor"]!, (string)at["Rendezvous"]!, controllerId: cav);
+                            var admitted = api.ExternalJoin(module, (string)at["Anchor"]!, (string)at["Rendezvous"]!, controllerId: run);
                             if (admitted == AifError.OK) { joined = text; Say($"{cav} is linked to the other CAVs."); }
                             else Say($"not linked yet ({admitted}: {api.ExternalError}).");
                         }

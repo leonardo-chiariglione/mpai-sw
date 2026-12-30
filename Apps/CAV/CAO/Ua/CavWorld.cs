@@ -81,6 +81,7 @@ public sealed class CavWorld : IDisposable
     // What follows each step of the world, under its lock: where the vehicle now is goes elsewhere too (the Vehicle Item of an M-Instance the CAV drives in).
     public Action<Simulation>? Stepped { get; set; }
     public bool Camera { get; set; } = true;     // false: no camera picture is drawn - a CAV whose devices would throw it away (City.orch)
+    public bool RealTime { get; set; }           // true: a step takes at least the time it simulates - without the picture nothing else holds a CAV to its own speed
     // A CAV WITH NO TRIP UNDER WAY TAKES NO PROCESSOR (2026-12-29: waiting, it sensed and perceived frame after frame, on two cores): where AtRest says so (no trip under way - never at a light on the
     // way) and nobody has spoken for a minute, no frame is made until somebody speaks, the vehicle moves or Wake is called.
     public Func<Simulation, bool>? AtRest { get; init; }
@@ -178,6 +179,7 @@ public sealed class CavWorld : IDisposable
                         if (w.movedAt is null && w.sim.EgoS > 0.5) lock (w.gate) w.movedAt = w.sim.Time;
                     }
                     lock (w.gate) w.stepMs.Add(clock.Elapsed.TotalMilliseconds);
+                    if (w.RealTime && TimeSpan.FromSeconds(Simulation.Step) - clock.Elapsed is var left && left > TimeSpan.Zero) await Task.Delay(left, cancel);
                     if (w.AtRest is not null) await w.RestAsync(cancel);
                 }
                 w.StopTheVehicle();

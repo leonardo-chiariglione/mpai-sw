@@ -19,6 +19,7 @@ public sealed class CityDevices
     public CityDevices(CavWorld cabin, Simulation sim, string destination, string mapId)
     {
         cabin.Camera = false;
+        cabin.RealTime = true;
         Vehicle = new VehicleOnly(cabin.Vehicle, () => positions.Writer.TryWrite(Where(sim)));
         Position = new Source("CAV-BED-V2.0", c => positions.Reader.ReadAllAsync(c));
         TaxiCo = new Source("CAV-AHM-V2.0", c => Order(destination, mapId, c));
