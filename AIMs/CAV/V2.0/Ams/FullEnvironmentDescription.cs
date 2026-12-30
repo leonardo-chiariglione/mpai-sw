@@ -57,6 +57,23 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
     private readonly bool actOnRemote = !(settings?.TryGetValue("ActOnRemote", out var act) == true && act == "false");
     private readonly Dictionary<string, long> saidAhead = new(StringComparer.Ordinal);
 
+    // A CAV THAT STANDS SAYS WHY IT MIGHT (2026-12-30: a CAV stood still and the log could not say why): after 10 s without moving, then every 10 s, six times at most, everything it
+    // believes is within 60 m, ahead and left of it, and who told it - an identifier with "/" is another CAV's: who/what.
+    private long? standingSince;
+    private long standSaid;
+    private int standTimes;
+    private void Standing(double speed, long ms, IEnumerable<JsonObject> entries)
+    {
+        if (speed > 0.3) { standingSince = null; standTimes = 0; return; }
+        standingSince ??= ms;
+        if (ms - standingSince < 10_000 || standTimes >= 6 || standTimes > 0 && ms - standSaid < 10_000) return;
+        standSaid = ms; standTimes++;
+        var around = entries.Select(e => (Entry: e, At: EssJson.Vector(e["BasicEnvironmentObject"]?["SpatialAttitude"]?["Position"]?["CartPosition"])))
+            .Where(x => x.At is { } p && p.X * p.X + p.Y * p.Y < 60 * 60).OrderBy(x => x.At!.Value.X * x.At.Value.X + x.At.Value.Y * x.At.Value.Y).Take(12)
+            .Select(x => $"{(string?)x.Entry["BasicEnvironmentObject"]?["BasicEnvironmentObjectID"]} ({x.At!.Value.X:0.0} ahead, {x.At.Value.Y:0.0} left{(x.Entry["PredictedPath"] is null ? "" : ", says where it goes")})").ToList();
+        Console.WriteLine($"{cav} stands for {(ms - standingSince) / 1000} s. Around it: {(around.Count == 0 ? "nothing within 60 m" : string.Join("; ", around))}.");
+    }
+
     // What stands within 30 m ahead in the CAV's way, said in the log at most every 5 s: why a CAV stands can be read there.
     private void Ahead(string how, IEnumerable<JsonObject> entries)
     {
@@ -312,7 +329,8 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
         Ahead("sees", objects.OfType<JsonObject>());
         var others = FromRemote(ms, east, north, heading, attitude, ego?.Left ?? 0, seen).ToList();
         Ahead("is told of", others);
-        if (actOnRemote) foreach (var entry in others) objects.Add(entry);      // ActOnRemote = false: what the others say is received and logged, not driven by (2026-12-30: a CAV stood still)
+        if (actOnRemote) foreach (var entry in others) objects.Add(entry);      // ActOnRemote = false: what the others say is received and logged, not driven by
+        Standing(AmsTypes.Ego(attitude).Speed, ms, objects.OfType<JsonObject>());
 
         var fed = new JsonObject
         {
