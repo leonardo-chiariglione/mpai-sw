@@ -1,6 +1,3 @@
-// A CAV OF THE CITY, WITH NO PASSENGER (2026-12-30: "these cavs dont talk to passengers, so, they dont need the PGM-HCI, they dont capture the environment, so they dont need the CAV-ESS").
-// The Module 1CAV-CAO-V2.0-I02: the Autonomous Motion Subsystem and the Motion Actuation Subsystem. Where it is comes from the position MMM Geometry gave, where it goes from the Taxi Co.
-// service that sends it; the other CAVs through its External Ports.
 workflow City over 1CAV-CAO-V2.0-I02
 
 on Start:

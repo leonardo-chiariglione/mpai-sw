@@ -555,6 +555,7 @@ async Task TakeWhoIsOnBoard()
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", city ? "City.orch" : "CAV.orch"))), stop.Token));
     _ = Task.Run(async () => { await moduleStarted.Task; await Mpai.Cav.Mmm.CavLinks.KeepAsync(api, interpreter.ModuleId, cav, stop.Token); });
     IReadOnlyList<RoadSegment>? followed = null; CancellationTokenSource? following = null;
+    var carsSeen = DateTime.MinValue;
     var said = 0; var agreed = false; DateTime? standing = null; const double ArrivedWithin = 15;    // as CAV-RSP (AIMs\CAV\V2.0\Ams\RouteSelectionPlanning.cs)
     while (!cabin.Finished.IsCompleted && !run.IsCompleted && !stop.IsCancellationRequested)
     {
@@ -603,6 +604,28 @@ async Task TakeWhoIsOnBoard()
                 if (map.WayPoints.FirstOrDefault(w => w.Id == driven[^1].To)?.Name is { } named) to = named;
                 Console.WriteLine($"The Route the CAV selected: {string.Join(" ", driven.Select(g => g.To))}; {sim.Path.Length:0} m to {to}.");
             }
+        }
+        // A CAR STANDING WHERE THE CAV IS ABOUT TO STOP (2026-12-30: "the arrival was not. it did not see that there was a taxi there"): a parked car runs no program and reports nothing,
+        // and this world's sensors are not shown it. MMM Geometry is asked where the cars are; the CAV stops short of one at its destination, at most 14 m before the end (it has
+        // arrived within 15 m), as it stops at a line. Looked at from 60 m away, every 3 s.
+        double before; lock (sim) before = sim.Path.Length - sim.EgoS;
+        if (before is < 60 and > 8 && DateTime.UtcNow - carsSeen > TimeSpan.FromSeconds(3))
+        {
+            carsSeen = DateTime.UtcNow;
+            try
+            {
+                var cars = new List<Pov>();
+                foreach (var i in (await SpatialServices.AskForAsync(process, "items"))?["Items"]?.AsArray().OfType<JsonObject>() ?? [])
+                    if ((string?)i["ID"] is { } id && id != vehicle && (id.EndsWith("-Vehicle", StringComparison.Ordinal) || id.StartsWith("Taxi-", StringComparison.Ordinal)) && await PovAsync(id) is { } car) cars.Add(car);
+                lock (sim)
+                {
+                    var length = sim.Path.Length; var stopAt = length;
+                    bool Taken(double s) { var (east, north, _, _) = sim.Path.At(s); return cars.Any(c => c.From(east, north) < 5); }
+                    while (stopAt > length - 14 && Taken(stopAt)) stopAt -= 2;
+                    if (stopAt < length && stopAt > sim.EgoS + sim.EgoSpeed * sim.EgoSpeed / (2 * Hard)) { if (!sim.StopLines.ContainsKey("parked")) Console.WriteLine($"A car stands at the destination: stopping {length - stopAt:0} m short of it."); sim.StopLines["parked"] = stopAt; }
+                }
+            }
+            catch (Exception e) { Console.WriteLine($"Where the other cars are could not be asked: {e.Message}"); }
         }
         foreach (var (at, text) in cabin.Said.Skip(said)) Console.WriteLine($"{at,6:0.0} s  the CAV: {text}");
         said = cabin.Said.Count;
@@ -657,6 +680,7 @@ async Task TakeWhoIsOnBoard()
     if (cabin.Failure is not null)       // which AIM did not do its part
         foreach (var x in api.Status(interpreter.ModuleId).Aims.Where(x => x.Status.ToString() is not ("Alive" or "Running") || x.Reports.Count > 0))
             Console.WriteLine($"  AIM {x.Aim}: {x.Status} {x.Reason} {string.Join("; ", x.Reports.TakeLast(3))}");
+    if (run.IsFaulted) Console.WriteLine($"The CAV's workflow failed: {run.Exception!.GetBaseException().Message}");      // 2026-12-30: a city CAV ended at once and said nothing
     following?.Cancel();
     hci?.Stop();
     stop.Cancel();
