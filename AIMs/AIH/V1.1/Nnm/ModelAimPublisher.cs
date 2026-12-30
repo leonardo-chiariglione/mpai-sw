@@ -20,6 +20,11 @@ public sealed class ModelAimPublisher
 {
     public const string Type = "AIH-NNM-V1.1";
 
+    // THE AIM TYPE OF WHAT IT PUBLISHES (2026-12-30): a Neural Network Model, or the AIM named after what the network does - AIH-FAD, Fall Detection - which has the same
+    // Ports and runs the same code.
+    public const string FallType = "AIH-FAD-V1.1";
+    public string AimType { get; init; } = Type;
+
     private readonly string _folder = "", _implementations;
     private readonly MpaiStore? _library;                                      // the Store as a library (tests, one machine) ...
     private readonly HttpClient? _service;                                     // ... or the Store Service, reached as an Implementer (the Back End is one)
@@ -75,9 +80,9 @@ public sealed class ModelAimPublisher
     {
         var implementerId = _implementerId;                                        // the Back End: with the Store Service, the Implementer it is registered as
         var n = _service is not null
-            ? ((JsonArray?)JsonNode.Parse(Text($"MPAI/Store/L3?name={Type}") ?? "[]"))!.Count(e => ((string)e!["id"]!).StartsWith(implementerId + Type, StringComparison.Ordinal)) + 1
-            : Directory.EnumerateFiles(_folder, $"{implementerId}{Type}-I*.json").Count() + 1;
-        var implementation = $"{Type}-I{n:00}";
+            ? ((JsonArray?)JsonNode.Parse(Text($"MPAI/Store/L3?name={AimType}") ?? "[]"))!.Count(e => ((string)e!["id"]!).StartsWith(implementerId + AimType, StringComparison.Ordinal)) + 1
+            : Directory.EnumerateFiles(_folder, $"{implementerId}{AimType}-I*.json").Count() + 1;
+        var implementation = $"{AimType}-I{n:00}";
         var aim = implementerId + implementation;
         var modelFile = Path.Combine(_implementations, aim + ".model.json");
         File.WriteAllText(modelFile, model.ToJsonString());
@@ -104,7 +109,7 @@ public sealed class ModelAimPublisher
         var l3 = new JsonObject
         {
             ["Identifier"] = new JsonObject { ["ImplementerID"] = implementerId, ["ImplementationID"] = implementation, ["AIMInstID"] = aim },
-            ["Header"] = "AIF-AMM-V3.0", ["AIMType"] = Type, ["APIProfile"] = ApiProfile,
+            ["Header"] = "AIF-AMM-V3.0", ["AIMType"] = AimType, ["APIProfile"] = ApiProfile,
             ["Description"] = description ?? $"This AIM wraps the Neural Network Model {model["MLModelObjectID"]} and processes AIH Data with it: AIH Data in, the AIH Data resulting from the processing out.",
             ["InternalTypes"] = new JsonArray(new JsonObject { ["Name"] = "AIHData", ["DataType"] = AihJson.AihData }, new JsonObject { ["Name"] = "NNModel", ["DataType"] = "AIP-MLO-V1.0" }),
             ["ExternalPorts"] = new JsonArray(
@@ -119,7 +124,7 @@ public sealed class ModelAimPublisher
             ["AccessSources"] = new JsonArray(new JsonObject
             {
                 ["Name"] = "nn-model", ["Uri"] = new Uri(modelFile).AbsoluteUri, ["Sha256"] = sha256, ["Setting"] = "ModelPath", ["AsFile"] = aim + ".model.json",
-                ["Terms"] = new JsonObject { ["Licence"] = "Only for the processing of AIH Data (AIH-HSP V1.1)", ["Uri"] = "https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/neural-network-model/" },
+                ["Terms"] = new JsonObject { ["Licence"] = "Only for the processing of AIH Data (AIH-HSP V1.1)", ["Uri"] = "https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/" + (AimType == FallType ? "fall-detection/" : "neural-network-model/") },
                 ["Description"] = $"The Neural Network Model {model["MLModelObjectID"]} the AIM wraps (an ML Model Object, AIP-MLO-V1.0)."
             }),
             ["ResourcePolicies"] = new JsonArray(

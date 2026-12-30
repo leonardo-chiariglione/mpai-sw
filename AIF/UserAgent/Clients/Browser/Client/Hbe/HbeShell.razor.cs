@@ -63,6 +63,8 @@ public partial class HbeShell : ComponentBase
         var last = state["last"];
         lastText = last is null ? "" : (string?)last["error"] is { } why ? $"not completed. {why}"
             : $"{await Js.InvokeAsync<string>("rca.localTime", (string)last["finished"]!)}: the Back End's network learned from {(int)last["frontEnds"]!} Health Front End(s), trained on {(int)last["windows"]!} windows of health data, in {(int)last["seconds"]!} seconds. Rounds so far: {(int)last["rounds"]!}.";
+        if (last?["aim"] is { } aim) lastText += $" The new network was uploaded to the MPAI Store as {(string)aim!}.";
+        else if ((string?)last?["notUploaded"] is { } notUploaded) lastText += $" The new network was not uploaded to the MPAI Store: {notUploaded}";
         measureText = "";
         if (last?["after"] is { } after && last["before"] is { } before)
         {

@@ -3,13 +3,15 @@ using Mpai.Aif.Api;
 using Mpai.Aih;
 using Mpai.Aih.FlFall;
 using Mpai.Aih.Hsp;
+using Mpai.Aih.Nnm;
+using AIF.Store;
 
-// A ROUND OF FEDERATED LEARNING (AIH-HSP V1.1), as the Health Back End's User Agent runs it:  Mpai.Aih.Round <root> <health folder>
+// A ROUND OF FEDERATED LEARNING (AIH-HSP V1.1), as the Health Back End's User Agent runs it:  Mpai.Aih.Round <root> <health folder> [<back end folder>]
+// <back end folder> holds who the Back End is in the MPAI Store (implementer.json) and its key (back-end.key): with it, the network of the round is uploaded as a new AIH-FAD.
 // <health folder> holds round.json (who joined: the data set and the End User each chose; read only), and receives fall-model.json (the Back End's network, from which the
 // next round starts) and result.json. The round is two workflows: Round.orch (Health Federated Learning) and, once for each Front End, Train.orch (the AIM that wraps the
 // network). This program only carries Data between their Ports; the learning is done by the AIMs.
-// NOT DONE HERE, and said so: the Front Ends run on this machine, without the registration, the trust between Controllers, the licences and the upload of the AIM to the
-// MPAI Store that AIH-HSP V1.1 has (the tests AihFirstSliceTests and AihModelAimTests run those).
+// NOT DONE HERE, and said so: the Front Ends run on this machine, without the registration, the trust between Controllers and the licences that AIH-HSP V1.1 has (the tests AihFirstSliceTests and AihModelAimTests run those).
 var root = Path.GetFullPath(args[0]);
 var state = Path.GetFullPath(args[1]);
 var amds = Path.Combine(root, "AIMs", "AMDs");
@@ -113,10 +115,34 @@ var measuredBefore = Measure(downloaded, "before");
 var measuredAfter = Measure(made!, "after");
 Console.WriteLine($"Measured on {others.Count} End Users who did not join: before {measuredBefore.ToJsonString()}, after {measuredAfter.ToJsonString()}.");
 
+// THE NEW NETWORK HAS AN ID OF ITS OWN (AIH-FAD: no network without an ID)
+var backEndFolder = args.Length > 2 ? Path.GetFullPath(args[2]) : null;
+var implementerFile = backEndFolder is null ? null : Path.Combine(backEndFolder, "implementer.json");
+var implementer = implementerFile is not null && File.Exists(implementerFile) ? (string?)JsonNode.Parse(File.ReadAllText(implementerFile))!["implementerId"] : null;
+var network = JsonNode.Parse(made!)!.AsObject();
+network["MLModelObjectID"] = $"{implementer ?? "hbe"}-fall-{DateTime.UtcNow:yyyyMMddHHmmss}";
+made = network.ToJsonString();
+
 File.WriteAllText(modelFile + ".new", made!);
 File.Move(modelFile + ".new", modelFile, true);
+// THE UPLOAD (2026-12-30): a new AIH-FAD wrapping the network, submitted to the MPAI Store under the Back End's signature. A Store that refuses it, or does not answer,
+// does not lose the round: the network is kept, and the result says why it was not uploaded.
+string? uploaded = null, notUploaded = null;
+try
+{
+    if (implementer is null) throw new InvalidOperationException("This machine holds no registration of the Back End in the MPAI Store.");
+    var store = Environment.GetEnvironmentVariable("THL_STORE_URL") ?? "http://127.0.0.1:5020";
+    var publisher = new ModelAimPublisher(store, implementer, ImplementerKey.LoadOrCreate(Path.Combine(backEndFolder!, "back-end.key")),
+        Path.Combine(backEndFolder!, "implementations", "fad")) { AimType = ModelAimPublisher.FallType };
+    uploaded = publisher.Upload(network.DeepClone().AsObject(), null,
+        $"Fall detection. It says, for windows of movement data, whether a fall happened. It wraps the Neural Network Model {network["MLModelObjectID"]}, made by federated learning with {joins.Count} Front Ends.");
+    Console.WriteLine($"Uploaded to the MPAI Store: {uploaded}.");
+}
+catch (Exception e) { notUploaded = e.Message; Console.WriteLine("Not uploaded to the MPAI Store: " + e); }
+
 File.WriteAllText(Path.Combine(state, "result.json"), new JsonObject
 {
+    ["aim"] = uploaded, ["notUploaded"] = notUploaded,
     ["finished"] = DateTime.UtcNow.ToString("o"), ["rounds"] = earlier + Rounds, ["frontEnds"] = joins.Count, ["windows"] = windows,
     ["seconds"] = (int)(DateTime.UtcNow - started).TotalSeconds,
     ["testUsers"] = others.Count, ["before"] = measuredBefore, ["after"] = measuredAfter

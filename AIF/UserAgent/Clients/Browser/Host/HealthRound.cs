@@ -63,7 +63,9 @@ static class HealthRound
             if (!File.Exists(program)) throw new FileNotFoundException("The program of the round is not installed on this server.");
             var started = DateTime.UtcNow;
             var info = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = home };
-            foreach (var a in new[] { program, home, folder }) info.ArgumentList.Add(a);
+            // the third: the Back End's registration in the MPAI Store, with which the round uploads the new AIH-FAD (THL_HBE_FOLDER on another machine)
+            var backEnd = Environment.GetEnvironmentVariable("THL_HBE_FOLDER") ?? @"C:\Thalia\Store\packages\health-back-end";
+            foreach (var a in new[] { program, home, folder, backEnd }) info.ArgumentList.Add(a);
             using var process = System.Diagnostics.Process.Start(info)!;
             var output = process.StandardOutput.ReadToEndAsync(); var errors = process.StandardError.ReadToEndAsync();
             using var limit = new CancellationTokenSource(Longest);

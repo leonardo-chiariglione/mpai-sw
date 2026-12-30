@@ -29,8 +29,8 @@ static class HealthRepository
         lock (Hold) return known ??= Build(root);
     }
 
-    // WHETHER THE MPAI STORE HAS THE AIM, asked each time (the Store of this machine: THL_STORE_URL, default http://127.0.0.1:5020). The Fall detection AIM is the one whose L3 is of
-    // AIH-NNM-V1.1 and whose Description begins "Fall detection"; the latest one is named, with its version. A Store that does not answer leaves InStore false.
+    // WHETHER THE MPAI STORE HAS THE AIM, asked each time (the Store of this machine: THL_STORE_URL, default http://127.0.0.1:5020). The Fall detection AIM is the latest AIH-FAD-V1.1; before any round has
+    // uploaded one, the AIH-NNM-V1.1 whose Description begins "Fall detection"; the latest one is named, with its version. A Store that does not answer leaves InStore false.
     private static readonly HttpClient StoreHttp = new() { Timeout = TimeSpan.FromSeconds(3) };
 
     public static async Task<JsonObject> WithStoreAsync(JsonObject listing)
@@ -40,7 +40,8 @@ static class HealthRepository
         string? aimId = null; string? version = null;
         try
         {
-            var all = JsonNode.Parse(await StoreHttp.GetStringAsync(url + "/MPAI/Store/L3?name=AIH-NNM-V1.1"))!.AsArray();
+            var all = JsonNode.Parse(await StoreHttp.GetStringAsync(url + "/MPAI/Store/L3?name=AIH-FAD-V1.1"))!.AsArray();
+            if (all.Count == 0) all = JsonNode.Parse(await StoreHttp.GetStringAsync(url + "/MPAI/Store/L3?name=AIH-NNM-V1.1"))!.AsArray();      // no round has uploaded one yet
             foreach (var entry in all.OfType<JsonObject>().OrderByDescending(e => (string?)e["published"]))
             {
                 var id = (string?)entry["id"]; if (id is null) continue;

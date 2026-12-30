@@ -35,7 +35,7 @@ public sealed class AihProvider : IAimProvider, ISecurityAware
     public AihProvider(AmdStore amds, AimRepository repository) { _amds = amds; _repository = repository; }
 
     // A Neural Network Model wrapped as an AIM has an identifier of its own (the Store gives each model its Implementation number); its model is data of Access, given as ModelPath.
-    private static bool IsModel(string aimName) => aimName.Contains(Nnm.ModelAimPublisher.Type, StringComparison.Ordinal);
+    private static bool IsModel(string aimName) => aimName.Contains(Nnm.ModelAimPublisher.Type, StringComparison.Ordinal) || aimName.Contains(Nnm.ModelAimPublisher.FallType, StringComparison.Ordinal);
 
     public bool CanCreate(string aimName) => Of(aimName) is Ara or Mdl or Hdp or Dia or Adt or Hfl || IsModel(aimName);
 
