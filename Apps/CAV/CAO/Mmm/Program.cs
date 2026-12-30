@@ -645,7 +645,9 @@ async Task TakeWhoIsOnBoard()
         if (listen && ride.Boarded)
         {
             double left, speed; lock (sim) { left = sim.Path.Length - sim.EgoS; speed = sim.EgoSpeed; }
-            if (left <= ArrivedWithin && speed < 0.2 && sim.EgoS > 1) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(3)) { Console.WriteLine($"Standing {left:0} m from the end of the Route: arrived."); break; } }
+            // ...and standing behind the car that takes its destination is arriving too (2026-12-30: it stood there and the drive never ended): the car stays, there is nothing to wait for
+            var behindCar = sim.StopLines.TryGetValue("parked", out var parkedAt) && parkedAt - sim.EgoS - Simulation.VehicleLength / 2 < 8;
+            if ((left <= ArrivedWithin || behindCar) && speed < 0.3 && sim.EgoS > 1) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(3)) { Console.WriteLine($"Standing {left:0} m from the end of the Route: arrived."); break; } }
             else standing = null;
         }
         // THE TRAJECTORY AS A WORKFLOW (Trajectory.cs): once the vehicle sets off with its passenger, the Route is written as a Workflow, checked, and carried out leg by leg.
