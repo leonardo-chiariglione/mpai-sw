@@ -384,6 +384,16 @@ function remember(words) {
   readPast(); if (past[past.length - 1] !== words) past.push(words); past.splice(0, past.length - 50); pastAt = past.length; draft = '';
   try { if (pastKey()) localStorage.setItem(pastKey(), JSON.stringify(past)); } catch { }
 }
+// TYPING GOES TO MY COMMAND WITHOUT A CLICK (2026-12-30: "when thalia is started and an app is run, thalia should accept text without the need to click the input box"): in every App,
+// as soon as it is on the stage, and again whenever a key is typed while nothing else takes text. Not on a touch screen, where it would open the keyboard unasked.
+const takesText = el => !!el && (/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(el.tagName) || el.isContentEditable);
+function readyToType() {
+  const box = $('#myCommand'), held = document.activeElement;
+  if (matchMedia('(pointer: coarse)').matches || (held && held.tagName !== 'IFRAME' && takesText(held))) return;      // a form being filled keeps the keys
+  box.focus({ preventScroll: true });
+}
+const readySoon = () => setTimeout(readyToType, 400);      // after the App's page has taken whatever it takes by itself
+addEventListener('keydown', e => { if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.altKey && !e.metaKey && !takesText(document.activeElement)) $('#myCommand').focus({ preventScroll: true }); });
 function heardIs(words) { if (words && words !== heardLast) { heardLast = words; $('#myCommand').value = words; remember(words); } }
 // "THALIA, BACK TO GUIDE" AND "THALIA, BACK TO APP" (2026-12-29): in any App. The guide is the App's own - what it does and how to use it (its app.json) - never its category.
 // Thalia's Workflow (THL-Guide.orch) says which of the two is wanted; the screen only swaps them. The App keeps running.
@@ -477,7 +487,7 @@ addEventListener('message', e => {
 addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
   if (e.data?.type === 'mmm-screen') { document.body.classList.toggle('appfull', !!e.data.full); if (e.data.full) fullscreen(); }
-  if (e.data?.type === 'mmm-ready') document.body.classList.remove('appfull');
+  if (e.data?.type === 'mmm-ready') { document.body.classList.remove('appfull'); readySoon(); }
   if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers, e.data.minutes);
   if (e.data?.type === 'mmm-answer') { const a = $('#answered'); a.textContent = e.data.text; a.scrollTop = a.scrollHeight; }      // the newest answer is the one seen (2026-12-25)
   if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }
@@ -1307,6 +1317,7 @@ function stage(id, where) {
   hideLady(); shownApp = null; document.querySelectorAll('.pinfo').forEach(x => x.innerHTML = ''); staged = { id, where }; shownResults = null; resultsDrawnFor = null; stagedUrl = takeBack(`${where}:${id}`); if (!stagedUrl) $('#stFrame').src = 'about:blank';
   document.querySelector('.body').classList.add('playing');
   drawStage();
+  readySoon();
 }
 function unstage() {
   placeOwnWindow(ownWindowShown(), true);
@@ -1393,7 +1404,7 @@ function drawStage() {
     $('#stPhase').textContent = run.paused ? 'paused' : 'running'; $('#stPhase').className = 'status ' + (run.paused ? 'busy' : 'ok');
     // THE DEVICES THE USER CHOSE (APP-7) go with the App: the client opens that microphone and that camera.
     const u = new URL(run.url, location.href); if (P.micLabel) u.searchParams.set('mic', P.micLabel); if (P.camLabel) u.searchParams.set('cam', P.camLabel);
-    if (stagedUrl !== u.href) { stagedUrl = u.href; frame.src = u.href; }
+    if (stagedUrl !== u.href) { stagedUrl = u.href; frame.onload = readySoon; frame.src = u.href; }
     msg.hidden = true; frame.style.visibility = 'visible'; $('#stage').classList.remove('msgonly');
     thaliaIn(true);
   }
