@@ -73,9 +73,9 @@ public sealed class SoeAimProcessor : IAimProcessor
         _commandPort     = ports.Input("CAE-UCM-V1.0");
         _povPort         = ports.InputOrDefault("OSD-OPV-V1.5", "");
         _objectPort      = ports.InputOrDefault("OSD-SPO-V1.5", 1, "");
-        _translationPort = ports.InputOrDefault("OSD-BSO-V1.5", 2, "");
+        _translationPort = ports.InputOrDefault("OSD-BSO-V1.5", 1, "");
         _objectOut       = ports.Output("OSD-SPO-V1.5", 1);
-        _speechOut       = ports.OutputOrDefault("OSD-BSO-V1.5", 2, "");
+        _speechOut       = ports.OutputOrDefault("OSD-BSO-V1.5", 1, "");
         _languageOut     = ports.OutputOrDefault("OSD-SEL-V1.5", "");
         _reportOut       = ports.OutputOrDefault("CAE-UCM-V1.0", "");
     }

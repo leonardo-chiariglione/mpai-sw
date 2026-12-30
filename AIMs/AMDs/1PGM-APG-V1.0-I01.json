@@ -132,7 +132,6 @@
       "Name": "BasicKnowledgeResponse",
       "Direction": "Input",
       "DataType": "PGM-FRS-V1.0",
-      "PortNumber": 3,
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
@@ -277,7 +276,7 @@
   ],
   "Topology": [{"Output": {"AIMInstID": "1PGM-HRM-V1.0-I01", "DataType": "PGM-AHM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "", "DataType": "PGM-AHM-V1.0", "PortNumber": 1}},
     
-    {"Output": {"AIMInstID": "1PGM-HRM-V1.0-I01", "DataType": "MMM-ACT-V3.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-AUF-V1.0-I01", "DataType": "MMM-ACT-V3.0", "PortNumber": 2}},
+    {"Output": {"AIMInstID": "1PGM-HRM-V1.0-I01", "DataType": "MMM-ACT-V3.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-AUF-V1.0-I01", "DataType": "MMM-ACT-V3.0"}},
     {
       "Output": {
         "AIMInstID": "",
@@ -473,8 +472,7 @@
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "PGM-FRS-V1.0",
-        "PortNumber": 3
+        "DataType": "PGM-FRS-V1.0"
       },
       "Input": {
         "AIMInstID": "1PGM-WHR-V1.0-I01",

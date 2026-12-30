@@ -24,11 +24,11 @@ on Start:
 
     # --- the page the person chooses, shown on the stage ---
 
-    say (OSD-BTO-V1.5:2) "Choose a newspaper page." give (PAF-PAV-V1.6)
+    say (OSD-BTO-V1.5) "Choose a newspaper page." give (PAF-PAV-V1.6)
     acquire Page (OSD-BVO-V1.5)
     present Page
 
-    say (OSD-BTO-V1.5:2) "Click on a column and I will read it." give (PAF-PAV-V1.6)
+    say (OSD-BTO-V1.5) "Click on a column and I will read it." give (PAF-PAV-V1.6)
     loop until Stop:
 
         # --- the point the person clicks, anywhere in a column ---
@@ -37,7 +37,7 @@ on Start:
 
         # --- said by the Module before it works on the column: a Module does one thing at a time ---
 
-        say (OSD-BTO-V1.5:2) "Thank you, wait while the model is uploaded." give (PAF-PAV-V1.6)
+        say (OSD-BTO-V1.5) "Thank you, wait while the model is uploaded." give (PAF-PAV-V1.6)
 
         # --- the Module is given the page, the point and the machine's ID ---
 

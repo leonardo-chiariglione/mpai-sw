@@ -934,8 +934,7 @@
       },
       "Input": {
         "AIMInstID": "1PGM-APG-V1.0-I01",
-        "DataType": "PGM-FRS-V1.0",
-        "PortNumber": 3
+        "DataType": "PGM-FRS-V1.0"
       }
     },
     {

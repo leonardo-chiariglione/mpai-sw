@@ -27,10 +27,10 @@ public class NprWorkflowTests
         public Task<ControllerApi.Result> AdvanceAsync(int id, IEnumerable<ControllerApi.Datum> inputs)
         {
             var given = inputs.ToList();
-            // What the workflow says (the step `say`): the words at OSD-BTO-V1.5:2; the Module gives the Portable Avatar that says them.
-            if (given.Any(d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 2))
+            // What the workflow says (the step `say`): the words at OSD-BTO-V1.5; the Module gives the Portable Avatar that says them.
+            if (given.Any(d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1))
             {
-                lock (Calls) { Calls.Add("say"); Said.Add(given.First(d => d.PortNumber == 2).Json); }
+                lock (Calls) { Calls.Add("say"); Said.Add(given.First(d => d.PortNumber == 1).Json); }
                 return Task.FromResult(new ControllerApi.Result(AifError.OK, new[] { new ControllerApi.Datum("PAF-PAV-V1.6", 1, "{\"TextObject\":{\"Data\":\"said\"}}") }));
             }
             lock (Calls) { Calls.Add("advance " + Of(id)); Offered.AddRange(given); }

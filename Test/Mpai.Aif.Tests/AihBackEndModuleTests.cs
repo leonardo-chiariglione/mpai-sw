@@ -65,7 +65,7 @@ public class AihBackEndModuleTests : IDisposable
     {
         request["RegisterData"]![0]!["Request"]!["RequestedServices"] = new JsonArray(services.Select(s => (JsonNode)new JsonObject { ["Service"] = s }).ToArray());
         Write(AihJson.Register, 1, request);
-        var response = Read(AihJson.Register, 2);                                                        // the answer leaves on Output 2: the Front End receives it on Input 2
+        var response = Read(AihJson.Register, 1);                                                        // the answer leaves on the Back End's Output: the Front End receives it on Input 2
         Assert.Equal("valid", Valid("Register", response));
         return (JsonObject)response["RegisterData"]![0]!["Response"]!["Tokens"]!;
     }
@@ -117,7 +117,7 @@ public class AihBackEndModuleTests : IDisposable
     {
         Write(AihJson.Process, 1, Request("user-1", "Store", endUserTokens, data));
         Write(AihJson.Blockchain, 1, Contract());
-        var response = Read(AihJson.Process, 2);
+        var response = Read(AihJson.Process, 1);
         Assert.Equal("valid", Valid("AIHDataProcess", response));
         var stored = AihJson.ResponseOf(response)!;
         Assert.True(stored["ProcessingStatus"]!.GetValue<bool>());
@@ -135,7 +135,7 @@ public class AihBackEndModuleTests : IDisposable
 
         // It is given back by its identifier.
         Write(AihJson.Process, 1, Request("user-1", "Store", tokens, "ahd-1"));
-        var back = AihJson.ResponseOf(Read(AihJson.Process, 2))!;
+        var back = AihJson.ResponseOf(Read(AihJson.Process, 1))!;
         Assert.True(back["ProcessingStatus"]!.GetValue<bool>());
         Assert.Equal(kept["AIHData"]!["SmartContractID"]!.ToString(), back["AIHDataOrAIHDataID"]![0]!["AIHData"]!["SmartContractID"]!.ToString());
         Assert.True(chain.Verify());
@@ -181,7 +181,7 @@ public class AihBackEndModuleTests : IDisposable
         foreach (var (id, user, tokens) in new[] { ("ahd-1", "user-1", licensed), ("ahd-2", "user-3", user3) })
         {
             Write(AihJson.DeId, 1, DeIdRequest(user, id, "De-Identify", "Hashing", tokens));
-            var done = Read(AihJson.DeId, 2);
+            var done = Read(AihJson.DeId, 1);
             Assert.Equal("valid", Valid("DeIDAndAnonym", done));
             Assert.True(done["DeIDAndAnonymData"]![0]!["Response"]!["ProcessingState"]!.GetValue<bool>());
             Assert.Equal(id + "-deid", done["DeIDAndAnonymData"]![0]!["Response"]!["NewAIHDataID"]!.ToString());     // the response says what the copy is called
@@ -189,10 +189,10 @@ public class AihBackEndModuleTests : IDisposable
 
         // Refused by AIH Data Processing, which holds the registrations: the AIH Data of another End User, and Tokens without the service.
         Write(AihJson.DeId, 1, DeIdRequest("user-3", "ahd-1", "De-Identify", "Hashing", user3));
-        Assert.False(Read(AihJson.DeId, 2)["DeIDAndAnonymData"]![0]!["Response"]!["ProcessingState"]!.GetValue<bool>());
+        Assert.False(Read(AihJson.DeId, 1)["DeIDAndAnonymData"]![0]!["Response"]!["ProcessingState"]!.GetValue<bool>());
         var noService = Register(AihSamples.RegisterRequest("user-4"), "Store");
         Write(AihJson.Audit, 1, AuditRequest("user-4", noService));
-        Assert.False(Read(AihJson.Audit, 2)["Audit"]!["Response"]!["ProcessingState"]!.GetValue<bool>());
+        Assert.False(Read(AihJson.Audit, 1)["Audit"]!["Response"]!["ProcessingState"]!.GetValue<bool>());
 
         // The audit of user-1: its copy was licensed. The audit of user-3: its copy was not.
         foreach (var (user, expectedUnlicensed, tokens) in new[] { ("user-1", 0, licensed), ("user-3", 1, user3) })
@@ -208,7 +208,7 @@ public class AihBackEndModuleTests : IDisposable
                 var allowed = chain.Confirm(request["AIHDataID"]!.GetValue<string>(), request["ProcessType"]!.GetValue<string>(), request["RequesterID"]!.GetValue<string>());
                 Write(AihJson.LicenceConfirm, 1, AihJson.LicenceConfirmResponse(ask["EndUserID"]?.GetValue<string>() ?? "", ask["LicenceConfirmID"]!.GetValue<string>(), allowed));
             }
-            var audit = Read(AihJson.Audit, 2);
+            var audit = Read(AihJson.Audit, 1);
             var found = audit["Audit"]!["Response"]!["AIHDataIDs"]!.AsArray();
             Assert.Equal(expectedUnlicensed, found.Count);
             if (expectedUnlicensed == 1) Assert.Equal("ahd-2-deid", found[0]!["AIHDataID"]!.ToString());
@@ -222,7 +222,7 @@ public class AihBackEndModuleTests : IDisposable
         var owner = Register(AihSamples.RegisterRequest("user-2"), "Store", "AIHDataProcessing");
         Write(AihJson.Process, 1, Request("user-2", "Store", owner, UploadData("ahd-2", "user-2")));
         Write(AihJson.Blockchain, 1, Contract());
-        Read(AihJson.Process, 2);                                                                      // kept, with its Smart Contract
+        Read(AihJson.Process, 1);                                                                      // kept, with its Smart Contract
 
         var member = AihSamples.RegisterRequest("ada");
         member["RegisterData"]![0]!["Request"]!["UserProfile"]!["UserProfileData"]![0]!["Human"]!["Membership"] = new JsonArray(new JsonObject
@@ -235,7 +235,7 @@ public class AihBackEndModuleTests : IDisposable
         // An End User asks to process the AIH Data of another End User: refused, with no licence asked about.
         var other = Register(AihSamples.RegisterRequest("user-3"), "Store", "AIHDataProcessing");
         Write(AihJson.Process, 1, Request("user-3", "AIHDataProcessing", other, "ahd-2"));
-        Assert.False(AihJson.ResponseOf(Read(AihJson.Process, 2))!["ProcessingStatus"]!.GetValue<bool>());
+        Assert.False(AihJson.ResponseOf(Read(AihJson.Process, 1))!["ProcessingStatus"]!.GetValue<bool>());
     }
 
     [SkippableFact]
@@ -248,7 +248,7 @@ public class AihBackEndModuleTests : IDisposable
         var endUser2 = Register(AihSamples.RegisterRequest("user-2"), "Store");
         Write(AihJson.Process, 1, Request("user-2", "Store", endUser2, other));
         Write(AihJson.Blockchain, 1, Contract());
-        Read(AihJson.Process, 2);                                                            // kept, with its Smart Contract
+        Read(AihJson.Process, 1);                                                            // kept, with its Smart Contract
 
         var tpu = Register(AihSamples.ThirdPartyRegisterRequest("tpu-1"), "AIHDataProcessing");
         Assert.Equal(["AIHDataProcessing"], AihJson.ServicesOf(tpu));
@@ -256,14 +256,14 @@ public class AihBackEndModuleTests : IDisposable
         // Inside the licence: the licence is confirmed, AIH Data Processing fetches the AIH Data from the Secure Storage, and the answer carries what Anomaly and Risk Alerting found.
         Write(AihJson.Process, 1, Request("tpu-1", "AIHDataProcessing", tpu, "ahd-1"));
         Write(AihJson.LicenceConfirm, 2, Confirmation(2));
-        var answer = AihJson.ResponseOf(Read(AihJson.Process, 2))!;
+        var answer = AihJson.ResponseOf(Read(AihJson.Process, 1))!;
         Assert.True(answer["ProcessingStatus"]!.GetValue<bool>());
         Assert.Equal("Green", answer["AIHDataOrAIHDataID"]![0]!["AIHData"]!["ARAData"]!["ARAData"]!["Risk"]!.ToString());
 
         // Outside the licence: the same Third-Party User asks for the AIH Data of the End User who licensed no one.
         Write(AihJson.Process, 1, Request("tpu-1", "AIHDataProcessing", tpu, "ahd-2"));
         Write(AihJson.LicenceConfirm, 2, Confirmation(2));
-        var refused = AihJson.ResponseOf(Read(AihJson.Process, 2))!;
+        var refused = AihJson.ResponseOf(Read(AihJson.Process, 1))!;
         Assert.False(refused["ProcessingStatus"]!.GetValue<bool>());
 
         Assert.Contains(chain.Ledger, e => e.Kind == "Confirm" && e.Requester == "tpu-1" && e.AihDataId == "ahd-1" && e.Allowed);

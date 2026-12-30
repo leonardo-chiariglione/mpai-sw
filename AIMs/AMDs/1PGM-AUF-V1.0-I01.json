@@ -69,7 +69,6 @@
       "Name": "ExecutedAction",
       "Direction": "Input",
       "DataType": "MMM-ACT-V3.0",
-      "PortNumber": 2,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
@@ -514,8 +513,7 @@
     {
       "Output": {
         "AIMInstID": "",
-        "DataType": "MMM-ACT-V3.0",
-        "PortNumber": 2
+        "DataType": "MMM-ACT-V3.0"
       },
       "Input": {
         "AIMInstID": "1PGM-AOG-V1.0-I01",
