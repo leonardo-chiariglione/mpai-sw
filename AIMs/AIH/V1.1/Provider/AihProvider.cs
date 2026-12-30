@@ -53,6 +53,15 @@ public sealed class AihProvider : IAimProvider, ISecurityAware
         _ => null
     };
 
+    private static Hfl.HflAimProcessor Federated(string aimName, AimPortReader ports, IReadOnlyDictionary<string, string> settings)
+    {
+        var hfl = new Hfl.HflAimProcessor(aimName, ports);
+        if (settings.GetValueOrDefault("Method") is { Length: > 0 } method) hfl.Method = Enum.Parse<Hfl.FlMethod>(method);
+        if (settings.GetValueOrDefault("ModelPath") is { Length: > 0 } model)
+            hfl.StartFrom(System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(model))!.AsObject());
+        return hfl;
+    }
+
     public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, ISharedStorage? storage) => Create(aimName, settings, storage, null, null);
 
     private const string PseudonymKeyName = "pseudonym-key";
@@ -120,7 +129,8 @@ public sealed class AihProvider : IAimProvider, ISecurityAware
             Dia when security is not null => new Dia.DiaAimProcessor(aimName, ports, SecurePseudonyms(security)),
             Dia => new Dia.DiaAimProcessor(aimName, ports, settings.GetValueOrDefault("PseudonymKey") ?? PseudonymKey(aimName, privateStorage)),
             Adt => new Adt.AdtAimProcessor(aimName, ports, settings.GetValueOrDefault("BackEndId") ?? "hbe-1"),
-            Hfl => new Hfl.HflAimProcessor(aimName, ports),
+            // Method: how the new model is made (FlMethod); ModelPath: the Back End's current model, from which the round starts
+            Hfl => Federated(aimName, ports, settings),
             // its model is data of Access: the Controller obtained it and gives its file as the ModelPath setting (AccessSources of the L3)
             _ when IsModel(aimName) => new Nnm.NnmAimProcessor(aimName, ports, settings.GetValueOrDefault("ModelPath") ?? throw new InvalidOperationException($"{aimName} wraps a model, and its Access gave none (ModelPath).")),
             _ => throw new ArgumentException($"{aimName} is not an AIM this provider builds.")

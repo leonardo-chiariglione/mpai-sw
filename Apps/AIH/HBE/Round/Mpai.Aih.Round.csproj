@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- THE BACK END'S USER AGENT FOR A ROUND OF FEDERATED LEARNING: runs ..\Round.orch and, for each Front End that joined, ..\..\HFE\Train.orch. Built into Support\AIH-Round, where Thalia-web starts it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\HSP\Mpai.Aih.Hsp.csproj" />
+    <ProjectReference Include="..\..\..\..\AIMs\AIH\V1.1\Provider\Mpai.Aih.csproj" />
+  </ItemGroup>
+</Project>

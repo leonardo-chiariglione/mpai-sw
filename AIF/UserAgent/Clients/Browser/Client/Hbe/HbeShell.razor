@@ -6,7 +6,7 @@
 <div class="asm hbe">
   <header>
     <h1>Health Back End</h1>
-    <p>The Back End of the Health Secure Platform (MPAI-AIH). At the time the Manager chooses, a federated learning round starts; the neural network that comes out of it is published.</p>
+    <p>The Back End of the Health Secure Platform (MPAI-AIH). At the time the Manager chooses, a federated learning round starts; the neural network that comes out of it is kept, and the next round starts from it.</p>
   </header>
   <div class="said"><div class="answer">@said</div></div>
 
@@ -20,6 +20,7 @@
         <p><b>Starts:</b> @atText</p>
       }
       <p><b>Health Front Ends that have joined:</b> @joined</p>
+      @if (lastText.Length > 0) { <p><b>Last round:</b> @lastText</p> }
       <p class="note">@disclaimer</p>
     </div>
 

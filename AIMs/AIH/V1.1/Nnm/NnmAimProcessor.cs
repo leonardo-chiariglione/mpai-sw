@@ -24,7 +24,7 @@ namespace Mpai.Aih.Nnm;
 // windows that carry a label, trains the network on them (Adam, FallEpochs passes over everything it processed, from the weights of the model it wraps) and gives the network it holds, trained, at its ML Model Object output.
 public sealed class NnmAimProcessor : IAimProcessor
 {
-    private readonly string _in, _out, _modelOut;
+    private readonly string _in, _out, _modelOut, _modelIn;
     // WHAT THE MODEL LEARNS from the AIH Data this AIM processes (the stand-in: the risk score of each, Red 1, Orange 0.75, Yellow 0.5, Green 0.25, Blue 0). The model it holds after
     // that - the mean of those scores and their number - is what it gives at its ML Model Object output: that is what a Front End returns to the Back End, inside the AIM.
     private readonly List<float> _learned = new();
@@ -46,6 +46,7 @@ public sealed class NnmAimProcessor : IAimProcessor
         _in  = ports.Input(AihJson.AihData);
         _out = ports.Output(AihJson.AihData);
         _modelOut = ports.Output("AIP-MLO-V1.0");
+        _modelIn = ports.InputOrDefault("AIP-MLO-V1.0", "");
         var model = JsonNode.Parse(File.ReadAllText(modelPath)) as JsonObject ?? throw new FormatException($"{modelPath}: not an ML Model Object.");
         _modelId = model["MLModelObjectID"]?.GetValue<string>() ?? "";
         var weights = Weights(model);
@@ -55,6 +56,18 @@ public sealed class NnmAimProcessor : IAimProcessor
 
     public Task<Message> ProcessAsync(Message message)
     {
+        // A NETWORK GIVEN TO START FROM (NNModelIn, 2026-12-30): the Back End's current fall network, which the AIM holds from now on and trains in place of the one it wraps.
+        if (_modelIn.Length > 0 && message.Ports.TryGetValue(_modelIn, out var given) && !string.IsNullOrWhiteSpace(given))
+        {
+            try
+            {
+                var start = Weights(JsonNode.Parse(given)!.AsObject());
+                if (start.Length != FlFall.Mlp.ParameterCount) throw new FormatException($"the network given holds {start.Length} values, the fall network {FlFall.Mlp.ParameterCount}.");
+                _fall = start; _fallStart = (float[])start.Clone(); _seen.Clear(); _seenLabels.Clear();
+            }
+            catch (Exception ex) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "AIH-NNM-V1.1: " + ex.Message)); }
+            if (!message.Ports.ContainsKey(_in)) return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "MLModel", DataType = "AIP-MLO-V1.0" });
+        }
         if (!message.Ports.TryGetValue(_in, out var json) || string.IsNullOrWhiteSpace(json))
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, $"AIH-NNM-V1.1: no AIH Data on input port '{_in}'."));
         try

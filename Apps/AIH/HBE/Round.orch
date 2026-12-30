@@ -1,0 +1,26 @@
+# =============================================================================
+#  Round.orch - the Back End's side of a round of federated learning (AIH-HSP V1.1)
+#  Workflow Description Language, AIF V3.0
+#
+#  The Module is Health Federated Learning (AIH-HFL). It is given one Federated
+#  Learn with a Request for each Front End and gives each request out; then each
+#  trained network that comes back teaches the Back End's network, which leaves
+#  at the ML Model Object output.
+# =============================================================================
+
+workflow BackEndRound over 1AIH-HFL-V1.1-I01
+
+on Start:
+
+    ask Controller to start
+
+    stream  LearnIn     (AIH-FDL-V1.1) from device "LearnIn"
+
+    deliver RequestOut  (AIH-FDL-V1.1) to device "RequestOut"
+    deliver NetworkOut  (AIP-MLO-V1.0) to device "ModelOut"
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+    ask Controller to stop

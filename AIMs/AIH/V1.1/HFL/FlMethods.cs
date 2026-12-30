@@ -17,7 +17,9 @@ namespace Mpai.Aih.Hfl;
 //   AddLearning  the arrived AIM as a training input, nothing averaged and no data at the Back End (author, 2026-11-17): what the Front End learned = the arrived AIM
 //              minus the Back End's model it started from; the Back End's current model takes that learning with a step size, smaller when the AIM is older.
 //              new = current + step (arrived - started from), step = a / sqrt(1 + staleness)
-public enum FlMethod { Average, Replace, FedAsync, LabelBank, AddLearning }
+//   Distill      teacher and student, without data (Hinton et al. 2015; in federated learning FedDF, Lin et al. 2020): the arrived fall network (the teacher) answers
+//              made-up inputs, and the Back End's network (the student) is trained to give the same answers. Nothing is averaged; the Back End uses no health data.
+public enum FlMethod { Average, Replace, FedAsync, LabelBank, AddLearning, Distill }
 
 public static class FlMethods
 {
@@ -26,6 +28,7 @@ public static class FlMethods
         FlMethod.Average => "Federated averaging", FlMethod.Replace => "The trained AIM taken as it is",
         FlMethod.FedAsync => "Asynchronous mixing of the trained AIM into the Back End's model", FlMethod.LabelBank => "Incremental distillation through the Back End's label bank",
         FlMethod.AddLearning => "The Front End's learning added to the Back End's model",
+        FlMethod.Distill => "Data-free distillation from the trained AIM into the Back End's model",
         _ => m.ToString()
     };
 
@@ -34,6 +37,24 @@ public static class FlMethods
         var mean = new float[models[0].Length]; var total = (double)cases.Sum();
         for (var a = 0; a < models.Count; a++) { var k = cases[a] / total; for (var i = 0; i < mean.Length; i++) mean[i] += (float)(models[a][i] * k); }
         return mean;
+    }
+
+    // THE TEACHER (the fall network only): 2,048 made-up inputs in the standardised feature space - a normal sample, half of them spread wider to reach the rare region of
+    // falls -, the teacher's probabilities as targets, and 3 passes of the student over them (the setting of the tests reported in M3321).
+    public const int MadeUpInputs = 2048;
+    public static float[] Distill(float[] student, float[] teacher, int seed)
+    {
+        var size = FlFall.Mlp.ParameterCount;
+        if (student.Length != size || teacher.Length != size) throw new FormatException("distillation is defined here for the fall network only.");
+        var r = new Random(seed);
+        var xs = new List<float[]>(MadeUpInputs);
+        for (var k = 0; k < MadeUpInputs; k++)
+        {
+            var spread = k % 2 == 0 ? 1.0 : 2.5;
+            xs.Add(Enumerable.Range(0, FlFall.Mlp.Sizes[0]).Select(_ => (float)(Math.Sqrt(-2 * Math.Log(1 - r.NextDouble())) * Math.Cos(2 * Math.PI * r.NextDouble()) * spread)).ToArray());
+        }
+        var ys = FlFall.Mlp.Probabilities(teacher, xs).Select(p => (float)p).ToList();
+        return FlFall.Mlp.Train(student, xs, ys, 3, r, dropout: 0f);
     }
 
     // staleness: how many models the Back End has made since the one the AIM was trained from.

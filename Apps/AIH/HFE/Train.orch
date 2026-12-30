@@ -1,0 +1,27 @@
+# =============================================================================
+#  Train.orch - one Health Front End in a round of federated learning (AIH-HSP V1.1)
+#  Workflow Description Language, AIF V3.0
+#
+#  The Front End's Module is the AIM that wraps the Neural Network Model
+#  (AIH-NNM). It is given the Back End's current network and the End User's
+#  labelled AIH Data; it trains the network and gives it back. The AIH Data goes
+#  no further than this Module.
+# =============================================================================
+
+workflow FrontEndTraining over 1AIH-NNM-V1.1-I01
+
+on Start:
+
+    ask Controller to start
+
+    stream  NetworkIn   (AIP-MLO-V1.0) from device "ModelIn"
+    stream  DataIn      (AIH-AHD-V1.1) from device "DataIn"
+
+    deliver DataOut     (AIH-AHD-V1.1) to device "DataOut"
+    deliver NetworkOut  (AIP-MLO-V1.0) to device "ModelOut"
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+    ask Controller to stop

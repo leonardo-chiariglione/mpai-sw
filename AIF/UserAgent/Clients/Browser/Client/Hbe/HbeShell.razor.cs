@@ -15,7 +15,7 @@ public partial class HbeShell : ComponentBase
     [Inject] private IJSRuntime Js { get; set; } = default!;
 
     private string said = "Here is the status of the next federated learning round.";
-    private string status = "waiting", disclaimer = "", atText = "", chosen = "";
+    private string status = "waiting", disclaimer = "", atText = "", chosen = "", lastText = "";
     private string? at;
     private int joined;
     private bool manager, busy;
@@ -60,10 +60,13 @@ public partial class HbeShell : ComponentBase
         disclaimer = (string?)state["disclaimer"] ?? "";
         atText = at is null ? "" : await Js.InvokeAsync<string>("rca.localTime", at);
         chosen = at is null ? "" : await Js.InvokeAsync<string>("rca.localInput", at);
+        var last = state["last"];
+        lastText = last is null ? "" : (string?)last["error"] is { } why ? $"not completed. {why}"
+            : $"{await Js.InvokeAsync<string>("rca.localTime", (string)last["finished"]!)}: the Back End's network learned from {(int)last["frontEnds"]!} Health Front End(s), trained on {(int)last["windows"]!} windows of health data, in {(int)last["seconds"]!} seconds. Rounds so far: {(int)last["rounds"]!}.";
         said = status switch
         {
             "scheduled" => $"The next round starts {atText}. {joined} Health Front End(s) have joined.",
-            "running" => "The round is running.",
+            "running" => "The round is running. Open this page again in a few minutes.",
             "closed" => "The time of the round came and nobody had joined, so no round was run.",
             _ => "No round is scheduled yet."
         };

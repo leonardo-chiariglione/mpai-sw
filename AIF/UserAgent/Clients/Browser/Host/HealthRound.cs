@@ -1,6 +1,6 @@
 // HEALTH BACK END, THE ROUND (MPAI-AIH V1.1 HSP, 2026-12-18). The Manager chooses the time at which the federated learning round starts; the page of the App shows the status and how
-// many Health Front Ends have joined. NOBODY IS NAMED: the host keeps no email, no name, not even a pseudonym of a participant - only the time of the round and a count. In this first
-// slice nothing can join yet (the Health Front End comes next), so a round whose time comes with nobody joined is closed.
+// many Health Front Ends have joined. NOBODY IS NAMED: the host keeps no email, no name, not even a pseudonym of a participant. A round whose time comes with nobody joined
+// is closed; else it is run by the Back End's User Agent (Apps\AIH\HBE\Round, built into Support\AIH-Round), which runs the workflows and writes what came out.
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -9,12 +9,15 @@ static class HealthRound
 {
     public const string Disclaimer = "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.";
     private static readonly object Hold = new();
-    private static string file = "";
+    private static string file = "", home = "";
+    private static bool running;
+    private static readonly TimeSpan Longest = TimeSpan.FromMinutes(30);
 
     public static void Start(string root)
     {
         var folder = Path.Combine(root, "Support", "THL-Web", "health");
         Directory.CreateDirectory(folder);
+        home = root;
         file = Path.Combine(folder, "round.json");
         _ = Task.Run(async () => { while (true) { Tick(); await Task.Delay(TimeSpan.FromSeconds(20)); } });
     }
@@ -33,16 +36,49 @@ static class HealthRound
     }
     private static void Write(JsonObject o) => File.WriteAllText(file, o.ToJsonString());
 
-    // when the time has come: nobody joined -> the round is closed; else it runs (the learning is the next slice)
+    // when the time has come: nobody joined -> the round is closed; else it runs 
     public static void Tick()
     {
         lock (Hold)
         {
             var o = Read();
-            if (o["At"] is not null && o["Closed"]?.GetValue<bool>() != true && DateTime.TryParse((string?)o["At"], null, System.Globalization.DateTimeStyles.RoundtripKind, out var at) && at <= DateTime.UtcNow
-                && Joins(o).Count == 0)
-            { o["Closed"] = true; Write(o); }
+            if (running || o["At"] is null || o["Closed"]?.GetValue<bool>() == true
+                || !DateTime.TryParse((string?)o["At"], null, System.Globalization.DateTimeStyles.RoundtripKind, out var at) || at > DateTime.UtcNow) return;
+            if (Joins(o).Count == 0) { o["Closed"] = true; Write(o); return; }
+            running = true;
         }
+        _ = Task.Run(RunAsync);
+    }
+
+    // THE ROUND ITSELF, in a process of its own, ended if it takes longer than Longest. When it is over no time is set any more, and what it did is kept under "Last".
+    // Those who joined stay joined for the next round until they withdraw.
+    private static async Task RunAsync()
+    {
+        var folder = Path.GetDirectoryName(file)!;
+        var result = Path.Combine(folder, "result.json");
+        JsonObject last;
+        try
+        {
+            var program = Path.Combine(home, "Support", "AIH-Round", "Mpai.Aih.Round.dll");
+            if (!File.Exists(program)) throw new FileNotFoundException("The program of the round is not installed on this server.");
+            var started = DateTime.UtcNow;
+            var info = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = home };
+            foreach (var a in new[] { program, home, folder }) info.ArgumentList.Add(a);
+            using var process = System.Diagnostics.Process.Start(info)!;
+            var output = process.StandardOutput.ReadToEndAsync(); var errors = process.StandardError.ReadToEndAsync();
+            using var limit = new CancellationTokenSource(Longest);
+            try { await process.WaitForExitAsync(limit.Token); }
+            catch (OperationCanceledException) { process.Kill(true); throw new TimeoutException($"The round did not end in {Longest.TotalMinutes} minutes."); }
+            File.WriteAllText(Path.Combine(folder, "round.log"), await output + await errors);
+            if (process.ExitCode != 0 || !File.Exists(result) || File.GetLastWriteTimeUtc(result) < started) throw new InvalidOperationException("The round failed; the server's round log says why.");
+            last = (JsonObject)JsonNode.Parse(File.ReadAllText(result))!;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine("Health round: " + e);
+            last = new JsonObject { ["finished"] = DateTime.UtcNow.ToString("o"), ["error"] = e.Message };
+        }
+        lock (Hold) { var o = Read(); o["At"] = null; o["Closed"] = false; o["Last"] = last; Write(o); running = false; }
     }
 
     private static JsonArray Joins(JsonObject o) => o["Joins"] as JsonArray ?? new JsonArray();
@@ -106,8 +142,8 @@ static class HealthRound
             var joined = Joins(o).Count;
             var closed = o["Closed"]?.GetValue<bool>() == true;
             var due = at is not null && DateTime.TryParse(at, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t) && t <= DateTime.UtcNow;
-            var status = at is null ? "waiting" : closed ? "closed" : due ? "running" : "scheduled";
-            return new JsonObject { ["status"] = status, ["at"] = at, ["joined"] = joined, ["manager"] = manager, ["disclaimer"] = Disclaimer };
+            var status = running || (!closed && due) ? "running" : at is null ? "waiting" : closed ? "closed" : "scheduled";
+            return new JsonObject { ["status"] = status, ["at"] = at, ["joined"] = joined, ["manager"] = manager, ["disclaimer"] = Disclaimer, ["last"] = o["Last"]?.DeepClone() };
         }
     }
 
@@ -117,6 +153,7 @@ static class HealthRound
         lock (Hold)
         {
             var o = Read();
+            if (running) return (false, "The round is running: set the next time when it is over.");
             if (string.IsNullOrWhiteSpace(at)) { o["At"] = null; o["Closed"] = false; Write(o); return (true, null); }
             if (!DateTime.TryParse(at, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t)) return (false, "That is not a time.");
             t = t.ToUniversalTime();

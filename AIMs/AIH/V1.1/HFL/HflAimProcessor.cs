@@ -92,6 +92,8 @@ public sealed class HflAimProcessor : IAimProcessor
                 var step = FlMethods.MixShare(Alpha, stale);
                 next = FlMethods.AddLearning(Current, weights, from, step); LastNote = $"its learning added with a step of {step:P1} (started from a model {stale} behind)"; break;
             }
+            case FlMethod.Distill:
+                next = FlMethods.Distill(Current, weights, 65537 + _round); LastNote = $"the trained AIM taught the Back End's model on {FlMethods.MadeUpInputs} made-up inputs"; break;
             default: throw new InvalidOperationException("not a per-arrival method: " + Method);
         }
         var candidate = ModelOf("candidate", next, cases);
