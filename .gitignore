@@ -163,3 +163,4 @@ Test/Data/Music/speed-dataset/
 # MEMBERS: names and email addresses, kept on this machine for tests, never published
 AllApps/MMM/Registry/people.json
 AllApps/MMM/Registry/people.json.bak*
+/Support/IndexTTS/

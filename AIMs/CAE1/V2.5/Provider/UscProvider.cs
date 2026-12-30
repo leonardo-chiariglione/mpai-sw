@@ -78,7 +78,9 @@ public sealed class UscProvider : IAimProvider
             Sfb => new SfbAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Output("MMC-SDO-V2.5")),
             Efp => new EfpAimProcessor(aimName, ports.Input("MMC-SDO-V2.5"), ports.Input("OSD-SEL-V1.5"), ports.Input("MMC-EEM-V2.5"), ports.Output("MMC-SDO-V2.5")),
             Pei => new PeiAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Input("MMC-SDO-V2.5"), ports.Input("MMC-EEM-V2.5"), ports.Output("OSD-BSO-V1.5")),
-            Nei => new NeiAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Input("MMC-SDO-V2.5"), ports.Output("OSD-BSO-V1.5")),
+            // The setting "EmotionModel": "indextts" speaks the words anew with the emotion (IndexTTS 2.5); without it the rule of the three numbers.
+            Nei => new NeiAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Input("MMC-SDO-V2.5"), ports.Output("OSD-BSO-V1.5"),
+                                       settings.GetValueOrDefault("EmotionModel") == "indextts" ? new IndexTts(Mpai.Core.MpaiPaths.Resolve(settings["IndexTtsHome"]), settings["WhisperExecutable"], settings["WhisperModel"]) : null),
             // Audio Recording Preservation (the Ports of an AIM that has several of a Data Type are told by their number).
             Aap => new AapAimProcessor(aimName, ports.Input("OSD-BAO-V1.5"), ports.Input("OSD-BMO-V1.5"), ports.Input("CAE-IRR-V2.5"), ports.Output("OSD-BAO-V1.5"), ports.Output("CAE-IRR-V2.5"),
                                        // N-76: the spectral speed detector is the file the Controller obtained from Access (AccessSources of the L3, Setting "SpeedModel"); without it no tape is judged wrong from its start.

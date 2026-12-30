@@ -24,9 +24,12 @@ on Start:
     loop until Stop:
 
         # --- the emotionless speech: from the microphone, or a WAV file ---
-        prompt "Speak a sentence or select one from the list."
+        prompt "Speak a sentence, or choose one of the three readings or a file."
         acquire Speech (OSD-BSO-V1.5) via VAD
              or Speech (OSD-BSO-V1.5) = { "BasicSpeechDataQualifier": { "Formats": { "TransportFormats": { "FileFormat": "WAV" } } } }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 1", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-1.wav" } ] }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 2", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-2.wav" } ] }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 3", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-3.wav" } ] }
 
         # --- the emotion and its degree. The Emotion asked for states what is offered: the categories to choose from and the degree to start at
         #     (a Degree is from 0 to 1; 0.5 is Medium) ---
@@ -39,6 +42,7 @@ on Start:
         offer Speech (OSD-BSO-V1.5:1)
 
         # --- and gives the speech with the emotion, which is played ---
+        prompt "Please wait while the emotion is added."
         ask     Result (OSD-BSO-V1.5)
         prompt "Here is your sentence, with the emotion."
         present Result

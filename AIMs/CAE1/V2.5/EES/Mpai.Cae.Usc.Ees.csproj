@@ -9,4 +9,7 @@
     <ProjectReference Include="..\..\..\..\AIF\Controller\AIF.Controller.csproj" />
     <ProjectReference Include="..\Common\Mpai.Cae.Usc.Common.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="indextts_worker.py" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

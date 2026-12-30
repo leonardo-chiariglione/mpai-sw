@@ -35,6 +35,10 @@
     "1PAF-FPE-V1.6-I01":  {
 
                           },
+    "1CAE-NEI-V2.5-I01":  {
+                              "EmotionModel":  "indextts",
+                              "IndexTtsHome":  "Support/IndexTTS"
+                          },
     "1CAE-ASI-V2.5-I01":  {
 
                           },

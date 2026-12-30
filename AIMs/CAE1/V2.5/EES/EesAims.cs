@@ -29,6 +29,20 @@ public static class SpeechDescriptors
     });
     public static string MakeEmotionless(SpeechFeatures f) => Wrap(EmotionlessFormat, Numbers(f));
     public static string MakeNeural(SpeechFeatures f) => Wrap(NeuralFormat, Numbers(f));
+    // The emotion the features are of goes with them, as a second piece of data: a Neural Emotion Insertion that is a network is given the emotion, not three numbers.
+    public static string MakeNeural(SpeechFeatures f, string? category, double degree)
+    {
+        var made = JsonNode.Parse(MakeNeural(f))!;
+        if (category is not null) made["SpeechDescriptorsData"]!.AsArray().Add(new JsonObject { ["Data"] = new JsonObject { ["EmotionCategory"] = category, ["Degree"] = degree }.ToJsonString() });
+        return made.ToJsonString();
+    }
+    public static (string? Category, double Degree) EmotionIn(string json)
+    {
+        foreach (var o in (JsonNode.Parse(json)?["SpeechDescriptorsData"] as JsonArray)?.OfType<JsonObject>() ?? [])
+            if (o["Data"]?.GetValue<string>() is { } text && JsonNode.Parse(text) is JsonObject d && d["EmotionCategory"] is { } c)
+                return (c.GetValue<string>(), d["Degree"]?.GetValue<double>() ?? 0.5);
+        return (null, 0.5);
+    }
 
     private static JsonArray Numbers(SpeechFeatures f) => new(f.MeanF0Hz, f.RmsDb, f.SpeakingRate);
 
@@ -170,7 +184,7 @@ public sealed class EfpAimProcessor(string instanceId, string featuresKey, strin
         {
             var own = SpeechDescriptors.Read(features);
             var (category, degree) = EmotionOf.Read(emotion);
-            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.MakeNeural(EmotionOf.Target(own, category, degree))));
+            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.MakeNeural(EmotionOf.Target(own, category, degree), category, degree)));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-EFP-V2.5: " + ex.Message)); }
     }
@@ -197,7 +211,7 @@ public sealed class PeiAimProcessor(string instanceId, string speechKey, string 
 }
 
 // CAE-NEI-V2.5, Neural Emotion Insertion: the Emotionless Speech and the Neural Speech Features (the target) in; the speech moved to the target out.
-public sealed class NeiAimProcessor(string instanceId, string speechKey, string featuresKey, string outputKey) : IAimProcessor
+public sealed class NeiAimProcessor(string instanceId, string speechKey, string featuresKey, string outputKey, IndexTts? network = null) : IAimProcessor
 {
     public string InstanceId { get; } = instanceId;
 
@@ -207,7 +221,9 @@ public sealed class NeiAimProcessor(string instanceId, string speechKey, string 
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-NEI-V2.5: it needs the Emotionless Speech and the Neural Speech Features."));
         try
         {
-            var result = Insertion.Apply(SpeechObject.Read(speech).Single(), SpeechDescriptors.Read(features));
+            var given = SpeechObject.Read(speech).Single();
+            var (category, degree) = SpeechDescriptors.EmotionIn(features);
+            var result = network is not null && category is not null ? network.Speak(given, category, degree) : Insertion.Apply(given, SpeechDescriptors.Read(features));
             return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, SpeechObject.Header, SpeechObject.Make("nei-" + Guid.NewGuid().ToString("N")[..12], result)));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-NEI-V2.5: " + ex.Message)); }

@@ -17,4 +17,4 @@ The App runs stand-alone (the program above) and in the MAS App (an App of the M
 AesApp --speech neutral.wav --emotion SADNESS [--degree 0.5] --out out.wav
 ```
 
-The neural features are produced by a rule table (a stand-in for a neural network); see `MKG/pending-changes.md`.
+Neural Emotion Insertion recognises the words (Whisper) and speaks them anew with the emotion in the voice of the input (IndexTTS 2.5; setting `EmotionModel`, folder `Support/IndexTTS`, English). It needs an NVIDIA graphics card. Emotion Feature Production is still a rule table.
