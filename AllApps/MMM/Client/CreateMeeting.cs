@@ -23,7 +23,14 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
     }
 
     // an A-User may create it for the human it serves, when that human may AND has given it the Right to send to CreateMeeting (the request gives it) (2026-12-17: "Anna, send an MMM meeting notice")
-    private bool MayCreate(string user) => m.IsAUser(user) && m.MayDo(user, "MM-Send", null, ID) && m.HumanProcessOf(user) is { } human && MayCreate(human) || m.IsOfficerOrAbove(user) || m.ManagerEmail is { Length: > 0 } chair && string.Equals(m.EmailOf(user)?.Trim(), chair.Trim(), StringComparison.OrdinalIgnoreCase);
+    // EVERYBODY REGISTERED MAY CREATE A MEETING (2026-12-30): the MMM Chair's lasts as long as the Chair says, anybody else's at most 15 minutes.
+    private bool MayCreate(string user) => !m.IsAUser(user) || m.MayDo(user, "MM-Send", null, ID) && m.HumanProcessOf(user) is not null;
+    public const double OthersHours = 0.25;
+    private string Owner(string user) => m.IsAUser(user) && m.HumanProcessOf(user) is { } human ? human : user;
+    private bool IsChair(string user) => m.AccountLevelOf(Owner(user)) == MInstance.Manager || m.ManagerEmail is { Length: > 0 } chair && string.Equals(m.EmailOf(Owner(user))?.Trim(), chair.Trim(), StringComparison.OrdinalIgnoreCase);
+    // the one meeting room: why this User cannot have it now - null: it can. The Chair is never kept out: a meeting of somebody else gives way to the Chair's.
+    private string? Taken(string user) => meeting.Created && !meeting.Ended && meeting.CreatedBy != Owner(user) && !IsChair(user)
+        ? "refused: the meeting room is taken by another meeting" + (meeting.EndsAt is { } until ? $" until {until.ToUniversalTime():HH:mm} UTC." : ".") : null;
 
     public async Task PumpAsync()
     {
@@ -33,8 +40,9 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
             var text = Taxis.TextOf(m.Get(id)?.Body).Trim();
             if (!text.StartsWith("create;", StringComparison.Ordinal)) continue;
             string answer;
-            if (!MayCreate(from)) answer = "refused: only an Officer or the MMM Chair may create a meeting.";
-            else if (text == "create;ask") answer = "form";
+            if (!MayCreate(from)) answer = "refused: your human has not asked for a meeting.";
+            else if (Taken(from) is { } taken) answer = taken;
+            else if (text == "create;ask") answer = IsChair(from) ? "form" : "form;minutes=" + (int)(OthersHours * 60);
             else answer = await Task.Run(() => Create(from, text[7..]));
             var reply = ID + "-reply-" + id;
             await process!.PerformAsync("MM-Send", Uc2.C(reply, to: from, with: [Taxis.Message(reply, answer)]));
@@ -70,8 +78,11 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         if (secretary.Length > 0 && !mine.Contains(secretary))
             secretary = secretary.ToLowerInvariant() is "me" or "myself" or "i" ? (m.IsAUser(from) ? from : "") : mine.FirstOrDefault(a => a.StartsWith(secretary + "-", StringComparison.OrdinalIgnoreCase)) ?? secretary;
         if (secretary.Length > 0 && !m.AUsersOf(m.HumanOf(from) ?? from).Contains(secretary)) return $"{secretary} is not one of your A-Users: the meeting was not created.";
+        var chair = IsChair(from);
+        if (chair && meeting.Created && !meeting.Ended && !meeting.CreatedByChair) meeting.CloseAsync().GetAwaiter().GetResult();     // somebody else's gives way
         if (meeting.Ended) meeting.NewMeetingAsync().GetAwaiter().GetResult();      // the last one was closed: this is a new one
-        meeting.InviteLater(emails);
+        // who creates it is in it, invited like the guests (no email to oneself)
+        meeting.InviteLater(m.EmailOf(Owner(from)) is { Length: > 0 } own ? emails.Append(own) : emails);
         try { allow?.Invoke(emails); } catch (Exception e) { Console.WriteLine($"CreateMeeting: the invited emails could not be added to the list of Thalia ({e.Message})"); }
         // THE TIME IT STARTS (2026-12-16): given in UTC (the form sends it so); none, or already past: now. Before it an invited guest waits to be seated.
         // MORE PEOPLE FOR A MEETING THAT IS OPEN (2026-12-16, the user: "after the meeting starts I could invite more people"): while the meeting this Process made is not over, a second call only invites
@@ -85,13 +96,17 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         {
             start = DateTimeOffset.TryParse((string?)given["Start"], System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out var asked) && asked > now.AddMinutes(1) ? asked.ToUniversalTime() : now;
             meeting.StartsAt = start > now ? start : null; meeting.Created = true; meeting.Title = title;
+            meeting.CreatedFor(Owner(from), chair);
             // HOW LONG IT LASTS (2026-12-17, "for one hour"): from its start; its Rights end with it
-            if (double.TryParse((string?)given["Hours"], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var hours) && hours > 0 && hours <= 12) meeting.EndsAt = start.AddHours(hours);
+            var said0 = double.TryParse((string?)given["Hours"], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var hours) && hours > 0;
+            if (!chair) meeting.EndsAt = start.AddHours(said0 ? Math.Min(hours, OthersHours) : OthersHours);
+            else if (said0 && hours <= 12) meeting.EndsAt = start.AddHours(hours);
             // the Secretary comes now: the convener's A-User - or, with none chosen, the room's own
             if (secretary.Length > 0 && meeting.UseSecretaryAsync(secretary).GetAwaiter().GetResult() is { } why) { Console.WriteLine($"CreateMeeting: {why}"); secretary = ""; }
             if (secretary.Length == 0 && meeting.SecretaryOnCreation) meeting.JoinOwnSecretaryAsync().GetAwaiter().GetResult();
         }
         var when = start > now ? $"starts {start:yyyy-MM-dd HH:mm} UTC" : "open now";
+        if (!chair && !running) when += $"; it lasts {(int)Math.Round((meeting.EndsAt!.Value - start).TotalMinutes)} minutes";
         if (secretary.Length > 0 && !running) when += $"; {secretary} is the Secretary";
         var made = running
             ? $"The meeting{(title.Length > 0 ? $" \"{title}\"" : "")} is under way, {when}: {emails.Count} more invited{(unknown.Count > 0 ? $"; not known: {string.Join(", ", unknown)}" : "")}."

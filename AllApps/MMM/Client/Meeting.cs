@@ -217,6 +217,11 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     // The meeting CreateMeeting made, while it is not over: a second creation then only invites more people to it (title and start time stay).
     public bool Created { get; set; }
     public string? Title { get; set; }
+    // WHOSE MEETING IT IS (2026-12-30): the human User it was created for, and whether that is the MMM Chair. The one who creates it convenes it: admits, shares, ends.
+    public string? CreatedBy { get; private set; }
+    public bool CreatedByChair { get; private set; }
+    public void CreatedFor(string user, bool chair) { CreatedBy = user; CreatedByChair = chair; if (!chair) convener = user; }
+    public async Task CloseAsync() { await one.WaitAsync(); try { await EndAsync(); } finally { one.Release(); } }
     // The Secretary of the meeting chosen by its convener: one of the convener's A-Users (its User ID). null: the room's own Secretary, as before. (2026-12-17)
     public string? SecretaryUser { get; set; }
     public Func<DateTimeOffset> Clock { get; set; } = () => DateTimeOffset.UtcNow;     // the time the meeting goes by (a test moves it)
@@ -276,7 +281,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             seatOf.Clear(); personaOf.Clear(); participants.Clear(); minutes.Clear(); sharers.Clear(); closing.Clear(); byName.Clear();
             lock (hands) hands.Clear(); handSpoken.Clear();
             lock (summaryWindow) summaryWindow.Clear(); lock (summaryStarted) { summaryStarted.Clear(); summaryFrom.Clear(); } summarySent.Clear();
-            ended = false; began = null; EndsAt = null; StartsAt = null; Created = false; Title = null;
+            ended = false; began = null; EndsAt = null; StartsAt = null; Created = false; Title = null; CreatedBy = null; CreatedByChair = false;
         }
         finally { one.Release(); }
     }

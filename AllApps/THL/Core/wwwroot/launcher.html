@@ -465,8 +465,8 @@ $('#myCommand').onkeydown = e => {
   }
 };
 // "Thalia, start a meeting" (2026-12-09, the user: one entry, everything by command): the form of the meeting is the one the MMM Conference App had; its answer is said in the Response
-async function startMeetingByCommand(aUsers) {
-  const to = $('#stFrame').contentWindow, at = new URL(stagedUrl).origin, given = await meetingForm('world', aUsers);
+async function startMeetingByCommand(aUsers, minutes) {
+  const to = $('#stFrame').contentWindow, at = new URL(stagedUrl).origin, given = await meetingForm('world', aUsers, minutes);
   to.postMessage({ type: 'mmm-meeting-form', given: given || null }, at);
 }
 // THE FIRST PAGE OF A METAVERSE APP: its Start button enters the MMM, and the world takes the place of the page
@@ -478,7 +478,7 @@ addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
   if (e.data?.type === 'mmm-screen') { document.body.classList.toggle('appfull', !!e.data.full); if (e.data.full) fullscreen(); }
   if (e.data?.type === 'mmm-ready') document.body.classList.remove('appfull');
-  if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers);
+  if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers, e.data.minutes);
   if (e.data?.type === 'mmm-answer') { const a = $('#answered'); a.textContent = e.data.text; a.scrollTop = a.scrollHeight; }      // the newest answer is the one seen (2026-12-25)
   if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }
 });
@@ -767,7 +767,7 @@ const REMOTE_FUNCTIONS = [
 // click itself (a window opened later is blocked as a pop-up) and closed again when there is no conference.
 // The meeting of the MMM Conference: what Run-Meeting.ps1 would ask at its console. Empty fields: as at the last meeting.
 // N-72 (2026-12-04): asked from the distributed Thalia (where 'mas'), the conference is created by the Thalia of the desktop of MPAI as a Service and the invitations are sent by the Service's mailbox.
-function meetingForm(where, aUsers = []) {
+function meetingForm(where, aUsers = [], minutes = 0) {
   const service = where === 'mas', world = where === 'world';        // world: CreateMeeting, in the running world: it asks only what it uses, and sends no email
   return new Promise(done => {
     const d = document.createElement('dialog'); d.className = 'card'; d.style.cssText = 'max-width:520px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px';
@@ -787,7 +787,7 @@ function meetingForm(where, aUsers = []) {
     if (world) {
       d.querySelector('.msg').style.display = 'block'; d.querySelector('.when').style.display = 'block';
       { const n = new Date(); n.setSeconds(0, 0); d.querySelector('[name=s]').value = new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }     // now, in the person's own clock
-      d.querySelector('.desc').textContent = 'The meeting is created in the world you are in. Your User sends the invitations; replies come to you.';
+      d.querySelector('.desc').textContent = 'The meeting is created in the world you are in. Your User sends the invitations; replies come to you.' + (minutes ? ` Your meeting lasts ${minutes} minutes from its start.` : '');
       d.querySelector('[name=e]').closest('label').lastChild.textContent = ' Email the invitation to the guests now';
       for (const n of ['v', 'm', 'h']) d.querySelector('[name=' + n + ']').closest('label').style.display = 'none';
       d.querySelector('button[value=yes]').textContent = 'Create the meeting';

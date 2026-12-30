@@ -5,13 +5,13 @@ using Mpai.Mmm.Server;
 
 namespace Mpai.Aif.Tests;
 
-// CREATEMEETING (2026-12-10): a Process an Officer or the MMM Chair calls; others are refused.
+// CREATEMEETING (2026-12-10): a Process everybody registered may call (2026-12-30): the MMM Chair without limit, anybody else for at most 15 minutes, one meeting at a time.
 [Trait("Group", "Fast")]
 [Collection("MmmMeeting")]
 public class CreateMeetingTests
 {
     [Fact]
-    public async Task TheChairIsGivenTheFormAndAParticipantIsRefused()
+    public async Task TheChairCreatesAndAParticipantIsRefusedWhileTheRoomIsTaken()
     {
         var m = new MInstance(Repository.Schemas) { RequireCredentials = true, ManagerEmail = "chair@example.com" };
         World.Setup(m, Repository.Root);
@@ -72,6 +72,41 @@ public class CreateMeetingTests
             Assert.Contains("I am Pete", mail.Body);
             Assert.Contains("Please read the draft.", mail.Body);
             Assert.StartsWith("refused", await Ask("ElioBlu", "bruno@example.com", "create;ask", "Male_Adult_01"));
+        }
+        finally { await app.StopAsync(); }
+    }
+
+    // ANYBODY ELSE HOLDS 15 MINUTES AT MOST (2026-12-30); the MMM Chair's meeting takes the place of somebody else's
+    [Fact]
+    public async Task AParticipantsMeetingLasts15MinutesAndGivesWayToTheChairs()
+    {
+        var m = new MInstance(Repository.Schemas) { RequireCredentials = false, ManagerEmail = "chair@example.com" };
+        World.Setup(m, Repository.Root);
+        m.AddUser("Elio", "Elio-human"); m.AddUser("Dora", "Dora-human");
+        var app = MmmServer.Build(m, "http://127.0.0.1:0");
+        await app.StartAsync();
+        try
+        {
+            using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
+            var meeting = new MeetingServices(http, m);
+            await meeting.StartAsync();
+            var process = new CreateMeetingProcess(http, m, meeting, Path.Combine(Repository.Root, "AllApps", "MMM", "Registry", "people.json"));
+            process.Start();
+            var n = 0;
+            async Task<string> Ask(string user, string what)
+            {
+                var id = "CreateMeeting-ask-" + user + "-" + ++n;
+                Assert.InRange((await new MmmClient(http, user, m.TokenOf(user)).PerformAsync("MM-Send", Uc2.C(id, to: CreateMeetingProcess.ID, with: [Taxis.Message(id, what)]))).Http, 200, 299);
+                await process.PumpAsync();
+                return Taxis.TextOf(m.Get(CreateMeetingProcess.ID + "-reply-" + id)?.Body);
+            }
+
+            Assert.Equal("form;minutes=15", await Ask("Elio", "create;ask"));
+            var theirs = await Ask("Elio", "create;guests=bruno@example.com;start=2099-01-01T22:00:00Z;hours=3;title=Short");
+            Assert.Contains("it lasts 15 minutes", theirs);
+            Assert.Equal(DateTimeOffset.Parse("2099-01-01T22:15:00Z"), meeting.EndsAt);
+            m.ManagerEmail = null;
+            Assert.StartsWith("refused", await Ask("Dora", "create;ask"));
         }
         finally { await app.StopAsync(); }
     }

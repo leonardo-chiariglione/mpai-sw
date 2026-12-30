@@ -1528,10 +1528,11 @@ async function askCreateMeeting(what) {
 async function createMeeting(who) {
   if (!inThalia) return { ok: false, text: `${who}: the form of the meeting is in Thalia: ask it from there.` };
   const answer = await askCreateMeeting('ask');
-  if (answer !== 'form') return { ok: false, text: `${who}: ${answer}` };
+  if (answer !== 'form' && !answer.startsWith('form;')) return { ok: false, text: `${who}: ${answer}` };
+  const minutes = Number(answer.split('minutes=')[1]) || 0;            // 0: no limit (the MMM Chair)
   // the form asks who the Secretary is, one of this person's A-Users (2026-12-17)
   const mine = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  tellThalia({ type: 'mmm-start-meeting', aUsers: (mine?.AUsers ?? []).map(a => ({ User: a.User, Name: a.Name })) });
+  tellThalia({ type: 'mmm-start-meeting', minutes, aUsers: (mine?.AUsers ?? []).map(a => ({ User: a.User, Name: a.Name })) });
   return { ok: true, text: `${who}: CreateMeeting asks for the title, the guests and the duration.` };
 }
 // WHERE IS IT? (2026-12-10, the user: "you should not teach them what is Atrium, you should teach them to consult spatial information"). No place is named in this program: what was said is
@@ -1666,11 +1667,14 @@ async function selfDriveNow(info) {
 // taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
 async function meetNow(info) {
   await pause(1500);
-  if (info?.AccountLevelName === 'MMM Chair') { const r = await createMeeting(client.hName || client.name); if (!r.ok) client.say['Meeting'] = r.text; }
+  const chair = info?.AccountLevelName === 'MMM Chair', create = async () => { const r = await createMeeting(client.hName || client.name); if (!r.ok) client.say['Meeting'] = r.text; };
+  if (chair) await create();
   prepareSeat(true);
   // the answer comes within a moment: a seat, or "not yet" / "not invited" (said on the page by startNote / invitationNote)
   const answered = () => client.seatInfo || document.getElementById('notYet') || document.getElementById('notInvited');
   for (let i = 0; i < 12 && asking && !answered(); i++) await pause(1000);
+  // ANYBODY ELSE WHO IS NOT INVITED TO A MEETING is asked for the one to create (2026-12-30): once created, the seat comes to the request below
+  if (!chair && !client.seatInfo && !document.getElementById('notYet')) await create();
   if (!client.seatInfo) {
     // NOT THE CHAIR, OR THE MEETING NOT OPEN (2026-12-16, the user: "for other people they should be sent to the atrium; those invited will go to the meeting room at the start time"): the public
     // room of the building of the meeting room, as the spatial information of the world has it; the page is kept open and the seat comes with the start time
