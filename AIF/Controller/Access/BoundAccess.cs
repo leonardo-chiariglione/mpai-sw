@@ -172,6 +172,8 @@ public sealed record AccessEntry(
         return inside.Length == 0 ? folder : Path.Combine(folder, inside.Replace('/', Path.DirectorySeparatorChar));
     }
 
+    // Several AIMs, in this process and in others, may want the same view at once (2026-12-31: two A-Users started together, and the second was refused the file the first was making): it
+    // is made under a name of its own and put in its place whole; who finds that another has put it there takes that one.
     private static string Named(string kept, string group, string name)
     {
         var root = Directory.GetParent(Directory.GetParent(kept)!.FullName)!.FullName;
@@ -179,17 +181,33 @@ public sealed record AccessEntry(
         Directory.CreateDirectory(folder);
         var view = Path.Combine(folder, Path.GetFileName(name));
         var source = new FileInfo(kept);
-        if (File.Exists(view) && new FileInfo(view) is var have && have.Length == source.Length && have.LastWriteTimeUtc == source.LastWriteTimeUtc) return view;
-        if (File.Exists(view)) File.SetAttributes(view, FileAttributes.Normal);      // the view is read-only: replaced, never edited
-        File.Delete(view);
-        if (!System.OperatingSystem.IsWindows() || !CreateHardLink(view, kept, IntPtr.Zero))
+        bool Current() => new FileInfo(view) is { Exists: true } have && have.Length == source.Length && have.LastWriteTimeUtc == source.LastWriteTimeUtc;
+        for (var attempt = 1; ; attempt++)
         {
-            File.Copy(kept, view, true);
-            File.SetAttributes(view, FileAttributes.Normal);
-            File.SetLastWriteTimeUtc(view, source.LastWriteTimeUtc);
-            File.SetAttributes(view, FileAttributes.ReadOnly);
+            if (Current()) return view;
+            var made = view + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                if (!System.OperatingSystem.IsWindows() || !CreateHardLink(made, kept, IntPtr.Zero))
+                {
+                    File.Copy(kept, made);
+                    File.SetAttributes(made, FileAttributes.Normal);
+                    File.SetLastWriteTimeUtc(made, source.LastWriteTimeUtc);
+                    File.SetAttributes(made, FileAttributes.ReadOnly);
+                }
+                if (File.Exists(view)) Remove(view);                              // the view is read-only: replaced, never edited
+                File.Move(made, view);
+                return view;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                try { if (File.Exists(made)) { Remove(made); File.SetAttributes(kept, source.Attributes); } }      // a hard link shares its attributes with what it links to
+                catch (Exception left) when (left is IOException or UnauthorizedAccessException) { }
+                if (attempt >= 10 && !Current()) throw;
+                Thread.Sleep(20 * attempt);
+            }
         }
-        return view;
+        static void Remove(string file) { File.SetAttributes(file, FileAttributes.Normal); File.Delete(file); }
     }
 
     [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]

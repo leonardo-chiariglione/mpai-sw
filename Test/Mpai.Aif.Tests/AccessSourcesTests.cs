@@ -403,6 +403,29 @@ public class AccessSourcesTests : IDisposable
         Assert.Contains("given to more than one entry", AccessEntry.Check([entries[0], entries[1] with { AsFile = "vision.onnx" }]));
     }
 
+    // SEVERAL THAT WANT THE SAME FILE FOR THE FIRST TIME, AT ONCE, are all given it (2026-12-31: of two A-Users started together one did not start, "Access to the path ... is denied").
+    [Fact]
+    public async Task SeveralWhoWantTheSameFileAtOnceAreAllGivenIt()
+    {
+        var entry = Entry("sound", File1("c/sound.onnx", new string('s', 200_000))) with { Setting = "Model", AsFile = "sound.onnx" };
+        var fetcher = new AccessFetcher(store);
+        Assert.Equal(AccessOutcome.OK, fetcher.Ensure(entry, "aim", out _));
+        for (var round = 0; round < 40; round++)
+        {
+            var group = "aim-" + round;                                          // a view nobody has made yet
+            using var together = new Barrier(12);
+            var given = await Task.WhenAll(Enumerable.Range(0, 12).Select(_ => Task.Factory.StartNew(() =>
+            {
+                var access = new BoundAccess(store.As(Me), [entry], fetcher, "aim");
+                together.SignalAndWait(TimeSpan.FromSeconds(20));
+                return AccessEntry.Overlay(new Dictionary<string, string>(), [entry], access, group)["Model"];
+            }, TaskCreationOptions.LongRunning)));
+            Assert.Single(given.Distinct());
+            Assert.Equal(200_000, new FileInfo(given[0]).Length);
+            Assert.Equal(["sound.onnx"], Directory.GetFiles(Path.GetDirectoryName(given[0])!).Select(Path.GetFileName));      // nothing left beside it
+        }
+    }
+
     [Theory]
     [InlineData("1MMC-TTT-V2.5-I01.json", "TttEncoderModel", 6)]
     [InlineData("1MMC-TIQ-V2.5-I01.json", "VisionModel", 5)]
