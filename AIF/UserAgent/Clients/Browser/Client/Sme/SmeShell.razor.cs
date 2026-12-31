@@ -120,14 +120,9 @@ public partial class SmeShell : ComponentBase
             var workflow = new WorkflowReader().Read(await Http.GetStringAsync("sme/SME.orch"));
             await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             using var stop = new CancellationTokenSource(Longest);
-            var asked = 0;
             var devices = new DeviceRegistry()
-                .RegisterAcquire("OSD-BSO-V1.5", (_, _) =>
-                {
-                    // the sentence first, then the model; asked a third time, the turn gave nothing and the page does not go round
-                    if (++asked > 2) { stop.Cancel(); return Task.FromResult<string?>(null); }
-                    return Task.FromResult<string?>(asked == 1 ? speech.Object : model.Object);
-                })
+                // the sentence first, then the model; asked a third time, the turn gave nothing and the page does not go round
+                .RegisterAcquire("OSD-BSO-V1.5", new SpeechTurns(stop.Cancel, speech.Object, model.Object).AcquireAsync)
                 // the emotion is the model's own: the Emotion List says only how strong
                 .RegisterAcquire("MMC-EEM-V2.5", (_, _) => Task.FromResult<string?>(new JsonObject
                     { ["Header"] = "MMC-EEM-V2.5", ["EmotionCategory"] = new JsonObject(), ["Degree"] = degree }.ToJsonString()))

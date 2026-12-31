@@ -108,14 +108,9 @@ public partial class AesShell : ComponentBase
             var workflow = new WorkflowReader().Read(await Http.GetStringAsync("aes/AES.orch"));
             await using var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             using var stop = new CancellationTokenSource(Longest);
-            var asked = 0;
             var devices = new DeviceRegistry()
-                .RegisterAcquire("OSD-BSO-V1.5", (_, _) =>
-                {
-                    // asked a second time: the first turn gave no speech; the page does not go round
-                    if (++asked > 1) { stop.Cancel(); return Task.FromResult<string?>(null); }
-                    return Task.FromResult<string?>(own);
-                })
+                // asked for speech a second time: the first turn gave no result; the page does not go round
+                .RegisterAcquire("OSD-BSO-V1.5", new SpeechTurns(stop.Cancel, own).AcquireAsync)
                 .RegisterAcquire("MMC-EEM-V2.5", (_, _) => Task.FromResult<string?>(new JsonObject
                     { ["Header"] = "MMC-EEM-V2.5", ["EmotionCategory"] = new JsonObject { [emotion] = new JsonObject() }, ["Degree"] = degree }.ToJsonString()))
                 .RegisterPresent("screen", d =>
