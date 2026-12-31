@@ -53,11 +53,15 @@ public sealed class SentenceReader
             if (t[i].Mark != 0 || w.Length < 4 || !BeforeAName.Contains(t[i - 1].Low)) continue;
             if (ThingNames.Contains(w) || RealWords.Contains(w) || EnglishVerbs.Of(w) is not null) continue;
             if (w.EndsWith('s') && (ThingNames.Contains(w[..^1]) || w.EndsWith("es") && ThingNames.Contains(w[..^2]))) continue;      // more than one of them
-            var near = ThingNames.Where(n => OneLetterOff(w, n)).Take(2).ToList();
+            var near = ThingNames.Where(n => OneLetterOff(w, n)).Select(British).Distinct().Take(2).ToList();
             if (near.Count == 1) t[i] = new(near[0], 0);
         }
+        for (var i = 0; i < t.Count; i++) if (t[i].Mark == 0 && British(t[i].Low) != t[i].Low) t[i] = new(British(t[i].Low), 0);
         return t;
     }
+
+    // ONE WORD, TWO SPELLINGS (N-108, 2026-12-31: "go to the theater" was answered "I do not know a place called theater"): the American one is read as the British one, which the world uses
+    private static string British(string word) => word == "theater" ? "theatre" : word;
 
     // one letter more, one less or one other, in a word of five or more; two letters next to each other swapped, in any word of four or more
     private static bool OneLetterOff(string said, string name)
@@ -673,7 +677,10 @@ public sealed class SentenceReader
 
         // GOING (C1 to C7, D1, D2)
         var accompanies = verb is "accompany" or "escort" || verb == "follow" && rest.Any(x => x.Low == "to");
-        if (accompanies || verb is "go" or "walk" or "stroll" or "head" or "return" or "come" or "move" or "teleport" or "drive" or "ride" or "get" or "step" or "climb" or "hop" or "stand" or "stay" or "run")
+        // TO TAKE SOMEBODY TO A PLACE IS TO GO THERE, BOTH (N-108, 2026-12-31: told "take me to the mall", the A-User said "I will go to mall", went, and left the person where it was). By what
+        // means is not said: as with "go", they are there at once
+        var brings = verb is "take" or "bring" && rest.Count > 2 && (rest[0].Low is "me" or "us" or "him" or "her" or "them" || Named(rest[0].Text, c) is not null) && rest.Any(x => x.Low is "to" or "into" or "home");
+        if (accompanies || brings || verb is "go" or "walk" or "stroll" or "head" or "return" or "come" or "move" or "teleport" or "drive" or "ride" or "get" or "step" or "climb" or "hop" or "stand" or "stay" or "run")
         {
             var ride = verb is "drive" or "ride";
             var foot = Afoot(ref rest) || verb is "walk" or "stroll" or "step" or "run" || accompanies;
@@ -686,7 +693,8 @@ public sealed class SentenceReader
             // C6: with whom
             var with = new List<string>();
             var k = 0;
-            if (accompanies) k = People(rest, 0, with, me, c);
+            if (accompanies || brings) k = People(rest, 0, with, me, c);
+            with.RemoveAll(p => p.Length == 0);      // a person whose User has no name
             if (k > 0) rest = rest[k..];
             for (var i = 0; i < rest.Count; i++)
                 if (rest[i].Low == "with" && People(rest, i + 1, with, me, c) is var end && end > i + 1)
@@ -695,7 +703,7 @@ public sealed class SentenceReader
                     rest = [.. rest[..from], .. rest[end..]]; break;
                 }
             if (rest.Count > 0 && rest[0].Low == "together") rest = rest[1..];
-            if (with.Count > 0 && !ride) foot = true;
+            if (with.Count > 0 && !ride && !brings) foot = true;
             if (accompanies && rest.Count == 0) return [One("accompany", string.Join(" and ", with), Rest(w))[0] with { With = with }];
             if (accompanies && with.Count == 0) return null;
 

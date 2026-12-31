@@ -499,10 +499,12 @@ addEventListener('message', e => {
   if (e.data?.type === 'mmm-ready') { document.body.classList.remove('appfull'); readySoon(); }
   if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers, e.data.minutes);
   if (e.data?.type === 'mmm-answer') { const a = $('#answered'); a.textContent = e.data.text; a.scrollTop = a.scrollHeight; }      // the newest answer is the one seen (2026-12-25)
+  if (e.data?.type === 'mmm-voice') { const b = $('#sw').children[e.data.on ? 0 : 1]; if (lifeOn) b.onclick(); }      // asked for in words: the button is pressed
+  if (e.data?.type === 'mmm-place') { lifePlace = String(e.data.place || ''); drawStage(); }
   if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }
 });
 // VOICE AND TEXT WITH MY MMM LIFE: Voice - the microphone is open, and she and the A-Users answer aloud; Text - the person writes and the answers are written. Red until chosen.
-let lifeMedium = null, lifeOn = false;
+let lifeMedium = null, lifeOn = false, lifePlace = '';
 function lifeButtons() {
   const sw = $('#sw'), [v, t] = sw.children;
   sw.classList.add('app'); v.disabled = t.disabled = false;
@@ -513,7 +515,7 @@ function lifeButtons() {
 setInterval(() => {
   const on = staged?.id === 'LIFE' && lifeRun?.phase === 'running' && !lifeRun.intro;
   if (on) { lifeOn = true; lifeButtons(); }
-  else if (lifeOn) { lifeOn = false; lifeMedium = null; const sw = $('#sw'), [v, t] = sw.children; sw.classList.remove('app'); v.className = t.className = ''; v.onclick = t.onclick = null; thaliaMedium(); }
+  else if (lifeOn) { lifeOn = false; lifeMedium = null; lifePlace = ''; const sw = $('#sw'), [v, t] = sw.children; sw.classList.remove('app'); v.className = t.className = ''; v.onclick = t.onclick = null; thaliaMedium(); }
 }, 500);
 
 function render() {
@@ -1389,7 +1391,9 @@ function liveRun(r) { return !!r && !r.phase.startsWith('failed') && !r.phase.st
 function drawStage() {
   if (!staged || !catalogue) return;
   const { id, where } = staged, run = runOf(id, where), a0 = appOf(id, where);
-  const stageApp = id === 'LIFE' && lifeRun?.go === 'taxi' ? (appOf('CAO', where) || a0) : id === 'LIFE' && lifeRun?.go === 'meet' ? (appOf('MEET', where) || a0) : id === 'LIFE' && lifeRun?.go === 'show' ? (appOf('SHOW', where) || a0) : id === 'LIFE' && lifeRun?.go === 'selfdrive' ? (appOf('SDR', where) || a0) : id === 'LIFE' && lifeRun?.go === 'mall' ? (appOf('MALL', where) || a0) : a0;
+  // the App is named by the place one is in, where that place is an App's: the meeting room, the Theatre, the mall (N-108); elsewhere it is the App that was pressed
+  const ofLife = { taxi: 'CAO', meet: 'MEET', show: 'SHOW', selfdrive: 'SDR', mall: 'MALL' }[lifePlace || lifeRun?.go];
+  const stageApp = id === 'LIFE' && ofLife ? (appOf(ofLife, where) || a0) : a0;
   const a = stageApp;           // the card says the name of the App pressed (MMM meeting), not that of the world's entry (2026-12-16)
   $('#stIcon').src = stageApp ? stageApp.icon : ''; $('#stName').textContent = stageApp ? stageApp.name : id;
   $('#stWhere').textContent = where === 'local' ? 'on this machine' : 'on MPAI as a Service';

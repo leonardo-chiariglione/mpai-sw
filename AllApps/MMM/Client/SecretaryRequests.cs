@@ -50,6 +50,18 @@ public static class SecretaryRequests
         return null;
     }
 
+    // THE MICROPHONE, TOLD TO ANYBODY (N-108, 2026-12-31: "Paul, turn the microphone on", "Pete, open my mic", "turn on panos mic in the meeting room" were not understood, or taken for a place): "On", "Off",
+    // or null when the words are not about switching it. The name spoken to, whose microphone it is and where are not needed: a person has one, its own.
+    public static string? Microphone(string words)
+    {
+        var w = Normal(words);
+        w = Regex.Replace(w, @"^(?!mute\b|unmute\b|silence\b|switch\b|turn\b|put\b|set\b|open\b|close\b|start\b|stop\b|enable\b|disable\b|activate\b|microphone\b)\S+ ", "");
+        w = Regex.Replace(w, @" in (?:the )?(?:mmm )?(?:meeting|room|meeting room)$", "");
+        const string Its = @"(?:(?:\S+ )?microphone)";
+        if (Regex.IsMatch(w, $@"^(?:unmute(?: me| {Its})?|(?:switch|turn|put|set) {Its} (?:back )?on|(?:switch|turn|put|set) (?:back )?on {Its}|{Its} on|(?:open|start|enable|activate) {Its})$")) return "On";
+        return Regex.IsMatch(w, $@"^(?:mute(?: me| {Its})?|silence (?:me|{Its})|(?:switch|turn|put|set|shut) {Its} off|(?:switch|turn|put|set|shut) off {Its}|{Its} off|(?:close|stop|disable) {Its})$") ? "Off" : null;
+    }
+
     // "Let Paul share their screen", "allow Paul to share", "stop Paul sharing": the name said, and whether it is let. Null when the words ask neither.
     public static (string Name, bool Grant)? Sharing(string words)
     {

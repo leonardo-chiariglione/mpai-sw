@@ -716,6 +716,18 @@ public sealed class MInstance
 
     public bool HeldBy(string process, string id) { lock (gate) return items.TryGetValue(id, out var it) && it.Holder == process; }
 
+    // THE NEXT OF THE NUMBERED MESSAGES to a User (Secretary-<User>-<n>) after n, and the last there is (N-108, 2026-12-31): the old ones are discarded in their time, so that who counts from 1 to the
+    // first that is missing stops before those that come. null: none after n.
+    public (int? Next, int Last) Numbered(string prefix, int after)
+    {
+        lock (gate)
+        {
+            var all = items.Keys.Where(k => k.StartsWith(prefix, StringComparison.Ordinal) && int.TryParse(k.AsSpan(prefix.Length), out _)).Select(k => int.Parse(k.AsSpan(prefix.Length))).ToList();
+            var later = all.Where(n => n > after).ToList();
+            return (later.Count > 0 ? later.Min() : null, all.Count > 0 ? all.Max() : 0);
+        }
+    }
+
     public bool HeldByPersonOf(string process, string id) { lock (gate) return items.TryGetValue(id, out var it) && it.Holder is { } h && SamePerson(process).Contains(h); }
 
     public bool MayReadRightsOf(string caller, string process) { lock (gate) return ActsForTheService(caller) || SamePerson(caller).Contains(process); }

@@ -322,6 +322,8 @@ public sealed partial class AUserAgent
     private async Task<string?> RoomNamedAsync(string words)
     {
         var rooms = (await PlanAsync()).Where(r => string.Equals((string?)r["Name"], words, StringComparison.OrdinalIgnoreCase) || (string?)r["Kind"] == words).ToList();
+        // "THE MEETING ROOM" (N-108: there are eleven): that of its own seat, or of the meeting that is on
+        if (rooms.Count == 0 && string.Equals(words, "meeting room", StringComparison.OrdinalIgnoreCase)) return (string?)(await SeatOfTheAUserAsync())?.Room["id"];
         var home = await WhereAsync() is { } at ? HomeOf(at) : null;
         return (string?)(rooms.FirstOrDefault(r => (string?)r["Building"] == home) ?? rooms.FirstOrDefault())?["Room"];
     }
@@ -339,7 +341,8 @@ public sealed partial class AUserAgent
         var room = RoomOf(seat);
         var centre = World.CentreOf(World.Load(repo), room);
         // beside the seat, not onto what is before it
-        await MoveAsync(room, self.X + Math.Cos(a) * 0.8 - centre.X, self.Y + Math.Sin(a) * 0.8 - centre.Y, yaw, "I am standing.", "stand up");
+        var to = await FreeAsync(room, self.X + Math.Cos(a) * 0.8, self.Y + Math.Sin(a) * 0.8);
+        await MoveAsync(room, to.X - centre.X, to.Y - centre.Y, yaw, "I am standing.", "stand up");
     }
 
     // THE FRONT OF A THING (D2, D3): a vehicle's and a person's is where it faces; one with no front has as its front the side towards the person who speaks. Where to stand, and facing what.

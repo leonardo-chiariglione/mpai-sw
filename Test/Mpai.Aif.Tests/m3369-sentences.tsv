@@ -180,3 +180,11 @@ W30	-		Anna, close the front doro.	instruct	Anna: close > front door
 W30	-		Anna, open the chiar.	instruct	Anna: open > chair	
 N1	-		Anna, you can take any seat on the right-hand side of the theatre.	request	Anna: sit in > right-hand side of the theatre	
 N2	-		Anna, take a seat in the theatre.	instruct	Anna: sit in > theatre	
+N108a	-		Pete, take me to the mall.	instruct	Pete: go to > mall; Leo: go to > mall	1=2
+N108b	-		Anna, bring Leo to the library.	instruct	Anna: go to > library; Leo: go to > library	1=2
+N108c	-		Pete, go to the theater.	instruct	Pete: go to > theatre	
+N108d	-		Pete, take me to the Theater.	instruct	Pete: go to > theatre; Leo: go to > theatre	1=2
+N108e	-		Pete, return to the MMM meeting room.	instruct	Pete: go to > MMM meeting room	
+N108f	-		Pete, return to the meeting room.	instruct	Pete: go to > meeting room	
+N108g	-		Leo, take me to my studio.	instruct	Leo: go to > Leo's studio	
+N108h	-		Pete, take the car to the Theatre.	instruct	Pete: take > car to the Theatre	

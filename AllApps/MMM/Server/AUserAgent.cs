@@ -501,7 +501,13 @@ public sealed partial class AUserAgent
                 yaw = (Math.Atan2(-(human.X - x), human.Y - y) * 180 / Math.PI + 360) % 360;
             }
         }
-        if (GrantSeat is null || !await GrantSeat(User, Persona, id)) { NotDone($"I was not given a seat in the {name}."); return false; }
+        if (GrantSeat is null || !await GrantSeat(User, Persona, id))
+        {
+            // refused one - it is kept for a participant - it asks for the next (N-108)
+            var other = GrantSeat is null || seatId is not null ? null : await NextGivenAsync(seats.Where(q => (string)q["id"]! != id && Free(q)));
+            if (other is null) { NotDone(IsSeatOfAMeetingRoom(id) ? $"The seats of the {name} are kept for those who are invited: none is free for me." : $"I was not given a seat in the {name}."); return false; }
+            id = (string)other["id"]!; yaw = (double)other["yaw"]!;
+        }
         var pa = $"PA-Sit-{Persona}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
         var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(Mpai.Mmm.Client.Meeting.LocationOfSeat(id))));
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw > 180 ? yaw - 360 : yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
@@ -510,6 +516,12 @@ public sealed partial class AUserAgent
         if (IsSeatOfAMeetingRoom(id)) lastSeat = id;
         Did($"I am sitting in the {name}.");
         return true;
+    }
+
+    private async Task<JsonObject?> NextGivenAsync(IEnumerable<JsonObject> seats)
+    {
+        foreach (var q in seats) if (await GrantSeat!(User, Persona, (string)q["id"]!)) return q;
+        return null;
     }
 
     private bool IsSeatOfAMeetingRoom(string place) =>
@@ -811,8 +823,10 @@ public sealed partial class AUserAgent
             await MayWalkAsync(location);
             var centre = World.CentreOf(world, location);
             if (point is null && await DestinationAsync(location) is null) return NotDone($"MMM Geometry gives me no destination for {name}");
-            var attitude = DoorUseCase.Attitude($"SA-go-{User}-{++made}", point is { } p ? p.X - centre.X : 0, point is { } q ? q.Y - centre.Y : 0, 0);
-            var (tx, ty) = point ?? (centre.X, centre.Y);
+            // WHERE IT ARRIVES IT STANDS IN NOBODY (N-108): the free place of MMM Geometry nearest to the middle of the place it goes to
+            var arrives = point is null ? await FreeAsync(location, centre.X, centre.Y) : (centre.X, centre.Y);
+            var attitude = DoorUseCase.Attitude($"SA-go-{User}-{++made}", point is { } p ? p.X - centre.X : arrives.Item1 - centre.X, point is { } q ? q.Y - centre.Y : arrives.Item2 - centre.Y, 0);
+            var (tx, ty) = point ?? arrives;
             if (onFoot && before is var (bx, by) && Math.Abs(tx - bx) + Math.Abs(ty - by) > 0.05) heading = MInstance.Heading(tx - bx, ty - by);
             if (onFoot) attitude["Orientation"]!["Orientation"] = new JsonArray(heading, 0.0, 0.0);
             before = (tx, ty);

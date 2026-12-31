@@ -26,6 +26,9 @@ public sealed partial class AUserAgent
     // EVERY DESTINATION COMES FROM MMM GEOMETRY (2026-12-29, W45): the point to go to, for a place. Null: Geometry knows no such destination, and the A-User does not go.
     private async Task<(double X, double Y)?> DestinationAsync(string location) =>
         await AskAsync("destination " + location) is { } d ? ((double)d["X"]!, (double)d["Y"]!) : null;
+    // THE PLACE NEAREST TO A POINT WHERE IT STANDS IN NOBODY (N-108): of MMM Geometry; the point itself when Geometry says nothing.
+    private async Task<(double X, double Y)> FreeAsync(string location, double x, double y) =>
+        await AskAsync(string.Create(System.Globalization.CultureInfo.InvariantCulture, $"free {location} {x:0.###} {y:0.###}")) is { } f ? ((double)f["X"]!, (double)f["Y"]!) : (x, y);
     // THE HOME WHOSE DOOR THE ORDER NAMES (2026-12-29: "I said entrance door next to apartment"): the home named in the order's words, wherever the A-User is. Null: none is named.
     private JsonObject? HomeNamed() => World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (bool?)b["home"] == true && (string?)b["name"] is { } n
         && System.Text.RegularExpressions.Regex.IsMatch($"{lastOrder} {lastCommand}", $@"\b{System.Text.RegularExpressions.Regex.Escape(n)}\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase));

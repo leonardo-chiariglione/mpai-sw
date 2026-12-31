@@ -52,7 +52,9 @@ public sealed class Planning
                     asking[i] = (go.Action, new Dictionary<string, string>(go.Parameters) { ["to"] = Named(to, named) });
             // A PLACE NOT KNOWN IS SAID BY ITS NAME (2026-12-29: "entrance halll" was answered "I do not know how to: go to a place or to a thing")
             if (asking.FirstOrDefault(x => x.Action == "GoToAThing" && x.Parameters.TryGetValue("to", out var t) && t.Length > 0 && !named.Contains(t)) is { Action: not null } lost)
-                return new Result(null, $"I do not know a place called \"{lost.Parameters["to"]}\"", false, [], []);
+                return new Result(null, Several(lost.Parameters["to"], named) is { Count: > 1 } several
+                    ? $"I know {several.Count} places of that name: {string.Join(", ", several.Take(6))}{(several.Count > 6 ? "..." : "")}. Which one do you mean?"
+                    : $"I do not know a place called \"{lost.Parameters["to"]}\"", false, [], []);
             var made = new JsonArray();
             foreach (var a in actions.OfType<JsonObject>())
             {
@@ -225,6 +227,14 @@ public sealed class Planning
         var ends = named.Where(n => n.EndsWith(" " + bare, StringComparison.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         var ending = ends.Where(n => !ends.Any(o => n.EndsWith(" " + o, StringComparison.OrdinalIgnoreCase))).ToList();      // a full name and the short one are one place
         return bare.Length > 0 && bare != "door" && ending.Count == 1 ? ending[0] : asked;
+    }
+
+    // The places whose names end with what was asked, when they are more than one (N-108: "the meeting room", where there are eleven, was answered "I do not know a place called ...").
+    private static List<string> Several(string asked, IReadOnlyList<string> named)
+    {
+        var bare = Regex.Replace(Regex.Replace(asked.ToLowerInvariant(), @"[^\p{L}\p{N}]+", " ").Trim(), "^(?:the|a|an) ", "");
+        var ends = named.Where(n => bare.Length > 0 && n.EndsWith(" " + bare, StringComparison.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        return ends.Where(n => !ends.Any(o => n.EndsWith(" " + o, StringComparison.OrdinalIgnoreCase))).ToList();
     }
 
     // What an objective asks to be true: a test of the facts.

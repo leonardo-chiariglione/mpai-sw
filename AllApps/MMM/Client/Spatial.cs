@@ -17,6 +17,7 @@ namespace Mpai.Mmm.Client;
 // and, for a User that takes a position in order to act (N-105, 2026-12-28: "those that it wants to know about and has the right to ask", RULES.md W28):
 //   "items"                    - which Items there are that the asker may know: each with its kind and holder, and no position (MMM Item PoV);
 //   "destination <M-Location>" - the point an A-User or a CAV goes to when it is to be at that place (MMM Geometry): every destination is taken from here (2026-12-29, RULES.md W45);
+//   "free <M-Location> <x> <y>" - the place nearest to that point (metres of the world) where one can stand without standing in somebody else (MMM Geometry, N-108, 2026-12-31);
 //   "doors"                    - the doors of the rooms, where each is and what it is between (MMM Geometry for a front door, Building Management inside);
 //   "plan"                     - the rooms the asker may know, where each is, its seats and whether another sits on each (Building Management);
 //   "done <answer>"            - the answer has been read: it is dropped (for a Process that cannot drop it itself).
@@ -188,6 +189,57 @@ public static class Spatial
         return (x, y) == (0, 0) && location != (string?)world["square"]?["id"] ? null : new JsonObject { ["Location"] = location, ["X"] = x, ["Y"] = y };      // (0, 0): a place CentreOf does not know, or the Square
     }
 
+    // NOBODY STANDS IN SOMEBODY ELSE (N-108, 2026-12-31: two people arrived on one spot in the mall, and a guest stood in the seated chair of a meeting: each looked out from inside the other and did
+    // not see them). The place nearest to the point asked for where one can stand: no other's Persona nearer than Apart; in a meeting room, outside the ring of the seats and the table in it; in a room,
+    // inside its walls; on the Square, outside the buildings and away from the cars. The point itself, when it is so. Who is in the way is not told.
+    public const double Apart = 0.9;
+    public static JsonObject? Free(MInstance m, JsonObject world, string asker, string what)
+    {
+        var part = what.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (part.Length != 3 || m.Get(part[0]) is null || !Place(part[1] + " " + part[2], out var x, out var y)) return null;
+        var (building, room) = BuildingsOf(world).SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => (b, r)))
+            .FirstOrDefault(p => (string?)p.r["id"] == part[0] || (p.r["seats"] as JsonArray ?? []).Any(s => (string?)s?["id"] == part[0]));
+        var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
+        var others = things.Where(t => (string?)t["Kind"] == "Persona" && t["At"] is not null && !m.HeldBy(asker, (string)t["ID"]!)).Select(t => (X: Number(t["X"]), Y: Number(t["Y"]))).ToList();
+        var bodies = things.Where(t => t["Footprint"] is JsonArray { Count: 2 }).Select(t => (X: Number(t["X"]), Y: Number(t["Y"]), W: Number(t["Footprint"]![0]) / 2 + 0.3, D: Number(t["Footprint"]![1]) / 2 + 0.3)).ToList();
+        var cars = room is not null ? [] : things.Where(t => (string?)t["ID"] is { } id && System.Text.RegularExpressions.Regex.IsMatch(id, @"^(Taxi-\d+|CAV-.+-Vehicle)$")).Select(t => (X: Number(t["X"]), Y: Number(t["Y"]))).ToList();
+        double cx = room is null ? 0 : Number(building!["x"]) + Number(room["x"]), cy = room is null ? 0 : Number(building!["y"]) + Number(room["y"]);
+        // the table and its seats: the ring they make round their middle
+        var (rx, ry, ring) = (0.0, 0.0, 0.0);
+        if (room is not null && (string?)room["kind"] == "meeting" && room["seats"] is JsonArray { Count: > 1 } seats)
+        {
+            rx = cx + seats.Average(s => Number(s!["x"])); ry = cy + seats.Average(s => Number(s!["y"]));
+            ring = seats.Max(s => Far(cx + Number(s!["x"]), cy + Number(s["y"]), rx, ry)) + 0.6;
+        }
+        var solids = BuildingsOf(world).SelectMany(b => (b["solids"] as JsonArray ?? []).OfType<JsonArray>()).Where(s => s.Count == 4).Select(s => s.Select(Number).ToArray()).ToList();      // walls and counters
+        bool Clear(double px, double py) => others.All(o => Far(o.X, o.Y, px, py) >= Apart) && (ring == 0 || Far(px, py, rx, ry) >= ring);
+        bool Fit(double px, double py)
+        {
+            if (!Clear(px, py) || bodies.Any(b => Math.Abs(b.X - px) < b.W && Math.Abs(b.Y - py) < b.D) || cars.Any(c => Far(c.X, c.Y, px, py) < 3)
+                || solids.Any(s => px > s[0] - 0.3 && py > s[1] - 0.3 && px < s[2] + 0.3 && py < s[3] + 0.3)) return false;
+            if (room is not null) return room["footprint"] is not JsonArray { Count: 4 } f
+                || px >= cx + (double)f[0]! + 0.4 && py >= cy + (double)f[1]! + 0.4 && px <= cx + (double)f[2]! - 0.4 && py <= cy + (double)f[3]! - 0.4;
+            var whole = BuildingsOf(world).FirstOrDefault(b => (string?)b["id"] == part[0]);      // a building with no rooms (the mall): inside its walls
+            return whole is not null ? whole["footprint"] is not JsonArray { Count: 4 } g
+                    || px >= Number(whole["x"]) + (double)g[0]! + 0.4 && py >= Number(whole["y"]) + (double)g[1]! + 0.4 && px <= Number(whole["x"]) + (double)g[2]! - 0.4 && py <= Number(whole["y"]) + (double)g[3]! - 0.4
+                : BuildingsOf(world).All(b => !Has(b["footprint"], Number(b["x"]), Number(b["y"]), px, py));
+        }
+        // the very middle of a place is, for the M-Instance, no position at all: one who has none is drawn beside the others, and moves aside as they come
+        var (mx, my) = World.CentreOf(world, part[0]);
+        if (Far(x, y, mx, my) < 0.01) x += 0.02;
+        if (Clear(x, y)) return new JsonObject { ["X"] = x, ["Y"] = y };
+        // round the point, nearest first: at each distance to the sides, then behind and before
+        int[] turns = [0, 180, 30, 150, 330, 210, 270, 90, 300, 240, 60, 120];
+        for (var away = 0.3; away <= 8; away += 0.3)
+            foreach (var turn in turns)
+            {
+                var (px, py) = (x + away * Math.Cos(turn * Math.PI / 180), y + away * Math.Sin(turn * Math.PI / 180));
+                if (Fit(px, py)) return new JsonObject { ["X"] = Math.Round(px, 3), ["Y"] = Math.Round(py, 3) };
+            }
+        return new JsonObject { ["X"] = x, ["Y"] = y, ["Full"] = true };      // nowhere within 8 m
+    }
+    private static double Far(double ax, double ay, double bx, double by) => Math.Sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
+
     // THE DOORS OF THE ROOMS (N-105): where each is, and what it is between. To one that may know the door, or the room it leads into.
     public static JsonObject Doors(MInstance m, JsonObject world, string asker)
     {
@@ -240,6 +292,7 @@ public static class Spatial
         : verb == "state" && (service == Access || service == Items) ? State(m, asker, what)
         : verb == "items" && (service == Access || service == Items) ? Listed(m, asker)
         : verb == "destination" && service != Items ? Destination(m, world, asker, what)
+        : verb == "free" && service != Items ? Free(m, world, asker, what)
         : verb == "doors" && service != Items ? Doors(m, world, asker)
         : verb == "plan" && service != Items ? Plan(m, world, asker)
         : verb == "inside" && service != Items && Place(what, out var ix, out var iy) ? Inside(m, world, asker, ix, iy)

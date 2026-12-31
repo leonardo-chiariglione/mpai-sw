@@ -381,10 +381,18 @@ app.MapPost("/viewer/ask", async (HttpContext ctx) =>
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
     var question = (await new StreamReader(ctx.Request.Body).ReadToEndAsync()).Trim();
-    if (question.Length > 200 || question.Split(' ')[0] is not ("pov" or "state" or "items" or "doors" or "plan" or "inside" or "closest")) return Results.BadRequest();
+    if (question.Length > 200 || question.Split(' ')[0] is not ("pov" or "state" or "items" or "doors" or "plan" or "inside" or "closest" or "free")) return Results.BadRequest();
     var self = new HttpClient { BaseAddress = new Uri(app.Urls.First()) }; self.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
     using (self) return await Mpai.Mmm.Client.SpatialServices.AskForAsync(self, m, caller, question) is { } answer ? Results.Content(answer.ToJsonString(), "application/json") : Results.NoContent();
 });
+// THE SECRETARY'S ANSWERS TO THE CALLER (N-108): which comes after number n, and which is the last.
+app.MapGet("/viewer/secretary/next", (HttpContext ctx, int after) =>
+    ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller
+        ? m.Numbered($"Secretary-{caller}-", after) is var (next, last) ? Results.Json(new { next, last }) : Results.NoContent() : Results.Unauthorized());
+// WHETHER WORDS ASK FOR THE PERSON'S MICROPHONE (N-108): "On", "Off", or nothing. To whom they are said does not matter.
+app.MapPost("/viewer/microphone", async (HttpContext ctx) =>
+    ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null
+        ? Results.Text(Mpai.Mmm.Client.SecretaryRequests.Microphone((await new StreamReader(ctx.Request.Body).ReadToEndAsync()).Trim()) ?? "") : Results.Unauthorized());
 // WHETHER A STEP THE PERSON'S OWN USER TOOK IS DONE (N-104): the page says what the step was to bring about; the services that hold it are asked in the User's own name. Empty: it is so; else what is wrong.
 app.MapPost("/viewer/step/check", async (HttpContext ctx) =>
 {

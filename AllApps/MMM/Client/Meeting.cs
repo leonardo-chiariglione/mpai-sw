@@ -152,7 +152,9 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     private readonly HashSet<string> invited = [Meeting.Secretary];
     private readonly Dictionary<string, string> personaOf = new();            // User -> the Persona it brought
     private readonly HashSet<string> participants = new();                   // the Secretary's: the Users that have a seat and receive the minutes
-    private int sequence;
+    // (N-108, 2026-12-31: it began at 1 at each start of the world, whose Items are kept: "Participant-<User>-3" was in use, an identifier is used once, and the Secretary was not told who had come in -
+    // she answered nobody. It begins at the time of the start)
+    private int sequence = (int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 1_700_000_000);
 
     // THE HANDS RAISED. A participant raises a hand to ask for the floor: MPAI keeps who has one up and tells every participant (Hands-for-<User>), and the Secretary
     // notes it in the minutes. A hand comes down when its owner lowers it, when the convener lowers it, or by itself once its owner has spoken for at least HandLowersAfterMs (the
@@ -238,6 +240,16 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     {
         // a seat of a home is given by its owner, for the request in hand; any other by MPAI
         var giver = building; var right = $"Seat-Right-{persona}";
+        // THE SEATS OF A MEETING ARE FOR ITS PARTICIPANTS (N-108, 2026-12-31: a guest's A-User sat on the chair kept for another guest, who could not be seated): not one that is somebody's, nor the last ones
+        // while people who are invited have not come
+        if (seatId.StartsWith(Meeting.Room + "-", StringComparison.Ordinal) && m.Get(seatId) is null) return false;      // a chair the room has not in this meeting
+        if (!ended && Created && Meeting.Seats.Any(s => s.ID == seatId) && !(seatOf.TryGetValue(user, out var own) && own == seatId))
+        {
+            if (seatOf.ContainsValue(seatId)) return false;
+            var free = Meeting.Seats.Count(s => !seatOf.ContainsValue(s.ID) && m.PersonaeAt([s.ID]).All(p => p.Holder == user));
+            var seated = seatOf.Keys.Select(u => m.EmailOf(u)?.Trim()).OfType<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (free <= invitedEmails.Count(e => !seated.Contains(e))) return false;
+        }
         if (Meeting.Home.Contains(seatId))
         {
             if (m.OwnerOfHomeItem(seatId) is not { } owner || m.HumanOf(owner) != m.HumanOf(user)) return false;      // a seat of a home: its owner's, or its owner's A-User's
@@ -826,7 +838,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
 
     private async Task Dialogue(string user, string words)
     {
-        if (!participants.Contains(user))                                     // the Secretary speaks with the participants of the meeting
+        if (!participants.Contains(user) && !seatOf.ContainsKey(user))         // the Secretary speaks with the participants of the meeting
         {
             // CALLED BY ITS NAME AFTER THE MEETING (2026-12-24, "Pete, return to my studio and sit" had no answer): the words are for it as the person's A-User
             bool named; lock (byName) named = byName.Remove(user);
@@ -852,7 +864,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (SecretaryRequests.Sharing(words) is { } asked)                                 // the convener lets a participant show a screen, by name
         {
             if (user != convener) { await Reply(user, "Only the convener lets a participant share a screen.", null, pref); return; }
-            var named = seatOf.Keys.FirstOrDefault(u => u != secId && string.Equals(u, asked.Name, StringComparison.OrdinalIgnoreCase));
+            var named = SeatedNamed(asked.Name);
             if (named is null) { await Reply(user, $"Sorry, nobody called {asked.Name} is seated in the meeting.", null, pref); return; }
             await SetSharing(named, asked.Grant);
             await Reply(user, asked.Grant ? $"OK. {named} may share a screen." : $"OK. {named} may no longer share a screen.", null, pref);
@@ -896,7 +908,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         {
             static string Said(string n) => System.Text.RegularExpressions.Regex.Replace(n.ToLowerInvariant(), @"(.)\1+", "$1");
             var name = other.GetValue<string>(); var shown = char.ToUpperInvariant(name[0]) + name[1..];
-            var who = seatOf.Keys.FirstOrDefault(u => u != secId && Said(u.Split('-')[0]) == Said(name));
+            var who = seatOf.Keys.FirstOrDefault(u => u != secId && Said(u.Split('-')[0]) == Said(name)) ?? SeatedNamed(name);
             bool is_ = false; if (who is not null) lock (hands) is_ = hands.Contains(who);
             if (user != convener) say.Add("Only the convener lowers another participant's hand.");
             else if (who is null) say.Add($"I see no {shown} at the table.");
@@ -905,8 +917,9 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         }
         if (rq["Microphone"] is JsonValue mic)
         {
-            var off = mic.GetValue<string>() == "Off"; bool changes = off ? muted.Add(user) : muted.Remove(user);
-            ui["Microphone"] = mic.GetValue<string>(); say.Add((changes ? "Your microphone is " : "Your microphone is already ") + (off ? "off." : "on."));
+            var off = mic.GetValue<string>() == "Off"; if (off) muted.Add(user); else muted.Remove(user);
+            ui["Microphone"] = mic.GetValue<string>();      // whether it is so is the page's to say: the Secretary does not see the device (N-108: "already on" was answered with it closed)
+            say.Add(off ? "I am closing your microphone." : "I am opening your microphone.");
         }
         if (rq["View"] is JsonValue view) { ui["View"] = view.GetValue<string>(); say.Add("Done."); }
         if (rq["Screen"] is JsonValue sc)
@@ -932,6 +945,18 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
 
     // The answer of the Secretary to one participant: a Message of its own, in a few words, spoken (and written too if the participant asked for it).
     // aloud: what she says by voice when the participant has her answers in writing only (the OK of a request she understood, 2026-11-12: the participant hears that it went through).
+    // WHO IS MEANT BY A NAME AT THE TABLE (N-108, 2026-12-31: "let Mario share their screen" was answered "nobody called mario is seated in the meeting", MarioGuest sitting there): its User, the name its
+    // person gave the User, or the beginning of its name when it is that of one participant only.
+    private string? SeatedNamed(string name)
+    {
+        var bare = name.Trim().Replace(" ", "");
+        var at = seatOf.Keys.Where(u => u != secId).ToList();
+        bool Is(string? n) => string.Equals(n, bare, StringComparison.OrdinalIgnoreCase);
+        if (at.FirstOrDefault(Is) is { } exact) return exact;
+        if (at.Where(u => Is((string?)m.InfoOf(u)?["HUserName"])).ToList() is [var called]) return called;
+        return bare.Length >= 3 && at.Where(u => u.StartsWith(bare, StringComparison.OrdinalIgnoreCase)).ToList() is [var one] ? one : null;
+    }
+
     private async Task Reply(string user, string text, JsonObject? ui, Preference? pref = null, string? aloud = null, bool pass = false)
     {
         pref ??= preferences.TryGetValue(user, out var p0) ? p0 : preferences[user] = new Preference();
@@ -941,7 +966,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (spoken is not null && Synthesise is not null) { try { reply["Speech"] = Convert.ToBase64String(await Synthesise(spoken, "en")); } catch (Exception) { } }          // 16 kHz, 16 bits, mono
         // A WORLD KEPT FROM EARLIER MEETINGS HAS THEIR REPLIES (2026-12-17: after a restart the numbering began again at 1 and the new replies were refused: nobody answered). The first reply
         // is the first number still free - where a page loaded again starts to read.
-        if (pref.Sequence == 0) while (m.Get($"Secretary-{user}-{pref.Sequence + 1}") is not null) pref.Sequence++;
+        // (N-108: the first after the last there is, not the first that is missing: the old replies are discarded in their time)
+        if (pref.Sequence == 0) pref.Sequence = m.Numbered($"Secretary-{user}-", 0).Last;
         await Say(secretary, $"Secretary-{user}-{++pref.Sequence}", user, reply.ToJsonString());
     }
 

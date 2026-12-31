@@ -151,9 +151,9 @@ public class MmmSecretaryWrittenTests
         r = await Write(bruno, "share my screen");
         Assert.Equal("OK. You can share a screen when the convener lets you.", (string?)r["Say"]);
         r = await Write(bruno, "switch mike off");
-        Assert.Equal("OK. Your microphone is off.", (string?)r["Say"]);
+        Assert.Equal("OK. I am closing your microphone.", (string?)r["Say"]);
         r = await Write(bruno, "switch me off");
-        Assert.Equal("OK. Your microphone is already off.", (string?)r["Say"]);
+        Assert.Equal("OK. I am closing your microphone.", (string?)r["Say"]);
         await Write(bruno, "put my hand up");
         r = await Write(bruno, "raise my hand");
         Assert.Equal("OK. Your hand is already up.", (string?)r["Say"]);

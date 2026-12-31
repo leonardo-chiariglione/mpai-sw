@@ -67,7 +67,7 @@
 <body>
 <div id="panel"><h1 id="title">M-Instance</h1><div id="recent" class="muted">waiting for the M-Instance...</div></div>
 <div id="notice"></div>
-<style>#bar.commands button { display: none !important; } #bar.commands { justify-content: flex-start; background: transparent; padding-bottom: 8px; pointer-events: none; }   /* bottom left: the browser's "Stop sharing" bar sits at the bottom centre */#micState { order: 1; align-self: center; font-size: 15px; font-weight: 600; padding: 4px 12px; border-radius: 8px; border: 1px solid; background: var(--panel); }   /* NO BUTTONS AT THE TABLE (2026-12-23): each is said or written, the name first - barCommand() */</style>
+<style>#bar.commands button { display: none !important; } #bar.commands { justify-content: flex-start; background: transparent; padding-bottom: 8px; pointer-events: none; }   /* bottom left: the browser's "Stop sharing" bar sits at the bottom centre */   /* NO BUTTONS AT THE TABLE (2026-12-23): each is said or written, the name first - barCommand() */</style>
 <div id="bar"><button id="ghostBtn" style="order:7;display:none" title="G">Leave my body</button><button id="exitBtn" style="order:99;display:none" title="Close the world: your Persona stays where it is">Exit</button></div><div id="handsList"></div>
 <div id="summary" hidden><h2><span id="summaryTitle">Summary</span><span><button id="summaryClose" title="Close this panel">&times;</button><button id="summaryUpdate" title="A new summary, from everything said until now">Update</button></span></h2><div id="summaryText"></div></div>
 <div id="secHelp" hidden><h3 id="secHead">Say to the Secretary</h3>
@@ -562,7 +562,8 @@ function armsAtRest(frame) {
 }
 async function persona(t) {
   const file = t.Model ?? 'Persona1.glb';
-  if (!models.has(file)) models.set(file, loader.loadAsync('personae/' + file));
+  // A FIGURE THAT DOES NOT COME IS ASKED FOR AGAIN (N-108): failed, or not there after a minute and a half
+  if (!models.has(file)) models.set(file, Promise.race([loader.loadAsync('personae/' + file), new Promise((_, no) => setTimeout(() => no(new Error('no answer')), 90000))]).catch(e => { models.delete(file); throw e; }));
   const gltf = await models.get(file);
   const root = cloneSkinned(gltf.scene);   // one per Persona, the skeleton bound to its own bones
   root.traverse(o => {
@@ -1525,7 +1526,8 @@ function deskPanel() {
         if (/ is created/.test(text) && client.seatInfo) askSeat().then(seat => { if (seat) client.seatInfo = { ...client.seatInfo, ...seat }; }).catch(() => { });
       }
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
-      if (e.data?.type === 'mmm-medium') { thaliaAloud = e.data.voice === true; if (thaliaAloud) { listenInPane(); if (client.setMute) client.setMute(false); else client.openMic?.(); } else { ear?.close(); client.setMute?.(true); } }
+      if (e.data?.type === 'mmm-medium') { ears(); thaliaAloud = e.data.voice === true; if (thaliaAloud) { listenInPane(); if (client.setMute) client.setMute(false); else client.openMic?.(); } else { ear?.close(); client.setMute?.(true); }
+        const r = await voiceIs(thaliaAloud); deskShows('', r.text, r.ok ? '#9fd28c' : '#ff9b8f'); }
     });
     tellThalia({ type: 'mmm-ready' });
   }
@@ -1631,8 +1633,8 @@ async function takeMe(wanted, stand = false) {      // stand: told not to sit (M
   const [ox, oy] = origin[p.room.id] ?? [p.building.x + p.room.x, p.building.y + p.room.y], door = p.room.door;
   // just inside its door; in the apartment, whose rooms are small, in the middle of the room
   const inside = door && p.building.id !== LIFE.building;
-  const x = inside && door.axis === 'x' ? door.x - door.outside * 2 : inside ? door.x : ox;
-  const y = inside && door.axis === 'y' ? door.y - door.outside * 2 : inside ? door.y : oy;
+  const [x, y] = await freePlace(p.room.id, inside && door.axis === 'x' ? door.x - door.outside * 2 : inside ? door.x : ox,
+                                            inside && door.axis === 'y' ? door.y - door.outside * 2 : inside ? door.y : oy);
   const yaw = !inside ? client.yaw : door.axis === 'x' ? (door.outside < 0 ? 270 : 90) : (door.outside < 0 ? 0 : 180);
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: p.room.id, With: [spatial('SA-' + client.name + '-' + p.room.id, x - ox, y - oy, yaw)] });
   if (mv.http !== 200) return { ok: false, text: `I could not take you there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
@@ -1717,7 +1719,7 @@ async function toTaxiRank() {
   const taxis = await Promise.all(bays.map((b, i) => povOf(`Taxi-${i + 1}`)));
   const there = (b, i) => taxis[i] && Math.hypot(taxis[i].X - b.x, taxis[i].Y - b.y) < 1.5;
   const bay = bays.map((b, i) => [b, i]).reverse().find(([b, i]) => there(b, i))?.[0] ?? bays[bays.length - 1];
-  const [tx, ty] = origin['MVS'] ?? [0, 0], x = bay.x - 3, y = bay.y;
+  const [tx, ty] = origin['MVS'] ?? [0, 0], [x, y] = await freePlace('MVS', bay.x - 3, bay.y);
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: 'MVS', With: [spatial('SA-' + client.name + '-Rank', x - tx, y - ty, 270)] });
   if (mv.http !== 200) return { ok: false, text: `I could not take you there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
   Object.assign(client, { loc: 'MVS', at: 'MVS', ox: tx, oy: ty, x, y, yaw: 270, seated: false, sent: '' });
@@ -1827,6 +1829,8 @@ const ask = async question => { const r = await fetch('ask', { method: 'POST', h
 const povOf = async id => { const a = id ? await ask('pov ' + id) : null, p = a?.PointOfView; return p ? { X: p.CartPosition[0], Y: p.CartPosition[1], Yaw: (p.Orientation[0] + 720) % 360, At: a.In, On: a.On } : null; };
 // the Points of View of several things, asked together; those not told are left out
 const povsOf = async things => (await Promise.all(things.map(async t => { const p = await povOf(t.ID); return p && { ...t, ...p }; }))).filter(Boolean);
+// THE PLACE NEAREST TO A POINT WHERE ONE STANDS IN NOBODY (N-108): MMM Geometry says it; the point itself when nobody answers.
+const freePlace = async (place, x, y) => { const f = await ask(`free ${place} ${x.toFixed(3)} ${y.toFixed(3)}`); return f ? [f.X, f.Y] : [x, y]; };
 const askedPlan = async () => (await ask('plan'))?.Rooms ?? [];
 const personaeNamed = name => povsOf((client.things ?? []).filter(t => t.Kind === 'Persona' && String(t.Holder ?? '').toLowerCase().split('-')[0] === name.trim()));
 // the page takes its User to be where the world has it
@@ -1854,6 +1858,7 @@ async function moveTo(place, ox, oy, x, y, yaw) {
   if (client.seated) await standUp();
   await openWayOut(place);
   client.path = null; marker.visible = false;
+  [x, y] = await freePlace(place, x, y);
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: place, With: [spatial('SA-' + client.name + '-' + place, x - ox, y - oy, yaw)] });
   if (mv.http === 200) Object.assign(client, { loc: place, at: place, ox, oy, x, y, yaw, seated: false, sent: '' });
   return mv;
@@ -2500,17 +2505,39 @@ function mallFrame() {
   }
 }
 
+// THE MICROPHONE FOLLOWS VOICE AND TEXT (N-108, 2026-12-31, the user: "remove the mic on/off button. commands are only in text or voice"): Voice opens it, Text closes it, and so do the words that ask for it,
+// whoever they are said to. What is answered is what is so, looked at after it was done.
+async function setVoice(on) {
+  if (inThalia) { tellThalia({ type: 'mmm-voice', on }); return { ok: true, silent: true, text: '' }; }      // Thalia presses its button, which comes back here as any press does (mmm-medium)
+  if (client.setMute) client.setMute(!on); else if (on) client.openMic?.();
+  return voiceIs(on);
+}
+async function voiceIs(on) {
+  if (!on) return { ok: true, text: 'Your microphone is closed.' };
+  const inMeeting = roomOf(client.at)?.r.kind === 'meeting';
+  if (inMeeting && !client.seated) return { ok: true, text: 'I hear you, but the meeting does not: you are standing. Say or write "Thalia, take me to the meeting".' };
+  if (!inMeeting) return { ok: true, text: 'I am listening to you.' };
+  for (let i = 0; i < 20 && !(client.setMute && !client.muted); i++) await pause(250);
+  return client.setMute && !client.muted ? { ok: true, text: 'Your microphone is open: the meeting hears you.' } : { ok: false, text: 'I could not open your microphone. Allow this page to use it, then press Voice.' };
+}
 async function deskUnderstand(said) {
   said = said.replace(/\bonboard\b/gi, 'on board');      // one word or two
+  said = said.replace(/\bth?eat(?:h)?er\b/gi, m => m[0] === 'T' ? 'Theatre' : 'theatre');      // one word, two spellings (N-108)
+  if (/\bmi(?:c|ke|crophone)\b|\bmute\b/i.test(said)) {
+    const want = await fetch('microphone', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: said }).then(r => r.ok ? r.text() : '').catch(() => '');
+    if (want) return setVoice(want === 'On');
+  }
   let t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').replace(/^["'“‘](\w+)["'”’]/, '$1');   // a name in quotes is the name
   // WHAT IS SAID TO ONE'S OWN USER IS ITS OWN (2026-12-28: "Leo, leave your body" was answered by Anna): the shop hears what is said to nobody, to Anna or to Pete
   const toMyself = (w => !!client?.hName && w?.toLowerCase().replace(/(.)\1+/g, '$1') === client.hName.toLowerCase().replace(/(.)\1+/g, '$1'))(said.match(/^\W*([a-z]+)\b/i)?.[1]);
-  if (W && client?.at === 'Mall' && !toMyself && forTheShop(said.trim())) return mallSay(said.trim());
   const low = t.toLowerCase();
   // A WORLD THAT DOES NOT ANSWER IS SAID TO BE SO (2026-12-08: with the world stopped, the page said that no A-User was registered).
   const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!me) return { ok: false, text: 'The MMM world is not running, or no longer knows you: your command was not given. Press Stop and open MMM Life again.' };
   const aUsers = me.AUsers ?? [];
+  // NOR IS WHAT IS SAID TO ONE'S OWN A-USER BY ITS NAME THE SHOP'S (N-108, 2026-12-31: "Otto, yes" was answered by the shop's Anna; W32); in the shop, Anna and Pete are the shop's
+  const toMine = (w => !!w && !/^(anna|pete)$/i.test(w) && aUsers.some(a => a.Name.toLowerCase() === w.toLowerCase()))(said.match(/^\W*([a-z]+)\b/i)?.[1]);
+  if (W && client?.at === 'Mall' && !toMyself && !toMine && forTheShop(said.trim())) return mallSay(said.trim());
   const plain =n => n.toLowerCase().replace(/(.)\1+/g, '$1');            // speech recognition writes Ana for Anna
   // A NAME HEARD NEARLY RIGHT IS THAT NAME (2026-12-07: "Leo" came as "lear"): the same first letter and at most two letters wrong, and only one A-User so near.
   const apart = (x, y) => { let row = [...Array(y.length + 1).keys()]; for (let i = 1; i <= x.length; i++) { let d = row[0]; row[0] = i; for (let j = 1; j <= y.length; j++) { const up = row[j]; row[j] = Math.min(up + 1, row[j - 1] + 1, d + (x[i - 1] === y[j - 1] ? 0 : 1)); d = up; } } return row[y.length]; };
@@ -2530,6 +2557,8 @@ async function deskUnderstand(said) {
   if (client.askSecretary && /full ?screen$/i.test(t)) { const full = barCommand(t); if (full) return full; }      // in a meeting, with no name too
   // THE SCREEN AND THE SHOW NEED NO NAME (2026-12-22, 2026-12-23): "go full screen" and "start the show" are for nobody in the world; words that begin with no name are understood, and done only if the screen is all they ask
   const addressed = m && (named(m[1]) || /^(thalia|taxi|taxy|cab|cav)$/i.test(m[1]) || /^secretar/i.test(m[1]) || (client.hName && plain(m[1]) === plain(client.hName)));
+  // THE SECRETARY OF THE MEETING, CALLED BY HER NAME by one she does not serve (N-108): told at once how she is called
+  if (m && client.askSecretary && !addressed && plain(m[1]) === plain(secTo().split('-')[0])) return { ok: false, text: `${m[1][0].toUpperCase() + m[1].slice(1)} is the Secretary of this meeting. Say or write: Secretary, ${m[2]}.` };
   // WHO IS TOLD WHAT is read by Interpretation in Context; what is for Thalia, a CAV or the Secretary is theirs to read
   const others = m && /^(thalia|taxi|taxy|cab|cav|secretar\w*|(th?|d)a+h?l+[iy]+a+h?|italia)$/i.test(m[1]) && !named(m[1]);
   const r = others ? null : await understand(t);
@@ -2815,7 +2844,7 @@ async function sitNearby() {
   if (mv.http !== 200) return { ok: false, text: `I could not sit: ${mv.body?.paStatus?.detail ?? mv.http}.` };
   client.path = null; marker.visible = false;
   Object.assign(client, { loc: s.id, at: at.r.id, ox: ox + s.x, oy: oy + s.y, x: ox + s.x, y: oy + s.y, yaw, seated: true, sent: '' });
-  client.say['User'] = 'Seated. Q stands up.';
+  client.say['User'] = inThalia ? 'You are seated.' : 'Seated. Q stands up.';
   return { ok: true, text: 'I am sitting.' };
 }
 async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from where it is (the Square, or the meeting room) with the right MPAI gave
@@ -2829,7 +2858,7 @@ async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from wh
   client.taking = false;
   if (mv.http !== 200) { client.status = `${client.name}: cannot sit: ${mv.http}`; return; }
   Object.assign(client, { loc: seat.seat, at: seat.room, ox: Number(seat.x), oy: Number(seat.y), x: Number(seat.x), y: Number(seat.y), yaw, seated: true, sent: '' });
-  client.status = `${client.name}: seated at ${seat.seat}`; client.say['User'] = 'Seated. Q stands up.'; handAndSummary();
+  client.status = `${client.name}: seated at ${seat.seat}`; client.say['User'] = inThalia ? 'You are seated.' : 'Seated. Q stands up.'; handAndSummary();
   offerMic();
 }
 
@@ -3060,7 +3089,7 @@ outBtn.onclick = async () => {
     if (client.seated) await standUp();
     for (const d of doors.filter(d => d.id.startsWith(LIFE.prefix))) await setDoor(d, true);
     const fd = W.buildings.find(b => b.id === LIFE.building).rooms.find(r => r.door?.from === 'MVS').door;
-    const [tx, ty] = origin['MVS'] ?? [0, 0], x = fd.x, y = fd.y - 1.5;
+    const [tx, ty] = origin['MVS'] ?? [0, 0], [x, y] = await freePlace('MVS', fd.x, fd.y - 1.5);
     const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: 'MVS', With: [spatial('SA-' + client.name + '-Square', x - tx, y - ty, 180)] });
     if (mv.http === 200) { Object.assign(client, { loc: 'MVS', at: 'MVS', ox: tx, oy: ty, x, y, yaw: 180, seated: false, path: null, sent: '' }); client.say['User'] = 'Metaverse Square.'; document.getElementById('outBtn').blur(); }
     else client.say['MMM'] = `Could not go out: ${mv.body?.paStatus?.detail ?? mv.http}`;
@@ -3068,9 +3097,12 @@ outBtn.onclick = async () => {
   outBtn.disabled = false;
 };
 async function standUp() {
-  const room = origin[client.at], at = client.at;
-  const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: at, With: [spatial('SA-' + client.name + '-Up', client.x - room[0], client.y - room[1], client.yaw)] });
-  if (mv.http === 200) { Object.assign(client, { loc: at, ox: room[0], oy: room[1], seated: false, sent: '' }); client.say['User'] = 'E sits again; walk to the door to leave.'; }
+  const room = origin[client.at], at = client.at, a = client.yaw * Math.PI / 180;
+  // at a table one stands up behind the chair, not in it (N-108: whoever sat down there again was inside the one who had stood up)
+  const back = roomOf(at)?.r.kind === 'meeting' ? 1 : 0;
+  const [x, y] = await freePlace(at, client.x + Math.sin(a) * back, client.y - Math.cos(a) * back);
+  const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: at, With: [spatial('SA-' + client.name + '-Up', x - room[0], y - room[1], client.yaw)] });
+  if (mv.http === 200) { Object.assign(client, { loc: at, ox: room[0], oy: room[1], x, y, seated: false, sent: '' }); client.say['User'] = inThalia ? 'You are standing.' : 'E sits again; walk to the door to leave.'; }
 }
 // THE DOORS ARE ITEMS (2026-11-27): their state (OpenState) is the M-Instance's, as MM-Capture gives it; a closed door stops a Persona. Walking at a closed door opens it -
 // a Property Change, which the M-Instance allows to whoever may enter the place beyond - and then goes through. C, near a door, closes it (or opens it).
@@ -3402,6 +3434,12 @@ async function captureView() {   // MM-Capture: the Things of the M-Location tha
 
 // THE BAR, THE HAND AND THE SUMMARY (M3283: MC-3, MC-4, MC-5).
 setInterval(() => document.body.classList.toggle('inMeetingRoom', client?.at === 'MeetingRoom'), 300);      // where the meeting buttons are shown
+// WHERE ONE IS NAMES THE APP (N-108: the title said MMM mall to one seated in the meeting room): Thalia is told when the place becomes that of another App
+let placeTold = null;
+setInterval(() => {
+  const at = String(client?.at ?? ''), place = roomOf(at)?.r.kind === 'meeting' ? 'meet' : at.startsWith('Theatre-') ? 'show' : at === 'Mall' ? 'mall' : '';
+  if (inThalia && place !== placeTold) { placeTold = place; tellThalia({ type: 'mmm-place', place }); }
+}, 1000);
 const barAdd = (el, order) => { el.style.order = order; document.getElementById('bar').appendChild(el); return el; };
 const sendTo = (to, id, text) => act('communicate/mm-send', client.name, { Nil: id, To: to, With: [message(id, text)] });
 const readMessage = async id => { const rs = await fetch(`/api/v3.0/items/${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return rs.ok ? (await rs.json()).ItemValueOrRef?.[0]?.MessageData?.[0]?.MessageData : null; };
@@ -3702,19 +3740,17 @@ function touchTaxi(e) {
 function startSecretary() {
   const b = barAdd(document.createElement('button'), 6);
   b.classList.add('roomOnly'); b.textContent = 'Secretary'; b.title = 'Speak to the Secretary instead of the meeting: ask for a summary, raise your hand, mute yourself. Press again to go back to the meeting.';
-  client.dialogue = false; let next = 1, speaking = null, ready = false;
+  client.dialogue = false; let last = 0, speaking = null, ready = false, reading = false;
   // A page that is loaded again starts after the replies that exist: it does not play the old ones again.
-  (async () => { while (next < 5000 && await readMessage(`Secretary-${client.name}-${next}`)) next++; ready = true; })();
+  const answers = after => fetch('secretary/next?after=' + after, { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  (async () => { let a; while (!(a = await answers(0))) await pause(1000); last = a.last; ready = true; })();      // from the last there is (N-108: counted from 1, it stopped at the first that was discarded, and no answer came any more)
 
   // WRITTEN REQUESTS (2026-11-18): the box of the panel sends what is written to the Secretary (ask:...). A meeting with no speech recognition (seat ;speech=0) has only those:
   // the button opens the panel, and what the participant says still goes to the room.
   let open = false;
   // AT THE TABLE the buttons are not shown, and what the microphone is doing is
-  const micState = barAdd(Object.assign(document.createElement('span'), { id: 'micState' }), 1);
   setInterval(() => {
     document.getElementById('bar').classList.toggle('commands', client.at === 'MeetingRoom');      // standing or seated: never shown in the meeting room
-    const at = !!client.seated, on = !!client.setMute && !client.muted;
-        micState.hidden = !at; micState.textContent = on ? 'Mic: on' : 'Mic: off'; micState.style.borderColor = on ? '#5a8' : '#e55';
   }, 300);
   const written = () => client.seatInfo?.speech === '0';
   const box = document.getElementById('secText');
@@ -3752,7 +3788,7 @@ function startSecretary() {
     if (d.Summary) client.summary?.ask(d.Summary.Language, d.Summary.Form);
     if (d.Display === 'Hide') client.summary?.hide();
     if (d.Display === 'StopReading') client.summary?.stop();
-    if (d.Microphone) { if (client.setMute) client.setMute(d.Microphone === 'Off'); else if (d.Microphone === 'On') client.openMic?.(); }
+    if (d.Microphone) setVoice(d.Microphone === 'On').then(r => deskShows('', r.text));
     if (d.View === 'Exit') document.getElementById('exitBtn')?.click();
     if (d.View === 'LeaveBody' || d.View === 'ReturnBody') window.mmmGhost?.(d.View === 'LeaveBody');
     if (d.View === 'FullScreen') setFullScreen(true);
@@ -3763,10 +3799,15 @@ function startSecretary() {
     if (d.Mode === 'meeting') set(false);
   };
   setInterval(async () => {
-    if (!ready) return;
-    const told = await readMessage(`Secretary-${client.name}-${next}`);
-    if (!told) return;
-    next++;
+    if (!ready || reading) return; reading = true;
+    let told = null;
+    try {
+      const a = await answers(last); if (!a) return;
+      if (a.last < last) last = 0;      // the world was started again and counts anew
+      if (a.next === null) return;
+      told = await readMessage(`Secretary-${client.name}-${a.next}`); if (!told) return;
+      last = a.next;
+    } finally { reading = false; }
     if (!secretaryOn) return;      // off: the reply is read past and nothing is played or done
     let reply = null; try { reply = JSON.parse(told); } catch { }
     if (!reply) return;
@@ -3905,6 +3946,8 @@ function hear(t) {
   if (heard.has(t.ID) || t.Holder === client.name || !wantsFrom(t.Holder)) return;
   if (!t.Streaming && Date.now() - t.End > 3000) return;   // what was said some time ago is not replayed to a newcomer
   heard.add(t.ID);
+  // A VOICE THAT THE BROWSER DOES NOT PLAY IS SAID (N-108, 2026-12-31: "panos cannot hear me", his page said nothing): looked at, not guessed - the sound is still stopped a second after a voice came
+  setTimeout(() => { if (ears().state !== 'running' && !client.silentSaid) { client.silentSaid = true; deskShows('', `${t.Holder.split('-')[0]} is speaking, but your browser keeps this page silent. Click once in the picture to hear.`, '#ff9b8f'); } }, 1200);
   const ctx = ears(), pan = ctx.createPanner(), ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v3.0/speech/${t.ID}/listen?token=${encodeURIComponent(client.token)}`);
   pan.panningModel = 'HRTF'; pan.distanceModel = 'inverse'; pan.refDistance = 1;
   pan.positionX.value = t.X; pan.positionY.value = 1.5; pan.positionZ.value = -t.Y;   // x east, y up, z towards the south: the axes of the viewer
@@ -4021,7 +4064,10 @@ marker.rotation.x = -Math.PI / 2; marker.position.y = 0.06; marker.visible = fal
 async function goTo(x, y) {
   if (!client || !W) return;
   // A CLICK WHILE SEATED stands the Persona up first, then it walks there (2026-12-01: at the desk of "MMM Life" a click on the door did nothing, silently)
+  // AT THE TABLE OF A MEETING A CLICK DOES NOT STAND ONE UP (N-108, 2026-12-31: three people were made to stand again and again by a click in the picture; standing, nobody hears them): it is said
+  if (client.seated && roomOf(client.at)?.r.kind === 'meeting') { deskShows('', `You are seated in the meeting. To leave your seat, say or write "${client.hName || 'Thalia'}, stand up".`); return; }
   if (client.seated) { await standUp(); if (client.seated) return; }
+  if (client.loc === client.at) [x, y] = await freePlace(roomOf(client.at)?.r.id ?? client.at, x, y);      // nobody walks into somebody
   const path = planPath(client.x, client.y, x, y);
   if (!path) { client.say['User'] = 'There is no way there.'; return; }
   client.path = path; client.stuck = { t: 0, d: Infinity }; marker.position.set(path[path.length - 1][0], 0.06, -path[path.length - 1][1]); marker.visible = true;
@@ -4144,7 +4190,7 @@ async function refresh() {
     const panel = document.getElementById('panel'); if (!panel.classList.contains('user')) { panel.classList.add('user'); document.getElementById('title').onclick = () => panel.classList.toggle('open'); }
     try { renderEars(); } catch (e) { client.viewFault = String(e?.stack ?? e).slice(0, 220); }
         document.title = client.heard.length ? 'heard: ' + client.heard.slice(-3).join(', ') : 'M-Instance viewer';   // what the tab says: what this User has heard
-    document.getElementById('recent').textContent = (W ? 'W/S walk, A/D turn, Q stand up, E sit.' : 'W/S walk, A/D turn.') + (client.viewFault ? ' - VIEW: ' + client.viewFault : '');   // the last three only: the list grows with every sound heard, and would fill the screen
+    document.getElementById('recent').textContent = (inThalia ? 'Arrows: walk and turn.' : W ? 'W/S walk, A/D turn, Q stand up, E sit.' : 'W/S walk, A/D turn.') + (client.viewFault ? ' - VIEW: ' + client.viewFault : '');   // the last three only: the list grows with every sound heard, and would fill the screen
   } else {
     try { state = await (await fetch('state', { cache: 'no-store' })).json(); } catch { return; }
   }
@@ -4179,7 +4225,8 @@ async function refresh() {
         const object = shape === 'persona' ? await persona(t) : shape === 'object' ? await objectOf(t) : shape === 'room' ? room(t) : pad(t);
         object.position.set(t.X, t.Z ?? 0, -t.Y); scene.add(object);          // the axes of space - X east, Y north, Z up - to those of three.js: x east, y up, z towards the viewer (south)
         d = { object, shape, target: new THREE.Vector3(t.X, t.Z ?? 0, -t.Y) }; drawn.set(t.ID, d);
-      } finally { loading.delete(t.ID); }
+      } catch (e) { console.warn('not drawn yet', t.ID, e); continue; }      // the others are drawn all the same; this one at a later refresh
+      finally { loading.delete(t.ID); }
     }
     d.target.set(t.X, (t.Z ?? 0) + (isRoom ? 0.06 : 0), -t.Y);
     d.yaw = t.Yaw ?? null;
