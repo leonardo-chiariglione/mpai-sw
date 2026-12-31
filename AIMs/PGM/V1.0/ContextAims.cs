@@ -150,7 +150,10 @@ public sealed class CxtAim : PgmAim
             // the scene of the sound: what Audio Scene Enhancement gave, or the one Audio Object
             JsonObject Heard(Session of) => Descriptors(of, new JsonObject { ["EntityID"] = cls.ToLowerInvariant() + "-" + id, ["ASDItemID"] = id, ["AudioObject"] = audio.DeepClone() }, LastAudioScene);
             LastAudioEvent = (cls, id, why);
-            if (cls is AudioEvents.Bell or AudioEvents.Knock && !(_watch is { } w0 && WatchedEvent(w0) == cls)) _soundCxd = Heard(Session.Of(audio));
+            // a sound Audio Instance Identification has named (YAMNet: "dog-<id>", "music-<id>") is told as context too; one nobody could name, and silence, are not
+            var named = (LastAudioScene?["Entities"] as JsonArray ?? []).Any(e => (string?)e?["EntityID"] is { } entity
+                && !entity.StartsWith(AudioEvents.Other, StringComparison.OrdinalIgnoreCase) && !entity.StartsWith(AudioEvents.Silence, StringComparison.OrdinalIgnoreCase));
+            if ((cls is AudioEvents.Bell or AudioEvents.Knock || named) && !(_watch is { } w0 && WatchedEvent(w0) == cls)) _soundCxd = Heard(Session.Of(audio));
             if (_watch is { } watch && WatchedEvent(watch) == cls)
             {
                 _watch = null;

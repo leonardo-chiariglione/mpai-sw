@@ -9,7 +9,7 @@ namespace Mpai.Aif.Tests;
 
 // AUDIO SCENE ENHANCEMENT (PGM-ASE) AND ITS SUB-AIMS (N-107, 2026-12-31): through their Ports, each Data checked against its published schema; on a Controller; and inside Context Description.
 [Trait("Group", "Fast")]
-public class AudioSceneEnhancementTests
+public class AudioSceneEnhancementTests(Xunit.Abstractions.ITestOutputHelper output)
 {
     private const string Ase = "1PGM-ASE-V1.0-I01", Aea = "1PGM-AEA-V1.0-I01", Aii = "1PGM-AII-V1.0-I01", Asm = "1PGM-ASM-V1.0-I01", Eam = "1PGM-EAM-V1.0-I01", Cxt = "1PGM-CXT-V1.0-I01";
     private const string Bao = "OSD-BAO-V1.5", Bas = "OSD-BAS-V1.5", Ead = "OSD-EAD-V1.5", Ucc = "PGM-UCC-V1.0", Dom = "PGM-DOM-V1.0", Ihi = "PGM-IHI-V1.0";
@@ -219,6 +219,35 @@ public class AudioSceneEnhancementTests
         Assert.Equal("Speech", (string)entity["AudioObject"]!["BasicAudioObjectProperties"]!["BasicAudioObjectIdentifier"]!["InstanceIdentifier"]!);
         Assert.Equal("produced", (string)given[Ucc]["AudioOutcome"]!["PropertyFulfilment"]!["ObjectIdentifiers"]!);
         Assert.Equal("bell-b1", (string)(await Give(ase, Sound("b1", Bell())))[Ead]["Entities"]![0]!["EntityID"]!);      // a bell stays a Bell
+    }
+
+    // The A-User has YAMNet: Context Description, started by the Controller on its Metadata alone, is given the model its AccessSources declare, and tells what it hears by name.
+    [SkippableTheory]
+    [InlineData("Music/guitar-el-noi-de-la-mare.wav")]
+    [InlineData("Music/piano-beethoven-op101.wav")]
+    [InlineData("Music/piano-orchestra-mozart-k595.wav")]
+    [InlineData("Music/voice-zappatore.wav")]
+    [InlineData("Music/trnecek-op77.wav")]
+    public void TheAUserNamesTheSoundsItHears(string file)
+    {
+        var wav = Path.Combine(Repository.Root, "Test", "Data", file.Replace('/', Path.DirectorySeparatorChar));
+        Skip.IfNot(File.Exists(wav), wav + " is not there");
+        var folder = Path.Combine(Path.GetTempPath(), "pgm-cxt-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try
+        {
+            foreach (var aim in new[] { Cxt, Ase, "1PGM-ASD-V1.0-I01", Aea, Aii, Asm, Eam }) File.Copy(Path.Combine(Repository.Amds, aim + ".json"), Path.Combine(folder, aim + ".json"));
+            var settings = Path.Combine(folder, "settings.json"); File.WriteAllText(settings, "{}");
+            using var api = new ControllerApi(folder, settings, store => new PgmProvider(store));
+            Assert.Equal(AifError.OK, api.StartFlow(Cxt, out var module));
+            Assert.Equal(AifError.OK, api.InputWrite(module, Bao, 1, Sound("m1", Pcm(Read16k(wav))).ToJsonString(), 5000));
+            var cxd = api.OutputRead(module, "PGM-CXD-V1.0", 1, 30000);
+            Assert.Equal(AifError.OK, cxd.Error);
+            var entity = JsonNode.Parse(cxd.Json!)!["EnhancedAudioSceneDescriptors"]!["Entities"]![0]!;
+            output.WriteLine($"{file}: {(string?)entity["EntityID"]} {entity["AudioObject"]?["BasicAudioObjectProperties"]?["BasicAudioObjectIdentifier"]?.ToJsonString()}");
+            Assert.Matches("^(music|guitar|piano|acoustic guitar|musical instrument|singing|opera|plucked string instrument|classical music|orchestra|keyboard)", (string)entity["EntityID"]!);
+        }
+        finally { try { Directory.Delete(folder, recursive: true); } catch (IOException) { } }
     }
 
     // The first channel of a 16 bit PCM WAV, at 16 kHz (linear), 4 s at most.
