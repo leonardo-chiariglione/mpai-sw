@@ -110,6 +110,7 @@ var map = CityMap.Of(world, env, WithHome(geometryPlaces), entrances);
 var sq = world["square"]!; var square = (string)sq["id"]!;
 var origins = new Dictionary<string, (double X, double Y)> { [square] = ((double)sq["x"]!, (double)sq["y"]!), [ProvingGround.ID] = (ex, ey) };
 var pgBounds = env["bounds"]!.AsArray().Select(v => (double)v!).ToArray();
+var inTheRoad = false;
 string LocOf((double X, double Y, double Yaw) p) => p.X >= pgBounds[0] && p.X <= pgBounds[2] && p.Y >= pgBounds[1] && p.Y <= pgBounds[3] ? ProvingGround.ID : square;
 string Place(string name) => map.WayPoints.FirstOrDefault(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase))?.Id
                              ?? throw new ArgumentException($"no place {name} on the map: {string.Join(", ", map.WayPoints.Where(w => w.Name is not null).Select(w => w.Name))}");
@@ -383,6 +384,68 @@ Console.WriteLine($"Traffic lights on the Route: {(stops.Count == 0 ? "none" : s
 return stops;
 }
 var stops = StopsOnRoute();
+// SOMEBODY IN THE ROAD (2026-12-31: a taxi drove through a person): twice a second, on the way, the CAV asks MMM Geometry who or what stands on the next Look metres of its lane - cars tell where they
+// are themselves - and is shown it as it is shown a red light: a line it stops at, which goes when they go.
+const string InTheRoad = "in-the-road"; const double Look = 50;
+var watching = Task.Run(async () =>
+{
+    while (!moving.IsCancellationRequested)
+    {
+        try
+        {
+            double front = 0; List<(double X, double Y)>? way = null;
+            lock (sim)
+                if (sim.EgoSpeed > 0.05 || sim.StopLines.ContainsKey(InTheRoad) || sim.EgoS > startedAt + 0.5)
+                {
+                    front = sim.EgoS + Simulation.VehicleLength / 2; way = [];
+                    for (var s = front; s <= Math.Min(front + Look, sim.Path.Length); s += 5) { var (e, n, h, _) = sim.Path.At(s); way.Add((e + Math.Sin(h) * RoadMap.LaneWidth / 2, n - Math.Cos(h) * RoadMap.LaneWidth / 2)); }
+                }
+            if (way is { Count: >= 2 } && await SpatialServices.AskForAsync(process, $"way {vehicle} " + string.Join(' ', way.Select(w => FormattableString.Invariant($"{w.X:0.#} {w.Y:0.#}")))) is { } said)
+            {
+                if ((double?)said["At"] is { } at)
+                {
+                    lock (sim) sim.StopLines[InTheRoad] = front + at - 1;
+                    if (!inTheRoad) Console.WriteLine($"  somebody or something is on the road, {at:0} m ahead: stop"); inTheRoad = true;
+                }
+                else if (sim.StopLines.TryRemove(InTheRoad, out _) || inTheRoad) { Console.WriteLine("  the road ahead is free again: go"); inTheRoad = false; }
+            }
+        }
+        catch (Exception e) when (e is not OperationCanceledException) { Console.WriteLine($"Who is on the road could not be asked: {e.Message}"); await Task.Delay(1000); }
+        await Task.Delay(250);
+    }
+});
+// WHAT HOLDS THE CAV ON ITS LEG (2026-12-31, Trajectory.cs): a red light of its Route, an order to stop, or whoever is really within Look metres of the road ahead - asked of MMM Geometry, which says
+// whether a car can stand at each point of it. Where there is none of these, what the CAV believes to be there is not: the lines it stopped at are taken away, and for a few seconds its driving leaves
+// out the objects on the stretch found empty.
+const double LookAhead = 16;
+(double East, double North)[] empty = []; var emptyUntil = 0L;
+Mpai.Cav.Ams.FullEnvironmentDescription.NotThere = (x, y) => Environment.TickCount64 < Volatile.Read(ref emptyUntil) && empty.Any(e => Math.Sqrt((e.East - x) * (e.East - x) + (e.North - y) * (e.North - y)) < 2.5)
+    && !sim.StopLines.Values.Any(s => sim.Path.At(s) is var at && Math.Sqrt((x - at.East) * (x - at.East) + (y - at.North) * (y - at.North)) < 8);      // but not a line that is there: a light turned red meanwhile
+async Task<(string What, bool There)> WhatHolds()
+{
+    double ego; List<(string Key, double Ahead)> lines; (double X, double Y, double Yaw)[] road;
+    lock (sim)
+    {
+        ego = sim.EgoS; lines = sim.StopLines.Select(l => (l.Key, l.Value - ego - Simulation.VehicleLength / 2)).Where(l => l.Item2 is > -3 and < 20).OrderBy(l => l.Item2).ToList();
+        road = Enumerable.Range(1, (int)(LookAhead / 2)).Select(k => ego + 2 * k).Where(s => s <= sim.Path.Length).Select(s =>
+        {
+            var (e, n, h, _) = sim.Path.At(s); var yaw = (h * 180 / Math.PI - 90 + 540) % 360 - 180;
+            return (e + Math.Sin(h) * RoadMap.LaneWidth / 2, n - Math.Cos(h) * RoadMap.LaneWidth / 2, yaw);      // the lane on the right, as Pose has it
+        }).ToArray();
+    }
+    if (lines.FirstOrDefault(l => stops.Any(st => $"{st.Signal}@{st.S:0}" == l.Key)) is { Key: not null } light) return ($"the red light {light.Key[..light.Key.IndexOf('@')]}", true);
+    if (ride.StopAsked || lines.Any(l => l.Key == "passenger-stop")) return ("an order to stop", true);
+    if (sim.StopLines.ContainsKey(InTheRoad)) return ("somebody or something on its road", true);
+    foreach (var (x, y, yaw) in road)
+    {
+        var said = await SpatialServices.AskForAsync(process, FormattableString.Invariant($"clear {x:0.##} {y:0.##} {yaw:0.##} {vehicle}"));
+        if (said is null) return ("something: MMM Geometry does not say what", true);
+        if ((bool?)said["Clear"] != true) return ("somebody or something on its road", true);
+    }
+    foreach (var l in lines) sim.StopLines.TryRemove(l.Key, out _);
+    empty = road.Select(p => (p.X, p.Y)).ToArray(); Volatile.Write(ref emptyUntil, Environment.TickCount64 + 6000);
+    return (lines.Count > 0 ? $"a line left there ({lines[0].Key})" : "something its sensing believes to be there", false);
+}
 // THE MMM'S RED LIGHTS STAY IN THE MMM (2026-12-30: CAV-TEC does not support red lights): a red light is a car standing at its line to the CAV's sensing; it is not told to the other CAVs.
 var lightsAt = new System.Collections.Concurrent.ConcurrentDictionary<string, long>();      // a line, and when it last held the CAV (the sensing keeps it a little longer)
 Mpai.Cav.Ams.FullEnvironmentDescription.NotARoadUser = (x, y) =>
@@ -425,7 +488,12 @@ var reading = Task.Run(async () =>
             if (now != told) Console.WriteLine($"The Proving Ground: {now}."); told = now;
         }
         var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().ToList() ?? [];
-        foreach (var (signal, s) in stops)
+        // THE LIGHTS OF A ROUTE NOT TAKEN HOLD NOBODY (2026-12-31): when the Route changed while a light of the old one was red, its stop line stayed, at the same distance along the new Route, and
+        // nothing took it away: the CAV stood before it for good (to the Park, since 2026-11-29: "stands 14-15 m before J3").
+        var lights = stops;
+        foreach (var key in sim.StopLines.Keys)
+            if (key.StartsWith("Signal-", StringComparison.Ordinal) && !lights.Any(l => $"{l.Signal}@{l.S:0}" == key) && sim.StopLines.TryRemove(key, out _)) { Console.WriteLine($"  {key}: not on this Route, its line is taken away"); holding.Remove(key); committed.Remove(key); }
+        foreach (var (signal, s) in lights)
         {
             var key = $"{signal}@{s:0}";
             var colour = (string?)things.FirstOrDefault(x => (string?)x["ID"] == signal)?["Properties"]?["Signal"] ?? "Green";
@@ -698,6 +766,14 @@ async Task TakeWhoIsOnBoard()
                 (double East, double North) here; lock (sim) { byRoad = sim.Path.Length - sim.EgoS; here = (sim.Mechanics!.East, sim.Mechanics!.North); }
                 var across = Math.Sqrt(Math.Pow(end.East - here.East, 2) + Math.Pow(end.North - here.North, 2));
                 if (byRoad > 100 && byRoad > 3 * across) await Announce($"{to} is {across:0} m from here, but by road it is {byRoad:0} m.");
+                // what really holds the car is said once it has lasted: a light needs no words, it was said already
+                var saidWaiting = false;
+                async Task Waits(string by, int seconds)
+                {
+                    if (saidWaiting || seconds < 30 || by.StartsWith("the red light", StringComparison.Ordinal) || by == "an order to stop") return;
+                    saidWaiting = true; const string words = "Somebody or something is on the road in front of me. I am waiting for it to go.";
+                    if (ride.Riders.IsEmpty) { if (ride.Alone is { } sentBy) await ride.Tell(process, sentBy, new JsonObject { ["Say"] = words }); } else await Announce(words);
+                }
                 void Halt(string why) { Console.WriteLine($"The CAV stops: {why}."); ride.StopAsked = true; lock (sim) sim.StopLines["passenger-stop"] = sim.EgoS + sim.EgoSpeed * sim.EgoSpeed / (2 * Hard) + 3; }
                 if (Trajectory.Fault(map, route, Place(to)) is { } fault) { Halt($"the trajectory to {to} is not good: {fault}"); await Announce("I cannot drive that route on my map, so I am stopping here."); }
                 else
@@ -705,7 +781,7 @@ async Task TakeWhoIsOnBoard()
                     var workflow = Trajectory.Workflow(route);
                     Console.WriteLine($"The trajectory to {to} as a Workflow, checked:\n{workflow}");
                     var until = following.Token;
-                    _ = Task.Run(async () => { try { await Trajectory.CarryOutAsync(workflow, map, () => latest, Halt, until); } catch (OperationCanceledException) { } catch (Exception e) { Halt($"its trajectory Workflow failed: {e.Message}"); } });
+                    _ = Task.Run(async () => { try { await Trajectory.CarryOutAsync(workflow, map, () => latest, () => { lock (sim) return sim.EgoSpeed; }, WhatHolds, Waits, Halt, until); } catch (OperationCanceledException) { } catch (Exception e) { Halt($"its trajectory Workflow failed: {e.Message}"); } });
                 }
             }
         }

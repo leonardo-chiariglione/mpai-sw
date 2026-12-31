@@ -20,6 +20,8 @@ namespace Mpai.Mmm.Client;
 //   "free <M-Location> <x> <y>" - the place nearest to that point (metres of the world) where one can stand without standing in somebody else (MMM Geometry, N-108, 2026-12-31);
 //   "clear <x> <y> <yaw> [car]" - whether a car can stand there, facing that way, without standing in a Persona, another car or a thing (MMM Geometry, W59, 2026-12-31); the car named is the one the
 //                                asker drives: it, and who sits in it, are not in its own way;
+//   "way [car] <x> <y> <x> <y> ..." - how far along those points (metres) the first Persona or thing stands in the way of a car that goes along them, cars apart: each CAV tells where it is
+//                                (MMM Geometry, 2026-12-31); who or what it is, is not told;
 //   "doors"                    - the doors of the rooms, where each is and what it is between (MMM Geometry for a front door, Building Management inside);
 //   "plan"                     - the rooms the asker may know, where each is, its seats and whether another sits on each (Building Management);
 //   "done <answer>"            - the answer has been read: it is dropped (for a Process that cannot drop it itself).
@@ -285,6 +287,40 @@ public static class Spatial
         return new JsonObject { ["Clear"] = ClearForCar(m, id => id == car || aboard.Contains(id) || m.HeldBy(asker, id), x, y, yaw) };
     }
 
+    // WHO STANDS IN THE ROAD (2026-12-31: a taxi drove through a person): a CAV of the MMM senses the red lights and is told of the other CAVs, and knew nothing of the Personae. InTheWay: half the width
+    // a car sweeps and half a body, with something to spare for one that is stepping in.
+    public const double InTheWay = 1.6;
+    public static double? FirstInTheWay(MInstance m, Func<string, bool> own, string? car, IReadOnlyList<(double X, double Y)> way)
+    {
+        var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList(); double? first = null;
+        foreach (var t in things)
+        {
+            if ((string?)t["ID"] is not { } id || t["At"] is null || (string?)t["Kind"] is not ("Persona" or "Object") || own(id)
+                || System.Text.RegularExpressions.Regex.IsMatch(id, @"^(Taxi-\d+|CAV-.+-Vehicle)$") || CarAround(things, t) is not null) continue;      // whoever sits in a car is in the car
+            var (x, y) = (Number(t["X"]), Number(t["Y"])); var half = t["Footprint"] is JsonArray { Count: 2 } f ? Math.Max(Number(f[0]), Number(f[1])) / 2 : 0;
+            for (double i = 0, gone = 0; i + 1 < way.Count; i++)
+            {
+                var (a, b) = (way[(int)i], way[(int)i + 1]); var (dx, dy) = (b.X - a.X, b.Y - a.Y); var length = Math.Sqrt(dx * dx + dy * dy);
+                if (length > 0.01)
+                {
+                    var along = ((x - a.X) * dx + (y - a.Y) * dy) / length; var across = Math.Abs((x - a.X) * dy - (y - a.Y) * dx) / length;
+                    if (along >= -0.3 && along <= length + 0.3 && across < InTheWay + half && Math.Max(0, gone + along - half) is var at && (first is null || at < first)) first = at;
+                    gone += length;
+                }
+            }
+        }
+        return first;
+    }
+    public static JsonObject? Way(MInstance m, string asker, string what)
+    {
+        var part = what.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList(); string? car = null;
+        if (part.Count % 2 == 1) { car = part[0]; part.RemoveAt(0); }
+        if (part.Count is < 4 or > 24) return null;
+        var way = new List<(double, double)>();
+        for (var i = 0; i < part.Count; i += 2) { if (!Place(part[i] + " " + part[i + 1], out var x, out var y)) return null; way.Add((x, y)); }
+        return new JsonObject { ["At"] = FirstInTheWay(m, id => id == car || m.HeldBy(asker, id), car, way) is { } at ? Math.Round(at, 1) : null };
+    }
+
     private static double Far(double ax, double ay, double bx, double by) => Math.Sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
 
     // THE DOORS OF THE ROOMS (N-105): where each is, and what it is between. To one that may know the door, or the room it leads into.
@@ -341,6 +377,7 @@ public static class Spatial
         : verb == "destination" && service != Items ? Destination(m, world, asker, what)
         : verb == "free" && service != Items ? Free(m, world, asker, what)
         : verb == "clear" && service != Items ? Clear(m, asker, what)
+        : verb == "way" && service != Items ? Way(m, asker, what)
         : verb == "doors" && service != Items ? Doors(m, world, asker)
         : verb == "plan" && service != Items ? Plan(m, world, asker)
         : verb == "inside" && service != Items && Place(what, out var ix, out var iy) ? Inside(m, world, asker, ix, iy)

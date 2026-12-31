@@ -234,6 +234,9 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
     // and not what stands in the M-Instance without being a road user (NotARoadUser: the MMM's red lights, which CAV-TEC has no part in). Null where there is none.
     private readonly Dictionary<string, long> answeredAt = new(StringComparer.Ordinal);
     public static Func<double, double, bool>? NotARoadUser { get; set; }
+    // NOTHING IS THERE (2026-12-31): where whoever runs the CAV has made sure, by another source than this CAV's sensing (in the MMM, MMM Geometry), that a place is empty, an object this CAV believes
+    // to be there is left out of what it drives by. Null: nobody says so, and everything sensed is kept.
+    public static Func<double, double, bool>? NotThere { get; set; }
     public JsonObject? Answer(JsonNode request, JsonObject fed)
     {
         var st = request["Message"]?["ULocation"]?["LocationObjectSpaceTime"];
@@ -319,6 +322,7 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
             if (p is null) continue;
             // Ahead X and left Y of the CAV, turned to the map's frame.
             var (x, y) = (east + p.Value.X * Math.Cos(heading) - p.Value.Y * Math.Sin(heading), north + p.Value.X * Math.Sin(heading) + p.Value.Y * Math.Cos(heading));
+            if (NotThere?.Invoke(x, y) == true) continue;
             var placed = AmsTypes.Match(map!, x, y, heading);
             var entry = new JsonObject { ["BasicEnvironmentObject"] = o!.DeepClone(), ["Source"] = "Ego" };
             if (placed is { } q) entry["Placement"] = AmsTypes.Placement(q.Segment, q.Along, AmsTypes.LaneOf(q.Left - (ego?.Left ?? 0)));

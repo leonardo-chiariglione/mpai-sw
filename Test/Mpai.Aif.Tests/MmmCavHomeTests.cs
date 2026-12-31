@@ -54,6 +54,28 @@ public class MmmCavHomeTests
         finally { Meeting.Reset(); }
     }
 
+    // WHO STANDS IN THE ROAD of a CAV (2026-12-31: a taxi drove through a person): how far ahead the first one is; not one on the pavement, not another car, not who sits in a car.
+    [Fact]
+    public void ACavIsToldHowFarAheadSomebodyStandsInTheRoad()
+    {
+        try
+        {
+            var m = new MInstance(Repository.Schemas);
+            World.Setup(m, Repository.Root);
+            var sq = World.Load(Repository.Root)["square"]!; var (sx, sy) = ((double)sq["x"]!, (double)sq["y"]!);
+            m.AddUser("Chair", "human-c"); m.AddUser("CAV-X", "human-x");
+            void Put(string id, double x, double y, string kind = "Persona") => m.AddItem(id, "OSD-3DO-V1.5", "Chair", "MVS", x - sx, y - sy, kind: kind);
+            double? Ahead() => (double?)Spatial.Way(m, "CAV-X", "CAV-X-Vehicle -9 -20 -9 -40 11 -40")!["At"];      // south 20 m, then east 20 m
+            Assert.Null(Ahead());
+            Put("OnThePavement", -6, -30); Put("CAV-Y-Vehicle", -9, -25, "Object"); Put("Seated", -8.6, -25.7);
+            Assert.Null(Ahead());
+            Put("Later", 3, -40.5); Assert.Equal(32, Ahead()!.Value, 0.2);
+            Put("Sooner", -10, -32); Assert.Equal(12, Ahead()!.Value, 0.2);
+            Assert.Null(Spatial.Way(m, "CAV-X", "1 2"));
+        }
+        finally { Meeting.Reset(); }
+    }
+
     [Fact]
     public void AStrangersCavIsSentToItsOwnersHome_AndACavIsGivenNoHome()
     {
