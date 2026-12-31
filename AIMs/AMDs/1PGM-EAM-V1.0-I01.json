@@ -11,14 +11,6 @@
   "InternalTypes": [],
   "ExternalPorts": [
     {
-      "Name": "AudioObject",
-      "Direction": "Input",
-      "DataType": "OSD-BAO-V1.5",
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "AudioSceneDescriptors",
       "Direction": "Input",
       "DataType": "OSD-BAS-V1.5",
@@ -43,9 +35,117 @@
       "IsRemote": false
     },
     {
-      "Name": "SalienceResults",
+      "Name": "RankedAudioObjects",
       "Direction": "Input",
-      "DataType": "PGM-SAR-V1.0",
+      "DataType": "PGM-RAO-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioCXTResponseAII",
+      "Direction": "Input",
+      "DataType": "PGM-UCC-V1.0",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioCXTResponseASD",
+      "Direction": "Input",
+      "DataType": "PGM-UCC-V1.0",
+      "PortNumber": 2,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioCXTResponseASM",
+      "Direction": "Input",
+      "DataType": "PGM-UCC-V1.0",
+      "PortNumber": 3,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioCXTResponseAEA",
+      "Direction": "Input",
+      "DataType": "PGM-UCC-V1.0",
+      "PortNumber": 4,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioDomainRequestAII",
+      "Direction": "Input",
+      "DataType": "PGM-DOM-V1.0",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioDomainRequestASD",
+      "Direction": "Input",
+      "DataType": "PGM-DOM-V1.0",
+      "PortNumber": 2,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioDomainRequestASM",
+      "Direction": "Input",
+      "DataType": "PGM-DOM-V1.0",
+      "PortNumber": 3,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioDomainRequestAEA",
+      "Direction": "Input",
+      "DataType": "PGM-DOM-V1.0",
+      "PortNumber": 4,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioInteractionHistoryRequestAII",
+      "Direction": "Input",
+      "DataType": "PGM-IHI-V1.0",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioInteractionHistoryRequestASD",
+      "Direction": "Input",
+      "DataType": "PGM-IHI-V1.0",
+      "PortNumber": 2,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioInteractionHistoryRequestASM",
+      "Direction": "Input",
+      "DataType": "PGM-IHI-V1.0",
+      "PortNumber": 3,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AudioInteractionHistoryRequestAEA",
+      "Direction": "Input",
+      "DataType": "PGM-IHI-V1.0",
+      "PortNumber": 4,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false

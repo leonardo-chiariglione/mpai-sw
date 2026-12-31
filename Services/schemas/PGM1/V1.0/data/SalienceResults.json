@@ -1,7 +1,7 @@
 { "$schema":                        "https://json-schema.org/draft/2020-12/schema",
   "$id":                            "https://services.mpai.community/schemas/PGM1/V1.0/data/SalienceResults.json",
   "title":                          "Salience Results V1.0",
-  "description":                    "The Ranked Audio Objects and the Filtered Salient Audio Objects produced by Audio Salience Mapping, as received by Enhanced Audio Multiplexing.",
+  "description":                    "The Ranked Audio Objects produced by Audio Salience Mapping, as kept in the Interaction History.",
   "type":                           "object",
   "additionalProperties":           false,
   "required":                       [ "Header", "MInstance", "UEnvironment", "SessionID", "SalienceResultsID", "SalienceResultsTime", "RankedAudioObjects" ],
@@ -15,6 +15,5 @@
     "SalienceResultsID":            { "type": "string", "description": "Identifier of this instance." },
     "SalienceResultsTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "RankedAudioObjects":           { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/RankedAudioObjects.json" },
-    "FilteredSalientAudioObjects":  { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/FilteredSalientAudioObjects.json" },
     "DataXMData":                   { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                { "type": "string", "maxLength": 2048 } } }

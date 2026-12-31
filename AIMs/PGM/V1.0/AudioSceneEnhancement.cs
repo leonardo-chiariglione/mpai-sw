@@ -10,15 +10,15 @@ namespace Mpai.Pgm;
 
 // PGM-ASE-V1.0 - AUDIO SCENE ENHANCEMENT and four of its Sub-AIMs (the fifth, Audio Scene Description, is AsdAim in AudioEvents.cs). N-107, 2026-12-31.
 //
-//   Audio Object -> ASD -> Audio Scene Descriptors -> AEA (Acoustic Profile), AII (Audio Object Types) -> ASM (ranking, what is retained) -> EAM -> Enhanced Audio Scene Descriptors
+//   Audio Object -> ASD -> Audio Scene Descriptors -> AEA (Acoustic Profile), AII (Audio Object Types) -> ASM (Ranked Audio Objects) -> EAM -> Enhanced Audio Scene Descriptors
 //
 // The specification says what goes in and out of each and leaves the methods to the implementer; the methods used are said at each AIM.
-// REQUESTS TO DOMAIN ACCESS AND PRIVATE STORAGE are made only when the Request of A-User Control allows them (DomainPolicy.Query, Storage). A Port carries one Data at a time, so of
-// the Sub-AIMs that have an Audio Domain Request it is Audio Instance Identification that issues it; what is to be written to Private Storage is put by ASE in one Request.
+// REQUESTS TO DOMAIN ACCESS AND PRIVATE STORAGE are made only when the Request of A-User Control allows them (DomainPolicy.Query, Storage). As the figure of PGM-ASE has it (2026-12-31), each
+// Sub-AIM gives its Responses and its Requests to Enhanced Audio Multiplexing, and only that AIM gives them out of the Composite. Audio Instance Identification is the one that asks Domain Access.
 // A Response of theirs is used from the next Audio Object on ("in general during a subsequent processing cycle").
 internal static class AudioScene
 {
-    public const string Bao = "OSD-BAO-V1.5", Bas = "OSD-BAS-V1.5", Ead = "OSD-EAD-V1.5", Acp = "CAE-ACP-V1.0", Aot = "PGM-AOT-V1.0", Rao = "PGM-RAO-V1.0", Fsa = "PGM-FSA-V1.0",
+    public const string Bao = "OSD-BAO-V1.5", Bas = "OSD-BAS-V1.5", Ead = "OSD-EAD-V1.5", Acp = "CAE-ACP-V1.0", Aot = "PGM-AOT-V1.0", Rao = "PGM-RAO-V1.0",
                         Sar = "PGM-SAR-V1.0", Dom = "PGM-DOM-V1.0", Ihi = "PGM-IHI-V1.0";
 
     // The Audio Objects a scene carries, each with its identifier.
@@ -70,6 +70,40 @@ internal static class AudioScene
         return q;
     }
 
+    // The Sub-AIMs whose Responses and Requests Enhanced Audio Multiplexing takes, by Port Number (from 1): AII, ASD, ASM, AEA.
+    public const int FromAii = 1, FromAsd = 2, FromAsm = 3, FromAea = 4;
+
+    // The Responses of the Sub-AIMs to one Request, as one: the properties each speaks of, together; missing where one is missing; failed where one failed.
+    public static JsonObject? Merged(IReadOnlyList<JsonObject> responses)
+    {
+        if (responses.Count == 0) return null;
+        if (responses.FirstOrDefault(r => (string?)r["AudioOutcome"]?["Outcome"] == "failed") is { } failed) return (JsonObject)failed.DeepClone();
+        var one = (JsonObject)(responses.FirstOrDefault(r => (string?)r["AudioOutcome"]?["Outcome"] == "partial") ?? responses[0]).DeepClone();
+        var fulfilment = new JsonObject();
+        foreach (var response in responses)
+            foreach (var (property, done) in response["AudioOutcome"]?["PropertyFulfilment"] as JsonObject ?? []) fulfilment[property] = done?.DeepClone();
+        if (fulfilment.Count > 0) one["AudioOutcome"]!["PropertyFulfilment"] = fulfilment;
+        var missing = responses.Select(r => (string?)r["Reason"]?["Description"]).OfType<string>().Where(d => d.StartsWith(NotProduced, StringComparison.Ordinal)).Select(d => d[NotProduced.Length..]).ToList();
+        if (missing.Count > 0) one["Reason"]!["Description"] = NotProduced + string.Join(", ", missing);
+        return one;
+    }
+
+    private const string NotProduced = "not produced: ";
+
+    // The Requests of the Sub-AIMs to Private Storage, as one: what each writes and reads.
+    public static JsonObject? MergedHistory(IReadOnlyList<JsonObject> requests)
+    {
+        if (requests.Count == 0) return null;
+        var one = (JsonObject)requests[0].DeepClone();
+        one["ExchangeID"] = PgmAim.NewId("ihi"); one["SourceAIM"] = EamAim.Source;
+        foreach (var what in new[] { "Write", "Read" })
+        {
+            var all = requests.SelectMany(r => r[what] as JsonArray ?? []).Select(x => x!.DeepClone()).ToArray();
+            if (all.Length > 0) one[what] = new JsonArray(all); else one.Remove(what);
+        }
+        return one;
+    }
+
     // The Response to a Request: for each property the Request asks for and this AIM can speak of, whether it was produced.
     public static JsonObject Response(JsonObject? rq, IReadOnlyDictionary<string, bool> produced, string? failure = null)
     {
@@ -87,7 +121,7 @@ internal static class AudioScene
         if (fulfilment.Count > 0) outcome["PropertyFulfilment"] = fulfilment;
         rs["Outcome"] = failure is not null ? "not_achieved" : missing.Count > 0 ? "achieved_differently" : "achieved";
         if (failure is not null) rs["Reason"] = new JsonObject { ["Code"] = "no_signal", ["Description"] = failure };
-        else if (missing.Count > 0) rs["Reason"] = new JsonObject { ["Code"] = "insufficient_data", ["Description"] = "not produced: " + string.Join(", ", missing) };
+        else if (missing.Count > 0) rs["Reason"] = new JsonObject { ["Code"] = "insufficient_data", ["Description"] = NotProduced + string.Join(", ", missing) };
         rs["AudioOutcome"] = outcome;
         return rs;
     }
@@ -100,12 +134,12 @@ internal static class AudioScene
 // "missing" in the Response; no value is made up.
 public sealed class AeaAim : PgmAim
 {
-    private readonly string _scene, _request, _domainIn, _historyIn, _profile, _response, _domainOut;
+    private readonly string _scene, _request, _domainIn, _historyIn, _profile, _response, _domainOut, _historyOut;
 
     public AeaAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _scene = In(AudioScene.Bas); _request = In(Auc.Cxt); _domainIn = In(AudioScene.Dom); _historyIn = In(AudioScene.Ihi);
-        _profile = Out(AudioScene.Acp); _response = Out(Auc.Cxt); _domainOut = Out(AudioScene.Dom);
+        _profile = Out(AudioScene.Acp); _response = Out(Auc.Cxt); _domainOut = Out(AudioScene.Dom); _historyOut = Out(AudioScene.Ihi);
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -228,7 +262,15 @@ public sealed class AiiAim : PgmAim
 
         var outputs = new List<(string, JsonNode?)> { (_types, given) };
         if (asks) outputs.Add((_response, AudioScene.Response(_rq, Produced(given))));
-        if (AudioScene.MayWrite(_rq, Category)) outputs.Add((_historyOut, AudioScene.Write(session, Source, Category, given)));
+        // what it writes to Private Storage, and what it reads back there
+        var (writes, reads) = (AudioScene.MayWrite(_rq, Category), AudioScene.MayRead(_rq, Category));
+        if (writes || reads)
+        {
+            var exchange = AudioScene.Write(session, Source, Category, given);
+            if (!writes) exchange.Remove("Write");
+            if (reads) exchange["Read"] = new JsonArray(new JsonObject { ["Category"] = Category });
+            outputs.Add((_historyOut, exchange));
+        }
         // what the classification does not know is asked of Domain Access, if the Request allows it: one object at a time, as a Port carries one Data
         if (unknown.Count > 0 && AudioScene.MayQueryDomain(_rq))
         {
@@ -260,23 +302,23 @@ public sealed class AiiAim : PgmAim
     }
 }
 
-// PGM-ASM-V1.0 - Audio Salience Mapping (not the Audio Scene Manager CAE-ASM). The Audio Objects ranked by salience, and those retained.
+// PGM-ASM-V1.0 - Audio Salience Mapping (not the Audio Scene Manager CAE-ASM). The Audio Objects ranked by salience.
 // METHOD. Three components from 0 to 1, their mean the score. Physical: the level of the loudest 0.1 s, -60 dBFS being 0 and 0 dBFS 1. Semantic: 1 for a sound that calls for attention
 // (bell, knock, alarm, speech ...), 0.5 for another. Contextual: 1 for the type that A-User Control waits for or that Domain Access calls salient, 0 for another type while one is
-// waited for, 0.5 when none is. Silence scores 0. Retained: a score above 0 and not below half the highest one (the threshold is thus adapted to the scene).
+// waited for, 0.5 when none is. Silence scores 0.
 public sealed class AsmAim : PgmAim
 {
     public const string Source = "PGM-ASM-V1.0", Category = "SalienceResults";
     private static readonly string[] Calling = ["bell", "knock", "ding-dong", "alarm", "siren", "speech", "shout", "scream", "cry", "horn", "telephone", "buzzer"];
 
-    private readonly string _scene, _profile, _types, _request, _domainIn, _historyIn, _ranked, _retained, _response, _domainOut, _historyOut;
+    private readonly string _scene, _profile, _types, _request, _domainIn, _historyIn, _ranked, _response, _domainOut, _historyOut;
     private JsonObject? _rq;
     private string[] _salient = [];                      // the classes Domain Access called salient last
 
     public AsmAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _scene = In(AudioScene.Bas); _profile = In(AudioScene.Acp); _types = In(AudioScene.Aot); _request = In(Auc.Cxt); _domainIn = In(AudioScene.Dom); _historyIn = In(AudioScene.Ihi);
-        _ranked = Out(AudioScene.Rao); _retained = Out(AudioScene.Fsa); _response = Out(Auc.Cxt); _domainOut = Out(AudioScene.Dom); _historyOut = Out(AudioScene.Ihi);
+        _ranked = Out(AudioScene.Rao); _response = Out(Auc.Cxt); _domainOut = Out(AudioScene.Dom); _historyOut = Out(AudioScene.Ihi);
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -310,49 +352,51 @@ public sealed class AsmAim : PgmAim
             ["AudioObjectID"] = o.Id, ["Rank"] = n + 1, ["SalienceScore"] = o.Score,
             ["Components"] = new JsonObject { ["Physical"] = Math.Round(o.physical, 3), ["Semantic"] = o.semantic, ["Contextual"] = o.contextual }
         }).ToArray());
-        var threshold = scored.Count == 0 ? 0 : Math.Round(scored[0].Score / 2, 3);
-        var retained = new JsonObject { ["Header"] = AudioScene.Fsa };
-        session.Stamp(retained);
-        retained["FilteredSalientAudioObjectsID"] = NewId("fsa"); retained["FilteredSalientAudioObjectsTime"] = Time();
-        retained["Threshold"] = new JsonObject { ["Value"] = threshold, ["Adaptive"] = true };
-        retained["Objects"] = new JsonArray(scored.Where(o => o.Score > 0 && o.Score >= threshold).Select(o => (JsonNode)new JsonObject { ["AudioObjectID"] = o.Id, ["SalienceScore"] = o.Score }).ToArray());
-
-        var outputs = new List<(string, JsonNode?)> { (_ranked, ranked), (_retained, retained) };
+        var outputs = new List<(string, JsonNode?)> { (_ranked, ranked) };
         if (asks) outputs.Add((_response, AudioScene.Response(_rq, Produced(true))));
-        if (AudioScene.MayWrite(_rq, Category)) outputs.Add((_historyOut, AudioScene.Write(session, Source, Category, Results(session, ranked, retained))));
+        if (AudioScene.MayWrite(_rq, Category)) outputs.Add((_historyOut, AudioScene.Write(session, Source, Category, Results(session, ranked))));
         return Done(Give(message, outputs));
     }
 
-    public static Dictionary<string, bool> Produced(bool done) => new() { ["RankedObjects"] = done, ["FilteredSalientObjects"] = done };
+    public static Dictionary<string, bool> Produced(bool done) => new() { ["RankedObjects"] = done };
 
-    // The Salience Results (PGM-SAR), which Enhanced Audio Multiplexing takes: the two outputs of Audio Salience Mapping in one Data Type.
-    public static JsonObject Results(Session session, JsonObject ranked, JsonObject retained)
+    // The Salience Results (PGM-SAR): the ranking, as it is kept in the Interaction History.
+    private static JsonObject Results(Session session, JsonObject ranked)
     {
         var o = new JsonObject { ["Header"] = AudioScene.Sar };
         session.Stamp(o);
-        o["SalienceResultsID"] = NewId("sar"); o["SalienceResultsTime"] = Time();
-        o["RankedAudioObjects"] = ranked.DeepClone(); o["FilteredSalientAudioObjects"] = retained.DeepClone();
+        o["SalienceResultsID"] = NewId("sar"); o["SalienceResultsTime"] = Time(); o["RankedAudioObjects"] = ranked.DeepClone();
         return o;
     }
 }
 
-// PGM-EAM-V1.0 - Enhanced Audio Multiplexing. What the others found, put together by Audio Object in the Enhanced Audio Scene Descriptors; it finds nothing new.
+// PGM-EAM-V1.0 - Enhanced Audio Multiplexing. What the others found, put together by Audio Object in the Enhanced Audio Scene Descriptors; it finds nothing new. Their Responses to A-User Control
+// become one, and so do their Requests to Private Storage; of their Audio Domain Requests the first is given, as a Port carries one Data at a time.
 // An Entity is named for the type of its sound ("bell-<id>"), as the AIMs of the A-User read it. The type YAMNet gave, with its score, is also the Basic Audio Object Identifier of the
 // Audio Object; the Descriptive Metadata of the scene ("Audio Event: Bell; ...") goes on as it came.
 public sealed class EamAim : PgmAim
 {
-    private readonly string _audio, _scene, _profile, _types, _salience, _enhanced, _response, _domainOut, _historyOut;
+    public const string Source = "PGM-EAM-V1.0";
+    private readonly string _scene, _profile, _types, _ranked, _enhanced, _response, _domainOut, _historyOut;
+    private readonly string[] _responses, _domains, _histories;
 
     public EamAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _audio = In(AudioScene.Bao); _scene = In(AudioScene.Bas); _profile = In(AudioScene.Acp); _types = In(AudioScene.Aot); _salience = In(AudioScene.Sar);
+        _scene = In(AudioScene.Bas); _profile = In(AudioScene.Acp); _types = In(AudioScene.Aot); _ranked = In(AudioScene.Rao);
+        string[] Each(string type) => [In(type, AudioScene.FromAii), In(type, AudioScene.FromAsd), In(type, AudioScene.FromAsm), In(type, AudioScene.FromAea)];
+        (_responses, _domains, _histories) = (Each(Auc.Cxt), Each(AudioScene.Dom), Each(AudioScene.Ihi));
         _enhanced = Out(AudioScene.Ead); _response = Out(Auc.Cxt); _domainOut = Out(AudioScene.Dom); _historyOut = Out(AudioScene.Ihi);
     }
 
     public override Task<Message> ProcessAsync(Message message)
     {
-        if (Read(message, _scene) is not { } scene) return Done(Give(message, []));
-        var types = Read(message, _types); var salience = Read(message, _salience);
+        List<JsonObject> Given(string[] ports) => ports.Select(p => Read(message, p)).OfType<JsonObject>().ToList();
+        var passed = new List<(string, JsonNode?)>
+        {
+            (_response, AudioScene.Merged(Given(_responses))), (_domainOut, Given(_domains).FirstOrDefault()), (_historyOut, AudioScene.MergedHistory(Given(_histories)))
+        };
+        if (Read(message, _scene) is not { } scene) return Done(Give(message, passed));
+        var types = Read(message, _types);
         var typed = (types?["Types"] as JsonArray ?? []).OfType<JsonObject>().GroupBy(t => (string)t["AudioObjectID"]!).ToDictionary(g => g.Key, g => g.First());
         var names = new Dictionary<string, string>();
         var entities = new JsonArray();
@@ -381,25 +425,16 @@ public sealed class EamAim : PgmAim
             ["Header"] = AudioScene.Ead, ["MInstanceID"] = (string?)scene["MInstanceID"] ?? "MI1", ["EnhancedAudioSceneDescriptorsID"] = NewId("ead"), ["EnhancedAudioSceneDescriptorTime"] = Time(),
             ["BaseASDID"] = (string?)scene["BasicAudioSceneDescriptorsID"] ?? NewId("asd"), ["Entities"] = entities
         };
-        if (salience is not null)
-        {
-            var kept = (salience["FilteredSalientAudioObjects"]?["Objects"] as JsonArray ?? []).Select(o => (string?)o?["AudioObjectID"]).ToHashSet();
-            var order = (salience["RankedAudioObjects"]?["Ranking"] as JsonArray ?? []).Select(o => (string?)o?["AudioObjectID"]).OfType<string>().Where(names.ContainsKey).ToList();
-            ead["RankedEntities"] = new JsonArray(order.Select(id => (JsonNode)names[id]).ToArray());
-            // FilteredEntities are, in the Enhanced Audio Scene Descriptors, those EXCLUDED; the Filtered Salient Audio Objects are those retained
-            ead["FilteredEntities"] = new JsonArray(order.Where(id => !kept.Contains(id)).Select(id => (JsonNode)names[id]).ToArray());
-        }
+        if (Read(message, _ranked) is { } ranked)
+            ead["RankedEntities"] = new JsonArray((ranked["Ranking"] as JsonArray ?? []).Select(o => (string?)o?["AudioObjectID"]).OfType<string>().Where(names.ContainsKey).Select(id => (JsonNode)names[id]).ToArray());
         if (Read(message, _profile) is { } profile) ead["SceneState"] = new JsonObject { ["AcousticProfile"] = profile };
         if ((string?)scene["DescrMetadata"] is { } described) ead["DescrMetadata"] = described;
 
-        // the execution status; it has no Request Port, so ASE says which Request it answers
-        var status = AudioScene.Response(null, new Dictionary<string, bool>());
-        return Done(Give(message, [(_enhanced, ead), (_response, status)]));
+        return Done(Give(message, [(_enhanced, ead), .. passed]));
     }
 }
 
-// PGM-ASE-V1.0 - Audio Scene Enhancement: the Composite of the five, connected as its Topology says. One thing the Topology does not say: Audio Salience Mapping gives the Ranked and the
-// Filtered Salient Audio Objects, Enhanced Audio Multiplexing takes the Salience Results that hold both, and nothing connects them (MKG\pending-changes.md); here ASE puts them together.
+// PGM-ASE-V1.0 - Audio Scene Enhancement: the Composite of the five, connected as its Topology says.
 public sealed class AseAim : PgmAim
 {
     private readonly string _historyIn, _audio, _request, _domainIn, _historyOut, _enhanced, _response, _domainOut;
@@ -414,48 +449,38 @@ public sealed class AseAim : PgmAim
     }
 
     // Runs a Sub-AIM on what is there of its inputs.
-    private static async Task<Message> Run(PgmAim aim, params (string DataType, JsonObject? Data)[] inputs) =>
-        await aim.ProcessAsync(new Message { Ports = inputs.Where(i => i.Data is not null).ToDictionary(i => aim.InputKey(i.DataType), i => i.Data!.ToJsonString()) });
+    private static async Task<Message> Run(PgmAim aim, params (string DataType, int PortNumber, JsonObject? Data)[] inputs) =>
+        await aim.ProcessAsync(new Message { Ports = inputs.Where(i => i.Data is not null).ToDictionary(i => aim.InputKey(i.DataType, i.PortNumber), i => i.Data!.ToJsonString()) });
 
     private static JsonObject? From(PgmAim aim, Message given, string dataType) => Read(given, aim.OutputKey(dataType));
 
     public override async Task<Message> ProcessAsync(Message message)
     {
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq)) _rq = rq;
-        // the answers of Domain Access and Private Storage: for the scenes to come
+        // the answers of Domain Access and Private Storage go to all four: for the scenes to come
         var domain = Read(message, _domainIn); var history = Read(message, _historyIn);
         if (domain is not null || history is not null)
-        {
-            await Run(_aii, (AudioScene.Dom, domain), (AudioScene.Ihi, history));
-            await Run(_asm, (AudioScene.Dom, domain), (AudioScene.Ihi, history));
-        }
+            foreach (var aim in new PgmAim[] { _asd, _aea, _aii, _asm }) await Run(aim, (AudioScene.Dom, 1, domain), (AudioScene.Ihi, 1, history));
         if (Read(message, _audio) is not { } audio) return Give(message, []);
         if ((string?)audio["BasicAudioObjectID"] is null) audio["BasicAudioObjectID"] = NewId("bao");
 
-        var scene = From(_asd, await Run(_asd, (AudioScene.Bao, audio)), AudioScene.Bas);
-        if (scene is null) return Give(message, [(_response, _rq is null ? null : AudioScene.Response(_rq, new Dictionary<string, bool>(), "the Audio Object carries no sound that can be read"))]);
-        var profile = From(_aea, await Run(_aea, (AudioScene.Bas, scene), (Auc.Cxt, _rq)), AudioScene.Acp);
-        var identified = await Run(_aii, (AudioScene.Bas, scene), (Auc.Cxt, _rq));
-        var types = From(_aii, identified, AudioScene.Aot);
-        var mapped = await Run(_asm, (AudioScene.Bas, scene), (AudioScene.Acp, profile), (AudioScene.Aot, types), (Auc.Cxt, _rq));
-        var results = From(_asm, mapped, AudioScene.Rao) is { } ranked && From(_asm, mapped, AudioScene.Fsa) is { } retained ? AsmAim.Results(Session.Of(_rq), ranked, retained) : null;
-        var ead = From(_eam, await Run(_eam, (AudioScene.Bao, audio), (AudioScene.Bas, scene), (AudioScene.Acp, profile), (AudioScene.Aot, types), (AudioScene.Sar, results)), AudioScene.Ead);
-
-        // one Response for the five: every audio property the Request can ask for, produced or missing
-        var produced = new[] { "Velocity", "Distances", "ProximityClass", "FrequencyRange", "Timbre", "Spectrogram", "Loudness" }.ToDictionary(p => p, _ => false);
-        foreach (var part in new[] { AeaAim.Produced(profile), AiiAim.Produced(types), AsmAim.Produced(results is not null) }) foreach (var (property, done) in part) produced[property] = done;
-        // one Request to Private Storage: what each of them writes
-        var writes = new[] { From(_aii, identified, AudioScene.Ihi), From(_asm, mapped, AudioScene.Ihi) }.OfType<JsonObject>().ToList();
-        if (ead is not null && AudioScene.MayWrite(_rq, "EnhancedAudioSceneDescriptors")) writes.Add(AudioScene.Write(Session.Of(_rq), "PGM-EAM-V1.0", "EnhancedAudioSceneDescriptors", ead));
-        JsonObject? stored = null;
-        if (writes.Count > 0 || AudioScene.MayRead(_rq, AiiAim.Category))
+        var described = await Run(_asd, (AudioScene.Bao, 1, audio), (Auc.Cxt, 1, _rq));
+        var scene = From(_asd, described, AudioScene.Bas);
+        Message? analysed = null, identified = null, mapped = null;
+        if (scene is not null)
         {
-            stored = new JsonObject { ["Header"] = AudioScene.Ihi, ["Mode"] = Auc.Request };
-            Session.Of(_rq).Stamp(stored);
-            stored["ExchangeID"] = NewId("ihi"); stored["ExchangeTime"] = Time(); stored["SourceAIM"] = "PGM-ASE-V1.0"; stored["Subject"] = "audio";
-            if (writes.Count > 0) stored["Write"] = new JsonArray(writes.SelectMany(w => w["Write"] as JsonArray ?? []).Select(w => w!.DeepClone()).ToArray());
-            if (AudioScene.MayRead(_rq, AiiAim.Category)) stored["Read"] = new JsonArray(new JsonObject { ["Category"] = AiiAim.Category });
+            analysed = await Run(_aea, (AudioScene.Bas, 1, scene), (Auc.Cxt, 1, _rq));
+            identified = await Run(_aii, (AudioScene.Bas, 1, scene), (Auc.Cxt, 1, _rq));
+            mapped = await Run(_asm, (AudioScene.Bas, 1, scene), (AudioScene.Acp, 1, From(_aea, analysed, AudioScene.Acp)), (AudioScene.Aot, 1, From(_aii, identified, AudioScene.Aot)), (Auc.Cxt, 1, _rq));
         }
-        return Give(message, [(_enhanced, ead), (_response, _rq is null ? null : AudioScene.Response(_rq, produced)), (_domainOut, From(_aii, identified, AudioScene.Dom)), (_historyOut, stored)]);
+        var into = new List<(string, int, JsonObject?)> { (AudioScene.Bas, 1, scene) };
+        if (analysed is not null) into.Add((AudioScene.Acp, 1, From(_aea, analysed, AudioScene.Acp)));
+        if (identified is not null) into.Add((AudioScene.Aot, 1, From(_aii, identified, AudioScene.Aot)));
+        if (mapped is not null) into.Add((AudioScene.Rao, 1, From(_asm, mapped, AudioScene.Rao)));
+        foreach (var (aim, given, number) in new (PgmAim, Message?, int)[] { (_aii, identified, AudioScene.FromAii), (_asd, described, AudioScene.FromAsd), (_asm, mapped, AudioScene.FromAsm), (_aea, analysed, AudioScene.FromAea) })
+            if (given is not null)
+                foreach (var type in new[] { Auc.Cxt, AudioScene.Dom, AudioScene.Ihi }) into.Add((type, number, From(aim, given, type)));
+        var enhanced = await Run(_eam, [.. into]);
+        return Give(message, [(_enhanced, From(_eam, enhanced, AudioScene.Ead)), (_response, From(_eam, enhanced, Auc.Cxt)), (_domainOut, From(_eam, enhanced, AudioScene.Dom)), (_historyOut, From(_eam, enhanced, AudioScene.Ihi))]);
     }
 }

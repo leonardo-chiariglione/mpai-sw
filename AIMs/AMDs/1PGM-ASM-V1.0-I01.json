@@ -67,14 +67,6 @@
       "IsRemote": false
     },
     {
-      "Name": "FilteredSalientAudioObjects",
-      "Direction": "Output",
-      "DataType": "PGM-FSA-V1.0",
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "AudioCXTResponse",
       "Direction": "Output",
       "DataType": "PGM-UCC-V1.0",

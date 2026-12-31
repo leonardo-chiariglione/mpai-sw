@@ -18,9 +18,14 @@ public sealed class AsdAim : PgmAim
 {
     private readonly string _audio, _request, _scene, _response;
 
+    // The audio properties a Request can ask for that no Sub-AIM of Audio Scene Enhancement describes: said to be missing, not left out.
+    private static readonly Dictionary<string, bool> NotDescribed = new[] { "Velocity", "Distances", "ProximityClass", "FrequencyRange", "Timbre", "Spectrogram", "Loudness" }.ToDictionary(p => p, _ => false);
+
     public AsdAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _audio = In("OSD-BAO-V1.5"); _request = In(Auc.Cxt); _scene = Out("OSD-BAS-V1.5"); _response = Out(Auc.Cxt);
+        // Domain Access and Private Storage: its method needs neither, so it asks nothing of them
+        In(AudioScene.Dom); In(AudioScene.Ihi); Out(AudioScene.Dom); Out(AudioScene.Ihi);
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -43,9 +48,8 @@ public sealed class AsdAim : PgmAim
         }
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq))
         {
-            var rs = Auc.Make(Auc.Cxt, Auc.Response, Session.Of(rq), Auc.IdOf(rq));
-            rs["Outcome"] = "achieved";
-            outputs.Add((_response, rs));
+            var heard = Read(message, _audio);
+            outputs.Add((_response, AudioScene.Response(rq, NotDescribed, heard is not null && AudioEvents.PcmOf(heard) is null ? "the Audio Object carries no sound that can be read" : null)));
         }
         return Task.FromResult(Give(message, outputs));
     }

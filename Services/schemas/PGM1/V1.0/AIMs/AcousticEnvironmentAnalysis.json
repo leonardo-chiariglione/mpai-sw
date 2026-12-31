@@ -13,7 +13,8 @@
                       {"Name": "AudioInteractionHistoryResponse", "Direction": "Input",  "DataType": "PGM-IHI-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AcousticProfile",                 "Direction": "Output", "DataType": "CAE-ACP-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AudioCXTResponse",                "Direction": "Output", "DataType": "PGM-UCC-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "AudioDomainRequest",              "Direction": "Output", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                      {"Name": "AudioDomainRequest",              "Direction": "Output", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "AudioInteractionHistoryRequest",  "Direction": "Output", "DataType": "PGM-IHI-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [ ],
 

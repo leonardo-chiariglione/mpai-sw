@@ -98,7 +98,7 @@ public class AudioSceneEnhancementTests(Xunit.Abstractions.ITestOutputHelper out
         Assert.Equal("bell-b1", (string)entity["EntityID"]!);
         Assert.Equal("b1", (string)entity["ASDItemID"]!);
         Assert.Equal(["bell-b1"], Strings(ead["RankedEntities"]));
-        Assert.Empty(ead["FilteredEntities"]!.AsArray());
+        Assert.Null(ead["FilteredEntities"]);                                             // only a ranking: nothing is left out
         Assert.Equal("Bell", AudioEvents.EventOf(ead)!.Value.Class);
         Assert.Equal(Auc.IdOf(rq), (string)given[Ucc]["RequestID"]!);
         Assert.Equal("achieved", (string)given[Ucc]["Outcome"]!);
@@ -148,24 +148,39 @@ public class AudioSceneEnhancementTests(Xunit.Abstractions.ITestOutputHelper out
         Assert.InRange((double)given[Ead]["SceneState"]!["AcousticProfile"]!["Reverberation"]![0]!["RT20"]!["Plot"]!["2D"]![0]![1]!, 0.36, 0.44);
     }
 
-    // Three sounds in one scene: ranked by salience, silence left out; what is left out is what the Enhanced Audio Scene Descriptors list as filtered.
+    // Three sounds in one scene: ranked by salience, silence last; the ranking goes from Audio Salience Mapping to Enhanced Audio Multiplexing as it is.
     [Fact]
-    public async Task SeveralObjectsAreRankedAndSilenceIsLeftOut()
+    public async Task SeveralObjectsAreRankedAndSilenceIsLast()
     {
         var scene = Scene(("quiet", Silence()), ("tone", Pcm(Enumerable.Range(0, 32000).Select(i => 0.05 * Math.Sin(i * 0.05)))), ("ring", Bell()));
         var types = (await Give(Make(Aii), scene))["PGM-AOT-V1.0"];
         Assert.Equal(["Silence", "Other", "Bell"], types["Types"]!.AsArray().Select(t => (string)t!["ObjectType"]!));
         var mapped = await Give(Make(Asm), scene, types, Request(waitFor: "Bell"));
-        var (ranked, retained) = (mapped["PGM-RAO-V1.0"], mapped["PGM-FSA-V1.0"]);
+        var ranked = mapped["PGM-RAO-V1.0"];
         Assert.Equal(["ring", "tone", "quiet"], ranked["Ranking"]!.AsArray().Select(r => (string)r!["AudioObjectID"]!));
         Assert.Equal(0, (double)ranked["Ranking"]![2]!["SalienceScore"]!);
-        Assert.DoesNotContain("quiet", retained["Objects"]!.AsArray().Select(r => (string)r!["AudioObjectID"]!));
-        var results = AsmAim.Results(new PgmAim.Session("MI1", "U1", "S1"), ranked, retained);
-        Assert.Equal("valid", PgmRig.Check(results));
-        var ead = (await Give(Make(Eam), scene, types, results))[Ead];
+        var ead = (await Give(Make(Eam), scene, types, ranked))[Ead];
         Assert.Equal(["bell-ring", "other-tone", "silence-quiet"], Strings(ead["RankedEntities"]));
-        Assert.Contains("silence-quiet", Strings(ead["FilteredEntities"]));
-        Assert.DoesNotContain("bell-ring", Strings(ead["FilteredEntities"]));
+    }
+
+    // Every connection of the Topology joins an Output Port to an Input Port the Metadata of the two AIMs declare, each Input Port of a Sub-AIM is joined, and only Enhanced Audio Multiplexing gives anything
+    // out of the Composite, as in the figure of PGM-ASE.
+    [Fact]
+    public void TheTopologyIsThatOfTheFigure()
+    {
+        JsonNode Amd(string name) => JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Amds, name + ".json")))!;
+        string PortOf(JsonNode p) => $"{(string)p["DataType"]!}#{(int?)p["PortNumber"] ?? 1}";
+        HashSet<string> Ports(string name, string direction) => Amd(name)["ExternalPorts"]!.AsArray().Where(p => (string)p!["Direction"]! == direction).Select(p => PortOf(p!)).ToHashSet();
+        var lines = Amd(Ase)["Topology"]!.AsArray().Select(l => (From: (string)l!["Output"]!["AIMInstID"]!, Given: PortOf(l["Output"]!), To: (string)l["Input"]!["AIMInstID"]!, Taken: PortOf(l["Input"]!))).ToList();
+        Assert.Equal(lines.Count, lines.Distinct().Count());
+        foreach (var l in lines)
+        {
+            Assert.Contains(l.Given, l.From == "" ? Ports(Ase, "Input") : Ports(l.From, "Output"));
+            Assert.Contains(l.Taken, l.To == "" ? Ports(Ase, "Output") : Ports(l.To, "Input"));
+        }
+        foreach (var aim in new[] { "1PGM-ASD-V1.0-I01", Aea, Aii, Asm, Eam }) Assert.Equal(Ports(aim, "Input").Order(), lines.Where(l => l.To == aim).Select(l => l.Taken).Order());
+        Assert.All(lines.Where(l => l.To == ""), l => Assert.Equal(Eam, l.From));
+        Assert.Contains((Asm, "PGM-RAO-V1.0#1", Eam, "PGM-RAO-V1.0#1"), lines);
     }
 
     [Fact]
@@ -196,11 +211,11 @@ public class AudioSceneEnhancementTests(Xunit.Abstractions.ITestOutputHelper out
     {
         var storage = new JsonObject
         {
-            ["Write"] = new JsonArray(new JsonObject { ["Category"] = "AudioObjectTypes" }, new JsonObject { ["Category"] = "SalienceResults" }, new JsonObject { ["Category"] = "EnhancedAudioSceneDescriptors" }),
+            ["Write"] = new JsonArray(new JsonObject { ["Category"] = "AudioObjectTypes" }, new JsonObject { ["Category"] = "SalienceResults" }),
             ["Read"] = new JsonArray((JsonNode)"AudioObjectTypes")
         };
         var q = (await Give(Make(Ase), Sound("b1", Bell()), Request(storage: storage)))[Ihi];
-        Assert.Equal(["AudioObjectTypes", "SalienceResults", "EnhancedAudioSceneDescriptors"], q["Write"]!.AsArray().Select(w => (string)w!["Category"]!));
+        Assert.Equal(["AudioObjectTypes", "SalienceResults"], q["Write"]!.AsArray().Select(w => (string)w!["Category"]!));
         foreach (var w in q["Write"]!.AsArray()) Assert.Equal("valid", PgmRig.Check(w!["Content"]!));
         Assert.Equal("AudioObjectTypes", (string)q["Read"]![0]!["Category"]!);
     }

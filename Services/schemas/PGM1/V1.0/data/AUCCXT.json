@@ -90,8 +90,7 @@
         "Diffusion":                         { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
         "Absorption":                        { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
         "Doppler":                           { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
-        "RankedObjects":                     { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
-        "FilteredSalientObjects":            { "type": "string", "enum": [ "required", "optional", "not_requested" ] } } },
+        "RankedObjects":                     { "type": "string", "enum": [ "required", "optional", "not_requested" ] } } },
 
       "TemporalScope":                       { "type": "object", "additionalProperties": false, "description": "Temporal scope of the processing.", "properties": {
         "Mode":                              { "type": "string", "enum": [ "instantaneous", "windowed" ] },
@@ -241,8 +240,7 @@
         "Diffusion":                         { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
         "Absorption":                        { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
         "Doppler":                           { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
-        "RankedObjects":                     { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
-        "FilteredSalientObjects":            { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] } } } } },
+        "RankedObjects":                     { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] } } } } },
 
     "VisualOutcome":                         { "type": "object", "additionalProperties": false, "required": [ "Outcome" ], "description": "Response only. Outcome of the capture and processing of the Visual.", "properties": {
       "Outcome":                             { "type": "string", "enum": [ "produced", "partial", "failed", "not_requested" ] },
@@ -337,8 +335,7 @@
         "Diffusion":                         { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
         "Absorption":                        { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
         "Doppler":                           { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
-        "RankedObjects":                     { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
-        "FilteredSalientObjects":            { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] } } } } } },
+        "RankedObjects":                     { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] } } } } } },
   "allOf":                                   [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false, "StorageOutcome": false, "GoalUnderstood": false, "ContextDescriptorsID": false, "UserPresence": false, "AudioOutcome": false, "VisualOutcome": false, "TextOutcome": false, "SpeechOutcome": false, "UserOutcome": false, "IdentityEvents": false } } },
                                                { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Goal": false, "Audio": false, "Visual": false, "Text": false, "Speech": false, "User": false, "DomainPolicy": false } } },
                                                { "then": { "required": [ "Reason" ] }, "if": { "required": [ "Mode", "Outcome" ], "properties": {
