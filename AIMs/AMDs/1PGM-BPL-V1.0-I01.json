@@ -69,6 +69,15 @@
       "IsRemote": false
     },
     {
+      "Name": "ContextDescriptors",
+      "Direction": "Input",
+      "DataType": "PGM-CXD-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
       "Name": "DomainResponse",
       "Direction": "Input",
       "DataType": "PGM-DOM-V1.0",

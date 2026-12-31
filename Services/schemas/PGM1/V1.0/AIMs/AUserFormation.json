@@ -3,7 +3,7 @@
   "AIMType":          "PGM-AUF-V1.0",
 
   "APIProfile":       "Basic",
-  "Description":      "The A-User Formation (PGM-AUF) AIM forms the Portable Avatar that utters the A-User's response and gives it in the Process Actions that use it: the Portable Avatar is the Stream of the MM-Animate of the Persona. It combines the deliberated communicative content (the Final Response produced by Basic Knowledge: the text, the Actions and the Process Actions) with the A-User State produced by Personality Alignment. The Portable Avatar expresses the A-User's Personal Status across speech, face, and body. A-User Formation is driven by the AUC-AUF Request of A-User Control. Its function is that of Response and Scene Rendering (PAF-RSR) of MPAI-PAF, to which it adds the Request and the Response of the A-User Control AIM and the taking apart of the Final Response: the Process Actions are given to A-User Control unchanged, the Communicative Functions are given a Behaviour and times on the Machine Speech by Behaviour Planning, and they and the Actions become the Animation Objects of the face and the body. The response reports, for each Communicative Function, whether it was realised. Behaviour Planning obtains from Domain Access (Domain Request and Domain Response) where the Targets and places are.",
+  "Description":      "The A-User Formation (PGM-AUF) AIM forms the Portable Avatar that utters the A-User's response and gives it in the Process Actions that use it: the Portable Avatar is the Stream of the MM-Animate of the Persona. It combines the deliberated communicative content (the Final Response produced by Basic Knowledge: the text, the Actions and the Process Actions) with the A-User State produced by Personality Alignment. The Portable Avatar expresses the A-User's Personal Status across speech, face, and body. A-User Formation is driven by the AUC-AUF Request of A-User Control. Its function is that of Response and Scene Rendering (PAF-RSR) of MPAI-PAF, to which it adds the Request and the Response of the A-User Control AIM and the taking apart of the Final Response: the Process Actions are given to A-User Control unchanged, the Communicative Functions are given a Behaviour and times on the Machine Speech by Behaviour Planning, and they and the Actions become the Animation Objects of the face and the body. The response reports, for each Communicative Function, whether it was realised. Behaviour Planning obtains from Domain Access (Domain Request and Domain Response) where the Targets and places are; the scene descriptors in the Context Descriptors validate the execution of the order to walk.",
 
   "InternalTypes":   [ ],
 
@@ -19,6 +19,7 @@
                       {"Name": "AUCAUFResponse", "Direction": "Output", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "ProcessActions", "Direction": "Output", "DataType": "MMM-PAT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "DomainResponse", "Direction": "Input", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "ContextDescriptors", "Direction": "Input", "DataType": "PGM-CXD-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "DomainRequest", "Direction": "Output", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [{"AIMType": "PGM-AOG-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
@@ -79,6 +80,7 @@
                       {"Output": {"AIMCode": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}, "Input": {"AIMCode": "PGM-FRD-V1.0", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}},
                       {"Output": {"AIMCode": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMCode": "PGM-FRD-V1.0", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}},
                       {"Output": {"AIMCode": "PGM-BPL-V1.0", "DataType": "PGM-DOM-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-DOM-V1.0"}},
+                      {"Output": {"AIMCode": "", "DataType": "PGM-CXD-V1.0"}, "Input": {"AIMCode": "PGM-BPL-V1.0", "DataType": "PGM-CXD-V1.0"}},
                       {"Output": {"AIMCode": "", "DataType": "PGM-DOM-V1.0"}, "Input": {"AIMCode": "PGM-BPL-V1.0", "DataType": "PGM-DOM-V1.0"}}],
 
   "AIMLicence":       "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",

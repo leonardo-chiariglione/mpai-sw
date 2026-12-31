@@ -3,7 +3,7 @@
   "AIMType":          "PGM-BPL-V1.0",
 
   "APIProfile":       "Basic",
-  "Description":      "The Behaviour Planning (PGM-BPL) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It receives the Communicative Functions of the Final Response and, for each function that carries no Behaviour, chooses the Behaviour that realises it on the Persona of the A-User, from the closed list of its Function and among the Behaviours of the Avatar Model; for a function that carries a Behaviour it checks that the Persona can perform it. It times every Behaviour on the words of its Anchor, aligning the Text with the Machine Speech, and gives the Communicative Functions, each with its Behaviour and its times, to Animation Object Generation. It is driven by the AUC-AUF Request and reports, in its AUC-AUF Response, for each function, Realised, Modified or Not Realised with the reason. It asks Domain Access, by a Domain Request, where the Targets of the Communicative Functions and the places the Persona walks to are, and receives the Domain Response.",
+  "Description":      "The Behaviour Planning (PGM-BPL) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It receives the Communicative Functions of the Final Response and, for each function that carries no Behaviour, chooses the Behaviour that realises it on the Persona of the A-User, from the closed list of its Function and among the Behaviours of the Avatar Model; for a function that carries a Behaviour it checks that the Persona can perform it. It times every Behaviour on the words of its Anchor, aligning the Text with the Machine Speech, and gives the Communicative Functions, each with its Behaviour and its times, to Animation Object Generation. It is driven by the AUC-AUF Request and reports, in its AUC-AUF Response, for each function, Realised, Modified or Not Realised with the reason. It asks Domain Access, by a Domain Request, where the Targets of the Communicative Functions and the places the Persona walks to are, and receives the Domain Response. The scene descriptors in the Context Descriptors it receives validate the execution of the order to walk: that the Persona is where it was ordered to go.",
 
   "InternalTypes":   [ ],
 
@@ -15,6 +15,7 @@
                       {"Name": "CommunicativeFunctions", "Direction": "Output", "DataType": "PGM-CFN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCAUFResponse", "Direction": "Output", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "DomainResponse", "Direction": "Input", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "ContextDescriptors", "Direction": "Input", "DataType": "PGM-CXD-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "DomainRequest", "Direction": "Output", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [ ],

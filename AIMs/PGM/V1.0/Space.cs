@@ -211,6 +211,13 @@ public static class Space
         return text.Length <= 2048 ? text : text[..2048];
     }
 
+    // Whether (x, y) is in the place of that identifier; null when the geometry has no such place.
+    public static bool? Holds(JsonObject geometry, string place, double x, double y)
+    {
+        var boxes = (geometry["SubLocations"] as JsonArray ?? []).Select(e => e?["SubLocIDOrSubLoc"]?[0] as JsonObject).OfType<JsonObject>().SelectMany(BoxesOf).Where(b => b.Id == place).ToList();
+        return boxes.Count == 0 ? null : boxes.Any(b => b.Holds(x, y));
+    }
+
     // The position the User Agent gives ("At: x y"), or null.
     public static (double X, double Y)? Position(string? described) =>
         described?.StartsWith("At: ", StringComparison.Ordinal) == true && described[4..].Split(' ') is { Length: 2 } p

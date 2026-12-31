@@ -111,6 +111,15 @@
       "IsRemote": false
     },
     {
+      "Name": "ContextDescriptors",
+      "Direction": "Input",
+      "DataType": "PGM-CXD-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
       "Name": "DomainResponse",
       "Direction": "Input",
       "DataType": "PGM-DOM-V1.0",
@@ -766,6 +775,7 @@
         "PortNumber": 2
       }
     },
+    {"Output": {"AIMInstID": "", "DataType": "PGM-CXD-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-BPL-V1.0-I01", "DataType": "PGM-CXD-V1.0", "PortNumber": 1}},
     {"Output": {"AIMInstID": "1PGM-BPL-V1.0-I01", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}},
     {"Output": {"AIMInstID": "", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-BPL-V1.0-I01", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}}
   ],

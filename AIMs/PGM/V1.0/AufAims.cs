@@ -125,7 +125,7 @@ public sealed class AogAim : PgmAim
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq))
         {
             var r = AufResponse.Make(rq);
-            if (action is not null) r["ActionStatus"] = new JsonArray(new JsonObject { ["Action"] = keyword, ["Status"] = keyword == "MM-Animate" ? "completed" : "failed" });
+            if (action is not null) r["ActionStatus"] = new JsonArray(new JsonObject { ["Action"] = keyword, ["Status"] = keyword != "MM-Animate" ? "failed" : WalkTarget is { Length: > 0 } ? "proceeding" : "completed" });      // a walk is over when the scene shows it (Behaviour Planning)
             outputs.Add((_response, r));
         }
         return Done(Give(message, outputs));
@@ -205,7 +205,7 @@ public static class AufResponse
 // Final Response Demultiplexing, Animation Object Generation, Text-To-Speech (the synthesiser given), Entity Face Description, Entity Body Description, and the multiplexing of the Portable Avatar.
 public sealed class AufAim : PgmAim
 {
-    private readonly string _request, _model, _speechModel, _final, _state, _response, _actions, _avatarIdPort, _actionIn, _actionIn3, _nun1, _nun2, _domainIn, _domainOut;
+    private readonly string _request, _model, _speechModel, _final, _state, _response, _actions, _avatarIdPort, _actionIn, _actionIn3, _nun1, _nun2, _domainIn, _domainOut, _context;
     private readonly Dictionary<string, JsonObject> _plannedActions = [];   // the Actions given by Planning, by keyword: formed when A-User Control directs it to proceed
     private readonly PsdAim _psd; private readonly FrdAim _frd; private readonly BplAim _bpl; private readonly AogAim _aog; private readonly EfdAim _efd; private readonly EbdAim _ebd;
     private readonly ISpeechSynthesiser _voice;
@@ -229,6 +229,7 @@ public sealed class AufAim : PgmAim
         _nun1 = In("OSD-BTO-V1.5", 1); _nun2 = In("OSD-BTO-V1.5", 2);   // what Interpretation in Context and Planning did not understand: the H-User is told it
         _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V3.0");
         _domainIn = In("PGM-DOM-V1.0"); _domainOut = Out("PGM-DOM-V1.0");      // Behaviour Planning's: it asks Domain Access where the Targets are
+        _context = In("PGM-CXD-V1.0");      // Behaviour Planning's: the scene descriptors validate the execution of the walk order
     }
 
     private JsonObject? _lastRequest;
@@ -264,11 +265,14 @@ public sealed class AufAim : PgmAim
 
     public override async Task<Message> ProcessAsync(Message message)
     {
-        // what Domain Access answers is Behaviour Planning's; nothing is formed for it
-        if (message.Ports.TryGetValue(_domainIn, out var answered) && answered.Length > 0)
+        // what Domain Access answers, and the scene, are Behaviour Planning's; nothing is formed for them
+        var planning = new Dictionary<string, string>();
+        foreach (var (key, type) in new[] { (_domainIn, "PGM-DOM-V1.0"), (_context, "PGM-CXD-V1.0") })
+            if (message.Ports.TryGetValue(key, out var its) && its.Length > 0) planning[_bpl.InputKey(type)] = its;
+        if (planning.Count > 0)
         {
-            await _bpl.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [_bpl.InputKey("PGM-DOM-V1.0")] = answered } });
-            if (message.Ports.All(p => p.Key == _domainIn || string.IsNullOrWhiteSpace(p.Value))) return Give(message, []);
+            await _bpl.ProcessAsync(new Message { Ports = planning });
+            if (message.Ports.All(p => p.Key == _domainIn || p.Key == _context || string.IsNullOrWhiteSpace(p.Value))) return Give(message, []);
         }
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq)) _pendingRequest = rq;
         if (Read(message, _final) is { } fr) _pendingFinal = fr;
@@ -344,14 +348,14 @@ public sealed class AufAim : PgmAim
         LastSpeechSeconds = Communicative.SecondsOf(speech);
         // 4. Behaviour Planning: a Behaviour and its times on the Machine Speech for every Communicative Function (none at Level 0)
         var functions = speechWanted ? Take(frd, _frd, Communicative.Header) : null;
-        Message? bpl = null;
-        if (functions is not null)
-            bpl = await _bpl.ProcessAsync(new Message
-            {
-                Ports = With(_bpl, (_bpl.InputKey(Auc.Auf), request), (_bpl.InputKey(Communicative.Header), functions), (_bpl.InputKey("OSD-BTO-V1.5"), textObject),
-                    (_bpl.InputKey("OSD-BSO-V1.5"), speech), (_bpl.InputKey("OSD-B3O-V1.5"), _avatarModel))
-            });
-        var plan = bpl is null ? null : Take(bpl, _bpl, Communicative.Header);
+        // it is told of a walk once, when its animation is formed; with no functions it still asks where the place is, and says how the walk before went
+        _bpl.WalkTarget = formActions ? _aog.WalkTarget : null;
+        var bpl = await _bpl.ProcessAsync(new Message
+        {
+            Ports = With(_bpl, (_bpl.InputKey(Auc.Auf), request), (_bpl.InputKey(Communicative.Header), functions), (_bpl.InputKey("OSD-BTO-V1.5"), functions is null ? null : textObject),
+                (_bpl.InputKey("OSD-BSO-V1.5"), functions is null ? null : speech), (_bpl.InputKey("OSD-B3O-V1.5"), functions is null ? null : _avatarModel))
+        });
+        var plan = Take(bpl, _bpl, Communicative.Header);
         LastPlan = plan;
         // 5. Animation Object Generation
         var aog = await _aog.ProcessAsync(new Message
@@ -406,12 +410,18 @@ public sealed class AufAim : PgmAim
         };
         if (Read(aog, _aog.OutputKey(Auc.Auf)) is { } animated && animated["ActionStatus"] is JsonNode status) response["ActionStatus"] = status.DeepClone();
         // The report on each Communicative Function, from Behaviour Planning.
-        if (bpl is not null && Read(bpl, _bpl.OutputKey(Auc.Auf)) is { } planned)
+        if (Read(bpl, _bpl.OutputKey(Auc.Auf)) is { } planned)
         {
+            // the walk ordered before, as the scene shows it, ahead of the status of the animations formed now
+            if (planned["ActionStatus"] is JsonArray walked)
+            {
+                response["ActionStatus"] = new JsonArray([.. walked.Concat(response["ActionStatus"] as JsonArray ?? []).Select(s => s?.DeepClone())]);
+                Trace.Add($"the walk ordered before, by the scene: {(string?)walked[0]?["Status"]}");
+            }
             if (planned["FunctionStatus"] is JsonNode fs) response["FunctionStatus"] = fs.DeepClone();
             if ((string?)planned["Outcome"] == "achieved_differently") { response["Outcome"] = "achieved_differently"; response["Reason"] = planned["Reason"]?.DeepClone(); }
         }
 
-        return Give(message, [(_response, response), (_actions, Carrying(others, pav, session.MInstance)), (_domainOut, bpl is null ? null : Take(bpl, _bpl, "PGM-DOM-V1.0"))]);
+        return Give(message, [(_response, response), (_actions, Carrying(others, pav, session.MInstance)), (_domainOut, Take(bpl, _bpl, "PGM-DOM-V1.0"))]);
     }
 }

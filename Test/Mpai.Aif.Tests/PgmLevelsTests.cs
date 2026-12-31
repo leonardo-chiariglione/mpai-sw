@@ -153,6 +153,60 @@ public class PgmLevelsTests
         Assert.Contains("does not know where Piano is", (string?)third.Status[1]!["Reason"]);
     }
 
+    // THE SCENE DESCRIPTORS VALIDATE THE EXECUTION OF THE WALK ORDER (2026-12-31): the order names the place, Domain Access gives its extent, the scene says where the Persona is.
+    [Fact]
+    public async Task TheSceneValidatesTheWalkOrder()
+    {
+        var rig = await RunAsync(new ScriptedModel(), Doors, aucLevel: 1, bknLevel: 1);
+        const string Auf = "1PGM-AUF-V1.0-I01";
+        var session = new PgmAim.Session("m", "u", "s");
+        var world = Mpai.Mmm.Client.World.Load(Repository.Root);
+        var geometry = Space.OfWorld(world, "MI1", (_, _) => [], _ => false);
+        var studio = world["buildings"]!.AsArray().Select(b => (JsonObject)b!).SelectMany(b => b["rooms"]!.AsArray().Select(r => (B: b, R: (JsonObject)r!))).First(p => (string?)p.R["id"] == "Apt-Studio");
+        var (x, y) = ((double)studio.B["x"]! + (double)studio.R["x"]!, (double)studio.B["y"]! + (double)studio.R["y"]!);
+        Assert.True(Space.Holds(geometry, "Apt-Studio", x, y)); Assert.False(Space.Holds(geometry, "Apt-Studio", x + 500, y)); Assert.Null(Space.Holds(geometry, "Nowhere", x, y));
+        rig.Write("OSD-LOC-V1.5", geometry);
+
+        // the scene as Context Description gives it: the User Agent says where the Persona is, then the words
+        var turns = 0;
+        async Task Turn(double px, double py)
+        {
+            rig.Write("OSD-BVO-V1.5", new JsonObject { ["Header"] = "OSD-BVO-V1.5", ["BasicVisualObjectID"] = $"at-{++turns}", ["DescrMetadata"] = FormattableString.Invariant($"At: {px} {py}") });
+            rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand($"hc-turn-{turns}")); rig.Write("OSD-BTO-V1.5", PgmAim.Text("hello"));
+            await rig.RunAsync(2000);
+        }
+        async Task Form(string words, string? walkTo)
+        {
+            var final = Mpai.Pgm.Auc.Words(session, words); final["FinalResponseID"] = PgmAim.NewId("frs");
+            if (walkTo is not null)
+            {
+                final["Actions"] = new JsonArray(new JsonObject { ["Header"] = "MMM-ACT-V3.0", ["Action"] = "MM-Animate" });
+                final["ProcessActions"] = new JsonObject { ["Header"] = "MMM-PAT-V3.0", ["ProcessActions"] = new JsonObject { ["MM-Animate"] = new JsonObject
+                    { ["Header"] = "MMM-2AP-V3.0", ["Time"] = PgmAim.Time(), ["MMAnimatePARQ"] = new JsonObject { ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = "Persona" }, ["RQ3"] = new JsonObject { ["Complement"] = "At", ["MLocationID"] = walkTo } } } } };
+            }
+            rig.Give(Auf, "PGM-UCF-V1.0", Mpai.Pgm.Auc.Make(Mpai.Pgm.Auc.Auf, Mpai.Pgm.Auc.Request, session));
+            rig.Give(Auf, "PGM-FRS-V1.0", final);
+            await rig.RunAsync(2000);
+        }
+        string[] Told() => ((AufAim)rig.Aims[Auf]).Trace.Where(t => t.StartsWith("the walk ordered before", StringComparison.Ordinal)).Select(t => t[(t.LastIndexOf(' ') + 1)..]).ToArray();
+
+        await Form("I walk to the studio.", "Apt-Studio");
+        Assert.Contains(rig.Seen, s => s.Aim == Auf && s.Direction == "Output" && s.DataType == "PGM-DOM-V1.0");      // where that place is, is asked
+        await Turn(x + 500, y);                                                    // on its way
+        await Form("Still walking.", null); Assert.Empty(Told());
+        await Turn(x, y);
+        Assert.Contains(rig.Seen, s => s.Aim == Auf && s.Direction == "Input" && s.DataType == "PGM-CXD-V1.0");
+        await Form("Here I am.", null);
+        Assert.Equal(["completed"], Told());
+        await Form("Again.", null); Assert.Single(Told());                        // told once
+
+        await Form("I walk to the studio.", "Apt-Studio");
+        await Turn(x + 500, y); await Turn(x + 500, y);                            // it stands elsewhere, and does not move
+        await Form("I did not get there.", null);
+        Assert.Equal(["completed", "failed"], Told());
+        AssertAllValid(rig);
+    }
+
     // The question and its answer go through A-User Formation, APA Generation and the A-User Module to Domain Access and back.
     [Fact]
     public async Task TheDomainRequestOfBehaviourPlanningReachesDomainAccess()

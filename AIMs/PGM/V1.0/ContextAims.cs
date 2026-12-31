@@ -60,6 +60,22 @@ public sealed class CxtAim : PgmAim
 
     private JsonObject? _soundCxd, _aseDomain, _aseHistory;
 
+    // THE A-USER'S OWN PERSONA IS IN THE VISUAL SCENE (2026-12-31): the Visual Object that says where it is, as one Entity of the Enhanced Visual Scene Descriptors. Behaviour Planning reads from it
+    // whether an order to walk was carried out. Nothing else is described of the visual scene yet.
+    public const string Self = "A-User";
+    private JsonObject? _self;
+    private JsonObject WithSelf(JsonObject cxd)
+    {
+        if (_self is not null) ((JsonArray)cxd["EnhancedVisualSceneDescriptors"]!["Entities"]!).Add(new JsonObject
+        {
+            ["EntityID"] = Self, ["VSDItemID"] = (string?)_self["BasicVisualObjectID"] ?? Self, ["VisualObject"] = _self.DeepClone()
+        });
+        return cxd;
+    }
+    // Where the scene says the A-User's Persona is, or null.
+    public static (double X, double Y)? PlaceOfSelf(JsonObject cxd) =>
+        Space.Position((string?)(cxd["EnhancedVisualSceneDescriptors"]?["Entities"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(e => (string?)e["EntityID"] == Self)?["VisualObject"]?["DescrMetadata"]);
+
     // A BELL OR A KNOCK IS CONTEXT FOR WHOEVER WAITS FOR IT (an Execution at "when the bell rings"): heard without a watch of A-User Control's, it is given as Context Descriptors whose
     // audio entity is named for the class ("bell-<id>"). A watched event is answered as before.
     public override async Task<Message> ProcessAsync(Message message)
@@ -115,7 +131,7 @@ public sealed class CxtAim : PgmAim
         }
         // What was seen last: who, as the Visual Object says it ("Seen: Leo"); reported with the Audio Event.
         if (Read(message, _visual) is { } sight && (string?)sight["DescrMetadata"] is { } description && description.StartsWith("Seen: ", StringComparison.Ordinal)) _seen = description;
-        if (Read(message, _visual) is { } own && Space.Position((string?)own["DescrMetadata"]) is { } position) _at = position;
+        if (Read(message, _visual) is { } own && Space.Position((string?)own["DescrMetadata"]) is { } position) (_at, _self) = (position, own);
         // SPATIAL AWARENESS (2026-12-08): the geometry has come from Domain Access - the Context Descriptors say where the A-User is and what is around it.
         if (_located is { } waiting && Read(message, _domainIn) is { } domain && (string?)domain["Mode"] == "RS" && (string?)domain["RequestID"] == waiting.Query)
         {
@@ -148,7 +164,7 @@ public sealed class CxtAim : PgmAim
             else LastAudioScene = null;
             (cls, why) = AudioEvents.EventOf(LastAudioScene) ?? AudioEvents.Classify(pcm);
             // the scene of the sound: what Audio Scene Enhancement gave, or the one Audio Object
-            JsonObject Heard(Session of) => Descriptors(of, new JsonObject { ["EntityID"] = cls.ToLowerInvariant() + "-" + id, ["ASDItemID"] = id, ["AudioObject"] = audio.DeepClone() }, LastAudioScene);
+            JsonObject Heard(Session of) => WithSelf(Descriptors(of, new JsonObject { ["EntityID"] = cls.ToLowerInvariant() + "-" + id, ["ASDItemID"] = id, ["AudioObject"] = audio.DeepClone() }, LastAudioScene));
             LastAudioEvent = (cls, id, why);
             // a sound Audio Instance Identification has named (YAMNet: "dog-<id>", "music-<id>") is told as context too; one nobody could name, and silence, are not
             var named = (LastAudioScene?["Entities"] as JsonArray ?? []).Any(e => (string?)e?["EntityID"] is { } entity
@@ -190,7 +206,7 @@ public sealed class CxtAim : PgmAim
         }
         response["Outcome"] = "achieved";
 
-        var cxd = Descriptors(session, new JsonObject { ["EntityID"] = "human", ["ASDItemID"] = "human-speech" });
+        var cxd = WithSelf(Descriptors(session, new JsonObject { ["EntityID"] = "human", ["ASDItemID"] = "human-speech" }));
         cxd["RecognisedText"] = Text(words);
         if (_at is null) return Give(message, [(_descriptors, cxd), (_response, response)]);
         // An A-User whose position is known asks Domain Access for the geometry first.

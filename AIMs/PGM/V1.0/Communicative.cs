@@ -276,7 +276,7 @@ public sealed class BplAim : PgmAim
 {
     public const string BehavioursSetting = "Persona.Behaviours";
 
-    private readonly string _request, _functions, _text, _speech, _model, _out, _response, _domainIn, _domainOut;
+    private readonly string _request, _functions, _text, _speech, _model, _out, _response, _domainIn, _domainOut, _context;
     private readonly HashSet<string> _persona;
 
     // WHERE THE TARGETS ARE IS ASKED OF DOMAIN ACCESS (PGM-AUA V1.0, 2026-12-31): with each plan that has a Target other than the User a Domain Request goes out, and the plan does not wait for the
@@ -284,12 +284,28 @@ public sealed class BplAim : PgmAim
     private (string Query, string[] Targets)? _asked;
     private readonly Dictionary<string, bool> _located = new(StringComparer.Ordinal);
 
+    // THE SCENE DESCRIPTORS VALIDATE THE EXECUTION OF THE WALK ORDER (2026-12-31): the order says where the Persona is to go (A-User Formation gives the M-Location of the MM-Animate, as to Animation
+    // Object Generation), Domain Access gives the extent of that place, and the Context Descriptors say where the Persona is. It is there: completed. Two scenes one after the other have it at the same
+    // point, elsewhere: failed. Otherwise the walk goes on. The outcome is in the Response to the next Request (ActionStatus), once.
+    public string? WalkTarget { get; set; }
+    private string? _walk, _outcome;
+    private JsonObject? _geometry;
+    private (double X, double Y)? _seenAt;
+
+    private void Validate(JsonObject scene)
+    {
+        if (_walk is null || _outcome is not null || CxtAim.PlaceOfSelf(scene) is not { } at || _geometry is null || Space.Holds(_geometry, _walk, at.X, at.Y) is not { } there) return;
+        if (there) _outcome = "completed";
+        else if (_seenAt is { } before && Math.Abs(before.X - at.X) < 0.1 && Math.Abs(before.Y - at.Y) < 0.1) _outcome = "failed";
+        _seenAt = at;
+    }
+
     public BplAim(string instanceId, AimPortReader ports, IEnumerable<string>? personaBehaviours = null) : base(instanceId, ports)
     {
         _persona = (personaBehaviours ?? Communicative.Behaviours).ToHashSet();
         _request = In(Auc.Auf); _functions = In(Communicative.Header); _text = In("OSD-BTO-V1.5"); _speech = In("OSD-BSO-V1.5"); _model = In("OSD-B3O-V1.5");
         _out = Out(Communicative.Header); _response = Out(Auc.Auf);
-        _domainIn = In("PGM-DOM-V1.0"); _domainOut = Out("PGM-DOM-V1.0");
+        _domainIn = In("PGM-DOM-V1.0"); _domainOut = Out("PGM-DOM-V1.0"); _context = In("PGM-CXD-V1.0");
     }
 
     public IReadOnlyCollection<string> PersonaBehaviours => _persona;
@@ -304,14 +320,23 @@ public sealed class BplAim : PgmAim
             var known = (domain["ResolvedTargets"] as JsonArray ?? []).Select(t => (string?)t).ToHashSet();
             foreach (var target in asked.Targets)
                 if ((string?)domain["ResponseStatus"] is null or "Inconclusive") _located.Remove(target); else _located[target] = known.Contains(target);
+            if (domain["LocationObject"] is JsonObject geometry) _geometry = (JsonObject)geometry.DeepClone();
         }
-        if (Read(message, _functions) is not { } cfn) return Done(Give(message, outputs));
+        if (Read(message, _context) is { } scene) Validate(scene);
+        var asker = Read(message, _request) is { } given0 && Auc.IsRequest(given0) ? given0 : null;
+        // the outcome of the walk ordered before, told once
+        JsonArray? walked = null;
+        if (asker is not null && _outcome is { } outcome) { walked = new JsonArray(new JsonObject { ["Action"] = "MM-Animate", ["Status"] = outcome }); (_walk, _outcome, _seenAt) = (null, null, null); }
+        var ordered0 = WalkTarget is { Length: > 0 } place ? place : null; WalkTarget = null;
+        if (ordered0 is not null) (_walk, _outcome, _seenAt) = (ordered0, null, null);
+        var cfn = Read(message, _functions);
+        if (cfn is null && walked is not null) { var told = AufResponse.Make(asker!); told["ActionStatus"] = walked.DeepClone(); outputs.Add((_response, told)); }
 
-        var targets = (cfn["Functions"] as JsonArray ?? []).Select(f => f?["Target"]).Where(t => (string?)t?["Kind"] is "Item" or "MLocation" && (string?)t!["ID"] is { Length: > 0 }).Select(t => (string)t!["ID"]!).Distinct().ToArray();
+        var targets = (cfn?["Functions"] as JsonArray ?? []).Select(f => f?["Target"]).Where(t => (string?)t?["Kind"] is "Item" or "MLocation" && (string?)t!["ID"] is { Length: > 0 }).Select(t => (string)t!["ID"]!).Concat(ordered0 is null ? [] : new[] { ordered0 }).Distinct().ToArray();
         if (targets.Length > 0)
         {
             var query = new JsonObject { ["Header"] = "PGM-DOM-V1.0", ["Mode"] = "RQ" };
-            Session.Of(cfn).Stamp(query);
+            Session.Of(cfn ?? asker).Stamp(query);
             query["SourceAIM"] = "PGM-BPL-V1.0"; query["Subject"] = "planning";
             query["QueryID"] = NewId("dom"); query["QueryTime"] = Time();
             query["Targets"] = new JsonArray(targets.Select(t => (JsonNode)t).ToArray());
@@ -319,6 +344,7 @@ public sealed class BplAim : PgmAim
             _asked = ((string)query["QueryID"]!, targets);
             outputs.Add((_domainOut, query));
         }
+        if (cfn is null) return Done(Give(message, outputs));
 
         var text = TextOf(Read(message, _text)) ?? "";
         var words = Communicative.Words(text);
@@ -402,6 +428,7 @@ public sealed class BplAim : PgmAim
         {
             var r = AufResponse.Make(rq);
             r["FunctionStatus"] = status;
+            if (walked is not null) r["ActionStatus"] = walked.DeepClone();
             if (status.Any(s => (string?)s!["Status"] == "NotRealised" && !((string?)s["Reason"] ?? "").StartsWith("optional")))
             {
                 r["Outcome"] = "achieved_differently";

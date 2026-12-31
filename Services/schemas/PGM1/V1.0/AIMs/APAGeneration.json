@@ -3,7 +3,7 @@
   "AIMType":          "PGM-APG-V1.0",
 
   "APIProfile":       "Basic",
-  "Description":      "APA Generation: decides and forms what the A-User does and says. The A-Harmoniser decides which Actions and Process Actions are performed; the W-Harmoniser decides which sentence is uttered; A-User Formation forms the Portable Avatar that carries the speech and the animation of the Persona. A-User Formation obtains from Domain Access where the Targets and places are.",
+  "Description":      "APA Generation: decides and forms what the A-User does and says. The A-Harmoniser decides which Actions and Process Actions are performed; the W-Harmoniser decides which sentence is uttered; A-User Formation forms the Portable Avatar that carries the speech and the animation of the Persona. A-User Formation obtains from Domain Access where the Targets and places are; the scene descriptors in the Context Descriptors validate the execution of the order to walk.",
 
   "InternalTypes":   [ ],
 
@@ -34,6 +34,7 @@
                        {"Name": "ProcessActions", "Direction": "Output", "DataType": "MMM-PAT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "AUCHRMResponse", "Direction": "Output", "DataType": "PGM-UCH-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "DomainResponse", "Direction": "Input", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                       {"Name": "ContextDescriptors", "Direction": "Input", "DataType": "PGM-CXD-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                        {"Name": "DomainRequest", "Direction": "Output", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":          [{"AIMType": "PGM-HRM-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
@@ -71,6 +72,7 @@
                        {"Output": {"AIMCode": "PGM-HRM-V1.0", "DataType": "MMM-ACT-V3.0"}, "Input": {"AIMCode": "PGM-WHR-V1.0", "DataType": "MMM-ACT-V3.0"}},
                        {"Output": {"AIMCode": "PGM-HRM-V1.0", "DataType": "MMM-PAC-V3.0"}, "Input": {"AIMCode": "PGM-WHR-V1.0", "DataType": "MMM-PAC-V3.0"}},
                        {"Output": {"AIMCode": "PGM-AUF-V1.0", "DataType": "PGM-DOM-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-DOM-V1.0"}},
+                       {"Output": {"AIMCode": "", "DataType": "PGM-CXD-V1.0"}, "Input": {"AIMCode": "PGM-AUF-V1.0", "DataType": "PGM-CXD-V1.0"}},
                        {"Output": {"AIMCode": "", "DataType": "PGM-DOM-V1.0"}, "Input": {"AIMCode": "PGM-AUF-V1.0", "DataType": "PGM-DOM-V1.0"}}],
 
   "AIMLicence":       "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",
