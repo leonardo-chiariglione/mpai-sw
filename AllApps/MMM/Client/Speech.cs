@@ -229,7 +229,10 @@ public sealed class WhisperAsr : IDisposable
         return false;
     }
 
-    public async Task<string> RecognizeAsync(byte[] pcm16k)
+    public Task<string> RecognizeAsync(byte[] pcm16k) => RecognizeAsync(pcm16k, null);
+
+    // context: words that are likely to be said, which the model does not know (Whisper's prompt; the Auxiliary Text of MMC-ASR).
+    public async Task<string> RecognizeAsync(byte[] pcm16k, string? context)
     {
         if (!Available || idle is null) return "";      // never started: this world does not hear
         await one.WaitAsync();
@@ -245,6 +248,7 @@ public sealed class WhisperAsr : IDisposable
                 form.Add(new StringContent("verbose_json"), "response_format");
                 form.Add(new StringContent("0.0"), "temperature");
                 if (language is not null) form.Add(new StringContent(language), "language");
+                if (context is { Length: > 0 }) form.Add(new StringContent(context), "prompt");
                 using var response = await http.PostAsync("inference", form);
                 if (!response.IsSuccessStatusCode) return null;
                 var said = await response.Content.ReadAsStringAsync();

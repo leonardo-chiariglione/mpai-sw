@@ -1518,10 +1518,10 @@ function deskPanel() {
       const heard = await fetch('desk/hear', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: new Blob([pcm]) }).then(r => r.ok ? r.text() : '').catch(() => '');
       if (!heard) continue;
       // IN A MEETING WHAT IS SAID IS FOR THE MEETING (2026-12-31: with the microphone on from the start, a television in the room was taken for an order): only what begins with the name of Thalia, of one's
-      // own User or of one's A-User is an order here. The Secretary hears the room herself - but not one whose microphone is closed: what is said to her is then taken here.
+      // own User, of one's A-User or of the Secretary is an order.
       if (client.seated && roomOf(client.at)?.r.kind === 'meeting') {
         const same = n => String(n ?? '').toLowerCase().replace(/(.)\1+/g, '$1'), first = same(heard.match(/^[^\p{L}]*(\p{L}+)/u)?.[1]);
-        if (!first || !['thalia', client.hName, ...(client.muted ? ['secretary'] : []), ...(await me_()).filter(a => a.User !== secTo()).map(a => a.Name)].some(n => n && same(n) === first)) continue;
+        if (!first || !['thalia', 'secretary', client.hName, ...(await me_()).map(a => a.Name)].some(n => n && same(n) === first)) continue;
       }
       tellThalia({ type: 'mmm-heard', text: heard });
       await handle(heard);
@@ -1539,7 +1539,6 @@ function deskPanel() {
       }
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
       if (e.data?.type === 'mmm-medium') { ears(); thaliaAloud = e.data.voice === true; if (thaliaAloud) listenInPane(); else ear?.close();
-        tellOrders();
         if (inMeetingNow()) { deskShows('', thaliaAloud ? 'I hear your commands now: begin with a name.' : 'I read your commands, and do not hear them. The meeting hears you as before.', '#9fd28c'); return; }      // the meeting's microphone is not touched
         if (thaliaAloud) { if (client.setMute) client.setMute(false); else client.openMic?.(); } else client.setMute?.(true);
         const r = await voiceIs(thaliaAloud); deskShows('', r.text, r.ok ? '#9fd28c' : '#ff9b8f'); }
@@ -2525,8 +2524,9 @@ function mallFrame() {
 //   the command box - it hears only when Voice is pressed (thaliaAloud); so does the Secretary take what is said for an order. A written command needs nothing pressed.
 // Outside a meeting the words ask for Voice itself. What is answered is what is so, looked at after it was done.
 const inMeetingNow = () => roomOf(client?.at)?.r.kind === 'meeting';
-// the Secretary is told whether this person's words may be orders
-const tellOrders = () => { if (inThalia && inMeetingNow() && client.seated) sendTo(secTo(), `Orders-${client.name}-${Date.now()}`, thaliaAloud ? 'orders;on' : 'orders;off').catch(() => {}); };
+// the Secretary is told that what this person says in the room is no order: with Voice pressed the command box hears it and gives it to her in writing. She hears the words of the room only while a summary
+// is open (2026-12-31, tried with a spoken sentence: "Secretary, raise my hand" was given to nobody), and would then do it twice
+const tellOrders = () => { if (inThalia && inMeetingNow() && client.seated) sendTo(secTo(), `Orders-${client.name}-${Date.now()}`, 'orders;off').catch(() => {}); };
 async function setVoice(on) {
   if (inThalia && !inMeetingNow()) { tellThalia({ type: 'mmm-voice', on }); return { ok: true, silent: true, text: '' }; }      // Thalia presses its button, which comes back here as any press does (mmm-medium)
   if (client.setMute) client.setMute(!on); else if (on) client.openMic?.();

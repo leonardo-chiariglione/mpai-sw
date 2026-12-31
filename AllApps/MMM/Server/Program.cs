@@ -235,10 +235,12 @@ app.MapPost("/viewer/life/seat", async (HttpContext ctx, string persona, string 
 // THE DESK HEARS (2026-12-01, "MMM Life"): what the human says at the desk, recognised and given back as text; the page's desk understands it (where the A-Users go, how they are talked to).
 app.MapPost("/viewer/desk/hear", async (HttpContext ctx) =>
 {
-    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null)) return Results.Unauthorized();
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } speaker)) return Results.Unauthorized();
     if (aUserEars is not { Available: true } ears) return Results.Text("");
     using var ms = new MemoryStream(); await ctx.Request.Body.CopyToAsync(ms);
-    return Results.Text((await ears.RecognizeAsync(ms.ToArray())).Trim());
+    // THE NAMES A COMMAND BEGINS WITH ARE TOLD TO THE RECOGNITION (2026-12-31: "Thalia, take me to the mall", spoken, was heard "Failure, take me to the mall")
+    var names = new[] { "Thalia", "Secretary", (string?)m.InfoOf(speaker)?["HUserName"] }.Concat(m.AUsersOf(m.HumanOf(speaker) ?? speaker).Select(a => a.Split('-')[0])).Where(n => n is { Length: > 0 }).Distinct();
+    return Results.Text((await ears.RecognizeAsync(ms.ToArray(), string.Join(", ", names) + ".")).Trim());
 });
 // THALIA, TO WHOM ONE TALKS (2026-12-07): what is said to her goes to the language model, which answers as her and says what is to be done; her words are also given as speech.
 app.MapPost("/viewer/thalia/ask", async (HttpContext ctx) =>
