@@ -501,6 +501,9 @@ addEventListener('message', e => {
     // NOTHING IS CHOSEN WHEN AN APP OPENS, MMM meeting too (2026-12-31, the user: "when MMM meeting is opened it should NOT be set to voice but to nothing"); what the person has chosen is told to the page
     if (lifeMedium) { tellLife({ type: 'mmm-medium', voice: lifeMedium === 'voice' }); lifeButtons(); }
   }
+  // THE MMM STOPPED WITH ITS PAGE OPEN (2026-12-31): the page says it, and Thalia shows it instead of a world that is not there; when it answers again the page is shown again
+  if (e.data?.type === 'mmm-stopped' && lifeRun?.phase === 'running' && !lifeRun.intro) { lifeRun.phase = 'stopped: ' + e.data.text; document.body.classList.remove('appfull'); drawStage(); }
+  if (e.data?.type === 'mmm-back' && lifeRun?.phase.startsWith('stopped')) { lifeRun.phase = 'running'; drawStage(); }
   if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers, e.data.minutes);
   if (e.data?.type === 'mmm-answer') { const a = $('#answered'); a.textContent = e.data.text; a.scrollTop = a.scrollHeight; }      // the newest answer is the one seen (2026-12-25)
   if (e.data?.type === 'mmm-voice') { const b = $('#sw').children[e.data.on ? 0 : 1]; if (lifeOn) b.onclick(); }      // asked for in words: the button is pressed
@@ -1437,6 +1440,7 @@ function drawStage() {
     else say('Done', results.replace(/^Results in /, 'The results are in ') + '.', false, said.slice(-7, -1), [seeThem]);
   }
   else if (!liveRun(run) && /exit code 0/.test(run.phase)) { $('#stPhase').textContent = 'ended'; say(a ? a.name : id, 'It has ended.', false, said.slice(-7)); }
+  else if (id === 'LIFE' && run.phase.startsWith('stopped')) { const go = run.go; $('#stPhase').textContent = 'stopped'; $('#stPhase').className = 'status'; say(a ? a.name : id, run.phase.replace(/^stopped: /, ''), true, null, [['Open it again', () => toLife(go, true)]]); }
   else if (!liveRun(run)) { $('#stPhase').textContent = ''; say(a ? a.name : id, run.phase, true, said.slice(-7)); }
   else { $('#stPhase').textContent = 'starting'; $('#stPhase').className = 'status busy'; say(`Starting ${a ? a.name : id}...`, run.phase + '...'); }
   // the other Apps that are running: a click shows one of them here

@@ -704,9 +704,28 @@ const yaw180 = a => { const n = ((a % 360) + 360) % 360; return n > 180 ? n - 36
 const spatial = (id, x, y, yaw) => ({ Header: 'OSD-OSA-V1.5', ObjectSpatialAttitudeID: id,
   Position: { Header: 'OSD-OPS-V1.5', PositionID: id + '-P', CartPosition: [x, y, 0] },
   Orientation: { Header: 'OSD-OOR-V1.5', OrientationID: id + '-O', Orientation: [yaw180(yaw), 0, 0] } });   // yaw, pitch, roll: degrees (provisional convention: zero looks north, positive turns to the west)
+const askWorld = (url, options, own) => fetch(url, options).then(r => { worldAnswers(r.status, own); return r; }, e => { worldAnswers(0, own); throw e; });
+// THE MMM THAT STOPPED (2026-12-31): the page asks it several times a second. When nothing has answered for 8 seconds, or it answers that it does not know this User any more (it was started again), that
+// is said - in Thalia, or here when the page is not in Thalia -, instead of a picture that looks alive. Failures are counted, not the time alone: a computer that slept has a long time and no failure.
+const world_ = { fails: 0, since: 0, unknown: 0, gone: false };
+function worldAnswers(status, own) {
+  if (status && ![502, 503, 504].includes(status) && !(own && status === 401)) { Object.assign(world_, { fails: 0, unknown: 0 }); if (world_.gone) { world_.gone = false; worldGone(null); } return; }
+  if (status === 401) world_.unknown++;
+  if (!world_.fails++) world_.since = Date.now();
+  if (world_.gone || world_.fails < 5 || Date.now() - world_.since < 8000) return;
+  world_.gone = true;
+  worldGone(world_.unknown >= 5 ? 'The MMM was started again, and you are not in it any more. Open it again to go back in.' : 'The MMM does not answer: it has stopped, or the connection is lost. Open it again; if it comes back by itself, this page goes on.');
+}
+function worldGone(text) {
+  if (inThalia) { tellThalia(text ? { type: 'mmm-stopped', text } : { type: 'mmm-back' }); return; }
+  let b = document.getElementById('worldGone'); if (!text) { b?.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'worldGone'; b.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:2em;background:rgba(10,14,20,.92);color:#fff;font:17px system-ui;text-align:center'; document.body.append(b); }
+  b.textContent = text;
+}
 async function act(path, source, complements, token = client.token) {      // token: the User's own (the A-User's when the page acts for it)
-  const rs = await fetch('/api/v3.0/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID(), ...(token ? { Authorization: 'Bearer ' + token } : {}) },
-    body: JSON.stringify({ SourceProcessID: source, Action: '', Complements: complements }) });
+  const own = !!token && token === client?.token;
+  const rs = await askWorld('/api/v3.0/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID(), ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    body: JSON.stringify({ SourceProcessID: source, Action: '', Complements: complements }) }, own);
   const body = await rs.json().catch(() => null);
   // WHERE THE M-INSTANCE PUT IT (RULES.md W59): the place asked for was taken, and the free one nearest to it is told; the page goes there (sendPose) instead of taking the Persona back
   if (rs.ok && /^locate\/mm-(move|add)$/.test(path) && complements.Nil && complements.Nil === client?.persona) {

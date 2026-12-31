@@ -60,7 +60,10 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
             if (vehicle.SpatialAttitude?["Position"]?["CartPosition"] is not JsonArray p) continue;
             var (x, y) = ((double)p[0]! + sx, (double)p[1]! + sy);
             if (!fronts.Any(o => o.Id != homeId && Math.Abs(o.At.X - x) <= 4 && Math.Abs(o.At.Y - y) <= 4)) continue;
-            var sa = Mpai.Mmm.Client.Uc2.SpatialAttitude($"SA-{vehicle.ID}", at.X - sx, at.Y - 1.75 - sy);      // the kerb side of a road driven eastwards
+            // the kerb side of a road driven eastwards; further along it where somebody or something stands there (W59)
+            var ahead = 0; while (ahead < 40 && !Mpai.Mmm.Client.Spatial.ClearForCar(m, id => id == vehicle.ID, at.X + ahead, at.Y - 1.75, -90)) ahead++;
+            if (ahead == 40) ahead = 0;
+            var sa = Mpai.Mmm.Client.Uc2.SpatialAttitude($"SA-{vehicle.ID}", at.X + ahead - sx, at.Y - 1.75 - sy);
             sa["Orientation"]!["Orientation"] = new JsonArray(-90.0, 0.0, 0.0);
             vehicle.SpatialAttitude = sa;
             moved.Add(vehicle.ID);

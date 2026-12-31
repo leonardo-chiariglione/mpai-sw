@@ -18,6 +18,7 @@ namespace Mpai.Mmm.Client;
 //   "items"                    - which Items there are that the asker may know: each with its kind and holder, and no position (MMM Item PoV);
 //   "destination <M-Location>" - the point an A-User or a CAV goes to when it is to be at that place (MMM Geometry): every destination is taken from here (2026-12-29, RULES.md W45);
 //   "free <M-Location> <x> <y>" - the place nearest to that point (metres of the world) where one can stand without standing in somebody else (MMM Geometry, N-108, 2026-12-31);
+//   "clear <x> <y> <yaw>"      - whether a car can stand there, facing that way, without standing in a Persona, another car or a thing (MMM Geometry, W59, 2026-12-31);
 //   "doors"                    - the doors of the rooms, where each is and what it is between (MMM Geometry for a front door, Building Management inside);
 //   "plan"                     - the rooms the asker may know, where each is, its seats and whether another sits on each (Building Management);
 //   "done <answer>"            - the answer has been read: it is dropped (for a Process that cannot drop it itself).
@@ -255,6 +256,30 @@ public static class Spatial
             }
         return (x, y, true);      // nowhere within 12 m
     }
+    // CAN A CAR STAND THERE (W59, 2026-12-31): x, y are the middle of the car (metres of the world), yaw the way it faces (zero north, positive to the west). A car stands on its road, so the free point
+    // round it that FreeAt gives a Persona is no use to it: it asks about the points of its own road, one after the other. Who or what is in the way is not told.
+    public const double CarHalfLength = 2.4, CarHalfWidth = 0.95;
+    public static bool ClearForCar(MInstance m, Func<string, bool> own, double x, double y, double yaw)
+    {
+        var a = yaw * Math.PI / 180; var (fx, fy) = (-Math.Sin(a), Math.Cos(a));
+        return !m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().Any(t =>
+        {
+            if ((string?)t["ID"] is not { } id || own(id) || t["At"] is null || (string?)t["Kind"] is not ("Persona" or "Object")) return false;
+            var (dx, dy) = (Number(t["X"]) - x, Number(t["Y"]) - y);
+            var (along, across) = (Math.Abs(dx * fx + dy * fy), Math.Abs(dx * fy - dy * fx));
+            // the room the other takes: a car as long as this one (across it, room for one that stands the other way round in the next lane), a thing its footprint, a Persona its body
+            var (more, wide) = System.Text.RegularExpressions.Regex.IsMatch(id, @"^(Taxi-\d+|CAV-.+-Vehicle)$") ? (CarHalfLength + 0.8, CarHalfLength - 0.2)
+                : t["Footprint"] is JsonArray { Count: 2 } f ? (Math.Max(Number(f[0]), Number(f[1])) / 2, Math.Max(Number(f[0]), Number(f[1])) / 2) : (0.6, 0.4);
+            return along < CarHalfLength + more && across < CarHalfWidth + wide;
+        });
+    }
+    public static JsonObject? Clear(MInstance m, string asker, string what)
+    {
+        var part = what.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (part.Length != 3 || !Place(part[0] + " " + part[1], out var x, out var y) || !Place(part[2] + " 0", out var yaw, out _)) return null;
+        return new JsonObject { ["Clear"] = ClearForCar(m, id => m.HeldBy(asker, id), x, y, yaw) };
+    }
+
     private static double Far(double ax, double ay, double bx, double by) => Math.Sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
 
     // THE DOORS OF THE ROOMS (N-105): where each is, and what it is between. To one that may know the door, or the room it leads into.
@@ -310,6 +335,7 @@ public static class Spatial
         : verb == "items" && (service == Access || service == Items) ? Listed(m, asker)
         : verb == "destination" && service != Items ? Destination(m, world, asker, what)
         : verb == "free" && service != Items ? Free(m, world, asker, what)
+        : verb == "clear" && service != Items ? Clear(m, asker, what)
         : verb == "doors" && service != Items ? Doors(m, world, asker)
         : verb == "plan" && service != Items ? Plan(m, world, asker)
         : verb == "inside" && service != Items && Place(what, out var ix, out var iy) ? Inside(m, world, asker, ix, iy)

@@ -137,6 +137,28 @@ if ((personal || city) && !asTaxi && !waiting && !parked && test is null && awai
         Console.WriteLine($"{vehicle} is already in the world, at {from}: the CAV takes it up there, {route.Count} road segments to go.");
     }
 }
+// A CAR THAT COMES WHEN CALLED STANDS WHERE NOBODY IS (RULES.md W59, 2026-12-31): the place before its owner's home may be taken - another car, somebody in the road -, and MMM Geometry is asked, metre
+// by metre along the road the drive starts on. One that is already in the world begins from where it stands, not from the corner of the map nearest to it. The drive starts there too: the car does not jump.
+var startedAt = 0.0;
+if (personal && !asTaxi && !waiting && !parked)
+{
+    var begins = 0.0;
+    if (kept && await ExistingVehicle() is { } stands) begins = sim.Path.Project(stands.X, stands.Y, 0).S;
+    Simulation From(double s) { var one = new Simulation(map, route, [], seed: 7); if (s > 0) one.StartAt(s); one.Mechanical(seed: 9); return one; }
+    var (first, next) = (map.WayPoints.First(w => w.Id == route[0].From), map.WayPoints.First(w => w.Id == route[0].To));
+    var last = Math.Max(begins, Math.Min(Math.Sqrt(Math.Pow(next.East - first.East, 2) + Math.Pow(next.North - first.North, 2)), begins + 40) - 3);
+    var found = false;
+    for (var s = begins; s <= last && !found; s += 1)
+    {
+        var there = Pose(From(s));
+        // no answer: the place is taken as it was before, and it is said
+        if (await SpatialServices.AskForAsync(process, FormattableString.Invariant($"clear {there.X:0.##} {there.Y:0.##} {there.Yaw:0.##}")) is not { } said) { Console.WriteLine("MMM Geometry does not say whether the place is free."); break; }
+        if ((bool?)said["Clear"] == true) (startedAt, found) = (s, true);
+    }
+    if (!found) { startedAt = begins; Console.WriteLine("No free place was found along the road: the CAV stands where it is expected."); }
+    else if (startedAt > begins) Console.WriteLine($"The place is taken: the CAV stands {startedAt - begins:0} m further along the road.");
+    if (startedAt > 0) sim = From(startedAt);
+}
 // WHERE A CAR OR A PERSONA IS, asked of MMM Item PoV through Domain Access, in the CAV Process's own name (N-105): what it is not told is not there.
 async Task<Pov?> PovAsync(string item) => Pov.Of(await SpatialServices.AskForAsync(process, "pov " + item));
 // The Personae of a User among the Items the CAV may know: their positions are asked one by one.
@@ -578,7 +600,7 @@ async Task TakeWhoIsOnBoard()
             // start, which may break a tie the other way (to the Park: via J2 and y=80, or via J5 and x=441, both 150 m; the simulation measured one, the CAV drove the other)
             var here = route[0];
             IReadOnlyList<RoadSegment>? other = here.To == Place(place) ? [here] : map.FastestRoute(here.To, Place(place)) is { } rest ? [here, .. rest] : null;
-            if (ego < 1 && speed < 0.3 && other is not null)
+            if (ego < startedAt + 1 && speed < 0.3 && other is not null)
             {
                 lock (sim) sim.Reroute(other);
                 route = other;
@@ -593,9 +615,9 @@ async Task TakeWhoIsOnBoard()
         if (listen && cabin.Decision?["Path"]?["Path"] is JsonArray along && along.Count >= 2 && !ride.StopAsked)
         {
             double ego; lock (sim) ego = sim.EgoS;
-            var driven = ego < 20 ? RouteAlong(along) : null;
+            var driven = ego < startedAt + 20 ? RouteAlong(along) : null;
             // NEVER A ROAD OTHER THAN THE ONE ANNOUNCED (2026-12-29, the taxi said MMM mall and drove to the Entrance Plaza): no match, no drive, and it says so
-            if (ego < 20 && driven is null)
+            if (ego < startedAt + 20 && driven is null)
             {
                 Console.WriteLine("The Route the CAV selected is not joined by the road segments of the map: the CAV does not drive it.");
                 // THE ROUTE REFUSED IS KEPT IN THE LOG (2026-12-30: "I cannot drive that route on my map" on the second Route, and nothing left to say why: the CAV's store goes with the drive)
