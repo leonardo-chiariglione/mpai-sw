@@ -140,7 +140,7 @@ if ((personal || city) && !asTaxi && !waiting && !parked && test is null && awai
 // A CAR THAT COMES WHEN CALLED STANDS WHERE NOBODY IS (RULES.md W59, 2026-12-31): the place before its owner's home may be taken - another car, somebody in the road -, and MMM Geometry is asked, metre
 // by metre along the road the drive starts on. One that is already in the world begins from where it stands, not from the corner of the map nearest to it. The drive starts there too: the car does not jump.
 var startedAt = 0.0;
-if (personal && !asTaxi && !waiting && !parked)
+if ((personal && !asTaxi || asTaxi && !listen) && !waiting && !parked)       // a taxi with a passenger looks when it sets off (the mover below)
 {
     var begins = 0.0;
     if (kept && await ExistingVehicle() is { } stands) begins = sim.Path.Project(stands.X, stands.Y, 0).S;
@@ -304,6 +304,20 @@ async Task<double> Announce(string text)
 }
 (double X, double Y, double Yaw) SeatOf((double X, double Y, double Yaw) taxi, Rider rider) { var s = Taxis.Beside(taxi.X, taxi.Y, taxi.Yaw, rider.Seat); return (s.X, s.Y, taxi.Yaw); }
 var moving = new CancellationTokenSource();
+// A TAXI PULLS OUT ONLY WHERE THE ROAD IS FREE (RULES.md W59, 2026-12-31): it waits at its bay with its passengers, and is put on the road at the first place of its drive where nobody and nothing is, asked
+// of MMM Geometry when it sets off. After 40 m with no free place it is put where the drive is, and it is said.
+var takenSaid = false;
+async Task<bool> RoadFree((double X, double Y, double Yaw)? at)
+{
+    if (at is not { } p) return false;
+    var said = await SpatialServices.AskForAsync(process, FormattableString.Invariant($"clear {p.X:0.##} {p.Y:0.##} {p.Yaw:0.##} {vehicle}"));
+    if ((bool?)said?["Clear"] == true) { if (takenSaid) Console.WriteLine($"{vehicle} pulls out where the road is free."); return true; }
+    if (said is null) { Console.WriteLine("MMM Geometry does not say whether the road is free: the taxi pulls out."); return true; }
+    if (!takenSaid) { takenSaid = true; Console.WriteLine($"The road before {vehicle} is taken: it waits at its bay."); }
+    double gone; lock (sim) gone = sim.EgoS - startedAt;
+    if (gone > 40) { Console.WriteLine("No free place along 40 m of road: the taxi pulls out where the drive is."); return true; }
+    return false;
+}
 var mover = Task.Run(async () =>
 {
     var departed = false;
@@ -318,7 +332,7 @@ var mover = Task.Run(async () =>
         else if (v > 0.3 && !shut) { shut = true; await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")])); }
         // a taxi with a human passenger moves once the passenger is on board and the vehicle sets off (2026-11-29, N-52: at "aboard" it jumped from its bay to where the
         // drive starts while the passenger was still saying where to go)
-        if (!departed && ridden && ride.Boarded) { lock (sim) departed = sim.EgoSpeed > 0.3; }
+        if (!departed && ridden && ride.Boarded) { lock (sim) departed = sim.EgoSpeed > 0.3; if (departed && asTaxi) departed = await RoadFree(p); }
         if (p is { } pose && pose != sent && !(ridden && (!ride.Boarded || !departed)))
         {
             var there = LocOf(pose);

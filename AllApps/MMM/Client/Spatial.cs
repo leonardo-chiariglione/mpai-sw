@@ -18,7 +18,8 @@ namespace Mpai.Mmm.Client;
 //   "items"                    - which Items there are that the asker may know: each with its kind and holder, and no position (MMM Item PoV);
 //   "destination <M-Location>" - the point an A-User or a CAV goes to when it is to be at that place (MMM Geometry): every destination is taken from here (2026-12-29, RULES.md W45);
 //   "free <M-Location> <x> <y>" - the place nearest to that point (metres of the world) where one can stand without standing in somebody else (MMM Geometry, N-108, 2026-12-31);
-//   "clear <x> <y> <yaw>"      - whether a car can stand there, facing that way, without standing in a Persona, another car or a thing (MMM Geometry, W59, 2026-12-31);
+//   "clear <x> <y> <yaw> [car]" - whether a car can stand there, facing that way, without standing in a Persona, another car or a thing (MMM Geometry, W59, 2026-12-31); the car named is the one the
+//                                asker drives: it, and who sits in it, are not in its own way;
 //   "doors"                    - the doors of the rooms, where each is and what it is between (MMM Geometry for a front door, Building Management inside);
 //   "plan"                     - the rooms the asker may know, where each is, its seats and whether another sits on each (Building Management);
 //   "done <answer>"            - the answer has been read: it is dropped (for a Process that cannot drop it itself).
@@ -276,8 +277,12 @@ public static class Spatial
     public static JsonObject? Clear(MInstance m, string asker, string what)
     {
         var part = what.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (part.Length != 3 || !Place(part[0] + " " + part[1], out var x, out var y) || !Place(part[2] + " 0", out var yaw, out _)) return null;
-        return new JsonObject { ["Clear"] = ClearForCar(m, id => m.HeldBy(asker, id), x, y, yaw) };
+        if (part.Length is not (3 or 4) || !Place(part[0] + " " + part[1], out var x, out var y) || !Place(part[2] + " 0", out var yaw, out _)) return null;
+        // a taxi is the Taxi Service's: the CAV Process that hired it has the Right to move it
+        var car = part.Length == 4 && (m.HeldBy(asker, part[3]) || m.HoldersOf(part[3]).Contains(asker)) ? part[3] : null;
+        var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList();
+        var aboard = car is null ? [] : things.Where(t => (string?)t["Kind"] == "Persona" && CarAround(things, t) == car).Select(t => (string)t["ID"]!).ToHashSet();
+        return new JsonObject { ["Clear"] = ClearForCar(m, id => id == car || aboard.Contains(id) || m.HeldBy(asker, id), x, y, yaw) };
     }
 
     private static double Far(double ax, double ay, double bx, double by) => Math.Sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));

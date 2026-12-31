@@ -36,12 +36,25 @@ public static class Taxis
     };
     public static IReadOnlyList<(string ID, double X, double Y, double Yaw)> Bays { get; private set; } = [];
     public static string Square { get; private set; } = "MVS";
+    private static (double X, double Y) origin;                          // the middle of the Square, in metres of the world
+    private static (double South, double North) layBy;                   // where along the rank a taxi may stand, on the Square's frame
+
+    // A TAXI COMES BACK TO A PLACE WHERE NOBODY IS (RULES.md W59, 2026-12-31): its bay, or where somebody or something is in it the nearest free place of the rank; null when there is none.
+    public static (double X, double Y, double Yaw)? FreeBay(MInstance m, string taxi)
+    {
+        var bay = Bays.First(b => b.ID == taxi);
+        for (var off = 0.0; off <= layBy.North - layBy.South; off += 0.5)
+            foreach (var y in off == 0 ? new[] { bay.Y } : [bay.Y + off, bay.Y - off])
+                if ((off == 0 || y - Spatial.CarHalfLength >= layBy.South && y + Spatial.CarHalfLength <= layBy.North) && Spatial.ClearForCar(m, id => id == taxi, bay.X + origin.X, y + origin.Y, bay.Yaw)) return (bay.X, y, bay.Yaw);
+        return null;
+    }
 
     public static void Setup(MInstance m, JsonObject world)
     {
         if (world["city"]?["taxiRank"] is not JsonObject rank) return;
         var sq = world["square"]!; var (sx, sy) = ((double)sq["x"]!, (double)sq["y"]!);
-        Square = (string)rank["at"]!;
+        Square = (string)rank["at"]!; origin = (sx, sy);
+        layBy = rank["layby"] is JsonArray { Count: 4 } l ? ((double)l[1]! - sy, (double)l[3]! - sy) : (0, 0);
         m.AddService(Service);
         m.OpenWallet(Service, 0m);                                      // the operator's Wallet, where the fares are paid
         var model = (string)rank["taxiModel"]!;
@@ -128,7 +141,9 @@ public sealed class TaxiService(HttpClient http, MInstance m)
             // the taxi operator's own driver (CAV-TaxiDriver, started by this server: TaxiDrivers) stopped with the server - its taxi is taken back to its bay, Free (2026-11-28,
             // the author: "I don't see any taxi" - Taxi-1 had stayed where its driver left it); a CAV Process of someone else may still be running and keeps its taxi
             foreach (var (taxi, process) in hiredBy.Where(h => h.Value == "CAV-TaxiDriver").ToList()) await ReleaseAsync(taxi, process);
+            foreach (var (taxi, _, _, _) in Taxis.Bays) if (!hiredBy.ContainsKey(taxi) && (string?)m.Get(taxi)?.Properties["Occupancy"] == "Occupied") returning.Add(taxi);      // it was waiting for a place at the rank
         }
+        foreach (var taxi in returning.ToList()) await BringBackAsync(taxi);
         foreach (var (id, from) in m.InboxWithSenders(Taxis.Service))
         {
             if (!seen.Add(id)) continue;
@@ -162,12 +177,20 @@ public sealed class TaxiService(HttpClient http, MInstance m)
         if (!hiredBy.TryGetValue(taxi, out var who) || who != process) return false;
         await svc.PerformAsync("Rights Change", Uc2.C(process, with: [Taxis.DrivePA(taxi), Uc2.Rights($"Taxi-Release-{taxi}-{process}", "May Not", "Granted", Taxis.DriveID(taxi))]));
         await svc.PerformAsync("Rights Change", Uc2.C(process, with: [Taxis.DoorPA(taxi), Uc2.Rights($"Taxi-Door-Release-{taxi}-{process}", "May Not", "Granted", Taxis.DoorID(taxi))]));
-        var bay = Taxis.Bays.First(b => b.ID == taxi);
+        hiredBy.Remove(taxi); returning.Add(taxi);
+        await BringBackAsync(taxi);
+        return true;
+    }
+
+    // THE TAXIS THAT HAVE NO PLACE AT THE RANK YET (RULES.md W59, 2026-12-31): each stays where its ride ended, not to be hired, until there is one.
+    private readonly HashSet<string> returning = [];
+    private async Task BringBackAsync(string taxi)
+    {
+        if (Taxis.FreeBay(m, taxi) is not { } bay) return;
         var at = m.Get(taxi)!.Location ?? Taxis.Square;
         await svc.PerformAsync("MM-Move", Uc2.C(taxi, from: at, to: Taxis.Square, with: Taxis.Place($"SA-{taxi}-bay", bay.X, bay.Y, bay.Yaw)));
         await svc.PerformAsync("Property Change", Uc2.C(taxi, with: [Taxis.Occupancy(taxi, "Free"), Taxis.OpenState(taxi, "Closed")]));
-        hiredBy.Remove(taxi);
-        return true;
+        returning.Remove(taxi);
     }
 
     // Has the User paid a fare not yet used? Asked by a CAV Process that has a taxi; the fare is then used for its ride.

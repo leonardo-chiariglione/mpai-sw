@@ -131,6 +131,28 @@ public class MmmWorldTests
         Assert.Equal("Taxi-3", await Ask("CavA", "hire"));                             // hired again by the same Process: it may again
         Assert.Equal(200, (await Drive("CavA", "Taxi-3", -9, -50)).Http);
         Assert.Equal(new Dictionary<string, string> { ["Taxi-3"] = "CavA", ["Taxi-2"] = "CavB", ["Taxi-1"] = "CavC" }, service.Hired);
+
+        // NOTHING IS PUT WHERE SOMETHING IS (RULES.md W59, 2026-12-31): the road a taxi pulls out on, and the bay it comes back to
+        var sq = World.Load(Repository.Root)["square"]!; var (sx, sy) = ((double)sq["x"]!, (double)sq["y"]!);
+        bool Clear(string who, double x, double y, string car) => (bool)Spatial.Clear(w.M, who, FormattableString.Invariant($"{x + sx} {y + sy} 180 {car}"))!["Clear"]!;
+        Assert.True(Clear("CavA", -9, -50, "Taxi-3"));             // where it is: not in its own way
+        Assert.False(Clear("CavB", -9, -50, "Taxi-2"));            // in the way of another taxi
+        Assert.False(Clear("CavB", -9, -50, "Taxi-3"));            // whoever does not drive it cannot say it is its own
+        Assert.True(Clear("CavB", -9, -42, "Taxi-2"));
+        w.M.AddItem("Persona-InTheBay", "OSD-3DO-V1.5", "CavD", "MVS", bay.X, bay.Y, kind: "Persona");
+        Assert.Equal("released", await Ask("CavA", "release Taxi-3"));
+        double TaxiAt() => (double)w.M.Get("Taxi-3")!.SpatialAttitude!["Position"]!["CartPosition"]![1]!;
+        Assert.Equal(-50, TaxiAt());                                      // the others are at their bays: no room, it stays where its ride ended, and is not hired
+        Assert.Equal("Occupied", (string?)w.M.Get("Taxi-3")!.Properties["Occupancy"]);
+        w.M.Get("Persona-InTheBay")!.SpatialAttitude = Taxis.Place("SA-away", bay.X + 6, bay.Y, 0);
+        await service.PumpAsync();
+        Assert.Equal(bay.Y, TaxiAt());
+        Assert.Equal("Free", (string?)w.M.Get("Taxi-3")!.Properties["Occupancy"]);
+        // with a neighbour out, it stands beside whoever is in its bay
+        Assert.Equal("Taxi-3", await Ask("CavA", "hire")); Assert.Equal(200, (await Drive("CavA", "Taxi-3", -9, -50)).Http); Assert.Equal(200, (await Drive("CavB", "Taxi-2", -9, -58)).Http);
+        w.M.Get("Persona-InTheBay")!.SpatialAttitude = Taxis.Place("SA-again", bay.X, bay.Y, 0);
+        Assert.Equal("released", await Ask("CavA", "release Taxi-3"));
+        Assert.InRange(TaxiAt() - bay.Y, 3, 3.5);
     }
 
     // THE GEOMETRY SERVICE (2026-12-12, the user: "the CAV should check with the MMM Geometry Service to know where the Proving Ground is"): a Process asks it with a Message. "places"
