@@ -17,7 +17,7 @@
   <div class="main">
     <div class="own step">
       <h2>Start</h2>
-      <p class="note">Thalia enters the MMM for you and opens the world here. The first time it may take up to a minute. If it is your first Metaverse App, you register in the MMM first. The microphone is opened only when you press Voice under the avatar.</p>
+      <p class="note">Thalia enters the MMM for you and opens the world here. The first time it may take up to a minute. If it is your first Metaverse App, you register in the MMM first. @(App == "MEET" ? "In the meeting your microphone is on from the start: allow it when the browser asks. To close it or open it, tell the Secretary, in voice or in writing: Secretary, turn my microphone off." : "The microphone is opened only when you press Voice under the avatar.")</p>
       <div class="picks"><button class="act go" @onclick="StartAsync">Start</button></div>
     </div>
     <div class="own step">

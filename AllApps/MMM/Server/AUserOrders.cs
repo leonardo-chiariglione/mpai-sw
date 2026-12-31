@@ -404,6 +404,9 @@ public sealed partial class AUserAgent
     private async Task MoveAsync(string place, double x, double y, double yaw, string done, string what)
     {
         await MayWalkAsync(place);
+        var middle = World.CentreOf(World.Load(repo), place);
+        var free = await FreeAsync(place, middle.X + x, middle.Y + y);      // W59
+        (x, y) = (free.X - middle.X, free.Y - middle.Y);
         var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, to: place, with: [DoorUseCase.Attitude($"SA-own-{User}-{++made}", x, y, yaw > 180 ? yaw - 360 : yaw)]));
         if (r.Http is < 200 or >= 300) { NotDone($"I could not {what}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return; }
         var centre = World.CentreOf(World.Load(repo), place);

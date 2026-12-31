@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
 using Mpai.Mmm;
 using Mpai.Mmm.Client;
+using Mpai.Mmm.Server;
 
 namespace Mpai.Aif.Tests;
 
@@ -9,8 +10,10 @@ namespace Mpai.Aif.Tests;
 [Trait("Group", "Fast")]
 [Trait("Blocks", "Yes")]
 [Collection("MmmMeeting")]
-public class MmmSeveralPeopleTests
+public class MmmSeveralPeopleTests : IDisposable
 {
+    public void Dispose() => Meeting.Reset();      // the world changes where the meeting of the other tests is
+
     private static (MInstance M, JsonObject World) Open()
     {
         var m = new MInstance(Repository.Schemas);
@@ -57,6 +60,91 @@ public class MmmSeveralPeopleTests
             var (x, y) = Free(m, world, "Guest", "MeetingRoom", sx, sy);
             Assert.True(Math.Sqrt((x - sx) * (x - sx) + (y - sy) * (y - sy)) >= 0.5, $"stands in {s["id"]}");
             Assert.InRange(x, rx - 3.61, rx + 3.61); Assert.InRange(y, ry - 3.11, ry + 3.11);
+        }
+    }
+
+    // NOTHING IS PUT WHERE SOMETHING IS (W59), by whichever way it comes: MM-Add and MM-Move of Personae, things with no position, a service that moves somebody out. Who walks is left where it walks.
+    [Fact]
+    public async Task WhateverArrivesIsPutInAFreePlace()
+    {
+        var m = new MInstance(Repository.Schemas);
+        World.Setup(m, Repository.Root);
+        var world = World.Load(Repository.Root);
+        await using var app = MmmServer.Build(m, "http://127.0.0.1:0");
+        await app.StartAsync();
+        using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
+        _ = new SpatialServices(http, m, world);
+        var people = new List<(MmmClient Who, string Persona)>();
+        for (var i = 0; i < 8; i++)
+        {
+            var name = $"Person{i}"; var persona = $"{name}-Persona";
+            var reg = await new MmmClient(http, $"{name}-human").PerformAsync("Register", new Complements { With = [new JsonObject
+            {
+                ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}",
+                ["PersonalProfile"] = new JsonObject { ["Processes"] = new JsonArray(new JsonObject
+                {
+                    ["ProcessIDOrProcess"] = new JsonArray(new JsonObject { ["ProcessID"] = name }), ["PersonaIDOrPersona"] = new JsonArray(new JsonObject { ["PersonaID"] = persona })
+                }) }
+            }] });
+            Assert.True(reg.Http is 200 or 201, reg.Response.PaStatus.Detail);
+            people.Add((new MmmClient(http, name, reg.Tokens[name]), persona));
+        }
+        (double X, double Y) Where(string id) { var t = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().Single(x => (string?)x["ID"] == id); return ((double)t["X"]!, (double)t["Y"]!); }
+        static double Far((double X, double Y) a, (double X, double Y) b) => Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));
+        void Apart(string what)
+        {
+            var at = people.Select(p => (p.Persona, P: Where(p.Persona))).ToList();
+            foreach (var a in at) foreach (var b in at)
+                if (string.CompareOrdinal(a.Persona, b.Persona) < 0) Assert.True(Far(a.P, b.P) >= Spatial.Apart - 0.02, $"{what}: {a.Persona} at {a.P} and {b.Persona} at {b.P}");
+        }
+
+        foreach (var (who, persona) in people) Assert.Equal(200, (await who.PerformAsync("MM-Add", Uc2.C(persona, at: "MVS", with: Uc2.SpatialAttitude($"SA-{persona}", 3, 3)))).Http);
+        Apart("added at one point of the Square");
+        foreach (var (who, persona) in people) Assert.Equal(200, (await who.PerformAsync("MM-Move", Uc2.C(persona, from: "MVS", to: "Mall", with: Uc2.SpatialAttitude($"SB-{persona}", 0, 2.5)))).Http);
+        Apart("moved to the mall");
+        // who moved is told where it was put
+        var last = await people[7].Who.PerformAsync("MM-Move", Uc2.C(people[7].Persona, from: "Mall", to: "MVS", with: Uc2.SpatialAttitude("SC", 30, 60)));
+        Assert.DoesNotContain(last.Response.Complements?.With ?? [], w => (string?)w?["Header"] == "OSD-OSA-V1.5");
+        last = await people[7].Who.PerformAsync("MM-Move", Uc2.C(people[7].Persona, from: "MVS", to: "Mall", with: Uc2.SpatialAttitude("SD", 0, 2.5)));
+        Assert.Contains(last.Response.Complements?.With ?? [], w => (string?)w?["Header"] == "OSD-OSA-V1.5");
+        // with no position at all; and put out by a service
+        foreach (var (_, persona) in people) m.MoveOut(persona, "Atrium");
+        Apart("moved out to the atrium");
+        // a thing with no position, among them
+        var vase = new JsonObject
+        {
+            ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = "Vase",
+            ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = new JsonObject { ["Header"] = "OSD-STM-V1.5", ["SimpleTimeID"] = "Vase-T", ["SimpleTimeData"] = new JsonArray(new JsonObject { ["FlagsByte"] = 3, ["StartTime"] = 0, ["EndTime"] = 0, ["AccuracyMode"] = "single", ["AccuracyPlusMinus"] = 1 }) } },
+            ["Basic3DModelObjects"] = new JsonArray(new JsonObject { ["B3ObjectIDOrB3Object"] = new JsonArray(new JsonObject
+            {
+                ["Header"] = "OSD-B3O-V1.5", ["MInstanceID"] = "MI1", ["Basic3DModelObjectID"] = "Vase-Body", ["Basic3DModelObjectData"] = new JsonArray(new JsonObject { ["DataURI"] = "world/vase.glb" })
+            }) })
+        };
+        var put = await people[0].Who.PerformAsync("MM-Add", Uc2.C("Vase", at: "Atrium", with: vase));
+        Assert.True(put.Http == 200, put.Response.PaStatus.Detail);
+        foreach (var p in people) Assert.True(Far(Where("Vase"), Where(p.Persona)) >= Spatial.Apart - 0.02, $"the vase stands in {p.Persona}");
+        // one who walks is not pushed: a step of half a metre is where it was asked
+        var from = Where(people[1].Persona); var centre = World.CentreOf(world, "Atrium");
+        await people[1].Who.PerformAsync("MM-Move", Uc2.C(people[1].Persona, from: "Atrium", to: "Atrium", with: Uc2.SpatialAttitude("SE", from.X - centre.X + 0.3, from.Y - centre.Y + 0.3)));
+        Assert.True(Far(Where(people[1].Persona), (from.X + 0.3, from.Y + 0.3)) < 0.02);
+        await app.StopAsync();
+    }
+
+    // Not in a car, a wall, a counter or a chair.
+    [Fact]
+    public void ThePlaceOfAThingIsNotFree()
+    {
+        var (m, world) = Open();
+        m.AddItem("Taxi-9", "OSD-3DO-V1.5", "Company", "MVS", 10, 60, kind: "Object");
+        var origin = World.CentreOf(world, "MVS");
+        var (x, y) = Free(m, world, "Guest", "MVS", origin.X + 10, origin.Y + 60);
+        Assert.True(Math.Sqrt(Math.Pow(x - origin.X - 10, 2) + Math.Pow(y - origin.Y - 60, 2)) >= 1.3, "stands in the taxi");
+        var mall = world["buildings"]!.AsArray().OfType<JsonObject>().Single(b => (string?)b["id"] == "Mall");
+        foreach (var s in mall["solids"]!.AsArray())
+        {
+            double x0 = (double)s![0]!, y0 = (double)s[1]!, x1 = (double)s[2]!, y1 = (double)s[3]!;
+            (x, y) = Free(m, world, "Guest", "Mall", (x0 + x1) / 2, (y0 + y1) / 2);
+            Assert.False(x > x0 && x < x1 && y > y0 && y < y1, $"{x:0.00},{y:0.00} is in the solid {s.ToJsonString()}");
         }
     }
 

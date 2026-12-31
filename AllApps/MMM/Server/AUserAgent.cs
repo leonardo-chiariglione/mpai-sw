@@ -604,6 +604,7 @@ public sealed partial class AUserAgent
         if (await SelfAsync() is not { In: not null } self) { NotDone("I do not know where I am."); return; }
         double dx = self.X - it.X, dy = self.Y - it.Y, far = Math.Max(0.01, Math.Sqrt(dx * dx + dy * dy));
         double px = it.X + dx / far * it.Stand, py = it.Y + dy / far * it.Stand;
+        (px, py) = await FreeAsync(it.Place, px, py);
         var centre = World.CentreOf(World.Load(repo), it.Place);
         var yaw = MInstance.Heading(it.X - px, it.Y - py);
         if (onFoot) { if (!await WalkAsync(it.Place, px - centre.X, py - centre.Y, yaw)) return; }

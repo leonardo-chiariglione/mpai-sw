@@ -496,7 +496,12 @@ addEventListener('message', e => {
 addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
   if (e.data?.type === 'mmm-screen') { document.body.classList.toggle('appfull', !!e.data.full); if (e.data.full) fullscreen(); }
-  if (e.data?.type === 'mmm-ready') { document.body.classList.remove('appfull'); readySoon(); }
+  if (e.data?.type === 'mmm-ready') {
+    document.body.classList.remove('appfull'); readySoon();
+    // IN MMM MEETING THE MICROPHONE IS ON FROM THE START (2026-12-31, the user: "the default should be mic on"): Voice is chosen unless the person chose Text; the browser asks for its leave the first time
+    if (lifeMedium === null && lifeRun?.go === 'meet') lifeMedium = 'voice';
+    if (lifeMedium) { tellLife({ type: 'mmm-medium', voice: lifeMedium === 'voice' }); lifeButtons(); }
+  }
   if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers, e.data.minutes);
   if (e.data?.type === 'mmm-answer') { const a = $('#answered'); a.textContent = e.data.text; a.scrollTop = a.scrollHeight; }      // the newest answer is the one seen (2026-12-25)
   if (e.data?.type === 'mmm-voice') { const b = $('#sw').children[e.data.on ? 0 : 1]; if (lifeOn) b.onclick(); }      // asked for in words: the button is pressed

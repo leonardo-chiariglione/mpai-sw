@@ -707,7 +707,13 @@ const spatial = (id, x, y, yaw) => ({ Header: 'OSD-OSA-V1.5', ObjectSpatialAttit
 async function act(path, source, complements, token = client.token) {      // token: the User's own (the A-User's when the page acts for it)
   const rs = await fetch('/api/v3.0/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID(), ...(token ? { Authorization: 'Bearer ' + token } : {}) },
     body: JSON.stringify({ SourceProcessID: source, Action: '', Complements: complements }) });
-  return { http: rs.status, tokens: rs.headers.get('MMM-Tokens'), body: await rs.json().catch(() => null) };
+  const body = await rs.json().catch(() => null);
+  // WHERE THE M-INSTANCE PUT IT (RULES.md W59): the place asked for was taken, and the free one nearest to it is told; the page goes there (sendPose) instead of taking the Persona back
+  if (rs.ok && /^locate\/mm-(move|add)$/.test(path) && complements.Nil && complements.Nil === client?.persona) {
+    const a = (body?.complements?.With ?? []).find(i => i?.Header === 'OSD-OSA-V1.5')?.Position?.CartPosition;
+    if (a) client.settled = { at: complements.To ?? complements.At, x: a[0], y: a[1] };
+  }
+  return { http: rs.status, tokens: rs.headers.get('MMM-Tokens'), body };
 }
 // REGISTERING WITH THE M-INSTANCE (Register). A human does not bring a Persona: the M-Instance offers a catalogue of them (Rocketbox avatars, personae/catalogue) and the human
 // chooses one - this is the Persona its User will bring into the world. A human that registered before (it closed its browser) is not asked again: its User is given a new token,
@@ -2513,12 +2519,12 @@ async function setVoice(on) {
   return voiceIs(on);
 }
 async function voiceIs(on) {
-  if (!on) return { ok: true, text: 'Your microphone is closed.' };
+  if (!on) return { ok: true, text: roomOf(client.at)?.r.kind === 'meeting' ? 'Your microphone is closed. To open it, write: Secretary, turn my microphone on.' : 'Your microphone is closed.' };
   const inMeeting = roomOf(client.at)?.r.kind === 'meeting';
   if (inMeeting && !client.seated) return { ok: true, text: 'I hear you, but the meeting does not: you are standing. Say or write "Thalia, take me to the meeting".' };
-  if (!inMeeting) return { ok: true, text: 'I am listening to you.' };
+  if (!inMeeting) return { ok: true, text: client.meetingWanted ? 'You are heard as soon as you are seated in the meeting.' : 'I am listening to you.' };
   for (let i = 0; i < 20 && !(client.setMute && !client.muted); i++) await pause(250);
-  return client.setMute && !client.muted ? { ok: true, text: 'Your microphone is open: the meeting hears you.' } : { ok: false, text: 'I could not open your microphone. Allow this page to use it, then press Voice.' };
+  return client.setMute && !client.muted ? { ok: true, text: 'Your microphone is open: the meeting hears you.' } : { ok: false, text: 'I could not open your microphone. Allow this page to use it, then say or write: Secretary, turn my microphone on.' };
 }
 async function deskUnderstand(said) {
   said = said.replace(/\bonboard\b/gi, 'on board');      // one word or two
@@ -3312,7 +3318,7 @@ function offerMic() {
   if (!inThalia) return open();
   // NO MICROPHONE BUTTON IN THALIA (2026-12-27, the user: "there should be no open microphone. audio is controlled in the right pane"): the microphone is wanted here; it opens when Voice is chosen
   client.openMic = open;
-  if (thaliaAloud) open();
+  if (thaliaAloud) { open(); voiceIs(true).then(r => deskShows('', r.text, r.ok ? '#9fd28c' : '#ff9b8f')); }      // whether it did open is said (N-108)
 }
 async function microphone() {
   const micParam = new URLSearchParams(location.search).get('mic'), tone = micParam === 'tone';   // &mic=tone: a test tone in bursts instead of a microphone (for trying the room without people); &mic=<label>: the microphone Thalia chose (2026-12-17: it was not used)
@@ -3964,6 +3970,7 @@ function hear(t) {
   };
 }
 async function sendPose() {   // MM-Move: the Persona stands where its User put it, looking where it looks
+  if (client.settled) { const s = client.settled; client.settled = null; if (client.loc === s.at && !client.seated) { client.x = client.ox + s.x; client.y = client.oy + s.y; client.path = null; marker.visible = false; } }
   if (client.aboard) return;    // in a taxi: the CAV Process that drives it moves the Persona, with the Right its User gave it for the ride
   const key = [client.x, client.y, client.yaw].map(v => v.toFixed(2)).join(' ');
   if (key === client.sent) return; client.sent = key;

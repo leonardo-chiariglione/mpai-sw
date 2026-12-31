@@ -826,6 +826,7 @@ public sealed class MInstance
         {
             if (!items.TryGetValue(persona, out var it) || !items.ContainsKey(to)) return;
             it.Location = to; it.SpatialAttitude = null;
+            Settle(it, null, false);
         }
     }
     // The doors (Items that give access to an M-Location) beyond which a Process may not take its Persona: a client draws them closed.
@@ -1265,7 +1266,7 @@ public sealed class MInstance
         if (it.Holder != source && !Allowed(source, "MM-Add", c.Nil, c.At)) return Fail(403, service, "InsRights", $"{c.Nil} is not {source}'s");
         if (!MayEnter(source, "MM-Add", c.Nil!, c.At!)) { if (created) items.Remove(c.Nil!); return Fail(403, service, "InsRights", $"{source} may not place Items at {c.At}"); }
         it.Location = c.At; it.SpatialAttitude = SpatialAttitude(with);
-        return Ok(200, service, new Complements { With = GrantAll(with, source, source) });
+        return Settled(service, GrantAll(with, source, source), Settle(it, null, HasPosition(with)));
     }
 
     // LCSrvc. MM-Move moves an Item from where it is to an M-Location the Process may enter.
@@ -1285,10 +1286,53 @@ public sealed class MInstance
         if (it.DataType == "OSD-3DO-V1.5" && it.Kind is null && items.TryGetValue(c.To!, out var to) && to.DataType == "MMM-LOC" && !to.Perceptible && to.Size == 0.8
             && items.Values.FirstOrDefault(i => i.Location == c.To && i.DataType == "OSD-3DO-V1.5" && i.Kind is null && i.Holder != it.Holder) is { } there)
             return Fail(409, service, "Clash", $"{there.ID} is at {c.To}");
+        // (moved by another - a CAV its riders - it is where that one has it)
+        var given = HasPosition(with) || it.Location == c.To;
+        // the step of one who walks, several a second: seen from the two positions, the scene is not looked at
+        var step = it.Location == c.To && Spot(it) is { } was && (SpatialAttitude(with)?["Position"]?["CartPosition"] is not JsonArray { Count: >= 2 } next || Math.Sqrt(Math.Pow(D(next[0]) - was[0], 2) + Math.Pow(D(next[1]) - was[1], 2)) <= Step);
+        var before = it.Holder == source && !step ? PlaceOf(it) : null;
         if (it.Location != c.To) it.LastLocation = it.Location;
-        it.Location = c.To; it.SpatialAttitude = SpatialAttitude(with) ?? it.SpatialAttitude;
-        return Ok(200, service, new Complements { With = GrantAll(with, source, source) });
+        it.Location = c.To; it.SpatialAttitude = SpatialAttitude(with) ?? (given ? it.SpatialAttitude : null);
+        return Settled(service, GrantAll(with, source, source), it.Holder == source && !step ? Settle(it, before, given) : null);
     }
+
+    // NOTHING IS PUT WHERE SOMETHING IS (RULES.md W59, 2026-12-31): whatever arrives somewhere - a Persona, a vehicle, an object -, by whichever way, passes here. FreePlace is MMM Geometry's: the Item, half
+    // the room it takes, the M-Location, the point (metres of the world) and whether the Request gave that point; it gives the free point nearest to it. null: a world with no geometry.
+    public Func<string, double, string, double, double, bool, (double X, double Y)>? FreePlace { get; set; }
+    private static bool HasPosition(List<JsonObject> with) => SpatialAttitude(with)?["Position"]?["CartPosition"] is JsonArray { Count: >= 2 };
+
+    // before: where it was, when it was moved by its own Process; one that goes on from there, within Step, is walking or being driven and is not touched. The attitude it was given, when it is another one.
+    private const double Step = 1.5;
+    private JsonObject? Settle(Item it, double[]? before, bool given)
+    {
+        if (FreePlace is null || it.DataType != "OSD-3DO-V1.5" || it.Location is not { } place || !items.TryGetValue(place, out var at) || at.DataType != "MMM-LOC") return null;
+        if (!at.Perceptible && at.Size == 0.8) return null;      // a seat: it takes one Persona
+        var vehicle = it.Kind is not null && System.Text.RegularExpressions.Regex.IsMatch(it.ID, @"^(Taxi-\d+|CAV-.+-Vehicle)$");
+        if (it.Kind is not null && given) return null;           // a thing whose place is said is where it is said: who places it answers for that
+        // one with no position, or at the very middle, is drawn beside the others there: it is given one
+        if (Spot(it) is null)
+        {
+            var middle = it.SpatialAttitude?.DeepClone() as JsonObject ?? new JsonObject { ["Header"] = "OSD-OSA-V1.5", ["ObjectSpatialAttitudeID"] = $"SA-{it.ID}-settled" };
+            middle["Position"] = new JsonObject { ["Header"] = "OSD-OPS-V1.5", ["PositionID"] = $"{(string?)middle["ObjectSpatialAttitudeID"]}-P", ["CartPosition"] = new JsonArray(0.02, 0.0, 0.0) };
+            it.SpatialAttitude = middle;
+        }
+        var now = PlaceOf(it);
+        if (given && before is not null && Math.Sqrt(Math.Pow(now[0] - before[0], 2) + Math.Pow(now[1] - before[1], 2)) <= Step) return null;
+        var radius = vehicle ? 2.5 : it.Footprint is { } f ? Math.Max(f[0], f[1]) / 2 : 0.45;
+        var (x, y) = FreePlace(it.ID, radius, place, now[0], now[1], given);
+        if (Math.Abs(x - now[0]) < 0.005 && Math.Abs(y - now[1]) < 0.005) return null;
+        var own = it.SpatialAttitude?["Position"]?["CartPosition"] as JsonArray;
+        var attitude = it.SpatialAttitude?.DeepClone() as JsonObject ?? new JsonObject { ["Header"] = "OSD-OSA-V1.5", ["ObjectSpatialAttitudeID"] = $"SA-{it.ID}-settled" };
+        attitude["Position"] = new JsonObject
+        {
+            ["Header"] = "OSD-OPS-V1.5", ["PositionID"] = $"{(string?)attitude["ObjectSpatialAttitudeID"]}-P",
+            ["CartPosition"] = new JsonArray(Math.Round(D(own?[0]) + x - now[0], 3), Math.Round(D(own?[1]) + y - now[1], 3), own is { Count: > 2 } ? D(own[2]) : 0.0)
+        };
+        it.SpatialAttitude = attitude; return attitude;
+    }
+    private static double D(JsonNode? n) => n is null ? 0 : double.Parse(n.ToJsonString(), System.Globalization.CultureInfo.InvariantCulture);
+    // who placed it is told where it stands, when that is not where it asked
+    private static Outcome Settled(string service, List<JsonNode?> with, JsonObject? attitude) { if (attitude is not null) with.Add(attitude.DeepClone()); return Ok(200, service, new Complements { With = with }); }
 
     // How many M-Locations contain an Item, one inside the other: a Persona at the Square 1, one at a Seat in a Room on a Parcel 3.
     private int DepthOf(Item it) { var n = 0; for (var l = it.Location; l is not null && n < 8 && items.TryGetValue(l, out var p); l = p.Location) n++; return n; }
