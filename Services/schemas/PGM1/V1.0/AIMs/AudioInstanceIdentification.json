@@ -3,7 +3,7 @@
   "AIMType":          "PGM-AII-V1.0",
 
   "APIProfile":       "Basic",
-  "Description":      "The Audio Instance Identification (PGM-AII) AIM is a Sub-AIM of Audio Scene Enhancement (PGM-ASE). It identifies the Audio Objects of the scene and assigns them Audio Object Types, using classification models, domain knowledge, and Interaction History. It is the PGM-AUA counterpart of Audio Object Identification (CAE-AOI) of CAE-USC V2.5, which receives Audio Objects and their Audio Scene Geometry and produces the Audio Instance Identifiers. Each Sub-AIM of Audio Scene Enhancement independently generates a Audio CXT Response, a Audio Domain Request and a Audio Interaction History Request. Enha",
+  "Description":      "The Audio Instance Identification (PGM-AII) AIM is a Sub-AIM of Audio Scene Enhancement (PGM-ASE). It identifies the Audio Objects of the scene and assigns them Audio Object Types, using classification models, domain knowledge, and Interaction History. It is the PGM-AUA counterpart of Audio Instance Identification (CAE-AII) of CAE-USC V2.5, which receives Audio Objects and their Audio Scene Geometry and produces the Audio Instance Identifiers. Each Sub-AIM of Audio Scene Enhancement independently generates a Audio CXT Response, a Audio Domain Request and a Audio Interaction History Request. Enha",
 
   "InternalTypes":   [ ],
 
