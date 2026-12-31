@@ -109,7 +109,12 @@ public class CaoWorkflowTests
             var latencies = world.StepMilliseconds.OrderBy(x => x).ToList();
             var proposed = world.Decisions.FirstOrDefault(x => x.What.StartsWith("Routes proposed", StringComparison.Ordinal) && x.What.Contains("to W21"));
             result["the passenger's Destination"] = proposed.What is not null && said.Count > 0 && (agreedAt is null || proposed.At <= agreedAt) ? "understood; the Routes to it proposed" : $"not understood: {(proposed.What ?? "no Route proposed")}";
-            result["before the passenger agrees"] = world.MovedAt is { } m && agreedAt is { } a && m >= a ? "the CAV stands" : $"moved at {world.MovedAt:0.0} s, agreed at {agreedAt:0.0} s";
+            // ONE ROUTE IS NO CHOICE (RULES.md W20): with one Route to the station the CAV decides to drive it before the passenger agrees - the decision is judged, not the first motion, because this
+            // passenger agrees 0.1 s after the proposal and the vehicle takes about a second to move; with several it stands until the passenger agrees
+            var routes = (proposed.What?.Split("to W21").Length ?? 1) - 1;
+            var executing = world.Decisions.Where(x => x.What.EndsWith(": Executing", StringComparison.Ordinal)).Select(x => (double?)x.At).FirstOrDefault();
+            result["before the passenger agrees"] = world.MovedAt is { } m && agreedAt is { } a && executing is { } e && e >= proposed.At && m >= e && (routes == 1 ? e < a : routes > 1 && e >= a && m >= a)
+                ? "one Route sets off at once; a choice of Routes waits" : $"{routes} Route(s) proposed at {proposed.At:0.0} s; driven from {executing:0.0} s, moved at {world.MovedAt:0.0} s, agreed at {agreedAt:0.0} s";
             result["the drive"] = $"{(sim.Collided ? "collision" : "no collision")}; {(sim.Path.Length - sim.EgoS < 15 ? "Destination reached" : "Destination not reached")}; {(world.OverLimit <= 0.5 ? "within the speed limit" : "above the speed limit")}";
             result["the arrival"] = world.ArrivedAt is not null ? "told" : world.Decisions.Any(x => x.What.EndsWith(": Arrived", StringComparison.Ordinal)) ? "not told" : "not arrived";   // unasked or asked (N-70)
             report["decided"] = world.Decisions.Select(x => $"{x.At:0.0} s: {x.What}").ToList();
