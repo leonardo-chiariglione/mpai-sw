@@ -148,7 +148,9 @@
                        {"Output": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCE-V1.0"}, "Input": {"AIMCode": "PGM-ORD-V1.0", "DataType": "PGM-UCE-V1.0"}},
                        {"Output": {"AIMCode": "PGM-ORD-V1.0", "DataType": "PGM-UCE-V1.0"}, "Input": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCE-V1.0"}},
                        {"Output": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCH-V1.0"}, "Input": {"AIMCode": "PGM-APG-V1.0", "DataType": "PGM-UCH-V1.0"}},
-                       {"Output": {"AIMCode": "PGM-APG-V1.0", "DataType": "PGM-UCH-V1.0"}, "Input": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCH-V1.0"}}],
+                       {"Output": {"AIMCode": "PGM-APG-V1.0", "DataType": "PGM-UCH-V1.0"}, "Input": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCH-V1.0"}},
+                       {"Output": {"AIMCode": "PGM-DAC-V1.0", "DataType": "PGM-DOM-V1.0"}, "Input": {"AIMCode": "PGM-APG-V1.0", "DataType": "PGM-DOM-V1.0"}},
+                       {"Output": {"AIMCode": "PGM-APG-V1.0", "DataType": "PGM-DOM-V1.0"}, "Input": {"AIMCode": "PGM-DAC-V1.0", "DataType": "PGM-DOM-V1.0"}}],
 
   "AIMLicence":       "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",
 
