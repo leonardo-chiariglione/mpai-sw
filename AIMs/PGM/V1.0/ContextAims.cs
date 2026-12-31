@@ -441,6 +441,15 @@ public sealed class DacAim : PgmAim
         r["QueryID"] = NewId("dom"); r["QueryTime"] = Time(); r["RequestID"] = (string?)d["QueryID"] ?? "";
         if (Geometry is not null) r["LocationObject"] = Geometry.DeepClone();
         if (StateNow() is { } state) { Session.Of(d).Stamp(state); r["State"] = state; }
+        // Behaviour Planning asks where the Targets of what the Persona does are (2026-12-31): those that the geometry, the State or the Domain Knowledge has are resolved, by their identifiers
+        if ((string?)d["Subject"] == "planning" && d["Targets"] is JsonArray targets)
+        {
+            var domain = new[] { Geometry, State, Knowledge }.OfType<JsonObject>().Select(o => o.ToJsonString()).ToList();
+            var asked = targets.Select(t => (string?)t ?? "").Where(t => t.Length > 0).Distinct().ToList();
+            var resolved = asked.Where(t => domain.Any(o => o.Contains(JsonValue.Create(t)!.ToJsonString(), StringComparison.Ordinal))).ToList();
+            r["ResolvedTargets"] = new JsonArray(resolved.Select(t => (JsonNode)t).ToArray());
+            r["ResponseStatus"] = domain.Count == 0 ? "Inconclusive" : resolved.Count == asked.Count ? "Affirmed" : resolved.Count > 0 ? "Conditional" : "Rejected";
+        }
         return r;
     }
 

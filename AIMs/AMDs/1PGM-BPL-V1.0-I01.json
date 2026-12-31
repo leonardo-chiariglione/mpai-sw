@@ -67,6 +67,23 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
+    },
+    {
+      "Name": "DomainResponse",
+      "Direction": "Input",
+      "DataType": "PGM-DOM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "DomainRequest",
+      "Direction": "Output",
+      "DataType": "PGM-DOM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
     }
   ],
   "SubAIMs": [],

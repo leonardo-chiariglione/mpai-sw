@@ -276,14 +276,20 @@ public sealed class BplAim : PgmAim
 {
     public const string BehavioursSetting = "Persona.Behaviours";
 
-    private readonly string _request, _functions, _text, _speech, _model, _out, _response;
+    private readonly string _request, _functions, _text, _speech, _model, _out, _response, _domainIn, _domainOut;
     private readonly HashSet<string> _persona;
+
+    // WHERE THE TARGETS ARE IS ASKED OF DOMAIN ACCESS (PGM-AUA V1.0, 2026-12-31): with each plan that has a Target other than the User a Domain Request goes out, and the plan does not wait for the
+    // answer - the A-User would be silent if it did not come. What was answered last holds for the plans after it: a Behaviour is not directed at a Target that Domain Access does not know.
+    private (string Query, string[] Targets)? _asked;
+    private readonly Dictionary<string, bool> _located = new(StringComparer.Ordinal);
 
     public BplAim(string instanceId, AimPortReader ports, IEnumerable<string>? personaBehaviours = null) : base(instanceId, ports)
     {
         _persona = (personaBehaviours ?? Communicative.Behaviours).ToHashSet();
         _request = In(Auc.Auf); _functions = In(Communicative.Header); _text = In("OSD-BTO-V1.5"); _speech = In("OSD-BSO-V1.5"); _model = In("OSD-B3O-V1.5");
         _out = Out(Communicative.Header); _response = Out(Auc.Auf);
+        _domainIn = In("PGM-DOM-V1.0"); _domainOut = Out("PGM-DOM-V1.0");
     }
 
     public IReadOnlyCollection<string> PersonaBehaviours => _persona;
@@ -291,7 +297,28 @@ public sealed class BplAim : PgmAim
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
+        // the answer to what this AIM asked (Domain Access answers others on the same Port); Inconclusive: it was given no domain, and nothing is known
+        if (Read(message, _domainIn) is { } domain && _asked is { } asked && (string?)domain["Mode"] == "RS" && (string?)domain["RequestID"] == asked.Query)
+        {
+            _asked = null;
+            var known = (domain["ResolvedTargets"] as JsonArray ?? []).Select(t => (string?)t).ToHashSet();
+            foreach (var target in asked.Targets)
+                if ((string?)domain["ResponseStatus"] is null or "Inconclusive") _located.Remove(target); else _located[target] = known.Contains(target);
+        }
         if (Read(message, _functions) is not { } cfn) return Done(Give(message, outputs));
+
+        var targets = (cfn["Functions"] as JsonArray ?? []).Select(f => f?["Target"]).Where(t => (string?)t?["Kind"] is "Item" or "MLocation" && (string?)t!["ID"] is { Length: > 0 }).Select(t => (string)t!["ID"]!).Distinct().ToArray();
+        if (targets.Length > 0)
+        {
+            var query = new JsonObject { ["Header"] = "PGM-DOM-V1.0", ["Mode"] = "RQ" };
+            Session.Of(cfn).Stamp(query);
+            query["SourceAIM"] = "PGM-BPL-V1.0"; query["Subject"] = "planning";
+            query["QueryID"] = NewId("dom"); query["QueryTime"] = Time();
+            query["Targets"] = new JsonArray(targets.Select(t => (JsonNode)t).ToArray());
+            query["RequestedOperations"] = new JsonObject { ["ItemPointOfView"] = true, ["Geometry"] = true };
+            _asked = ((string)query["QueryID"]!, targets);
+            outputs.Add((_domainOut, query));
+        }
 
         var text = TextOf(Read(message, _text)) ?? "";
         var words = Communicative.Words(text);
@@ -324,6 +351,13 @@ public sealed class BplAim : PgmAim
                 else state = "Realised";
             }
 
+            var directed = function.ContainsKey("Target");
+            if (chosen is not null && directed && (string?)function["Target"]?["ID"] is { } towards && _located.TryGetValue(towards, out var there) && !there)
+            {
+                directed = false; state = "Modified";
+                reason = (reason is null ? "" : reason + "; ") + $"Domain Access does not know where {towards} is: {chosen} is not directed at it";
+            }
+
             var entry = new JsonObject { ["FunctionID"] = id, ["Status"] = state };
             if (chosen is not null) entry["Behaviour"] = chosen;
             if (reason is not null) entry["Reason"] = (required ? "" : "optional; ") + reason;
@@ -347,7 +381,7 @@ public sealed class BplAim : PgmAim
             var intensity = (double?)function["Intensity"] ?? 0.5;
             p["Behaviour"] = new JsonObject
             {
-                ["Name"] = chosen, ["BodyPart"] = Communicative.BodyPartOf(chosen), ["TowardsTarget"] = function.ContainsKey("Target"),
+                ["Name"] = chosen, ["BodyPart"] = Communicative.BodyPartOf(chosen), ["TowardsTarget"] = directed,
                 ["Amplitude"] = Math.Round(0.3 + 0.7 * intensity, 2)
             };
             if ((int?)function["Behaviour"]?["PeakWord"] is { } pw) ((JsonObject)p["Behaviour"]!)["PeakWord"] = pw;

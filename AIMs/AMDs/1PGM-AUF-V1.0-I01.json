@@ -109,6 +109,23 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
+    },
+    {
+      "Name": "DomainResponse",
+      "Direction": "Input",
+      "DataType": "PGM-DOM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "DomainRequest",
+      "Direction": "Output",
+      "DataType": "PGM-DOM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
     }
   ],
   "SubAIMs": [
@@ -748,7 +765,9 @@
         "DataType": "OSD-BTO-V1.5",
         "PortNumber": 2
       }
-    }
+    },
+    {"Output": {"AIMInstID": "1PGM-BPL-V1.0-I01", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}},
+    {"Output": {"AIMInstID": "", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-BPL-V1.0-I01", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}}
   ],
   "Implementations": [
     {

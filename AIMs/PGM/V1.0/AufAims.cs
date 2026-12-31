@@ -114,7 +114,7 @@ public sealed class AogAim : PgmAim
         {
             if (f is not JsonObject o || (string?)o["Behaviour"]?["Name"] is not { } b) continue;
             var t = o["Times"];
-            var target = o["Target"] is JsonObject tg ? " towards " + ((string?)tg["ID"] ?? (string?)tg["Kind"]) : "";
+            var target = o["Target"] is JsonObject tg && (bool?)o["Behaviour"]?["TowardsTarget"] != false ? " towards " + ((string?)tg["ID"] ?? (string?)tg["Kind"]) : "";
             var item = $"{b} {(string?)o["Behaviour"]?["BodyPart"]} {(double?)t?["Start"]:0.00}-{(double?)t?["End"]:0.00} peak {(double?)t?["Peak"]:0.00} amplitude {(double?)o["Behaviour"]?["Amplitude"]:0.00}{target} ({(string?)o["Function"]} {(string?)o["FunctionID"]})";
             (Communicative.IsFace(b) ? face : body).Add(item);
         }
@@ -205,7 +205,7 @@ public static class AufResponse
 // Final Response Demultiplexing, Animation Object Generation, Text-To-Speech (the synthesiser given), Entity Face Description, Entity Body Description, and the multiplexing of the Portable Avatar.
 public sealed class AufAim : PgmAim
 {
-    private readonly string _request, _model, _speechModel, _final, _state, _response, _actions, _avatarIdPort, _actionIn, _actionIn3, _nun1, _nun2;
+    private readonly string _request, _model, _speechModel, _final, _state, _response, _actions, _avatarIdPort, _actionIn, _actionIn3, _nun1, _nun2, _domainIn, _domainOut;
     private readonly Dictionary<string, JsonObject> _plannedActions = [];   // the Actions given by Planning, by keyword: formed when A-User Control directs it to proceed
     private readonly PsdAim _psd; private readonly FrdAim _frd; private readonly BplAim _bpl; private readonly AogAim _aog; private readonly EfdAim _efd; private readonly EbdAim _ebd;
     private readonly ISpeechSynthesiser _voice;
@@ -228,6 +228,7 @@ public sealed class AufAim : PgmAim
         _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V3.0", 1); _actionIn3 = In("MMM-ACT-V3.0", 2);
         _nun1 = In("OSD-BTO-V1.5", 1); _nun2 = In("OSD-BTO-V1.5", 2);   // what Interpretation in Context and Planning did not understand: the H-User is told it
         _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V3.0");
+        _domainIn = In("PGM-DOM-V1.0"); _domainOut = Out("PGM-DOM-V1.0");      // Behaviour Planning's: it asks Domain Access where the Targets are
     }
 
     private JsonObject? _lastRequest;
@@ -263,6 +264,12 @@ public sealed class AufAim : PgmAim
 
     public override async Task<Message> ProcessAsync(Message message)
     {
+        // what Domain Access answers is Behaviour Planning's; nothing is formed for it
+        if (message.Ports.TryGetValue(_domainIn, out var answered) && answered.Length > 0)
+        {
+            await _bpl.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [_bpl.InputKey("PGM-DOM-V1.0")] = answered } });
+            if (message.Ports.All(p => p.Key == _domainIn || string.IsNullOrWhiteSpace(p.Value))) return Give(message, []);
+        }
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq)) _pendingRequest = rq;
         if (Read(message, _final) is { } fr) _pendingFinal = fr;
         // WHAT WAS NOT UNDERSTOOD (Interpretation in Context, Planning) is said under the Request A-User Control gave last; Final Response Demultiplexing takes it.
@@ -405,6 +412,6 @@ public sealed class AufAim : PgmAim
             if ((string?)planned["Outcome"] == "achieved_differently") { response["Outcome"] = "achieved_differently"; response["Reason"] = planned["Reason"]?.DeepClone(); }
         }
 
-        return Give(message, [(_response, response), (_actions, Carrying(others, pav, session.MInstance))]);
+        return Give(message, [(_response, response), (_actions, Carrying(others, pav, session.MInstance)), (_domainOut, bpl is null ? null : Take(bpl, _bpl, "PGM-DOM-V1.0"))]);
     }
 }

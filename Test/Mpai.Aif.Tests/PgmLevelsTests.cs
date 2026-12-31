@@ -94,6 +94,85 @@ public class PgmLevelsTests
         Assert.Equal(2, JsonNode.Parse(result.Ports[bpl.OutputKey("PGM-CFN-V1.0")])!["Functions"]!.AsArray().Count);
     }
 
+    // BEHAVIOUR PLANNING ASKS DOMAIN ACCESS WHERE THE TARGETS ARE (2026-12-31): the plan does not wait; what is answered holds for the next one. A Target the domain does not have is not pointed at;
+    // an answer to somebody else, and a Domain Access with no domain, change nothing.
+    [Fact]
+    public async Task BehaviourPlanningAsksWhereTheTargetsAre()
+    {
+        var store = new AmdStore(Repository.Amds); store.Scan();
+        var provider = new PgmProvider(store, new ScriptedModel());
+        var bpl = (BplAim)provider.Make("1PGM-BPL-V1.0-I01", new Dictionary<string, string>());
+        var dac = (DacAim)provider.Make("1PGM-DAC-V1.0-I01", new Dictionary<string, string>());
+        const string Dom = "PGM-DOM-V1.0", Cfn = "PGM-CFN-V1.0";
+        JsonObject F(string id, string kind, string? target, int word)
+        {
+            var t = new JsonObject { ["Kind"] = kind }; if (target is not null) t["ID"] = target;
+            return new() { ["FunctionID"] = id, ["Function"] = "Deictic", ["Target"] = t, ["Anchor"] = new JsonObject { ["Position"] = "During", ["FirstWord"] = word, ["LastWord"] = word }, ["Intensity"] = 0.5, ["Requirement"] = "Required" };
+        }
+        async Task<(JsonObject? Asked, bool[] Directed, JsonArray Status)> Plan(params JsonObject[] functions)
+        {
+            var cfn = new JsonObject { ["Header"] = Cfn, ["CommunicativeFunctionsID"] = "c", ["CommunicativeFunctionsTime"] = PgmAim.Time(), ["Level"] = 1, ["Functions"] = new JsonArray(functions) };
+            var r = await bpl.ProcessAsync(new Message { Ports = new Dictionary<string, string>
+            {
+                [bpl.InputKey(Cfn)] = cfn.ToJsonString(), [bpl.InputKey("OSD-BTO-V1.5")] = PgmAim.Text("The door and the piano.").ToJsonString(),
+                [bpl.InputKey("PGM-UCF-V1.0")] = Mpai.Pgm.Auc.Make(Mpai.Pgm.Auc.Auf, Mpai.Pgm.Auc.Request, new PgmAim.Session("m", "u", "s")).ToJsonString()
+            } });
+            foreach (var (_, json) in r.Ports) Assert.Equal("valid", PgmRig.Check(JsonNode.Parse(json)!));
+            return (r.Ports.TryGetValue(bpl.OutputKey(Dom), out var q) ? (JsonObject)JsonNode.Parse(q)! : null,
+                JsonNode.Parse(r.Ports[bpl.OutputKey(Cfn)])!["Functions"]!.AsArray().Select(f => (bool)f!["Behaviour"]!["TowardsTarget"]!).ToArray(),
+                JsonNode.Parse(r.Ports[bpl.OutputKey("PGM-UCF-V1.0")])!["FunctionStatus"]!.AsArray());
+        }
+        async Task<JsonObject> Answer(JsonObject asked)
+        {
+            var r = await dac.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [dac.InputKey(Dom)] = asked.ToJsonString() } });
+            var a = (JsonObject)JsonNode.Parse(r.Ports[dac.OutputKey(Dom)])!;
+            Assert.Equal("valid", PgmRig.Check(a));
+            return a;
+        }
+        async Task Give(JsonObject answer) => Assert.Empty((await bpl.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [bpl.InputKey(Dom)] = answer.ToJsonString() } })).Ports);
+
+        Assert.Null((await Plan(F("f0", "User", null, 1))).Asked);                       // towards the User: nothing to ask
+
+        var first = await Plan(F("f1", "Item", "Apartment-Door", 1), F("f2", "Item", "Piano", 4));
+        Assert.Equal(["Apartment-Door", "Piano"], first.Asked!["Targets"]!.AsArray().Select(t => (string)t!).ToArray());
+        Assert.Equal([true, true], first.Directed);                                     // it does not wait for the answer
+        var nothing = await Answer(first.Asked);
+        Assert.Equal("Inconclusive", (string?)nothing["ResponseStatus"]);               // no domain was given to Domain Access
+        await Give(nothing);
+
+        dac.Knowledge = new JsonObject { ["Items"] = new JsonArray(new JsonObject { ["Reference"] = "Apartment-Door", ["Name"] = "door" }) };
+        var second = await Plan(F("f1", "Item", "Apartment-Door", 1), F("f2", "Item", "Piano", 4));
+        Assert.Equal([true, true], second.Directed);
+        var some = await Answer(second.Asked!);
+        Assert.Equal("Conditional", (string?)some["ResponseStatus"]);
+        var others = (JsonObject)some.DeepClone(); others["RequestID"] = "somebody-else"; await Give(others);
+        await Give(some);
+        var third = await Plan(F("f1", "Item", "Apartment-Door", 1), F("f2", "Item", "Piano", 4));
+        Assert.Equal([true, false], third.Directed);
+        Assert.Equal(["Realised", "Modified"], third.Status.Select(s => (string)s!["Status"]!).ToArray());
+        Assert.Contains("does not know where Piano is", (string?)third.Status[1]!["Reason"]);
+    }
+
+    // The question and its answer go through A-User Formation, APA Generation and the A-User Module to Domain Access and back.
+    [Fact]
+    public async Task TheDomainRequestOfBehaviourPlanningReachesDomainAccess()
+    {
+        var rig = await RunAsync(new ScriptedModel(), Doors, aucLevel: 1, bknLevel: 1);
+        var session = new PgmAim.Session("m", "u", "s");
+        var final = Mpai.Pgm.Auc.Words(session, "I look at the door."); final["FunctionLevel"] = 1;
+        final["CommunicativeFunctions"] = new JsonArray(new JsonObject
+        {
+            ["FunctionID"] = "f1", ["Function"] = "Deictic", ["Target"] = new JsonObject { ["Kind"] = "Item", ["ID"] = "Apartment-Door" },
+            ["Anchor"] = new JsonObject { ["Position"] = "During", ["FirstWord"] = 4, ["LastWord"] = 4 }, ["Intensity"] = 0.5, ["Requirement"] = "Required"
+        });
+        rig.Give("1PGM-AUF-V1.0-I01", "PGM-UCF-V1.0", Mpai.Pgm.Auc.Make(Mpai.Pgm.Auc.Auf, Mpai.Pgm.Auc.Request, session));
+        rig.Give("1PGM-AUF-V1.0-I01", "PGM-FRS-V1.0", final);
+        await rig.RunAsync();
+        AssertAllValid(rig);
+        foreach (var (aim, direction) in new[] { ("1PGM-AUF-V1.0-I01", "Output"), ("1PGM-DAC-V1.0-I01", "Input"), ("1PGM-DAC-V1.0-I01", "Output"), ("1PGM-AUF-V1.0-I01", "Input") })
+            Assert.Contains(rig.Seen, s => s.Aim == aim && s.Direction == direction && s.DataType == "PGM-DOM-V1.0");
+    }
+
     // CONFORMANCE of a Final Response: the schema refuses a Behaviour at Level 1 and functions without a Level; the checks of M3308 3.5 refuse a Level above the one requested, an
     // Anchor outside the Text, a Target that the PC Prompt does not give, a Function not allowed and a Behaviour of another Function.
     [Fact]

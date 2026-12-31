@@ -129,6 +129,9 @@ internal sealed class PgmRig
             Write("MMC-TDO-V2.5", new JsonObject { ["Header"] = "MMC-TDO-V2.5", ["TextDescriptorsObjectID"] = "t-rig", ["TextDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = PgmAim.TextOf((JsonObject)data) }) });
     }
 
+    // Data given to one AIM of the Module, as another AIM of it would: what follows goes by the Topology.
+    public void Give(string aim, string dataType, JsonNode data, int portNumber = 1) => Deliver(aim, Readers[aim].Input(dataType, portNumber), data.ToJsonString());
+
     // The latest Data of each Data Type delivered to an AIM (for a report).
     public Dictionary<string, string> Latest { get; } = new();
 

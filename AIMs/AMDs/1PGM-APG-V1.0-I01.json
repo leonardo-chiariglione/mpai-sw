@@ -249,6 +249,23 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
+    },
+    {
+      "Name": "DomainResponse",
+      "Direction": "Input",
+      "DataType": "PGM-DOM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "DomainRequest",
+      "Direction": "Output",
+      "DataType": "PGM-DOM-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
     }
   ],
   "SubAIMs": [
@@ -623,7 +640,9 @@
         "DataType": "MMM-PAC-V3.0",
         "PortNumber": 1
       }
-    }
+    },
+    {"Output": {"AIMInstID": "1PGM-AUF-V1.0-I01", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}},
+    {"Output": {"AIMInstID": "", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-AUF-V1.0-I01", "DataType": "PGM-DOM-V1.0", "PortNumber": 1}}
   ],
   "Implementations": [
     {
