@@ -97,6 +97,25 @@ public class MmmHandSummaryTests
         Assert.Contains("MPAI: Bruno lowered the hand", room.Services.TheMinutes);
     }
 
+    // WITH VOICE NOT PRESSED WHAT IS SAID IS FOR THE PARTICIPANTS (2026-12-31, the user: "the command box does not hear unless voice is pressed"; "if i want Secretary to hear, i must press voice"): said aloud,
+    // "Secretary, raise my hand" is then no order; written, it is one all the same; with Voice pressed again it is one said too.
+    [Fact]
+    public async Task TheSecretaryTakesASpokenOrderOnlyFromWhoHasPressedVoice()
+    {
+        await using var room = await Room.Open();
+        async Task Say(string words) { await room.Send(room.Anna, Meeting.Secretary, "summary;lang=en;mode=written"); /* the words of the room are recognised while a summary is open */ await room.Speak(room.Bruno, 1, words); await room.Services.PumpDialogueAsync(); await room.Settle(); }
+        await room.Send(room.Bruno, Meeting.Secretary, "orders;off");
+        await Say("Secretary, raise my hand");
+        Assert.Empty(room.Services.HandsUp);
+        Assert.Contains(room.Services.TheMinutes, l => l.Contains("raise my hand", StringComparison.Ordinal));
+        await room.Send(room.Bruno, Meeting.Secretary, "ask:raise my hand"); await room.Services.PumpDialogueAsync(); await room.Settle();
+        Assert.Equal(["Bruno"], room.Services.HandsUp);
+        await room.Send(room.Bruno, Meeting.BuildingService, "hand;down");
+        await room.Send(room.Bruno, Meeting.Secretary, "orders;on");
+        await Say("Secretary, raise my hand");
+        Assert.Equal(["Bruno"], room.Services.HandsUp);
+    }
+
     [Fact]
     public async Task OnlyTheConvenerLowersAnotherHand()
     {

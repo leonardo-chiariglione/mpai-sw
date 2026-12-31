@@ -1517,6 +1517,12 @@ function deskPanel() {
       const pcm = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
       const heard = await fetch('desk/hear', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: new Blob([pcm]) }).then(r => r.ok ? r.text() : '').catch(() => '');
       if (!heard) continue;
+      // IN A MEETING WHAT IS SAID IS FOR THE MEETING (2026-12-31: with the microphone on from the start, a television in the room was taken for an order): only what begins with the name of Thalia, of one's
+      // own User or of one's A-User is an order here. The Secretary hears the room herself - but not one whose microphone is closed: what is said to her is then taken here.
+      if (client.seated && roomOf(client.at)?.r.kind === 'meeting') {
+        const same = n => String(n ?? '').toLowerCase().replace(/(.)\1+/g, '$1'), first = same(heard.match(/^[^\p{L}]*(\p{L}+)/u)?.[1]);
+        if (!first || !['thalia', client.hName, ...(client.muted ? ['secretary'] : []), ...(await me_()).filter(a => a.User !== secTo()).map(a => a.Name)].some(n => n && same(n) === first)) continue;
+      }
       tellThalia({ type: 'mmm-heard', text: heard });
       await handle(heard);
     }
@@ -1532,7 +1538,10 @@ function deskPanel() {
         if (/ is created/.test(text) && client.seatInfo) askSeat().then(seat => { if (seat) client.seatInfo = { ...client.seatInfo, ...seat }; }).catch(() => { });
       }
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
-      if (e.data?.type === 'mmm-medium') { ears(); thaliaAloud = e.data.voice === true; if (thaliaAloud) { listenInPane(); if (client.setMute) client.setMute(false); else client.openMic?.(); } else { ear?.close(); client.setMute?.(true); }
+      if (e.data?.type === 'mmm-medium') { ears(); thaliaAloud = e.data.voice === true; if (thaliaAloud) listenInPane(); else ear?.close();
+        tellOrders();
+        if (inMeetingNow()) { deskShows('', thaliaAloud ? 'I hear your commands now: begin with a name.' : 'I read your commands, and do not hear them. The meeting hears you as before.', '#9fd28c'); return; }      // the meeting's microphone is not touched
+        if (thaliaAloud) { if (client.setMute) client.setMute(false); else client.openMic?.(); } else client.setMute?.(true);
         const r = await voiceIs(thaliaAloud); deskShows('', r.text, r.ok ? '#9fd28c' : '#ff9b8f'); }
     });
     tellThalia({ type: 'mmm-ready' });
@@ -2511,18 +2520,23 @@ function mallFrame() {
   }
 }
 
-// THE MICROPHONE FOLLOWS VOICE AND TEXT (N-108, 2026-12-31, the user: "remove the mic on/off button. commands are only in text or voice"): Voice opens it, Text closes it, and so do the words that ask for it,
-// whoever they are said to. What is answered is what is so, looked at after it was done.
+// TWO THINGS HEAR (2026-12-31, the user: "the meeting should capture the voice of participants. This means that participants can speak and hear but the command box does not hear unless voice is pressed"):
+//   the meeting - its microphone is open for whoever is in it, whatever is pressed in Thalia; the words "turn my microphone off / on", said or written to the Secretary or to anybody, close and open it;
+//   the command box - it hears only when Voice is pressed (thaliaAloud); so does the Secretary take what is said for an order. A written command needs nothing pressed.
+// Outside a meeting the words ask for Voice itself. What is answered is what is so, looked at after it was done.
+const inMeetingNow = () => roomOf(client?.at)?.r.kind === 'meeting';
+// the Secretary is told whether this person's words may be orders
+const tellOrders = () => { if (inThalia && inMeetingNow() && client.seated) sendTo(secTo(), `Orders-${client.name}-${Date.now()}`, thaliaAloud ? 'orders;on' : 'orders;off').catch(() => {}); };
 async function setVoice(on) {
-  if (inThalia) { tellThalia({ type: 'mmm-voice', on }); return { ok: true, silent: true, text: '' }; }      // Thalia presses its button, which comes back here as any press does (mmm-medium)
+  if (inThalia && !inMeetingNow()) { tellThalia({ type: 'mmm-voice', on }); return { ok: true, silent: true, text: '' }; }      // Thalia presses its button, which comes back here as any press does (mmm-medium)
   if (client.setMute) client.setMute(!on); else if (on) client.openMic?.();
   return voiceIs(on);
 }
 async function voiceIs(on) {
   if (!on) return { ok: true, text: roomOf(client.at)?.r.kind === 'meeting' ? 'Your microphone is closed. To open it, write: Secretary, turn my microphone on.' : 'Your microphone is closed.' };
   const inMeeting = roomOf(client.at)?.r.kind === 'meeting';
-  if (inMeeting && !client.seated) return { ok: true, text: 'I hear you, but the meeting does not: you are standing. Say or write "Thalia, take me to the meeting".' };
-  if (!inMeeting) return { ok: true, text: client.meetingWanted ? 'You are heard as soon as you are seated in the meeting.' : 'I am listening to you.' };
+  if (inMeeting && !client.seated) return { ok: true, text: 'The meeting does not hear you: you are standing. Say or write "Thalia, take me to the meeting".' };
+  if (!inMeeting) return { ok: true, text: 'I am listening to you.' };
   for (let i = 0; i < 20 && !(client.setMute && !client.muted); i++) await pause(250);
   return client.setMute && !client.muted ? { ok: true, text: 'Your microphone is open: the meeting hears you.' } : { ok: false, text: 'I could not open your microphone. Allow this page to use it, then say or write: Secretary, turn my microphone on.' };
 }
@@ -3313,12 +3327,14 @@ function roomEcho(ctx, pan) {
 // User is still speaking, the next Speech Object takes over; if it stops, the stream ends.
 // The microphone in the meeting or the taxi: a meeting link opens it as before; inside Thalia only a press opens it.
 function offerMic() {
+  tellOrders();
   if (client.micOn || new URLSearchParams(location.search).get('mic') === 'off') return;
   const open = () => { client.micOn = true; microphone(); };
   if (!inThalia) return open();
-  // NO MICROPHONE BUTTON IN THALIA (2026-12-27, the user: "there should be no open microphone. audio is controlled in the right pane"): the microphone is wanted here; it opens when Voice is chosen
+  // NO MICROPHONE BUTTON IN THALIA (2026-12-27, the user: "there should be no open microphone. audio is controlled in the right pane"): the microphone is wanted here; it opens when Voice is chosen -
+  // and in a meeting at once, for the participants to be heard (2026-12-31)
   client.openMic = open;
-  if (thaliaAloud) { open(); voiceIs(true).then(r => deskShows('', r.text, r.ok ? '#9fd28c' : '#ff9b8f')); }      // whether it did open is said (N-108)
+  if (inMeetingNow() || thaliaAloud) { open(); voiceIs(true).then(r => deskShows('', r.text, r.ok ? '#9fd28c' : '#ff9b8f')); }      // whether it did open is said (N-108)
 }
 async function microphone() {
   const micParam = new URLSearchParams(location.search).get('mic'), tone = micParam === 'tone';   // &mic=tone: a test tone in bursts instead of a microphone (for trying the room without people); &mic=<label>: the microphone Thalia chose (2026-12-17: it was not used)
@@ -3391,6 +3407,7 @@ async function microphone() {
   mic.onBlock(d => {
     diag.blocks++; { const l = level(d); if (l > diag.peak) diag.peak = l; if (l > recent) recent = l; }
     if (!client.seated && !client.dialogueTo) return;                // seated in a room, or speaking to a taxi
+    if (inThalia && !thaliaAloud && !inMeetingNow()) { mouthSend(null); if (current) { finish(current); current = null; } pre = []; return; }      // out of the meeting nobody hears unless Voice is pressed
     mouthSend(client.muted || client.dialogue ? null : d);      // the mouth moves for the room, not for the Secretary
     if (client.muted) { if (current) { finish(current); current = null; } pre = []; return; }
     const f = Array.from(d), loud = level(f) > THRESHOLD, now = Date.now();
@@ -3444,6 +3461,11 @@ setInterval(() => document.body.classList.toggle('inMeetingRoom', client?.at ===
 let placeTold = null;
 setInterval(() => {
   const at = String(client?.at ?? ''), place = roomOf(at)?.r.kind === 'meeting' ? 'meet' : at.startsWith('Theatre-') ? 'show' : at === 'Mall' ? 'mall' : '';
+  // who leaves the meeting takes the microphone away from everybody, unless Voice is pressed; who comes back is heard again, as it was
+  if (inThalia && client.setMute && place !== placeTold) {
+    if (placeTold === 'meet' && !thaliaAloud && !client.muted) { client.setMute(true); client.mutedByLeaving = true; }
+    else if (place === 'meet' && client.mutedByLeaving) { client.setMute(false); client.mutedByLeaving = false; }
+  }
   if (inThalia && place !== placeTold) { placeTold = place; tellThalia({ type: 'mmm-place', place }); }
 }, 1000);
 const barAdd = (el, order) => { el.style.order = order; document.getElementById('bar').appendChild(el); return el; };

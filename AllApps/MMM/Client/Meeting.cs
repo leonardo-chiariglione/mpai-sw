@@ -503,6 +503,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                     else if (text != NoWords) { minutes.Add($"{who.Speaker}: {text}"); await Publish(); }
                     lock (latencies) latencies.Add((who.Speaker, who.SpeechMs, (long)Stopwatch.GetElapsedTime(who.Since).TotalMilliseconds));
                 }
+                else if (text is "orders;on" or "orders;off") lock (talkOnly) { if (text == "orders;off") talkOnly.Add(from); else talkOnly.Remove(from); }      // whether Voice is pressed in Thalia
                 else if (text.StartsWith("pref;", StringComparison.Ordinal))
                     lock (summaryLang) summaryLang[from] = (Meeting.ParseSeat(text["pref;".Length..]).GetValueOrDefault("lang") ?? "en").ToLowerInvariant();
                 else if (text.StartsWith("summary;", StringComparison.Ordinal))
@@ -641,8 +642,12 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
 
     // THE ORDERS SAID ALOUD IN THE ROOM (2026-12-23, no buttons under the table): only what begins with a name, so that it is not confused with what is said in the meeting.
     // "Secretary, ..." or the name of the A-User that is the Secretary: a request to her. The name of another A-User of the speaker: only an order of the list. Returns what follows the name.
+    // WHO SPEAKS TO THE MEETING ONLY (2026-12-31, the user: "of course if i want Secretary to hear, i must press voice"): in Thalia, with Voice not pressed, what a participant says is for the
+    // participants, and in the minutes, also when it begins with the Secretary's name. Written, an order is always one.
+    private readonly HashSet<string> talkOnly = [];
     private string? OrderSaid(string speaker, string words)
     {
+        lock (talkOnly) if (talkOnly.Contains(speaker)) return null;
         var said = System.Text.RegularExpressions.Regex.Match(words, @"^\W*(\w+)\b\W*(.+)$", System.Text.RegularExpressions.RegexOptions.Singleline);
         if (!said.Success) return null;
         static string Heard(string name) => System.Text.RegularExpressions.Regex.Replace(name.ToLowerInvariant(), @"(.)\1+", "$1");     // speech recognition writes Ana for Anna
