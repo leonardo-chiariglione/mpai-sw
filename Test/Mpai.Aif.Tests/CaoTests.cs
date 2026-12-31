@@ -126,7 +126,7 @@ public sealed class CaoInTheLoop : IDisposable
 // standing at the start of the Route of Phase 8, on the free road, the map's places
 // named; the passenger asks, in speech, for Central Station - the Route's end - and,
 // answered and the Routes proposed, agrees; arrived, asks whether they have arrived. Judged: the
-// Routes to the place proposed; the CAV stands until the passenger agrees; no
+// Routes to the place proposed; where there are several, the CAV stands until the passenger agrees (one Route: it sets off, W20); no
 // collision; the Destination reached; within the speed limit; the arrival told when asked.
 // Reported: what HCI heard, what the CAV said and when, what the AMS decided, the drive's steps, a step.
 // REWRITTEN 2026-12-03 (N-62) FOR THE DIALOGUE OF DOMAIN KNOWLEDGE (2026-11-28, M3328 3.7): the CAV speaks only when
@@ -155,7 +155,10 @@ public class CaoTests
         double? askedAt = d.Spoke.Count > 0 ? d.Spoke[0].At : null, agreedAt = d.Spoke.Count > 1 ? d.Spoke[1].At : null;
         var proposed = d.Decisions.FirstOrDefault(x => x.What.StartsWith("Routes proposed", StringComparison.Ordinal) && x.What.Contains("to W21"));
         result["the passenger's Destination"] = proposed.What is not null && d.Said.Count > 0 && (agreedAt is null || proposed.At <= agreedAt) ? "understood; the Routes to it proposed" : $"not understood: {(proposed.What ?? "no Route proposed")}";
-        result["before the passenger agrees"] = d.MovedAt is { } m && agreedAt is { } a && m >= a ? "the CAV stands" : $"moved at {d.MovedAt:0.0} s, agreed at {agreedAt:0.0} s";
+        // ONE ROUTE IS NO CHOICE (RULES.md W20): with one Route to the station the CAV sets off once it has proposed it; with several it stands until the passenger agrees
+        var routes = (proposed.What?.Split("to W21").Length ?? 1) - 1;
+        result["before the passenger agrees"] = d.MovedAt is { } m && agreedAt is { } a && (routes == 1 ? m >= proposed.At && m < a : routes > 1 && m >= a)
+            ? "one Route sets off at once; a choice of Routes waits" : $"{routes} Route(s) proposed at {proposed.At:0.0} s; moved at {d.MovedAt:0.0} s, agreed at {agreedAt:0.0} s";
         result["the drive"] = $"{(sim.Collided ? "collision" : "no collision")}; {(sim.Path.Length - sim.EgoS < 15 ? "Destination reached" : "Destination not reached")}; {(d.OverLimit <= 0.5 ? "within the speed limit" : "above the speed limit")}";
         result["the arrival"] = d.ToldArrivalAt("Central Station") ? "told" :
                                 d.ArrivedAt is null ? "not arrived" : $"not told: said \"{d.ArrivalSaid}\"";
@@ -290,9 +293,10 @@ public class CaoTests
         result["a place the map does not have"] = d.Said.Count > 0 && !AnyProposed(d, At(d, 0), At(d, 1)) ? "answered; no Route proposed" : "a Route proposed, or no answer";
         result["a place named ambiguously"] = !AnyProposed(d, At(d, 1), At(d, 2)) && Proposed(d, "W02", At(d, 2), At(d, 3)) ? "no station chosen until the passenger said which" :
                                               AnyProposed(d, At(d, 1), At(d, 2)) ? "a station chosen by the CAV" : "the station said not proposed";
-        // ONE ROUTE IS NO CHOICE (RULES.md W20): with one Route to the station the CAV sets off at once; with several it stands until one is chosen or agreed
+        // ONE ROUTE IS NO CHOICE (RULES.md W20): with one Route to the station the CAV sets off at once; with several it stands until one is chosen or agreed - here declined, so until the passenger
+        // asks for the hospital, to which there may be one Route, driven at once
         var offered = (d.Decisions.FirstOrDefault(x => x.At >= At(d, 2) && x.At < At(d, 3) && x.What.StartsWith("Routes proposed", StringComparison.Ordinal)).What?.Split("to W02").Length ?? 1) - 1;
-        result["a Route declined"] = offered == 1 && d.MovedAt is not null || offered > 1 && (d.MovedAt is null || d.MovedAt >= At(d, 5))
+        result["a Route declined"] = offered == 1 && d.MovedAt is not null || offered > 1 && (d.MovedAt is null || d.MovedAt >= At(d, 4))
             ? "one Route sets off at once; a choice of Routes waits" : $"{offered} Route(s) offered; moved at {d.MovedAt:0.0} s";
         result["then the hospital"] = Proposed(d, "W20", At(d, 4), At(d, 5) + 1) && d.ArrivedAt is not null && !sim.Collided && Math.Abs(sim.EgoS - Hospital(sim)) < 15
                                       && d.ToldArrivalAt("Hospital")

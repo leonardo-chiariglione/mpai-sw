@@ -6,7 +6,7 @@
   "a Destination changed while driving": "the new Routes proposed, the CAV driving on; the one selected driven to arrival",
   "a place the map does not have": "no Route proposed; the CAV stands",
   "arrival": "Arrived told; the CAV stands at the Destination; no collision",
-  "before Execute": "the CAV stands",
+  "before Execute": "one Route sets off at once; a choice of Routes waits",
   "every AMS-HCI Message against its schema": "valid",
-  "the Routes proposed": "the one of least time first, an alternative; each segment timed"
+  "the Routes proposed": "the one of least time first, none twice; each segment timed"
 }

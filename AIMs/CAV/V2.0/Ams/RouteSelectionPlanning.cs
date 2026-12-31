@@ -19,7 +19,7 @@ namespace Mpai.Cav.Ams;
 // leaves out a segment of it - in an AMS-HCI Message, each segment with the time the
 // CAV is expected at its end; none where the Destination cannot be reached. The CAV
 // does not move until HCI selects one with the Route Command Execute (without a
-// SelectedRouteID: the first). Requested and executed in one message: the first,
+// SelectedRouteID: the first); where there is one Route only, it sets off (W20). Requested and executed in one message: the first,
 // at once. Suspend and Stop halt the CAV at the end of the segment it is on (at the
 // next one's, where it is too near to stop), Resume drives on; a new Destination is
 // proposed again, the Route being driven kept until another is executed. Each

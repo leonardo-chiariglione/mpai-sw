@@ -109,9 +109,12 @@ public class CavStage1Tests
             var fastest = sim.Path.Segments.Select(s => s.To).ToList();
             var proposed = first["RouteSegments"]!.AsArray().Select(s => s!["WayPoint2ID"]!.GetValue<string>()).ToList();
             var timed = routes.All(r => r!["RouteSegments"]!.AsArray().All(s => s!["EstimatedArrDepSpaceTime"] is not null));
-            result["the Routes proposed"] = routes.Count == 2 && proposed.SequenceEqual(fastest) && timed
-                ? "the one of least time first, an alternative; each segment timed" : $"{routes.Count} Routes; first {string.Join(">", proposed)}; timed {timed}";
-            result["before Execute"] = stood < 0.5 ? "the CAV stands" : $"moved {stood:0.0} m";
+            // the Routes are the best by each criterion, each counted once: one Route where it is the best by all of them
+            var distinct = routes.Select(r => string.Join(">", r!["RouteSegments"]!.AsArray().Select(s => s!["WayPoint2ID"]))).Distinct().Count() == routes.Count;
+            result["the Routes proposed"] = proposed.SequenceEqual(fastest) && timed && distinct
+                ? "the one of least time first, none twice; each segment timed" : $"{routes.Count} Routes; first {string.Join(">", proposed)}; timed {timed}";
+            // ONE ROUTE IS NO CHOICE (RULES.md W20): with one Route the CAV sets off at once; with several it stands until one is executed
+            result["before Execute"] = (routes.Count == 1 ? stood >= 0.5 : stood < 0.5) ? "one Route sets off at once; a choice of Routes waits" : $"{routes.Count} Route(s) proposed; moved {stood:0.0} m";
             report["the Routes proposed"] = string.Join("; ", routes.Select(r => $"{r!["RouteID"]} {string.Join(">", r["RouteSegments"]!.AsArray().Select(s => s!["WayPoint2ID"]))} " +
                 $"{(AmsTypes.Ms(r["RouteSegments"]!.AsArray().Last()!["EstimatedArrDepSpaceTime"]) - AmsTypes.Ms(r["RouteTime"])) / 1000.0:0} s"));
 
