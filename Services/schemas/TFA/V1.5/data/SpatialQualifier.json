@@ -44,7 +44,11 @@
       "ForwardAxis":        { "$ref": "#/$defs/Axis" },
       "LengthUnit":         { "type": "string", "enum": [ "m", "cm", "mm", "km", "pixel" ] },
       "AngleUnit":          { "type": "string", "enum": [ "degree", "radian" ] },
-      "PositiveRotation":   { "type": "string", "enum": [ "Anticlockwise", "Clockwise" ], "description": "Sense of a positive rotation about an axis, seen looking against the axis." },
+      "PositiveRotation":   { "oneOf": [
+                            { "$ref": "#/$defs/RotationSense" },
+                            { "type": "object", "additionalProperties": false, "required": [ "X", "Y", "Z" ], "properties": {
+                              "X": { "$ref": "#/$defs/RotationSense" }, "Y": { "$ref": "#/$defs/RotationSense" }, "Z": { "$ref": "#/$defs/RotationSense" } } } ],
+                              "description": "Sense of a positive rotation about an axis, seen looking against the axis: one value for the rotations about all three axes or, when they differ, one value for the rotations about each of the axes X, Y and Z (e.g. CARLA and Unreal Engine: X and Y Anticlockwise, Z Clockwise)." },
       "RotationDirection":  { "type": "string", "enum": [ "BodyToFrame", "FrameToBody" ], "description": "What the orientation maps. BodyToFrame: the rotation takes a vector expressed in the body axes to the same vector in the axes of the reference frame. FrameToBody: the inverse rotation. If absent, BodyToFrame." },
 
       "Euler":              { "type": "object", "additionalProperties": false, "properties": {
@@ -72,4 +76,5 @@
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } },
 
   "$defs": {
-    "Axis":                 { "type": "string", "enum": [ "+X", "-X", "+Y", "-Y", "+Z", "-Z" ] } } }
+    "Axis":                 { "type": "string", "enum": [ "+X", "-X", "+Y", "-Y", "+Z", "-Z" ] },
+    "RotationSense":        { "type": "string", "enum": [ "Anticlockwise", "Clockwise" ] } } }

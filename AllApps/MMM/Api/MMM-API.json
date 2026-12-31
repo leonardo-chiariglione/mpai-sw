@@ -36812,12 +36812,32 @@
         ]
        },
        "PositiveRotation": {
-        "type": "string",
-        "enum": [
-         "Anticlockwise",
-         "Clockwise"
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__RotationSense"
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "X",
+           "Y",
+           "Z"
+          ],
+          "properties": {
+           "X": {
+            "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__RotationSense"
+           },
+           "Y": {
+            "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__RotationSense"
+           },
+           "Z": {
+            "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__RotationSense"
+           }
+          }
+         }
         ],
-        "description": "Sense of a positive rotation about an axis, seen looking against the axis."
+        "description": "Sense of a positive rotation about an axis, seen looking against the axis: one value for the rotations about all three axes or, when they differ, one value for the rotations about each of the axes X, Y and Z (e.g. CARLA and Unreal Engine: X and Y Anticlockwise, Z Clockwise)."
        },
        "RotationDirection": {
         "type": "string",
@@ -37167,12 +37187,32 @@
         ]
        },
        "PositiveRotation": {
-        "type": "string",
-        "enum": [
-         "Anticlockwise",
-         "Clockwise"
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__RotationSense_InDEM"
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "X",
+           "Y",
+           "Z"
+          ],
+          "properties": {
+           "X": {
+            "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__RotationSense_InDEM"
+           },
+           "Y": {
+            "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__RotationSense_InDEM"
+           },
+           "Z": {
+            "$ref": "#/components/schemas/TFA_V15_SpatialQualifier__RotationSense_InDEM"
+           }
+          }
+         }
         ],
-        "description": "Sense of a positive rotation about an axis, seen looking against the axis."
+        "description": "Sense of a positive rotation about an axis, seen looking against the axis: one value for the rotations about all three axes or, when they differ, one value for the rotations about each of the axes X, Y and Z (e.g. CARLA and Unreal Engine: X and Y Anticlockwise, Z Clockwise)."
        },
        "RotationDirection": {
         "type": "string",
@@ -37317,6 +37357,20 @@
      "-Y",
      "+Z",
      "-Z"
+    ]
+   },
+   "TFA_V15_SpatialQualifier__RotationSense": {
+    "type": "string",
+    "enum": [
+     "Anticlockwise",
+     "Clockwise"
+    ]
+   },
+   "TFA_V15_SpatialQualifier__RotationSense_InDEM": {
+    "type": "string",
+    "enum": [
+     "Anticlockwise",
+     "Clockwise"
     ]
    },
    "TFA_V15_SpeechContentFormats": {

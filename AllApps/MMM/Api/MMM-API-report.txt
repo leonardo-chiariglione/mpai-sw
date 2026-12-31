@@ -1,4 +1,4 @@
-MMM-API.json: 36 paths, 447 component schemas
+MMM-API.json: 36 paths, 449 component schemas
 rule 1 (no DataXMData inside a DEM) applied in 16 schemas
 rule 2 (an identifier below the top) applied at 34 references:
   TFA_V15_LocationQualifier -> OSD_V15_LocationObject
