@@ -10,5 +10,6 @@
     <ProjectReference Include="..\..\..\AIF\Controller\AIF.Controller.csproj" />
     <ProjectReference Include="..\..\Core\Mpai.Core.csproj" />
     <ProjectReference Include="..\..\PAF\V1.6\PDX\Mpai.Paf.Pdx.csproj" />
+    <ProjectReference Include="..\..\CAE1\V2.5\AII\Mpai.Cae.Aii.csproj" />
   </ItemGroup>
 </Project>

@@ -15,6 +15,8 @@ internal sealed class AUserModule
     [
         "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-IPD-V1.0-I01", "1PGM-PCX-V1.0-I01", "1PGM-PPF-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1PGM-PLN-V1.0-I01",
         "1PAF-PDX-V1.6-I01", Atu, "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01",
+        // Audio Scene Enhancement and its Sub-AIMs (N-107), which Context Description runs
+        "1PGM-ASE-V1.0-I01", "1PGM-AEA-V1.0-I01", "1PGM-AII-V1.0-I01", "1PGM-ASM-V1.0-I01", "1PGM-EAM-V1.0-I01",
         // the Autonomous User of the H-A User Dialogue Architecture (2026-12-17): Translation, Planning, Read-back & Acceptance, State Generation, Execution, Harmoniser
         "1PGM-IIC-V1.0-I01", "1PGM-RBA-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-HRM-V1.0-I01",
         // the four major Sub-AIMs of the Autonomous User and the W-Harmoniser (M3367)

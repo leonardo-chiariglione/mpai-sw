@@ -9,8 +9,8 @@ using AIF.Controller;
 namespace Mpai.Pgm;
 
 // PGM-CXT-V1.0 - Context Description. Takes what the User Agent acquired (Text, Speech, Audio, Visual Objects) and the Request of A-User Control, and gives the Context
-// Descriptors. Its Sub-AIMs (Audio and Visual Scene Description, ASI, ASR, salience, alignment, behaviour and emotion analysis ...) are the implementer's business: in this slice
-// the speech is recognised (the recogniser is given), and the descriptors of the audio and visual scenes are minimal valid Data - STUBS.
+// Descriptors. Of its Sub-AIMs, Audio Scene Enhancement (PGM-ASE) describes the audio scene (N-107); the speech is recognised (the recogniser is given); the descriptors of the visual
+// scene and the User State are minimal valid Data - STUBS.
 //
 // WHERE THE RECOGNISED TEXT GOES. The words the human said or typed travel in the RecognisedText property of the Context Descriptors (PGM-CXD), a Basic Text Object.
 public sealed class CxtAim : PgmAim
@@ -46,8 +46,8 @@ public sealed class CxtAim : PgmAim
     // What it heard last (for a report): the Audio Event, the Basic Audio Object, why.
     public (string Class, string AudioID, string Why)? LastAudioEvent { get; private set; }
 
-    // The Sub-AIM Audio Scene Description (PGM-ASD), built from its own Metadata by the provider, and the Audio Scene Descriptors it gave last.
-    public AsdAim? Asd { get; init; }
+    // The Sub-AIM Audio Scene Enhancement (PGM-ASE), built from its own Metadata by the provider, and the Enhanced Audio Scene Descriptors it gave last (N-107).
+    public AseAim? Ase { get; init; }
     public JsonObject? LastAudioScene { get; private set; }
 
     public CxtAim(string instanceId, AimPortReader ports, ISpeechRecogniser? recogniser = null) : base(instanceId, ports)
@@ -58,14 +58,25 @@ public sealed class CxtAim : PgmAim
         _descriptors = Out("PGM-CXD-V1.0"); _domainOut = Out("PGM-DOM-V1.0"); _historyOut = Out("PGM-IHI-V1.0"); _response = Out(Auc.Cxt);
     }
 
-    private JsonObject? _soundCxd;
+    private JsonObject? _soundCxd, _aseDomain, _aseHistory;
 
     // A BELL OR A KNOCK IS CONTEXT FOR WHOEVER WAITS FOR IT (an Execution at "when the bell rings"): heard without a watch of A-User Control's, it is given as Context Descriptors whose
     // audio entity is named for the class ("bell-<id>"). A watched event is answered as before.
     public override async Task<Message> ProcessAsync(Message message)
     {
-        _soundCxd = null;
+        _soundCxd = _aseDomain = _aseHistory = null;
+        // what Domain Access and Private Storage answer goes to Audio Scene Enhancement too, which takes what answers it
+        if (Ase is not null && (Read(message, _domainIn) is not null || Read(message, _historyIn) is not null))
+        {
+            var answers = new Dictionary<string, string>();
+            if (message.Ports.TryGetValue(_domainIn, out var d) && d.Length > 0) answers[Ase.InputKey("PGM-DOM-V1.0")] = d;
+            if (message.Ports.TryGetValue(_historyIn, out var h) && h.Length > 0) answers[Ase.InputKey("PGM-IHI-V1.0")] = h;
+            await Ase.ProcessAsync(new Message { Ports = answers });
+        }
         var result = await ProcessCore(message);
+        // its Requests to them (made only when A-User Control allows them) leave by the Ports of Context Description
+        if (_aseDomain is not null && !result.Ports.ContainsKey(_domainOut)) result.Ports[_domainOut] = _aseDomain.ToJsonString();
+        if (_aseHistory is not null && !result.Ports.ContainsKey(_historyOut)) result.Ports[_historyOut] = _aseHistory.ToJsonString();
         if (_soundCxd is not null && !result.Ports.ContainsKey(_descriptors)) result.Ports[_descriptors] = _soundCxd.ToJsonString();
         return result;
     }
@@ -121,23 +132,30 @@ public sealed class CxtAim : PgmAim
         }
         if (Read(message, _audio) is { } audio && AudioEvents.PcmOf(audio) is { } pcm)
         {
-            // The Audio Event, from the Audio Scene Descriptors of the Sub-AIM Audio Scene Description (PGM-ASD) when the composite has it; else from the classifier directly.
-            var (cls, why) = AudioEvents.Classify(pcm);
-            if (Asd is not null)
-            {
-                var asd = await Asd.ProcessAsync(new Message { Ports = new Dictionary<string, string> { [Asd.InputKey("OSD-BAO-V1.5")] = audio.ToJsonString() } });
-                LastAudioScene = Read(asd, Asd.OutputKey("OSD-BAS-V1.5"));
-                if (AudioEvents.EventOf(LastAudioScene) is { } e) (cls, why) = e;
-            }
+            // The Audio Event, from the Enhanced Audio Scene Descriptors of the Sub-AIM Audio Scene Enhancement (PGM-ASE) when the composite has it; else from the classifier directly.
             var id = (string?)audio["BasicAudioObjectID"] ?? NewId("bao");
+            audio["BasicAudioObjectID"] = id;
+            string cls, why; JsonObject? heardOutcome = null;
+            if (Ase is not null)
+            {
+                var inputs = new Dictionary<string, string> { [Ase.InputKey("OSD-BAO-V1.5")] = audio.ToJsonString() };
+                if ((_watch ?? _lastRequest) is { } scope) inputs[Ase.InputKey(Auc.Cxt)] = scope.ToJsonString();
+                var ase = await Ase.ProcessAsync(new Message { Ports = inputs });
+                LastAudioScene = Read(ase, Ase.OutputKey("OSD-EAD-V1.5"));
+                heardOutcome = Read(ase, Ase.OutputKey(Auc.Cxt))?["AudioOutcome"] as JsonObject;
+                (_aseDomain, _aseHistory) = (Read(ase, Ase.OutputKey("PGM-DOM-V1.0")), Read(ase, Ase.OutputKey("PGM-IHI-V1.0")));
+            }
+            else LastAudioScene = null;
+            (cls, why) = AudioEvents.EventOf(LastAudioScene) ?? AudioEvents.Classify(pcm);
+            // the scene of the sound: what Audio Scene Enhancement gave, or the one Audio Object
+            JsonObject Heard(Session of) => Descriptors(of, new JsonObject { ["EntityID"] = cls.ToLowerInvariant() + "-" + id, ["ASDItemID"] = id, ["AudioObject"] = audio.DeepClone() }, LastAudioScene);
             LastAudioEvent = (cls, id, why);
-            if (cls is AudioEvents.Bell or AudioEvents.Knock && !(_watch is { } w0 && WatchedEvent(w0) == cls))
-                _soundCxd = Descriptors(Session.Of(audio), new JsonObject { ["EntityID"] = cls.ToLowerInvariant() + "-" + id, ["ASDItemID"] = id, ["AudioObject"] = audio.DeepClone() });
+            if (cls is AudioEvents.Bell or AudioEvents.Knock && !(_watch is { } w0 && WatchedEvent(w0) == cls)) _soundCxd = Heard(Session.Of(audio));
             if (_watch is { } watch && WatchedEvent(watch) == cls)
             {
                 _watch = null;
                 var wsession = Session.Of(watch);
-                var wcxd = Descriptors(wsession, new JsonObject { ["EntityID"] = cls.ToLowerInvariant() + "-" + id, ["ASDItemID"] = id, ["AudioObject"] = audio.DeepClone() });
+                var wcxd = Heard(wsession);
                 var wresponse = Auc.Make(Auc.Cxt, Auc.Response, wsession, Auc.IdOf(watch));
                 wresponse["Outcome"] = "achieved";
                 wresponse["GoalUnderstood"] = new JsonObject
@@ -146,7 +164,7 @@ public sealed class CxtAim : PgmAim
                     ["Constraints"] = new JsonArray((JsonNode)(BknAim.AudioEventPrefix + cls), (JsonNode)("Heard: " + id + " (" + why + ")"))
                 };
                 if (_seen is not null) ((JsonArray)wresponse["GoalUnderstood"]!["Constraints"]!).Add((JsonNode)_seen);
-                wresponse["AudioOutcome"] = new JsonObject { ["Outcome"] = "produced", ["ChannelState"] = "active" };
+                wresponse["AudioOutcome"] = heardOutcome?.DeepClone() ?? new JsonObject { ["Outcome"] = "produced", ["ChannelState"] = "active" };
                 wresponse["ContextDescriptorsID"] = (string)wcxd["ContextDescriptorsID"]!;
                 return Give(message, [(_descriptors, wcxd), (_response, wresponse)]);
             }
@@ -185,14 +203,14 @@ public sealed class CxtAim : PgmAim
     private static string? WatchedEvent(JsonObject rq) =>
         (rq["Goal"]?["Constraints"] as JsonArray)?.Select(c => (string?)c).FirstOrDefault(c => c?.StartsWith(BknAim.AudioEventPrefix, StringComparison.Ordinal) == true)?[BknAim.AudioEventPrefix.Length..].Trim();
 
-    // The Context Descriptors with one Entity of the audio scene; the visual scene and the User State minimal (stubs).
-    private static JsonObject Descriptors(Session session, JsonObject audioEntity)
+    // The Context Descriptors with the audio scene given, or one Entity of it; the visual scene and the User State minimal (stubs).
+    private static JsonObject Descriptors(Session session, JsonObject audioEntity, JsonObject? audioScene = null)
     {
         var cxd = new JsonObject { ["Header"] = "PGM-CXD-V1.0" };
         session.Stamp(cxd);
         cxd["ContextDescriptorsID"] = NewId("cxd");
         cxd["ContextDescriptorsTime"] = Time();
-        cxd["EnhancedAudioSceneDescriptors"] = new JsonObject
+        cxd["EnhancedAudioSceneDescriptors"] = audioScene?.DeepClone() ?? new JsonObject
         {
             ["Header"] = "OSD-EAD-V1.5", ["EnhancedAudioSceneDescriptorsID"] = NewId("ead"), ["BaseASDID"] = NewId("asd"),
             ["Entities"] = new JsonArray(audioEntity)

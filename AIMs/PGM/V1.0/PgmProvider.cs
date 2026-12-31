@@ -1,3 +1,6 @@
+// NOTICE (third-party models and data). This source file is released under the BSD 3-Clause licence of this repository.
+// The models and the databases it uses, and the data derived from them, are not part of it: each has its own licence, and some
+// restrict use (for example to non-commercial research). Read THIRD-PARTY-NOTICES.md and the Terms of the AccessSources of the AIM.
 using System;
 using System.Collections.Generic;
 
@@ -13,7 +16,8 @@ public sealed class PgmProvider : IAimProvider
     public static readonly string[] Aims =
     [
         "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-IPD-V1.0-I01", "1PGM-PCX-V1.0-I01", "1PGM-PPF-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01",
-        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-WHR-V1.0-I01", "1PGM-IIC-V1.0-I01", "1PGM-RBA-V1.0-I01"
+        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-WHR-V1.0-I01", "1PGM-IIC-V1.0-I01", "1PGM-RBA-V1.0-I01",
+        "1PGM-ASE-V1.0-I01", "1PGM-AEA-V1.0-I01", "1PGM-AII-V1.0-I01", "1PGM-ASM-V1.0-I01", "1PGM-EAM-V1.0-I01"
     ];
 
     private readonly AmdStore _store;
@@ -38,6 +42,14 @@ public sealed class PgmProvider : IAimProvider
         return aim;
     }
 
+    // The sound classifier of Audio Instance Identification of the CAE reference software (YAMNet), when the settings give its model and its classes; loaded at the first sound that needs it.
+    private static Func<float[], (string Label, double Score)?>? Sounds(IReadOnlyDictionary<string, string> settings)
+    {
+        if (!settings.TryGetValue(AiiAim.ModelSetting, out var model) || model.Length == 0 || !settings.TryGetValue(AiiAim.ClassesSetting, out var classes) || classes.Length == 0) return null;
+        var classifier = new Lazy<Mpai.Cae.Aii.SoundClassifier>(() => new Mpai.Cae.Aii.SoundClassifier(model, classes));
+        return samples => { var top = classifier.Value.Classify(samples, 1); return top.Count > 0 ? (top[0].Label, top[0].Score) : null; };
+    }
+
     public PgmAim Make(string aimName, IReadOnlyDictionary<string, string> settings)
     {
         AimPortReader Ports(string name) => AimPortReader.Load(_store, name);
@@ -56,8 +68,15 @@ public sealed class PgmProvider : IAimProvider
                 Rules = settings.TryGetValue(AucAim.RulesSetting, out var ruf) && ruf.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, ruf) is var rulf && System.IO.File.Exists(rulf)
                     ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(rulf)) as System.Text.Json.Nodes.JsonObject : null
             },
-            "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { KeepsHistory = settings.TryGetValue(CxtAim.HistorySetting, out var keeps) && keeps == "1", Asd = (AsdAim)Make("1PGM-ASD-V1.0-I01", settings) },
+            "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { KeepsHistory = settings.TryGetValue(CxtAim.HistorySetting, out var keeps) && keeps == "1", Ase = (AseAim)Make("1PGM-ASE-V1.0-I01", settings) },
             "1PGM-ASD-V1.0-I01" => new AsdAim(aimName, Ports(aimName)),
+            // Audio Scene Enhancement (N-107) builds its Sub-AIMs from their own Metadata.
+            "1PGM-ASE-V1.0-I01" => new AseAim(aimName, Ports(aimName), (AsdAim)Make("1PGM-ASD-V1.0-I01", settings), (AeaAim)Make("1PGM-AEA-V1.0-I01", settings), (AiiAim)Make("1PGM-AII-V1.0-I01", settings),
+                (AsmAim)Make("1PGM-ASM-V1.0-I01", settings), (EamAim)Make("1PGM-EAM-V1.0-I01", settings)),
+            "1PGM-AEA-V1.0-I01" => new AeaAim(aimName, Ports(aimName)),
+            "1PGM-AII-V1.0-I01" => new AiiAim(aimName, Ports(aimName), Sounds(settings)),
+            "1PGM-ASM-V1.0-I01" => new AsmAim(aimName, Ports(aimName)),
+            "1PGM-EAM-V1.0-I01" => new EamAim(aimName, Ports(aimName)),
             "1PGM-IPD-V1.0-I01" => new IpdAim(aimName, Ports(aimName)),
             "1PGM-PCX-V1.0-I01" => new PcxAim(aimName, Ports(aimName)) { Tone = settings.TryGetValue(PcxAim.ToneSetting, out var tone) && tone.Length > 0 ? tone : "neutral" },
             "1PGM-PPF-V1.0-I01" => new PpfAim(aimName, Ports(aimName)) { Items = List(PpfAim.ItemsSetting) ?? ["doors", "window", "table", "lamp"], MLocations = List(PpfAim.MLocationsSetting) ?? [], PersonaBehaviours = behaviours ?? Communicative.Behaviours },

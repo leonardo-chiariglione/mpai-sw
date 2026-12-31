@@ -30,7 +30,7 @@ public class PgmControllerTests : IDisposable
     private string Prepare()
     {
         Directory.CreateDirectory(_folder);
-        foreach (var aim in PgmRig.SliceAims.Append(PgmRig.Module).Append("1PGM-PRC-V1.0-I01").Concat(["1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"]))
+        foreach (var aim in PgmRig.SliceAims.Append(PgmRig.Module).Append("1PGM-PRC-V1.0-I01").Concat(["1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01", "1PGM-ASE-V1.0-I01", "1PGM-AEA-V1.0-I01", "1PGM-AII-V1.0-I01", "1PGM-ASM-V1.0-I01", "1PGM-EAM-V1.0-I01"]))
             File.Copy(Path.Combine(Repository.Amds, aim + ".json"), Path.Combine(_folder, aim + ".json"), overwrite: true);
         var settings = Path.Combine(_folder, "settings.json");
         File.WriteAllText(settings, "{}");
