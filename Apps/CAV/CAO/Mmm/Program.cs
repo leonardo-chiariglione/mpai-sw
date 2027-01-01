@@ -128,11 +128,15 @@ if ((personal || city) && !asTaxi && !waiting && !parked && test is null && awai
     && map.WayPoints.OrderBy(w => Math.Pow(w.East - stood.X, 2) + Math.Pow(w.North - stood.Y, 2)).First() is var near
     && Math.Sqrt(Math.Pow(near.East - stood.X, 2) + Math.Pow(near.North - stood.Y, 2)) <= 60)
 {
-    var target = near.Id == Place(to) ? Place(home?.Name ?? (city ? "Entrance Plaza" : "Apartment")) : Place(to);
-    if (map.FastestRoute(near.Id, target) is { } fromHere)
+    // IT GOES ON THE WAY IT FACES (2027-01-01): from the road it is on, not from the way point nearest to it, which may be behind it
+    var away = Math.Sqrt(Math.Pow(near.East - stood.X, 2) + Math.Pow(near.North - stood.Y, 2));
+    var target = near.Id == Place(to) && away <= 20 ? Place(home?.Name ?? (city ? "Entrance Plaza" : "Apartment")) : Place(to);
+    var road = map.RoadOn(stood.X, stood.Y, (stood.Yaw + 90) * Math.PI / 180);
+    if ((road is null ? map.FastestRoute(near.Id, target) : map.RouteFrom(road, target)) is { Count: > 0 } fromHere)
     {
         (route, kept) = (fromHere, true);
-        from = near.Name ?? near.Id;
+        // (a place it is only on the way to can still be asked for)
+        from = away <= 20 || road is null ? near.Name ?? near.Id : $"the road from {map.Point(road.From).Name ?? road.From} to {map.Point(road.To).Name ?? road.To}";
         sim = new Simulation(map, route, [], seed: 7);
         sim.Mechanical(seed: 9);
         Console.WriteLine($"{vehicle} is already in the world, at {from}: the CAV takes it up there, {route.Count} road segments to go.");

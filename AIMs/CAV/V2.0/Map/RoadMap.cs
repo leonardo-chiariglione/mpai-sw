@@ -68,6 +68,56 @@ public sealed class RoadMap
         return new RoadMap($"MAP-seed{seed}", 45.0703, 7.6869, wayPoints, segments);
     }
 
+    // THE ROAD A VEHICLE IS ON, AS IT FACES (2027-01-01: a CAV whose program was started again in the middle of a road began at the nearest way point, whichever way it faced, and made a wide
+    // U-turn): the segment it stands on the right-hand lane of, within a few metres, that goes its way. In a junction, where it is on none, the segment leaving it that goes most nearly its way.
+    // heading: radians, anticlockwise from east. Null: it is on no road, or faces across every one.
+    public RoadSegment? RoadOn(double east, double north, double heading)
+    {
+        double Off(RoadSegment s)
+        {
+            var (a, b) = (points[s.From], points[s.To]);
+            return Math.Abs(Math.IEEERemainder(Math.Atan2(b.North - a.North, b.East - a.East) - heading, 2 * Math.PI));
+        }
+        (double Along, double Left) At(RoadSegment s)
+        {
+            var (a, b) = (points[s.From], points[s.To]); var l = Length(s);
+            if (l < 1e-6) return (0, 0);
+            var (ux, uy) = ((b.East - a.East) / l, (b.North - a.North) / l);
+            return ((east - a.East) * ux + (north - a.North) * uy, -(east - a.East) * uy + (north - a.North) * ux);
+        }
+        var on = Segments.Where(s => Off(s) < Math.PI / 4).Select(s => (Segment: s, At: At(s)))
+            .Where(x => x.At.Along >= -1 && x.At.Along < Length(x.Segment) - 1 && Math.Abs(x.At.Left + LaneWidth / 2) <= 4)
+            .OrderBy(x => Math.Abs(x.At.Left + LaneWidth / 2)).Select(x => x.Segment).FirstOrDefault();
+        if (on is not null) return on;
+        return Segments.Where(s => Math.Sqrt(Math.Pow(points[s.From].East - east, 2) + Math.Pow(points[s.From].North - north, 2)) <= 15 && Off(s) < Math.PI / 2).OrderBy(Off).FirstOrDefault();
+    }
+
+    // The Route from the road a vehicle is on: to the end of that road, then the fastest that never turns back into the road it has just come by; the fastest of all where there is no other.
+    public IReadOnlyList<RoadSegment>? RouteFrom(RoadSegment here, string to)
+    {
+        if (here.To == to) return [here];
+        var cost = new Dictionary<string, double> { [here.Id] = 0 }; var via = new Dictionary<string, RoadSegment>();
+        var open = new PriorityQueue<RoadSegment, double>(); open.Enqueue(here, 0);
+        var done = new HashSet<string>();
+        while (open.TryDequeue(out var road, out _))
+        {
+            if (!done.Add(road.Id)) continue;
+            if (road.To == to)
+            {
+                var route = new List<RoadSegment> { road };
+                while (route[0].Id != here.Id) route.Insert(0, via[route[0].Id]);
+                return route;
+            }
+            foreach (var next in Segments.Where(n => n.From == road.To && n.To != road.From))
+            {
+                var c = cost[road.Id] + Length(next) / next.SpeedLimit;
+                if (cost.TryGetValue(next.Id, out var known) && known <= c) continue;
+                cost[next.Id] = c; via[next.Id] = road; open.Enqueue(next, c);
+            }
+        }
+        return FastestRoute(here.To, to) is { } rest ? [here, .. rest] : null;
+    }
+
     // THE ROUTE OF LEAST TIME between two way points: A* on the segments, each
     // costing its length over its speed limit; the heuristic the straight line at the
     // highest limit. Null where there is none.
