@@ -5,8 +5,8 @@
     "Manual": [
         "**Press** Start; if the browser asks to use the microphone, allow it (Thalia gives the App the microphone chosen in Devices).",
         "**Choose** the input language and the output language, then press OK.",
-        "**Say** a sentence in the input language or type it in the box and press Enter.",
-        "The translation is shown as text and the avatar says it in the output language.",
+        "**Say** a sentence in the input language or **type** it in **My Command**, under Thalia, and press Enter.",
+        "The translation is written in **The Response**, and with **Voice** the avatar says it in the output language.",
         "**Speak** or type the next sentence: the languages stay as chosen until the App is stopped.",
         "The App's languages are English, Italian, Spanish, Portuguese, French and German; Japanese and Chinese are in the list but are not spoken.",
         "**Note**: the first Start may take a minute or two because the Models have to be loaded.",

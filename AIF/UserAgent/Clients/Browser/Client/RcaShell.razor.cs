@@ -68,7 +68,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         {
             try { self ??= DotNetObjectReference.Create(this); await Js.InvokeVoidAsync("rca.paneListen", self); } catch { }
         }
-        try { await Js.InvokeVoidAsync("rca.paneWords", paneHeard, Instruction, voiceOn, true, modeChosen, needsVoice); } catch { }
+        try { await Js.InvokeVoidAsync("rca.paneWords", paneHeard, PaneResponse(), voiceOn, true, modeChosen, needsVoice); } catch { }
     }
 
     // FINDING AN APP, and its page before it starts.
@@ -118,6 +118,26 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         Refresh();
     }
 
+    // THE PERSON TALKS TO THE APP UNDER THE LADY ONLY (2027-01-01, the user: "the boxes under the lady are the place to interact, not in the left pane"): in Thalia's pane, My Command takes what is typed,
+    // and The Response has what the App answers, what it tells the person to do, and last what it waits for - so that a closed microphone is never spoken to in vain. The boxes of this page that do
+    // the same are shown only where the page is not in Thalia (typedhere, in hfe.css).
+    private bool instructedLast, thinking;
+    private int listening;
+    private string PaneResponse()
+    {
+        var waits = !started ? "" : (typed is not null, needsVoice, listening > 0) switch
+        {
+            (true, true, _) => "Type in My Command and press Enter, or press Voice to speak.",
+            (true, _, true) => "I am listening: speak, or type in My Command and press Enter.",
+            (true, _, _)    => "Type in My Command and press Enter.",
+            (_, true, _)    => "Press Voice to speak.",
+            (_, _, true)    => "I am listening: speak.",
+            _               => thinking ? "One moment: I am thinking." : ""
+        };
+        var said = Shown.Length == 0 ? Instruction : instructedLast && Instruction != Shown ? Shown + "\n\n" + Instruction : Shown;
+        return waits.Length == 0 ? said : said.Length == 0 ? waits : said + "\n\n" + waits;
+    }
+
     private async Task SetVoiceAsync(bool on)
     {
         if (on)
@@ -152,7 +172,14 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             needsVoice = false; Refresh();
             if (stop.IsCancellationRequested) return null;
         }
-        return await Js.InvokeAsync<string?>("rca.captureSpeech");
+        thinking = false; listening++; Refresh();
+        try
+        {
+            var heard = await Js.InvokeAsync<string?>("rca.captureSpeech");
+            thinking = !stop.IsCancellationRequested && heard is { Length: > 0 } && heard[0] != '!';
+            return heard;
+        }
+        finally { listening--; Refresh(); }
     }
     private readonly Dictionary<string, IAsyncControllerApi> _controllers = new();
 
@@ -776,7 +803,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         devices.RegisterPresent("avatar", async data =>
         {
             if (!data.TryGetValue("PAF-PAV-V1.6", out var sav)) return;
-            if (!voiceOn && AvatarUtterance.TextOfPortableAvatar(sav) is { } written) { Show(written); return; }      // in Text her words are shown, not spoken
+            if (AvatarUtterance.TextOfPortableAvatar(sav) is { } written) { Show(written); if (!voiceOn) return; }      // her words are written in The Response; in Text they are not spoken
             if (AvatarUtterance.FromPortableAvatar(sav) is not { } utterance)
             {
                 // A Portable Avatar that says its words as a Text Object and carries no speech (the answer of
@@ -1099,7 +1126,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     {
         if (typed is null || string.IsNullOrWhiteSpace(typedText)) return;
         var words = typedText;
-        typing = false;
+        typing = false; thinking = true;
         var waiting = typed; typed = null;
         waiting.TrySetResult(words);
         Refresh();
@@ -1126,12 +1153,12 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         catch { return ""; }
     }
 
-    private void Instruct(string text) { Instruction = text; Refresh(); }
+    private void Instruct(string text) { Instruction = text; instructedLast = true; Refresh(); }
 
     // WHAT AN APP DISPLAYS STAYS (the author, 2026-11-12): a translation, an answer, has its own place on the page, apart from the line that tells the person
     // what to do. Shared, the next "Speak when you are ready." took its place as soon as the avatar had said it. It stays until the App displays something else, or ends.
     private string Shown = "";
-    private void Show(string text) { Shown = text; Refresh(); }
+    private void Show(string text) { Shown = text; instructedLast = false; thinking = false; Refresh(); }
     // Each line with the local clock, as the Service's trace and rca.js have it.
     private void Status(string text)   { StatusLine  = text; Refresh(); Console.WriteLine($"{DateTime.Now:HH:mm:ss.fff}  {text}"); }
     private void Refresh() => _ = InvokeAsync(StateHasChanged);

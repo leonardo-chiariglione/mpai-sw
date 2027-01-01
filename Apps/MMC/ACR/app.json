@@ -5,7 +5,7 @@
     "WhatItDoes": "**Register for access** computes speech and visual **descriptors** for use by applications requiring it. You will be required to type your name, show your face and say a sentence. The avatar will tell you when the registration process is **completed**. Some Thalia applications rely on Register for access. You can **delete** your descriptors now, but you will not be able to use those applications. In any case, your descriptors will be **deleted** 24 hours after you have registered them with the Register for access application.",
     "Manual": [
         "Press **Start** (the button becomes **Stop**; it may take some time because Models may need to be loaded) and **allow** the microphone if the browser asks. It is the one you chose under **Devices**: Thalia gives it to its Apps.",
-        "The avatar welcomes you and asks for your name: **type** it in the text box and press Enter.",
+        "The avatar welcomes you and asks for your name: **type** it in **My Command**, under Thalia, and press Enter.",
         "**Look** at the camera when asked, and **allow** the camera if the browser asks.",
         "When asked, **say** a short sentence, so that your voice is learnt.",
         "The avatar tells you that you are registered, and the App ends.",

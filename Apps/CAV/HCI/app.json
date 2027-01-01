@@ -17,7 +17,7 @@
     ],
     "WebManual": [
         "**Register** first with the Register for access application: the CAV knows you from that.",
-        "Press **Start** (the button becomes **Stop**; it may take some time because Models may need to be loaded) and **allow** the microphone and the camera if the browser asks. The **Voice** button must be blue for the CAV to hear you; with **Text**, type your answers and press Enter.",
+        "Press **Start** (the button becomes **Stop**; it may take some time because Models may need to be loaded) and **allow** the microphone and the camera if the browser asks. The **Voice** button must be blue for the CAV to hear you; with **Text**, type your answers in **My Command**, under Thalia, and press Enter.",
         "The avatar welcomes you and asks whether you want a ride: **look** at the camera and **answer** yes or no.",
         "If you say yes, **look** at the camera and **say** your passphrase when asked.",
         "If the CAV knows your face and voice, it greets you by name; if not, it says you are not eligible and the ride ends.",

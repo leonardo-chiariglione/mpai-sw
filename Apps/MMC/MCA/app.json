@@ -4,8 +4,8 @@
     "WhatItDoes": "A spoken conversation with an avatar: you **talk**, or type, in English and the avatar answers aloud. Within one conversation the avatar **remembers** what has been said. No identity is asked for, and nothing is kept once the conversation ends.",
     "Manual": [
         "Press **Start** (the button becomes **Stop**; it may take a minute or two because the language model and other Models have to be loaded) and **allow** the microphone if the browser asks. It is the one you chose under **Devices**: Thalia gives it to its Apps.",
-        "**Speak** to the avatar in English, or **type** in the box and press Enter.",
-        "The avatar **answers** aloud.",
+        "**Speak** to the avatar in English, or **type** in **My Command**, under Thalia, and press Enter.",
+        "The answer is written in **The Response**, and with **Voice** the avatar says it aloud.",
         "Go on talking: the avatar **remembers** what was said earlier in this conversation.",
         "Press **Stop** to end the conversation: its memory is discarded, and Start begins a new one.",
         "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App.",

@@ -89,13 +89,13 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
 
     @if (!string.IsNullOrEmpty(Shown))
     {
-      <div class="own"><h2>What the App shows</h2><p class="shown">@Shown</p></div>
+      <div class="own typedhere"><h2>What the App shows</h2><p class="shown">@Shown</p></div>
     }
 
     @* ONLY REGISTER FOR ACCESS ASKS FOR A NAME, and the person types it here (2026-12-19, the user); Qualify for access asks for nothing to be typed, so it has no such box. Both then ask for the face and a sentence *@
     @if (directApp == "ACR")
     {
-      <div class="own step">
+      <div class="own step typedhere">
         <h2>Your name</h2>
         <p class="note">Type your name when requested by the avatar.</p>
         <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
@@ -121,7 +121,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
     @* HUMAN-CAV INTERACTION (2026-12-23, the user: the same rich page as the other Apps): as Audio Scene Management, Start and In the MKG; the box appears when the CAV waits for typed words *@
     @if (directApp == "HCI" && typing)
     {
-    <div class="own step">
+    <div class="own step typedhere">
       <h2>Type your answer</h2>
       <textarea id="typed" rows="2" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
       <div class="picks"><button class="act go" @onclick="SendTyped">Enter</button></div>
@@ -140,7 +140,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
       {
         <div class="own"><h2>Your picture</h2><img id="stageimg" src="@stageImage" alt="@stageTitle" @onclick="StageClicked" /><p class="note">@stageTitle</p></div>
       }
-      <div class="own step">
+      <div class="own step typedhere">
         <h2>Ask your question</h2>
         <p class="note">Speak your question in English, or type it in the box and press Enter. Ask short questions about what the picture shows: the model is small, so do not expect too much. The avatar answers aloud.</p>
         <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
@@ -203,7 +203,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
         <p class="note">Your sentence is played back with the result. Press Play again to hear it once more.</p>
         <div class="picks"><button class="act" disabled="@(lastSpeechWav is null)" @onclick="PlayAgain">Play again</button></div>
       </div>
-      <div class="own step">
+      <div class="own step typedhere">
         <h2>Text</h2>
         <p class="note">If you chose Text, type here what the avatar asks for and press Enter.</p>
         <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
@@ -231,7 +231,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
         <div class="picks"><button class="act go" disabled="@(!choosingLanguages)" @onclick="LanguagesChosen">OK</button></div>
       </div>
       }
-      <div class="own step">
+      <div class="own step typedhere">
         <h2>@(directApp is "MCA" or "CPS" ? "Talk to the avatar" : "Say a sentence")</h2>
         <p class="note">@(directApp == "CPS" ? "Speak to the avatar in English, or type in the box and press Enter. The avatar reads how you feel from your face, your voice and your words, and answers aloud." : directApp == "MCA" ? "Speak to the avatar in English, or type in the box and press Enter. The avatar answers aloud and remembers what was said in this conversation." : "Say a sentence in the input language, or type it in the box and press Enter. The translation appears under the boxes and the avatar says it.")</p>
         <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
