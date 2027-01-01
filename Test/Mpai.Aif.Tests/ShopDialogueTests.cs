@@ -111,6 +111,26 @@ public class ShopDialogueTests(ITestOutputHelper output)
         Assert.False(s.Sold);
     }
 
+    // "HOW MUCH ARE THEY?" (2027-01-01): what was spoken of before says which
+    [Theory]
+    [InlineData("show me Alba and Duna", "How much are they?", "Alba is 120 and Duna is 110.")]
+    [InlineData("show me Alba and Duna|show me the second one|tell me about Cima|how much is the Bora?", "How much are they?", "Alba is 120, Duna is 110, Cima is 140 and Bora is 90.")]
+    [InlineData("show me Alba and Duna|tell me about Cima|how much is the Bora?", "How much are they?", "Alba is 120, Duna is 110, Cima is 140 and Bora is 90.")]
+    [InlineData("show me your glasses|tell me about Cima", "How much are they?", "Alba is 120, Bora is 90, Cima is 140 and Duna is 110.")]
+    [InlineData("show me the Bora model", "How much are they?", "Bora is 90.")]
+    [InlineData("show me Duna|tell me about Cima", "How much are they?", "Cima is 140.")]
+    [InlineData("show me Alba and Duna|try Duna", "How much are they?", "Duna is 110.")]
+    [InlineData("show me Duna", "what is the price of all of them?", "Alba is 120, Bora is 90, Cima is 140 and Duna is 110.")]
+    [InlineData("show me Alba and Duna", "how much is Duna?", "Duna is 110.")]
+    [InlineData("", "how much are they?", "Alba is 120, Bora is 90, Cima is 140 and Duna is 110.")]
+    public async Task ThePriceIsOfWhatWasSpokenOf(string before, string asked, string answer)
+    {
+        var shop = new ShopDialogue(Pairs());
+        var s = new ShopDialogue.State();
+        foreach (var said in before.Split('|', StringSplitOptions.RemoveEmptyEntries)) await shop.HeardAsync(said, s);
+        Assert.Equal("Anna: " + answer, Text(await shop.HeardAsync(asked, s)));
+    }
+
     [Fact]
     public async Task OneWhoInsistsOnADiscountIsSentToTheManager()
     {

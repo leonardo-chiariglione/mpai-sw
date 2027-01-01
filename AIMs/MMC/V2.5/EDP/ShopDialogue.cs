@@ -32,6 +32,8 @@ public sealed class ShopDialogue
         public double Intensity = 1.0, Walls = 0.5;
         public string Spectrum = "daylight";
         public List<string> Shown = [], Tried = [];
+        public List<string> Spoken = [];      // every pair shown or named in the visit
+        public string? Priced;                // the one pair whose price was the last thing asked
         public List<Line> Said = [];
     }
 
@@ -160,6 +162,7 @@ public sealed class ShopDialogue
     {
         var names = pairs.Select(p => p.Name).ToArray();
         t.S.Shown = [.. names];
+        t.S.Spoken = [.. t.S.Spoken.Union(names)];
         t.S.Talked = names.Length == 1 ? names[0] : t.S.Talked;
         t.Acts.Add(new Act("show", Items: names));
         t.Sell(words);
@@ -233,7 +236,8 @@ public sealed class ShopDialogue
         var named = Meant(t, s);
         // a pair spoken of is the one "it" means afterwards (2026-12-28: "Bora looks good enough" - "I buy it" - "Which pair would you like?")
         var byName = Pairs.FirstOrDefault(p => Has(t, $@"\b{p.Name.ToLowerInvariant()}\b"));
-        if (byName is not null) s.Talked = byName.Name;
+        if (byName is not null) { s.Talked = byName.Name; if (!s.Spoken.Contains(byName.Name)) s.Spoken.Add(byName.Name); }
+        var priced = s.Priced; s.Priced = null;
         var answersWhich = s.AskedWhich; s.AskedWhich = false;
         var answersTry = s.AskedTry; s.AskedTry = false;
         var chooses = named is not null && Has(t, Choice);
@@ -270,7 +274,7 @@ public sealed class ShopDialogue
             if (p is null) { b.Say(Manager, "Tell me first which pair you have in mind."); return true; }
             var pair = Of(p);
             if (s.Offered) b.Say(Manager, $"{s.Offer} is as low as I can go.");
-            else { s.Offered = true; s.OfferedFor = p; s.Offer = Math.Max(pair.Lowest, (int)(pair.Price * 0.875)); b.Say(Manager, $"For a new customer I can do {p} at {s.Offer} instead of {pair.Price}."); }
+            else { s.Offered = true; s.OfferedFor = p; s.Offer = Math.Max(pair.Lowest, (int)(pair.Price * 0.875)); b.Say(Manager, $"For a new customer I can do {p} at {s.Offer} instead of {pair.Price}: this once, as our discounts are for regular purchases."); }
             return true;
         }
         if (Has(t, @"\b(manager|boss|person in charge|in charge here|your superior)\b")) { CallManager(b); return true; }
@@ -304,7 +308,15 @@ public sealed class ShopDialogue
 
         if (Has(t, @"\b(how much|price|cost|costs|expensive is)\b"))
         {
-            var pick = named is not null ? [named] : s.Shown.Count > 0 ? s.Shown.Select(Of).ToList() : Pairs.ToList();
+            // "HOW MUCH ARE THEY?" (2027-01-01: after several pairs had been spoken of, it was answered with the price of the last one shown): the pairs shown together; of one pair spoken of alone, that one -
+            // and, when its price has just been said, all those spoken of in the visit
+            var several = Has(t, @"\b(they|them|these|those|all|each|every|both)\b") && byName is null && s.Worn is null;
+            var pick = Has(t, @"\b(all|each|every)\b") && byName is null ? Pairs.ToList()
+                : several && priced is not null && s.Spoken.Count > 1 ? s.Spoken.Select(Of).ToList()
+                : several && s.Shown.Count > 1 ? s.Shown.Select(Of).ToList()
+                : several && s.Talked is { } latest ? [Of(latest)]
+                : named is not null ? [named] : s.Worn is { } worn ? [Of(worn)] : s.Shown.Count > 0 ? s.Shown.Select(Of).ToList() : Pairs.ToList();
+            if (pick.Count == 1) s.Priced = pick[0].Name;
             b.Sell(And(pick.Select(p => $"{p.Name} is {(s.Offered && p.Name == (s.Worn ?? s.Talked) ? s.Offer : p.Price)}")) + ".");
             return true;
         }

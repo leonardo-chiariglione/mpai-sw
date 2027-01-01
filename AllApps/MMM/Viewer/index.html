@@ -1697,7 +1697,11 @@ async function toTheShow(info) {
   await leaveRide();
   if (client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) { client.say['MMM show'] = 'You are in your seat in the auditorium.'; return; }
   const asked = (await askedPlan()).find(r => r.Room === aud.id);
-  const free = aud.seats.filter(s => asked?.Seats.some(q => q.id === s.id && !q.Taken)).sort((a, b) => (Math.abs(a.y - 2.8) * 2 + Math.abs(a.x) * 0.3) - (Math.abs(b.y - 2.8) * 2 + Math.abs(b.x) * 0.3));
+  // WITH A FREE SEAT ON EACH SIDE, for the A-Users (2027-01-01: the seat nearest the middle is at the aisle, and only one could sit beside): a seat that lacks one counts as further away
+  const open = aud.seats.filter(s => asked?.Seats.some(q => q.id === s.id && !q.Taken));
+  const sides = s => open.filter(q => q !== s && Math.abs(q.y - s.y) < 0.2 && Math.abs(q.x - s.x) < 1.2).length;
+  const far = s => Math.abs(s.y - 2.8) * 2 + Math.abs(s.x) * 0.3 + (2 - Math.min(2, sides(s))) * 1.5;
+  const free = open.sort((a, b) => far(a) - far(b));
   if (!free.length) { client.say['MMM show'] = 'MMM show: the auditorium is full.'; return; }
   const r = await takeMe(aud.name);
   if (!r.ok) { client.say['MMM show'] = `MMM show: ${r.text}`; return; }
