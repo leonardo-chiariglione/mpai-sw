@@ -1426,6 +1426,8 @@ public partial class MainWindow : Window
         var elements = new System.Windows.Controls.StackPanel();
         var sliderOf = new List<(CompanyElement Element, System.Windows.Controls.Slider Slider)>();
         var countText = new System.Windows.Controls.TextBlock { Text = "Choose a company.", Foreground = System.Windows.Media.Brushes.Gray, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
+        var following = false;                              // the sliders are being put where the elements are: nobody moved them
+        void Follow() { following = true; foreach (var (element, slider) in sliderOf) slider.Value = element.Value; following = false; }
         void UpdateCount()
         {
             var moved = sliderOf.Count(x => Math.Abs(x.Element.Value - x.Element.Selected) >= 1e-9);
@@ -1438,6 +1440,8 @@ public partial class MainWindow : Window
             foreach (var (part, title) in new[] { ("FinancialDescriptors", "Financial Descriptors"), ("GovernanceDescriptors", "Governance Descriptors") })
             {
                 elements.Children.Add(new System.Windows.Controls.TextBlock { Text = title, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 10, 0, 4) });
+                if (part == "FinancialDescriptors")
+                    elements.Children.Add(new System.Windows.Controls.TextBlock { Text = CompanyDevice.RevenuesNote, Foreground = System.Windows.Media.Brushes.Gray, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) });
                 foreach (var el in _company.Elements.Where(x => x.Part == part))
                 {
                     var row = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 1, 0, 1) };
@@ -1454,7 +1458,8 @@ public partial class MainWindow : Window
                     var back = new System.Windows.Controls.Button { Content = el.Show(el.Selected), MinWidth = 80, Margin = new Thickness(10, 0, 0, 0), IsEnabled = false, ToolTip = "Put the slider back to the value of the company" };
                     slider.ValueChanged += (_, e) =>
                     {
-                        el.Value = e.NewValue; value.Text = el.Show(el.Value);
+                        if (!following) { _company.Move(el, e.NewValue); Follow(); }
+                        value.Text = el.Show(el.Value);
                         back.IsEnabled = Math.Abs(el.Value - el.Selected) >= 1e-9; UpdateCount();
                     };
                     back.Click += (_, _) => slider.Value = el.Selected;
@@ -1536,7 +1541,7 @@ public partial class MainWindow : Window
             run.Content = "Run again with these values";
         };
         var allBack = new System.Windows.Controls.Button { Content = "All back to the company", Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(8, 0, 0, 0) };
-        allBack.Click += (_, _) => { foreach (var (element, slider) in sliderOf) slider.Value = element.Selected; };
+        allBack.Click += (_, _) => { _company?.BackToCompany(); Follow(); };
         var bar = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 6) };
         bar.Children.Add(new System.Windows.Controls.TextBlock { Text = "What if: ", FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
         bar.Children.Add(run); bar.Children.Add(allBack); bar.Children.Add(countText);

@@ -57,6 +57,45 @@ public class MasCuiAppTests
         Assert.All(device.Elements, e => Assert.Equal(e.Selected, e.Value));
     }
 
+    // REVENUES MOVE THE RESULTS TOO (2027-01-01): in every ready-made company lower revenues with the same costs never lower the risk of default, each result can still be moved by itself, and
+    // putting the revenues back puts the results back.
+    [Theory]
+    [InlineData("all-risks"), InlineData("average"), InlineData("blue-chip"), InlineData("climate-exposed"), InlineData("cyber-attacked"), InlineData("distressed"), InlineData("family-owned"),
+     InlineData("healthy-small"), InlineData("leveraged"), InlineData("loss-making"), InlineData("startup")]
+    public void LowerRevenuesLowerTheResultsAndNeverTheRisk(string folder)
+    {
+        var device = new CompanyDevice();
+        Assert.Null(device.Give(Data(folder), folder, 12));
+        var model = PdModel.Load(Path.Combine(Repo.Root, "AIMs", "CUI", "V2.1", "Models", "FinancialDefault-Polish5y.json"));
+        CompanyElement Of(string code) => device.Elements.First(e => e.Code == code);
+        var (revenues, operating, profit) = (Of("CEA1"), Of("CEBDIFFVAL"), Of("CEUTILE"));
+        double Risk()
+        {
+            var figures = (JsonObject)Company(folder)["FinancialDescriptors"]!.DeepClone();
+            foreach (var item in figures["FinancialDescriptors"]!["AQ"]![0]!["input"]!.AsArray())
+                if (device.Elements.FirstOrDefault(e => e.Part == "FinancialDescriptors" && e.Period == 0 && e.Code == (string?)item!["code"]) is { } e) item!["value"] = e.ToText();
+            return model.Probability(ReferenceModels.FinancialTerms(figures, model), 12);
+        }
+        var before = Risk();
+        foreach (var part in new[] { 0.9, 0.8, 0.5, 0.2 })
+        {
+            device.Move(revenues, revenues.Selected * part);
+            Assert.Equal(revenues.Selected * (1 - part), operating.Selected - operating.Value, 3);
+            Assert.Equal(revenues.Selected * (1 - part), profit.Selected - profit.Value, 3);
+            Assert.InRange(operating.Value, operating.Min, operating.Max);
+            Assert.InRange(profit.Value, profit.Min, profit.Max);
+            Assert.True(Risk() >= before, $"{folder}: {before} at {part}: {Risk()}");
+            before = Risk();
+        }
+        var kept = profit.Value;
+        device.Move(operating, operating.Value + 1000);
+        Assert.Equal(kept, profit.Value, 3);
+        device.Move(operating, operating.Value - 1000);
+        device.Move(revenues, revenues.Selected);
+        Assert.Equal(operating.Selected, operating.Value, 3);
+        Assert.Equal(profit.Selected, profit.Value, 3);
+    }
+
     // The workflow reads; it binds every input of the Module to the device "Company" and every output to the device "Report".
     [Fact]
     public void TheWorkflowBindsTheCompanyAndTheReport()

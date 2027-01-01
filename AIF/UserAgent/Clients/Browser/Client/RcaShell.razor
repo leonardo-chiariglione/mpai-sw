@@ -540,6 +540,7 @@ else
           @foreach (var (part, title) in new[] { ("FinancialDescriptors", "Financial Descriptors"), ("GovernanceDescriptors", "Governance Descriptors") })
           {
             <h4>@title</h4>
+            @if (part == "FinancialDescriptors") { <p class="note">@Mpai.Ua.CompanyDevice.RevenuesNote</p> }
             @foreach (var el in company.Elements.Where(x => x.Part == part))
             {
               <div class="el">
@@ -552,7 +553,7 @@ else
                 {
                   <input type="range" min="@Num(el.Min)" max="@Num(el.Max)" step="@Num(el.Step)" value="@Num(el.Value)" style="width:@(SliderWidth(el))px" @oninput="e => Moved(el, e)" />
                   <span class="elval">@el.Show(el.Value)</span>
-                  <button class="elback" disabled="@(Math.Abs(el.Value - el.Selected) < 1e-9)" title="Put the slider back to the value of the company" @onclick="() => el.Value = el.Selected">@el.Show(el.Selected)</button>
+                  <button class="elback" disabled="@(Math.Abs(el.Value - el.Selected) < 1e-9)" title="Put the slider back to the value of the company" @onclick="() => company!.Move(el, el.Selected)">@el.Show(el.Selected)</button>
                 }
               </div>
             }

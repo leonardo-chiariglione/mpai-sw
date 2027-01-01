@@ -112,6 +112,21 @@ public sealed class CompanyDevice : IDevice
     // placed at the value the company has (Selected). A person moves Value; Apply gives both Data Types again with the values moved, and BackToCompany puts every Value to Selected again.
     public IReadOnlyList<CompanyElement> Elements { get; private set; } = [];
 
+    // REVENUES MOVE THE RESULTS TOO (2027-01-01): with the revenues alone moved, lower sales left the profit as it was, and the company looked more profitable and less at risk. The costs stay the
+    // same, so that the operating result and the net profit of the same period move by the same amount; each of the two can still be moved by itself.
+    public const string RevenuesNote = "Moving Revenues moves the operating result and the net profit by the same amount: the costs stay the same. You can then move those two by themselves.";
+
+    public void Move(CompanyElement element, double value)
+    {
+        var by = value - element.Value;
+        element.Value = value;
+        foreach (var e in Followers(element)) e.Value += by;
+    }
+
+    // The elements that move with this one: for the revenues, the results of the same period.
+    private IEnumerable<CompanyElement> Followers(CompanyElement element) =>
+        element.Code == "CEA1" ? Elements.Where(e => e.Code is "CEBDIFFVAL" or "CEUTILE" && e.Period == element.Period) : [];
+
     public void BackToCompany() { foreach (var e in Elements) e.Value = e.Selected; }
 
     // Both Data Types again, from the company as it was chosen with each element that was moved set to its Value (an element not moved keeps its text as the file gives it).
@@ -156,16 +171,21 @@ public sealed class CompanyDevice : IDevice
         var financialItems = Company?["FinancialDescriptors"] is JsonObject fd ? ItemsOf(fd, "FinancialDescriptors").ToList() : [];
         var scale = financialItems.Select(i => Math.Abs(Lenient((string?)i["value"]) ?? 0)).DefaultIfEmpty(0).Max();
         if (scale <= 0) scale = 1000;
+        var periodOf = (Company?["FinancialDescriptors"]?["FinancialDescriptors"]?["AQ"] as JsonArray ?? []).OfType<JsonObject>()
+            .SelectMany((q, n) => (q["input"] as JsonArray ?? []).OfType<JsonObject>().Select(_ => n)).ToList();
         for (var i = 0; i < financialItems.Count; i++)
         {
             var code = (string?)financialItems[i]["code"] ?? "?";
             if (Lenient((string?)financialItems[i]["value"]) is not { } v) continue;
             var (name, signed) = FinancialNames.TryGetValue(code, out var n) ? n : (code, v < 0);
             var span = Math.Abs(v) > 0 ? 2 * Math.Abs(v) : scale / 10;
+            // the results follow the revenues: their sliders reach as far as the revenues can move them
+            if (code is "CEBDIFFVAL" or "CEUTILE")
+                span += financialItems.Where((x, k) => periodOf[k] == periodOf[i] && (string?)x["code"] == "CEA1").Select(x => Math.Abs(Lenient((string?)x["value"]) ?? 0)).FirstOrDefault();
             var (min, max) = signed ? (-span, span) : (0, span);
             if (!signed && v < 0) (min, max) = (v * 2, -v * 2);
             var step = Math.Pow(10, Math.Floor(Math.Log10((max - min) / 400)));
-            list.Add(new CompanyElement("FinancialDescriptors", i, code, periods > 1 ? $"{name} (period {i + 1})" : name, ElementKind.Amount, min, max, Math.Max(step, 1), v));
+            list.Add(new CompanyElement("FinancialDescriptors", i, code, periods > 1 ? $"{name} (period {i + 1})" : name, ElementKind.Amount, min, max, Math.Max(step, 1), v) { Period = periodOf[i] });
         }
         var governanceItems = Company?["GovernanceDescriptors"] is JsonObject gd ? ItemsOf(gd, "GovernanceDescriptors").ToList() : [];
         var shareNumber = 0;
@@ -266,6 +286,7 @@ public sealed class CompanyElement(string part, int index, string code, string n
     public double Step { get; } = step;
     public double Selected { get; } = selected;
     public double Value { get; set; } = selected;
+    public int Period { get; init; }                 // of the Financial Descriptors: which period the figure is of
     public DateTime Date { get; init; }              // Year: the day and month the activity started on, kept
     public string? Words { get; init; }              // Text: shown, not moved
     // A slider is as long as its positions need: a yes/no two, a share a hundred, an amount several hundred (about 0.6 px a position, at least 48 and at most 240).

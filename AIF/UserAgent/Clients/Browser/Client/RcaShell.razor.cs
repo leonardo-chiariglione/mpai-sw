@@ -1091,9 +1091,9 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
 
     private static string Num(double v) => v.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
 
-    private static void Moved(Mpai.Ua.CompanyElement element, ChangeEventArgs e)
+    private void Moved(Mpai.Ua.CompanyElement element, ChangeEventArgs e)
     {
-        if (double.TryParse(e.Value?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v)) element.Value = v;
+        if (double.TryParse(e.Value?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v)) company?.Move(element, v);
     }
 
     private static string Pct(double? p) => p is { } x ? (x * 100).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " %" : "-";
