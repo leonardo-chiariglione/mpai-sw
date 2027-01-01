@@ -135,6 +135,8 @@ public sealed class TaxiService(HttpClient http, MInstance m)
         if (!restored)
         {
             restored = true;
+            // ONE FARE, ONE RIDE, ALSO AFTER A RESTART (2027-01-01: a fare of four days before paid the first ride after every restart): what was paid in an earlier run was for a ride of that run
+            foreach (var (id, _) in m.List("MMM-TRA-V3.0")) fares.Add(id);
             foreach (var (taxi, _, _, _) in Taxis.Bays)
                 if ((string?)m.Get(taxi)?.Properties["Occupancy"] == "Occupied" && m.HoldersOf(taxi).FirstOrDefault(h => h != Taxis.Service && string.Join(" ", m.RightsOf(h).Select(r => r.ToJsonString())).Contains($"Taxi-Hire-{taxi}-")) is { } holder)
                     hiredBy[taxi] = holder;

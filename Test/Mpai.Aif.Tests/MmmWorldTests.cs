@@ -223,6 +223,13 @@ public class MmmWorldTests
         Assert.Equal(MInstance.StartingMV, w.M.Balance(MInstance.WalletOf("Bruno")));
         Assert.Equal(200, (await anna.ReadAsync(MInstance.WalletOf("Anna"))).Http);              // a User reads its own Wallet
         Assert.Equal(403, (await bruno.ReadAsync(MInstance.WalletOf("Anna"))).Http);             // and no other's
+
+        // THE SERVICE STARTED AGAIN (2027-01-01, the user: "leo is on the taxi but it was not asked to pay"): the fare used before is not good for another ride; a new one is, once
+        service = new TaxiService(w.Http, w.M);
+        Assert.Equal("not paid", await Ask("paid Anna"));
+        Assert.Equal(200, (await anna.PerformAsync("Transact", Uc2.C(with: [Taxis.FareTransaction("Fare-Anna-3", "Anna")]))).Http);
+        Assert.Equal("paid", await Ask("paid Anna"));
+        Assert.Equal("not paid", await Ask("paid Anna"));
     }
 
     // THE CITY ROUND THE SQUARE (2026-11-28, M3329): a grid of streets with buildings on both sides, and the taxi rank. No building stands on a street; Rank Street goes from the
