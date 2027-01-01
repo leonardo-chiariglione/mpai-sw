@@ -90,6 +90,7 @@ public sealed partial class AUserAgent
     {
         var steps = await StepsOfAsync(read, bare);
         notDone = false;
+        asking = false;      // a new order takes the place of a question left without an answer
         joined = new Queue<Step>(steps.Skip(1));
         if (steps.Count > 0) await TakeAsync(steps[0]);
     }
@@ -182,7 +183,7 @@ public sealed partial class AUserAgent
                         Say("A-User", $"I have not done the rest: {string.Join(", then ", rest)}.");
                         break;
                     }
-                    if (proposed is not null || !Idle) continue;
+                    if (proposed is not null || asking || !Idle) continue;      // asking: what the Module said it would do waits for its yes or no (2027-01-01: "walk to the studio and sit there", not answered for a few seconds, went on to the sitting, and the yes was for that alone: Pete did not walk)
                     lock (orders) if (pumping || orders.Count > 0) continue;      // its first step still waits
                     if (joined.TryDequeue(out var next)) await TakeAsync(next);
                 }
