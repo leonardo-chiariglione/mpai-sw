@@ -196,14 +196,16 @@ public sealed class FullEnvironmentDescription(string instanceId, IReadOnlyDicti
     private readonly Dictionary<string, long> answeredWhen = new(StringComparer.Ordinal);
     private static JsonNode? WhereBegins(JsonNode trajectory, long ms, string sender)
     {
-        var points = (trajectory["Trajectory"]?.AsArray() ?? []).Select(q => q?["ExpectedSpaceTime"]?["SpatialAttitude1"]?["Position"]).Where(q => q is not null && EssJson.Vector(q["CartPosition"]) is not null).ToList();
-        if (points.Count == 0) return null;
+        var attitudes = (trajectory["Trajectory"]?.AsArray() ?? []).Select(q => q?["ExpectedSpaceTime"]?["SpatialAttitude1"]).Where(q => q is not null && EssJson.Vector(q["Position"]?["CartPosition"]) is not null).ToList();
+        if (attitudes.Count == 0) return null;
+        var points = attitudes.Select(q => q!["Position"]).ToList();
         var at = EssJson.Vector(points[0]!["CartPosition"])!.Value;
         var v = EssJson.Vector(points[0]!["CartVelocity"]) ?? (0, 0, 0);
         var (dx, dy) = (v.X, v.Y);
         if (Math.Sqrt(dx * dx + dy * dy) < 0.1) { var next = EssJson.Vector(points[^1]!["CartPosition"])!.Value; (dx, dy) = (next.X - at.X, next.Y - at.Y); }
         var id = $"{sender}-{ms}";
-        var orientation = new JsonObject { ["Header"] = "OSD-OOR-V1.5", ["OrientationID"] = id + "-O", ["Orientation"] = EssJson.YawPitchRoll(Math.Atan2(dy, dx) * 180 / Math.PI) };
+        // the way it says it faces; where it does not say, the way it moves or will
+        var orientation = attitudes[0]!["Orientation"] is JsonObject said ? (JsonObject)said.DeepClone() : new JsonObject { ["Header"] = "OSD-OOR-V1.5", ["OrientationID"] = id + "-O", ["Orientation"] = EssJson.YawPitchRoll(Math.Atan2(dy, dx) * 180 / Math.PI) };
         return new JsonObject
         {
             ["FullEnvironmentDescriptorsTime"] = EssJson.SimpleTime(id + "-T", ms),

@@ -114,6 +114,10 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
         return TrajectoryOf(ms, plan.Points.Take((int)Math.Round(Horizon / Step) + 1).Select(q => new TrajectoryPoint(q.T, q.Pose, q.Speed, q.Acceleration)).ToList());
     }
 
+    // WHICH WAY THE CAV FACES AT A POINT OF ITS TRAJECTORY (2027-01-01): at rest its velocity does not say, and the CAV beside it, in the other lane, took it for one standing in its own lane: both stood for good.
+    private static JsonObject Facing(string id, double heading) =>
+        new() { ["Header"] = "OSD-OOR-V1.5", ["OrientationID"] = id + "-O", ["Orientation"] = EssJson.YawPitchRoll(heading * 180 / Math.PI) };
+
     // A Trajectory of the AMS-MAS Message from points of the map's frame.
     private JsonObject TrajectoryOf(long ms, IReadOnlyList<TrajectoryPoint> way)
     {
@@ -122,7 +126,7 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
         for (var k = 0; k < way.Count; k++)
         {
             var (t, pose, v0, a) = way[k];
-            var point = EssJson.Attitude($"{id}-{k}", ms + (long)Math.Round(t * 1000), (pose.X, pose.Y, 0), (0.5, 0.5, 0.1), (v0 * Math.Cos(pose.Heading), v0 * Math.Sin(pose.Heading), 0),
+            var point = EssJson.Attitude($"{id}-{k}", ms + (long)Math.Round(t * 1000), (pose.X, pose.Y, 0), (0.5, 0.5, 0.1), (v0 * Math.Cos(pose.Heading), v0 * Math.Sin(pose.Heading), 0), Facing($"{id}-{k}", pose.Heading),
                 qualifier: EssJson.EnuQualifier("the origin of the Offline Map of the CAV"));
             point["Position"]!["CartAccel"] = EssJson.Triple((a * Math.Cos(pose.Heading), a * Math.Sin(pose.Heading), 0));
             points.Add(new JsonObject { ["ExpectedSpaceTime"] = EssJson.SpaceTime($"{id}-{k}-ST", ms + (long)Math.Round(t * 1000), point) });
@@ -358,7 +362,7 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
             foreach (var (position, lspeed) in beyond) a = Math.Min(a, Idm(v0, CornerLimit(pos, desired), position - pos, v0 - lspeed));
             a = Math.Clamp(a, -9, acceleration);
             var (e, n, h) = At(pos);
-            var point = EssJson.Attitude($"{id}-{k}", ms + (long)Math.Round(t * 1000), (e, n, 0), (0.5, 0.5, 0.1), (v0 * Math.Cos(h), v0 * Math.Sin(h), 0),
+            var point = EssJson.Attitude($"{id}-{k}", ms + (long)Math.Round(t * 1000), (e, n, 0), (0.5, 0.5, 0.1), (v0 * Math.Cos(h), v0 * Math.Sin(h), 0), Facing($"{id}-{k}", h),
                 qualifier: EssJson.EnuQualifier("the origin of the Offline Map of the CAV"));
             point["Position"]!["CartAccel"] = EssJson.Triple((a * Math.Cos(h), a * Math.Sin(h), 0));
             points.Add(new JsonObject { ["ExpectedSpaceTime"] = EssJson.SpaceTime($"{id}-{k}-ST", ms + (long)Math.Round(t * 1000), point) });

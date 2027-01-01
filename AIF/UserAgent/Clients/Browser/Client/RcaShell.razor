@@ -159,7 +159,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
           <div class="voice srsrow">
             <div><b>Damaged recording @d.Number</b>@(srsChosen == $"Damaged recording {d.Number}" ? " (chosen)" : "")</div>
             <div>“@foreach (var w in d.Parts) { if (w.Lost) { <s title="covered by noise">@w.Text</s> } else { @w.Text } }”</div>
-            <div class="picks"><button class="act" @onclick="() => PlayDamaged(d.Id)">Play it</button><button class="act go" disabled="@(SrsPick(d.Id) is null)" @onclick="() => ChooseDamaged(d)">Restore this one</button></div>
+            <div class="picks"><button class="act" @onclick="() => PlayDamaged(d.Id)">Play it</button><button class="act go" disabled="@(SrsPick(d.Id) is null)" @onclick="() => ChooseDamaged(d)">Choose this one</button></div>
           </div>
         }
         @if (srsDamaged.Count > 0) { <p class="note">The lost words are struck through.</p> }
@@ -190,19 +190,20 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
         }
       </div>
       <div class="own step">
-        <h2>Choose the voice that says the lost words</h2>
-        <p>There are six <b>voices</b>, all of the same woman. Speech Model Creation has learned each from a different number of minutes of her speech. The more minutes, the more a voice should sound like her.</p>
+        <h2>Choose the Speech Model that says the lost words</h2>
+        <p>Five <b>Speech Models</b> have been trained on her speech: the more minutes, the more the lost words should sound like her. The sixth, with 0 minutes, has not been trained on her speech and speaks with the voice of another woman: choose it to hear what the training does.</p>
         <div class="picks">
           @foreach (var v in SrsVoices) { <button class="act @(srsVoice == v.Id ? "on" : "")" disabled="@(SrsPick(v.Id) is null)" @onclick="() => ChooseVoice(v.Id)">@v.Name</button> }
         </div>
       </div>
       <div class="own step">
         <h2>Listen to the restored recording</h2>
-        <p>The <b>restored recording</b> is the damaged recording in which the voice you have chosen says the lost words. Compare the two.</p>
+        <p>The <b>restored recording</b> is the damaged recording in which the Speech Model you have chosen says the lost words. Compare the two.</p>
         <div class="picks"><button class="act" disabled="@(srsWav is null)" @onclick="PlayChosenDamaged">Play the damaged recording</button><button class="act" disabled="@(lastSpeechWav is null)" @onclick="PlayAgain">Play the restored recording</button></div>
+        @if (started && srsVoice is not null && lastSpeechWav is null) { <p class="note">The damaged recording is being restored.</p> }
         @if (lastSpeechWav is not null && typing)
         {
-          <p>Do you want to go round again, for example with another voice?</p>
+          <p>Do you want to restore another damaged recording, or the same one with another Speech Model?</p>
           <div class="picks"><button class="act go" @onclick='() => AnswerAsync("yes")'>Yes, again</button><button class="act" @onclick='() => AnswerAsync("no")'>No, end</button></div>
         }
       </div>

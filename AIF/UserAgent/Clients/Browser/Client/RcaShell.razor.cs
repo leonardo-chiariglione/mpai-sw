@@ -355,7 +355,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             AppTitle = app?.Name ?? (appId == "MAS" ? "" : appId);
             if (appId != "MAS") runningApp = appId;
             stopEnabled = true;
-            Refresh();
+            Status("");      // obtained: the line at the foot of the page no longer says that it is being obtained
 
             // THE INTERPRETER'S TRACE ("acquire ...", "[C] give ...") IS FOR THE BROWSER CONSOLE: the person is told by the workflow's prompts, not by its steps.
             var interpreter = new WorkflowInterpreter(north, Devices(), t => Console.WriteLine($"{DateTime.Now:HH:mm:ss.fff}  {t}"));
@@ -988,15 +988,15 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
 
     private void PickExample(TaskCompletionSource<bool> pick) => pick.TrySetResult(true);
 
-    // SPEECH RESTORATION SYSTEM: the six damaged recordings of the App, each with its sentence and the words covered by noise (the file beside it says them), and the six voices. The workflow asks for
+    // SPEECH RESTORATION SYSTEM: the six damaged recordings of the App, each with its sentence and the words covered by noise (the file beside it says them), and the six Speech Models. The workflow asks for
     // each by its name; the page shows what it is.
     private sealed record SrsPart(string Text, bool Lost);
     private sealed record SrsRecording(int Number, string Id, List<SrsPart> Parts);
     private List<SrsRecording> srsDamaged = [];
     private string? srsChosen, srsWav, srsVoice;
     private static readonly string[] SrsIds = ["LJ016-0277", "LJ031-0059", "LJ043-0017", "LJ015-0154", "LJ032-0216", "LJ010-0313"];
-    private static readonly (string Id, string Name)[] SrsVoices = [("LJ-00min", "Voice that has never heard her"), ("LJ-01min", "Voice that heard 1 minute"), ("LJ-05min", "Voice that heard 5 minutes"),
-        ("LJ-15min", "Voice that heard 15 minutes"), ("LJ-30min", "Voice that heard 30 minutes"), ("LJ-60min", "Voice that heard 60 minutes")];
+    private static readonly (string Id, string Name)[] SrsVoices = [("LJ-01min", "1 minute of her speech"), ("LJ-05min", "5 minutes of her speech"),
+        ("LJ-15min", "15 minutes of her speech"), ("LJ-30min", "30 minutes of her speech"), ("LJ-60min", "60 minutes of her speech"), ("LJ-00min", "0 minutes (another woman's voice)")];
     private TaskCompletionSource<bool>? SrsPick(string id) { lock (speechExamples) return speechExamples.Where(e => e.Label == id).Select(e => e.Pick).FirstOrDefault(); }
 
     private async Task LoadDamagedAsync()

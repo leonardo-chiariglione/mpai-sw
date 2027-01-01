@@ -46,7 +46,7 @@ on Start:
         acquire Texts (OSD-BTO-V1.5) = { "BasicTextObjectID": "DamagedSectionWords" }
 
         # --- the network that speaks the lost words ---
-        prompt "Now choose the voice that says the lost words. Speech Model Creation has learned each from a different number of minutes of her speech."
+        prompt "Now choose the Speech Model that says the lost words. Five Speech Models have been trained on her speech, for a different number of minutes. The sixth, with 0 minutes, has not, and speaks with the voice of another woman."
         acquire Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-01min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
              or Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-05min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
              or Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-15min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
@@ -66,7 +66,7 @@ on Start:
         present Restored
 
         # --- a new turn is the person's decision: yes goes round again (another network to compare), no ends the App (as SME; N-81, 2026-12-07) ---
-        prompt "Do you want to go round again, for example with another voice?"
+        prompt "Do you want to restore another damaged recording, or the same one with another Speech Model?"
         acquire Another (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "Command" } } }
 
         branch on Another contains "yes" {
