@@ -301,6 +301,12 @@ app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
     }
     catch (Exception e) { Console.WriteLine("H-User command: " + e.Message); return Results.StatusCode(503); }
 });
+// THE SHOW ASKED OF THALIA (2027-01-01: "Thalia, start the show" was taken for conversation): whether the words start or stop it, by the same rule as for everybody else; empty when they do neither.
+app.MapPost("/viewer/show/asked", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null)) return Results.Unauthorized();
+    return Results.Text(Mpai.Mmm.Server.Pete.ShowAsked(await new StreamReader(ctx.Request.Body).ReadToEndAsync()) ?? "");
+});
 // MMM MALL (M3373): what a visitor says in the eyewear shop (nothing: the visitor has just come in). Anna, when the visitor has an A-User of that name, comes to the shop; Pete,
 // the manager, comes only when called (2026-12-28: "the manager should not be seen together with anna").
 Mpai.Mmm.Server.Mall? mall = null;

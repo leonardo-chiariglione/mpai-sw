@@ -2649,6 +2649,8 @@ async function deskUnderstand(said) {
     }
     if (/\b(take|bring|seat|sit) me\b/.test(asked)) return takeMe(asked);
     if (/\b(start|begin|convene|call|open|organi[sz]e|create|set up|new)\b.*\b(meeting|conference)\b/.test(asked)) return createMeeting('Thalia');
+    const show = await fetch('show/asked', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: m[2] }).then(r => r.ok ? r.text() : '').catch(() => '');
+    if (show) { const r = await (show === 'start_show' ? startShow() : stopShow()); return { ...r, text: 'Thalia: ' + r.text }; }
     return thaliaSays(m[2], aUsers);                              // anything else: a dialogue with her
   }
   const a = named(m[1]);
