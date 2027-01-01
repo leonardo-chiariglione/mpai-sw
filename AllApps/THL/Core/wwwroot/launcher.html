@@ -1497,15 +1497,16 @@ function signInCard(knownEmail) {
   const show = (mode, email, password = '') => {
     const T = {
       signin: ['Sign in to Thalia', 'Your email and your password, the same for every Thalia App.', 'Sign in'],
-      register: ['New account', 'Your email and a password. A code is sent to your email: give it back and you are registered.', 'Register'],
+      register: ['New account', (catalogue?.web ? 'Your name, your organisation, your email and a password.' : 'Your email and a password.') + ' A code is sent to your email: give it back and you are registered.', 'Register'],
       confirm: ['Give the code', 'The code was sent to your email. It is valid for 15 minutes.', 'Make my account'],
       recover: ['A new password', 'A code is sent to your email: with it you give a new password.', 'Send me the code'],
       reset: ['Give the code and the new password', 'The code was sent to your email, if it has an account. It is valid for 15 minutes.', 'Set the password'],
       unlock: ['Come in earlier', 'After too many wrong passwords this computer waits. A code sent to your email ends the waiting.', 'Use the code']
     }[mode];
     const needsEmail = ['signin', 'register', 'recover'].includes(mode), needsCode = ['confirm', 'reset', 'unlock'].includes(mode), needsPass = ['signin', 'register', 'reset'].includes(mode);
+    const needsName = mode === 'register' && !!catalogue?.web;      // who registers says who they are (2027-01-01); the installed Thalia asks it in a form of its own
     c.innerHTML = `<b>${T[0]}</b><span class="desc">${T[1]}</span>
-      ${needsEmail ? fieldHtml('siMail', 'Email', 'email') : ''}${needsCode ? fieldHtml('siCode', 'Code', 'text', 'six digits') : ''}
+      ${needsName ? fieldHtml('siFirst', 'First name') + fieldHtml('siLast', 'Last name') + fieldHtml('siOrg', 'Organisation') : ''}${needsEmail ? fieldHtml('siMail', 'Email', 'email') : ''}${needsCode ? fieldHtml('siCode', 'Code', 'text', 'six digits') : ''}
       ${needsPass ? fieldHtml('siPass', mode === 'signin' ? 'Password' : 'Password (at least 8 characters)', 'password') : ''}
       <div style="display:flex;gap:8px;align-items:center;margin-top:4px"><button class="act go">${T[2]}</button></div><div class="out desc"></div>
       <div class="desc" style="display:flex;flex-wrap:wrap;gap:14px">${mode === 'signin' ? link('toRegister', 'I have no account') + link('toRecover', 'I forgot my password') + link('toUnlock', 'It says to wait') : link('toSignin', 'Back to Sign in')}</div>`;
@@ -1522,11 +1523,12 @@ function signInCard(knownEmail) {
     c.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') $c('.go').click(); });
     $c('.go').onclick = async () => {
       const a = typed(), code = $c('#siCode')?.value.trim() || '', pass = $c('#siPass')?.value || '';
-      if (!a || (needsCode && !code) || (needsPass && !pass)) { say('Fill in every field.', false); return; }
+      const who = needsName ? { First: $c('#siFirst').value.trim(), Last: $c('#siLast').value.trim(), Organisation: $c('#siOrg').value.trim() } : {};
+      if (!a || (needsCode && !code) || (needsPass && !pass) || Object.values(who).some(v => !v)) { say('Fill in every field.', false); return; }
       if (needsPass && mode !== 'signin' && pass.length < 8) { say('The password needs at least 8 characters.', false); return; }
       $c('.go').disabled = true; say('Asking the Service...', true);
       // a registration is confirmed with the code, and the password given before signs the person in at once
-      const r = await ask(mode, { Email: a, Code: code, Password: mode === 'confirm' ? password : pass });
+      const r = await ask(mode, { ...who, Email: a, Code: code, Password: mode === 'confirm' ? password : pass });
       $c('.go').disabled = false;
       if (r.next === 'confirm') { show('confirm', a, pass); const o = c.querySelector('.out'); o.style.color = 'var(--ok)'; o.textContent = r.text; return; }     // the password is right, the email not proved yet
       if (!r.ok) { say(r.text + (r.wait ? ` (${r.wait > 90 ? Math.ceil(r.wait / 60) + ' minutes' : r.wait + ' s'})` : ''), false); return; }
@@ -1779,7 +1781,12 @@ function row(id, where, entry) {
     // THL WEB (2026-12-20): both Avatar Apps run through the conference server of Thalia: the page opens on the stage, with the name registered with Thalia; one conference at a time
     if (catalogue.web && (id === 'AVS' || id === 'VCA')) {
       go.disabled = true; const r = await fetch(`/api/run/${where}/${id}`, { method: 'POST' });
-      if (!r.ok) { const j = await r.json().catch(() => ({})); alert(j.error || 'The conference was not started.'); }
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        // an account registered with the email alone has no name yet: it is asked here, and the conference starts (2027-01-01, the user: "i am registered"; it only said to register)
+        if (j.needsName) { let close; close = openDialog(profileCard(await getProfile(), () => { close(); go.onclick(); }, 'The conference needs your name', j.error, true)); go.disabled = false; return; }
+        alert(j.error || 'The conference was not started.');
+      }
       else if (!otherScreen()) stage(id, where);
       shown = ''; load(); return;
     }

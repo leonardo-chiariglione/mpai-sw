@@ -673,7 +673,7 @@ static class ThlWeb
             if (AbvApps.Contains(id))
             {
                 var pr = ProfileOf(ctx); var who = $"{(string?)pr["first"]} {(string?)pr["last"]}".Trim();
-                if (who.Length == 0) return Results.Json(new { error = "Register your name with Thalia first: the conference shows it." }, statusCode: 400);
+                if (who.Length == 0) return Results.Json(new { error = "The conference shows your name at the table: give your first name, last name and organisation.", needsName = true }, statusCode: 400);
                 if (id == "AVS")
                 {
                     var (ok, text) = await AbvConference.Organise(root, who, w.Person.Email);
@@ -781,9 +781,19 @@ static class ThlWeb
                 }
                 case "register" or "confirm" or "recover" or "reset" or "askunlock" or "unlock":
                 {
+                    // WHO REGISTERS GIVES FIRST NAME, LAST NAME AND ORGANISATION TOO (2027-01-01, the user: "when registering on thalia 1st and last name and organisation should be requested"). They wait in
+                    // this browser until the code proves the email; then ProfileOf keeps them with the account.
+                    JsonObject? details = null;
+                    if (step == "register")
+                    {
+                        details = new JsonObject { ["email"] = F("Email").ToLowerInvariant(), ["first"] = F("First"), ["last"] = F("Last"), ["organisation"] = F("Organisation") };
+                        if (new[] { "first", "last", "organisation" }.Any(k => (string?)details[k] is not { Length: > 0 and <= 100 }))
+                            return Results.Json(new { ok = false, text = "Your first name, last name and organisation are all needed." });
+                    }
                     var route = step switch { "register" => "Register", "confirm" => "Confirm", "recover" => "Recover", "reset" => "Reset", "askunlock" => "AskUnlock", _ => "Unlock" };
                     var r = await Ask(ctx, HttpMethod.Post, "Account/" + route, new JsonObject { ["Email"] = F("Email"), ["Code"] = F("Code"), ["Password"] = password });
                     var text = Said(r, r.Status == 200 ? "Done." : "Not done.");
+                    if (details is not null && r.Status == 200) ctx.Response.Cookies.Append(ProfileCookie, details.ToJsonString(), Kept());
                     // a registration confirmed, or a new password set: the person is signed in with it at once
                     if (r.Status == 200 && step is "confirm" or "reset" && password.Length > 0)
                     {
