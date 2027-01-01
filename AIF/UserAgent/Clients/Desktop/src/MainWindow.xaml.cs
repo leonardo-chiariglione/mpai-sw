@@ -1524,7 +1524,17 @@ public partial class MainWindow : Window
         left.Children.Add(problem);
 
         var run = new System.Windows.Controls.Button { Content = "Run again with these values", FontWeight = FontWeights.Bold, Padding = new Thickness(12, 4, 12, 4) };
-        run.Click += (_, _) => _company?.Apply();
+        run.Click += async (_, _) =>                        // the report before stays beside the new one (2027-01-01: it was replaced, and nothing seemed to happen)
+        {
+            if (_company?.Company is null) return;
+            if (_lastReport is not null) ShowReportIn(_reportBefore!, _lastReport, _lastName);
+            _lastReport = null; _lastName = _company.Name + " with your values"; _reportNow!.Children.Clear();
+            _company.Apply();
+            // the result comes in less than a second: the button itself says where to look, for a few seconds
+            run.Content = "Running..."; await Task.Delay(900);
+            run.Content = "See the result below"; await Task.Delay(5000);
+            run.Content = "Run again with these values";
+        };
         var allBack = new System.Windows.Controls.Button { Content = "All back to the company", Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(8, 0, 0, 0) };
         allBack.Click += (_, _) => { foreach (var (element, slider) in sliderOf) slider.Value = element.Selected; };
         var bar = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 6) };
@@ -1533,13 +1543,13 @@ public partial class MainWindow : Window
         left.Children.Add(bar);
 
         var below = new System.Windows.Controls.StackPanel { Margin = new Thickness(14, 0, 14, 14) };
-        below.Children.Add(elements);
         var reports = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
         _reportBefore = new System.Windows.Controls.StackPanel { Width = 330, Margin = new Thickness(0, 0, 12, 0) };
         _reportNow = new System.Windows.Controls.StackPanel { Width = 330 };
         reports.Children.Add(_reportBefore); reports.Children.Add(_reportNow);
         below.Children.Add(new System.Windows.Controls.TextBlock { Text = "The new report appears below, beside the one before.", Foreground = System.Windows.Media.Brushes.Gray, Margin = new Thickness(0, 10, 0, 0) });
         below.Children.Add(reports);
+        below.Children.Add(elements);                       // the sliders after the reports: the result is right under the button
         below.Children.Add(new System.Windows.Controls.TextBlock { Text = "Demonstration model trained on Polish companies (CC BY 4.0), not for real companies.", Foreground = System.Windows.Media.Brushes.Gray, Margin = new Thickness(0, 10, 0, 0) });
         var main = new System.Windows.Controls.DockPanel();
         System.Windows.Controls.DockPanel.SetDock(left, System.Windows.Controls.Dock.Top);

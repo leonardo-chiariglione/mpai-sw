@@ -504,9 +504,39 @@ else
         <div class="elements">
           @{ var moved = company.Elements.Count(x => x.Kind != Mpai.Ua.ElementKind.Text && Math.Abs(x.Value - x.Selected) >= 1e-9); }
           <div class="elhead"><b>What if, for @company.Name:</b> each slider starts at the value of the company.
-            <button class="run" @onclick="ApplyWhatIf">Run again with these values</button>
+            <button class="run" disabled="@(moved == 0 && !whatIfRun)" @onclick="ApplyWhatIf">@runAgainWord</button>
             <button @onclick="BackToCompany">All back to the company</button>
             <span class="note">@(moved == 0 ? "Nothing moved yet." : moved == 1 ? "1 element moved." : $"{moved} elements moved.") The new report appears below, beside the one before.</span></div>
+          @if (report is not null || previousReport is not null)
+          {
+            <div id="cppreports"></div>
+            @if (ReportChange is { } change) { <p class="change" role="status"><b>@change</b></p> }
+            <div class="reports">
+              @foreach (var (r, name) in new[] { (previousReport, previousName), (report, reportName) })
+              {
+                @if (r is not null)
+                {
+                  <div class="report">
+                    <h3>@(ReferenceEquals(r, previousReport) && report is not null ? "Before: " : previousReport is not null ? "Now: " : "")@name</h3>
+                    <div class="gauge"><span>Default within the horizon</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@(r.Default ?? 0)"></meter><b>@Pct(r.Default)</b></div>
+                    <ul>@foreach (var (what, weight) in r.DefaultWeights.Take(5)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
+                    <div class="gauge"><span>Organisation adds</span><b>@Pct(r.Organisation)</b></div>
+                    <ul>@foreach (var (what, weight) in r.OrganisationWeights.Take(3)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
+                    @foreach (var (risk, p, weights) in r.Discontinuity.Take(1))
+                    {
+                      <div class="gauge"><span>Discontinuity</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@(p ?? 0)"></meter><b>@Pct(p)</b></div>
+                      <ul>@foreach (var (what, weight) in weights.Take(4)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
+                    }
+                    @if (r.Secondary is not null)
+                    {
+                      <div class="gauge"><span>With secondary risks</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@r.Secondary"></meter><b>@Pct(r.Secondary)</b></div>
+                    }
+                  </div>
+                }
+              }
+            </div>
+            <p class="note">Demonstration model trained on Polish companies (CC BY 4.0), not for real companies.</p>
+          }
           @foreach (var (part, title) in new[] { ("FinancialDescriptors", "Financial Descriptors"), ("GovernanceDescriptors", "Governance Descriptors") })
           {
             <h4>@title</h4>
@@ -531,35 +561,6 @@ else
       }
      </div>
     </div>
-  }
-
-  @if (report is not null || previousReport is not null)
-  {
-    <div class="reports">
-      @foreach (var (r, name) in new[] { (previousReport, previousName), (report, reportName) })
-      {
-        @if (r is not null)
-        {
-          <div class="report">
-            <h3>@name</h3>
-            <div class="gauge"><span>Default within the horizon</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@(r.Default ?? 0)"></meter><b>@Pct(r.Default)</b></div>
-            <ul>@foreach (var (what, weight) in r.DefaultWeights.Take(5)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
-            <div class="gauge"><span>Organisation adds</span><b>@Pct(r.Organisation)</b></div>
-            <ul>@foreach (var (what, weight) in r.OrganisationWeights.Take(3)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
-            @foreach (var (risk, p, weights) in r.Discontinuity.Take(1))
-            {
-              <div class="gauge"><span>Discontinuity</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@(p ?? 0)"></meter><b>@Pct(p)</b></div>
-              <ul>@foreach (var (what, weight) in weights.Take(4)) { <li><span class="bar" style="width:@(Math.Max(2, weight * 2))px"></span>@what @weight.ToString("0") %</li> }</ul>
-            }
-            @if (r.Secondary is not null)
-            {
-              <div class="gauge"><span>With secondary risks</span><meter min="0" max="1" low="0.1" high="0.3" optimum="0" value="@r.Secondary"></meter><b>@Pct(r.Secondary)</b></div>
-            }
-          </div>
-        }
-      }
-    </div>
-    <p class="note">Demonstration model trained on Polish companies (CC BY 4.0), not for real companies.</p>
   }
 
     </text>;

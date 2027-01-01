@@ -388,7 +388,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             Shown = "";
             lastSpeechWav = null;      // Play again belongs to the run that gave the speech (N-81: it stayed for the next run and after the end, and played the old result)
             // the company panel and its reports belong to the run of Company Performance Prediction (N-81: they stayed on screen into the next App)
-            choosingCompany = false; report = previousReport = null; reportName = previousName = null; companyProblem = null;
+            choosingCompany = false; report = previousReport = null; reportName = previousName = null; whatIfRun = false; runAgainWord = RunAgain; companyProblem = null;
             typing = false;
             stageImage = null;
             stageVideo = null;
@@ -644,7 +644,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         company = new CompanyDevice();
         company.Opened += () => { choosingCompany = true; _ = LoadCompaniesAsync(); Refresh(); };
         devices.RegisterDevice("Company", company);
-        devices.RegisterDevice("Report", new CompanyReportDevice(latest => { report = CompanyReport.Of(latest, company.GivesSecondaryRisks); Refresh(); }));
+        devices.RegisterDevice("Report", new CompanyReportDevice(latest => { report = CompanyReport.Of(latest, company.GivesSecondaryRisks); Refresh(); _ = SayReport(); }));
 
         // TEXT: typed by the person, or the name of an App chosen from the list.
         devices.RegisterAcquire("OSD-BTO-V1.5", async (viaVad, wanted, abandon) =>
@@ -1031,7 +1031,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     private void CompanyGiven()
     {
         if (report is not null) { previousReport = report; previousName = reportName; }        // the company before, beside the new one
-        report = null; reportName = company?.Name;
+        report = null; reportName = company?.Name; whatIfRun = false;
         Refresh();
     }
 
@@ -1040,7 +1040,49 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         if (double.TryParse(e.Value?.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var m)) { horizon = m; company?.GiveHorizon(m); }
     }
 
-    private void ApplyWhatIf() => company?.Apply();
+    // RUN AGAIN (2027-01-01, the user changed the revenues, pressed it "but nothing happens"): the new report took the place of the one before, below all the sliders, and nothing said so. The one before
+    // stays beside it, they are right under the button, and what has changed is said on the page and in The Response.
+    private bool whatIfRun;
+    private async Task ApplyWhatIf()
+    {
+        if (company is null || runAgainWord == Running) return;
+        var moved = company.Elements.Where(e => e.Kind != Mpai.Ua.ElementKind.Text && Math.Abs(e.Value - e.Selected) >= 1e-9).Select(e => $"{e.Name} {e.Show(e.Value)}").ToList();
+        if (report is not null) { previousReport = report; previousName = reportName; }
+        report = null; whatIfRun = moved.Count > 0;
+        reportName = company.Name + (moved.Count == 0 ? "" : " with " + string.Join(", ", moved.Take(3)) + (moved.Count > 3 ? $" and {moved.Count - 3} more" : ""));
+        runAgainWord = Running;
+        company.Apply();
+        Refresh();
+        await Js.InvokeVoidAsync("rca.showUnder", "cppreports", ".elements .elhead");      // wherever among the sliders the person is, the result comes under the button
+        await Task.Delay(8000);
+        if (runAgainWord == Running) { runAgainWord = RunAgain; Refresh(); }      // no result came
+    }
+
+    // THE RESULT COMES IN LESS THAN A SECOND, so that nothing seems to happen: the button itself says where to look, for a few seconds (2027-01-01, the user's words)
+    private const string RunAgain = "Run again with these values", Running = "Running...", SeeBelow = "See the result below";
+    private string runAgainWord = RunAgain;
+    private async Task SayOnTheButton()
+    {
+        if (runAgainWord != Running) return;
+        runAgainWord = SeeBelow; Refresh();
+        await Task.Delay(5000);
+        if (runAgainWord == SeeBelow) { runAgainWord = RunAgain; Refresh(); }
+    }
+
+    private string? ReportChange => report is null || previousReport is null ? null : Changed("Default within the horizon", previousReport.Default, report.Default) + " "
+        + Changed("Discontinuity", previousReport.Discontinuity.FirstOrDefault().Probability, report.Discontinuity.FirstOrDefault().Probability);
+    private static string Changed(string what, double? before, double? now) => Pct(before) == Pct(now) ? $"{what}: {Pct(now)}, as before." : $"{what}: from {Pct(before)} to {Pct(now)}.";
+
+    // The parts of a report come one by one: it is said when they have all come (no other for a moment).
+    private int reportParts;
+    private async Task SayReport()
+    {
+        var mine = ++reportParts;
+        await Task.Delay(700);
+        if (mine != reportParts || report is null) return;
+        _ = SayOnTheButton();
+        Show($"{reportName}. " + (ReportChange ?? $"Default within {horizon:0} months: {Pct(report.Default)}. Discontinuity: {Pct(report.Discontinuity.FirstOrDefault().Probability)}."));
+    }
 
     private void BackToCompany() => company?.BackToCompany();
 
