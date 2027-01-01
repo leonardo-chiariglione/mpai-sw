@@ -15,8 +15,7 @@
         "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
     "Manual": [
-        "In the list of Apps, press **Start**: the page of the App opens. If you are already on that page, go to the next step.",
-        "On the page of the App, press the green **Start** once (starting may take a minute or two). The microphone opens only when you choose **Voice** (Thalia gives the App the microphone chosen in **Devices**).",
+        "Press **Start** (it may take a minute or two). The microphone opens only when you choose **Voice** (Thalia gives the App the microphone chosen in **Devices**).",
         "The avatar **asks for a sentence** and shows three readings and the choice of a file.",
         "**Say** a sentence in **English** without emotion, or press one of the three **readings**, or **choose** a WAV file of your own.",
         "**Choose an emotion** from the list (Anger, Calmness, Disgust, Fear, Happiness, Hurt, Pride or shame, Retrospection, Sadness), set **how strong** it is with the slider, and press **OK**.",
