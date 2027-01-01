@@ -41,7 +41,7 @@ on Start:
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ010-0313", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ010-0313.wav" } ] }
 
         # --- where it is damaged and what was said there: one table - from s, to s, the words (filled in for a ready-made recording) ---
-        prompt "Mark each damaged section: where it starts and ends, in seconds, and the words said there."
+        prompt "For each place where words are lost, give the second at which it starts, the second at which it ends, and the words that were said there."
         acquire DamagedList (CAE-DLS-V2.5)
         acquire Texts (OSD-BTO-V1.5) = { "BasicTextObjectID": "DamagedSectionWords" }
 
