@@ -58,6 +58,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             try { intro = await Directory().DescriptorAsync(directApp); } catch { }
         if (intro is { Start.Length: > 0 }) Instruction = intro.Start;      // what the App says before Start (app.json: Start)
         // HOW TO USE IT beside the steps of Register for access and Qualify for access (2026-12-19): the lines of the App's own descriptor, as the picker shows them
+        if (directApp == "SRS") await LoadDamagedAsync();
         if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP" or "AMQ" or "MQA" or "SRS")
             try { accessManual = [.. System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync("api/appinfo/" + directApp))!["manual"]!.AsArray().Select(x => (string)x!)]; } catch { }
     }
@@ -987,6 +988,59 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
 
     private void PickExample(TaskCompletionSource<bool> pick) => pick.TrySetResult(true);
 
+    // SPEECH RESTORATION SYSTEM: the six damaged recordings of the App, each with its sentence and the words covered by noise (the file beside it says them), and the six voices. The workflow asks for
+    // each by its name; the page shows what it is.
+    private sealed record SrsPart(string Text, bool Lost);
+    private sealed record SrsRecording(int Number, string Id, List<SrsPart> Parts);
+    private List<SrsRecording> srsDamaged = [];
+    private string? srsChosen, srsWav, srsVoice;
+    private static readonly string[] SrsIds = ["LJ016-0277", "LJ031-0059", "LJ043-0017", "LJ015-0154", "LJ032-0216", "LJ010-0313"];
+    private static readonly (string Id, string Name)[] SrsVoices = [("LJ-00min", "Voice that has never heard her"), ("LJ-01min", "Voice that heard 1 minute"), ("LJ-05min", "Voice that heard 5 minutes"),
+        ("LJ-15min", "Voice that heard 15 minutes"), ("LJ-30min", "Voice that heard 30 minutes"), ("LJ-60min", "Voice that heard 60 minutes")];
+    private TaskCompletionSource<bool>? SrsPick(string id) { lock (speechExamples) return speechExamples.Where(e => e.Label == id).Select(e => e.Pick).FirstOrDefault(); }
+
+    private async Task LoadDamagedAsync()
+    {
+        var found = new List<SrsRecording>();
+        foreach (var id in SrsIds)
+            try
+            {
+                var said = System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync(Directory().FileUrl($"Apps/SRS/Files/damaged/{id}.json")))!;
+                var text = (string)said["text"]!; var parts = new List<SrsPart>(); var at = 0;
+                foreach (var s in said["sections"]!.AsArray())
+                {
+                    var lost = (string)s!["words"]!; var words = System.Text.RegularExpressions.Regex.Match(text[at..], string.Join("-?", lost.Select(ch => System.Text.RegularExpressions.Regex.Escape(ch.ToString()))), System.Text.RegularExpressions.RegexOptions.IgnoreCase);      // the sentence may divide a word ("ad-renal")
+                    if (!words.Success) continue;
+                    var k = at + words.Index;
+                    if (k > at) parts.Add(new(text[at..k], false));
+                    parts.Add(new(words.Value, true)); at = k + words.Length;
+                }
+                if (at < text.Length) parts.Add(new(text[at..], false));
+                found.Add(new(found.Count + 1, id, parts));
+            }
+            catch (Exception e) { Console.WriteLine($"[srs] {id}: {e.Message}"); }
+        srsDamaged = found; Refresh();
+    }
+
+    private async Task<string> DamagedWavAsync(string id) => Convert.ToBase64String(await Http.GetByteArrayAsync(Directory().FileUrl($"Apps/SRS/Files/damaged/{id}.wav")));
+    private async Task PlayDamaged(string id) { try { await Js.InvokeVoidAsync("rca.unlock"); await Js.InvokeVoidAsync("rca.playWav", await DamagedWavAsync(id)); } catch (HttpRequestException) { Instruct("That damaged recording could not be fetched."); } }
+    private async Task PlayChosenDamaged() { if (srsWav is not null) await Js.InvokeVoidAsync("rca.playWav", srsWav); }
+    private async Task ChooseDamaged(SrsRecording d)
+    {
+        if (SrsPick(d.Id) is not { } pick) return;
+        srsChosen = $"Damaged recording {d.Number}"; lastSpeechWav = null; srsVoice = null;
+        try { srsWav = await DamagedWavAsync(d.Id); } catch (HttpRequestException) { srsWav = null; }
+        pick.TrySetResult(true);
+    }
+    private async Task OwnDamaged(InputFileChangeEventArgs e)
+    {
+        using var stream = e.File.OpenReadStream(maxAllowedSize: 50 * 1024 * 1024); using var memory = new MemoryStream(); await stream.CopyToAsync(memory);
+        srsChosen = $"your file {e.File.Name}"; srsWav = Convert.ToBase64String(memory.ToArray()); lastSpeechWav = null; srsVoice = null;
+        var waiting = speechFile; speechFile = null; waiting?.TrySetResult((e.File.Name, memory.ToArray()));
+    }
+    private void ChooseVoice(string id) { if (SrsPick(id) is { } pick) { srsVoice = id; pick.TrySetResult(true); } }
+    private void AnswerAsync(string words) { typedText = words; SendTyped(); }
+
     // ---- Company Performance Prediction ------------------------------------------------------------------------------------------------------------------------
     private string? runningApp;
     private CompanyDevice? company;
@@ -1146,6 +1200,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             pictureTable = null;
         }
         // 2026-12-05: Read newspapers starts at its pages, Test\Data\Newspapers
+        if (runningApp == "SRS") { testData = null; Refresh(); return; }      // no folder of test speech: the App has its own damaged recordings (2027-01-01: 1673.wav was offered)
         if (runningApp == "NPR") { await OpenTestData("Data/Newspapers"); if (testData is not null) return; }
         if (runningApp is { Length: > 0 } a) { await OpenTestData("App/" + a); if (testData is not null) return; }
         await OpenTestData(kind == "audio" ? "Data/Speech" : "Data");

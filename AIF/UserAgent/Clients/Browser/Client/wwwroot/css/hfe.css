@@ -82,3 +82,5 @@ body.lady-in-pane .acc .typedhere { display:none; }
 .acc .reports { display:flex; flex-wrap:nowrap; gap:12px; align-items:flex-start; }
 .acc .reports .report { flex:1 1 0; min-width:0; overflow-wrap:anywhere; }
 .acc .reports .gauge { flex-wrap:wrap; }
+.srsrow { border-top:1px solid #9aa0ad; padding:8px 0; }
+.srsrow s { color:#b00020; text-decoration-thickness:2px; }

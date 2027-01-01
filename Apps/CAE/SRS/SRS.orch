@@ -26,12 +26,12 @@ on Start:
 
     ask Controller to start
 
-    prompt "The Speech Restoration System repairs a recording of speech where some words are lost under noise: it says the lost words again, in the voice of the speaker, and puts them in their place. The voice is a neural network trained on recordings of ONE speaker, the reader of LJ Speech, a public-domain audiobook: it restores her speech, not anyone else's. Choose a damaged recording, mark where it is damaged and the words said there, then choose the voice, trained on 1, 5, 15, 30 or 60 minutes of her speech, and compare: the more minutes, the closer the voice."
+    prompt "This App repairs damaged recordings: recordings of speech in which noise covers some of the words. It says the lost words again and puts them back in their place. The speaker is always the woman who reads the LJ Speech audiobook, because the App has learned only her voice."
 
     loop until Stop:
 
         # --- the damaged recording: one of the ready-made ones, or a WAV file of the same speaker ---
-        prompt "Choose a damaged recording: one of ours, in which the woman who reads the LJ Speech audiobook speaks, or a WAV file of yours with her voice."
+        prompt "Choose one of the six damaged recordings, or give a damaged recording of your own, in which the same woman speaks."
         acquire Damaged (OSD-BSO-V1.5) = { "BasicSpeechDataQualifier": { "Formats": { "ContentFormats": { "RawData": { "PCM": { "SamplingFrequency": 16000, "Precision": 16 } } } } } }
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ016-0277", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ016-0277.wav" } ] }
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ031-0059", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ031-0059.wav" } ] }
@@ -41,12 +41,12 @@ on Start:
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ010-0313", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ010-0313.wav" } ] }
 
         # --- where it is damaged and what was said there: one table - from s, to s, the words (filled in for a ready-made recording) ---
-        prompt "For each place where words are lost, give the second at which it starts, the second at which it ends, and the words that were said there."
+        prompt "Check the table of the lost words, and press OK. For a recording of your own, write for each place covered by noise the second at which the noise starts, the second at which it ends, and the words that were said there."
         acquire DamagedList (CAE-DLS-V2.5)
         acquire Texts (OSD-BTO-V1.5) = { "BasicTextObjectID": "DamagedSectionWords" }
 
         # --- the network that speaks the lost words ---
-        prompt "Now choose the voice that says the lost words again: trained on 1, 5, 15, 30 or 60 minutes of the reader, or LJ-00min, the voice before it heard her."
+        prompt "Now choose the voice that says the lost words. The voices differ in how many minutes of her speech they have listened to."
         acquire Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-01min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
              or Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-05min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
              or Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-15min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
@@ -62,11 +62,11 @@ on Start:
 
         # --- and gives the restored recording, which is played ---
         ask     Restored    (OSD-BSO-V1.5)
-        prompt "Here is the recording, restored."
+        prompt "Here is the restored recording."
         present Restored
 
         # --- a new turn is the person's decision: yes goes round again (another network to compare), no ends the App (as SME; N-81, 2026-12-07) ---
-        prompt "Do you want to go round once more and choose another voice to compare?"
+        prompt "Do you want to go round again, for example with another voice?"
         acquire Another (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "Command" } } }
 
         branch on Another contains "yes" {

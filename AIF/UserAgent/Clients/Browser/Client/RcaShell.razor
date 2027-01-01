@@ -79,7 +79,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
           <button class="@(modeChosen && !voiceOn ? "on" : "")" @onclick="() => SetVoiceAsync(false)">Text</button>
         </div>
       </div>
-      @if (intro is { Asks.Count: > 0 }) { <p class="note">It will ask for: @(string.Join(", ", intro.Asks)). Press the Voice button under the avatar.@(directApp == "MTS" ? " The first time, the App may take a minute or two to come up, because its Models have to be loaded." : "")</p> }
+      @if (intro is { Asks.Count: > 0 }) { <p class="note">It will ask for: @(string.Join(", ", intro.Asks)). @(directApp == "SRS" ? "Use the buttons of this page." : "Press the Voice button under the avatar.")@(directApp == "MTS" ? " The first time, the App may take a minute or two to come up, because its Models have to be loaded." : "")</p> }
     </div>
 
     <div class="own step avatarcard">
@@ -148,13 +148,71 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
       </div>
     }
     @* ADD EMOTION TO SPEECH, SPEAK MODEL WITH EMOTION, SPEECH RESTORATION SYSTEM (2026-12-19, the user): the same page; the speech, the sections and the emotion are chosen here *@
-    @if (directApp is "AES" or "SME" or "SRS")
+    @* SPEECH RESTORATION SYSTEM (2027-01-01, the user: "you have to name unambiguously what is the entity that you name"): each thing has one name and keeps it; what was chosen stays in sight *@
+    @if (directApp == "SRS")
     {
       <div class="own step">
-        <h2>@(directApp == "AES" ? "Your sentence" : directApp == "SME" ? "Your sentence and the model" : "The recording and the voice")</h2>
+        <h2>Choose a damaged recording</h2>
+        <p>A <b>damaged recording</b> is a recording of speech in which noise covers some of the words: the <b>lost words</b>. Here are six. The speaker is always the same: the woman who reads the LJ Speech audiobook. The App has learned only her voice.</p>
+        @foreach (var d in srsDamaged)
+        {
+          <div class="voice srsrow">
+            <div><b>Damaged recording @d.Number</b>@(srsChosen == $"Damaged recording {d.Number}" ? " (chosen)" : "")</div>
+            <div>“@foreach (var w in d.Parts) { if (w.Lost) { <s title="covered by noise">@w.Text</s> } else { @w.Text } }”</div>
+            <div class="picks"><button class="act" @onclick="() => PlayDamaged(d.Id)">Play it</button><button class="act go" disabled="@(SrsPick(d.Id) is null)" @onclick="() => ChooseDamaged(d)">Restore this one</button></div>
+          </div>
+        }
+        @if (srsDamaged.Count > 0) { <p class="note">The lost words are struck through.</p> }
+        <p><b>Or a damaged recording of your own:</b> a WAV file in which the same woman speaks and noise covers some words.</p>
+        <div class="picks"><label class="act @(choosingSpeechFile ? "" : "off")">Your damaged recording (WAV file)...<InputFile OnChange="OwnDamaged" accept=".wav,audio/wav,audio/x-wav" disabled="@(!choosingSpeechFile)" /></label></div>
+        @if (srsChosen is not null) { <p><b>You have chosen:</b> @srsChosen</p> }
+        else if (speechExamples.Count == 0) { <p class="note">Press Start first. Then you can choose.</p> }
+      </div>
+      <div class="own step">
+        <h2>Check the lost words</h2>
+        <p>The App does not guess the lost words: it must be told. For our six damaged recordings the table is already filled in: just press OK. For a recording of your own, write one line for each place covered by noise: the second at which the noise starts, the second at which it ends, and the words that were said there.</p>
+        @if (choosingSections)
+        {
+          <table class="sections">
+            <tr><th>Noise starts (s)</th><th>Noise ends (s)</th><th>Lost words</th><th></th></tr>
+            @foreach (var r in sectionRows.ToList())
+            {
+              <tr>
+                <td><input type="number" step="0.01" min="0" style="width:5em" @bind="r.From" /></td>
+                <td><input type="number" step="0.01" min="0" style="width:5em" @bind="r.To" /></td>
+                <td><input type="text" style="width:12em" @bind="r.Words" /></td>
+                <td><button class="act" @onclick="() => RemoveSection(r)">Remove</button></td>
+              </tr>
+            }
+          </table>
+          <div class="picks"><button class="act" @onclick="AddSection">Add a line</button><button class="act go" @onclick="SectionsChosen">OK</button></div>
+          @if (sectionProblem is not null) { <span class="problem">@sectionProblem</span> }
+        }
+      </div>
+      <div class="own step">
+        <h2>Choose the voice that says the lost words</h2>
+        <p>There are six <b>voices</b>, all imitations of the same woman. They differ in how many minutes of her speech they have listened to. The more minutes, the more a voice should sound like her.</p>
+        <div class="picks">
+          @foreach (var v in SrsVoices) { <button class="act @(srsVoice == v.Id ? "on" : "")" disabled="@(SrsPick(v.Id) is null)" @onclick="() => ChooseVoice(v.Id)">@v.Name</button> }
+        </div>
+      </div>
+      <div class="own step">
+        <h2>Listen to the restored recording</h2>
+        <p>The <b>restored recording</b> is the damaged recording in which the voice you have chosen says the lost words. Compare the two.</p>
+        <div class="picks"><button class="act" disabled="@(srsWav is null)" @onclick="PlayChosenDamaged">Play the damaged recording</button><button class="act" disabled="@(lastSpeechWav is null)" @onclick="PlayAgain">Play the restored recording</button></div>
+        @if (lastSpeechWav is not null && typing)
+        {
+          <p>Do you want to go round again, for example with another voice?</p>
+          <div class="picks"><button class="act go" @onclick='() => AnswerAsync("yes")'>Yes, again</button><button class="act" @onclick='() => AnswerAsync("no")'>No, end</button></div>
+        }
+      </div>
+    }
+    @if (directApp is "AES" or "SME")
+    {
+      <div class="own step">
+        <h2>@(directApp == "AES" ? "Your sentence" : "Your sentence and the model")</h2>
         <p class="note">@(directApp == "AES" ? "Say a sentence in a flat voice, or choose one of the sample files, or a WAV file of your own."
-          : directApp == "SME" ? "Say a sentence in a flat voice, or choose a reading or a WAV file. Then give the model the same way: say it, or choose an example or a WAV file."
-          : "Choose a damaged recording: one of ours, in which the woman who reads the LJ Speech audiobook speaks, or a WAV file of yours with her voice. The App knows only her voice. Then choose the voice that says the lost words again: each was trained on a different number of minutes of her speech, from none to 60. The more minutes, the closer it should sound to her.")</p>
+          : "Say a sentence in a flat voice, or choose a reading or a WAV file. Then give the model the same way: say it, or choose an example or a WAV file.")</p>
         @PictureChooser
         @if (choosingSpeechFile && testData is null) { <div class="picks"><label class="act">A WAV file...<InputFile OnChange="SpeechFileChosen" accept=".wav,audio/wav,audio/x-wav" /></label></div> }
         @if (speechExamples.Count > 0)
@@ -164,32 +222,6 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
           </div>
         }
       </div>
-      @if (directApp == "SRS")
-      {
-        <div class="own step">
-          <h2>The damaged sections</h2>
-          <p class="note">For a ready-made recording the table is already filled in. If you use your own file, tell the App where the noise is. For each place where words are lost, write: the second at which it starts, the second at which it ends, and the words that were said there.</p>
-          @if (choosingSections)
-          {
-            <table class="sections">
-              <tr><th>From (s)</th><th>To (s)</th><th>Words said there</th><th></th></tr>
-              @foreach (var r in sectionRows.ToList())
-              {
-                <tr>
-                  <td><input type="number" step="0.01" min="0" style="width:5em" @bind="r.From" /></td>
-                  <td><input type="number" step="0.01" min="0" style="width:5em" @bind="r.To" /></td>
-                  <td><input type="text" style="width:12em" @bind="r.Words" /></td>
-                  <td><button class="act" @onclick="() => RemoveSection(r)">Remove</button></td>
-                </tr>
-              }
-            </table>
-            <div class="picks"><button class="act" @onclick="AddSection">Add a section</button><button class="act go" @onclick="SectionsChosen">OK</button></div>
-            @if (sectionProblem is not null) { <span class="problem">@sectionProblem</span> }
-          }
-        </div>
-      }
-      else
-      {
         <div class="own step">
           <h2>The emotion</h2>
           <p class="note">Choose an emotion from the list, set how strong it is with the slider, and press OK.</p>
@@ -197,7 +229,6 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
           <label>How strong <input type="range" min="0" max="100" step="5" disabled="@(!choosingEmotion)" @bind="emotionDegree" @bind:event="oninput" /> @emotionDegree %</label>
           <div class="picks"><button class="act go" disabled="@(!choosingEmotion)" @onclick="EmotionChosen">OK</button></div>
         </div>
-      }
       <div class="own step">
         <h2>Hear it</h2>
         <p class="note">Your sentence is played back with the result. Press Play again to hear it once more.</p>

@@ -3,16 +3,15 @@
     "Description": "**Speech Restoration System** repairs a **recording of speech** in which some words are **covered by noise**: it says the **lost words again** in the voice of the speaker and puts them back in their place. The voice is a **neural network** trained on 1, 5, 15, 30 or 60 minutes of **one speaker**, the reader of the LJ Speech audiobook, so you can **compare** how close each network comes to her voice. It restores **her** speech, not anyone else's, and it is a **demonstration**: **do not expect too much**, the restored words may sound different from hers.",
     "WhatItDoes": "**Speech Restoration System** repairs a **recording of speech** in which some words are **covered by noise**: it says the **lost words again** in the voice of the speaker and puts them back in their place. The voice is a **neural network** trained on 1, 5, 15, 30 or 60 minutes of **one speaker**, the reader of the LJ Speech audiobook, so you can **compare** how close each network comes to her voice. It restores **her** speech, not anyone else's, and it is a **demonstration**: **do not expect too much**, the restored words may sound different from hers.",
     "Manual": [
-        "Press **Start** (the button becomes **Stop**; it may take a minute or two): the avatar says what the App does.",
-        "**Choose a damaged recording**: press one of the six **ready-made** ones (LJ016-0277, LJ031-0059, LJ043-0017, LJ015-0154, LJ032-0216, LJ010-0313), in which the woman who reads the LJ Speech audiobook speaks, or choose a **WAV file** of yours with **her voice**. The App knows only her voice.",
-        "A **table of the damaged sections** opens: for a ready-made recording it is already filled in; if you use your own file, tell the App where the noise is. For each place where words are lost, write the second at which it **starts**, the second at which it **ends**, and the **words that were said there**.",
-        "**Add a section** or **Remove** one as needed; the sections go in order of time, each ends after it starts and has its words; press **OK**.",
-        "**Choose the voice** that says the lost words again. Each is a neural network trained on that many minutes of her speech: LJ-01min, LJ-05min, LJ-15min, LJ-30min, LJ-60min, or LJ-00min (the voice generator before it heard the reader).",
-        "The **restored recording** is played; press **Play again** to hear it once more.",
-        "The avatar asks whether you want to **go round once more**: yes, and you choose the same recording and **another network** to compare; no, and the App ends.",
-        "**The models**: each network is a neural voice generator **trained on minutes of one speaker**, from 1 to 60. The more minutes it heard, the closer its voice is expected to be to hers; LJ-00min has not heard her at all.",
-        "**What to expect**: **English** speech of **the woman who reads the LJ Speech audiobook**, and a table that gives the **words said** in each damaged section. The sections have to be right: if the words are wrong, the restored words are wrong.",
-        "**What not to expect**: it does **not recognise** the lost words: **you give them**. It does not restore **another speaker**, and a network trained on little speech sounds less like her. The restored words may sound different from the rest of the recording.",
+        "Press **Start** (it may take a minute or two).",
+        "**Choose a damaged recording**: a recording of speech in which noise covers some of the words, the **lost words**. There are six, **Damaged recording 1** to **6**. You see the sentence of each, with the lost words struck through. Press **Play it** to hear it, and **Restore this one** to choose it.",
+        "You can also give a damaged recording **of your own**: a WAV file in which the same woman speaks.",
+        "**Check the lost words** in the table and press **OK**. For our six recordings the table is already filled in. For your own, write for each place covered by noise the second at which the noise **starts**, the second at which it **ends**, and the **words** that were said there.",
+        "**Choose the voice** that says the lost words. There are six, which have listened to **0, 1, 5, 15, 30 or 60 minutes** of her speech. The more minutes, the more a voice should sound like her.",
+        "**Listen** to the **restored recording**: the damaged recording in which the voice you have chosen says the lost words. Press **Play the damaged recording** and **Play the restored recording** to compare them.",
+        "Press **Yes, again** to go round again with another voice or another recording, or **No, end**.",
+        "**The speaker** is always the woman who reads the LJ Speech audiobook: the App has learned **only her voice**. In a recording of somebody else the lost words would be said in her voice.",
+        "**What not to expect**: the App does **not guess** the lost words, it must be told. The restored words may sound different from the rest of the recording. It works in **English**.",
         "Press **Stop** to end the App. **Nothing is kept**.",
         "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."
     ],
@@ -34,9 +33,9 @@
         "en"
     ],
     "Asks": [
-        "a damaged recording of the woman who reads the LJ Speech audiobook: one of ours, or a WAV file of yours with her voice",
-        "where it is damaged and the words said there",
-        "the voice that says the lost words again"
+        "a damaged recording",
+        "its lost words",
+        "the voice that says the lost words"
     ],
     "Keeps": "Nothing: the restored speech is played; the stand-alone App writes it where the user says."
 }
