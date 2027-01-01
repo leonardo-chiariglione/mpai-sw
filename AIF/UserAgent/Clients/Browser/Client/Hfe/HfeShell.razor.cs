@@ -22,6 +22,10 @@ public partial class HfeShell : ComponentBase
     private string aim = "", dataset = "", endUser = "", mine = "", disclaimer = "The health data used in these tests come from public repositories. They are not associated with the people who take part in the test.";
     private string said = "Choose an AIM and the data, then join the next round.";
     private bool busy;
+    // what the person has joined with, and whether the lists now say something else: Confirm makes it their choice (2027-01-01, a user who had joined found no way to confirm)
+    private (string Aim, string Set, string User) joinedWith;
+    private bool Changed => mine.Length > 0 && (aim, dataset, endUser) != joinedWith;
+    private string Chosen => $"{Current?.Name ?? aim}, {CurrentSet?.Name ?? dataset}, End User {endUser}";
     private List<string> manual = [];
 
     private Aim? Current => aims.FirstOrDefault(a => a.Id == aim);
@@ -44,7 +48,7 @@ public partial class HfeShell : ComponentBase
             aims = [.. root["aims"]!.AsArray().Select(a => new Aim((string)a!["id"]!, (string)a["name"]!, (bool)a["inStore"]!,
                 [.. a["datasets"]!.AsArray().Select(s => new Set((string)s!["id"]!, (string)s["name"]!, [.. s["endUsers"]!.AsArray().Select(u => new User((string)u!["id"]!, (int)u["records"]!))], (string?)s["acknowledgement"] ?? ""))], (string?)a["storeAim"] ?? "", (string?)a["storeVersion"] ?? ""))];
             await ShowMineAsync(JsonNode.Parse(await Http.GetStringAsync("api/health/mine")));
-            if (aims.Count > 0) ChooseAim(aim.Length > 0 ? aim : aims[0].Id);
+            if (aims.Count > 0 && mine.Length == 0) ChooseAim(aims[0].Id);      // who has joined sees in the lists what they joined with
         }
         catch (Exception e) { said = "The repository could not be read: " + e.Message; }
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
@@ -70,6 +74,7 @@ public partial class HfeShell : ComponentBase
         {
             aim = (string)a!; dataset = (string?)m["dataset"] ?? ""; endUser = (string?)m["endUser"] ?? "";
             var shown = aims.FirstOrDefault(x => x.Id == aim);
+            joinedWith = (aim, dataset, endUser);
             mine = $"{shown?.Name ?? aim}, {shown?.Sets.FirstOrDefault(s => s.Id == dataset)?.Name ?? dataset}, End User {endUser}";
             said = "You have joined the next round. You can change your choice or withdraw until it starts.";
         }
@@ -84,7 +89,7 @@ public partial class HfeShell : ComponentBase
         {
             using var answer = await Http.PostAsync("api/health/join", new StringContent(JsonSerializer.Serialize(new { aim, dataset, endUser }), Encoding.UTF8, "application/json"));
             var body = JsonNode.Parse(await answer.Content.ReadAsStringAsync());
-            if (answer.IsSuccessStatusCode) await ShowMineAsync(body); else said = (string?)body?["error"] ?? "You could not join.";
+            if (answer.IsSuccessStatusCode) { await ShowMineAsync(body); said = $"Confirmed: you take part in the next round with {mine}. You can change your choice or withdraw until it starts."; } else said = (string?)body?["error"] ?? "You could not join.";
         }
         catch (Exception e) { said = "You could not join: " + e.Message; }
         finally { busy = false; }

@@ -56,9 +56,17 @@
       @if (mine.Length > 0)
       {
         <p><b>You have joined</b> with @mine.</p>
+        @if (Changed)
+        {
+          <p><b>Your new choice:</b> @Chosen. Press <b>Confirm</b> to take part with it.</p>
+        }
+        else
+        {
+          <p>To take part with other data, choose them above and press <b>Confirm</b>.</p>
+        }
       }
       <div class="picks">
-        <button class="act go" disabled="@(busy || endUser.Length == 0)" @onclick="JoinAsync">@(mine.Length == 0 ? "Join the next round" : "Change my choice")</button>
+        <button class="act go" disabled="@(busy || endUser.Length == 0)" @onclick="JoinAsync">@(mine.Length == 0 ? "Join the next round" : "Confirm")</button>
         @if (mine.Length > 0) { <button class="act" disabled="@busy" @onclick="LeaveAsync">Withdraw</button> }
       </div>
     </div>
