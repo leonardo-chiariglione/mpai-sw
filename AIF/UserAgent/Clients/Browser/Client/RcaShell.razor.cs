@@ -624,6 +624,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         devices.RegisterAcquire("CAE-DLS-V2.5", async (viaVad, wanted, abandon) =>
         {
             var stop = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
+            if (runningApp == "SRS" && sectionWords is { Count: > 0 } checkedRows) return DamagedSections.DamagedList(checkedRows);      // checked on the page, before the Speech Model was chosen
             sectionRows = (readySections ?? []).Select(r => new SectionRow { From = r.From, To = r.To, Words = r.Words }).ToList();
             if (sectionRows.Count == 0) sectionRows.Add(new SectionRow());
             sectionProblem = null;
@@ -991,9 +992,10 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     // SPEECH RESTORATION SYSTEM: the six damaged recordings of the App, each with its sentence and the words covered by noise (the file beside it says them), and the six Speech Models. The workflow asks for
     // each by its name; the page shows what it is.
     private sealed record SrsPart(string Text, bool Lost);
-    private sealed record SrsRecording(int Number, string Id, List<SrsPart> Parts);
+    private sealed record SrsRecording(int Number, string Id, List<SrsPart> Parts, IReadOnlyList<DamagedSections.Row> Lost);
     private List<SrsRecording> srsDamaged = [];
-    private string? srsChosen, srsWav, srsVoice;
+    private string? srsChosen, srsId, srsWav, srsVoice;      // the damaged recording chosen: what it is called, its name in the workflow (null: a file of the person), its sound
+    private (string Name, byte[] Data)? srsOwn; private bool srsRestoring; private string? srsWrong;
     private static readonly string[] SrsIds = ["LJ016-0277", "LJ031-0059", "LJ043-0017", "LJ015-0154", "LJ032-0216", "LJ010-0313"];
     private static readonly (string Id, string Name)[] SrsVoices = [("LJ-01min", "1 minute of her speech"), ("LJ-05min", "5 minutes of her speech"),
         ("LJ-15min", "15 minutes of her speech"), ("LJ-30min", "30 minutes of her speech"), ("LJ-60min", "60 minutes of her speech"), ("LJ-00min", "0 minutes (another woman's voice)")];
@@ -1005,7 +1007,8 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         foreach (var id in SrsIds)
             try
             {
-                var said = System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync(Directory().FileUrl($"Apps/SRS/Files/damaged/{id}.json")))!;
+                var beside = await Http.GetStringAsync(Directory().FileUrl($"Apps/SRS/Files/damaged/{id}.json"));
+                var said = System.Text.Json.Nodes.JsonNode.Parse(beside)!;
                 var text = (string)said["text"]!; var parts = new List<SrsPart>(); var at = 0;
                 foreach (var s in said["sections"]!.AsArray())
                 {
@@ -1016,7 +1019,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
                     parts.Add(new(words.Value, true)); at = k + words.Length;
                 }
                 if (at < text.Length) parts.Add(new(text[at..], false));
-                found.Add(new(found.Count + 1, id, parts));
+                found.Add(new(found.Count + 1, id, parts, DamagedSections.FromSidecar(beside) ?? []));
             }
             catch (Exception e) { Console.WriteLine($"[srs] {id}: {e.Message}"); }
         srsDamaged = found; Refresh();
@@ -1025,20 +1028,48 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     private async Task<string> DamagedWavAsync(string id) => Convert.ToBase64String(await Http.GetByteArrayAsync(Directory().FileUrl($"Apps/SRS/Files/damaged/{id}.wav")));
     private async Task PlayDamaged(string id) { try { await Js.InvokeVoidAsync("rca.unlock"); await Js.InvokeVoidAsync("rca.playWav", await DamagedWavAsync(id)); } catch (HttpRequestException) { Instruct("That damaged recording could not be fetched."); } }
     private async Task PlayChosenDamaged() { if (srsWav is not null) await Js.InvokeVoidAsync("rca.playWav", srsWav); }
+    // THE CHOICES STAY OPEN (2027-01-01, the user: "all damaged recordings are greyed out. only one should"): the recording, the lost words and the Speech Model are chosen on the page, and may be changed until the
+    // Speech Model is pressed; then they are given to the workflow, in the order in which it asks for them.
     private async Task ChooseDamaged(SrsRecording d)
     {
-        if (SrsPick(d.Id) is not { } pick) return;
-        srsChosen = $"Damaged recording {d.Number}"; lastSpeechWav = null; srsVoice = null;
+        (srsChosen, srsId, srsOwn, lastSpeechWav, srsVoice, srsWrong, sectionProblem) = ($"Damaged recording {d.Number}", d.Id, null, null, null, null, null);
+        sectionRows = d.Lost.Select(r => new SectionRow { From = r.From, To = r.To, Words = r.Words }).ToList();
         try { srsWav = await DamagedWavAsync(d.Id); } catch (HttpRequestException) { srsWav = null; }
-        pick.TrySetResult(true);
     }
     private async Task OwnDamaged(InputFileChangeEventArgs e)
     {
         using var stream = e.File.OpenReadStream(maxAllowedSize: 50 * 1024 * 1024); using var memory = new MemoryStream(); await stream.CopyToAsync(memory);
-        srsChosen = $"your file {e.File.Name}"; srsWav = Convert.ToBase64String(memory.ToArray()); lastSpeechWav = null; srsVoice = null;
-        var waiting = speechFile; speechFile = null; waiting?.TrySetResult((e.File.Name, memory.ToArray()));
+        var data = memory.ToArray();
+        if (SpeechWav.Pcm16kMono(data) is not { Length: > 0 }) { srsWrong = $"{e.File.Name} is not a WAV file that can be read."; return; }
+        (srsChosen, srsId, srsOwn, lastSpeechWav, srsVoice, srsWrong, sectionProblem) = ($"your file {e.File.Name}", null, (e.File.Name, data), null, null, null, null);
+        srsWav = Convert.ToBase64String(data); sectionRows = [new SectionRow()];
     }
-    private void ChooseVoice(string id) { if (SrsPick(id) is { } pick) { srsVoice = id; pick.TrySetResult(true); } }
+    private bool SrsReady => started && srsChosen is not null && !srsRestoring;
+    private async Task RestoreWith(string model)
+    {
+        if (!SrsReady) return;
+        var rows = sectionRows.Select(r => new DamagedSections.Row(r.From, r.To, r.Words)).ToList();
+        if ((sectionProblem = DamagedSections.Problem(rows)) is not null) return;
+        (srsVoice, srsWrong, lastSpeechWav, srsRestoring, sectionWords) = (model, null, null, true, rows); Refresh();
+        try
+        {
+            async Task<bool> Until(Func<bool> there, int seconds)
+            {
+                for (var i = 0; i < seconds * 20 && started; i++) { if (there()) return true; await Task.Delay(50); }
+                return there();
+            }
+            bool Asked() => srsId is { } id ? SrsPick(id) is not null : speechFile is not null;
+            await Until(() => Asked() || typed is not null, 30);
+            if (!Asked() && typed is not null) AnswerAsync("yes");      // it had asked whether to go on: a new choice says so
+            var given = await Until(Asked, 30);
+            if (given && srsId is { } chosen) SrsPick(chosen)!.TrySetResult(true);
+            else if (given && srsOwn is { } own) { var waiting = speechFile; speechFile = null; waiting!.TrySetResult(own); }
+            given = given && await Until(() => SrsPick(model) is not null, 30);
+            if (given) SrsPick(model)!.TrySetResult(true);
+            if (!given || !await Until(() => lastSpeechWav is not null, 120)) if (started) srsWrong = "The damaged recording could not be restored. Press Stop, then Start, and try again.";
+        }
+        finally { srsRestoring = false; Refresh(); }
+    }
     private void AnswerAsync(string words) { typedText = words; SendTyped(); }
 
     // ---- Company Performance Prediction ------------------------------------------------------------------------------------------------------------------------
