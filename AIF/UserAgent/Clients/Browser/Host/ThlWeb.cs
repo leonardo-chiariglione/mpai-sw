@@ -442,6 +442,8 @@ static class ThlWeb
         app.MapGet("/api/health/repository", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(await HealthRepository.WithStoreAsync(HealthRepository.Listing(root))));
         app.MapGet("/api/health/mine", async Task<IResult> (HttpContext ctx) =>
             await SignedIn(ctx) is not { } w || w.Person.Email is not { Length: > 0 } email ? Results.StatusCode(401) : Results.Json(HealthRound.Mine(email) ?? new JsonObject()));
+        app.MapGet("/api/health/news", async Task<IResult> (HttpContext ctx) =>
+            await SignedIn(ctx) is not { } w || w.Person.Email is not { Length: > 0 } email ? Results.StatusCode(401) : Results.Json(HealthRound.News(email)));
         app.MapPost("/api/health/join", async Task<IResult> (HttpContext ctx) =>
         {
             if (await SignedIn(ctx) is not { } w || w.Person.Email is not { Length: > 0 } email) return Results.StatusCode(401);

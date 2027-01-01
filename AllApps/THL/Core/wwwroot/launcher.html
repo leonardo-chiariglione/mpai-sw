@@ -366,6 +366,21 @@ function updatedBar() {
   const later = document.createElement('button'); later.className = 'act secondary'; later.textContent = 'Later'; later.onclick = () => { bar.remove(); pageVersion = now; };
   bar.append(words, go, later); document.body.appendChild(bar);
 }
+// WHO HAS JOINED A ROUND OF FEDERATED LEARNING IS TOLD (2027-01-01) that the Manager has started it, and that its results can be seen: wherever they are in Thalia, or when they come back. Once each.
+async function healthNews() {
+  if (!catalogue?.account?.signedIn || $('#healthnews')) return;
+  let n; try { const r = await fetch('/api/health/news', { cache: 'no-store' }); if (!r.ok) return; n = await r.json(); } catch { return; }
+  if (!n.round) return;
+  const mark = n.round + (n.over ? ' over' : ' started'); if (localStorage.getItem('healthNews') === mark) return;
+  const bar = document.createElement('div'); bar.id = 'healthnews'; bar.setAttribute('role', 'alert');
+  bar.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9998;display:flex;gap:14px;align-items:center;max-width:92vw;background:#ffd75e;color:#000;border:1px solid #6b5200;border-radius:10px;padding:12px 18px;font-size:17px;box-shadow:0 6px 22px rgba(0,0,0,.35)';
+  const words = document.createElement('span');
+  words.textContent = !n.over ? 'The Manager has started the new round of Federated Learning you have joined. Its results will be in Health Front End when it is over.'
+    : n.last?.error ? 'The round of Federated Learning you joined was not completed. Health Front End says why.' : 'The round of Federated Learning you joined is over. Open Health Front End to see its results.';
+  const ok = document.createElement('button'); ok.className = 'act'; ok.textContent = 'OK'; ok.onclick = () => { localStorage.setItem('healthNews', mark); bar.remove(); };
+  bar.append(words, ok); document.body.appendChild(bar);
+}
+setInterval(healthNews, 15000); setTimeout(healthNews, 3000);
 async function load() {
   let text;
   try { text = await (await fetch('/api/catalogue', { cache: 'no-store' })).text(); }

@@ -56,6 +56,8 @@
       @if (mine.Length > 0)
       {
         <p><b>You have joined</b> with @mine.</p>
+        @if (joined > 0) { <p><b>Participants so far:</b> @joined, you included.</p> }
+        <p>You will be informed when the Manager has started the new round. You will see the results of the improvement obtained from the application of Federated Learning.</p>
         @if (Changed)
         {
           <p><b>Your new choice:</b> @Chosen. Press <b>Confirm</b> to take part with it.</p>
@@ -70,6 +72,13 @@
         @if (mine.Length > 0) { <button class="act" disabled="@busy" @onclick="LeaveAsync">Withdraw</button> }
       </div>
     </div>
+    @if (mine.Length > 0 && results.Count > 0)
+    {
+      <div class="own results">
+        <h2>4. The results of Federated Learning</h2>
+        @foreach (var line in results) { <p>@line</p> }
+      </div>
+    }
   <Mpai.RcaWeb.MkgRef App="HFE" />
   </div>
   <aside class="how">

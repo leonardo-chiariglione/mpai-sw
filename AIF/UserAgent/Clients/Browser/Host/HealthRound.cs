@@ -46,6 +46,9 @@ static class HealthRound
                 || !DateTime.TryParse((string?)o["At"], null, System.Globalization.DateTimeStyles.RoundtripKind, out var at) || at > DateTime.UtcNow) return;
             if (Joins(o).Count == 0) { o["Closed"] = true; Write(o); return; }
             running = true;
+            // each join is given the time the round it takes part in started: who joined can then be told, now or when they come back, without their name or email being kept (2027-01-01)
+            foreach (var j in Joins(o).OfType<JsonObject>()) j["Round"] = DateTime.UtcNow.ToString("o");
+            Write(o);
         }
         _ = Task.Run(RunAsync);
     }
@@ -105,6 +108,19 @@ static class HealthRound
         }
     }
 
+    // WHAT WHO JOINED IS TOLD (2027-01-01): the round they took part in has started (running), or is over, with what it gave. Empty for who has not joined, or joined and no round has started since.
+    public static JsonObject News(string email)
+    {
+        lock (Hold)
+        {
+            var o = Read();
+            var mark = Mark(o, email);
+            if ((string?)Joins(o).OfType<JsonObject>().FirstOrDefault(j => (string?)j["Mark"] == mark)?["Round"] is not { } round) return new JsonObject();
+            var over = o["Last"] is JsonObject last && string.CompareOrdinal((string?)last["finished"], round) > 0;
+            return !over && !running ? new JsonObject() : new JsonObject { ["round"] = round, ["over"] = over, ["last"] = over ? o["Last"]!.DeepClone() : null };
+        }
+    }
+
     public static (bool Ok, string? Why) Join(string email, string aim, string dataset, string endUser)
     {
         lock (Hold)
@@ -114,8 +130,11 @@ static class HealthRound
             if (at is not null && DateTime.TryParse(at, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t) && t <= DateTime.UtcNow) return (false, "The time of the round has come: it is too late to join.");
             var mark = Mark(o, email);
             var joins = Joins(o);
-            foreach (var old in joins.OfType<JsonObject>().Where(j => (string?)j["Mark"] == mark).ToList()) joins.Remove(old);   // joining again replaces the choice
-            joins.Add((JsonNode)new JsonObject { ["Mark"] = mark, ["Aim"] = aim, ["Dataset"] = dataset, ["EndUser"] = endUser });
+            string? round = null;
+            foreach (var old in joins.OfType<JsonObject>().Where(j => (string?)j["Mark"] == mark).ToList()) { round = (string?)old["Round"]; joins.Remove(old); }   // joining again replaces the choice
+            var join = new JsonObject { ["Mark"] = mark, ["Aim"] = aim, ["Dataset"] = dataset, ["EndUser"] = endUser };
+            if (round is not null) join["Round"] = round;                                                   // the round they took part in stays theirs
+            joins.Add((JsonNode)join);
             o["Joins"] = joins; o["Closed"] = false; Write(o);
             return (true, null);
         }
