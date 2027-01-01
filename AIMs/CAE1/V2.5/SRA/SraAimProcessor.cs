@@ -16,6 +16,9 @@ namespace Mpai.Cae.Usc.Sra;
 // The Restored Segment is available before the last piece of speech is: when the piece for a damaged section arrives, the Assembly gives the speech from the end of the
 // previous damaged section to the start of this one followed by the piece (brought to the rate of the Damaged Segment, should it differ); with the last piece it gives what follows the last damaged
 // section too. The parts, in the order they are given, make the Restored Segment. A piece that comes before the Damaged Segment and the Damaged List waits for them.
+//
+// THE PIECES ARE AS LOUD AS THE SPEECH THEY ARE PUT INTO (2027-01-01: they were 8 dB louder on average, as loud as the synthesis makes them): each piece is multiplied by one factor, so that its level while it
+// speaks is that of the undamaged speech of the Damaged Segment. The undamaged speech itself is not touched. Where there is none - the whole segment is damaged - the piece is left as it is.
 // The AIM runs whenever a Message arrives (continuous execution).
 public sealed class SraAimProcessor : IAimProcessor
 {
@@ -49,7 +52,7 @@ public sealed class SraAimProcessor : IAimProcessor
                 var from = Math.Clamp((int)Math.Round(section.Start * _audio.Rate), _cursor, _audio.Samples.Length);
                 var to = Math.Clamp((int)Math.Round(section.End * _audio.Rate), from, _audio.Samples.Length);
                 part.AddRange(_audio.Samples.AsSpan(_cursor, from - _cursor).ToArray());
-                part.AddRange(_pieces.Dequeue().At(_audio.Rate).Samples);
+                part.AddRange(AtLevelOf(_pieces.Dequeue().At(_audio.Rate).Samples, Undamaged(_audio, _sections), _audio.Rate));
                 _cursor = to; _done++; rate = _audio.Rate; gave = true;
                 if (_done == _sections.Count) { part.AddRange(_audio.Samples.AsSpan(_cursor).ToArray()); _cursor = _audio.Samples.Length; }
             }
@@ -67,6 +70,38 @@ public sealed class SraAimProcessor : IAimProcessor
         {
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-SRA-V2.5: " + ex.Message));
         }
+    }
+
+    private static short[] Undamaged(Audio audio, List<Section> sections)
+    {
+        var kept = new List<short>(); var at = 0;
+        foreach (var section in sections)
+        {
+            var from = Math.Clamp((int)Math.Round(section.Start * audio.Rate), at, audio.Samples.Length);
+            kept.AddRange(audio.Samples.AsSpan(at, from - at).ToArray());
+            at = Math.Clamp((int)Math.Round(section.End * audio.Rate), from, audio.Samples.Length);
+        }
+        kept.AddRange(audio.Samples.AsSpan(at).ToArray());
+        return kept.ToArray();
+    }
+
+    // The level of speech while it speaks, as a root mean square: over the frames of 20 ms no more than 30 dB below the loudest ones (the pauses are left out). Null where there is no speech.
+    public static double? SpeechLevel(short[] samples, int rate)
+    {
+        var size = rate / 50;
+        if (size == 0 || samples.Length < size * 5) return null;                     // less than a tenth of a second says nothing of the level
+        var frames = Enumerable.Range(0, samples.Length / size).Select(i => { double sum = 0; for (var k = i * size; k < (i + 1) * size; k++) sum += (double)samples[k] * samples[k]; return sum / size; }).ToArray();
+        var loud = frames.Order().ElementAt((int)(0.95 * (frames.Length - 1)));
+        if (loud < 100) return null;                                                  // silence: below -70 dB of full scale
+        return Math.Sqrt(frames.Where(f => f > loud / 1000).Average());
+    }
+
+    // The piece at the level of the undamaged speech; never so loud that its peaks are cut.
+    public static short[] AtLevelOf(short[] piece, short[] undamaged, int rate)
+    {
+        if (SpeechLevel(piece, rate) is not { } has || SpeechLevel(undamaged, rate) is not { } wanted) return piece;
+        var factor = Math.Min(wanted / has, 32000.0 / Math.Max(1, piece.Max(x => Math.Abs((int)x))));
+        return piece.Select(x => (short)Math.Clamp(Math.Round(x * factor), short.MinValue, short.MaxValue)).ToArray();
     }
 
     // A damaged section: from Start to End, in seconds.

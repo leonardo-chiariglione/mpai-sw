@@ -184,7 +184,7 @@ public class CaeUscV25AimTests
         Assert.Equal(AudioRate, restored.Rate);
         Assert.Equal(2.5, restored.Seconds, 3);                                              // 1 s, 0.5 s inserted, 1 s
         Assert.All(restored.Samples.Take(AudioRate), v => Assert.Equal(1000, v));
-        Assert.All(restored.Samples.Skip(AudioRate).Take(AudioRate / 2), v => Assert.Equal(-2000, v));
+        Assert.All(restored.Samples.Skip(AudioRate).Take(AudioRate / 2), v => Assert.Equal(-1000, v));      // at the level of the undamaged speech (2027-01-01)
         Assert.All(restored.Samples.Skip(AudioRate + AudioRate / 2), v => Assert.Equal(1000, v));
     }
 
@@ -198,24 +198,24 @@ public class CaeUscV25AimTests
         Assert.False(first.IsError, first.Payload); Assert.False(first.Ports.ContainsKey(Out));
 
         // The speech for the first section: the audio up to the section, and the speech.
-        var part1 = Part(await sra.ProcessAsync(Of((Synth, SpeechObject.Make("s1", Constant(0.25, 100, Speech))))));
+        var part1 = Part(await sra.ProcessAsync(Of((Synth, SpeechObject.Make("s1", Constant(0.25, -100, Speech))))));
         Assert.Equal(0.5 + 0.25, part1.Seconds, 3);
-        Assert.Equal(1000, part1.Samples[AudioRate / 4]); Assert.Equal(100, part1.Samples[AudioRate / 2 + 100]);
+        Assert.Equal(1000, part1.Samples[AudioRate / 4]); Assert.Equal(-1000, part1.Samples[AudioRate / 2 + 100]);
 
         // The speech for the second: the audio between the sections, the speech, and the end of the Damaged Segment.
-        var part2 = Part(await sra.ProcessAsync(Of((Synth, SpeechObject.Make("s2", Constant(0.25, 200, Speech))))));
+        var part2 = Part(await sra.ProcessAsync(Of((Synth, SpeechObject.Make("s2", Constant(0.25, -200, Speech))))));
         Assert.Equal(1.5 + 0.25 + 1.0, part2.Seconds, 3);
-        Assert.Equal(1000, part2.Samples[100]); Assert.Equal(200, part2.Samples[(int)(1.5 * AudioRate) + 100]); Assert.Equal(1000, part2.Samples[^1]);
+        Assert.Equal(1000, part2.Samples[100]); Assert.Equal(-1000, part2.Samples[(int)(1.5 * AudioRate) + 100]); Assert.Equal(1000, part2.Samples[^1]);
     }
 
     [Fact]
     public async Task SpeechThatComesBeforeTheDamagedSegmentWaitsForIt()
     {
         var sra = Sra();
-        Assert.False((await sra.ProcessAsync(Of((Synth, SpeechObject.Make("s1", Constant(0.25, 100, Speech)))))).Ports.ContainsKey(Out));
+        Assert.False((await sra.ProcessAsync(Of((Synth, SpeechObject.Make("s1", Constant(0.25, -100, Speech)))))).Ports.ContainsKey(Out));
         var restored = Part(await sra.ProcessAsync(Of((Bao, SpeechObject.Make("d", Constant(2, 1000, AudioRate))), (Dls, DamagedList((0.5, 1.0))))));
         Assert.Equal(2 - 0.5 + 0.25, restored.Seconds, 3);
-        Assert.Equal(100, restored.Samples[AudioRate / 2 + 100]);
+        Assert.Equal(-1000, restored.Samples[AudioRate / 2 + 100]);
     }
 
     [Fact]
