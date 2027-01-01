@@ -107,6 +107,11 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
     <div class="own step">
       <h2>Show your face</h2>
       <p class="note">Look at the camera to show your face.</p>
+      @* WHAT THE CAMERA CAPTURED (2027-01-01, the user: the App says that it shows the captured face, and it did not): the picture the workflow presents, until the App ends *@
+      @if (stageImage is not null)
+      {
+        <img id="faceimg" src="@stageImage" alt="What the camera captured" onload="this.scrollIntoView({ block: 'center', behavior: 'smooth' })" />
+      }
     </div>
     <div class="own step">
       <h2>Say a sentence</h2>
