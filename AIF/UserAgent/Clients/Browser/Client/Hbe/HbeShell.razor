@@ -14,13 +14,13 @@
   <div class="cols">
   <div class="main">
     <div class="own">
-      @* the two lines at the top in the user's words (2027-01-01); once the time is set, the status and the time stand in place of the second *@
+      @* the first line in the user's words, the second as the App does it: people can join until the round starts (2027-01-01) *@
       <h2>Participants (Health Front Ends) that are participating in the Federated Learning process: @joined</h2>
-      @if (status == "waiting")
+      @if (status is "waiting" or "scheduled")
       {
-        <p><b>Join before the Health Secure Platform Manager sets the time for the next round</b></p>
+        <p><b>Join before the next round starts</b></p>
       }
-      else
+      @if (status != "waiting")
       {
         <p><b>Next round:</b> @StatusText</p>
       }
