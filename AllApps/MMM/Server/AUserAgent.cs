@@ -575,6 +575,13 @@ public sealed partial class AUserAgent
     // Something of the world by the words for it: a door, a car, a person, or another Item it knows of; null when nothing answers to them.
     private async Task<Seen?> ObjectAsync(string what)
     {
+        // A PLACE OF THE CITY THAT IS NO BUILDING ONE ENTERS, as the Stadium (2027-01-01; M3369 C1): beside the end of its street
+        if ((World.Load(repo)["city"]?["places"] as JsonArray ?? []).OfType<JsonObject>().FirstOrDefault(c => string.Equals((string?)c["name"], what.Trim(), StringComparison.OrdinalIgnoreCase)
+                && m.Get((string)c["id"]!)?.DataType != "MMM-LOC") is { } spot && await SelfAsync() is { } here)
+        {
+            double sx = (double)spot["x"]! + 5, sy = (double)spot["y"]! + 2;
+            return new Seen(sx, sy, "MVS", 1, here.From(sx, sy) <= 4, false, false);
+        }
         if (await SelfAsync() is not { } self) return null;
         if (System.Text.RegularExpressions.Regex.IsMatch(what, @"\bdoor\b"))
             return await DoorSaidAsync(what) is { } d ? new Seen((double)d["x"]!, (double)d["y"]!, "", 1.2, self.From((double)d["x"]!, (double)d["y"]!) <= 1.8, true, false) : null;

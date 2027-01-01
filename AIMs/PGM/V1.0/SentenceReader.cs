@@ -725,6 +725,9 @@ public sealed class SentenceReader
                 return negative ? One(verb, said: verb) : verb is "go" or "walk" or "return" && next is not null ? [] : null;
             }
             var stands = verb is "stand" or "stay" or "get";
+            // ON BOARD a car is on it (2027-01-01, M3369 C3: "get on board the CAV and go to the stadium")
+            if (verb is "get" or "hop" or "climb" or "step" && (rest.Count > 2 && rest[0].Low == "on" && rest[1].Low == "board" ? rest[2..] : rest.Count > 1 && rest[0].Low == "aboard" ? rest[1..] : null) is { } boarded
+                && boarded.Where(x => x.Low != "of").ToList() is { Count: > 0 } onto) return Go("get on", onto, "get on board");
             // GET ON and GET OFF mean the same of anything one can be on - a car, a chair, a stage (2026-12-27, the user: "super general verbs with universal meaning")
             if (verb is "get" or "hop" or "climb" or "step" && rest.Count > 1 && rest[0].Low is "on" or "onto" or "off" && rest[1].Low is not ("with" or "to" or "it" or "board" or "of" or "from"))
                 return rest[0].Low == "off" ? Out(false, rest.Skip(1).ToList()) : Go("get on", rest[1..], "get on");

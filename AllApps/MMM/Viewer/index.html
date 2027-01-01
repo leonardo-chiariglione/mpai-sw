@@ -1605,6 +1605,7 @@ function placeIn(world, said) {
   consider('square', world.square.id, world.square.name);
   if (world.city?.taxiRank) consider('rank', world.city.taxiRank.id, world.city.taxiRank.name);
   for (const e of world.environments ?? []) consider('environment', e.id, e.name);
+  for (const c of world.city?.places ?? []) if (!(world.buildings ?? []).some(b => b.id === c.id)) consider('spot', c.id, c.name, { x: c.x + 5, y: c.y + 2 });      // a place of the city that is no building one enters, as the Stadium (2027-01-01): beside the end of its street
   for (const b of world.buildings ?? []) {
     if (b.home && b.id !== LIFE.building) continue;          // a home is somebody's: "my studio" is the one of the person's own home (2026-12-16: with 33 villas, 34 studios were offered)
     for (const r of b.rooms ?? []) consider('room', r.id, r.name, { building: b, room: r });
@@ -1650,6 +1651,11 @@ async function takeMe(wanted, stand = false) {      // stand: told not to sit (M
   }
   if (p.kind === 'square') { await document.getElementById('outBtn').onclick(); return { ok: client.loc === 'MVS', text: client.loc === 'MVS' ? 'Metaverse Square.' : 'You could not go out: see what the M-Instance said.' }; }
   if (p.kind === 'rank') return toTaxiRank();
+  if (p.kind === 'spot') {
+    if (client.seated) await standUp();
+    const [ox, oy] = origin['MVS'] ?? [0, 0], [x, y] = await freePlace('MVS', p.x, p.y), mv = await moveTo('MVS', ox, oy, x, y, 180);
+    return mv.http === 200 ? { ok: true, text: `I am at the ${p.name}.` } : { ok: false, text: `I could not go there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  }
   // AN ENVIRONMENT OUTSIDE THE CITY IS REACHED BY TAXI, AND THE TAXI IS TOLD BY THE PERSON: no further than the rank
   if (p.kind === 'environment') { const r = await toTaxiRank(); return r.ok ? { ok: true, text: `you are at the taxi rank. Say: Taxi, take me to the ${p.name}.` } : r; }
   if (p.kind !== 'desk' && !p.room) return { ok: false, text: `I find the ${p.name}, but no way into it.` };
@@ -1806,6 +1812,13 @@ async function toMyCav(words) {
   const on = await client.boardMine(); if (!on.ok) return on;
   return toTaxiCav(words);
 }
+// BY CAV (M3369 C3, built 2027-01-01): one's own car is called if it is not there, its User gets on, and the car is told where to go - it offers its routes, or sets off when there is one (RULES.md W20).
+// In a car already, that one is told.
+async function rideThere(target) {
+  const named = placesForACav().find(([, re]) => re.test(target))?.[0] ?? `the ${target}`, words = `Take me ${named === 'home' ? '' : 'to '}${named}.`;
+  const r = await toMyCav(words);
+  return r.ok ? { ok: true, text: r.text || `I asked the CAV: ${words}` } : r;
+}
 async function toTaxiCav(words) {
   // with a Route named, "there" is where the CAV's proposed Routes go, which the CAV knows (2026-12-29: "drive me there by the first route" was refused here)
   const place = THERE.test(words) && !/\broute\b|\b(first|second|third|other) one\b/i.test(words) ? lastPlace ?? placeLookedAt() : null;
@@ -1841,7 +1854,7 @@ async function modelStepsRead(said, aUsers) {
   // A HOME IS SOMEBODY'S (2026-12-19, the user: Philip said "go to my villa" and the answer was that no such name is known): the places offered are those of the world, and of the homes only the person's
   // own - as placeIn finds only that one - and the language model is told which it is, so that "my villa" or "my home" is that one and not the first villa of the list.
   const own = W?.buildings?.find(b => b.home && b.id === LIFE.building);
-  const places = W ? [W.square.name, W.city?.taxiRank?.name, ...(W.environments ?? []).map(e => e.name), ...(W.buildings ?? []).filter(b => !b.home || b.id === LIFE.building).flatMap(b => [b.name, ...(b.rooms ?? []).map(r => r.name)])].filter(Boolean) : [];
+  const places = W ? [W.square.name, W.city?.taxiRank?.name, ...(W.city?.places ?? []).map(c => c.name), ...(W.environments ?? []).map(e => e.name), ...(W.buildings ?? []).filter(b => !b.home || b.id === LIFE.building).flatMap(b => [b.name, ...(b.rooms ?? []).map(r => r.name)])].filter(Boolean) : [];
   const r = await fetch('pete/understand', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, places, home: own?.name ?? '', others: aUsers.map(a => a.Name) }) }).catch(() => null);
   const steps = r?.ok ? (await r.json()).steps : null;
   // "SIT IN THE THEATRE" IS TO GO THERE AND SIT (2026-12-23: the going alone was understood and Leo stayed standing in the foyer): when the words ask to sit and no sitting was understood, it is put after the last going
@@ -2008,6 +2021,7 @@ async function walkStep(step) {
   if (p.kind === 'desk') return walkPoint(desk.x, desk.y, 'I have walked to my desk.');
   if (p.kind === 'square') return walkPoint(...(origin['MVS'] ?? [0, 0]), 'I have walked to the Metaverse Square.');
   if (p.kind === 'rank') { const bay = W.city?.taxiRank?.bays?.at(-1); return bay ? walkPoint(bay.x - 3, bay.y, 'I have walked to the taxi rank.') : { ok: false, text: 'there is no taxi rank in this world.' }; }
+  if (p.kind === 'spot') return walkPoint(p.x, p.y, `I have walked to the ${p.name}.`);
   if (!p.room) return { ok: false, text: `I cannot walk to the ${p.name}: it is too far, or there is no way into it.` };
   if (/\b(in front of|outside)\b/.test(wanted) && doorsOut(p.building, p.room)[0]) return walkPoint(...beforeDoor(doorsOut(p.building, p.room)[0]), `I have walked to the front of the ${p.building.name}.`);
   const [x, y] = origin[p.room.id] ?? [p.building.x + p.room.x, p.building.y + p.room.y];
@@ -2213,7 +2227,7 @@ async function stepsOf(p, aUsers) {
     if (spot === 'body') return [{ do: 'return_body' }];
     if (someone) return [{ do: 'go_to_someone', target: someone.Name, walk }];
     if (!a.startsWith('ride') && spot !== 'desk' && await thingSaid(spot, false)) return [{ do: 'to_thing', target: spot, walk }];
-    return [{ do: 'go_to_place', target: place, walk, ride: a.startsWith('ride') }];
+    return [{ do: 'go_to_place', target: a.startsWith('ride') && place !== spot ? 'home' : place, walk, ride: a.startsWith('ride') }];
   }
   if (/^(go|walk) close to$/.test(a)) return [{ do: 'to_thing', target: spot, walk }];
   if (a === 'stand in front of') {
@@ -2311,9 +2325,11 @@ async function ownOrder(r, aUsers) {
   if (todo.some(p => p.action === 'stop')) ownWaiting = null;
   if (!todo.length) return { ok: true, ...own(`I will not ${mine.map(p => p.words.replace(/^do not /, '')).join(' or ')}.`) };
   if (!todo.some(p => p.action === 'stop')) deskShows('', `${client.hName}: ...`, '#9fd28c');
-  const done = [], turn = ++halted;
+  const done = [], turn = ++halted; let boarded = false;
   for (const p of todo) {
-    const steps = await stepsOf(p, aUsers);
+    // ON BOARD THE CAV AND GO TO a place is to go there by it (2027-01-01, the user: "get on board the cav and go to the stadium"); the means is of the going that follows, and of no other (C4)
+    const steps = await stepsOf(boarded && p.action === 'go to' ? { ...p, action: 'ride to' } : p, aUsers);
+    boarded = !!steps?.some(s => s.do === 'board_cav');
     if (!steps) return { ok: false, ...own([...done, 'I cannot understand now: the language model does not answer.'].join(' ')) };
     const wanted = steps.filter(s => s.do !== 'cannot' || steps.length === 1);
     if (!wanted.length) return { ok: false, ...own([...done, 'I did not understand: please say it another way.'].join(' ')) };
@@ -2322,7 +2338,7 @@ async function ownOrder(r, aUsers) {
       if (step.do === 'sit' && client.seated && done.length) continue;      // the going has seated it: at its desk
       // in the order asked; the first that cannot be done ends it
       await whereIAm();
-      const x = await Promise.race([peteStep(step), new Promise(res => setTimeout(() => res({ ok: false, text: 'the world did not finish the move.' }), step.walk ? 310000 : /^(board_cav|call_cav)$/.test(step.do) ? 270000 : 20000))]);      // a CAV takes about a minute to come (2026-12-27)
+      const x = await Promise.race([peteStep(step), new Promise(res => setTimeout(() => res({ ok: false, text: 'the world did not finish the move.' }), step.walk ? 310000 : step.ride || /^(board_cav|call_cav)$/.test(step.do) ? 270000 : 20000))]);      // a CAV takes about a minute to come (2026-12-27)
       if (turn !== halted) return { ok: true, silent: true };      // stopped, or given another order (F4)
       // LEO ANSWERS FOR ITSELF (2026-12-10, the user: "if I command Leo, Thalia has no role to play")
       const words = String(x?.text ?? '').replace(new RegExp(`^(Thalia|${client.hName}): `), '')
@@ -2375,7 +2391,7 @@ async function peteStep(step) {
   if (there) return { ok: true, text: there };
   if (step.walk) return walkStep(step);
   switch (step.do) {
-    case 'go_to_place': if (step.ride) return { ok: false, text: 'I cannot go there by CAV on one order yet: call the CAV and tell it where to go.' };
+    case 'go_to_place': if (step.ride) return rideThere(target);
       return takeMe(target.toLowerCase(), step.stand);
     case 'go_outside': return goOutside();
     case 'go_to_someone': return goToSomeone(target);

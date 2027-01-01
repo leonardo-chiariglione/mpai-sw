@@ -28,6 +28,7 @@ public sealed class SentencesDoneTests(ITestOutputHelper output)
         new("B4a", "Pete", "Pete=Apt-Hall Anna=Apt-Living door=open", ["Pete, before you ring the bell, close the door."], ["I will close the entrance door. Shall I?", "the front door: closed", "I will ring the bell. Shall I?"], "door=closed"),
         new("B4b", "Pete", Inside, ["Pete, sit down after you enter the studio."], ["I will go to the studio. Shall I?", "I will sit down. Shall I?", "I am sitting in the studio."], "Apt-Studio-S"),
         new("C1b", "Pete", "Pete=Library Anna=Apt-Living door=closed", ["Pete, return to the studio."], ["I will go to the studio. Shall I?"], "Apt-Studio"),
+        new("C1s", "Pete", Inside, ["Pete, go to the stadium."], ["I will go to the stadium. Shall I?"], "MVS"),
         new("C2a", "Pete", Inside, ["Pete, walk to the library."], ["I will walk to the Library. Shall I?", "walking to"], "Library"),
         new("C5a G1b", "Anna", Inside + " Leo=Apt-Studio", ["Anna, come here."], ["I will go to you. Shall I?", "I am close to you."], "Apt-Studio"),
         new("C5b I2a", "Anna", Inside, ["Anna, come to mu studio"], ["I will go to your studio. Shall I?"], "Apt-Studio"),

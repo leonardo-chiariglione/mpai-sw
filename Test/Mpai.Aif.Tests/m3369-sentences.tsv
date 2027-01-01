@@ -195,3 +195,5 @@ S4	-		Anna, come to the theatre and sit next to me	instruct	Anna: go to > theatr
 S5	-		Pete and Anna, sit down next to me	instruct	Pete: sit; Anna: sit	
 S6	-		Anna, would you sit by me?	request	Anna: sit	
 S7	-		Anna, sit down next to me in the auditorium	instruct	Anna: sit	
+C3s	-		Leo, get on board the CAV and go to the stadium.	instruct	Leo: get on > CAV; Leo: go to > stadium	1<2
+C3s	-		Leo, go to the stadium by CAV.	instruct	Leo: ride to > stadium	
