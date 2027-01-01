@@ -14,12 +14,20 @@
   <div class="cols">
   <div class="main">
     <div class="own">
-      <h2>Next round: @StatusText</h2>
+      @* the two lines at the top in the user's words (2027-01-01); once the time is set, the status and the time stand in place of the second *@
+      <h2>Participants (Health Front Ends) that are participating in the Federated Learning process: @joined</h2>
+      @if (status == "waiting")
+      {
+        <p><b>Join before the Health Secure Platform Manager sets the time for the next round</b></p>
+      }
+      else
+      {
+        <p><b>Next round:</b> @StatusText</p>
+      }
       @if (at is not null)
       {
         <p><b>Starts:</b> @atText</p>
       }
-      <p><b>Health Front Ends that have joined:</b> @joined</p>
       @if (lastText.Length > 0) { <p><b>Last round:</b> @lastText</p> }
       @if (measureText.Length > 0) { <p><b>Fall detection:</b> @measureText</p> }
       <p class="note">@disclaimer</p>
