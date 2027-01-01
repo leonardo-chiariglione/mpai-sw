@@ -92,6 +92,8 @@ public sealed class TrafficObstacleAvoidance(string instanceId, IReadOnlyDiction
             var p = EssJson.Vector(o!["BasicEnvironmentObject"]!["SpatialAttitude"]?["Position"]?["CartPosition"]);
             var v = EssJson.Vector(o["BasicEnvironmentObject"]!["SpatialAttitude"]?["Position"]?["CartVelocity"]);
             if (p is null || p.Value.X <= 0 || (gap is not null && p.Value.X >= gap)) continue;
+            // the lane said is a lane of the road the object is on: on another road, only one that is ahead is in the way, not one on the next street (2027-01-01)
+            if ((string?)o["Placement"]?["SegmentID"] != (string?)fed?["EgoPlacement"]?["SegmentID"] && Math.Abs(p.Value.Y) > 10) continue;
             if (speed + (v?.X ?? 0) < -1) continue;       // coming the other way: the Path Selection Planning's to meet, or not to pull out
             (gap, closing) = (p.Value.X, -(v?.X ?? 0));
         }

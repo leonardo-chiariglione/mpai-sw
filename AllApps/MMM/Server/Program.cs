@@ -15,6 +15,9 @@ using Mpai.Pgm;
 // a click shows the next step; the down arrow (or left arrow) the previous one - the scene
 // as it was shown, replayed from a record of each step, nothing is undone in the M-Instance.
 // Enter in this window is also "next".
+// EVERY PROGRAM THIS ONE STARTS (the CAVs, the taxi driver) KEEPS TWO OF ITS THREADS WAITING FOR WHAT IT WRITES (2027-01-01: nine CAVs took all of them, and the M-Instance answered nobody): threads are
+// made as they are needed, not one by one while everybody waits.
+ThreadPool.SetMinThreads(256, 256);
 var url = args.FirstOrDefault(a => a.StartsWith("http", StringComparison.Ordinal)) ?? "http://127.0.0.1:7099";
 var demo = Array.IndexOf(args, "--demo");
 var manual = demo >= 0 && demo + 1 < args.Length && args[demo + 1] == "manual";

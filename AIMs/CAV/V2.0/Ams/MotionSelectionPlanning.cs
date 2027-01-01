@@ -233,6 +233,23 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
         return placed = near is { D: <= Lost } n ? n.S : (first ?? any)?.S ?? 0;
     }
 
+    // ON THE WAY OF THIS CAV (2027-01-01: one stood for a car 57 m away on the next street, "2 m ahead"): the Lane of an object's Placement is a lane of the road the object is on, which may be another road. Only
+    // one within OffPath m of the Path, from where the CAV is on, is in its way.
+    private bool OnTheWay(double s, double east, double north)
+    {
+        const double OffPath = 5;
+        if (path!.Count < 2) return Math.Abs(-(east - path[0].East) * Math.Sin(path[0].Heading) + (north - path[0].North) * Math.Cos(path[0].Heading)) <= OffPath;      // no Path yet: straight on from where it stands
+        for (var i = 0; i + 1 < path.Count; i++)
+        {
+            var (a, b) = (path[i], path[i + 1]); var len = b.S - a.S;
+            if (len <= 0 || b.S < s) continue;
+            var f = Math.Clamp(((east - a.East) * (b.East - a.East) + (north - a.North) * (b.North - a.North)) / (len * len), 0, 1);
+            var (x, y) = (a.East + f * (b.East - a.East), a.North + f * (b.North - a.North));
+            if ((east - x) * (east - x) + (north - y) * (north - y) <= OffPath * OffPath) return true;
+        }
+        return false;
+    }
+
     // The stretch of the Path the planner and its check see: from a little behind the CAV to as far ahead as they can use, so that no other part of a Route that comes back
     // on itself is taken for the road ahead.
     private PolyPath Stretch(double east, double north)
@@ -340,6 +357,7 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
             var p = EssJson.Vector(b["SpatialAttitude"]?["Position"]?["CartPosition"]);
             var v = EssJson.Vector(b["SpatialAttitude"]?["Position"]?["CartVelocity"]);
             if (p is null || p.Value.X <= 0) continue;
+            if (!OnTheWay(s, east + p.Value.X * Math.Cos(heading) - p.Value.Y * Math.Sin(heading), north + p.Value.X * Math.Sin(heading) + p.Value.Y * Math.Cos(heading))) continue;
             if (speed + (v?.X ?? 0) < -1) continue;       // coming the other way: not followed - the Path Selection Planning meets it, or does not pull out
             ahead.Add((p.Value.X, Math.Max(0, speed + (v?.X ?? 0))));
         }

@@ -299,6 +299,13 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
             if (propose && destination is not null)
             {
                 propose = false;
+                // AT THE PLACE ASKED FOR ALREADY (2027-01-01: at the Stadium, asked for the Stadium, it proposed Routes that led out and back): there is nothing to drive
+                if (speed < Standing && (here.To == destination && along >= map.Length(here) - ArrivedWithin || here.From == destination && along <= ArrivedWithin))
+                {
+                    (candidates, route, status, command, executeFirst, chooseAtProposal) = ([], null, null, null, false, false);
+                    await State(ports, ms, "Arrived");
+                    continue;
+                }
                 candidates = Candidates(here, destination);
                 note = preferred is not null && !RouteCriteria.Knows(map!, preferred) ? Unjudged(preferred) : null;
                 if (candidates.Count == 0) context.Report($"no Route from {here.To} to {destination}");
@@ -384,6 +391,9 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
         foreach (var criterion in RouteCriteria.All)
             if (RouteCriteria.Best(map, here.To, to, criterion, here) is { } best && !pool.Any(p => p.SequenceEqual(best))) pool.Add(best);
         var list = new List<(string, IReadOnlyList<RoadSegment>)>();
+        // A Route that comes back to a junction it has passed is not proposed where there is one that does not (2027-01-01: 691 m round two blocks, the second Route to the Stadium)
+        bool Returns(IReadOnlyList<RoadSegment> r) { var at = r.Select(s => s.To).Prepend(here.To).ToList(); return at.Distinct().Count() < at.Count; }
+        if (pool.Any(p => !Returns(p))) pool.RemoveAll(Returns);
         foreach (var rest in pool) { var id = $"RTE{++count:D4}"; list.Add((id, [here, .. rest])); criteriaOf[id] = []; }
         // each Route is the best for the criteria whose best value it has
         foreach (var criterion in RouteCriteria.All.Where(c => RouteCriteria.Knows(map, c)))

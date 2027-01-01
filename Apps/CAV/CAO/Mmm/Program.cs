@@ -290,30 +290,7 @@ else if (parked)
     if (moved.Http != 200) { Console.WriteLine($"MM-Move of {vehicle} from its bay: {moved.Http} {moved.Response.PaStatus?.Detail}"); return 1; }
     Console.WriteLine($"{cav} drove {vehicle} from its bay to the start of the test.");
 }
-else if (kept && turnedFrom is { } was)
-{
-    // the turn: three seconds, to the left, whoever sits in the car with it
-    var end = Pose(sim); var turn = ((end.Yaw - was.Yaw) % 360 + 360) % 360;
-    var offsets = new[] { Taxis.FrontSeat, Taxis.FrontRightSeat, Taxis.Seat, Taxis.RearLeftSeat }; var aboard = new List<(string Persona, string Loc, (double X, double Y) Seat)>();
-    foreach (var (persona, at) in await PersonaeOf(""))
-        if (offsets.Select(q => (Seat: q, Far: Taxis.Beside(was.X, was.Y, was.Yaw, q) is var z ? at.From(z.X, z.Y) : 99)).MinBy(z => z.Far) is { Far: <= 0.9 } sits) aboard.Add((persona, LocOf(was), sits.Seat));
-    const int Steps = 15;
-    for (var k = 1; k <= Steps; k++)
-    {
-        var f = (double)k / Steps; var yaw = (was.Yaw + turn * f + 540) % 360 - 180;
-        var step = k == Steps ? end : (X: was.X + (end.X - was.X) * f, Y: was.Y + (end.Y - was.Y) * f, Yaw: yaw);
-        var r = await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: LocOf(was), to: LocOf(step), with: Attitude(step)));
-        if (r.Http != 200) { Console.WriteLine($"{vehicle} could not turn round: {r.Http} {r.Response.PaStatus?.Detail}"); break; }
-        foreach (var (persona, there, seat) in aboard)
-        {
-            var z = Taxis.Beside(step.X, step.Y, step.Yaw, seat); var spot = (z.X, z.Y, step.Yaw);
-            var m2 = await process.PerformAsync("MM-Move", Uc2.C(persona, from: there, to: LocOf(spot), with: Attitude(spot, persona + "-ride")));
-            if (m2.Http != 200 && k == 1) Console.WriteLine($"{persona} could not be turned with the car: {m2.Http} {m2.Response.PaStatus?.Detail}");
-        }
-        await Task.Delay(200);
-    }
-    Console.WriteLine($"The street ahead ends: {vehicle} turned round where it stood{(aboard.Count > 0 ? $", with {string.Join(" and ", aboard.Select(a => a.Persona))}" : "")}.");
-}
+else if (kept && turnedFrom is not null) Console.WriteLine($"{cav} keeps {vehicle} where it stands: the street ahead ends, and it turns round before it sets off.");
 else if (kept) Console.WriteLine($"{cav} keeps {vehicle} where it stands.");
 else
 {
@@ -373,6 +350,27 @@ void KeepToTheRoad((double X, double Y, double Yaw) p)
     }
     latest = p;
 }
+// Turned round where it stands, to the left, in about three seconds: to where the simulation has it, which faces the other way.
+async Task TurnRound((double X, double Y, double Yaw) was)
+{
+    const int Steps = 15;
+    for (var k = 1; k <= Steps; k++)
+    {
+        var end = latest ?? Pose(sim); var f = (double)k / Steps; var turn = ((end.Yaw - was.Yaw) % 360 + 360) % 360;
+        var step = k == Steps ? end : (X: was.X + (end.X - was.X) * f, Y: was.Y + (end.Y - was.Y) * f, Yaw: (was.Yaw + turn * f + 540) % 360 - 180);
+        var r = await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: loc, to: LocOf(step), with: Attitude(step)));
+        if (r.Http != 200) { Console.WriteLine($"{vehicle} could not turn round: {r.Http} {r.Response.PaStatus?.Detail}"); return; }
+        loc = LocOf(step);
+        foreach (var rider in ride.Riders.Values)
+        {
+            var seat = SeatOf(step, rider); var into = LocOf(seat);
+            var m = await process.PerformAsync("MM-Move", Uc2.C(rider.Persona, from: rider.Loc, to: into, with: Attitude(seat, rider.Persona + "-ride")));
+            if (m.Http == 200) rider.Loc = into; else Console.WriteLine($"{rider.Persona} could not be turned with the car: {m.Http} {m.Response.PaStatus?.Detail}");
+        }
+        await Task.Delay(150);
+    }
+    Console.WriteLine($"The street ahead ends: {vehicle} turned round where it stood{(ride.Riders.IsEmpty ? "" : $", with {string.Join(" and ", ride.Riders.Values.Select(x => x.Persona))}")}.");
+}
 var mover = Task.Run(async () =>
 {
     var departed = false;
@@ -388,6 +386,14 @@ var mover = Task.Run(async () =>
         // a taxi with a human passenger moves once the passenger is on board and the vehicle sets off (2026-11-29, N-52: at "aboard" it jumped from its bay to where the
         // drive starts while the passenger was still saying where to go)
         if (!departed && ridden && ride.Boarded) { lock (sim) departed = sim.EgoSpeed > 0.3; if (departed && asTaxi) departed = await RoadFree(p); }
+        // THE TURN WHERE THE STREET ENDS (2027-01-01): with whoever is on board - so once the passengers are, and have let the CAV move them; at the program's start the owner was left beside the car it sat in
+        if (turnedFrom is { } was && p is not null)
+        {
+            if (ridden && !ride.Boarded) { await Task.Delay(100); continue; }
+            if (!ride.Riders.IsEmpty) await Task.Delay(1500);      // on its seat first
+            turnedFrom = null; await TurnRound(was); sent = null;
+            continue;
+        }
         if (p is { } pose && pose != sent && !(ridden && (!ride.Boarded || !departed)))
         {
             var there = LocOf(pose);
@@ -695,6 +701,7 @@ try
     string? Obey(string words)
     {
         cabin.Wake();
+        if (ThereAlready(words) is { } there) return $"We are already at the {there}.";
         var m = System.Text.RegularExpressions.Regex.Match(words.Trim().TrimEnd('.', '!'), @"^(?:(?:cav|taxi)\s*[,:]?\s+)?(?:please\s+)?(?:(stop(?: the ride| the car| here)?)|(pause(?: the ride)?|wait)|(carry on|go on|continue|resume))$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         if (!m.Success) return null;
         lock (sim)
@@ -757,7 +764,7 @@ async Task TakeWhoIsOnBoard()
         await ride.Keep(process, vehicle);
         await ride.Tell(process, user, new JsonObject { ["Say"] = "You are out of the car.", ["LetOff"] = true });
     }
-    ride.PlaceIn = SaidPlace;
+    ride.PlaceIn = SaidPlace; ride.ThereAlready = ThereAlready;
     var talking = listen ? Task.Run(() => Dialogue(moduleStarted.Task, process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async rider =>
     {   // the passenger on board is moved onto its seat by the CAV, under the Right its User gave it (2026-12-10)
         // where the vehicle IS (2026-12-12: from the start of the route it put Philip at the north end of Rank Street, behind the taxis): its Item, as the M-Instance has it
@@ -1114,6 +1121,16 @@ IReadOnlyList<RoadSegment>? RouteAlong(JsonArray points)
 
 // A place of the map named in what the passenger said (the longest name that fits, so that "North-West Corner" is not taken for something shorter), not where the taxi stands.
 // "the Proving Ground" is said for its Entrance Plaza, where a taxi arrives.
+// ALREADY THERE (2027-01-01: standing at the Stadium and told "Take me to the Stadium", the CAV proposed two Routes that led out and back, and drove 691 m): the place a CAV at rest is told to go to, when it
+// stands within Here metres of it. A question about the place is not an order to go.
+const double Here = 20;
+string? ThereAlready(string words)
+{
+    double speed; (double X, double Y, double Yaw) at; lock (sim) { speed = sim.EgoSpeed; at = Pose(sim); }
+    if (speed > 0.2 || words.Contains('?') || !System.Text.RegularExpressions.Regex.IsMatch(words, @"\b(?:take|bring|drive|go|going|get|carry|return|come)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return null;
+    var said = map.WayPoints.Where(w => w.Name is { } n && (words.Contains(n, StringComparison.OrdinalIgnoreCase) || (w.Aliases ?? []).Any(a => words.Contains(a, StringComparison.OrdinalIgnoreCase)))).OrderByDescending(w => w.Name!.Length).FirstOrDefault();
+    return said is not null && Math.Sqrt(Math.Pow(said.East - at.X, 2) + Math.Pow(said.North - at.Y, 2)) <= Here ? said.Name : null;
+}
 string? SaidPlace(string words) => words.Contains("Proving Ground", StringComparison.OrdinalIgnoreCase) && !words.Contains("Entrance Plaza", StringComparison.OrdinalIgnoreCase)
                                    && new[] { "Roundabout", "Park", "North-West Corner", "South-East Corner" }.All(n => !words.Contains(n, StringComparison.OrdinalIgnoreCase)) && !string.Equals(from, "Entrance Plaza", StringComparison.OrdinalIgnoreCase)
                                    ? "Entrance Plaza" : SaidPlaceNamed(words);
@@ -1246,7 +1263,8 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                     && (string.Equals(from, CallName.Owner, StringComparison.OrdinalIgnoreCase) || from.EndsWith("-" + CallName.Owner, StringComparison.OrdinalIgnoreCase)))
                 {
                     var order = words[6..].Trim();
-                    if (!ride.Riders.IsEmpty) await ride.Tell(process, from, new JsonObject { ["Say"] = "Somebody is on board: I do not drive off by myself." });
+                    if (ride.ThereAlready?.Invoke(order) is { } there) await ride.Tell(process, from, new JsonObject { ["Say"] = $"I am already at the {there}." });
+                    else if (!ride.Riders.IsEmpty) await ride.Tell(process, from, new JsonObject { ["Say"] = "Somebody is on board: I do not drive off by myself." });
                     else if (ride.PlaceIn?.Invoke(order) is null) await ride.Tell(process, from, new JsonObject { ["Say"] = "Tell me where to go: for example, return to the apartment by yourself." });
                     else
                     {
@@ -1301,7 +1319,8 @@ static async Task Dialogue(Task ready, MmmClient process, HttpClient http, Uri m
                     Console.WriteLine($"  {from}: {persona} is on board; the door is closed ({r.Http})");
                     var wanted = ride.Wanted.Remove(from, out var said0) ? said0 : null;
                     await ride.Tell(process, from, new JsonObject { ["Say"] = wanted is null ? "Welcome aboard. Where would you like to go?" : "Welcome aboard." });
-                    if (wanted is not null) { cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium")); }
+                    if (wanted is not null && ride.ThereAlready?.Invoke(wanted) is { } there) await ride.Tell(process, from, new JsonObject { ["Say"] = $"We are already at the {there}." });
+                    else if (wanted is not null) { cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium")); }
                 }
                 else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) { if (ride.Leave(from)) await ride.Keep(process, vehicle); }
                 // WHAT THE PASSENGER ON BOARD SAYS TO THE CAV IN WRITING (2026-12-10, "Taxi, ..."; 2026-12-07 it took only a destination): the CAV hears it as the passenger's words
@@ -1529,6 +1548,7 @@ sealed class Ride
     public volatile string? Alone;
     public int SaidAtOrder;                            // what the CAV had said when it was sent: its next words are the Routes it proposes
     public Func<string, string?>? PlaceIn;             // the place of the map that some words name
+    public Func<string, string?>? ThereAlready;        // the place asked for, when the CAV already stands at it
     public readonly System.Collections.Concurrent.ConcurrentDictionary<string, Rider> Riders = new(StringComparer.OrdinalIgnoreCase);     // the passengers on board, by User
     public volatile bool Boarded;                      // somebody has got on: the drive may start
     public void Board(string user, Rider rider) { Riders[user] = rider; Boarded = true; }
