@@ -260,7 +260,8 @@ app.MapPost("/viewer/thalia/ask", async (HttpContext ctx) =>
     Console.WriteLine($"Thalia - {caller}: {said}");
     try
     {
-        var answer = await Mpai.Mmm.Server.Thalia.AskAsync(thaliaModel, said, (string?)asked?["before"], names);
+        var answer = await Mpai.Mmm.Server.Thalia.AskAsync(thaliaModel, said, (string?)asked?["before"], names,
+            Mpai.Mmm.Server.Thalia.Facts(Mpai.Mmm.Client.World.Load(repo), theatreShow?.Running == true, names, (string?)m.InfoOf(caller)?["HUserName"], DateTime.Now));
         Console.WriteLine($"Thalia - answers: {answer.ToJsonString()}");
         if (thaliaVoice is not null && (string?)answer["reply"] is { Length: > 0 } words)
             try { answer["wav"] = Convert.ToBase64String(Mpai.Mmm.Server.DoorUseCase.Wav(await thaliaVoice.SynthesiseAsync(words, "en"))); } catch (Exception e) { Console.WriteLine("Thalia has no voice now: " + e.Message); }
