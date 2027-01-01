@@ -26,12 +26,12 @@ on Start:
 
     ask Controller to start
 
-    prompt "The Speech Restoration System repairs a recording of speech where some words are lost under noise: it says the lost words again, in the voice of the speaker, and puts them in their place. The voice is a neural network trained on recordings of ONE speaker, the reader of LJ Speech, a public-domain audiobook: it restores her speech, not anyone else's. Choose a damaged recording, mark where it is damaged and the words said there, then choose the network, trained on 1, 5, 15, 30 or 60 minutes of her speech, and compare: the more minutes, the closer the voice."
+    prompt "The Speech Restoration System repairs a recording of speech where some words are lost under noise: it says the lost words again, in the voice of the speaker, and puts them in their place. The voice is a neural network trained on recordings of ONE speaker, the reader of LJ Speech, a public-domain audiobook: it restores her speech, not anyone else's. Choose a damaged recording, mark where it is damaged and the words said there, then choose the voice, trained on 1, 5, 15, 30 or 60 minutes of her speech, and compare: the more minutes, the closer the voice."
 
     loop until Stop:
 
         # --- the damaged recording: one of the ready-made ones, or a WAV file of the same speaker ---
-        prompt "Choose a damaged recording, or a WAV file of the same speaker."
+        prompt "Choose a damaged recording: one of ours, in which the woman who reads the LJ Speech audiobook speaks, or a WAV file of yours with her voice."
         acquire Damaged (OSD-BSO-V1.5) = { "BasicSpeechDataQualifier": { "Formats": { "ContentFormats": { "RawData": { "PCM": { "SamplingFrequency": 16000, "Precision": 16 } } } } } }
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ016-0277", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ016-0277.wav" } ] }
              or Damaged (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ031-0059", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/damaged/LJ031-0059.wav" } ] }
