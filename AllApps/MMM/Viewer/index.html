@@ -4249,7 +4249,7 @@ async function refresh() {
   let state;
   if (client) {
     state = { MInstanceID: 'MI1', Performed: 0, Recent: [], Things: client.otherThings?.length ? [...client.things, ...client.otherThings.filter(o => !client.things.some(t => t.ID === o.ID))] : client.things, Hidden: [] };
-    document.getElementById('title').textContent = String(client.status ?? '').replace(/: (back )?in [^(]*/, ' ').trim();      // where one was on coming in is soon old
+    document.getElementById('title').textContent = String(client.status ?? '').replace(/: (back )?in [^(]*/, ' ').replace(/: seated at (\S+)/, (said, seat) => client.seated && client.loc === seat ? said : ' ').trim();      // where one was on coming in is soon old
     const panel = document.getElementById('panel'); if (!panel.classList.contains('user')) { panel.classList.add('user'); document.getElementById('title').onclick = () => panel.classList.toggle('open'); }
     try { renderEars(); } catch (e) { client.viewFault = String(e?.stack ?? e).slice(0, 220); }
         document.title = client.heard.length ? 'heard: ' + client.heard.slice(-3).join(', ') : 'M-Instance viewer';   // what the tab says: what this User has heard
@@ -4309,7 +4309,8 @@ async function refresh() {
       handUp(d.object, !!client?.hands?.has(t.Holder));          // the hand raised: the Persona's arm goes up
       if (W && client && t.Animation) watchMouth(d, t);          // the mouth: the Animation Stream that animates it
       // the command board on the table before it - at a seat of a meeting room only: the apartment has no table, and the board floated on the lap (2026-12-01)
-      if (W && client && atSeat && !lifeSeat(t.At)) boardFor(t.ID, t.Holder ?? t.ID);
+      d.boardSeat = !!(client && atSeat && roomOf(t.At.replace(/-S\d+$/, ''))?.r.kind === 'meeting');      // only where there is the meeting's table (2027-01-01: Pete, called back from a meeting, had it hanging in front in the studio)
+      if (d.boardSeat) boardFor(t.ID, t.Holder ?? t.ID);
     }
     // Shown: what is perceptible and placed - a Persona once added, a Location that is
     // a place of its own or has been placed (a Room on its Parcel).
@@ -4602,7 +4603,7 @@ renderer.setAnimationLoop(() => {
   applyMouths(dt);
   moveSeats(dt);
   for (const [id, b] of boards) {                                                                      // each board follows the Persona that sits at it, and is shown when it is
-    const d = drawn.get(id), here = !!d?.object.userData.sitting;
+    const d = drawn.get(id), here = !!d?.object.userData.sitting && !!d.boardSeat;
     b.group.visible = here && (b.own ? false : d.object.visible && !!d.object.userData.label?.visible);      // the own board is the bar at the foot of the page, not a box on the table
     if (here) { b.group.position.set(d.object.position.x, d.object.position.y + BOARD_TOP, d.object.position.z); b.group.rotation.y = d.object.rotation.y; }
   }
