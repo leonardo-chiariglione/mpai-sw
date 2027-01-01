@@ -357,9 +357,9 @@ public sealed partial class RouteSelectionPlanning(string instanceId, bool pgm =
             // Just past the Destination, still stopping: not off the Route - a new Route from there would take the CAV on and away (N-62).
             if (atWayPoint) { replan = false; continue; }
             if (!replan && route.Any(s => s.Id == segmentId)) continue;
-            var rest = here.To == destination ? [] : map.FastestRoute(here.To, destination!);
-            if (rest is null) { context.Report($"no Route from {here.To} to {destination}"); continue; }
-            (route, routeId) = ([here, .. rest], $"RTE{++count:D4}");
+            var again = map.RouteFrom(here, destination!);      // never straight back along the segment it is on, which no car can drive (2027-01-01)
+            if (again is null) { context.Report($"no Route from {here.To} to {destination}"); continue; }
+            (route, routeId) = (again, $"RTE{++count:D4}");
             replan = false;
             await Drive(ports, ms);
             await State(ports, ms, "Executing");

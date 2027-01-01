@@ -123,7 +123,7 @@ Console.WriteLine($"MMM Geometry gave the map and {geometryPlaces.Count} places:
 // THE VEHICLE STAYS WHERE IT WAS (2026-12-18, the user: "I restarted MMM self-drive and the CAV disappears"): the world is persistent, and so is the Vehicle Item of a personal CAV. Where it
 // is already in the world - the program ended when the drive was over, or was started again - the program takes it up where it stands (the nearest point of the map, within 60 m), and does not
 // place it again in front of the Apartment.
-var kept = false;
+var kept = false; (double X, double Y, double Yaw)? turnedFrom = null;      // turnedFrom: where it stood, when it is to be turned round
 if ((personal || city) && !asTaxi && !waiting && !parked && test is null && await ExistingVehicle() is { } stood
     && map.WayPoints.OrderBy(w => Math.Pow(w.East - stood.X, 2) + Math.Pow(w.North - stood.Y, 2)).First() is var near
     && Math.Sqrt(Math.Pow(near.East - stood.X, 2) + Math.Pow(near.North - stood.Y, 2)) <= 60)
@@ -134,6 +134,10 @@ if ((personal || city) && !asTaxi && !waiting && !parked && test is null && awai
     var road = map.RoadOn(stood.X, stood.Y, (stood.Yaw + 90) * Math.PI / 180);
     if ((road is null ? map.FastestRoute(near.Id, target) : map.RouteFrom(road, target)) is { Count: > 0 } fromHere)
     {
+        // WHERE THE STREET AHEAD ENDS, THE CAR TURNS ROUND FIRST (2027-01-01: on Rank Street, facing the Square, the CAV told to go to the Stadium swung out into the Square, lost its Route and went west):
+        // no car turns within its street while it drives, so that it is turned where it stands, into the lane that goes back, before any Route is made
+        if (road is not null && map.TurnsBack(fromHere) && map.Segments.FirstOrDefault(s => s.From == road.To && s.To == road.From) is { } back
+            && (back.To == target ? [back] : map.RouteFrom(back, target)) is { Count: > 0 } outAgain && !map.TurnsBack(outAgain)) (fromHere, road, turnedFrom) = (outAgain, back, stood);
         (route, kept) = (fromHere, true);
         // (a place it is only on the way to can still be asked for)
         from = away <= 20 || road is null ? near.Name ?? near.Id : $"the road from {map.Point(road.From).Name ?? road.From} to {map.Point(road.To).Name ?? road.To}";
@@ -157,7 +161,7 @@ if ((personal && !asTaxi || asTaxi && !listen || city) && !waiting && !parked)  
     {
         var there = Pose(From(s));
         // no answer: the place is taken as it was before, and it is said
-        if (await SpatialServices.AskForAsync(process, FormattableString.Invariant($"clear {there.X:0.##} {there.Y:0.##} {there.Yaw:0.##}")) is not { } said) { Console.WriteLine("MMM Geometry does not say whether the place is free."); break; }
+        if (await SpatialServices.AskForAsync(process, FormattableString.Invariant($"clear {there.X:0.##} {there.Y:0.##} {there.Yaw:0.##} {vehicle}")) is not { } said) { Console.WriteLine("MMM Geometry does not say whether the place is free."); break; }
         if ((bool?)said["Clear"] == true) (startedAt, found) = (s, true);
     }
     if (!found) { startedAt = begins; Console.WriteLine("No free place was found along the road: the CAV stands where it is expected."); }
@@ -286,6 +290,30 @@ else if (parked)
     if (moved.Http != 200) { Console.WriteLine($"MM-Move of {vehicle} from its bay: {moved.Http} {moved.Response.PaStatus?.Detail}"); return 1; }
     Console.WriteLine($"{cav} drove {vehicle} from its bay to the start of the test.");
 }
+else if (kept && turnedFrom is { } was)
+{
+    // the turn: three seconds, to the left, whoever sits in the car with it
+    var end = Pose(sim); var turn = ((end.Yaw - was.Yaw) % 360 + 360) % 360;
+    var offsets = new[] { Taxis.FrontSeat, Taxis.FrontRightSeat, Taxis.Seat, Taxis.RearLeftSeat }; var aboard = new List<(string Persona, string Loc, (double X, double Y) Seat)>();
+    foreach (var (persona, at) in await PersonaeOf(""))
+        if (offsets.Select(q => (Seat: q, Far: Taxis.Beside(was.X, was.Y, was.Yaw, q) is var z ? at.From(z.X, z.Y) : 99)).MinBy(z => z.Far) is { Far: <= 0.9 } sits) aboard.Add((persona, LocOf(was), sits.Seat));
+    const int Steps = 15;
+    for (var k = 1; k <= Steps; k++)
+    {
+        var f = (double)k / Steps; var yaw = (was.Yaw + turn * f + 540) % 360 - 180;
+        var step = k == Steps ? end : (X: was.X + (end.X - was.X) * f, Y: was.Y + (end.Y - was.Y) * f, Yaw: yaw);
+        var r = await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: LocOf(was), to: LocOf(step), with: Attitude(step)));
+        if (r.Http != 200) { Console.WriteLine($"{vehicle} could not turn round: {r.Http} {r.Response.PaStatus?.Detail}"); break; }
+        foreach (var (persona, there, seat) in aboard)
+        {
+            var z = Taxis.Beside(step.X, step.Y, step.Yaw, seat); var spot = (z.X, z.Y, step.Yaw);
+            var m2 = await process.PerformAsync("MM-Move", Uc2.C(persona, from: there, to: LocOf(spot), with: Attitude(spot, persona + "-ride")));
+            if (m2.Http != 200 && k == 1) Console.WriteLine($"{persona} could not be turned with the car: {m2.Http} {m2.Response.PaStatus?.Detail}");
+        }
+        await Task.Delay(200);
+    }
+    Console.WriteLine($"The street ahead ends: {vehicle} turned round where it stood{(aboard.Count > 0 ? $", with {string.Join(" and ", aboard.Select(a => a.Persona))}" : "")}.");
+}
 else if (kept) Console.WriteLine($"{cav} keeps {vehicle} where it stands.");
 else
 {
@@ -322,6 +350,28 @@ async Task<bool> RoadFree((double X, double Y, double Yaw)? at)
     double gone; lock (sim) gone = sim.EgoS - startedAt;
     if (gone > 40) { Console.WriteLine("No free place along 40 m of road: the taxi pulls out where the drive is."); return true; }
     return false;
+}
+// A CAV IS NOWHERE BUT ON A ROAD (2027-01-01: one that had lost its Route drove over the stage of the Square and into the Apartment): every place it is to be put in the city is looked at first. Farther than
+// RoadSide metres from the middle of every road, or Leap metres from where it was a step before, it is not put there: it stays where it was, and the drive ends.
+const double RoadSide = 6, Leap = 15; var lostTheRoad = false;
+double FromTheRoad(double x, double y) => map.Segments.Min(g =>
+{
+    var (a, z) = (map.Point(g.From), map.Point(g.To)); var (dx, dy) = (z.East - a.East, z.North - a.North); var l2 = dx * dx + dy * dy;
+    var f = l2 <= 0 ? 0 : Math.Clamp(((x - a.East) * dx + (y - a.North) * dy) / l2, 0, 1);
+    return Math.Sqrt(Math.Pow(x - a.East - f * dx, 2) + Math.Pow(y - a.North - f * dy, 2));
+});
+void KeepToTheRoad((double X, double Y, double Yaw) p)
+{
+    if (lostTheRoad) return;
+    var leap = latest is { } was ? Math.Sqrt(Math.Pow(p.X - was.X, 2) + Math.Pow(p.Y - was.Y, 2)) : 0;
+    if (LocOf(p) == square && test is null && (FromTheRoad(p.X, p.Y) is > RoadSide || leap > Leap))
+    {
+        lostTheRoad = true; ride.HaltNow = true;
+        Console.WriteLine($"OFF THE ROAD: {vehicle} would be at {p.X:0.0},{p.Y:0.0}, {FromTheRoad(p.X, p.Y):0.0} m from the nearest road and {leap:0.0} m from where it was: it is not put there, and the drive ends.");
+        _ = Announce("I have lost the road, so I have stopped here. Tell me again where to go.");
+        return;
+    }
+    latest = p;
 }
 var mover = Task.Run(async () =>
 {
@@ -624,7 +674,7 @@ try
     // The passenger asks, and agrees to whatever the CAV answers first; the drive ends on arrival.
     PassengerLine[] lines = listen || city ? [] : [new(null, $"Please take me to the {to}.", After: 3), new("", "Yes, let's go.")];
     using var cabin = new CavWorld(sim, lines, text => Passenger(root, text, voice),
-                                   AvatarUtterance.AvatarDatum("cav-avatar.glb"), maxSteps: listen ? 1_000_000 : 3000, endCue: null, decisionTimeout: listen ? TimeSpan.FromMinutes(30) : null) { Stepped = s => latest = Pose(s), AtRest = listen ? s => ride.StopAsked || s.Path.Length - s.EgoS <= 15 || s.EgoS < 0.5 && s.StopLines.Keys.All(k => k == "passenger-stop") : null };
+                                   AvatarUtterance.AvatarDatum("cav-avatar.glb"), maxSteps: listen ? 1_000_000 : 3000, endCue: null, decisionTimeout: listen ? TimeSpan.FromMinutes(30) : null) { Stepped = s => KeepToTheRoad(Pose(s)), AtRest = listen ? s => ride.StopAsked || s.Path.Length - s.EgoS <= 15 || s.EgoS < 0.5 && s.StopLines.Keys.All(k => k == "passenger-stop") : null };
     using var api = new ControllerApi(Path.Combine(root, "AIMs", "AMDs"), settings, store => city ? new CompositeProvider(new AmsProvider(), new MasProvider())
                                                                                        : new CompositeProvider(new EssProvider(root), new AmsProvider(), new MasProvider(), new HciProvider(store, root)));
     var devices = new DeviceRegistry()
@@ -721,7 +771,7 @@ async Task TakeWhoIsOnBoard()
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", city ? "City.orch" : "CAV.orch"))), stop.Token));
     _ = Task.Run(async () => { await moduleStarted.Task; await Mpai.Cav.Mmm.CavLinks.KeepAsync(api, interpreter.ModuleId, cav, stop.Token); });
     IReadOnlyList<RoadSegment>? followed = null; CancellationTokenSource? following = null;
-    var carsSeen = DateTime.MinValue;
+    var carsSeen = DateTime.MinValue; DateTime? stopSince = null;
     var said = 0; var agreed = false; DateTime? standing = null; const double ArrivedWithin = 15;    // as CAV-RSP (AIMs\CAV\V2.0\Ams\RouteSelectionPlanning.cs)
     while (!cabin.Finished.IsCompleted && !run.IsCompleted && !stop.IsCancellationRequested)
     {
@@ -734,7 +784,7 @@ async Task TakeWhoIsOnBoard()
             // the Route as the CAV's Route Selection Planning makes it (Candidates): the segment the vehicle is on, then the fastest from its end - not the fastest from the
             // start, which may break a tie the other way (to the Park: via J2 and y=80, or via J5 and x=441, both 150 m; the simulation measured one, the CAV drove the other)
             var here = route[0];
-            IReadOnlyList<RoadSegment>? other = here.To == Place(place) ? [here] : map.FastestRoute(here.To, Place(place)) is { } rest ? [here, .. rest] : null;
+            var other = map.RouteFrom(here, Place(place));      // never straight back along the road it is on, which no car can drive (2027-01-01)
             if (ego < startedAt + 1 && speed < 0.3 && other is not null)
             {
                 lock (sim) sim.Reroute(other);
@@ -845,6 +895,9 @@ async Task TakeWhoIsOnBoard()
             double speedNow; lock (sim) speedNow = sim.EgoSpeed;
             if (speedNow < 0.2) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(2)) { Console.WriteLine("The CAV stopped the Route at the passenger's word: the door opens."); break; } }
         }
+        // A STOP ALWAYS STOPS, whoever gave it (2027-01-01: told by its own trajectory to stop, a CAV went creeping on): not at rest 10 s later, the drive is ended where the car is
+        if (!ride.StopAsked) stopSince = null;
+        else if ((DateTime.UtcNow - (stopSince ??= DateTime.UtcNow)).TotalSeconds > 10 && !ride.HaltNow) { Console.WriteLine("The CAV did not come to rest at the stop line: the drive is ended where it is."); ride.HaltNow = true; }
         if (ride.HaltNow) break;
         // THE HCI A-USER'S STOP (2026-12-18): the passenger's order, said back and accepted, made the CAV stop; where it stands, the door opens as at an arrival.
         if (listen && ride.StopAsked)

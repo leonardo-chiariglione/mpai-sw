@@ -153,7 +153,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
     {
       <div class="own step">
         <h2>Choose a damaged recording</h2>
-        <p>A <b>damaged recording</b> is a recording of speech in which noise covers some of the words: the <b>lost words</b>. Here are six. The speaker is always the same: the woman who reads the LJ Speech audiobook. The App has learned only her voice.</p>
+        <p>A <b>damaged recording</b> is a recording of speech in which noise covers some of the words: the <b>lost words</b>. Here are six. The Speech Model Creation AIM only has data for the female voice of the LJ Speech audiobook.</p>
         @foreach (var d in srsDamaged)
         {
           <div class="voice srsrow">
@@ -191,7 +191,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
       </div>
       <div class="own step">
         <h2>Choose the voice that says the lost words</h2>
-        <p>There are six <b>voices</b>, all imitations of the same woman. They differ in how many minutes of her speech they have listened to. The more minutes, the more a voice should sound like her.</p>
+        <p>There are six <b>voices</b>, all of the same woman. Speech Model Creation has learned each from a different number of minutes of her speech. The more minutes, the more a voice should sound like her.</p>
         <div class="picks">
           @foreach (var v in SrsVoices) { <button class="act @(srsVoice == v.Id ? "on" : "")" disabled="@(SrsPick(v.Id) is null)" @onclick="() => ChooseVoice(v.Id)">@v.Name</button> }
         </div>

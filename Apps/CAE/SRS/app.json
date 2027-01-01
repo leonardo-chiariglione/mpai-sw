@@ -7,10 +7,10 @@
         "**Choose a damaged recording**: a recording of speech in which noise covers some of the words, the **lost words**. There are six, **Damaged recording 1** to **6**. You see the sentence of each, with the lost words struck through. Press **Play it** to hear it, and **Restore this one** to choose it.",
         "You can also give a damaged recording **of your own**: a WAV file in which the same woman speaks.",
         "**Check the lost words** in the table and press **OK**. For our six recordings the table is already filled in. For your own, write for each place covered by noise the second at which the noise **starts**, the second at which it **ends**, and the **words** that were said there.",
-        "**Choose the voice** that says the lost words. There are six, which have listened to **0, 1, 5, 15, 30 or 60 minutes** of her speech. The more minutes, the more a voice should sound like her.",
+        "**Choose the voice** that says the lost words. There are six: Speech Model Creation has learned each from **0, 1, 5, 15, 30 or 60 minutes** of her speech. The more minutes, the more a voice should sound like her.",
         "**Listen** to the **restored recording**: the damaged recording in which the voice you have chosen says the lost words. Press **Play the damaged recording** and **Play the restored recording** to compare them.",
         "Press **Yes, again** to go round again with another voice or another recording, or **No, end**.",
-        "**The speaker** is always the woman who reads the LJ Speech audiobook: the App has learned **only her voice**. In a recording of somebody else the lost words would be said in her voice.",
+        "**The speaker** is always the same. The Speech Model Creation AIM only has data for the female voice of the LJ Speech audiobook. In a recording of somebody else the lost words would be said in her voice.",
         "**What not to expect**: the App does **not guess** the lost words, it must be told. The restored words may sound different from the rest of the recording. It works in **English**.",
         "Press **Stop** to end the App. **Nothing is kept**.",
         "At any time, type **Thalia, back to guide** in My Command to read this guide again, and **Thalia, back to app** to return to the App."

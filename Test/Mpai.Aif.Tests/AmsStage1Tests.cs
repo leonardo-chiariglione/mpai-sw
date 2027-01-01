@@ -351,14 +351,14 @@ public class AmsStage1Tests
 
     // The least time over every simple path of the map - by enumeration, not by the A* the
     // AIM uses - from a way point to another.
-    private static double BruteForce(Mpai.Cav.Map.RoadMap map, string from, string to)
+    private static double BruteForce(Mpai.Cav.Map.RoadMap map, string from, string to, string cameFrom)
     {
         var best = double.MaxValue;
         void Walk(string at, HashSet<string> seen, double time)
         {
             if (time >= best) return;
             if (at == to) { best = time; return; }
-            foreach (var s in map.Segments.Where(s => s.From == at && !seen.Contains(s.To)))
+            foreach (var s in map.Segments.Where(s => s.From == at && !seen.Contains(s.To) && !(at == from && s.To == cameFrom)))      // never straight back along the road it came by (2027-01-01)
             {
                 seen.Add(s.To);
                 Walk(s.To, seen, time + map.Length(s) / s.SpeedLimit);
@@ -397,7 +397,7 @@ public class AmsStage1Tests
                 .Select(s => map.Segments.First(g => g.From == (string)s!["WayPoint1ID"]! && g.To == (string)s["WayPoint2ID"]!)).ToList();
             // The CAV starts on SW00W10: the rest of the Route from W10.
             var rest = segments.Skip(1).ToList();
-            if (Math.Abs(map.TimeOf(rest) - BruteForce(map, "W10", destination)) < 1e-6) optimal++;
+            if (Math.Abs(map.TimeOf(rest) - BruteForce(map, "W10", destination, "W00")) < 1e-6) optimal++;
 
             var psp = new DrivePorts([(TimeSpan.Zero, AmsTypes.Map, 1, map.ToOfflineMapObject(0)),
                                       (TimeSpan.FromTicks(1), AmsTypes.Interaction, 1, rsp.Written.First(w => w.DataType == AmsTypes.Interaction).Json)]);

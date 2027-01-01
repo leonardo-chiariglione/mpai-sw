@@ -118,6 +118,9 @@ public sealed class RoadMap
         return FastestRoute(here.To, to) is { } rest ? [here, .. rest] : null;
     }
 
+    // Whether a Route goes back along a road it has just come by: where a street ends, there is no other way out of it.
+    public bool TurnsBack(IReadOnlyList<RoadSegment> route) => route.Zip(route.Skip(1)).Any(p => p.First.From == p.Second.To && p.First.To == p.Second.From);
+
     // THE ROUTE OF LEAST TIME between two way points: A* on the segments, each
     // costing its length over its speed limit; the heuristic the straight line at the
     // highest limit. Null where there is none.

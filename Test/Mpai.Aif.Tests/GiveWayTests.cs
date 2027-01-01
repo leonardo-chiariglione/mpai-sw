@@ -27,6 +27,17 @@ public class GiveWayTests
         Assert.Equal("", Who("T", East, South));                   // right into the side street crosses nobody
     }
 
+    // 2027-01-01: on the street that ends at the Square, facing it, the CAV told to go to the Stadium had to turn back along the street it was on.
+    [Fact]
+    public void WhereTheStreetEndsTheRouteTurnsBack()
+    {
+        var map = Map(); RoadSegment Road(string id) => map.Segments.First(s => s.Id == id);
+        Assert.True(map.TurnsBack(map.RouteFrom(Road("TS"), "E")!));       // into the end of the side street, then out of it again
+        Assert.False(map.TurnsBack(map.RouteFrom(Road("ST"), "E")!));      // turned round, no more
+        Assert.False(map.TurnsBack(map.RouteFrom(Road("AT"), "E")!));
+        foreach (var by in new[] { "Time", "Distance", "Turns" }) Assert.NotEqual("TA", RouteCriteria.Best(map, "T", "A", by, Road("AT"))?[0].Id);      // a place behind: not straight back
+    }
+
     [Fact]
     public void OutOfTheSideStreetBothDirectionsGoFirst()
     {

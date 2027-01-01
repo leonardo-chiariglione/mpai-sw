@@ -87,7 +87,10 @@ public static class RouteCriteria
         }
         var cost = new Dictionary<RoadSegment, double>(); var via = new Dictionary<RoadSegment, RoadSegment?>();
         var open = new PriorityQueue<RoadSegment, double>(); var done = new HashSet<RoadSegment>();
-        foreach (var s in map.Segments.Where(s => s.From == from)) { cost[s] = Cost(s, after); via[s] = null; open.Enqueue(s, cost[s]); }
+        // nor straight back along the segment the CAV is on, unless its street ends there (2027-01-01)
+        var outOf = map.Segments.Where(s => s.From == from).ToList();
+        if (after is not null && outOf.Any(s => s.To != after.From)) outOf.RemoveAll(s => s.To == after.From);
+        foreach (var s in outOf) { cost[s] = Cost(s, after); via[s] = null; open.Enqueue(s, cost[s]); }
         RoadSegment? last = null;
         while (open.TryDequeue(out var cur, out _))
         {

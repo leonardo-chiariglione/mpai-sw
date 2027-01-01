@@ -26,7 +26,7 @@ on Start:
 
     ask Controller to start
 
-    prompt "This App repairs damaged recordings: recordings of speech in which noise covers some of the words. It says the lost words again and puts them back in their place. The speaker is always the woman who reads the LJ Speech audiobook, because the App has learned only her voice."
+    prompt "This App repairs damaged recordings: recordings of speech in which noise covers some of the words. It says the lost words again and puts them back in their place. The Speech Model Creation AIM only has data for the female voice of the LJ Speech audiobook."
 
     loop until Stop:
 
@@ -46,7 +46,7 @@ on Start:
         acquire Texts (OSD-BTO-V1.5) = { "BasicTextObjectID": "DamagedSectionWords" }
 
         # --- the network that speaks the lost words ---
-        prompt "Now choose the voice that says the lost words. The voices differ in how many minutes of her speech they have listened to."
+        prompt "Now choose the voice that says the lost words. Speech Model Creation has learned each from a different number of minutes of her speech."
         acquire Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-01min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
              or Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-05min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
              or Voice (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "LJ-15min", "BasicSpeechObjectData": [ { "DataURI": "Apps/SRS/Files/voice/LJ-reader.wav" } ] }
