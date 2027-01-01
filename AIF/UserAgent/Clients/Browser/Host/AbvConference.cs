@@ -84,6 +84,6 @@ static class AbvConference
     }
 
     // The page of the conference for a person: what the iframe of Thalia shows. The name is the one registered with Thalia; the chair key only for the organiser.
-    public static string Page(string name, bool chair) =>
-        $"/abv/?name={Uri.EscapeDataString(name)}" + (chair && chairKey.Length > 0 ? "&chair=" + chairKey : "");
+    public static string Page(string name, string organisation, bool chair) =>
+        $"/abv/?name={Uri.EscapeDataString(name)}&org={Uri.EscapeDataString(organisation)}" + (chair && chairKey.Length > 0 ? "&chair=" + chairKey : "");
 }

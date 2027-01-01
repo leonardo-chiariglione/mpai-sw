@@ -23,7 +23,9 @@ public sealed class ParticipantClient : IDisposable
     private JsonObject? welcome;
     private readonly Dictionary<string, (JsonNode? Face, JsonNode? Body)> pictured = new(StringComparer.Ordinal);   // what the latest camera picture of each showed
 
-    public string Id { get; private set; } = "";
+    private readonly Dictionary<string, string> names = new(StringComparer.Ordinal);             // what to call each: the AVS says it; the identifier is shown to nobody
+
+    public string Id { get; private set; } = "";                                                 // given by the AVS at the welcome
     public string Language { get; private set; } = "auto";
     public bool AudioAccepted { get; set; }
     public double Level { get; private set; }
@@ -33,24 +35,24 @@ public sealed class ParticipantClient : IDisposable
     { this.page = page; this.avs = avs; this.services = services; }
 
     // Joins the conference for this participant, or says why not (to the page).
-    public static async Task<ParticipantClient?> Join(string root, Uri avsAddress, Link page, ClientServices services, string name, string avatar, string language, string? chairKey)
+    public static async Task<ParticipantClient?> Join(string root, Uri avsAddress, Link page, ClientServices services, string name, string organisation, string avatar, string language, string? chairKey)
     {
         var link = await Link.Connect(avsAddress);
-        var client = new ParticipantClient(page, link, services) { Id = name.Trim(), Language = language };
+        var client = new ParticipantClient(page, link, services) { Language = language };
         client.receiver = new Receiver(root, client.Render);
-        client.transmitter = new Transmitter(root, client.Id);
         var answered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _ = Task.Run(async () =>
         {
             await link.Receive(async message =>
             {
                 try { await client.FromAvs(message, answered); }
-                catch (Exception e) { Console.WriteLine("[ABV] client " + client.Id + ": " + e.Message); }
+                catch (Exception e) { Console.WriteLine("[ABV] client " + name.Trim() + ": " + e.Message); }
             }, sound => { page.SendSound(sound); return Task.CompletedTask; });                 // the speech of the others, as it is spoken
             answered.TrySetResult(false);
         });
-        link.Send(new JsonObject { ["t"] = "join", ["role"] = "participant", ["name"] = client.Id, ["avatar"] = avatar, ["chair"] = chairKey ?? "" });
+        link.Send(new JsonObject { ["t"] = "join", ["role"] = "participant", ["name"] = name.Trim(), ["organisation"] = organisation.Trim(), ["avatar"] = avatar, ["chair"] = chairKey ?? "" });
         if (await Task.WhenAny(answered.Task, Task.Delay(20000)) != answered.Task || !answered.Task.Result) { client.Dispose(); return null; }
+        client.transmitter = new Transmitter(root, client.Id);
         client.transmitter.Give(new TransmitterEvent(client.ToServer) { Model = avatar });                      // the introduction
         return client;
     }
@@ -63,12 +65,17 @@ public sealed class ParticipantClient : IDisposable
         {
             case "welcome":
                 welcome = message.DeepClone().AsObject();
+                Id = (string?)message["id"] ?? "";
                 page.Send(message.DeepClone());
                 answered.TrySetResult(true);
                 break;
             case "error":
                 page.Send(message.DeepClone());
                 answered.TrySetResult(false);
+                break;
+            case "people" when message["people"] is JsonArray people:
+                lock (gate) foreach (var p in people.OfType<JsonObject>()) if ((string?)p["id"] is { } who && (string?)p["name"] is { } called) names[who] = called;
+                Scene();
                 break;
             case "pav" when message["pav"] is JsonObject pav:
                 receiver.Receive(pav.DeepClone().AsObject(), (int?)message["seat"] ?? 9);
@@ -82,6 +89,8 @@ public sealed class ParticipantClient : IDisposable
                 break;
         }
     }
+
+    private string Called(string id) { lock (gate) return names.GetValueOrDefault(id, id); }
 
     // The rendering of one exchange of the receiver: the Portable Avatar that arrived, and the avatar as the Module now gives it.
     private async Task Render(JsonObject pav, int seat, JsonObject shown)
@@ -108,11 +117,11 @@ public sealed class ParticipantClient : IDisposable
         }
         if (Pav.TextOf(pav) is { } said)
         {
-            if (said.Typed) page.Send(new JsonObject { ["t"] = "chat", ["from"] = id, ["text"] = said.Words });
+            if (said.Typed) page.Send(new JsonObject { ["t"] = "chat", ["from"] = Called(id), ["text"] = said.Words });
             else if (id != Id && said.Language != "auto" && Language != "auto" && said.Language != Language)
             {
                 var words = await services.Translate(said.Words, said.Language, Language);
-                page.Send(new JsonObject { ["t"] = "subtitle", ["from"] = id, ["text"] = words ?? said.Words, ["lang"] = words is null ? said.Language : Language, ["translated"] = words is not null });
+                page.Send(new JsonObject { ["t"] = "subtitle", ["from"] = Called(id), ["text"] = words ?? said.Words, ["lang"] = words is null ? said.Language : Language, ["translated"] = words is not null });
             }
         }
     }
@@ -140,7 +149,7 @@ public sealed class ParticipantClient : IDisposable
     private void Scene()
     {
         JsonNode?[] list;
-        lock (gate) list = view.OrderBy(v => seats.TryGetValue(v.Key, out var s) ? s.Seat : 9).Select(v => (JsonNode?)v.Value.DeepClone()).ToArray();
+        lock (gate) list = view.OrderBy(v => seats.TryGetValue(v.Key, out var s) ? s.Seat : 9).Select(v => { var seen = v.Value.DeepClone(); seen["name"] = names.GetValueOrDefault(v.Key, v.Key); return (JsonNode?)seen; }).ToArray();
         page.Send(new JsonObject { ["t"] = "scene", ["you"] = Id, ["seats"] = new JsonArray(list) });
     }
 

@@ -373,15 +373,17 @@ async function addPerson(s) {
     p.shapes = faceShapes(av.group); p.bones = movingBones(av.group);
     p.group = av.group; p.jaws = av.jaws; p.typing = av.group.userData.typing; p.typeAmp = 0;
     if (typist) av.group.add(makeLaptop());
-    const el = document.createElement('div'); el.className = 'label'; el.textContent = s.id;
+    const el = document.createElement('div'); el.className = 'label'; el.textContent = called(s);
     p.label = new CSS2DObject(el); p.label.position.set(0, HEAD_LABEL, SEAT_FWD); av.group.add(p.label);
     p.group.visible = s.id !== you;
     scene3.add(av.group);
     placePerson(p);
   } catch (e) { console.warn('avatar not loaded', s.avatar, e); }
 }
+const called = s => s.name || s.id;      // the name is shown, the identifier never
 function placePerson(p) {
   const s = seats.find(x => x.id === p.id); if (!s) return;
+  if (p.label && p.label.element.textContent !== called(s)) p.label.element.textContent = called(s);      // another of the same name has come: the organisation is added
   p.face = s.face || null; p.body = s.body || null;
   p.chair.position.copy(toThree(s.x, s.y, s.z || 0)); p.chair.rotation.y = yawToRotY(s.yaw);
   if (!p.group) return;
@@ -400,7 +402,7 @@ function onScene(m) {
   updateListener();
   $('roster').innerHTML = '';
   for (const s of seats) {
-    const c = document.createElement('span'); c.className = 'chip' + (s.speaking ? ' sp' : '') + (s.id === you ? ' me' : ''); c.textContent = s.id;
+    const c = document.createElement('span'); c.className = 'chip' + (s.speaking ? ' sp' : '') + (s.id === you ? ' me' : ''); c.textContent = called(s);
     $('roster').appendChild(c);
   }
   for (const s of seats) updatePanner(s);
@@ -526,7 +528,7 @@ function start(name, avatar, withMic) {
   myName = name; myAvatar = avatar;
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
   ws = new WebSocket(`${proto}//${location.host}${at('ws')}`); ws.binaryType = 'arraybuffer';
-  ws.onopen = () => ws.send(JSON.stringify({ t: 'join', name, avatar, code: params.get('code') || ($('code') ? $('code').value.trim() : ''), lang: params.get('lang') || ($('lang') ? $('lang').value : 'auto'), chair: CHAIR_KEY }));
+  ws.onopen = () => ws.send(JSON.stringify({ t: 'join', name, organisation: params.get('org') || '', avatar, code: params.get('code') || ($('code') ? $('code').value.trim() : ''), lang: params.get('lang') || ($('lang') ? $('lang').value : 'auto'), chair: CHAIR_KEY }));
   ws.onclose = () => { if (conferenceOver) return; status('disconnected'); if (!joined) $('err').textContent = $('err').textContent || 'Could not connect.'; };
   ws.onmessage = async ev => {
     if (typeof ev.data !== 'string') {
@@ -593,7 +595,7 @@ function chairRoster(list) {
   for (const s of list) {
     if (s.id === you || s.id === 'Secretary') continue;
     const row = document.createElement('div'); row.className = 'crow';
-    const n = document.createElement('span'); n.textContent = s.id;
+    const n = document.createElement('span'); n.textContent = called(s);
     const b = document.createElement('button'); b.textContent = 'Ask to leave'; b.onclick = () => ws?.send(JSON.stringify({ t: 'remove', id: s.id }));
     row.append(n, b); box.appendChild(row);
   }

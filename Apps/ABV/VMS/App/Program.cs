@@ -19,6 +19,7 @@ if (folder is null) { Console.WriteLine("[VMS] the repository (AIMs/AMDs) was no
 var root = folder.FullName;
 
 const string Me = "Secretary";
+var names = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();          // what each participant is called, by the identifier of their Portable Avatars: the AVS says it
 var heard = Channel.CreateUnbounded<MeetingUtterance>();
 var link = await Link.Connect(new Uri(address));
 using var stop = new CancellationTokenSource();
@@ -43,8 +44,11 @@ var receiving = Task.Run(async () =>
                 introduction["AvatarOrAvatarID"] = new JsonArray(new JsonObject { ["Header"] = "OSD-B3O-V1.5", ["Basic3DModelObjectID"] = "Thalia" }, Me);
                 Send(introduction);
                 break;
+            case "people" when message["people"] is JsonArray people:
+                foreach (var p in people.OfType<JsonObject>()) if ((string?)p["id"] is { } known && (string?)p["name"] is { } called) names[known] = called;
+                break;
             case "pav" when message["pav"] is JsonObject pav && Pav.IdOf(pav) is var who && who != Me && Pav.TextOf(pav) is { } said:
-                heard.Writer.TryWrite(new MeetingUtterance(who, Text: said.Words));
+                heard.Writer.TryWrite(new MeetingUtterance(names.GetValueOrDefault(who, who), Text: said.Words));
                 break;
             case "error": Console.WriteLine("[VMS] " + (string?)message["text"]); stop.Cancel(); break;
             case "ended": stop.Cancel(); break;
@@ -79,9 +83,22 @@ async Task Speak(string json)
 
 var workflow = new Mpai.Wdl.WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "ABV", "VMS", "PAF-VMS.orch")));
 using var api = new ControllerApi(Path.Combine(root, "AIMs", "AMDs"), Path.Combine(root, "AIMs", "aim-settings.json"), store => new VmsProvider(store));
+// ONE THING SAID AT A TIME (2027-01-01: what was said while the Secretary was answering wiped the minutes). The Summary goes round inside the Module, and Summary Creation begins a new one where the
+// last has not come back; so what is said next waits here until the Summary with what was said before is out. The time limit is for a language model that does not answer.
+var written = new SemaphoreSlim(1, 1);
+async Task<MeetingUtterance?> Next(CancellationToken cancel)
+{
+    if (!await written.WaitAsync(TimeSpan.FromSeconds(60), cancel)) Console.WriteLine("[VMS] no Summary in 60 s: going on");
+    return await heard.Reader.ReadAsync(cancel);
+}
+void Written(string summary)
+{
+    link.Send(new JsonObject { ["t"] = "summary", ["summary"] = JsonNode.Parse(summary) });
+    if (written.CurrentCount == 0) written.Release();
+}
 var devices = new Mpai.Ua.DeviceRegistry()
-    .RegisterDevice("Participant", new ParticipantDevice(async cancel => await heard.Reader.ReadAsync(cancel)))
-    .RegisterDevice("Minutes", new SummaryDevice(summary => link.Send(new JsonObject { ["t"] = "summary", ["summary"] = JsonNode.Parse(summary) })))
+    .RegisterDevice("Participant", new ParticipantDevice(Next))
+    .RegisterDevice("Minutes", new SummaryDevice(Written))
     .RegisterDevice("Secretary", new SecretaryDevice(pav => { _ = Speak(pav); return Task.CompletedTask; }));
 try { await new Mpai.Ua.WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine("[VMS] " + line)).RunAsync(workflow, stop.Token); }
 catch (OperationCanceledException) { }

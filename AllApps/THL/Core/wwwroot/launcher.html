@@ -352,12 +352,27 @@ document.addEventListener('fullscreenchange', () => { const on = !!document.full
 
 // ---- the catalogue -----------------------------------------------------------------------------------------------------------------------------------
 // Drawn again only when something changed, so that an open "What its Module needs" stays open.
+// THALIA WAS UPDATED WHILE THIS PAGE WAS OPEN (2027-01-01): the page is the one of before, and may not know what the server now asks of it. It is said, and one press loads the new one: never by itself,
+// as it would take away the App or the form the person is in.
+let pageVersion = null;
+function updatedBar() {
+  const now = catalogue?.version; if (!now) return;
+  pageVersion ??= now;
+  if (now === pageVersion || $('#updated')) return;
+  const bar = document.createElement('div'); bar.id = 'updated'; bar.setAttribute('role', 'alert');
+  bar.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;display:flex;gap:14px;align-items:center;max-width:92vw;background:#ffd75e;color:#000;border:1px solid #6b5200;border-radius:10px;padding:12px 18px;font-size:17px;box-shadow:0 6px 22px rgba(0,0,0,.35)';
+  const words = document.createElement('span'); words.textContent = 'Thalia has been updated. Press Reload to use the new version; an App that is open will have to be started again.';
+  const go = document.createElement('button'); go.className = 'act'; go.textContent = 'Reload'; go.onclick = () => location.reload();
+  const later = document.createElement('button'); later.className = 'act secondary'; later.textContent = 'Later'; later.onclick = () => { bar.remove(); pageVersion = now; };
+  bar.append(words, go, later); document.body.appendChild(bar);
+}
 async function load() {
   let text;
   try { text = await (await fetch('/api/catalogue', { cache: 'no-store' })).text(); }
   catch { $('#notice').hidden = false; $('#notice').textContent = 'Thalia does not answer.'; return; }
   if (text === shown) { drawStage(); return; }
   shown = text; catalogue = JSON.parse(text);
+  updatedBar();
   // THL WEB (2026-12-04): this same page, in a browser on the internet: there is no window of Thalia to hide or close.
   $('#ret').hidden = !!catalogue.web;   // "Return to Windows" is the Thalia app's: never in Thalia-web, on any device (2026-12-23)
   if (catalogue.web) { $('#quit').textContent = 'Exit'; $('#quit').title = 'Leave Thalia: you are signed out'; }
@@ -1784,7 +1799,7 @@ function row(id, where, entry) {
       if (!r.ok) {
         const j = await r.json().catch(() => ({}));
         // an account registered with the email alone has no name yet: it is asked here, and the conference starts (2027-01-01, the user: "i am registered"; it only said to register)
-        if (j.needsName) { let close; close = openDialog(profileCard(await getProfile(), () => { close(); go.onclick(); }, 'The conference needs your name', j.error, true)); go.disabled = false; return; }
+        if (j.needsName) { let close; close = openDialog(profileCard(await getProfile(), () => { close(); go.onclick(); }, 'The conference needs your name', 'It is shown at the table, with your organisation where two have the same name. Asked once.', true)); go.disabled = false; return; }
         alert(j.error || 'The conference was not started.');
       }
       else if (!otherScreen()) stage(id, where);

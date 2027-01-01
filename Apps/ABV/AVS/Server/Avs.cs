@@ -26,9 +26,34 @@ public sealed class Avs : IDisposable
 
     private sealed class Member
     {
-        public required string Id; public required int Seat; public required Link Link; public bool Secretary, Chair;
+        public required string Id; public required Known Who; public required int Seat; public required Link Link; public bool Secretary, Chair;
         public JsonObject? Introduced;                                    // its Portable Avatar as the AVS gave it: model, room, seat
     }
+
+    // WHO A PARTICIPANT IS AND HOW THEY ARE CALLED ARE TWO THINGS (2027-01-01, the user: "the two must have different names - why? there are many john smiths"). The AVS gives everybody who joins an
+    // identifier, which is the Avatar ID of their Portable Avatars and is shown to nobody. The name is only shown. Two of the same name are told apart by the organisation, and where that is the same
+    // too, by a number. Everybody who has been in the conference stays in this list, so that a name in the minutes never comes to mean somebody else; who comes back gets their own again.
+    private sealed record Known(string Name, string Organisation, int Number);
+    private readonly List<Known> everyone = [];
+
+    private string Shown(Known who) => everyone.Count(k => Same(k.Name, who.Name)) < 2 ? who.Name
+        : who.Name + (who.Organisation.Length > 0 ? $" ({who.Organisation})" : "") + (who.Number > 1 ? $" {who.Number}" : "");
+    private static bool Same(string a, string b) => a.Equals(b, StringComparison.OrdinalIgnoreCase);
+
+    private Known Meet(string name, string organisation)
+    {
+        var alike = everyone.Where(k => Same(k.Name, name) && Same(k.Organisation, organisation)).ToList();
+        if (alike.FirstOrDefault(k => members.All(m => m.Who != k)) is { } back) return back;
+        var who = new Known(name, organisation, alike.Count + 1);
+        everyone.Add(who);
+        return who;
+    }
+
+    // The names to show, by identifier: to everybody, whenever somebody joins (a name that was alone may no longer be).
+    private JsonObject Names() => new()
+    {
+        ["t"] = "people", ["people"] = new JsonArray(members.Select(m => (JsonNode?)new JsonObject { ["id"] = m.Id, ["name"] = Shown(m.Who) }).ToArray())
+    };
 
     private readonly object gate = new();
     private readonly List<Member> members = [];
@@ -139,23 +164,25 @@ public sealed class Avs : IDisposable
         if (name.Length is 0 or > 40 || name.Any(ch => !(char.IsLetterOrDigit(ch) || ch is ' ' or '_' or '-' or '\'' or '.'))) return Refuse("the name is 1-40 letters, digits, space, ', ., - or _");
         if (!secretary && name.Equals(SecretaryId, StringComparison.OrdinalIgnoreCase)) return Refuse("that name is the secretary's");
         if (!secretary && !avatars.Contains((string?)message["avatar"] ?? "")) return Refuse("unknown avatar");
+        var organisation = new string([.. ((string?)message["organisation"] ?? "").Where(ch => char.IsLetterOrDigit(ch) || " _-'.&,/+".Contains(ch))]).Trim();
+        if (organisation.Length > 60) organisation = organisation[..60].Trim();
         lock (gate)
         {
-            if (members.Any(m => m.Id.Equals(name, StringComparison.OrdinalIgnoreCase))) return Refuse("name taken");
             // At a table of five, the second to come sits across the first, the third beside them: everybody has two others in front of them.
             var free = secretary ? [SecretarySeat] : new[] { 0, 2, 3, 1 }.Where(s => members.All(m => m.Seat != s)).ToList();
             if (free.Count == 0) return Refuse("the meeting is full");
             var key = (string?)message["chair"] ?? "";
             var chair = !secretary && chairKey.Length > 0 && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(key), Encoding.UTF8.GetBytes(chairKey)) && !members.Any(m => m.Chair);
-            var me = new Member { Id = name, Seat = free[0], Link = link, Secretary = secretary, Chair = chair };
+            var me = new Member { Id = secretary ? SecretaryId : "P-" + Guid.NewGuid().ToString("N")[..12], Who = secretary ? new Known(SecretaryId, "", 1) : Meet(name, organisation), Seat = free[0], Link = link, Secretary = secretary, Chair = chair };
             members.Add(me);
             link.Send(new JsonObject
             {
                 ["t"] = "welcome", ["id"] = me.Id, ["seat"] = me.Seat, ["fov"] = Fov, ["minutes"] = MinutesText(), ["chair"] = me.Chair, ["secretary"] = SecretaryOn, ["title"] = Title
             });
+            ToAll(Names());
             foreach (var other in members.Where(m => m != me && m.Introduced is not null))             // the newcomer learns who is there
                 link.Send(new JsonObject { ["t"] = "pav", ["seat"] = other.Seat, ["pav"] = other.Introduced!.DeepClone() });
-            Console.WriteLine($"[ABV] {me.Id} joins at seat {me.Seat}");
+            Console.WriteLine($"[ABV] {Shown(me.Who)} joins at seat {me.Seat}");
             return me;
         }
     }
@@ -197,7 +224,7 @@ public sealed class Avs : IDisposable
             if (Pav.TextOf(pav) is { } said && !from.Secretary && SecretaryOn)
             {
                 lastText = Environment.TickCount64;
-                if (!members.Any(m => m.Secretary)) { lines.Add($"{from.Id}: {said.Words}"); ToAll(new JsonObject { ["t"] = "minutes", ["text"] = MinutesText() }); }
+                if (!members.Any(m => m.Secretary)) { lines.Add($"{Shown(from.Who)}: {said.Words}"); ToAll(new JsonObject { ["t"] = "minutes", ["text"] = MinutesText() }); }
             }
             foreach (var to in members)
             {
@@ -218,7 +245,7 @@ public sealed class Avs : IDisposable
     private void Leave(Member who)
     {
         lock (gate) members.Remove(who);
-        Console.WriteLine($"[ABV] {who.Id} leaves");
+        Console.WriteLine($"[ABV] {Shown(who.Who)} leaves");
         ToAll(new JsonObject { ["t"] = "left", ["id"] = who.Id });
     }
 

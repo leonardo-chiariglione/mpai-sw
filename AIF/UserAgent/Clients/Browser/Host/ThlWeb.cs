@@ -166,7 +166,7 @@ static class ThlWeb
                 {
                     if (failed is null && !AbvConference.Running) { person.Runs.TryRemove(id, out _); continue; }      // the conference has been closed: the App is not running any more
                     var pr = ProfileOf(ctx); var who = $"{(string?)pr["first"]} {(string?)pr["last"]}".Trim();
-                    var run = RunJson(id, failed ?? "running", failed is null ? AbvConference.Page(who, id == "AVS") : null);
+                    var run = RunJson(id, failed ?? "running", failed is null ? AbvConference.Page(who, (string?)pr["organisation"] ?? "", id == "AVS") : null);
                     if (id == "AVS") run["mine"] = person.Email is not null && person.Email == AbvConference.OrganiserEmail;
                     runs.Add((JsonNode)run);
                 }
@@ -200,6 +200,16 @@ static class ThlWeb
             return Results.Ok();
         });
 
+        // WHICH THALIA THIS IS (2027-01-01, the user met an old page with a new server: "this is cryptic"): this program and the page it gives. A page that finds another than it began with says so.
+        var launcher = Path.Combine(screen, "launcher.html");
+        (DateTime At, string Text) version = default;
+        string Version()
+        {
+            var at = File.GetLastWriteTimeUtc(launcher);
+            if (version.Text is null || version.At != at)
+                version = (at, typeof(ThlWeb).Module.ModuleVersionId.ToString("N")[..12] + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(launcher)))[..12]);
+            return version.Text;
+        }
         app.MapGet("/api/catalogue", async Task<IResult> (HttpContext ctx) =>
         {
             var who = await SignedIn(ctx);
@@ -251,7 +261,7 @@ static class ThlWeb
             return Results.Json(new JsonObject
             {
                 ["machine"] = new JsonObject { ["os"] = "", ["arch"] = "", ["gpu"] = "" },
-                ["profile"] = "remote", ["web"] = true, ["here"] = Here(ctx),
+                ["profile"] = "remote", ["web"] = true, ["here"] = Here(ctx), ["version"] = Version(),
                 ["account"] = new JsonObject { ["required"] = true, ["signedIn"] = who is not null, ["email"] = ctx.Request.Cookies[EmailCookie] ?? "" },
                 ["mas"] = $"https://{ctx.Request.Host.Host}/", ["masProblem"] = problem, ["apps"] = items, ["running"] = running
             });
@@ -673,7 +683,7 @@ static class ThlWeb
             if (AbvApps.Contains(id))
             {
                 var pr = ProfileOf(ctx); var who = $"{(string?)pr["first"]} {(string?)pr["last"]}".Trim();
-                if (who.Length == 0) return Results.Json(new { error = "The conference shows your name at the table: give your first name, last name and organisation.", needsName = true }, statusCode: 400);
+                if (who.Length == 0) return Results.Json(new { error = "The conference needs your first name, last name and organisation. Press OK, then F5 to load the new version of Thalia, then Start again: a form will open where you can give them.", needsName = true /* shown only by a page older than the form */ }, statusCode: 400);
                 if (id == "AVS")
                 {
                     var (ok, text) = await AbvConference.Organise(root, who, w.Person.Email);
@@ -681,7 +691,7 @@ static class ThlWeb
                 }
                 else if (!(await AbvConference.State()).Open) return Results.Json(new { error = "No conference is open now: its organiser runs the Avatar Conference Server first." }, statusCode: 409);
                 w.Person.Runs[id] = null;
-                return Results.Json(RunJson(id, "running", AbvConference.Page(who, id == "AVS")));
+                return Results.Json(RunJson(id, "running", AbvConference.Page(who, (string?)pr["organisation"] ?? "", id == "AVS")));
             }
             if (id != "TEC")
             {

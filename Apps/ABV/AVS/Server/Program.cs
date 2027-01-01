@@ -212,7 +212,7 @@ app.Map("/ws", async context =>
                     try
                     {
                         var lang = (string?)json["lang"] ?? "auto";
-                        client = await ParticipantClient.Join(root, avsAddress, page, services, (string?)json["name"] ?? "", (string?)json["avatar"] ?? "",
+                        client = await ParticipantClient.Join(root, avsAddress, page, services, (string?)json["name"] ?? "", (string?)json["organisation"] ?? "", (string?)json["avatar"] ?? "",
                                                               languages.Contains(lang) ? lang : "auto", (string?)json["chair"]);
                         if (client is not null) { clients[client] = true; if (client.Language != "auto" && clients.Keys.Any(c => c.Language != "auto" && c.Language != client.Language)) _ = subtitles.Start(); }
                     }
