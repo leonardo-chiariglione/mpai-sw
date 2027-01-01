@@ -464,6 +464,8 @@ public sealed partial class AUserAgent
         target ??= all.FirstOrDefault(r => Seats(r).Count > 0 && (string?)r["BuildingName"] is { Length: > 0 } b && said.Contains(b, StringComparison.OrdinalIgnoreCase));
         if (target is null && said.Contains("sofa")) target = all.FirstOrDefault(r => (string?)r["Kind"] == "living");
         target ??= all.FirstOrDefault(r => Seats(r).Count > 0 && ((string?)r["Room"] == from || Seats(r).Any(q => (string?)q["id"] == from)));
+        var beside = seatId is null ? await BesideWhomAsync(said) : null;
+        if (beside is { At.In: { } there } && all.FirstOrDefault(r => (string?)r["Room"] == RoomOf(there) && Seats(r).Count > 0) is { } theirs) target = theirs;
         if (target is null) { NotDone("Where shall I sit? Say for example: sit down in the living room."); return false; }
         var name = ((string?)target["Name"] ?? "room").ToLowerInvariant();
         // THE HUMAN'S OWN CHAIR (the one behind the desk) is taken only when the human asks for it.
@@ -481,11 +483,11 @@ public sealed partial class AUserAgent
         if (seat is null) { NotDone($"There is no free seat in the {name}."); return false; }
         var id = (string)seat["id"]!;
         var yaw = (double)seat["yaw"]!;
-        // "next to me" (2026-12-29: the first free seat was taken, wherever it was): of the free seats, the one nearest the human
-        if (seatId is null && System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(next to|beside|close to|near) me\b") && await HumanAsync() is { } by)
+        // "next to me" (2026-12-29: the first free seat was taken, wherever it was): of the free seats, the one beside whom it is to sit by, else the nearest
+        if (beside is { } by)
         {
-            double Away(JsonObject q) => Math.Sqrt(Math.Pow((double)q["x"]! - by.X, 2) + Math.Pow((double)q["y"]! - by.Y, 2));
-            seat = seats.Where(q => (string?)q["id"] == from || Free(q)).OrderBy(Away).FirstOrDefault() ?? seat;
+            seats = FromBeside(seats, by.At.X, by.At.Y, by.At.Yaw).ToList();
+            seat = seats.FirstOrDefault(q => (string?)q["id"] == from || Free(q)) ?? seat;
             id = (string)seat["id"]!;
             yaw = (double)seat["yaw"]!;
         }
@@ -521,7 +523,12 @@ public sealed partial class AUserAgent
         if (r.Http is < 200 or >= 300) return NotDone($"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
         if (!await ShownAsync($"sit in the {name}", Check.AtAsync(id))) return false;
         if (IsSeatOfAMeetingRoom(id)) lastSeat = id;
-        Did($"I am sitting in the {name}.");
+        if (beside is { } neighbour && await SelfAsync() is { } now)
+        {
+            var apart = now.From(neighbour.At.X, neighbour.At.Y);
+            Did(apart <= Adjoining ? $"I am sitting next to {neighbour.Name}." : $"The nearest free seat is {Math.Round(apart):0} m from {neighbour.Name}: I am sitting there.");
+        }
+        else Did($"I am sitting in the {name}.");
         return true;
     }
 

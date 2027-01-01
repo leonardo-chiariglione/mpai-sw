@@ -188,3 +188,10 @@ N108e	-		Pete, return to the MMM meeting room.	instruct	Pete: go to > MMM meetin
 N108f	-		Pete, return to the meeting room.	instruct	Pete: go to > meeting room	
 N108g	-		Leo, take me to my studio.	instruct	Leo: go to > Leo's studio	
 N108h	-		Pete, take the car to the Theatre.	instruct	Pete: take > car to the Theatre	
+S1	-		Anna, sit down next to me	instruct	Anna: sit	
+S2	-		Anna, sit beside me.	instruct	Anna: sit	
+S3	-		Anna, take a seat next to Pete	instruct	Anna: sit	
+S4	-		Anna, come to the theatre and sit next to me	instruct	Anna: go to > theatre; Anna: sit	1<2
+S5	-		Pete and Anna, sit down next to me	instruct	Pete: sit; Anna: sit	
+S6	-		Anna, would you sit by me?	request	Anna: sit	
+S7	-		Anna, sit down next to me in the auditorium	instruct	Anna: sit	

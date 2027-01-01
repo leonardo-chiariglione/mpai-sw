@@ -265,6 +265,19 @@ public sealed partial class AUserAgent
                 return true;
             case "wait": Say("A-User", "All right: I am waiting."); return true;
             case "sit" or "sit in":
+                // BESIDE SOMEBODY (2027-01-01: told "sit down next to me" from the foyer, with its human in the auditorium, it asked where): the room is that of whom it is to sit beside
+                var whom = await BesideWhomAsync(p.Words);
+                if (whom is { } beside_)
+                {
+                    if (beside_.At.In is not { } theirs || !(await PlanAsync()).Any(r => (string?)r["Room"] == RoomOf(theirs) && r["Seats"] is JsonArray { Count: > 0 })) { NotDone($"There are no seats where {(beside_.Name == "you" ? "you are" : beside_.Name + " is")}."); return true; }
+                    if (await SeatedAsync() is not null && await SelfAsync() is { } own && own.From(beside_.At.X, beside_.At.Y) <= Adjoining) { Say("A-User", $"I am already sitting next to {beside_.Name}."); return true; }
+                    Propose($"sit down next to {beside_.Name}", async () =>
+                    {
+                        try { if (await ToPlaceAsync(RoomOf(theirs), false)) await SitAsync(p.Words.ToLowerInvariant()); }
+                        catch (Exception e) { NotDone($"I could not sit: {e.Message}"); }
+                    });
+                    return true;
+                }
                 if (await SeatedAsync() is { } seat && (target.Length == 0 || await SittingRoomAsync(target) is not { } wanted || wanted == RoomOf(seat))) { Say("A-User", "I am already sitting."); return true; }
                 var sitsIn = target.Length > 0 ? await SittingRoomAsync(target) : null;
                 Propose(Regex.Replace(p.Words, @"\b(me|my)\b", x => x.Value.ToLowerInvariant() == "me" ? "you" : "your", RegexOptions.IgnoreCase), async () =>
@@ -317,6 +330,24 @@ public sealed partial class AUserAgent
             return true;
         }
         return false;
+    }
+
+    // Beside whom the words say to sit: its human ("me", or its name) or a Persona of that name, and where that one is; null when they say nobody ("by the door").
+    private async Task<(string Name, Pov At)?> BesideWhomAsync(string words)
+    {
+        if (Regex.Match(words, @"\b(?:next to|beside|close to|near|by|with) (?<who>\p{L}+)", RegexOptions.IgnoreCase) is not { Success: true } q) return null;
+        var who = q.Groups["who"].Value;
+        if (who.Equals("me", StringComparison.OrdinalIgnoreCase) || who.Equals(HName, StringComparison.OrdinalIgnoreCase)) return await HumanAsync() is { } human ? ("you", human) : null;
+        if (who.Equals(Self, StringComparison.OrdinalIgnoreCase) || (await ItemsAsync()).FirstOrDefault(t => IsNamed(t, who)) is not { } other) return null;
+        return await PovOfAsync(other.ID) is { } at ? (char.ToUpperInvariant(who[0]) + who[1..], at) : null;
+    }
+    private const double Adjoining = 1.5;      // metres: the seat beside another
+    // THE SEATS FROM THE NEAREST ON: one at the side comes before one in front or behind as near, since beside is at the side.
+    public static IEnumerable<JsonObject> FromBeside(IEnumerable<JsonObject> seats, double x, double y, double yaw)
+    {
+        var a = yaw * Math.PI / 180;
+        double Away(JsonObject q) { var (dx, dy) = ((double)q["x"]! - x, (double)q["y"]! - y); return Math.Abs(Math.Cos(a) * dx + Math.Sin(a) * dy) + 2 * Math.Abs(-Math.Sin(a) * dx + Math.Cos(a) * dy); }
+        return seats.OrderBy(Away);
     }
 
     // The room behind the front door of the home it is in; null when it is in none.
