@@ -1396,7 +1396,22 @@ public sealed class MInstance
             }
             return false;
         }
-        var scene = things.Where(t => (Inside(t) || ThroughADoor(t) || DoorOfIt(t) || looksOut && Outdoors(t)) && Knows(source, (string)t["ID"]!) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
+        // ...AND WHO IS SEEN FROM OUTSIDE, IN THE ROOM BEHIND AN OPEN FRONT DOOR (2027-01-01: Leo stood in front of the entrance door and did not see Pete come through the hall): the person whose
+        // Persona is on the Square near the door, or on its doorstep. Not an A-User: it takes the owner's Right (as in SeenThroughADoor).
+        var looksInto = new HashSet<string>(StringComparer.Ordinal);
+        if ((c.At == "MVS" || c.At!.EndsWith("-Doorstep", StringComparison.Ordinal)) && processes.GetValueOrDefault(source) is { Kind: "User", Autonomous: false }
+            && things.FirstOrDefault(t => (string?)t["Kind"] == "Persona" && items.GetValueOrDefault((string)t["ID"]!)?.Holder == source && Inside(t)) is { } body)
+            foreach (var t in things.Where(t => (string?)t["Kind"] == "Door"))
+                if (items.GetValueOrDefault((string)t["ID"]!) is { Location: "MVS", Leads: { } room } door && (string?)door.Properties.GetValueOrDefault("OpenState") != "Closed"
+                    && Math.Sqrt(Math.Pow((double)t["X"]! - (double)body["X"]!, 2) + Math.Pow((double)t["Y"]! - (double)body["Y"]!, 2)) <= LookInReach) looksInto.Add(room);
+        bool Indoors(JsonObject t)
+        {
+            if (looksInto.Count == 0 || (string?)t["Kind"] is "Speech" or "Audio" or "Door" or "Location" or "Screen") return false;
+            var at = (string?)t["At"];
+            for (var depth = 0; depth < 4 && at is not null; depth++, at = items.GetValueOrDefault(at)?.Location) if (looksInto.Contains(at)) return true;      // a seat of it too
+            return false;
+        }
+        var scene = things.Where(t => (Indoors(t) || (Inside(t) || ThroughADoor(t) || DoorOfIt(t) || looksOut && Outdoors(t)) && Knows(source, (string)t["ID"]!)) && (bool?)t["Perceptible"] != false && ((string?)t["Kind"] != "Speech" || (bool?)t["Streaming"] == true || (t["End"]?.GetValue<long>() ?? 0) >= heardSince)).Select(t => (JsonNode)t.DeepClone()).ToArray();
         var item = new JsonObject
         {
             ["ItemName"] = $"Scene-{c.At}", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID,
@@ -1460,6 +1475,7 @@ public sealed class MInstance
         return Ok(200, service, new Complements { With = GrantAll(with.Where(i => i != avatar).ToList(), source, source) });
     }
 
+    public const double LookInReach = 12;     // metres: how near an open front door a person on the Square sees into the room behind it
     public const double DoorReach = 2.5;      // metres: how near a Persona is to a door it opens
 
     // The speed of a walk an Animation Stream makes, metres a second.

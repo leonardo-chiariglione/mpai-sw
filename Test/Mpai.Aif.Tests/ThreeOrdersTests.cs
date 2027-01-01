@@ -50,6 +50,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         private Task pump = Task.CompletedTask;
         public Func<HttpRequestMessage, bool>? Pretend;      // an answer of done to what is not done (StepCheckTests)
         public AUserAgent AnnaAgent = null!, PeteAgent = null!;
+        public MmmClient LeoClient = null!;      // the H-User's own Process: what Leo sees
 
         private static JsonObject Profile(string user, string choice, JsonObject? account = null)
         {
@@ -88,6 +89,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
                 mine = r.Tokens[Leo];                     // the H-User's token changes at each Register
                 Assert.Equal(200, (await new MmmClient(a.http, user, r.Tokens[user]).PerformAsync("MM-Add", Uc2.C($"{user}-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-" + user, x, 0)))).Http);
             }
+            a.LeoClient = new MmmClient(a.http, Leo, mine);
             await services.PumpAsync();
             await a.PlaceAsync(Anna, Hall);
             if (!annaInHall) await a.PlaceAsync(Anna, "Apt-Living");

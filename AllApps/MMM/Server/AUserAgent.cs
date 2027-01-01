@@ -842,6 +842,16 @@ public sealed partial class AUserAgent
             var arrives = point is null ? await FreeAsync(location, centre.X, centre.Y) : (centre.X, centre.Y);
             var attitude = DoorUseCase.Attitude($"SA-go-{User}-{++made}", point is { } p ? p.X - centre.X : arrives.Item1 - centre.X, point is { } q ? q.Y - centre.Y : arrives.Item2 - centre.Y, 0);
             var (tx, ty) = point ?? arrives;
+            // ON FOOT IT GOES ROUND WHO STANDS AT THE DOOR (2027-01-01: Leo stood in front of the entrance door and Pete walked through him): the free place nearest to where it was to pass
+            if (onFoot && point is not null && (await PovsAsync((await ItemsAsync()).Where(t => t.ID != Persona && t.Kind == "Persona"))).Any(o => o.At.From(tx, ty) < 0.9))
+            {
+                var round = await FreeAsync(location, tx, ty);
+                if (Math.Abs(round.X - tx) + Math.Abs(round.Y - ty) < 2.5)
+                {
+                    (tx, ty) = round;
+                    attitude = DoorUseCase.Attitude($"SA-go-{User}-{made}", tx - centre.X, ty - centre.Y, 0);
+                }
+            }
             if (onFoot && before is var (bx, by) && Math.Abs(tx - bx) + Math.Abs(ty - by) > 0.05) heading = MInstance.Heading(tx - bx, ty - by);
             if (onFoot) attitude["Orientation"]!["Orientation"] = new JsonArray(heading, 0.0, 0.0);
             before = (tx, ty);
