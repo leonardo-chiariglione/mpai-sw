@@ -15,24 +15,21 @@ namespace Mpai.RcaWeb.Aes;
 
 // ADD EMOTION TO SPEECH, THE USER AGENT, IN A BROWSER (2026-12-30). As the App of this computer (Apps/CAE/AES/App), it runs the Workflow Description AES.orch against ONE Module,
 // 1CAE-AES-V2.5-I01, held by the Controller of MPAI as a Service, and supplies only devices: the speech (recorded, or a WAV file), the emotion chosen, and what plays the result. It
-// names no AIM. The workflow goes round until it is stopped: the page stops it when it has the speech with the emotion. The ready-made samples are the App's Files, played at once.
+// names no AIM. The workflow goes round until it is stopped: the page stops it when it has the speech with the emotion. The speech is the App's sentence or one's own.
 public partial class AesShell : ComponentBase
 {
     [Inject] private HttpClient Http { get; set; } = default!;
     [Inject] private IJSRuntime Js { get; set; } = default!;
-
-    private static readonly (string Label, string File)[] Samples =
-        [("No emotion (the original)", "original"), ("Happiness", "happiness"), ("Anger", "anger"), ("Sadness", "sadness")];
 
     private static readonly (string Category, string Label)[] Emotions =
         [("HAPPINESS", "Happiness"), ("ANGER", "Anger"), ("SADNESS", "Sadness"), ("FEAR", "Fear"), ("DISGUST", "Disgust"), ("CALMNESS", "Calmness"), ("HURT", "Hurt"),
          ("PRIDE/SHAME", "Pride or shame"), ("RETROSPECTION", "Retrospection")];
 
     private static readonly TimeSpan Longest = TimeSpan.FromMinutes(5);
-    private string said = "Listen to a sample, or give your own sentence, choose the emotion and press Add the emotion.";
+    private string said = "Choose our sentence or give yours, choose the emotion and press Add the emotion.";
     private string name = "Add Emotion to Speech", what = "";
     private List<string> manual = [];
-    private bool busy, recording;
+    private bool busy, recording, ours;              // ours: the speech is the App's sentence, not the person's
     private string emotion = "HAPPINESS", resultOf = "";
     private double degree = 0.8;
     private string? own, ownListen, result;           // own: the Speech Object given to the Module
@@ -60,12 +57,24 @@ public partial class AesShell : ComponentBase
     private void SetDegree(ChangeEventArgs e) { if (double.TryParse(e.Value?.ToString(), CultureInfo.InvariantCulture, out var d)) degree = d; }
 
     // The person's speech, as a WAV file in a Speech Object.
-    private void Keep(byte[] pcm16k)
+    private void Keep(byte[] pcm16k, bool given = false)
     {
+        ours = given;
         own = SpeechWav.AsWav(MpaiJson.ToJson(SpeechPackaging.FromPcm16k(pcm16k, "en")));
         ownListen = SpeechWav.ToWav(own) is { } wav ? "data:audio/wav;base64," + Convert.ToBase64String(wav) : null;
         result = null;
-        said = "Your sentence is ready. Choose the emotion and press Add the emotion.";
+        said = (given ? "Our" : "Your") + " sentence is ready. Choose the emotion and press Add the emotion.";
+    }
+
+    // THE APP'S SENTENCE (2027-01-01): its speech without emotion, a file of the App; what is done to it is done now, as to the person's own - nothing of it is ready-made
+    private async Task OurSentence()
+    {
+        try
+        {
+            if (SpeechWav.Pcm16kMono(await Http.GetByteArrayAsync("api/aes/listen/original")) is { Length: > 0 } pcm) Keep(pcm, true);
+            else said = "Our sentence could not be read.";
+        }
+        catch (HttpRequestException x) { said = "Our sentence could not be fetched: " + x.Message; }
     }
 
     private async Task Record()
@@ -123,7 +132,7 @@ public partial class AesShell : ComponentBase
             if (given is not null && SpeechWav.ToWav(given) is { } wav)
             {
                 result = "data:audio/wav;base64," + Convert.ToBase64String(wav); resultOf = label.ToLowerInvariant();
-                said = $"Here is your sentence with {resultOf}, in {clock.Elapsed.TotalSeconds:0} seconds.";
+                said = $"Here is {(ours ? "our" : "your")} sentence with {resultOf}, in {clock.Elapsed.TotalSeconds:0} seconds.";
             }
             else said = "The emotion could not be added. " + problem;
         }

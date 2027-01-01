@@ -15,32 +15,24 @@
   <div class="cols">
   <div class="main">
     <div class="own">
-      <h2>1. Listen to the examples</h2>
-      <p class="note">“Nor is Mr. Quilter's manner less interesting than his matter.”</p>
-      <div class="voice"><b>The sentence, with no emotion</b><audio controls preload="none" src="api/sme/listen/original"></audio></div>
-      @foreach (var x in Examples)
-      {
-        <div class="voice">
-          <b>@x.Label</b>
-          <div>the model: <audio controls preload="none" src="@($"api/sme/listen/model-{x.File}")"></audio></div>
-          <div>the sentence with its emotion: <audio controls preload="none" src="@($"api/sme/listen/{x.File}")"></audio></div>
-        </div>
-      }
-    </div>
-
-    <div class="own">
-      <h2>2. Give your own sentence</h2>
+      <h2>1. Choose the speech</h2>
+      <p>Our sentence, “Nor is Mr. Quilter's manner less interesting than his matter”, or a sentence of yours.</p>
       <div class="picks">
+        <button class="act @(ours ? "on" : "")" disabled="@Busy" @onclick="OurSentence">Our sentence</button>
         @if (recording == "sentence") { <button class="act go" @onclick="StopRecording">Cancel recording</button> }
-        else { <button class="act" disabled="@Busy" @onclick="() => Record(false)">Record a sentence</button> }
+        else { <button class="act" disabled="@Busy" @onclick="() => Record(false)">Record your sentence</button> }
         <label class="act">Your file (WAV)...<InputFile OnChange="e => Chosen(e, false)" accept=".wav" disabled="@Busy" /></label>
       </div>
-      @if (speech.Listen is { } s) { <audio controls preload="none" src="@s" @key="@s"></audio> }
-      <p class="note">One sentence in English, without emotion, a few seconds long (a WAV file of at most 1 MB). The recording ends when you stop speaking.</p>
+      @if (speech.Listen is { } s)
+      {
+        <p><b>@(ours ? "Our sentence" : "Your sentence"), as it is now:</b></p>
+        <audio controls preload="none" src="@s" @key="@s"></audio>
+      }
+      <p class="note">Your own: one sentence in English, without emotion, a few seconds long (a WAV file of at most 1 MB). The recording ends when you stop speaking.</p>
     </div>
 
     <div class="own">
-      <h2>3. Give the model, a sentence with a clear emotion</h2>
+      <h2>2. Give the model, a sentence with a clear emotion</h2>
       <div class="picks">
         <select value="@picked" disabled="@Busy" @onchange="PickModel">
           <option value="">Choose a ready model...</option>
@@ -54,17 +46,17 @@
     </div>
 
     <div class="own">
-      <h2>4. Speak your sentence with the model's emotion</h2>
+      <h2>3. Speak the sentence with the model's emotion</h2>
       <div class="picks">
         <label>How strong: @((degree * 100).ToString("0"))%
           <input type="range" min="0.1" max="1" step="0.1" value="@degree.ToString(System.Globalization.CultureInfo.InvariantCulture)" disabled="@Busy" @onchange="SetDegree" />
         </label>
         <button class="act go" disabled="@(Busy || speech.Object is null || model.Object is null)" @onclick="SpeakAsync">@(busy ? "Please wait..." : "Speak with its emotion")</button>
       </div>
-      <p class="note">The first time takes about a minute.</p>
+      <p class="note">The sentence is spoken again when you press the button. The first time takes about a minute.</p>
       @if (result is not null)
       {
-        <p><b>Your sentence with the emotion of the model</b></p>
+        <p><b>@(ours ? "Our sentence" : "Your sentence") with the emotion of the model</b></p>
         <audio controls autoplay src="@result" @key="@result"></audio>
         <p><a href="@result" download="speech-with-emotion.wav">speech-with-emotion.wav</a></p>
       }

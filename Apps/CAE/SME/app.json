@@ -3,10 +3,10 @@
     "Description": "**Speak Model with Emotion** gives a sentence spoken in a flat voice the **emotion of another sentence**, the **model**, with a neural network (**IndexTTS 2.5**) that speaks your words again. You hear your sentence again with the emotion of the model, and you can try **other models** as many times as you like. It is a **demonstration**: it takes the emotion of the model, not its voice or its words, and **you should not expect too much** from the result.",
     "WhatItDoes": "**Speak Model with Emotion** gives a sentence spoken in a flat voice the **emotion of another sentence**, the **model**, with a neural network (**IndexTTS 2.5**) that speaks your words again. You hear your sentence again with the emotion of the model, and you can try **other models** as many times as you like. It is a **demonstration**: it takes the emotion of the model, not its voice or its words, and **you should not expect too much** from the result.",
     "WebManual": [
-        "**Listen** to the examples: one sentence without emotion, then for **happiness**, **anger** and **sadness** the **model** and the same sentence with the model's emotion. They are ready: just press play.",
-        "To use **your own** sentence, press **Record a sentence** and say it in **English** without emotion, or give **Your file (WAV)**, of at most 1 MB.",
+        "Choose the **speech**: press **Our sentence** to use the one we give you, which has no emotion, or use a sentence of **your own**.",
+        "For **your own**, press **Record your sentence** and say it in **English** without emotion, or give **Your file (WAV)**, of at most 1 MB.",
         "Give the **model**, a sentence spoken with a **clear emotion**: **Choose a ready model**, press **Record a model**, or give **Your model (WAV)**, of at most 1 MB.",
-        "Set **how strong** the emotion is and press **Speak with its emotion**. The first time takes about a minute; later a few seconds.",
+        "Set **how strong** the emotion is and press **Speak with its emotion**. The sentence is spoken again **at that moment**, ours as yours. The first time takes about a minute; later a few seconds.",
         "**Play** the result, or take it as a file.",
         "**The method**: the App **recognises your words** and a neural network (**IndexTTS 2.5**) **speaks them again** in a copy of your voice, taking the emotion from the **model's voice**.",
         "**What to expect**: a new performance, not your recording: the timing and the melody change and a word wrongly recognised is wrongly spoken. A weak or noisy model gives a poor result.",

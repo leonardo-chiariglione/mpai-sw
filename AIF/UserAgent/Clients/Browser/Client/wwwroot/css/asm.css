@@ -78,6 +78,7 @@ body.lady-in-pane .rca > header.intro { display:block; }
 .asm button.act.go, .asm .start { background:#08752b; border-color:#08752b; }
 .asm button.act.stop { background:#b00020; border-color:#b00020; }
 .asm button:disabled, .asm label.act.off { background:#d5d8e0; border-color:#9aa0ad; color:#4a505c; cursor:default; }
+.asm button.act.go:disabled { background:#d5d8e0; border-color:#9aa0ad; }      /* "Please wait..." was dark on green */
 .asm label.act input { display:none; }
 .asm .mode { display:flex; gap:4px; flex:none; }
 .asm .mode button { flex:1; font:600 14px "Segoe UI", system-ui, sans-serif; padding:4px; border-radius:7px; border:2px solid #000; background:#fff; color:#000; cursor:pointer; }

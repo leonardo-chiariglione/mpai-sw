@@ -6,9 +6,9 @@
     "Description": "**Add Emotion to Speech** takes **your sentence** (recorded, or a WAV file) and gives it the **emotion** you choose, as **strong** as you want. You hear the sentence again, spoken with that emotion in a copy of the voice, and you can try **other emotions** and other sentences as many times as you like. The App works in **English**, and a neural network (**IndexTTS 2.5**) makes the speech: it is a **new performance**, not your recording, and some emotions are more convincing than others.",
     "WhatItDoes": "**Add Emotion to Speech** takes **your sentence** (recorded, or a WAV file) and gives it the **emotion** you choose, as **strong** as you want. You hear the sentence again, spoken with that emotion in a copy of the voice, and you can try **other emotions** and other sentences as many times as you like. The App works in **English**, and a neural network (**IndexTTS 2.5**) makes the speech: it is a **new performance**, not your recording, and some emotions are more convincing than others.",
     "WebManual": [
-        "**Listen** to the samples: one sentence without emotion, then the same sentence with **happiness**, **anger** and **sadness**. They are ready: just press play.",
-        "To use **your own** sentence, press **Record a sentence** and say it in **English**, or give **Your file (WAV)**, of at most 1 MB.",
-        "Choose the **emotion** and **how strong** it is, then press **Add the emotion**. The first time takes about a minute; later a few seconds.",
+        "Choose the **speech**: press **Our sentence** to use the one we give you, which has no emotion, or use a sentence of **your own**.",
+        "For **your own**, press **Record your sentence** and say it in **English**, or give **Your file (WAV)**, of at most 1 MB.",
+        "Choose the **emotion** and **how strong** it is, then press **Add the emotion**. It is added **at that moment**, to our sentence as to yours. The first time takes about a minute; later a few seconds.",
         "**Play** the result, or take it as a file.",
         "**The method**: the App **recognises your words** and a neural network (**IndexTTS 2.5**) **speaks them again** with the emotion, in a copy of the voice.",
         "**What to expect**: a new performance, not your recording: the timing and the melody change, a word wrongly recognised is wrongly spoken, and some emotions are more convincing than others.",

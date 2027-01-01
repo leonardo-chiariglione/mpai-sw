@@ -21,17 +21,16 @@ public partial class SmeShell : ComponentBase
     [Inject] private HttpClient Http { get; set; } = default!;
     [Inject] private IJSRuntime Js { get; set; } = default!;
 
-    private static readonly (string Label, string File)[] Examples = [("Happiness", "happiness"), ("Anger", "anger"), ("Sadness", "sadness")];
     private static readonly (string Label, string File)[] Models = [("Happiness", "happiness"), ("Anger", "anger"), ("Sadness", "sadness"), ("Fear", "fear")];
 
     // What the person gave: the Speech Object for the Module, and what the page plays.
     private sealed record Given(string? Object = null, string? Listen = null);
 
     private static readonly TimeSpan Longest = TimeSpan.FromMinutes(5);
-    private string said = "Listen to the examples, or give your own sentence and a model, and press Speak with its emotion.";
+    private string said = "Choose our sentence or give yours, give a model, and press Speak with its emotion.";
     private string name = "Speak Model with Emotion", what = "";
     private List<string> manual = [];
-    private bool busy;
+    private bool busy, ours;                         // ours: the sentence is the App's, not the person's
     private string recording = "", picked = "";
     private bool Busy => busy || recording.Length > 0;
     private double degree = 0.8;
@@ -61,13 +60,25 @@ public partial class SmeShell : ComponentBase
     private void SetDegree(ChangeEventArgs e) { if (double.TryParse(e.Value?.ToString(), CultureInfo.InvariantCulture, out var d)) degree = d; }
 
     // A sentence or a model, as a WAV file in a Speech Object.
-    private void Keep(byte[] pcm16k, bool isModel)
+    private void Keep(byte[] pcm16k, bool isModel, bool given_ = false)
     {
+        if (!isModel) ours = given_;
         var made = SpeechWav.AsWav(MpaiJson.ToJson(SpeechPackaging.FromPcm16k(pcm16k, "en")));
         var given = new Given(made, SpeechWav.ToWav(made) is { } wav ? "data:audio/wav;base64," + Convert.ToBase64String(wav) : null);
         if (isModel) model = given; else speech = given;
         result = null;
-        said = speech.Object is null ? "The model is ready. Now give your sentence." : model.Object is null ? "Your sentence is ready. Now give the model." : "Both are ready. Press Speak with its emotion.";
+        said = speech.Object is null ? "The model is ready. Now choose the speech." : model.Object is null ? "The sentence is ready. Now give the model." : "Both are ready. Press Speak with its emotion.";
+    }
+
+    // THE APP'S SENTENCE (2027-01-01): spoken without emotion, a file of the App; it is spoken again now, as the person's own would be - nothing of it is ready-made
+    private async Task OurSentence()
+    {
+        try
+        {
+            if (SpeechWav.Pcm16kMono(await Http.GetByteArrayAsync("api/sme/listen/original")) is { Length: > 0 } pcm) Keep(pcm, false, true);
+            else said = "Our sentence could not be read.";
+        }
+        catch (HttpRequestException x) { said = "Our sentence could not be fetched: " + x.Message; }
     }
 
     private async Task Record(bool isModel)
@@ -112,7 +123,7 @@ public partial class SmeShell : ComponentBase
     private async Task SpeakAsync()
     {
         if (busy || speech.Object is null || model.Object is null) return;
-        busy = true; result = null; said = "Speaking your sentence with the emotion of the model. Please wait..."; StateHasChanged();
+        busy = true; result = null; said = $"Speaking {(ours ? "our" : "your")} sentence with the emotion of the model. Please wait..."; StateHasChanged();
         var clock = System.Diagnostics.Stopwatch.StartNew();
         string? given = null, problem = null;
         try
@@ -136,7 +147,7 @@ public partial class SmeShell : ComponentBase
             if (given is not null && SpeechWav.ToWav(given) is { } wav)
             {
                 result = "data:audio/wav;base64," + Convert.ToBase64String(wav);
-                said = $"Here is your sentence with the emotion of the model, in {clock.Elapsed.TotalSeconds:0} seconds.";
+                said = $"Here is {(ours ? "our" : "your")} sentence with the emotion of the model, in {clock.Elapsed.TotalSeconds:0} seconds.";
             }
             else said = "The emotion could not be added. " + problem;
         }
