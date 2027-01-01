@@ -39,7 +39,7 @@
   "aim": "CAE-AES-V2.5",
   "kind": "AIM",
   "link": "https://services.mpai.community/mkg/#AIM%3ACAE-AES-V2.5",
-  "fig": "https://services.mpai.community/mkg/figures/CAE-AES-V2.5-composite.png"
+  "fig": "https://mpai.community/wp-content/uploads/2026/12/Add-Emotion-to-Speech-Figure2-CAE-AES-V2.5-no-selector.png"
  },
  "ARP": {
   "aim": "CAE-ARP-V2.5",
@@ -63,7 +63,7 @@
   "aim": "CAE-SME-V2.5",
   "kind": "AIM",
   "link": "https://services.mpai.community/mkg/#AIM%3ACAE-SME-V2.5",
-  "fig": "https://services.mpai.community/mkg/figures/CAE-SME-V2.5-composite.png"
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/Speak-Model-with-Emotion-Figure2-CAE-SME-V2.5.png"
  },
  "SRS": {
   "aim": "CAE-SRS-V2.5",
@@ -75,7 +75,7 @@
   "aim": "CAV-CAO-V2.0",
   "kind": "AIM",
   "link": "https://services.mpai.community/mkg/#AIM%3ACAV-CAO-V2.0",
-  "fig": "https://mpai.community/wp-content/uploads/2026/10/connected-autonomous-operation-figure-1.png"
+  "fig": "https://mpai.community/wp-content/uploads/2026/11/connected-autonomous-operation-figure-1-v3.png"
  },
  "HCI": {
   "aim": "CAV-HCI-V2.0",
@@ -179,6 +179,12 @@
   "link": "https://services.mpai.community/mkg/#PART%3AMMM4",
   "fig": ""
  },
+ "MALL": {
+  "aim": "MMM-TEC",
+  "kind": "Part",
+  "link": "https://services.mpai.community/mkg/#PART%3AMMM4",
+  "fig": ""
+ },
  "MEET": {
   "aim": "MMM-TEC",
   "kind": "Part",
@@ -201,7 +207,7 @@
   "aim": "NNW-NIR-V1.2",
   "kind": "AIM",
   "link": "https://services.mpai.community/mkg/#AIM%3ANNW-NIR-V1.2",
-  "fig": "https://services.mpai.community/mkg/figures/NNW-NIR-V1.2.png"
+  "fig": "https://mpai.community/wp-content/uploads/2025/07/No-Inference-Robustness-NNW-NIR-V1.0.png"
  },
  "NNT": {
   "aim": "NNW-NNT",
@@ -213,7 +219,7 @@
   "aim": "NNW-NTI-V1.2",
   "kind": "AIM",
   "link": "https://services.mpai.community/mkg/#AIM%3ANNW-NTI-V1.2",
-  "fig": "https://services.mpai.community/mkg/figures/NNW-NTI-V1.2.png"
+  "fig": "https://mpai.community/wp-content/uploads/2025/07/No-Training-Imperceptibility-NNW-NTI-V.10.png"
  },
  "PWI": {
   "aim": "NNW-PWI-V1.2",
@@ -225,7 +231,7 @@
   "aim": "NNW-WTI-V1.2",
   "kind": "AIM",
   "link": "https://services.mpai.community/mkg/#AIM%3ANNW-WTI-V1.2",
-  "fig": "https://services.mpai.community/mkg/figures/NNW-WTI-V1.2.png"
+  "fig": "https://mpai.community/wp-content/uploads/2025/07/With-Training-Imperceptibility-NNW-WTI-V1.0.png"
  },
  "TMA": {
   "aim": "OSD-TMA-V1.5",
@@ -237,7 +243,7 @@
   "aim": "PGM-ATU-V1.0",
   "kind": "AIM",
   "link": "https://services.mpai.community/mkg/#AIM%3APGM-ATU-V1.0",
-  "fig": "https://mpai.community/wp-content/uploads/2026/11/Autonomous-User-Composite-PGM-ATU-V1.0-AUC2.png"
+  "fig": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261231-atu.png"
  },
  "LTP": {
   "aim": "XRV-LTP-V1.0",

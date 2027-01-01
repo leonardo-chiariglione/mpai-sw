@@ -11,6 +11,9 @@
  "https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/de-identification-and-anonymisation/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/09/De-Identification-and-Anonymisation-AIH-DIA-V1.0-1.png"
  },
+ "https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/fall-detection/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Fall-Detection-AIH-FAD-V1.1.png"
+ },
  "https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/health-back-end/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/09/Health-Back-End-AIH-HBE-V1.1.png",
   "comp": "https://mpai.community/wp-content/uploads/2026/11/Health-Back-End-Composite-AIH-HBE-V1.1-2.png"
@@ -54,8 +57,9 @@
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Audio-Scene-Management-CAE-ASM-V1.0-v3.png",
   "comp": "https://mpai.community/wp-content/uploads/2026/10/Audio-Scene-Management-Composite-CAE-ASM-V1.0-v4.png"
  },
- "https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-segmentation/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/Audio-Segmentation-CAE-AUS-V1.0.png"
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Add-Emotion-to-Speech-Figure1-CAE-AES-V2.5-no-selector.png",
+  "comp": "https://mpai.community/wp-content/uploads/2026/12/Add-Emotion-to-Speech-Figure2-CAE-AES-V2.5-no-selector.png"
  },
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-analysis-for-preservation/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/02/Audio-Analysis-for-Preservation-CAE-AAP.png"
@@ -66,11 +70,9 @@
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-descriptors-multiplexing/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/06/Audio-Descriptors-Multiplexing-CAE-AMX-V2.2.png"
  },
- "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-instance-identification/": {
-  "ref": "https://mpai.community/wp-content/uploads/2023/12/Audio-Object-Identification-CAE-AII.png"
- },
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-recording-preservation/": {
-  "ref": "https://mpai.community/wp-content/uploads/2024/02/Audio-Recording-Preservation-CAE-ARP-2.png"
+  "ref": "https://mpai.community/wp-content/uploads/2027/01/CAE-ARP-V2.5-AIM-20270101.png",
+  "comp": "https://mpai.community/wp-content/uploads/2026/12/CAE-ARP-V2.5-20261231.png"
  },
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-scene-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/07/Audio-Scene-Description1-CAE-ASD-V2.2.png",
@@ -85,15 +87,9 @@
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-synthesis-transform/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/08/Audio-Synthesis-Transform-CAE-AST-V2.2.png"
  },
- "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/basic-audio-scene-description/": {
-  "ref": "https://mpai.community/wp-content/uploads/2024/07/Audio-Basic-Scene-Description-1CAE-BAS-V2.2.png",
-  "comp": "https://mpai.community/wp-content/uploads/2024/08/Audio-Basic-Scene-Description-CAE-BAS-V2.2.png"
- },
- "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/": {
-  "ref": "https://mpai.community/wp-content/uploads/2024/07/Emotion-Enhanced-Speech1-CAE-EES-V2.2.png"
- },
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/enhanced-audioconference-experience/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/02/Enhanced-Audioconference-Experience-CAE-EAE-V2.4.png"
+  "ref": "https://mpai.community/wp-content/uploads/2027/01/CAE-EAE-V2.5-AIM-20270101.png",
+  "comp": "https://mpai.community/wp-content/uploads/2027/01/CAE-EAE-V2.5-composite-20270101-scaled.png"
  },
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/noise-cancellation-module/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/02/Noise-Cancellation-Module-CAE-NCM-1.png"
@@ -107,6 +103,10 @@
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/sound-field-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/02/Sound-Field-Description-CAE-SFD.png"
  },
+ "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speak-model-with-emotion/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/Speak-Model-with-Emotion-Figure1-CAE-SME-V2.5.png",
+  "comp": "https://mpai.community/wp-content/uploads/2026/11/Speak-Model-with-Emotion-Figure2-CAE-SME-V2.5.png"
+ },
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-detection-and-separation/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/02/Speech-Detection-and-Separation-CAE-SDS.png"
  },
@@ -117,7 +117,8 @@
   "ref": "https://mpai.community/wp-content/uploads/2024/07/Speech-Restoration-Assembly-CAE-SSR-V2.2.png"
  },
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-restoration-system/": {
-  "ref": "https://mpai.community/wp-content/uploads/2025/06/Speech-Restoration-System-CAE-SRS-V2.4.png"
+  "ref": "https://mpai.community/wp-content/uploads/2027/01/CAE-SRS-V2.5-AIM-20270101.png",
+  "comp": "https://mpai.community/wp-content/uploads/2027/01/CAE-SRS-V2.5-composite-20270101.png"
  },
  "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/tape-audio-restoration/": {
   "ref": "https://mpai.community/wp-content/uploads/2023/12/Tape-Audio-Restoration-CAE-TAR.png"
@@ -138,13 +139,13 @@
   "ref": "https://mpai.community/wp-content/uploads/2026/10/audio-sensors-figure-1.png"
  },
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/autonomous-motion-subsystem/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/autonomous-motion-subsystem-figure-1.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/autonomous-motion-subsystem-figure-1-v2.png"
  },
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/basic-environment-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/basic-environment-description-figure-1.png"
  },
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/connected-autonomous-operation/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/connected-autonomous-operation-figure-1.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/connected-autonomous-operation-figure-1-v3.png"
  },
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/environment-sensing-subsystem/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/environment-sensing-subsystem-figure-1.png"
@@ -152,8 +153,11 @@
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/full-environment-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/full-environment-description-figure-1.png"
  },
+ "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/hci-memory/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/hci-memory-figure-1.png"
+ },
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/human-cav-interaction/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/human-cav-interaction-figure-1.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/human-cav-interaction-figure-1-v3.png"
  },
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/ice-condition-analysis/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/ice-condition-analysis-figure-1.png"
@@ -180,7 +184,7 @@
   "ref": "https://mpai.community/wp-content/uploads/2026/10/radar-sensors-figure-1.png"
  },
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/route-selection-planning/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/route-selection-planning-figure-1.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/route-selection-planning-figure-1-v2.png"
  },
  "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/spatial-attitude-generation/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/spatial-attitude-generation-figure-1.png"
@@ -218,17 +222,14 @@
  "https://mpai.community/standards/mpai-cui/cpp/v2-1/ai-modules/risk-matrix-generation/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/04/Risk-Matrix-Generation1-CUI-RMG-V2.0.png"
  },
- "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/direct-visual-identification/": {
-  "ref": "https://mpai.community/wp-content/uploads/2024/08/Direct-Visual-Identification-CVE-DVI-V1.1.png"
- },
- "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-change-detection/": {
-  "ref": "https://mpai.community/wp-content/uploads/2024/05/Visual-Change-Detection-CVE-VCD-V1.1.png"
- },
  "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-direction-identification/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/08/Visual-Direction-Identification-OSD-VSB-V1.1.png"
  },
- "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-instance-identification/": {
-  "ref": "https://mpai.community/wp-content/uploads/2023/12/Visual-Instance-Identification-CVE-VII-1.png"
+ "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-acquisition/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/CVE-VOA-V1.0-reference-model.png"
+ },
+ "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-delivery/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/CVE-VOD-V1.0-reference-model.png"
  },
  "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-scene-object-identification/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Visual-Scene-Object-Identification-CVE-VSI-V1.0.png"
@@ -271,8 +272,11 @@
  "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/conversation-with-personal-status/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Conversation-with-Personal-Status-MMC-CPS-V2.5-v4-1.png"
  },
+ "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/domain-knowledge-retrieval/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/Domain-Knowledge-Retrieval-MMC-DKR-V2.5.png"
+ },
  "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-dialogue-processing/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/Entity-Dialogue-Processing-MMC-EDP-V2.5-scaled.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/Entity-Dialogue-Processing-MMC-EDP-V2.5.png"
  },
  "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-speech-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Entity-Speech-Description-MMC-ESD-V2.5-sdo.png"
@@ -287,7 +291,7 @@
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Generative-Text-Description-MMC-GTD-V2.5.png"
  },
  "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/json-interface/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/JSON-Interface-MMC-JSI-V2.5-v4-scaled.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/JSON-Interface-MMC-JSI-V2.5-v5.png"
  },
  "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-conversation-avatar/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Multimodal-Conversation-Avatar-MMC-MCA-V2.5-v5.png",
@@ -377,35 +381,50 @@
   "ref": "https://mpai.community/wp-content/uploads/2024/08/Video-Lip-Animation-MMC-VLA-V2.2.png"
  },
  "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/voice-command-interface/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/Voice-Command-Interface-MMC-VCI-V2.5-external-scaled.png",
-  "comp": "https://mpai.community/wp-content/uploads/2026/10/Voice-Command-Interface-MMC-VCI-V2.5-RM-v3.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/Voice-Command-Interface-MMC-VCI-V2.5-external-v5.png",
+  "comp": "https://mpai.community/wp-content/uploads/2026/11/Voice-Command-Interface-MMC-VCI-V2.5-RM-v5.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/comparator/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/comparator/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/Comparator.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/modification-module/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modification-module/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/Modification-Module-NNW-MFM-V1.1.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/modified-module/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modified-module/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/Modified-Module-NNW-MDM-V1.1.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/module-trainer/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/module-trainer/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/Module-Trainer-NNW-NNT-V1.1.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/nir-watermark-decoder/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nir-watermark-decoder/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/NIR-Watermark-Decoder-NNW-NWD-V1.1.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/nti-watermark-embedder/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-inference-robustness/": {
+  "ref": "https://mpai.community/wp-content/uploads/2025/07/No-Inference-Robustness-NNW-NIR-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-training-imperceptibility/": {
+  "ref": "https://mpai.community/wp-content/uploads/2025/07/No-Training-Imperceptibility-NNW-NTI-V.10.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nti-watermark-embedder/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/WIR-Watermark-Decoder-NNW-WWD-V1.1.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/unwatermarked-module/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/unwatermarked-module/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/Unwatermarked-Module-NNW-UWM-V1.1.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/watermarked-module/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermarked-module/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/Watermarked-Module-NNW-WWM-V1.1.png"
  },
- "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/wir-watermark-decoder/": {
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wir-watermark-decoder/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/08/WIR-Watermark-Decoder-NNW-WWD-V1.1-1.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-inference-robustness/": {
+  "ref": "https://mpai.community/wp-content/uploads/2025/07/With-Inference-Robustness-NNW-WIR-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-training-imperceptibility/": {
+  "ref": "https://mpai.community/wp-content/uploads/2025/07/With-Training-Imperceptibility-NNW-WTI-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wti-watermark-embedder/": {
+  "ref": "https://mpai.community/wp-content/uploads/2025/08/WWE-Watermark-Embedder1-NNW-WWE-V1.1.png"
  },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/3d-model-event-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/3D-Model-Event-Description-OSD-3ED-V1.5.png"
@@ -424,13 +443,10 @@
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Audio-Motion-and-Proximity-PGM-AMP-V1.0-AUC.png"
  },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/audio-salience-mapping/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Audio-Salience-Mapping-PGM-ASM-V1.0-AUC2.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Audio-Salience-Mapping-PGM-ASM-V1.0-2026-12-31.png"
  },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/audio-scene-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/06/Audio-Scene-Descriptors-OSD-ASD-V1.5.png"
- },
- "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/audio-visual-alignment/": {
-  "ref": "https://mpai.community/wp-content/uploads/2025/01/Multimodal-Alignment1-OSD-AVA-V1.3.png"
  },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-3d-model-scene-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Basic-3D-Model-Scene-Descriptors-OSD-B3D-V1.5.png"
@@ -440,9 +456,6 @@
  },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-lidar-scene-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Basic-LiDAR-Scene-Description-OSD-BLS-V1.5-scaled.png"
- },
- "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-multimodal-scene-description/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/10/Basic-Multimodal-Scene-Description-OSD-BMS-V1.5-scaled.png"
  },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-offline-map-scene-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Basic-Offline-Map-Scene-Description-OSD-BOS-V1.5-scaled.png"
@@ -478,13 +491,6 @@
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Multimodal-Access-Control-MMC-MAC-V2.5.png",
   "comp": "https://mpai.community/wp-content/uploads/2026/10/Multimodal-Access-Control-Composite-MMC-MAC-V2.5-v3-scaled.png"
  },
- "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-event-description/": {
-  "ref": "https://mpai.community/wp-content/uploads/2024/05/Multimodal-Event-Description-OSD-AVE-V1.1.png"
- },
- "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-description/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/06/Multimodal-Scene-Description-OSD-AVS-V1.5.png",
-  "comp": "https://mpai.community/wp-content/uploads/2026/06/Multimodal-Scene-Description-Composite1-OSD-MSD-V1.5.png"
- },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-editing/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Multimodal-Scene-Editing-OSD-MSE-V1.5-scaled.png"
  },
@@ -502,9 +508,6 @@
  },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/scene-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Scene-Descriptors-OSD-SCD-V1.5.png"
- },
- "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/speech-event-description/": {
-  "ref": "https://mpai.community/wp-content/uploads/2025/06/Speech-Event-Description-OSD-SED-V1.5.png"
  },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/speech-scene-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/03/Speech-Scene-Descriptors-OSD-SSD.png"
@@ -525,9 +528,6 @@
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/user-identification/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/User-Identification-OSD-UID-V1.5.png"
  },
- "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/visual-event-description/": {
-  "ref": "https://mpai.community/wp-content/uploads/2025/06/Visual-Event-Description-OSD-VED-V1.5.png"
- },
  "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/visual-object-extraction/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Visual-Object-Extraction-OSD-VOE-V1.5.png"
  },
@@ -536,9 +536,6 @@
  },
  "https://mpai.community/standards/mpai-paf/v1-6/ai-modules/audio-visual-scene-rendering/": {
   "ref": "https://mpai.community/wp-content/uploads/2025/06/Audio-Visual-Scene-Rendering-PAF-AVR-V1.4.png"
- },
- "https://mpai.community/standards/mpai-paf/v1-6/ai-modules/avatar-and-speech-rendering/": {
-  "ref": "https://mpai.community/wp-content/uploads/2025/09/Avatar-and-Speech-Rendering-PAF-ASR-V1.6.png"
  },
  "https://mpai.community/standards/mpai-paf/v1-6/ai-modules/avatar-videoconference-server/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Avatar-Videoconference-Server-PAF-AVS-Basic-V1.6.png",
@@ -555,9 +552,6 @@
  },
  "https://mpai.community/standards/mpai-paf/v1-6/ai-modules/face-identity-recognition/": {
   "ref": "https://mpai.community/wp-content/uploads/2024/07/Face-Identity-Recognition1-PAF-FIR-V1.2.png"
- },
- "https://mpai.community/standards/mpai-paf/v1-6/ai-modules/face-personal-status-extraction/": {
-  "ref": "https://mpai.community/wp-content/uploads/2025/09/Face-Personal-Status-Extraction-PAF-FPE-V1.6.png"
  },
  "https://mpai.community/standards/mpai-paf/v1-6/ai-modules/generative-body-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/10/Generative-Body-Description-PAF-GBD-V1.6.png"
@@ -604,20 +598,24 @@
   "comp": "https://mpai.community/wp-content/uploads/2026/10/Virtual-Meeting-Secretary-PAF-VMS-Composite-V1.6.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-control": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/A-User-Control-PGM-AUC-V1.0-AUC2.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226-s15.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-formation/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/A-User-Formation-PGM-AUF-V1.0-AUC2.png",
-  "comp": "https://mpai.community/wp-content/uploads/2026/11/A-User-Formation-Composite-PGM-AUF-V1.0-AUC.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261231-auf-block.png",
+  "comp": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261231-auf.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-state-composition/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/A-User-State-Composition-PGM-ASC-V1.0-AUC.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/acoustic-environment-analysis/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Acoustic-Environment-Analysis-PGM-AEA-V1.0-AUC2.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Acoustic-Environment-Analysis-PGM-AEA-V1.0-2026-12-31.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/animation-object-generation/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Animation-Object-Generation-PGM-AOG-V1.0-AUC.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/apa-generation/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261231-apg-block.png",
+  "comp": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261231-apg.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-instance-identification/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Audio-Instance-Identification-PGM-AII-V1.0-AUC.png"
@@ -626,14 +624,14 @@
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Audio-Motion-and-Proximity-PGM-AMP-V1.0-AUC.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-salience-mapping/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Audio-Salience-Mapping-PGM-ASM-V1.0-AUC2.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Audio-Salience-Mapping-PGM-ASM-V1.0-2026-12-31.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-scene-description/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Audio-Scene-Description-PGM-ASD-V1.0-AUC.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Audio-Scene-Description-PGM-ASD-V1.0-2026-12-31.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-scene-enhancement/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Audio-Scene-Enhancement-PGM-ASE-V1.0-AUC.png",
-  "comp": "https://mpai.community/wp-content/uploads/2026/11/Audio-Scene-Enhancement-Composite-PGM-ASE-V1.0-AUC.png"
+  "comp": "https://mpai.community/wp-content/uploads/2026/12/Audio-Scene-Enhancement-Composite-PGM-ASE-V1.0-2026-12-31.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-visual-alignment/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Audio-Visual-Alignment-PGM-AVA-V1.0-AUC.png",
@@ -648,18 +646,15 @@
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/auf-status-multiplexing/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/AUF-Status-Multiplexing-PGM-FSM-V1.0-AUC2.png"
  },
- "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/automatic-speech-recognition/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/08/Automatic-Speech-Recognition-PGM-ASR-V1.0.png"
- },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/autonomous-user/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Autonomous-User-PGM-ATU-V1.0-AUC2.png",
-  "comp": "https://mpai.community/wp-content/uploads/2026/11/Autonomous-User-Composite-PGM-ATU-V1.0-AUC2.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261229-atu-block.png",
+  "comp": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261231-atu.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/basic-knowledge": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Basic-Knowledge-PGM-BKN-V1.0-AUC.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Basic-Knowledge-PGM-BKN-V1.0-Planning.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/behaviour-planning/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Behaviour-Planning-PGM-BPL-V1.0-AUC.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261231-bpl.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/behavioural-and-expressive-analysis/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Behavioural-and-Expressive-Analysis-PGM-BEA-V1.0-AUC2.png"
@@ -670,6 +665,9 @@
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-resolution/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Context-Resolution-PGM-CXR-V1.0-AUC.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/conversation/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226c-s23.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/correspondence-resolution/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Correspondence-Resolution-PGM-CRE-V1.0-AUC.png"
@@ -693,6 +691,9 @@
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/engagement-recalibration/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Engagement-Recalibration-PGM-ENG-V1.0-AUC.png"
  },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/enhanced-audio-multiplexing/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Enhanced-Audio-Multiplexing-PGM-EAM-V1.0-2026-12-31.png"
+ },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/entity-body-description/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Entity-Body-Description-PGM-EBD-V1.0-AUC2.png"
  },
@@ -702,17 +703,35 @@
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/entity-state-refinement/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Entity-State-Refinement-PGM-ESR-V1.0-AUC.png"
  },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/execution/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261225-exe.png"
+ },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/final-response-demultiplexing/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Final-Response-Demultiplexing-PGM-FRD-V1.0-AUC.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226-s47.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/front-end/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226c-s22.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/harmoniser/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/Harmoniser-PGM-HRM-V1.0.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/input-prompt-demultiplexing/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/11/Input-Prompt-Demultiplexing-PGM-IPD-V1.0.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/intent-and-referent-analysis/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Intent-and-Referent-Analysis-PGM-IRA-V1.0-AUC2.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/interpretation-in-context/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226c-s22.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/linguistic-paralinguistic-analysis/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Linguistic-Paralinguistic-Analysis-PGM-LPA-V1.0-AUC2.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/multimodal-input-harmonisation/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Multimodal-Input-Harmonisation-PGM-MIH-V1.0-AUC2.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/order/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226c-s24.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/perceptual-domain-access/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Perceptual-Domain-Access-PGM-PDA-V1.0-AUC.png"
@@ -724,24 +743,33 @@
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Personality-Alignment-PGM-PAL-V1.0-AUC.png",
   "comp": "https://mpai.community/wp-content/uploads/2026/11/Personality-Alignment-Composite-PGM-PAL-V1.0-AUC.png"
  },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/planning/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226c-s58.png"
+ },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-contextualisation/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Prompt-Contextualisation-PGM-PCX-V1.0-AUC.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226c-s59.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-creation": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Prompt-Creation-PGM-PRC-V1.0-AUC.png",
-  "comp": "https://mpai.community/wp-content/uploads/2026/11/Prompt-Creation-Composite-PGM-PRC-V1.0-AUC2.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226c-s60.png",
+  "comp": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226e-s61.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-planning-and-formatting/": {
-  "ref": "https://mpai.community/wp-content/uploads/2026/11/Prompt-Planning-and-Formatting-PGM-PPF-V1.0-AUC.png"
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226e-s62.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-token-analysis/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Prompt-Token-Analysis-PGM-PTA-V1.0-AUC2.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/read-back-and-acceptance/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226c-s24.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/scene-geometry-construction/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Scene-Geometry-Construction-PGM-SGC-V1.0-AUC.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/stance-selection/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Stance-Selection-PGM-STS-V1.0-AUC.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/state-generation/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261225-stg.png"
  },
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-creation/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/User-State-Creation-PGM-USC-V1.0-AUC2.png"
@@ -775,6 +803,9 @@
  "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-scene-enhancement/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Visual-Scene-Enhancement-PGM-VSE-V1.0-AUC.png",
   "comp": "https://mpai.community/wp-content/uploads/2026/11/Visual-Scene-Enhancement-Composite-PGM-VSE-V1.0-AUC2.png"
+ },
+ "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/w-harmoniser/": {
+  "ref": "https://mpai.community/wp-content/uploads/2026/12/PGM-ATU-20261226-s25.png"
  },
  "https://mpai.community/standards/mpai-xrv/ltp/v1-0/ai-modules/action-generation/": {
   "ref": "https://mpai.community/wp-content/uploads/2026/11/Action-Generation-XRV-ACG-V1.0.png"

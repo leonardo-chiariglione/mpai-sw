@@ -148,6 +148,8 @@ def link(g, MKG, KIND_NS, node, stats, root, git, skip):
 
     # the Modules: what the workflows of the Apps run
     for f in sorted(glob.glob(os.path.join(root, 'Apps', '**', '*.orch'), recursive=True)):
+        if re.search(r'[\\/](bin|obj)[\\/]', f):      # a copy made by a build (2027-01-01)
+            continue
         r = os.path.relpath(f, root).replace(os.sep, '/')
         app = node('App', r.replace('/', '~')[:-len('.orch')], os.path.basename(r)[:-len('.orch')])
         g.add((app, MKG.title, Literal(os.path.dirname(r))))

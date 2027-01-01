@@ -227,6 +227,7 @@ def build(folders):
                 g.add((n, MKG.schema, URIRef(schema_url(d, f))))
                 if '/' in ident:
                     g.add((n, MKG.noAcronym, Literal(True)))
+                    g.add((n, MKG.ofStandard, std))      # so that its web page is found (2027-01-01)
                 if from_ai:
                     g.add((n, MKG.sourceAI, Literal(True)))
                 count(kind.lower() + 's')
@@ -371,9 +372,16 @@ def web_pages(g, stats):
                 # the pages of the TFA Qualifiers are named without the word (Spatial Qualifier = data-types/spatial)
                 cand.append(slug(re.sub(r'\bQualifier$', '', re.sub(r'\s+V\d+(\.\d+)*\s*$', '', title).strip())))
                 cand.append(slug(re.sub(r'\s*Qualifier$', '', re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', stem))))
-            hit = next(((c, t[c]) for t in tables for c in cand if c in t), None)
+            # the name of the schema file first, whatever its hyphens and capitals: APAGeneration.json is apa-generation (2027-01-01); a title may be that of another data type (BasicVisualSceneGeometry.json)
+            plain = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+            hit = next(((c, t[c]) for t in tables for c in t if plain(c) == plain(stem)), None) or next(((c, t[c]) for t in tables for c in cand if c in t), None)
+            if not hit:
+                names = {plain(x) for x in [stem] + cand if x}
+                hit = next(((c, t[c]) for t in tables for c in t if plain(c) in names and (sa, page, c) not in matched), None)
             if hit:
                 g.add((n, MKG.webPage, URIRef(hit[1]['url'])))
+                if not title:      # an AIM Metadata has no title: the name its web page has
+                    g.set((n, MKG.title, Literal(hit[1]['name'])))
                 matched[(sa, page, hit[0])] = True
                 stats['web_' + kind] = stats.get('web_' + kind, 0) + 1
             elif any(tables):
