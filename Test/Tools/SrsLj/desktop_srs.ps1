@@ -76,7 +76,7 @@ try {
   Start-Sleep 2
   Shot $main 5-restored
   Say "restored; Play again shown"
-  $instr = ByName $main "Here is the recording, restored. Play it again, or go round once more and choose another network to compare."
+  $instr = ByName $main "Here is the recording, restored. Play it again, or go round once more and choose another voice to compare."
   Say ("the closing prompt shown: " + [bool]$instr)
 }
 finally {

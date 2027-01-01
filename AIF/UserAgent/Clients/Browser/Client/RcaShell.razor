@@ -151,10 +151,10 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
     @if (directApp is "AES" or "SME" or "SRS")
     {
       <div class="own step">
-        <h2>@(directApp == "AES" ? "Your sentence" : directApp == "SME" ? "Your sentence and the model" : "The recording and the network")</h2>
+        <h2>@(directApp == "AES" ? "Your sentence" : directApp == "SME" ? "Your sentence and the model" : "The recording and the voice")</h2>
         <p class="note">@(directApp == "AES" ? "Say a sentence in a flat voice, or choose one of the sample files, or a WAV file of your own."
           : directApp == "SME" ? "Say a sentence in a flat voice, or choose a reading or a WAV file. Then give the model the same way: say it, or choose an example or a WAV file."
-          : "Choose a damaged recording, a ready-made one or a WAV file of the same speaker. Then choose the network that restores it.")</p>
+          : "Choose a damaged recording, a ready-made one or a WAV file of the same speaker. Then choose the voice that says the lost words again: each was trained on a different number of minutes of this speaker, from none to 60. The more minutes, the closer it should sound to her.")</p>
         @PictureChooser
         @if (choosingSpeechFile && testData is null) { <div class="picks"><label class="act">A WAV file...<InputFile OnChange="SpeechFileChosen" accept=".wav,audio/wav,audio/x-wav" /></label></div> }
         @if (speechExamples.Count > 0)
