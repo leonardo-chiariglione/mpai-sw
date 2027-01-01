@@ -7,24 +7,29 @@ using Mpai.Mmm.Client;
 namespace Mpai.Mmm.Server;
 
 // OTHER CAVS DRIVE IN THE CITY (2026-12-30: "there is something that is missing in mmm city and that is other cav that drive while i am on a taxi or my cav"). A trial with two, to see
-// what they cost. Each is the CAV of Apps\CAV\CAO\Mmm with --city: a Process of its own, with no passenger, that drives from where it stands to another place of the city; when it is
+// what they cost (300 MB and little of the processor each); four since 2027-01-01. Each is the CAV of Apps\CAV\CAO\Mmm with --city: a Process of its own, with no passenger, that drives from where it stands to another place of the city; when it is
 // there its program ends and, while somebody is riding, it is sent on. Nobody riding: none is started, so the machine does nothing for them.
 public sealed class CityCavs(string repo, string mmmUrl, string folder, Func<bool> anyoneRiding)
 {
-    private static readonly string[] Names = ["Delta", "Epsilon"];
-    private static readonly string[] Places = ["Entrance Plaza", "Stadium", "Roundabout", "Taxi Rank", "Park", "North-West Corner"];
+    // FOUR, AND SOME COME TOWARDS WHO IS RIDING (2027-01-01: "on my way to proving ground i saw no other cav" - one of the two was behind the taxi, the other far away). Delta and Epsilon go round;
+    // Zeta and Eta go to and fro, one against the other, along the street between the city and the Proving Ground. They turn in places off that street, where they are in nobody's way.
+    public static readonly string[] Round = ["Entrance Plaza", "Stadium", "Roundabout", "Taxi Rank", "Park", "North-West Corner"];
+    public static readonly IReadOnlyDictionary<string, string[]> Ways = new Dictionary<string, string[]>
+    {
+        ["Delta"] = Round, ["Epsilon"] = [.. Round[3..], .. Round[..3]], ["Zeta"] = ["Roundabout", "Cafe"], ["Eta"] = ["Cafe", "South-East Corner"]
+    };
     private readonly Dictionary<string, Process> running = [];
-    private readonly Dictionary<string, int> next = new() { ["Delta"] = 0, ["Epsilon"] = 3 };
+    private readonly Dictionary<string, int> next = Ways.Keys.ToDictionary(n => n, _ => 0);
 
     public void Pump()
     {
         if (!anyoneRiding()) return;
         var project = Path.Combine(repo, "Apps", "CAV", "CAO", "Mmm");
         if (!Directory.Exists(project)) return;
-        foreach (var name in Names)
+        foreach (var (name, places) in Ways)
         {
             if (running.TryGetValue(name, out var p0) && !p0.HasExited) continue;
-            var (from, to) = (Places[next[name] % Places.Length], Places[(next[name] + 1) % Places.Length]);
+            var (from, to) = (places[next[name] % places.Length], places[(next[name] + 1) % places.Length]);
             next[name]++;
             var log = Path.Combine(Path.GetTempPath(), "MMM", $"city-{name}-{DateTime.Now:yyyyMMdd-HHmmss}.log");
             Directory.CreateDirectory(Path.GetDirectoryName(log)!);

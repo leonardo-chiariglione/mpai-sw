@@ -130,7 +130,7 @@ if ((personal || city) && !asTaxi && !waiting && !parked && test is null && awai
 {
     // IT GOES ON THE WAY IT FACES (2027-01-01): from the road it is on, not from the way point nearest to it, which may be behind it
     var away = Math.Sqrt(Math.Pow(near.East - stood.X, 2) + Math.Pow(near.North - stood.Y, 2));
-    var target = near.Id == Place(to) && away <= 20 ? Place(home?.Name ?? (city ? "Entrance Plaza" : "Apartment")) : Place(to);
+    var target = near.Id == Place(to) && away <= 20 ? Place(home?.Name ?? (city ? from : "Apartment")) : Place(to);
     var road = map.RoadOn(stood.X, stood.Y, (stood.Yaw + 90) * Math.PI / 180);
     if ((road is null ? map.FastestRoute(near.Id, target) : map.RouteFrom(road, target)) is { Count: > 0 } fromHere)
     {
@@ -145,7 +145,7 @@ if ((personal || city) && !asTaxi && !waiting && !parked && test is null && awai
 // A CAR THAT COMES WHEN CALLED STANDS WHERE NOBODY IS (RULES.md W59, 2026-12-31): the place before its owner's home may be taken - another car, somebody in the road -, and MMM Geometry is asked, metre
 // by metre along the road the drive starts on. One that is already in the world begins from where it stands, not from the corner of the map nearest to it. The drive starts there too: the car does not jump.
 var startedAt = 0.0;
-if ((personal && !asTaxi || asTaxi && !listen) && !waiting && !parked)       // a taxi with a passenger looks when it sets off (the mover below)
+if ((personal && !asTaxi || asTaxi && !listen || city) && !waiting && !parked)       // a taxi with a passenger looks when it sets off (the mover below)
 {
     var begins = 0.0;
     if (kept && await ExistingVehicle() is { } stands) begins = sim.Path.Project(stands.X, stands.Y, 0).S;
@@ -391,6 +391,50 @@ var stops = StopsOnRoute();
 // SOMEBODY IN THE ROAD (2026-12-31: a taxi drove through a person): twice a second, on the way, the CAV asks MMM Geometry who or what is on the next Look metres of its lane - cars too: one whose program
 // has ended tells the others nothing - and is shown it as it is shown a red light: a line it stops at, which goes when they go.
 const string InTheRoad = "in-the-road"; const double Look = 50;
+// WHERE THERE ARE NO LIGHTS, WHO GOES FIRST (2027-01-01, GiveWay.cs): the junctions of the city on the way, each with the lanes whose cars go before this CAV and a line StopBack metres before its middle.
+// On the way to the line the CAV asks MMM Geometry who is in those lanes, and holds at the line while somebody comes. One that has not moved for StandsFor seconds is not coming.
+const string GivesWay = "give-way@"; const double StandsFor = 4;
+object? junctionsOf = null; List<(double Line, string Place, IReadOnlyList<GiveWay.Lane> Lanes)> junctions = [];
+List<(double Line, string Place, IReadOnlyList<GiveWay.Lane> Lanes)> JunctionsOnRoute()
+{
+    var found = new List<(double, string, IReadOnlyList<GiveWay.Lane>)>();
+    var lit = env["signals"]!.AsArray().Select(g => ((double)g!["junction"]![0]!, (double)g["junction"]![1]!)).ToList();
+    foreach (var w in map.WayPoints)
+    {
+        if (LocOf((w.East, w.North, 0)) != square || lit.Any(l => Math.Abs(l.Item1 - w.East) < 1 && Math.Abs(l.Item2 - w.North) < 1)) continue;
+        double? best = null; var near = 6.0;
+        for (var s = 0.0; s <= sim.Path.Length; s += 0.5) { var (e, n, _, _) = sim.Path.At(s); var d = Math.Sqrt((e - w.East) * (e - w.East) + (n - w.North) * (n - w.North)); if (d < near) (near, best) = (d, s); }
+        if (best is not { } at || at - StopBack <= 0 || at + 12 > sim.Path.Length) continue;
+        if (GiveWay.Lanes(map, w.Id, sim.Path.At(Math.Max(0, at - 14)).Heading, sim.Path.At(at + 12).Heading) is { Count: > 0 } lanes) found.Add((at - StopBack, w.Name ?? w.Id, lanes));
+    }
+    return found.OrderBy(f => f.Item1).ToList();
+}
+var coming = new Dictionary<string, (double At, long Since)>();      // in each lane looked along: where the nearest car was, and since when it is there
+async Task LetThemGoFirst()
+{
+    double front, speed; (double Line, string Place, IReadOnlyList<GiveWay.Lane> Lanes) next;
+    lock (sim)
+    {
+        if (!ReferenceEquals(junctionsOf, sim.Path)) { junctionsOf = sim.Path; junctions = JunctionsOnRoute(); foreach (var k in sim.StopLines.Keys) if (k.StartsWith(GivesWay, StringComparison.Ordinal)) sim.StopLines.TryRemove(k, out _); }
+        (front, speed) = (sim.EgoS + Simulation.VehicleLength / 2, sim.EgoSpeed);
+        foreach (var passed in junctions.Where(j => j.Line < front - 1)) sim.StopLines.TryRemove($"{GivesWay}{passed.Line:0}", out _);
+        next = junctions.FirstOrDefault(j => j.Line >= front - 1);
+    }
+    if (next.Lanes is null || next.Line - front > 60) return;
+    var key = $"{GivesWay}{next.Line:0}"; var held = sim.StopLines.ContainsKey(key);
+    if (!held && speed * speed / (2 * Hard) > next.Line - front + 1) return;      // too near to stop: it goes on
+    string? who = null;
+    foreach (var lane in next.Lanes)
+    {
+        var said = await SpatialServices.AskForAsync(process, FormattableString.Invariant($"way {vehicle} {lane.Near.East:0.#} {lane.Near.North:0.#} {lane.Far.East:0.#} {lane.Far.North:0.#}"));
+        var name = key + lane.Why;
+        if ((double?)said?["At"] is not { } at) { coming.Remove(name); continue; }
+        if (!coming.TryGetValue(name, out var was) || Math.Abs(was.At - at) > 1) coming[name] = was = (at, Environment.TickCount64);
+        if (Environment.TickCount64 - was.Since < StandsFor * 1000) who ??= $"{lane.Why}, {at:0} m";
+    }
+    if (who is not null) { if (!held) Console.WriteLine($"  {next.Place}: a car comes {who}: it goes first"); sim.StopLines[key] = next.Line; }
+    else if (sim.StopLines.TryRemove(key, out _)) Console.WriteLine($"  {next.Place}: nobody comes: go");
+}
 var watching = Task.Run(async () =>
 {
     while (!moving.IsCancellationRequested)
@@ -413,6 +457,7 @@ var watching = Task.Run(async () =>
                 }
                 else if (sim.StopLines.TryRemove(InTheRoad, out _) || inTheRoad) { Console.WriteLine("  the road ahead is free again: go"); inTheRoad = false; }
             }
+            if (way is not null) await LetThemGoFirst();
         }
         catch (Exception e) when (e is not OperationCanceledException) { Console.WriteLine($"Who is on the road could not be asked: {e.Message}"); await Task.Delay(1000); }
         await Task.Delay(250);
@@ -439,6 +484,7 @@ async Task<(string What, bool There)> WhatHolds()
     }
     if (lines.FirstOrDefault(l => stops.Any(st => $"{st.Signal}@{st.S:0}" == l.Key)) is { Key: not null } light) return ($"the red light {light.Key[..light.Key.IndexOf('@')]}", true);
     if (ride.StopAsked || lines.Any(l => l.Key == "passenger-stop")) return ("an order to stop", true);
+    if (lines.Any(l => l.Key.StartsWith(GivesWay, StringComparison.Ordinal))) return ("a car that goes first at the junction", true);
     if (sim.StopLines.ContainsKey(InTheRoad)) return ("somebody or something on its road", true);
     foreach (var (x, y, yaw) in road)
     {
@@ -456,6 +502,9 @@ Mpai.Cav.Ams.FullEnvironmentDescription.NotARoadUser = (x, y) =>
 {
     var now = Environment.TickCount64;
     foreach (var key in sim.StopLines.Keys) lightsAt[key] = now;
+    // nor is the line it holds at to let another go first
+    if (lightsAt.Any(l => now - l.Value < 3000 && l.Key.StartsWith(GivesWay, StringComparison.Ordinal) && sim.Path.At(double.Parse(l.Key[GivesWay.Length..], CultureInfo.InvariantCulture)) is var line
+        && Math.Sqrt((x - line.East) * (x - line.East) + (y - line.North) * (y - line.North)) < 8)) return true;
     return lightsAt.Any(l => now - l.Value < 3000 && stops.Any(st => $"{st.Signal}@{st.S:0}" == l.Key
         && sim.Path.At(st.S) is var at && Math.Sqrt((x - at.East) * (x - at.East) + (y - at.North) * (y - at.North)) < 8));
 };
