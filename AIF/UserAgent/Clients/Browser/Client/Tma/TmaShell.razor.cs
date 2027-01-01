@@ -26,11 +26,15 @@ public partial class TmaShell : ComponentBase
 
     private sealed record Shown(string Heading, List<Row> Rows);
 
-    private static readonly TimeSpan Quiet = TimeSpan.FromSeconds(150), Longest = TimeSpan.FromMinutes(60);
+    // WHEN IT IS OVER (2027-01-01: ten seconds of video were analysed in 7 seconds, and the page then waited 150 for nothing): the Module does not say that it has done, and its first result already
+    // spans the whole part. The page waits five times the longest pause there has been between two results, at least 10 seconds (the longest pause seen on Thalia is 2.2), at most the 150 of before.
+    private static TimeSpan Settled(TimeSpan longestGap) => TimeSpan.FromSeconds(Math.Clamp(5 * longestGap.TotalSeconds, 10, 150));
+
+    private static readonly TimeSpan Longest = TimeSpan.FromMinutes(60);
     private List<string> programmes = [], manual = [];
     private string programme = "", about = "";
     private double seconds = 30;
-    private string said = "Choose a programme and press Analyse the programme. It takes several times as long as the part analysed.";
+    private string said = "Choose a programme and press Analyse the programme.";
     private bool busy, canGive, viewing;
     private int version;                        // changes when the person gives another video, so that the player does not show the old one
     private const string Own = "Your video";
@@ -100,7 +104,7 @@ public partial class TmaShell : ComponentBase
     {
         if (busy || programme.Length == 0) return;
         busy = true; result = null; events = null; eventsUrl = null;
-        var count = 0;
+        var count = 0; var longestGap = TimeSpan.Zero;
         var changed = System.Diagnostics.Stopwatch.StartNew();
         var clock = System.Diagnostics.Stopwatch.StartNew();
         said = $"{programme}: splitting the programme into its pictures and sound..."; StateHasChanged();
@@ -125,8 +129,9 @@ public partial class TmaShell : ComponentBase
             devices.RegisterDevice("Events", new Sink(json =>
             {
                 if (JsonNode.Parse(json) is not JsonObject mev) return;
+                if (count > 0 && changed.Elapsed > longestGap) longestGap = changed.Elapsed;
                 events = mev; count++; changed.Restart();
-                said = $"{programme}: {(mev["MultimodalSceneDescriptors"] as JsonArray)?.Count ?? 0} scenes so far, after {clock.Elapsed.TotalSeconds:0} seconds. The analysis is finished when nothing new comes for {Quiet.TotalSeconds:0} seconds.";
+                said = $"{programme}: {(mev["MultimodalSceneDescriptors"] as JsonArray)?.Count ?? 0} scenes so far, after {clock.Elapsed.TotalSeconds:0} seconds.";
                 InvokeAsync(StateHasChanged);
             }));
             stop = new CancellationTokenSource(Longest);
@@ -134,7 +139,11 @@ public partial class TmaShell : ComponentBase
             while (!run.IsCompleted && !stop.IsCancellationRequested)
             {
                 await Task.WhenAny(run, Task.Delay(1000));
-                if (count > 0 && changed.Elapsed > Quiet) stop.Cancel();             // nothing new has come: it has settled
+                if (count > 0 && changed.Elapsed > Settled(longestGap))      // nothing new has come: it has settled
+                {
+                    Console.WriteLine($"[tma] over after {clock.Elapsed.TotalSeconds:0.0} s: {count} results, longest gap {longestGap.TotalSeconds:0.0} s, waited {changed.Elapsed.TotalSeconds:0.0} s");
+                    stop.Cancel();
+                }
             }
             try { await run; } catch (OperationCanceledException) { }
             if (events is null) { said = "The Module gave no Event Descriptors."; return; }

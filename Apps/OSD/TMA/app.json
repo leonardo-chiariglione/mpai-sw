@@ -20,8 +20,8 @@
     "WebManual": [
         "**Choose** a programme from the list: these are programmes kept on the server. Or **give your own** video (mp4, mkv, avi, mov or webm, at most 150 MB): it is kept on the server for you alone, until you give another one or press Remove my video.",
         "**Type** how many seconds of it to analyse, from its start (5 to 120). Optionally, type **what the programme is about** and who is in it: it helps the recognition of the words.",
-        "Press **Analyse the programme**. The server splits the part you asked for into its pictures and sound, and the Module analyses them. This takes **several times as long** as the part analysed. The pictures and the sound stay on the server.",
-        "The page shows how many scenes have been found so far. The analysis is finished when nothing new has come for 150 seconds. Press **Stop** to end it earlier.",
+        "Press **Analyse the programme**. The server splits the part you asked for into its pictures and sound, and the Module analyses them. This takes about as long as the part analysed, longer the first time. The pictures and the sound stay on the server.",
+        "The page shows how many scenes have been found so far. It ends by itself a few seconds after the last result. Press **Stop** to end it earlier.",
         "The page then says how many scenes were found and who said what. You can take the **Event Descriptors** as a file (event-descriptors.json).",
         "**The models**: the Module chains small, general models: **Whisper** for the words, a model for the **speakers**, one to find the **faces** and one to recognise them, and a general detector of **objects**. They are demonstration models: **do not expect too much** from them, and do not rely on the result.",
         "**What it does**: it cuts the programme into **scenes**, says **who speaks when**, writes **what is said**, and says which **faces** and objects are shown, with their positions in the picture.",
