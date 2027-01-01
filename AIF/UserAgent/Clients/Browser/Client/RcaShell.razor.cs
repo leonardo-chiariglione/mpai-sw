@@ -995,7 +995,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     private sealed record SrsRecording(int Number, string Id, List<SrsPart> Parts, IReadOnlyList<DamagedSections.Row> Lost);
     private List<SrsRecording> srsDamaged = [];
     private string? srsChosen, srsId, srsWav, srsVoice;      // the damaged recording chosen: what it is called, its name in the workflow (null: a file of the person), its sound
-    private (string Name, byte[] Data)? srsOwn; private bool srsRestoring; private string? srsWrong;
+    private (string Name, byte[] Data)? srsOwn; private bool srsRestoring; private string? srsWrong, srsFileWrong;
     private static readonly string[] SrsIds = ["LJ016-0277", "LJ031-0059", "LJ043-0017", "LJ015-0154", "LJ032-0216", "LJ010-0313"];
     private static readonly (string Id, string Name)[] SrsVoices = [("LJ-01min", "1 minute of her speech"), ("LJ-05min", "5 minutes of her speech"),
         ("LJ-15min", "15 minutes of her speech"), ("LJ-30min", "30 minutes of her speech"), ("LJ-60min", "60 minutes of her speech"), ("LJ-00min", "0 minutes (another woman's voice)")];
@@ -1032,6 +1032,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     // Speech Model is pressed; then they are given to the workflow, in the order in which it asks for them.
     private async Task ChooseDamaged(SrsRecording d)
     {
+        srsFileWrong = null;
         (srsChosen, srsId, srsOwn, lastSpeechWav, srsVoice, srsWrong, sectionProblem) = ($"Damaged recording {d.Number}", d.Id, null, null, null, null, null);
         sectionRows = d.Lost.Select(r => new SectionRow { From = r.From, To = r.To, Words = r.Words }).ToList();
         try { srsWav = await DamagedWavAsync(d.Id); } catch (HttpRequestException) { srsWav = null; }
@@ -1040,11 +1041,13 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     {
         using var stream = e.File.OpenReadStream(maxAllowedSize: 50 * 1024 * 1024); using var memory = new MemoryStream(); await stream.CopyToAsync(memory);
         var data = memory.ToArray();
-        if (SpeechWav.Pcm16kMono(data) is not { Length: > 0 }) { srsWrong = $"{e.File.Name} is not a WAV file that can be read."; return; }
+        if (SpeechWav.Pcm16kMono(data) is not { Length: > 0 }) { srsFileWrong = $"{e.File.Name} is not a WAV file that can be read."; return; }
+        srsFileWrong = null;
         (srsChosen, srsId, srsOwn, lastSpeechWav, srsVoice, srsWrong, sectionProblem) = ($"your file {e.File.Name}", null, (e.File.Name, data), null, null, null, null);
         srsWav = Convert.ToBase64String(data); sectionRows = [new SectionRow()];
     }
-    private bool SrsReady => started && srsChosen is not null && !srsRestoring;
+    // with the App not started yet, the press on a Speech Model starts it (2027-01-01, the user: "I cannot select the speech model" - it waited for Start)
+    private bool SrsReady => srsChosen is not null && !srsRestoring;
     private async Task RestoreWith(string model)
     {
         if (!SrsReady) return;
@@ -1053,6 +1056,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         (srsVoice, srsWrong, lastSpeechWav, srsRestoring, sectionWords) = (model, null, null, true, rows); Refresh();
         try
         {
+            if (!started) _ = StartAsync();
             async Task<bool> Until(Func<bool> there, int seconds)
             {
                 for (var i = 0; i < seconds * 20 && started; i++) { if (there()) return true; await Task.Delay(50); }
@@ -1066,7 +1070,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             else if (given && srsOwn is { } own) { var waiting = speechFile; speechFile = null; waiting!.TrySetResult(own); }
             given = given && await Until(() => SrsPick(model) is not null, 30);
             if (given) SrsPick(model)!.TrySetResult(true);
-            if (!given || !await Until(() => lastSpeechWav is not null, 120)) if (started) srsWrong = "The damaged recording could not be restored. Press Stop, then Start, and try again.";
+            if (!given || !await Until(() => lastSpeechWav is not null, 120)) srsWrong = started ? "The damaged recording could not be restored. Press Stop, then try again." : "The App ended before the damaged recording was restored. Press the Speech Model to try again.";
         }
         finally { srsRestoring = false; Refresh(); }
     }

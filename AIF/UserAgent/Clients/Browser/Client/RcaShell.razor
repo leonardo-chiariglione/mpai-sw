@@ -165,8 +165,8 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
         @if (srsDamaged.Count > 0) { <p class="note">The lost words are struck through.</p> }
         <p><b>Or a damaged recording of your own:</b> a WAV file in which the same woman speaks and noise covers some words.</p>
         <div class="picks"><label class="act @(srsRestoring ? "off" : "")">Your damaged recording (WAV file)...<InputFile OnChange="OwnDamaged" accept=".wav,audio/wav,audio/x-wav" disabled="@srsRestoring" /></label></div>
+        @if (srsFileWrong is not null) { <span class="problem">@srsFileWrong</span> }
         @if (srsChosen is not null) { <p><b>You have chosen:</b> @srsChosen</p> }
-        @if (srsWrong is not null) { <span class="problem">@srsWrong</span> }
       </div>
       <div class="own step">
         <h2>Check the lost words</h2>
@@ -195,14 +195,14 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
         <div class="picks">
           @foreach (var v in SrsVoices) { <button class="act @(srsVoice == v.Id ? "on" : "")" disabled="@(!SrsReady)" @onclick="() => RestoreWith(v.Id)">@v.Name</button> }
         </div>
-        @if (!started) { <p class="note">Press Start first.</p> }
-        else if (srsChosen is null) { <p class="note">Choose a damaged recording first.</p> }
+        @if (srsChosen is null) { <p class="note">Choose a damaged recording first.</p> }
         else if (sectionProblem is not null) { <span class="problem">In the table of the lost words: @sectionProblem.Replace("Section ", "line ")</span> }
       </div>
       <div class="own step">
         <h2>Listen to the restored recording</h2>
         <p>The <b>restored recording</b> is the damaged recording in which the Speech Model you have chosen says the lost words. Compare the two.</p>
         <div class="picks"><button class="act" disabled="@(srsWav is null)" @onclick="PlayChosenDamaged">Play the damaged recording</button><button class="act" disabled="@(lastSpeechWav is null)" @onclick="PlayAgain">Play the restored recording</button></div>
+        @if (srsWrong is not null) { <span class="problem">@srsWrong</span> }
         @if (srsRestoring) { <p class="note">The damaged recording is being restored.</p> }
         @if (lastSpeechWav is not null && typing)
         {
