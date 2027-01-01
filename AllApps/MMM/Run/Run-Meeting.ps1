@@ -215,7 +215,7 @@ for ($i = 0; $i -lt 180 -and -not $up; $i++) {
 }
 if (-not $up) { Write-Host 'The server did not start. Look at its window.'; exit 1 }
 # The settings of this meeting, for the next one (as last time).
-$saved = [ordered]@{ Saved = (Get-Date).ToString('yyyy-MM-dd HH:mm'); Chair = $Chair; HostName = $HostName; Guests = ($names -join ','); Group = $Group; Until = $Until; Hours = $Hours; Officers = $Officers
+$saved = [ordered]@{ Saved = (Get-Date).ToString('yyyy-MM-dd HH:mm'); Chair = $Chair; HostName = $HostName; Guests = ($names -join ','); Group = $Group; Until = $Until; Hours = $(if ($Hours -ge 0.5) { $Hours } elseif ($last -and $last.Hours -ge 0.5) { $last.Hours } else { 3 }); Officers = $Officers
                      Via = $Via; Join = $Join; Llm = $Llm; Visitors = [bool]$Visitors; Written = [bool]$Written; Manager = $Manager; Emails = $script:askedEmails }
 New-Item -ItemType Directory -Force $keptFolder | Out-Null
 [IO.File]::WriteAllText($settingsFile, ($saved | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding($false)))
@@ -302,7 +302,7 @@ Write-Host ''
 Write-Host '  For each guest - send them THEIR OWN link (Chrome or Edge on a PC, a headset, allow the microphone):' -ForegroundColor Green
 Write-Host "    the address, the same for everybody: $base/viewer/?world=1&mic=1"
 Write-Host "    invited (the emails of their Accounts; each registers once, with that email): $($emails -join ', ')"
-Write-Host "    the meeting ends: $(if ($Until) { 'at ' + $Until } else { 'in ' + $Hours + ' hours' }), or when you press the button (bottom left); the rights of everybody end with it"
+Write-Host "    the meeting ends: $(if ($Until) { 'at ' + $Until } else { 'in ' + $(if ($Hours -lt 1) { "$([math]::Round($Hours * 60)) minutes" } else { "$Hours hours" }) }), or when you press the button (bottom left); the rights of everybody end with it"
 Write-Host ''
 Write-Host '  For you, on this PC:' -ForegroundColor Green
 Write-Host "    $local/viewer/?world=1&mic=1&user=$HostName"

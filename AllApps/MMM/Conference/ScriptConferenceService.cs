@@ -19,7 +19,7 @@ namespace Mpai.Mmm.Conference;
 //   - the Avatar-Based conference (kind abv): refused with a plain message.
 public sealed class ScriptConferenceOptions
 {
-    public Func<string, bool>? MayConvene { get; init; }           // may this email create a meeting? null: an Officer or the Manager (tests give their own)
+    public Func<string, bool>? IsChair { get; init; }              // is this the email of the MMM Chair? null: the one of the services or of the registry (tests give their own)
     public required string Root { get; init; }                   // the repository (D:\AI)
     public required string DataFolder { get; init; }             // where each conference keeps its outcome file
     public int MaxConcurrent { get; init; } = 1;
@@ -60,29 +60,19 @@ public sealed partial class ScriptConferenceService(ScriptConferenceOptions opti
         catch { return false; }
     }
 
-    // Who is an Officer: the Account Level the world of the MMM keeps for the Account with this email (its state file); the Manager is the one named to the services (THL_MMM_MANAGER),
-    // otherwise the President of the registry, as Run-Meeting.ps1 takes it.
-    private bool MayConvene(string email)
+    // Who is the MMM Chair: the one named to the services (THL_MMM_MANAGER), otherwise the President of the registry, as Run-Meeting.ps1 takes it.
+    private bool IsChair(string email)
     {
-        bool Same(string? other) => string.Equals(other?.Trim(), email, StringComparison.OrdinalIgnoreCase);
-        var manager = Environment.GetEnvironmentVariable("THL_MMM_MANAGER");
+        var chair = Environment.GetEnvironmentVariable("THL_MMM_MANAGER");
         try
         {
-            if (string.IsNullOrWhiteSpace(manager) && JsonNode.Parse(File.ReadAllText(Path.Combine(options.Root, "AllApps", "MMM", "Registry", "people.json"))) is JsonArray people)
-                manager = people.OfType<JsonObject>().Where(p => (string?)p["Role"] == "President").Select(p => (string?)p["Email"]).FirstOrDefault(e => !string.IsNullOrWhiteSpace(e));
+            if (string.IsNullOrWhiteSpace(chair) && JsonNode.Parse(File.ReadAllText(Path.Combine(options.Root, "AllApps", "MMM", "Registry", "people.json"))) is JsonArray people)
+                chair = people.OfType<JsonObject>().Where(p => (string?)p["Role"] == "President").Select(p => (string?)p["Email"]).FirstOrDefault(e => !string.IsNullOrWhiteSpace(e));
         }
         catch (Exception) { }
-        if (Same(manager)) return true;
-        try
-        {
-            var state = JsonNode.Parse(File.ReadAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MMM", "MI1-world", "state.json")))!;
-            var items = state["Items"] is JsonArray list ? list.Select(i => i) : ((JsonObject)state["Items"]!).Select(i => i.Value);
-            var humans = items.Select(i => i?["Body"] as JsonObject).Where(b => (string?)b?["Header"] == "MMM-ACC-V3.0" && Same((string?)b!["Email"])).Select(b => (string?)b!["HumanID"]).ToHashSet();
-            return ((JsonObject)state["Processes"]!).Any(p => (string?)p.Value?["Kind"] == "User" && humans.Contains((string?)p.Value?["HumanID"])
-                && (string?)state["AccountLevels"]?[(string?)p.Value?["ID"] ?? ""] is "Officer" or "Manager");
-        }
-        catch (Exception) { return false; }       // no world yet, or its state not readable: nobody but the Manager
+        return string.Equals(chair?.Trim(), email, StringComparison.OrdinalIgnoreCase);
     }
+    private const double OthersHours = 0.25;      // the meeting of anybody but the MMM Chair, as in MMM meeting (CreateMeeting)
 
     [GeneratedRegex(@"^[\w.+-]+@[\w.-]+\.\w+$")] private static partial Regex EmailRx();
 
@@ -97,10 +87,11 @@ public sealed partial class ScriptConferenceService(ScriptConferenceOptions opti
         if (r.Via is not ("direct" or "tailscale" or "cloudflare")) return new(false, "", $"Unknown way to reach it: {r.Via}.", 400);
         if (r.Secretary is not ("spoken" or "written")) return new(false, "", $"Unknown Secretary: {r.Secretary}.", 400);
         if (r.Mail is not ("send" or "file" or "none")) return new(false, "", $"Unknown mail policy: {r.Mail}.", 400);
-        if (r.Hours is { } hh && !(hh is > 0 and <= 24)) return new(false, "", "How long: between 0.5 and 24 hours.", 400);
+        if (r.Hours is { } hh && !(hh is > 0 and <= 24)) return new(false, "", "How long: at most 24 hours.", 400);
 
-        // ONLY AN OFFICER CREATES A MEETING (2026-12-10, the user): or the MMM Manager
-        if (!(options.MayConvene ?? MayConvene)(r.ChairEmail.Trim())) return new(false, "", "Only an MPAI Officer may create a meeting.", 403);
+        // EVERYBODY CREATES A MEETING OF AT MOST 15 MINUTES, THE MMM CHAIR ONE OF ANY LENGTH (RULES.md W54; until 2027-01-01 only an Officer could here)
+        var chair = (options.IsChair ?? IsChair)(r.ChairEmail.Trim());
+        r = r with { Hours = chair ? r.Hours ?? 3 : Math.Min(r.Hours ?? OthersHours, OthersHours) };
 
         string id;
         Record rec;
@@ -110,7 +101,7 @@ public sealed partial class ScriptConferenceService(ScriptConferenceOptions opti
             if (open.Count >= options.MaxConcurrent) return new(false, "", Busy(open[0]), 409);
             id = Guid.NewGuid().ToString("N")[..8];
             var folder = Path.Combine(options.DataFolder, "conferences", id); Directory.CreateDirectory(folder);
-            rec = new Record(id, r, Path.Combine(folder, "conference-now.json")) { UntilUtc = DateTime.UtcNow.AddHours(r.Hours ?? 3) };
+            rec = new Record(id, r, Path.Combine(folder, "conference-now.json")) { UntilUtc = DateTime.UtcNow.AddHours(r.Hours.Value) };
             records[id] = rec;
         }
         // a meeting started outside the component (MMM meeting.bat) holds the world
@@ -153,7 +144,7 @@ public sealed partial class ScriptConferenceService(ScriptConferenceOptions opti
             rec.Phase = "failed: " + e.Message;
             return new(false, id, "The conference could not be started: " + e.Message, 500);
         }
-        return new(true, id, "OK: the conference is being created; the guests are emailed when the world is up.", 200);
+        return new(true, id, $"OK: the conference is being created{(chair ? "" : $", for {r.Hours * 60:0} minutes")}; the guests are emailed when the world is up.", 200);
     }
 
     // Phase: starting -> running when the world answers; failed when the script ends in error first or the world does not come up in time.
