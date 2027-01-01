@@ -82,6 +82,28 @@ public sealed class SummaryTranslationTests(Xunit.Abstractions.ITestOutputHelper
 [Trait("Group", "Fast")]
 public sealed class PeteMeantTests
 {
+    // THE SHOW, READ WITH NO LANGUAGE MODEL (2027-01-01)
+    [Theory]
+    [InlineData("start the show", "start_show")]
+    [InlineData("Start the show, please.", "start_show")]
+    [InlineData("please start the show now", "start_show")]
+    [InlineData("Can you start the show?", "start_show")]
+    [InlineData("let the show begin", "start_show")]
+    [InlineData("Let's begin the performance", "start_show")]
+    [InlineData("The show can start", "start_show")]
+    [InlineData("I want the show to start", "start_show")]
+    [InlineData("We are ready for the performance", "start_show")]
+    [InlineData("start the show again", "start_show")]
+    [InlineData("stop the show", "stop_show")]
+    [InlineData("please end the performance", "stop_show")]
+    [InlineData("do not start the show", null)]
+    [InlineData("start the show and go full screen", null)]
+    [InlineData("when does the show start?", null)]
+    [InlineData("did the show start", null)]
+    [InlineData("take me to the show", null)]
+    [InlineData("start the meeting", null)]
+    public void TheShowIsReadByRule(string said, string? what) => Assert.Equal(what, Pete.ShowAsked(said));
+
     [Theory]
     [InlineData("fly to the moon", "leave_body,call_cav,board_cav,full_screen,start_show", "cannot")]
     [InlineData("dance", "sit,stand_up,create_meeting,leave_body,return_body", "cannot")]

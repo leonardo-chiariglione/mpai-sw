@@ -9,8 +9,23 @@ namespace Mpai.Mmm.Server;
 // the person's page performs them. The names of the places and of the others come from the world as it is now.
 public static class Pete
 {
+    // THE SHOW IS STARTED AND STOPPED AT ONCE (2027-01-01: "start the show" waited for the language model, 3 to 7 s, and 19 s when the model had to be loaded): these ways of saying it are read by rule, here
+    // on the server, for whoever says it. What they do not read - more than one thing asked, a no, a question, other words - goes to the language model as before.
+    private const string TheShow = @"(?:(?:the|this|that|our|a) )?(?:show|performance|spectacle|play)", Go = @"(?:start|begin|commence)", End = @"(?:stop|end|finish|interrupt)";
+    private static readonly string Lead = @"^(?:(?:please|ok|okay|now|so|well|yes|right|then|(?:can|could|will|would) (?:you|we)|i (?:want|would like|wish) (?:you )?to|i'd like (?:you )?to|let's|let us|we can|you can|you may|we may) )*";
+    private static readonly string Tail = @"(?: (?:now|please|then|at once|right now|again|immediately|for (?:me|us)))*$";
+    public static string? ShowAsked(string said)
+    {
+        var w = System.Text.RegularExpressions.Regex.Replace(said.ToLowerInvariant().Replace('\u2019', '\''), @"[^\p{L}\p{N}']+", " ").Trim();
+        bool Is(string pattern) => System.Text.RegularExpressions.Regex.IsMatch(w, pattern);
+        if (Is($"{Lead}{Go}(?: with)? {TheShow}{Tail}") || Is($"{Lead}(?:let|have) {TheShow} {Go}{Tail}") || Is($"{Lead}{TheShow} (?:can|may|should|must|is to) {Go}{Tail}")
+            || Is($"{Lead}i (?:want|would like) {TheShow} to {Go}{Tail}") || Is(@"^(?:i am|i'm|we are|we're) ready for (?:the|this|our) (?:show|performance)" + Tail)) return "start_show";
+        return Is($"{Lead}{End} {TheShow}{Tail}") || Is($"{Lead}(?:let|have) {TheShow} {End}{Tail}") || Is($"{Lead}i (?:want|would like) {TheShow} to {End}{Tail}") ? "stop_show" : null;
+    }
+
     public static async Task<JsonObject> UnderstandAsync(ILanguageModel model, string said, IReadOnlyList<string> places, IReadOnlyList<string> others, string home = "")
     {
+        if (ShowAsked(said) is { } show) return new JsonObject { ["steps"] = new JsonArray(new JsonObject { ["do"] = show, ["target"] = "" }) };
         var schema = new JsonObject
         {
             ["type"] = "object",
