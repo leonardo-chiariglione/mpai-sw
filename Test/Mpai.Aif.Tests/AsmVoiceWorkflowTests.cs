@@ -107,7 +107,12 @@ public class AsmVoiceWorkflowTests
                    // The other User Command Ports of the Module (CAE-UCM Ports 2 to 5: scene, speech, speech scene and multimodal commands and their reports), which ASM-VCI.orch binds too.
                    .RegisterDevice("SceneCommand", new PushDevice("CAE-UCM-V1.0")).RegisterDevice("SpeechCommand", SpeechCommand).RegisterDevice("SceneReport", SceneReport).RegisterDevice("SpeechReport", SpeechReport)
                    .RegisterDevice("SpeechSceneRep", SpeechSceneRep).RegisterDevice("MultimodalRep", new RecordDevice());
-            devices.RegisterPresent("screen", _ => Task.CompletedTask);
+            // The welcome, as the windows of ASM show it: through the devices of any response.
+            devices.RegisterPresent("screen", async data =>
+            {
+                if (data.TryGetValue("OSD-BTO-V1.5", out var written)) await ReplyText.DeliverAsync("OSD-BTO-V1.5", written, CancellationToken.None);
+                if (data.TryGetValue("OSD-BSO-V1.5", out var spoken)) await ReplySpeech.DeliverAsync("OSD-BSO-V1.5", spoken, CancellationToken.None);
+            });
             var workflow = new WorkflowReader().Read(File.ReadAllText(Orch));
             var interpreter = new WorkflowInterpreter(Api.Async(), devices, line => { lock (this) Said += line + "\n"; });
             _run = Task.Run(async () => { try { await interpreter.RunAsync(workflow, _stop.Token); } catch (OperationCanceledException) { } });
