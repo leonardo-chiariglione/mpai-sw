@@ -128,14 +128,42 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         var waits = !started ? "" : (typed is not null, needsVoice, listening > 0) switch
         {
             (true, true, _) => "Type in My Command and press Enter, or press Voice to speak.",
-            (true, _, true) => "I am listening: speak, or type in My Command and press Enter.",
+            (true, _, true) => $"I am listening{With}: speak, or type in My Command and press Enter.",
             (true, _, _)    => "Type in My Command and press Enter.",
             (_, true, _)    => "Press Voice to speak.",
-            (_, _, true)    => "I am listening: speak.",
+            (_, _, true)    => $"I am listening{With}: speak.",
             _               => thinking ? "One moment: I am thinking." : ""
         };
         var said = Shown.Length == 0 ? Instruction : instructedLast && Instruction != Shown ? Shown + "\n\n" + Instruction : Shown;
-        return waits.Length == 0 ? said : said.Length == 0 ? waits : said + "\n\n" + waits;
+        var all = waits.Length == 0 ? said : said.Length == 0 ? waits : said + "\n\n" + waits;
+        return started && listening > 0 && Silent.Length > 0 ? Silent + "\n\n" + all : all;      // first: the box is small, and what is below is not seen
+    }
+
+    // WHICH MICROPHONE, AND WHETHER IT HEARS (2027-01-01, the user: "it responds to text, not to voice"): "I am listening" was said also with a microphone that gave no sound, and the person spoke to nobody.
+    private sealed record MicrophoneState(string Label, bool Muted, double Peak, double Needed);
+    private string microphone = ""; private int silentFor; private double loudest;
+    private string With => microphone.Length > 0 ? $" with the microphone \"{microphone}\"" : "";
+    private string Silent => silentFor < 6 ? "" : loudest < 0.002
+        ? "NO SOUND comes from this microphone: it may be muted, or not the one you speak into. Choose another under Devices, then start the App again."
+        : "I hear only a faint sound, too low to be speech. If you are speaking, come closer, or choose another microphone under Devices, then start the App again.";
+    private async Task WatchMicrophone(CancellationToken stop)
+    {
+        silentFor = 0; loudest = 0;
+        try
+        {
+            await Js.InvokeAsync<MicrophoneState>("rca.microphoneState");
+            while (!stop.IsCancellationRequested)
+            {
+                await Task.Delay(1000, stop);
+                var now = await Js.InvokeAsync<MicrophoneState>("rca.microphoneState");
+                var (label, was) = (microphone, silentFor);
+                microphone = now.Label;
+                if (now.Peak >= now.Needed) { silentFor = 0; loudest = 0; } else { silentFor++; loudest = Math.Max(loudest, now.Peak); }
+                if (microphone != label || (was < 6) != (silentFor < 6)) Refresh();
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (JSException) { }
     }
 
     private async Task SetVoiceAsync(bool on)
@@ -173,13 +201,15 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             if (stop.IsCancellationRequested) return null;
         }
         thinking = false; listening++; Refresh();
+        using var watch = CancellationTokenSource.CreateLinkedTokenSource(stop);
+        _ = WatchMicrophone(watch.Token);
         try
         {
             var heard = await Js.InvokeAsync<string?>("rca.captureSpeech");
             thinking = !stop.IsCancellationRequested && heard is { Length: > 0 } && heard[0] != '!';
             return heard;
         }
-        finally { listening--; Refresh(); }
+        finally { watch.Cancel(); silentFor = 0; listening--; Refresh(); }
     }
     private readonly Dictionary<string, IAsyncControllerApi> _controllers = new();
 

@@ -22,6 +22,7 @@ window.rca = (() => {
   // Acquisition produces; '!blocked' if the browser refuses the microphone, null if nobody spoke.
   const captureSpeech = () => listener.captureSpeech();
   const abandonCapture = () => listener.abandon();
+  const microphoneState = () => listener.state();
 
   // A FACE, FROM THE CAMERA (Camera Unit): one frame, as JPEG, base64; null when there is none; a request nobody answers does not hold the conversation (after waitMs, or on Stop, the turn goes on
   // without the face); '!blocked' if the browser refuses the camera.
@@ -166,5 +167,5 @@ window.rca = (() => {
   function localTime(iso) { return new Date(iso).toLocaleString([], { dateStyle: 'full', timeStyle: 'short' }); }
   function localInput(iso) { const d = new Date(iso), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function toUtc(local) { const t = Date.parse(local); return isNaN(t) ? '' : new Date(t).toISOString(); }
-  return { session, mmmStart, localTime, localInput, toUtc, paneWords, paneListen, stopWav, renderScene, playScene, stopScene, svgPoint, unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
+  return { session, mmmStart, localTime, localInput, toUtc, paneWords, paneListen, stopWav, renderScene, playScene, stopScene, svgPoint, unlock, captureSpeech, abandonCapture, microphoneState, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
 })();

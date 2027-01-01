@@ -381,6 +381,7 @@ registerProcessor('mpai-p16',P);`;
   function speechListener(o = {}) {
     const RING_MS = 1000, START = o.startLevel ?? 0.015, QUIET = o.quietLevel ?? 0.012, PAUSE_MS = o.pauseMs ?? 900, MAX_MS = o.maxMs ?? 20000, PREROLL_MS = o.prerollMs ?? 1000;
     const log = o.log || (() => {});
+    let peak = 0;                                                             // the loudest heard since the last state(): a microphone that is muted or far away is told from a person who is silent
     let lctx = null, mic = null, capture = null, hear = null, deaf = 0;      // deaf: what was heard up to this time is not the person's
     const ring = [];
     const level = x => { let sum = 0; for (let i = 0; i < x.length; i++) sum += x[i] * x[i]; return Math.sqrt(sum / x.length); };
@@ -412,6 +413,7 @@ registerProcessor('mpai-p16',P);`;
           const block = new Float32Array(e.inputBuffer.getChannelData(0));
           block.at = performance.now();
           ring.push(block); trim(ring, RING_MS);
+          peak = Math.max(peak, level(block));
           if (hear) hear(block);
         };
         source.connect(node); node.connect(lctx.destination);                // a processor runs only when connected; its output is silence
@@ -444,7 +446,9 @@ registerProcessor('mpai-p16',P);`;
         };
       });
     }
-    return { unlock, captureSpeech, abandon: () => { if (capture) capture.abandon(); }, ignoreUntil: t => { deaf = t; },
+    // what the microphone is and whether it hears: its label, the loudest level since the last time this was asked, and the level speech has to reach
+    const state = () => { const s = { label: mic?.getAudioTracks?.()[0]?.label || '', muted: !!mic?.getAudioTracks?.()[0]?.muted, peak, needed: START }; peak = 0; return s; };
+    return { unlock, captureSpeech, state, abandon: () => { if (capture) capture.abandon(); }, ignoreUntil: t => { deaf = t; },
       close: () => { if (capture) capture.abandon(); if (mic?.getTracks) mic.getTracks().forEach(t => t.stop()); mic = null; ring.length = 0; } };
   }
 
