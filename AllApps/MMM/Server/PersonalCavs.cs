@@ -12,6 +12,7 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
     private readonly Dictionary<string, Process> running = [];
     private readonly HashSet<int> listening = [];      // the programs that have said they listen: until then the CAV is loading
     private readonly object gate = new();
+    private readonly JsonObject world = Mpai.Mmm.Client.World.Load(repo);
 
     public static string Who(string owner) => "My" + new string(owner.Where(char.IsLetterOrDigit).ToArray());
     public static string VehicleOf(string owner) => $"CAV-{Who(owner)}-Vehicle";
@@ -21,7 +22,7 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
     {
         lock (gate)
         {
-            if (running.TryGetValue(owner, out var p0) && !p0.HasExited && listening.Contains(p0.Id) && m.Get(VehicleOf(owner)) is not null) return Answer("ready", "Your CAV is in front of your home.");
+            if (running.TryGetValue(owner, out var p0) && !p0.HasExited && listening.Contains(p0.Id) && m.Get(VehicleOf(owner)) is not null) return Standing(m, world, owner);
             if (running.TryGetValue(owner, out var p) && !p.HasExited) return Answer("coming", "Model being loaded");
             var project = Path.Combine(repo, "Apps", "CAV", "CAO", "Mmm");
             if (!Directory.Exists(project)) return Answer("none", "This M-Instance has no CAV to call.");
@@ -45,6 +46,23 @@ public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string
             }
             catch (Exception e) { return Answer("none", "Your CAV could not be started: " + e.Message); }
         }
+    }
+
+    // WHERE THE CAV REALLY IS (N-108, 2027-01-01): a CAV that ended its last drive elsewhere was said to be in front of the home. AtHome: within the 40 m of road along which it stands when the place
+    // before the door is taken (W59). Elsewhere, the nearest place of MMM Geometry is named when the CAV stands within 40 m of it.
+    public static JsonObject Standing(MInstance m, JsonObject world, string owner)
+    {
+        const double Near = 45, By = 40;
+        var thing = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == VehicleOf(owner));
+        var front = Mpai.Mmm.Client.World.HomeFront(world, m.HomeIdOf(owner) ?? "Apartment");
+        if (thing?["X"] is null || front is not { } home) return Answer("ready", "Your CAV is ready.");
+        var (x, y) = ((double)thing["X"]!, (double)thing["Y"]!);
+        double Far(double px, double py) => Math.Sqrt((px - x) * (px - x) + (py - y) * (py - y));
+        JsonObject answer;
+        if (Far(home.X, home.Y) <= Near) { answer = Answer("ready", "Your CAV is in front of your home."); answer["atHome"] = true; return answer; }
+        var place = Mpai.Mmm.Client.Geometry.Places(world).OrderBy(p => Far(p.X, p.Y)).FirstOrDefault(p => Far(p.X, p.Y) <= By);
+        answer = Answer("ready", $"Your CAV is not in front of your home: it is {(place is null ? "where its last drive ended" : "at " + (place.Name is "Apartment" or "Park" or "Entrance Plaza" or "Roundabout" or "Stadium" or "Taxi Rank" ? "the " : "") + place.Name)}.");
+        answer["atHome"] = false; return answer;
     }
 
     // EVERY PERSONAL CAV IS IN FRONT OF ITS OWNER'S HOME (2026-12-25): when the world starts no CAV program runs yet, and a vehicle left in front of somebody else's home - as all

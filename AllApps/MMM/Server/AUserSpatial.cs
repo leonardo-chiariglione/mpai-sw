@@ -30,7 +30,9 @@ public sealed partial class AUserAgent
     private async Task<(double X, double Y)> FreeAsync(string location, double x, double y) =>
         await AskAsync(string.Create(System.Globalization.CultureInfo.InvariantCulture, $"free {location} {x:0.###} {y:0.###}")) is { } f ? ((double)f["X"]!, (double)f["Y"]!) : (x, y);
     // THE HOME WHOSE DOOR THE ORDER NAMES (2026-12-29: "I said entrance door next to apartment"): the home named in the order's words, wherever the A-User is. Null: none is named.
-    private JsonObject? HomeNamed() => World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (bool?)b["home"] == true && (string?)b["name"] is { } n
+    // "THE APARTMENT" IS A WORD FOR THE HOME ONE SPEAKS OF, and the name of one building (2027-01-01: "Pete, leave the apartment", said in a villa, sent Pete to the doorstep of that building, 60 m away):
+    // it names no home.
+    private JsonObject? HomeNamed() => World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (bool?)b["home"] == true && (string?)b["name"] is { } n && !n.Equals("Apartment", StringComparison.OrdinalIgnoreCase)
         && System.Text.RegularExpressions.Regex.IsMatch($"{lastOrder} {lastCommand}", $@"\b{System.Text.RegularExpressions.Regex.Escape(n)}\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
     // THE ENTRANCE DOOR IS NOT "THE DOOR" (2026-12-29): said, it is the entrance door of a home, never a room's or a meeting room's.
     private bool EntranceDoorSaid() => System.Text.RegularExpressions.Regex.IsMatch($"{lastOrder} {lastCommand}", @"\b(entrance|front) door\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
@@ -38,7 +40,10 @@ public sealed partial class AUserAgent
     private async Task<string?> HomeEntranceAsync()
     {
         var named = HomeNamed();
-        var home = (string?)named?["id"] ?? (m.HumanProcessOf(User) is { } h ? m.HomeIdOf(h) : null);
+        // told to leave, it leaves the home it is in, whosesoever it is
+        var left = named is null && System.Text.RegularExpressions.Regex.IsMatch($"{lastOrder} {lastCommand}", @"\b(leave|exit|(?:go|get|step|walk|come) out)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase) && await WhereAsync() is { } at
+            ? HomeOf(RoomOf(at).Replace("-Doorstep", "")) : null;
+        var home = (string?)named?["id"] ?? left ?? (m.HumanProcessOf(User) is { } h ? m.HomeIdOf(h) : null);
         if (home is null) return await BehindNearestFrontDoorAsync();
         var rooms = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (string?)b["id"] == home)?["rooms"]?.AsArray().Select(r => (string?)r?["id"]).ToHashSet();
         return (await DoorsAsync()).Where(d => (string?)d["from"] == "MVS" && rooms?.Contains((string?)d["to"]) == true).Select(d => (string?)d["to"]).FirstOrDefault()

@@ -76,14 +76,15 @@ public sealed class OllamaClient : IDisposable
     }
 
     // Send a system + user prompt, return the assistant's text reply. temperature: Ollama's default (0.8) when not given; 0 for a reply
-    // that keeps to the text it is given (a summary, a translation), the same each time.
-    public Task<string> ChatAsync(string system, string user, double? temperature = null) =>
+    // that keeps to the text it is given (a summary, a translation), the same each time. maxTokens: where the reply is cut; not given, a model
+    // that repeats itself goes on until the request is given up, and every other request to it waits.
+    public Task<string> ChatAsync(string system, string user, double? temperature = null, int? maxTokens = null) =>
         PostAsync(model => new
         {
             model,
             stream = false,
             keep_alive = _keepAlive,
-            options = temperature is double t ? (object)new { num_ctx = _context, temperature = t, seed = 1 } : new { num_ctx = _context },
+            options = temperature is double t ? maxTokens is int most ? (object)new { num_ctx = _context, temperature = t, seed = 1, num_predict = most } : new { num_ctx = _context, temperature = t, seed = 1 } : new { num_ctx = _context },
             messages = new[]
             {
                 new { role = "system", content = system },
@@ -110,14 +111,14 @@ public sealed class OllamaClient : IDisposable
 
     // The same, the reply forced to a JSON Schema (Ollama's structured output): the
     // model can only answer with what the schema allows.
-    public Task<string> ChatSchemaAsync(string system, IEnumerable<(string Role, string Content)> turns, JsonNode schema) =>
+    public Task<string> ChatSchemaAsync(string system, IEnumerable<(string Role, string Content)> turns, JsonNode schema, int? maxTokens = null) =>
         PostAsync(model => new
         {
             model,
             stream = false,
             format = schema,
             keep_alive = _keepAlive,
-            options = new { temperature = 0, seed = 1, num_ctx = _context },
+            options = maxTokens is int most ? (object)new { temperature = 0, seed = 1, num_ctx = _context, num_predict = most } : new { temperature = 0, seed = 1, num_ctx = _context },
             messages = new[] { new { role = "system", content = system } }
                 .Concat(turns.Select(t => new { role = t.Role, content = t.Content })).ToArray()
         });

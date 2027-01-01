@@ -81,6 +81,7 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         var chair = IsChair(from);
         if (chair && meeting.Created && !meeting.Ended && !meeting.CreatedByChair) meeting.CloseAsync().GetAwaiter().GetResult();     // somebody else's gives way
         if (meeting.Ended) meeting.NewMeetingAsync().GetAwaiter().GetResult();      // the last one was closed: this is a new one
+        if (!meeting.Created) meeting.ForgetShown();
         // who creates it is in it, invited like the guests (no email to oneself)
         meeting.InviteLater(m.EmailOf(Owner(from)) is { Length: > 0 } own ? emails.Append(own) : emails);
         try { allow?.Invoke(emails); } catch (Exception e) { Console.WriteLine($"CreateMeeting: the invited emails could not be added to the list of Thalia ({e.Message})"); }

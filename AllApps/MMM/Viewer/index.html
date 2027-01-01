@@ -1554,7 +1554,12 @@ function deskPanel() {
         const text = e.data.given ? await askCreateMeeting(JSON.stringify({ ...e.data.given, User: client.hName || client.name })) : 'The meeting was not created.';
         tellThalia({ type: 'mmm-answer', text: 'CreateMeeting: ' + text }); deskShows('CreateMeeting', text);
         // A NEW MEETING HAS ITS SECRETARY (2026-12-17): the seat this page was given before - the world may hold an earlier meeting - did not name her; the seat is asked again, and tells who she is
-        if (/ is created/.test(text) && client.seatInfo) askSeat().then(seat => { if (seat) client.seatInfo = { ...client.seatInfo, ...seat }; }).catch(() => { });
+        if (/ is created/.test(text)) { client.summary?.hide(); if (client.seated && inMeetingNow()) client.setMute?.(false); }      // nothing of the meeting before is shown, and who kept its seat is heard again
+        // CREATED JUST AFTER ANOTHER WAS CLOSED (2027-01-01: who created it was left in the atrium): the seat had been asked of the closed one, and is asked of this one
+        if (/ is created/.test(text) && !client.seatInfo && !asking && new URLSearchParams(location.search).get('go') === 'meet') {
+          const r = await toMeeting(); client.say['Meeting'] = r.ok ? 'You are in the meeting room.' : r.text;
+        }
+        else if (/ is created/.test(text) && client.seatInfo) askSeat().then(seat => { if (seat) client.seatInfo = { ...client.seatInfo, ...seat }; }).catch(() => { });
       }
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
       if (e.data?.type === 'mmm-medium') { ears(); thaliaAloud = e.data.voice === true; if (thaliaAloud) listenInPane(); else ear?.close();
@@ -1943,7 +1948,7 @@ async function callMyCav() {
     if (!r || r.state === 'none') return { ok: false, text: r?.text ?? 'Nobody answers for the CAVs.' };
     // "ready" is said only once its program listens (2026-12-28): until then it is loading its models
     if (r.state === 'coming' && i === 0) client.say['CAV'] = r.text;
-    if (r.state === 'ready') return { ok: true, text: 'Your car is waiting outside your front door.' };
+    if (r.state === 'ready') return r.atHome === false ? { ok: false, text: r.text } : { ok: true, text: 'Your car is waiting outside your front door.' };      // where it is, is said by the server
     await pause(3000);
   }
   return { ok: false, text: 'Your CAV did not come.' };
@@ -3504,11 +3509,15 @@ function handAndSummary() {
 // is marked, and the list at the top right shows who asks for the floor; the convener lowers a hand by clicking its name. A hand comes down by itself after 5 s of its owner's speech.
 function startHand() {
   client.hands = new Set();
+  let over = false;
   const b = barAdd(document.createElement('button'), 5), list = document.getElementById('handsList');
   b.classList.add('roomOnly'); b.textContent = 'Raise hand'; b.title = 'Ask for the floor. The hand comes down by itself once you have spoken for 5 seconds.';
   b.onclick = () => sendTo('MPAI', `Hand-${client.name}-${Date.now()}`, client.hands.has(client.name) ? 'hand;down' : 'hand;up');
   setInterval(async () => {
     const told = await readMessage(`Hands-for-${client.name}`);
+    // THE MEETING IS OVER (2027-01-01): nobody has a hand up, and the microphone of who stays in the room - the chair may - is closed
+    if (told === 'over' && !over) { over = true; client.hands = new Set(); list.replaceChildren(); if (client.seated && inMeetingNow()) { client.setMute?.(true); client.say['Meeting'] = 'The meeting is over: your microphone is closed.'; } }
+    else if (told !== 'over') over = false;
     if (!told?.startsWith('hands:')) return;
     const names = told.slice(6).split(',').filter(Boolean);
     if (names.join() === [...client.hands].join()) return;
@@ -3560,7 +3569,7 @@ function startSummary() {
   lang.onchange = () => sendTo(secTo(), `Pref-${client.name}-${Date.now()}`, `pref;lang=${lang.value}`);
   let lastVersion = null;
   setInterval(async () => {
-    if (sum.busy) return;
+    if (sum.busy || !inMeetingNow()) return;      // it is shown in the room of the meeting, not to who has left it
     const answer = await readMessage('Summary-Latest-' + client.name);
     if (!answer) return;
     let m = null; try { m = JSON.parse(answer); } catch { return; }

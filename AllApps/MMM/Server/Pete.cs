@@ -49,6 +49,26 @@ public static class Pete
             + (places.Count > 0 ? $"Places of this world: {string.Join(", ", places)}. " : "")
             + (others.Count > 0 ? $"Persons: {string.Join(", ", others)}." : "");
         var answer = JsonNode.Parse(await model.AnswerAsync(system, said, schema)) as JsonObject;
-        return answer?["steps"] is JsonArray ? answer : new JsonObject { ["steps"] = new JsonArray() };
+        return answer?["steps"] is JsonArray ? Meant(answer, said) : new JsonObject { ["steps"] = new JsonArray() };
+    }
+
+    // A STEP IS TAKEN ONLY WHEN THE WORDS SPEAK OF IT (2027-01-01, W31: "fly to the moon" called the CAV, "dance" looked for a seat): the language model, given words that are none of the steps, lists some of
+    // them. What no word of the sentence speaks of is not done; when nothing is left, it cannot be done, and that is said.
+    private static readonly Dictionary<string, string> Speaks = new()
+    {
+        ["sit"] = @"sit|sits|sitting|seat|seated|chair|armchair|sofa|couch|bench|desk|table|settle|comfortable|rest",
+        ["stand_up"] = @"stand|standing|up|rise|feet",
+        ["create_meeting"] = @"meeting|meetings|meet|conference|call|gathering|session|assembly",
+        ["call_cav"] = @"cav|car|vehicle|automobile|ride|drive", ["board_cav"] = @"cav|car|vehicle|automobile|ride|drive|board|aboard",
+        ["leave_body"] = @"body|let me fly|fly (?:around|about|over|free|freely)|camera|ghost", ["return_body"] = @"body",
+        ["full_screen"] = @"screen|display|monitor|view|picture", ["leave_full_screen"] = @"screen|display|monitor|view|picture|window",
+        ["start_show"] = @"show|performance|play|concert|curtain|begin|spectacle", ["stop_show"] = @"show|performance|play|concert|curtain|spectacle"
+    };
+    public static JsonObject Meant(JsonObject answer, string said)
+    {
+        var all = answer["steps"]!.AsArray().OfType<JsonObject>().Select(s => (JsonObject)s.DeepClone()).ToList();
+        var kept = all.Where(s => (string?)s["do"] is { } what && what != "cannot" && (!Speaks.TryGetValue(what, out var words) || System.Text.RegularExpressions.Regex.IsMatch(said, $@"\b(?:{words})\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))).ToList();
+        if (kept.Count < all.Count && kept.Count == 0) kept.Add(new JsonObject { ["do"] = "cannot", ["target"] = said });
+        return new JsonObject { ["steps"] = new JsonArray(kept.ToArray<JsonNode?>()) };
     }
 }

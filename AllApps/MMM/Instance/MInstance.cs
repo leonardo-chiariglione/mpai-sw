@@ -1292,6 +1292,12 @@ public sealed class MInstance
         var step = it.Location == c.To && Spot(it) is { } was && (SpatialAttitude(with)?["Position"]?["CartPosition"] is not JsonArray { Count: >= 2 } next || Math.Sqrt(Math.Pow(D(next[0]) - was[0], 2) + Math.Pow(D(next[1]) - was[1], 2)) <= Step);
         var before = it.Holder == source && !step ? PlaceOf(it) : null;
         if (it.Location != c.To) it.LastLocation = it.Location;
+        // moved, it walks no more: it is where it was moved to (2027-01-01: it was said to be there and still seen on its way)
+        if (it.WalkEnd > DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
+        {
+            if (it.AnimatedUntil == it.WalkEnd) it.AnimatedUntil = 0;
+            it.WalkFrom = null; it.WalkTo = null; it.WalkPath = null; it.WalkStart = 0; it.WalkEnd = 0;
+        }
         it.Location = c.To; it.SpatialAttitude = SpatialAttitude(with) ?? (given ? it.SpatialAttitude : null);
         return Settled(service, GrantAll(with, source, source), it.Holder == source && !step ? Settle(it, before, given) : null);
     }

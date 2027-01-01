@@ -265,15 +265,25 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (ended) return;
         ended = true;
         m.StopScreens();                                       // a screen shared in the room is over with the meeting
-        await EndSummaries();                                  // a summary asked and not stopped is made now, of what was said since it was asked
+        lock (hands) hands.Clear(); handSpoken.Clear();
         foreach (var user in seatOf.Keys.Concat(invited).Where(u => u != secId).Distinct().ToList()) await Revoke(user);
+        foreach (var user in seatOf.Keys.Where(u => u != secId).ToList()) await Say(building, $"Hands-for-{user}", user, "over");      // the meeting hears nobody any more (2027-01-01)
         await Say(building, $"Ended-{++sequence}", secId, "ended");
+        // a summary asked and not stopped is made now, of what was said since it was asked: after the room is closed, as it takes the language model some time (2027-01-01: everybody was still heard meanwhile)
+        await EndSummaries();
     }
+    private int held;      // how many meetings were held before this one: a summary still being made when a new one is created is not shown in it
 
     // The Users invited before anybody has registered (--invite A,B,C): the first is the convener. Each is given its seat, and the right to the doors, when it asks to join.
     public void Preinvite(IEnumerable<string> users)
     {
         foreach (var u in users) { convener ??= u; invited.Add(u); preinvited.Add(u); }
+    }
+    // WHAT AN EARLIER MEETING SHOWED IS NOT SHOWN IN A NEW ONE (2027-01-01: a new meeting opened with the summary and the raised hand of the one before, also after a restart of the world): the Messages
+    // that say what is on the display are taken away when a meeting is created. What each participant was given of the minutes stays its own.
+    public void ForgetShown()
+    {
+        foreach (var (id, _) in m.List("MMM-MSG-V3.0")) if (id.StartsWith("Summary-Latest-", StringComparison.Ordinal) || id.StartsWith("Hands-for-", StringComparison.Ordinal)) m.Remove(id);
     }
     private readonly List<string> preinvited = [];      // invited when the server started: invited to every meeting
 
@@ -292,8 +302,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             invitedEmails.ExceptWith(later); later.Clear(); admitted.Clear(); waiting.Clear(); answered.Clear();
             seatOf.Clear(); personaOf.Clear(); participants.Clear(); minutes.Clear(); sharers.Clear(); closing.Clear(); byName.Clear();
             lock (hands) hands.Clear(); handSpoken.Clear();
-            lock (summaryWindow) summaryWindow.Clear(); lock (summaryStarted) { summaryStarted.Clear(); summaryFrom.Clear(); } summarySent.Clear();
-            ended = false; began = null; EndsAt = null; StartsAt = null; Created = false; Title = null; CreatedBy = null; CreatedByChair = false;
+            lock (summaryWindow) summaryWindow.Clear(); lock (summaryStarted) { summaryStarted.Clear(); summaryFrom.Clear(); shownFrom = null; forOneself.Clear(); } summarySent.Clear();
+            held++; ended = false; began = null; EndsAt = null; StartsAt = null; Created = false; Title = null; CreatedBy = null; CreatedByChair = false;
         }
         finally { one.Release(); }
     }
@@ -789,10 +799,13 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             var lines = minutes.Count; var now = Environment.TickCount64;
             (int Lines, long At) last; lock (summaryStarted) last = summarySent.GetValueOrDefault(user, (s.From, 0));
             if ((lines <= last.Lines && !final) || (!force && now - last.At < RunningSummaryEveryMs)) return;        // nothing new, or too soon after the last one (the last version is marked final)
+            var of = held;
             var said = minutes.Skip(s.From).Take(lines - s.From).Where(line => !line.StartsWith(Meeting.BuildingServiceName + ": ", StringComparison.Ordinal)).ToList();
             lock (summaryStarted) summarySent[user] = (lines, now);
             if (said.Count == 0 || Summarise is null) return;
             var english = await Condensed(said);
+            if (of != held) return;
+            lock (summaryStarted) shownFrom = s.From;
             var done = new Dictionary<string, string> { ["en"] = english };
             async Task<string> In(string lang) { if (done.TryGetValue(lang, out var had)) return had; var t = Translate is null ? english : await Translate(english, lang); done[lang] = t; return t; }
             var id = $"Running-{user}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
@@ -800,6 +813,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             {
                 string lang; if (to == user) lang = s.Language; else lock (summaryLang) lang = summaryLang.GetValueOrDefault(to, "en");
                 var t = await In(lang);
+                if (of != held) return;
                 var push = new JsonObject { ["Version"] = id, ["AskedBy"] = user, ["Language"] = t == english ? "en" : lang, ["Mode"] = "written", ["Summary"] = SummaryOf($"{id}-en", english),
                                             ["Note"] = to == user ? "" : $"{user}'s summary of the meeting, as it goes on.",
                                             ["Stamp"] = (final ? "final, " : "so far, ") + $"{said.Count} sentences to {DateTime.Now:HH:mm}" };      // the display says how far it goes
@@ -828,6 +842,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         return System.Text.RegularExpressions.Regex.Replace(w, @"\s+", " ").Trim();
     }
     private readonly Dictionary<string, (int From, string Language, string Form)> summaryStarted = new();   // a summary asked by voice and not yet stopped: from which line of the minutes
+    private int? shownFrom;                                                                                // from which line the last summary shown to the participants was made; null: none yet
+    private readonly HashSet<string> forOneself = [];                                                      // who asked that summary again, for itself: the others are not sent it
     private readonly Dictionary<string, int> summaryFrom = new();                                          // stopped: the summary being made starts at that line
 
     private static JsonObject? Plain(string words) => SecretaryRequests.Read(words);
@@ -841,8 +857,38 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         await Say(building, $"Sharing-for-{who}", who, grant ? "granted" : "revoked");
     }
 
+    // THE SUMMARY THERE IS, ASKED FOR AGAIN (2027-01-01: "read the summary to me in French" only started another): the one being made for the person, else the last one shown; read aloud or written, in the
+    // language said, for who asks only. The page asks for it and gives it back as it does for any summary.
+    private async Task SummaryAgain(string user, string? language, string form, Preference pref)
+    {
+        if (Summarise is null) { await Reply(user, "There is no summary in this meeting.", null, pref); return; }
+        var lang = language ?? pref.Language;
+        if (!SecretaryRequests.Languages.Values.Contains(lang)) { await Reply(user, $"Sorry, I do not know {char.ToUpperInvariant(lang[0]) + lang[1..]}. I know {string.Join(", ", SecretaryRequests.Languages.Keys.Select(k => char.ToUpperInvariant(k[0]) + k[1..]))}.", null, pref); return; }
+        int? from;
+        lock (summaryStarted)
+        {
+            from = summaryStarted.TryGetValue(user, out var running) ? running.From : shownFrom;
+            if (from is not null && summaryStarted.ContainsKey(user)) summaryStarted[user] = (running.From, lang, running.Form);      // the one that goes on is in that language from now
+        }
+        if (from is null || !minutes.Skip(from.Value).Any(line => !line.StartsWith(Meeting.BuildingServiceName + ": ", StringComparison.Ordinal)))
+        { await Reply(user, from is null ? "There is no summary yet: say \"summarise the meeting\" to start one." : "Nothing has been said yet since the summary was asked for.", null, pref); return; }
+        var unspoken = form == "spoken" && lang is "ja" or "zh";
+        if (unspoken) form = "written";
+        lock (summaryStarted) { summaryFrom[user] = from.Value; forOneself.Add(user); }
+        pref.Language = lang;
+        var name = SecretaryRequests.Languages.First(l => l.Value == lang).Key; name = char.ToUpperInvariant(name[0]) + name[1..];
+        await Reply(user, "OK. " + (unspoken ? "No voice speaks that language, so I am writing the summary in " : form == "spoken" ? "I am reading the summary in " : "I am writing the summary in ") + name + ".",
+                    new JsonObject { ["Summary"] = new JsonObject { ["Language"] = lang, ["Form"] = form } }, pref);
+    }
+
     private async Task Dialogue(string user, string words)
     {
+        if (ended)                                                             // THE MEETING IS OVER: nothing of it is done any more (2027-01-01: a hand was raised after the closing)
+        {
+            bool named; lock (byName) named = byName.Remove(user);
+            await Reply(user, named ? "" : "The meeting is over.", null, null, null, pass: named);
+            return;
+        }
         if (!participants.Contains(user) && !seatOf.ContainsKey(user))         // the Secretary speaks with the participants of the meeting
         {
             // CALLED BY ITS NAME AFTER THE MEETING (2026-12-24, "Pete, return to my studio and sit" had no answer): the words are for it as the person's A-User
@@ -875,6 +921,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             await Reply(user, asked.Grant ? $"OK. {named} may share a screen." : $"OK. {named} may no longer share a screen.", null, pref);
             return;
         }
+        if (SecretaryRequests.Again(words) is { } again) { lock (byName) byName.Remove(user); await SummaryAgain(user, again.Language, again.Form, pref); return; }
         // The requests of the list are carried out without the language model; with none (--no-summary), they are the only ones understood.
         var plain = Plain(words);
         bool calledByName; lock (byName) calledByName = byName.Remove(user);
@@ -888,6 +935,12 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         {
             if (calledByName) { await Reply(user, "", null, pref, null, pass: true); return; }      // called by her name and no request of the meeting: the words are for her as the person's A-User
             await Reply(user, "Sorry, I did not catch a request. I can summarise the meeting, raise or lower your hand, switch your microphone, or close the meeting.", null, pref);
+            return;
+        }
+        // read by the language model: "the summary" is the one there is, unless the words ask to make one
+        if (plain is null && rq["Summary"] is JsonObject thatOne && SecretaryRequests.SpeaksOfTheSummary(words))
+        {
+            await SummaryAgain(user, ((string?)thatOne["Language"])?.ToLowerInvariant(), ((string?)thatOne["Form"] ?? "written").ToLowerInvariant(), pref);
             return;
         }
         var say = new List<string>(); var ui = new JsonObject();
@@ -988,7 +1041,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                 lock (summaryAsked) { if (summaryAsked.Count == 0) break; r = summaryAsked.Dequeue(); }
                 var answer = $"Summary-for-{r.ID}";
                 if (!participants.Contains(r.User)) { await Say(secretary, answer, r.User, "refused: the summary is for the participants of the meeting"); continue; }
-                int from; lock (summaryStarted) from = summaryFrom.Remove(r.User, out var f) ? f : 0;                // asked by voice: from the moment of the request
+                int from; bool again; lock (summaryStarted) { from = summaryFrom.Remove(r.User, out var f) ? f : 0; again = forOneself.Remove(r.User); }                // asked by voice: from the moment of the request
                 var said = minutes.Skip(from).Where(line => !line.StartsWith(Meeting.BuildingServiceName + ": ", StringComparison.Ordinal)).ToList();         // the hands are not what was said
                 if (Summarise is null) { await Say(secretary, answer, r.User, "refused: this meeting has no summary service"); continue; }
                 if (said.Count == 0) { await Say(secretary, answer, r.User, "nothing has been said yet"); continue; }
@@ -1004,6 +1057,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                     if (text != english) reply["TranslatedSummary"] = SummaryOf($"{r.ID}-{language}", text);
                     if (r.Mode == "spoken" && Synthesise is not null) reply["Speech"] = Convert.ToBase64String(await Synthesise(text, language));          // 16 kHz, 16 bits, mono
                     await Say(secretary, answer, r.User, reply.ToJsonString());
+                    if (again) continue;                                            // the summary they have been shown already, for who asked
+                    lock (summaryStarted) shownFrom = from;
                     // and the others: the participants are all sent it, written, in the language of each
                     foreach (var other in participants.Where(u => u != r.User && u != secId).ToList())
                     {
@@ -1028,7 +1083,17 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     };
 
     // The minutes in pieces of a size the language model takes, each summarised, then the pieces summarised, until one is left.
+    // The same lines are summarised once: the summary read again is the one that was shown.
+    private (string Lines, string Summary)? condensed;
     private async Task<string> Condensed(List<string> lines)
+    {
+        var all = string.Join("\n", lines);
+        if (condensed is { } had && had.Lines == all) return had.Summary;
+        var summary = await CondensedNow(lines);
+        condensed = (all, summary);
+        return summary;
+    }
+    private async Task<string> CondensedNow(List<string> lines)
     {
         var pieces = Pieces(lines);
         while (true)
@@ -1103,7 +1168,10 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     {
         invited.Remove(user);
         await Doors(user, false);
-        if (user == convener) await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SharePA(user), Uc2.Rights($"Share-Revoke-{user}", "May Not", "Granted", Meeting.ShareID(user))]));
+        // THE RIGHT TO SHARE A SCREEN ENDS FOR WHOEVER HAS IT (2027-01-01: withdrawn from the convener only, a guest who had been let share went on seeing the room, and stayed in it after the meeting was
+        // closed, heard). Withdrawn from everybody: who had it is not known after a restart.
+        lock (sharers) sharers.Remove(user);
+        await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SharePA(user), Uc2.Rights($"Share-Revoke-{user}", "May Not", "Granted", Meeting.ShareID(user))]));
         if (personaOf.TryGetValue(user, out var persona) && seatOf.TryGetValue(user, out var seatId))
             await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights($"Seat-Revoke-{persona}", "May Not", "Granted", Meeting.SitID(persona, seatId)),
                                                                        Meeting.SpeakPA(user, seatId), Uc2.Rights($"Speak-Revoke-{user}", "May Not", "Granted", Meeting.SpeakID(user, seatId))]));

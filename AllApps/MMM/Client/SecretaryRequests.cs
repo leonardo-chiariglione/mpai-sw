@@ -62,6 +62,23 @@ public static class SecretaryRequests
         return Regex.IsMatch(w, $@"^(?:mute(?: me| {Its})?|silence (?:me|{Its})|(?:switch|turn|put|set|shut) {Its} off|(?:switch|turn|put|set|shut) off {Its}|{Its} off|(?:close|stop|disable) {Its})$") ? "Off" : null;
     }
 
+    // THE SUMMARY THERE IS, READ, WRITTEN OR TRANSLATED (2027-01-01): "read the summary to me in French", "voice the summary in German", "write the summary in Japanese", "the summary in Italian, aloud".
+    // Language: its code, the word said when it is none of these, null when none is said. Null: the words do not ask for it.
+    public static readonly IReadOnlyDictionary<string, string> Languages = new Dictionary<string, string>
+    { ["english"] = "en", ["greek"] = "el", ["french"] = "fr", ["german"] = "de", ["spanish"] = "es", ["portuguese"] = "pt", ["italian"] = "it", ["japanese"] = "ja", ["chinese"] = "zh" };
+    public static (string? Language, string Form)? Again(string words)
+    {
+        const string How = @"out loud|aloud|by voice|in voice|in writing|in text|again|once more|back";
+        var q = Regex.Match(Normal(words), $@"^(?:i (?:want|would like) (?:you )?to )?(?:(?<verb>read|voice|speak|say|play|hear|write|show|display|see|give|translate|put|repeat)(?: (?:me|us|out|{How}))* )?(?:the|this|that|your|our) summary(?: (?:(?:to|for) (?:me|us)|(?<how>{How})|(?:in|into|to) (?<lang>(?!voice|writing|text)\p{{L}}+)))*$");
+        if (!q.Success || !q.Groups["verb"].Success && !q.Groups["lang"].Success || q.Groups["verb"].Value is "give" && !q.Groups["lang"].Success) return null;
+        var hows = q.Groups["how"].Captures.Select(c => c.Value).ToList();
+        var spoken = !hows.Any(h => h is "in writing" or "in text") && (q.Groups["verb"].Value is "read" or "voice" or "speak" or "say" or "play" or "hear" || Regex.IsMatch(Normal(words), @"\b(?:out loud|aloud|by voice|in voice)\b"));
+        var said = q.Groups["lang"].Success ? q.Groups["lang"].Value : null;
+        return (said is null ? null : Languages.GetValueOrDefault(said, said), spoken ? "spoken" : "written");
+    }
+    // The words are about the summary there is, and do not ask to make one.
+    public static bool SpeaksOfTheSummary(string words) => Regex.IsMatch(Normal(words), @"\b(?:the|this|that|your|our) summary\b") && !Regex.IsMatch(Normal(words), @"\b(?:make|start|begin|prepare|create|new|another)\b");
+
     // "Let Paul share their screen", "allow Paul to share", "stop Paul sharing": the name said, and whether it is let. Null when the words ask neither.
     public static (string Name, bool Grant)? Sharing(string words)
     {

@@ -146,7 +146,7 @@ public sealed partial class AUserAgent
         if (toBeTaken && !words.TrimEnd().EndsWith('?') && !OrderVocabulary.Languages.Any(l => words.Contains(OrderVocabulary.Reply(l.Language, "AlreadySo"), StringComparison.OrdinalIgnoreCase))) notDone = true;
         toBeTaken = false;
     }
-    private bool NotDone(string words) { notDone = true; Say("A-User", words); return false; }
+    private bool NotDone(string words) { notDone = true; Say("A-User", InWords(words)); return false; }
     private async Task<bool> ShownAsync(string step, Task<string?> wrong) => await wrong is not { } why || NotDone($"I could not {step}: {why}.");
 
     private static string Spot(string target) => Regex.Replace(target, @"^\S+'s\s+", "").ToLowerInvariant();
@@ -183,6 +183,7 @@ public sealed partial class AUserAgent
                         break;
                     }
                     if (proposed is not null || !Idle) continue;
+                    lock (orders) if (pumping || orders.Count > 0) continue;      // its first step still waits
                     if (joined.TryDequeue(out var next)) await TakeAsync(next);
                 }
             }
@@ -194,9 +195,9 @@ public sealed partial class AUserAgent
     private async Task Doing(Func<Task> act)
     {
         var free = Idle;      // nothing of its Module was in hand: when its own step is done, nothing is waited for (2026-12-27: "I am still on your last order", said after it was done)
-        Interlocked.Increment(ref performing);
+        Interlocked.Increment(ref performing); Interlocked.Increment(ref acting);
         try { await act(); }
-        finally { Interlocked.Decrement(ref performing); if (free) Interlocked.Exchange(ref active, 0); else Active(); }
+        finally { Interlocked.Decrement(ref acting); Interlocked.Decrement(ref performing); if (free) Interlocked.Exchange(ref active, 0); else Active(); }
     }
 
     // Said back, and done on yes (F2).
@@ -212,6 +213,13 @@ public sealed partial class AUserAgent
             return;
         }
         proposed = null;
+        // ONE ORDER AT A TIME, ALSO WHAT IT DOES ITSELF (2027-01-01: told "come here" while walking to the library, it was put in the studio in the middle of its walk, and neither was done): what moves it waits
+        // for the step that is being done; "stop" does not.
+        if (step.Said is { } later && later.Action is not ("stop" or "wait") && Volatile.Read(ref acting) > 0)
+        {
+            lock (orders) { orders.Enqueue(step); Say("A-User", "I am still on your last order; this one comes next."); Pump(); }
+            return;
+        }
         if (step.Said is { } said && await OwnAsync(said)) return;
         // WHICH EVENT (2026-12-25): a question about the events of a building is asked of Domain Access by the A-User itself, and it says the answer
         if (Spatial.EventsQuestion(text) is { } building)
@@ -228,7 +236,7 @@ public sealed partial class AUserAgent
         // next order waits; "stop" drops what is in hand and what waits.
         lock (orders)
         {
-            if (pumping || !Idle) { if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"A-User {User} [busy] pumping={pumping} thinking={thinking} performing={performing} accepted={acceptedOf}/{commands} quiet={Environment.TickCount64 - Interlocked.Read(ref active)} ms"); orders.Enqueue(text); Say("A-User", "I am still on your last order; this one comes next."); Pump(); return; }
+            if (pumping || !Idle) { if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"A-User {User} [busy] pumping={pumping} thinking={thinking} performing={performing} accepted={acceptedOf}/{commands} quiet={Environment.TickCount64 - Interlocked.Read(ref active)} ms"); orders.Enqueue(step); Say("A-User", "I am still on your last order; this one comes next."); Pump(); return; }
             pumping = true;
         }
         toBeTaken = step.Ordered;

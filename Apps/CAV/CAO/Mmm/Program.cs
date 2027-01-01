@@ -384,8 +384,8 @@ Console.WriteLine($"Traffic lights on the Route: {(stops.Count == 0 ? "none" : s
 return stops;
 }
 var stops = StopsOnRoute();
-// SOMEBODY IN THE ROAD (2026-12-31: a taxi drove through a person): twice a second, on the way, the CAV asks MMM Geometry who or what stands on the next Look metres of its lane - cars tell where they
-// are themselves - and is shown it as it is shown a red light: a line it stops at, which goes when they go.
+// SOMEBODY IN THE ROAD (2026-12-31: a taxi drove through a person): twice a second, on the way, the CAV asks MMM Geometry who or what is on the next Look metres of its lane - cars too: one whose program
+// has ended tells the others nothing - and is shown it as it is shown a red light: a line it stops at, which goes when they go.
 const string InTheRoad = "in-the-road"; const double Look = 50;
 var watching = Task.Run(async () =>
 {

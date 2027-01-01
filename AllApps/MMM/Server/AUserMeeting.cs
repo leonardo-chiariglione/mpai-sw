@@ -40,7 +40,8 @@ public sealed partial class AUserAgent
     // Whether the place is one of the building's world (the square, a building, a room, or a seat of one): the places of the world file.
     private bool InTheBuilding(string place)
     {
-        var known = (buildingPlaces ??= AUserAgents.PlacesOf(repo).Values.ToHashSet(StringComparer.OrdinalIgnoreCase));
+        // (every room, also those whose name another has: the rooms of a villa are called as those of the Apartment)
+        var known = (buildingPlaces ??= AUserAgents.PlacesOf(repo).Values.Concat(Named.Keys).ToHashSet(StringComparer.OrdinalIgnoreCase));
         return known.Contains(place) || known.Any(k => place.StartsWith(k + "-", StringComparison.OrdinalIgnoreCase));
     }
     private HashSet<string>? buildingPlaces;

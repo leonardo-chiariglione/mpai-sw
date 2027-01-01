@@ -54,7 +54,7 @@ public class MmmCavHomeTests
         finally { Meeting.Reset(); }
     }
 
-    // WHO STANDS IN THE ROAD of a CAV (2026-12-31: a taxi drove through a person): how far ahead the first one is; not one on the pavement, not another car, not who sits in a car.
+    // WHO STANDS IN THE ROAD of a CAV (2026-12-31: a taxi drove through a person): how far ahead the first one is, up to its rear if it is a car; not one on the pavement, not a car in the other lane, not who sits in a car.
     [Fact]
     public void ACavIsToldHowFarAheadSomebodyStandsInTheRoad()
     {
@@ -67,11 +67,36 @@ public class MmmCavHomeTests
             void Put(string id, double x, double y, string kind = "Persona") => m.AddItem(id, "OSD-3DO-V1.5", "Chair", "MVS", x - sx, y - sy, kind: kind);
             double? Ahead() => (double?)Spatial.Way(m, "CAV-X", "CAV-X-Vehicle -9 -20 -9 -40 11 -40")!["At"];      // south 20 m, then east 20 m
             Assert.Null(Ahead());
-            Put("OnThePavement", -6, -30); Put("CAV-Y-Vehicle", -9, -25, "Object"); Put("Seated", -8.6, -25.7);
+            Put("OnThePavement", -6, -30); Put("CAV-Y-Vehicle", -5.5, -25, "Object"); Put("Seated", -5.1, -25.7);
             Assert.Null(Ahead());
             Put("Later", 3, -40.5); Assert.Equal(32, Ahead()!.Value, 0.2);
             Put("Sooner", -10, -32); Assert.Equal(12, Ahead()!.Value, 0.2);
+            Put("Taxi-9", -9, -30, "Object"); Assert.Equal(10 - Spatial.CarHalfLength, Ahead()!.Value, 0.2);
             Assert.Null(Spatial.Way(m, "CAV-X", "1 2"));
+        }
+        finally { Meeting.Reset(); }
+    }
+
+    // WHERE A CALLED CAV IS (2027-01-01): "in front of your home" only when it is; elsewhere the place is named.
+    [Fact]
+    public void AnOwnerIsToldWhereTheCavReallyIs()
+    {
+        try
+        {
+            var m = new MInstance(Repository.Schemas);
+            World.Setup(m, Repository.Root);
+            var world = World.Load(Repository.Root); var sq = world["square"]!; var (sx, sy) = ((double)sq["x"]!, (double)sq["y"]!);
+            m.AddUser("Renato", "human-r"); m.AddUser("CAV-MyRenato", "human-r");
+            var front = World.HomeFront(world, m.AssignHome("Renato")!)!.Value; var plaza = Geometry.Named(Geometry.Places(world), "Entrance Plaza")!;
+            JsonObject At(double x, double y)
+            {
+                m.Get("CAV-MyRenato-Vehicle")!.SpatialAttitude = Uc2.SpatialAttitude("SA-t", x - sx, y - sy);
+                return PersonalCavs.Standing(m, world, "Renato");
+            }
+            m.AddItem("CAV-MyRenato-Vehicle", "OSD-3DO-V1.5", "CAV-MyRenato", "MVS", front.X - sx, front.Y - sy, kind: "Object");
+            Assert.True((bool)At(front.X, front.Y - 1.75)["atHome"]!); Assert.True((bool)At(front.X + 39, front.Y - 1.75)["atHome"]!);
+            var away = At(plaza.X + 6, plaza.Y); Assert.False((bool)away["atHome"]!); Assert.Equal("Your CAV is not in front of your home: it is at the Entrance Plaza.", (string?)away["text"]);
+            Assert.Contains("where its last drive ended", (string?)At(plaza.X + 2000, plaza.Y)["text"]);
         }
         finally { Meeting.Reset(); }
     }

@@ -248,6 +248,58 @@ public class MmmHandSummaryTests
         Assert.Equal([("Η Παρασκευή συμφωνήθηκε.", "el")], spoken);                // spoken from the translation, in the language
     }
 
+    // WHAT IS LEFT OF A MEETING WHEN IT IS CLOSED (2027-01-01): a guest who was let share a screen no longer sees the room; the Secretary does nothing more; a new meeting shows no summary and no hand of it.
+    [Fact]
+    public async Task AClosedMeetingLeavesNothingBehind()
+    {
+        await using var room = await Room.Open();
+        room.Services.Summarise = _ => Task.FromResult("Friday was agreed.");
+        room.Services.Translate = (_, language) => Task.FromResult("in " + language);
+        room.Services.Synthesise = (_, _) => Task.FromResult(new byte[] { 1, 2, 3, 4 });
+        async Task<JsonObject> Ask(MmmClient who, string words)
+        {
+            var before = room.M.Numbered($"Secretary-{who.ProcessID}-", 0).Last;
+            await room.Send(who, Meeting.Secretary, "ask:" + words);
+            await room.Services.PumpDialogueAsync(); await room.Settle();
+            return JsonNode.Parse(Meeting.TextOf((await who.ReadAsync($"Secretary-{who.ProcessID}-{room.M.Numbered($"Secretary-{who.ProcessID}-", before).Next}")).Item)!)!.AsObject();
+        }
+        Assert.Contains("There is no summary yet", (string)(await Ask(room.Anna, "read the summary in French"))["Say"]!);
+        await Ask(room.Anna, "summarise the meeting");
+        await room.Speak(room.Bruno, 2);
+        await Ask(room.Anna, "stop the summary");
+        Assert.NotNull(Meeting.TextOf((await room.Bruno.ReadAsync("Summary-Latest-Bruno")).Item));
+
+        // the summary there is, read in French: for who asks only, and as it was made
+        var read = await Ask(room.Bruno, "read the summary to me in French");
+        Assert.Equal("OK. I am reading the summary in French.", (string)read["Say"]!);
+        Assert.Equal(("fr", "spoken"), ((string)read["Do"]!["Summary"]!["Language"]!, (string)read["Do"]!["Summary"]!["Form"]!));
+        var shown = Meeting.TextOf((await room.Anna.ReadAsync("Summary-Latest-Anna")).Item);
+        await room.Send(room.Bruno, Meeting.Secretary, "summary;lang=fr;mode=spoken");
+        await room.Services.PumpSummaryAsync();
+        var answer = JsonNode.Parse(Meeting.TextOf(ReadSummary(room, room.Bruno))!)!;
+        Assert.Equal("in fr", (string)answer["TranslatedSummary"]!["SummaryData"]![0]!["Data"]!);
+        Assert.NotNull(answer["Speech"]);
+        Assert.Equal(shown, Meeting.TextOf((await room.Anna.ReadAsync("Summary-Latest-Anna")).Item));
+        Assert.StartsWith("OK. No voice speaks that language, so I am writing the summary in Japanese", (string)(await Ask(room.Anna, "voice the summary in Japanese"))["Say"]!);
+
+        await Ask(room.Anna, "let Bruno share their screen");
+        await room.Send(room.Bruno, Meeting.BuildingService, "hand;up");
+        Assert.Equal("hands:Bruno", await room.HandsSeenBy(room.Anna));
+        Assert.True(room.M.MayRead("Bruno", Meeting.Room));
+        await Ask(room.Anna, "close the meeting");
+        await Ask(room.Anna, "yes");
+        Assert.True(room.Services.Ended);
+        Assert.False(room.M.MayRead("Bruno", Meeting.Room));
+        Assert.Equal("over", await room.HandsSeenBy(room.Bruno));
+        Assert.Equal("The meeting is over.", (string)(await Ask(room.Bruno, "raise my hand"))["Say"]!);
+        Assert.Empty(room.Services.HandsUp);
+
+        await room.Services.NewMeetingAsync();
+        room.Services.ForgetShown();
+        Assert.Null(await room.HandsSeenBy(room.Anna));
+        Assert.Null(room.M.Get("Summary-Latest-Anna"));
+    }
+
     private static JsonObject ReadSummary(Room room, MmmClient who)
     {
         var id = who.InboxAsync().Result.Single(i => i.ID.StartsWith("Summary-for-", StringComparison.Ordinal)).ID;

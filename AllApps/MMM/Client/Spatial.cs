@@ -20,8 +20,8 @@ namespace Mpai.Mmm.Client;
 //   "free <M-Location> <x> <y>" - the place nearest to that point (metres of the world) where one can stand without standing in somebody else (MMM Geometry, N-108, 2026-12-31);
 //   "clear <x> <y> <yaw> [car]" - whether a car can stand there, facing that way, without standing in a Persona, another car or a thing (MMM Geometry, W59, 2026-12-31); the car named is the one the
 //                                asker drives: it, and who sits in it, are not in its own way;
-//   "way [car] <x> <y> <x> <y> ..." - how far along those points (metres) the first Persona or thing stands in the way of a car that goes along them, cars apart: each CAV tells where it is
-//                                (MMM Geometry, 2026-12-31); who or what it is, is not told;
+//   "way [car] <x> <y> <x> <y> ..." - how far along those points (metres) the first Persona, car or thing stands in the way of a car that goes along them, up to
+//                                its nearest side (MMM Geometry, 2026-12-31); who or what it is, is not told;
 //   "doors"                    - the doors of the rooms, where each is and what it is between (MMM Geometry for a front door, Building Management inside);
 //   "plan"                     - the rooms the asker may know, where each is, its seats and whether another sits on each (Building Management);
 //   "done <answer>"            - the answer has been read: it is dropped (for a Process that cannot drop it itself).
@@ -287,24 +287,27 @@ public static class Spatial
         return new JsonObject { ["Clear"] = ClearForCar(m, id => id == car || aboard.Contains(id) || m.HeldBy(asker, id), x, y, yaw) };
     }
 
-    // WHO STANDS IN THE ROAD (2026-12-31: a taxi drove through a person): a CAV of the MMM senses the red lights and is told of the other CAVs, and knew nothing of the Personae. InTheWay: half the width
-    // a car sweeps and half a body, with something to spare for one that is stepping in.
-    public const double InTheWay = 1.6;
+    // WHO STANDS IN THE ROAD (2026-12-31: a taxi drove through a person): a CAV of the MMM senses the red lights and is told of the other CAVs, and knew nothing of the Personae. Nor of a car whose
+    // program has ended, which tells nothing: another drove into it at the Park. InTheWay: half the width a car sweeps and half a body, with something to spare for one that is stepping in; CarInTheWay: two
+    // half cars, less than the way to the next lane.
+    public const double InTheWay = 1.6, CarInTheWay = 2.2;
     public static double? FirstInTheWay(MInstance m, Func<string, bool> own, string? car, IReadOnlyList<(double X, double Y)> way)
     {
         var things = m.Snapshot()["Things"]!.AsArray().OfType<JsonObject>().ToList(); double? first = null;
         foreach (var t in things)
         {
-            if ((string?)t["ID"] is not { } id || t["At"] is null || (string?)t["Kind"] is not ("Persona" or "Object") || own(id)
-                || System.Text.RegularExpressions.Regex.IsMatch(id, @"^(Taxi-\d+|CAV-.+-Vehicle)$") || CarAround(things, t) is not null) continue;      // whoever sits in a car is in the car
-            var (x, y) = (Number(t["X"]), Number(t["Y"])); var half = t["Footprint"] is JsonArray { Count: 2 } f ? Math.Max(Number(f[0]), Number(f[1])) / 2 : 0;
+            if ((string?)t["ID"] is not { } id || t["At"] is null || (string?)t["Kind"] is not ("Persona" or "Object") || own(id)) continue;
+            var other = System.Text.RegularExpressions.Regex.IsMatch(id, @"^(Taxi-\d+|CAV-.+-Vehicle)$");
+            if (!other && CarAround(things, t) is not null) continue;      // whoever sits in a car is in the car
+            var (x, y) = (Number(t["X"]), Number(t["Y"])); var half = other ? CarHalfLength : t["Footprint"] is JsonArray { Count: 2 } f ? Math.Max(Number(f[0]), Number(f[1])) / 2 : 0;
+            var side = other ? CarInTheWay : InTheWay + half;
             for (double i = 0, gone = 0; i + 1 < way.Count; i++)
             {
                 var (a, b) = (way[(int)i], way[(int)i + 1]); var (dx, dy) = (b.X - a.X, b.Y - a.Y); var length = Math.Sqrt(dx * dx + dy * dy);
                 if (length > 0.01)
                 {
                     var along = ((x - a.X) * dx + (y - a.Y) * dy) / length; var across = Math.Abs((x - a.X) * dy - (y - a.Y) * dx) / length;
-                    if (along >= -0.3 && along <= length + 0.3 && across < InTheWay + half && Math.Max(0, gone + along - half) is var at && (first is null || at < first)) first = at;
+                    if (along >= -0.3 && along <= length + half + 0.3 && across < side && Math.Max(0, gone + along - half) is var at && (first is null || at < first)) first = at;
                     gone += length;
                 }
             }

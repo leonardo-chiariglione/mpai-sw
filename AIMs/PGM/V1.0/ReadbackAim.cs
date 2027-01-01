@@ -46,7 +46,7 @@ public sealed class ReadbackAim : PgmAim
         {
             if (id.Length == 0) return "";
             var parts = id.Split('-').ToList();
-            if (parts.Count > 1 && parts[0] == "Apt") parts.RemoveAt(0);
+            if (parts.Count > 1 && System.Text.RegularExpressions.Regex.IsMatch(parts[0], @"^(Apt|Villa\d+)$")) parts.RemoveAt(0);      // the room of a home is said as its people say it: the studio
             string Words(string x) => System.Text.RegularExpressions.Regex.Replace(x, "(?<=[a-z])(?=[A-Z])", " ").ToLowerInvariant();
             if (parts.Count > 1 && parts[^1] == "ByDoor") return $"the door of the {Words(string.Join(" ", parts.Take(parts.Count - 1)))}";
             return parts.Count > 1 && parts[^1] == "Doorstep" ? $"the doorstep of the {Words(string.Join(" ", parts.Take(parts.Count - 1)))}" : "the " + Words(string.Join(" ", parts));

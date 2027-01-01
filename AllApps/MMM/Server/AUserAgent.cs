@@ -208,9 +208,10 @@ public sealed partial class AUserAgent
     }
 
     // At work: the language model is asked, a Process Action is performed, the command is not yet answered, or the Module has just said or done something.
-    private readonly Queue<string> orders = new();
+    private readonly Queue<Step> orders = new();
     private bool pumping;
     private int thinking, performing;
+    private int acting;                                       // steps being done now: a walk, a door (not what is being said)
     private long active;                                      // Environment.TickCount64 of the last thing done
     private const int Quiet_ms = 6000, GiveUp_ms = 300_000;
     private void Active() => Interlocked.Exchange(ref active, Environment.TickCount64);
@@ -227,9 +228,15 @@ public sealed partial class AUserAgent
             while (!stop.IsCancellationRequested)
             {
                 if (!Idle) { await Task.Delay(500); continue; }
-                string next;
+                if (proposed is not null) { await Task.Delay(500); continue; }      // what it has just said back waits for its answer
+                Step next;
                 lock (orders) { if (orders.Count == 0) { pumping = false; return; } next = orders.Dequeue(); }
-                try { await ObeyAsync(next); }
+                try
+                {
+                    if (next.Said is { } own && await OwnAsync(own)) continue;
+                    toBeTaken = next.Ordered;
+                    await ObeyAsync(next.Text);
+                }
                 catch (Exception e) { Say("A-User", $"I could not take that order: {e.Message}"); }
             }
         });
@@ -851,7 +858,7 @@ public sealed partial class AUserAgent
                 Did($"opening {NameOfDoor(door)}");
             }
         }
-        if (!onFoot) Did($"I am in {name}");
+        if (!onFoot) Did(to.EndsWith("-Doorstep", StringComparison.Ordinal) ? "I am outside, in front of the entrance door" : $"I am in {name}");
         return true;
     }
 
@@ -1006,6 +1013,11 @@ public sealed partial class AUserAgent
 
     // A Process Action Request of the Module, performed on the M-Instance as the A-User; its Response written back to the Module.
     private async Task PerformAsync(JsonObject pac)
+    {
+        Interlocked.Increment(ref acting);
+        try { await PerformNowAsync(pac); } finally { Interlocked.Decrement(ref acting); }
+    }
+    private async Task PerformNowAsync(JsonObject pac)
     {
         toBeTaken = false;
         Acted();                                    // something heard, and now something done: the order waited for it
@@ -1276,9 +1288,32 @@ public sealed partial class AUserAgent
 
     private static JsonObject OpenState(string item, string value) =>
         new() { ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = item, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "OpenState", ["Value"] = value }) };
-    private string NameOfDoor(string id) => "the " + (doors.FirstOrDefault(d => d.Value == id).Key ?? id).ToLowerInvariant();
+    private string NameOfDoor(string id) => "the " + (DoorNames.GetValueOrDefault(id) ?? doors.FirstOrDefault(d => d.Value == id).Key ?? id).ToLowerInvariant();
+    // EVERY ROOM AND EVERY DOOR HAS ITS NAME (2027-01-01: "opening the villa01-studiodoor", "I am in Villa01-Studio"): several have the same one, a studio for each home, and the lists above keep one of each.
+    private Dictionary<string, (string Name, string Building, string BuildingName)>? named;
+    private Dictionary<string, (string Name, string Building, string BuildingName)> Named => named ??= World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>()
+        .SelectMany(b => (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().Select(r => ((string)r["id"]!, ((string?)r["name"] ?? (string)r["id"]!, (string)b["id"]!, (string?)b["name"] ?? "")))).ToDictionary(x => x.Item1, x => x.Item2);
+    private Dictionary<string, string>? doorNames;
+    private Dictionary<string, string> DoorNames
+    {
+        get
+        {
+            if (doorNames is not null) return doorNames;
+            var all = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var b in World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>())
+                foreach (var d in (b["doors"] as JsonArray ?? []).Concat((b["rooms"] as JsonArray ?? []).Select(r => r?["door"])).OfType<JsonObject>())
+                    if ((string?)d["id"] is { } id && (string?)d["name"] is { } name) all.TryAdd(id, name.Replace(",", ""));
+            return doorNames = all;
+        }
+    }
+    // What is said of the world names its places as a person does, not by their IDs.
+    private string InWords(string text) => System.Text.RegularExpressions.Regex.Replace(text, @"\b(?:Apt|Villa\d+)-[A-Za-z]+(?:-Doorstep|-S\d+)?\b|\bMVS\b",
+        x => x.Value == "MVS" ? "the Square" : DoorNames.ContainsKey(x.Value) ? NameOfDoor(x.Value) : NameOfPlace(RoomOf(x.Value)));
     // A place by the name a human says (the living room, the entrance hall), not its ID (2026-12-01: the panels said "walking to Apt-Living")
-    private string NameOfPlace(string id) => id.EndsWith("-Doorstep", StringComparison.Ordinal) ? "the entrance door, outside" : places.FirstOrDefault(p => p.Value == id).Key is { Length: > 1 } n ? (char.IsUpper(n[1]) ? n : "the " + char.ToLowerInvariant(n[0]) + n[1..]) : id;
+    // The room of a home that is not its human's is said with the name of the home (W49).
+    private string NameOfPlace(string id) => id.EndsWith("-Doorstep", StringComparison.Ordinal) ? "the doorstep"
+        : HomeOf(id) is { } home && Named.TryGetValue(id, out var room) ? "the " + room.Name.ToLowerInvariant() + (m.HumanProcessOf(User) is { } human && m.HomeIdOf(human) is { } own && own != home ? $" of {(room.BuildingName == "Apartment" ? "the " : "")}{room.BuildingName}" : "")
+        : places.FirstOrDefault(p => p.Value == id).Key is { Length: > 1 } n ? (char.IsUpper(n[1]) ? n : "the " + char.ToLowerInvariant(n[0]) + n[1..]) : id;
     // What a Property Change made of the Item: its OpenState (open, closed), else "done"
     private static string StateIn(IEnumerable<JsonNode> with) =>
         with.OfType<JsonObject>().SelectMany(w => (w["Properties"] as JsonArray ?? []).OfType<JsonObject>()).Select(p => (string?)p["Value"]).FirstOrDefault(v => v is not null)?.ToLowerInvariant() ?? "done";

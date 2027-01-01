@@ -49,6 +49,29 @@ public class SecretaryRequestsTests
     [InlineData("thank you", "ReturnToMeeting")]
     public void AWayOfAskingIsReadAsItsRequest(string words, string what) => Assert.NotNull(SecretaryRequests.Read(words)?[what]);
 
+    // THE SUMMARY THERE IS, asked for again (2027-01-01)
+    [Theory]
+    [InlineData("Secretary, read the summary to me in French", "fr", "spoken")]
+    [InlineData("voice the summary in German", "de", "spoken")]
+    [InlineData("write the summary in Japanese", "ja", "written")]
+    [InlineData("please read me the summary", null, "spoken")]
+    [InlineData("show me the summary in Italian", "it", "written")]
+    [InlineData("could you translate the summary into Spanish?", "es", "written")]
+    [InlineData("give me the summary in Greek, out loud", "el", "spoken")]
+    [InlineData("the summary in Portuguese", "pt", "written")]
+    [InlineData("read the summary in English again", "en", "spoken")]
+    [InlineData("read out the summary in Klingon", "klingon", "spoken")]
+    public void TheSummaryThereIsIsAskedForAgain(string words, string? language, string form) => Assert.Equal((language, form), SecretaryRequests.Again(words));
+
+    [Theory]
+    [InlineData("summarise the meeting")]
+    [InlineData("make a summary")]
+    [InlineData("stop the summary")]
+    [InlineData("hide the summary")]
+    [InlineData("give me the summary")]
+    [InlineData("stop reading the summary")]
+    public void OtherRequestsAboutASummaryAreNotThat(string words) => Assert.Null(SecretaryRequests.Again(words));
+
     [Theory]
     [InlineData("bring some coffee")]
     [InlineData("we should raise the question tomorrow")]
