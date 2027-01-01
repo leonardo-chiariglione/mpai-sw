@@ -227,12 +227,13 @@ public class ThaliaConferenceTests
         Assert.True(File.Exists(dll), $"Thalia is not built: {dll}");
         var data = Path.Combine(Path.GetTempPath(), "mpai-n72-thalia-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(data);
-        File.WriteAllText(Path.Combine(data, "profile.json"), "{\"first\":\"Test\",\"last\":\"Desk\",\"email\":\"desk@example.org\"}");
+        File.WriteAllText(Path.Combine(data, "profile.json"), "{\"first\":\"Test\",\"last\":\"Desk\",\"email\":\"" + Anna.Email + "\"}");
         var port = FreePort();
         TcpListener? world = null;
         if (!PortOpen(7099)) { world = new TcpListener(IPAddress.Loopback, 7099); world.Start(); }
+        // Anna may create a meeting (the Manager of this Thalia): what is refused here is the second meeting, not the person
         using var thalia = Process.Start(new ProcessStartInfo("dotnet", $"\"{dll}\" --Urls http://localhost:{port} --Data \"{data}\" --NoWindows true --Mas http://127.0.0.1:9/ --Store http://127.0.0.1:9/ --Apps TEC")
-        { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true, WorkingDirectory = root })!;
+        { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true, WorkingDirectory = root, Environment = { ["THL_MMM_MANAGER"] = Anna.Email } })!;
         thalia.OutputDataReceived += (_, _) => { }; thalia.ErrorDataReceived += (_, _) => { };
         thalia.BeginOutputReadLine(); thalia.BeginErrorReadLine();
         try

@@ -53,9 +53,9 @@ public sealed class SummaryDataItem
 // larger to set up and to fill at every request - and unloads a model 5 minutes after
 // its last use, so the first turn after a pause loads it again. The context is
 // therefore stated (always the same: a different one reloads the model), and the
-// model kept loaded - for 30 minutes after its last use, not for as long as Ollama
-// runs: a model kept forever held the 4 GB card, and the model of another App could
-// not load (2026-11-18). And when its model is not loaded, the client frees the card
+// model kept loaded - for 2 minutes after its last use (RULES.md W48), not for as long
+// as Ollama runs: a model kept forever held the 4 GB card, and the model of another App
+// could not load (2026-11-18). And when its model is not loaded, the client frees the card
 // first: the other models are unloaded (Ollama loads them again when they are asked).
 public sealed class OllamaClient : IDisposable
 {

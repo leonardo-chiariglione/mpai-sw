@@ -101,7 +101,7 @@ public class OllamaCardTests
         var unload = ollama.Asked.Single(a => a.Path == "/api/generate");
         Assert.Equal(FromAccess + ":latest", (string?)unload.Body!["model"]);
         Assert.Equal(0, (int)unload.Body["keep_alive"]!);
-        Assert.Equal(1800, (int)ollama.Chat["keep_alive"]!);                    // 30 minutes, not for ever (-1)
+        Assert.Equal(120, (int)ollama.Chat["keep_alive"]!);                     // 2 minutes after its last use (RULES.md W48)
         Assert.True(ollama.Asked.FindIndex(a => a.Path == "/api/generate") < ollama.Asked.FindIndex(a => a.Path == "/api/chat"));
     }
 
