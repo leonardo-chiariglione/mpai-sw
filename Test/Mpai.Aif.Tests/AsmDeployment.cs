@@ -14,7 +14,7 @@ public sealed class AsmDeployment : IDisposable
     // Every AIM of the Module, as the Controller is told to find them.
     public static readonly string[] Placed =
     [
-        "1CAE-AOE-V1.0-I01", "1CAE-ASE-V1.0-I01", "1MMC-SOE-V2.5-I01", "1MMC-SSE-V2.5-I01", "1OSD-MSE-V1.5-I01", "1MMC-TST-V2.5-I01",
+        "1CAE-AOE-V1.0-I01", "1CAE-ASE-V1.0-I01", "1MMC-SOE-V2.5-I01", "1MMC-SSE-V2.5-I01", "1OSD-MSE-V1.5-I01", "1MMC-TST-V2.5-I02",
         "1MMC-ASR-V2.5-I01", "1MMC-JSI-V2.5-I02", "1MMC-EDP-V2.5-I03", "1MMC-TTS-V2.5-I01"
     ];
 

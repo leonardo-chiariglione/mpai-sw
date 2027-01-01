@@ -1025,6 +1025,20 @@
       "Say": "What do you want to call it? Say for example: new scene called concert."
     },
     {
+      "Words": [
+        "save the scene",
+        "save this scene",
+        "save my scene",
+        "save the audio scene",
+        "save scene",
+        "save it",
+        "save this",
+        "store the scene",
+        "keep the scene"
+      ],
+      "Say": "What do you want to call it? Say for example: save the scene as concert. A scene that has a name is kept as you change it."
+    },
+    {
       "Pattern": "^(?=.*(?:^|[^a-z0-9])x(?: ?=| equals?| equal to| at| is)? ?(?:minus |-)?(?:[0-9]|zero|one|two|three|four|five|six|seven|eight|nine|ten))(?=.*(?:^|[^a-z0-9])z(?: ?=| equals?| equal to| at| is)? ?(?:minus |-)?(?:[0-9]|zero|one|two|three|four|five|six|seven|eight|nine|ten))",
       "Unless": "(?:^|[^a-z0-9])y(?: ?=| equals?| equal to| at| is)? ?(?:minus |-)?(?:[0-9]|zero|one|two|three|four|five|six|seven|eight|nine|ten)",
       "Say": "I have x and z. What is y? Say it again, for example: x 2, y 1."

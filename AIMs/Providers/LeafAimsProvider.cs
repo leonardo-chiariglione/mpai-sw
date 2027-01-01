@@ -45,7 +45,7 @@ public sealed class LeafAimsProvider : IAimProvider, IDisposable
 
     public bool CanCreate(string aimName) =>
         aimName is "1MMC-ASR-V2.5-I01" or "1MMC-EDP-V2.5-I01" or "1MMC-TTT-V2.5-I01" or "1MMC-TTS-V2.5-I01" or "1MMC-PDX-V2.5-I01" or "1PAF-GFD-V1.6-I01"
-                or "1PAF-GBD-V1.6-I01" or "1PAF-PMX-V1.6-I01" or "1MMC-TSD-V2.5-I01" or "1MMC-ESD-V2.5-I02"
+                or "1PAF-GBD-V1.6-I01" or "1PAF-PMX-V1.6-I01" or "1PAF-PMX-V1.6-I02" or "1MMC-TSD-V2.5-I01" or "1MMC-ESD-V2.5-I02"
                 or "1MMC-ETD-V2.5-I01" or "1MMC-PTI-V2.5-I01" or "1MMC-ESD-V2.5-I03" or "1MMC-PSI-V2.5-I01" or "1PAF-EFD-V1.6-I02" or "1PAF-PFI-V1.6-I01"
                 or "1PAF-EBD-V1.6-I01" or "1PAF-PBI-V1.6-I01" or "1MMC-PMX-V2.5-I01" or "1MMC-NLU-V2.5-I01"
                 or "1CVE-VDI-V1.0-I01" or "1OSD-VOE-V1.5-I01" or "1OSD-BAS-V1.5-I01" or "1MMC-DKR-V2.5-I01" or "1MMC-DKR-V2.5-I02";
@@ -66,6 +66,7 @@ public sealed class LeafAimsProvider : IAimProvider, IDisposable
             "1PAF-GFD-V1.6-I01" => new GfdAimProcessor(aimName, AimPortReader.Load(_store, aimName)),
             "1PAF-GBD-V1.6-I01" => new GbdAimProcessor(aimName, AimPortReader.Load(_store, aimName)),
             "1PAF-PMX-V1.6-I01" => new Mpai.Paf.Pmx.PmxAimProcessor(aimName, AimPortReader.Load(_store, aimName)),
+            "1PAF-PMX-V1.6-I02" => new Mpai.Paf.Pmx.ContinuousPmx(aimName, AimPortReader.Load(_store, aimName)),      // ASM: does not wait for an Avatar ID nobody gives (2027-01-01)
             "1MMC-TSD-V2.5-I01" => new TsdAimProcessor(aimName, TtsFactory.Create(settings), new OpenVoiceWorker(settings), AimPortReader.Load(_store, aimName)),
             "1MMC-ESD-V2.5-I02" => new EsdOpenVoiceAimProcessor(aimName, new OpenVoiceWorker(settings), AimPortReader.Load(_store, aimName)),
             "1MMC-ETD-V2.5-I01" => new Mpai.Mmc.Etd.EtdAimProcessor(aimName, _goEmotions ??= Mpai.Mmc.Etd.EtdFactory.Create(settings), AimPortReader.Load(_store, aimName)),

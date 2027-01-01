@@ -17,7 +17,7 @@ namespace Mpai.Aif.Tests;
 [Trait("Blocks", "Yes")]
 public class AsmTranslationInItsOwnPoolTests(Xunit.Abstractions.ITestOutputHelper output)
 {
-    private const string Asm = AsmProvider.Module, Vci = "1MMC-VCI-V2.5-I01", Tst = "1MMC-TST-V2.5-I01";
+    private const string Asm = AsmProvider.Module, Vci = "1MMC-VCI-V2.5-I01", Tst = "1MMC-TST-V2.5-I02";
     private const string English = "Good morning. The concert starts at eight.";
 
     private static bool Ollama()

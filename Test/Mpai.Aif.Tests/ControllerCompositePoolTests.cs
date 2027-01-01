@@ -10,7 +10,7 @@ namespace Mpai.Aif.Tests;
 [Trait("Blocks", "Yes")]
 public class ControllerCompositePoolTests
 {
-    private const string Asm = "1CAE-ASM-V1.0-I01", Tst = "1MMC-TST-V2.5-I01", Vci = "1MMC-VCI-V2.5-I01", Asr = "1MMC-ASR-V2.5-I01", Tts = "1MMC-TTS-V2.5-I01", Ttt = "1MMC-TTT-V2.5-I01";
+    private const string Asm = "1CAE-ASM-V1.0-I01", Tst = "1MMC-TST-V2.5-I02", Vci = "1MMC-VCI-V2.5-I01", Asr = "1MMC-ASR-V2.5-I01", Tts = "1MMC-TTS-V2.5-I01", Ttt = "1MMC-TTT-V2.5-I01";
 
     private static DescriptorGraph Graph()
     {

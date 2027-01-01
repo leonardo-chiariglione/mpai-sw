@@ -80,6 +80,8 @@ public class AsmGrammarTests
         "translate the violin into french", "translate the cello to german", "say the drums in spanish", "translate it into italian", "translate portuguese the violin", "translate the violin into japanese",
         // the scenes, undoing, hearing
         "new scene called concert", "start a new scene", "open the scene stage", "load the two objects scene", "save the scene as demo", "name this scene party", "save it as mix", "undo", "undo that", "go back", "play the scene", "let me hear it", "play the violin", "playcello", "let me hear the drums", "hear the violin", "play the piccolo",
+        // what the list of the scenes says is said back (2027-01-01)
+        "open jazz", "open voice-choir", "open the jazz", "open the stored scene jazz", "open the audio scene rock", "open the stored audio scene jazz", "delete the stored scene jazz", "open a sound", "open the file", "save the scene",
         // what no rule understands
         "banana split sunday", "hello", "make it louder", "a bit to the left", "move it a bit", "what is the meaning of life"
     ];

@@ -176,6 +176,8 @@ def rooms_loose():
     emit({'Pattern': ceil + '(?:.*?)' + R + '(?: is| of| to be| should be| measures)? ?<NUM:a>' + METRES + ' ?(?:by|times) ?<NUM:b>.*', 'Let': dict(box), 'Keep': ['a', 'b', 'h'], 'Command': cmd})
     emit({'Pattern': '(?:.*?)' + R + '(?: is| of| to be| should be| measures)? ?<NUM:a>' + METRES + ' ?(?:by|times) ?<NUM:b>.*', 'Let': dict(box, h=H), 'Keep': ['a', 'b'], 'Command': cmd})
 
+KEPT = '(?:(?:audio|speech|stored|saved|kept) )*'        # "the stored audio scene jazz"
+
 # --- the scenes: a new one, one kept, a name for the open one (the name is kept as the person writes it)
 def scenes():
     NEW = '(?:new|fresh|empty|blank)'
@@ -203,7 +205,8 @@ def scenes():
     # THE NAME BEFORE THE WORD (2026-12-22, the user: "rename the voice-coir scene as voice-choir" was not understood)
     emit({'Pattern': '(?:please )?(?:rename|change the name of) (?:the |my |a )?(?!(?:the|this|that|my|current|open|a) )(?<oldname>.+?) (?:audio |speech )?(?:scene|room) (?:to|as|into) (?<newname>.+)', 'Raw': ['oldname', 'newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{oldname}', 'NamedScene': '{newname}'}}})
     emit({'Pattern': '(?:(?:' + V['NewScene'] + ')(?: a| another)? )?' + NEW + ' (?:scene|room)(?: called| named| as| with the name)? (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'NewScene': '{newname}'}}})
-    emit({'Pattern': '(?:' + V['OpenScene'] + ')(?: me)?(?: the| my)? (?:scene|room)(?: called| named)? (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{newname}'}}})
+    # WHAT THE LIST OF THE SCENES SAYS IS SAID BACK (2027-01-01, the user: "list the stored audio scenes", then there was no way to open one in the same words): "open the stored audio scene jazz"
+    emit({'Pattern': '(?:' + V['OpenScene'] + ')(?: me)?(?: the| my)? ' + KEPT + '(?:scene|room)(?: called| named)? (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{newname}'}}})
     emit({'Pattern': '(?:' + V['OpenScene'] + ')(?: me)?(?: the| my)? (?<newname>.+?) (?:scene|room)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{newname}'}}})
     emit({'Pattern': '(?:please )?(?:' + V['SaveScene'] + ') (?:it |this |the |my |current |that )?(?:scene|room)(?: as| to| called| named| under the name| with the name)? (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'NamedScene': '{newname}'}}})
     emit({'Pattern': '(?:please )?(?:save|store|keep|name|call|rename) (?:it|this|that|everything|all)? ?as (?<newname>.+)', 'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'NamedScene': '{newname}'}}})
@@ -351,9 +354,15 @@ def remove_delete():
 
 NOT_FROM = '(?<! from the)(?<! from)(?<! out of the)(?<! out of)'
 
+def open_by_name():
+    """"open jazz": the name alone, as the list of the scenes gives it (2027-01-01). The last of the rules, so that no other command that begins with open is taken for it; a name the Module
+    does not keep is answered with "I have no saved scene with that name"."""
+    emit({'Pattern': '(?:please )?(?:open|recall) (?:the |my )?(?!(?:a|an|it|them|this|that|new|another|one)(?: |$))(?!.*(?<![^ ])(?:scenes?|rooms?|files?|sounds?|objects?|speech|profiles?|acoustics?)(?: |$))(?<newname>.+)',
+          'Raw': ['newname'], 'Sets': {'scene': 'newname'}, 'Command': {'UserCommandRQ': {'OpenedScene': '{newname}'}}})
+
 def delete_scene():
     """"delete the scene party": a scene the Module keeps (a sound is never named by 'scene')."""
-    emit({'Pattern': '(?:' + V['Delete'] + ') (?:the |my )?(?:scene|room) (?:called |named )?(?<sname>.+?)', 'Raw': ['sname'],
+    emit({'Pattern': '(?:' + V['Delete'] + ') (?:the |my )?' + KEPT + '(?:scene|room) (?:called |named )?(?<sname>.+?)', 'Raw': ['sname'],
           'Command': {'UserCommandRQ': {'DeletedObjects': {'Objects': [{'ObjectID': '{sname}'}]}}}})
     # NOT A NAME THAT ENDS IN "FROM (THE)" (2026-12-01, the grammar test: "remove violin from the scene" deleted a scene called "violin from the"): that is a sound taken out of the scene
     emit({'Pattern': '(?:' + V['Delete'] + ') (?:the |my )?(?<sname>.+?)' + NOT_FROM + ' (?:scene|room)', 'Raw': ['sname'],
@@ -578,6 +587,7 @@ def compile_rules():
     rooms_loose()
     property_table()
     translate()
+    open_by_name()
     return RULES
 
 def synonyms(phrases):
