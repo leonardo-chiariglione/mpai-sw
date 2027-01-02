@@ -99,7 +99,7 @@ public partial class NprShell : ComponentBase, IAsyncDisposable
             pageName = page.Name;
             chosen.TrySetResult((page.Path[(page.Path.LastIndexOf('/') + 1)..], data));
         }
-        catch (Exception e) { status = "The page could not be opened: " + e.Message; listShown = true; }
+        catch (Exception e) { status = "The page could not be opened: " + Trouble.Of(e); listShown = true; }
     }
 
     private async Task RunAsync()
@@ -113,7 +113,7 @@ public partial class NprShell : ComponentBase, IAsyncDisposable
             if (!stop.IsCancellationRequested) status = "Reading ended. Choose a page.";
         }
         catch (OperationCanceledException) { }
-        catch (Exception e) { Console.Error.WriteLine(e); answer = "Newspaper Reading could not run: " + e.Message; status = ""; }
+        catch (Exception e) { Console.Error.WriteLine(e); answer = "Newspaper Reading could not run: " + Trouble.Of(e); status = ""; }
         pointing = null;
         StateHasChanged();
     }

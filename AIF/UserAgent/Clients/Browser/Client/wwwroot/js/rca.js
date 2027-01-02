@@ -165,9 +165,19 @@ window.rca = (() => {
   // THE METAVERSE APPS' FIRST PAGE (2026-12-19): Start tells Thalia, which enters the MMM and shows the world in its place
   function mmmStart(app) { if (window.parent !== window) window.parent.postMessage({ type: 'mmm-intro-start', app }, '*'); }
 
+  // THE SERVICE IS LOADING ITS MODELS (2027-01-02): said at the top of any page of an App while a request waits for it (Trouble.cs, WhileLoading)
+  function loading(on) {
+    let bar = document.getElementById('loadingbar');
+    if (!on) { if (bar) bar.remove(); return; }
+    if (bar) return;
+    bar = document.createElement('div'); bar.id = 'loadingbar'; bar.setAttribute('role', 'status');
+    bar.textContent = 'Model being loaded: Thalia has just been started. What you asked is done as soon as it is ready; you need not ask again.';
+    document.body.appendChild(bar);
+  }
+
   // a time as the person's own clock shows it (Health Back End, 2026-12-18)
   function localTime(iso) { return new Date(iso).toLocaleString([], { dateStyle: 'full', timeStyle: 'short' }); }
   function localInput(iso) { const d = new Date(iso), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function toUtc(local) { const t = Date.parse(local); return isNaN(t) ? '' : new Date(t).toISOString(); }
-  return { session, mmmStart, localTime, localInput, toUtc, paneWords, paneListen, stopWav, renderScene, playScene, stopScene, svgPoint, unlock, captureSpeech, abandonCapture, microphoneState, showUnder, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
+  return { session, loading, mmmStart, localTime, localInput, toUtc, paneWords, paneListen, stopWav, renderScene, playScene, stopScene, svgPoint, unlock, captureSpeech, abandonCapture, microphoneState, showUnder, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
 })();

@@ -54,7 +54,7 @@ public partial class HfeShell : ComponentBase, IDisposable
             await ShowMineAsync(JsonNode.Parse(await Http.GetStringAsync("api/health/mine")));
             if (aims.Count > 0 && mine.Length == 0) ChooseAim(aims[0].Id);      // who has joined sees in the lists what they joined with
         }
-        catch (Exception e) { said = "The repository could not be read: " + e.Message; }
+        catch (Exception e) { said = "The repository could not be read: " + Trouble.Of(e); }
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
         _ = FollowAsync();
@@ -96,7 +96,7 @@ public partial class HfeShell : ComponentBase, IDisposable
             var body = JsonNode.Parse(await answer.Content.ReadAsStringAsync());
             if (answer.IsSuccessStatusCode) { await ShowMineAsync(body); said = $"Confirmed: you take part in the next round with {mine}. You can change your choice or withdraw until it starts."; } else said = (string?)body?["error"] ?? "You could not join.";
         }
-        catch (Exception e) { said = "You could not join: " + e.Message; }
+        catch (Exception e) { said = "You could not join: " + Trouble.Of(e); }
         finally { busy = false; }
     }
 
@@ -149,7 +149,7 @@ public partial class HfeShell : ComponentBase, IDisposable
     {
         busy = true;
         try { using var answer = await Http.PostAsync("api/health/leave", new StringContent("{}", Encoding.UTF8, "application/json")); mine = ""; said = "You have withdrawn from the next round."; }
-        catch (Exception e) { said = "You could not withdraw: " + e.Message; }
+        catch (Exception e) { said = "You could not withdraw: " + Trouble.Of(e); }
         finally { busy = false; }
     }
 }

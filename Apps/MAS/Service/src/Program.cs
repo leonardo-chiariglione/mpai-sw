@@ -96,6 +96,11 @@ internal static class Program
             ? $"  Configuration: {configPath}"
             : $"  Configuration: none found at {configPath} - using defaults");
 
+        // LOADING (2027-01-02): a note with the number of this process, until the Service answers; the host of the web page reads it (ServiceStart.cs), so that a person is told that the Models are being
+        // loaded only when they are.
+        var loadingNote = Path.Combine(Path.GetTempPath(), $"mpai-mas-loading-{new Uri(config.ListenUrl.Replace("*", "localhost").Replace("+", "localhost")).Port}.txt");
+        try { File.WriteAllText(loadingNote, Environment.ProcessId.ToString()); } catch (IOException) { }
+
         var amdDir       = config.AmdDirectory ?? MpaiPaths.Amds;
         var settingsPath = config.SettingsPath ?? MpaiPaths.Settings;
 
@@ -423,6 +428,8 @@ internal static class Program
             if (module is AcrModule or MacModule)
             {
                 api.SharedStorageInit(id, gallery);
+                // WHOSE DESCRIPTORS (2027-01-02): what a person registers is marked with the account that registered it, so that only that person can have it deleted before its 24 hours
+                if (person is not null) api.Controller.OnBehalfOf = MasServer.OwnerOf(person);
                 if (config.ForgetOnClose) api.SharedStorageKeep(gallery, AIF.SharedStorage.RuledStore.Default, Registrations);
             }
             // WITH SESSIONS REQUIRED (THL Web) the sounds and scenes of a person are in an area of that person's alone, named by a hash of their email: nobody hears or lists another's.
@@ -497,6 +504,7 @@ internal static class Program
             Accounts  = new ThaliaAccounts(Path.Combine(accountsRoot, "accounts.json"), sender),
             Runs      = new RunCounts(Path.Combine(accountsRoot, "runs.json"), config.RunsPerDayAlert, AlertAddress(config, accountsRoot) is { } alert
                 ? (who, count) => sender.Send(alert, "Thalia: unusual use of an account", $"The account {who} has run Apps {count} times today.") : null),
+            Gallery   = gallery,
             Private   = new PrivateStorage(Path.Combine(accountsRoot, "private")),
             AllowedEmailsFile = config.AllowedEmailsFile,
             Mmm      = new MmmDoor(config.MmmLinkFile is { Length: > 0 } link ? link : MmmDoor.DefaultLinkFile, config.MmmAddress),
@@ -525,6 +533,21 @@ internal static class Program
             ? "  Apps:         none configured"
             : $"  Apps:         {server.Catalogue.Apps.Count} in {server.Catalogue.Root}");
 
+        // WHAT THE WATCH OF THALIA DID (Watch-Thalia.ps1, 2027-01-02): a program that stopped by itself and was started again is told by email to the address of the unusual use
+        using var telling = new System.Threading.Timer(_ =>
+        {
+            try
+            {
+                var tell = Path.Combine(accountsRoot, "tell.txt");
+                if (!File.Exists(tell) || AlertAddress(config, accountsRoot) is not { } whom) return;
+                var words = File.ReadAllText(tell);
+                sender.Send(whom, "Thalia was started again", words.Trim() + "\n\nThis message is sent by Thalia itself.");
+                File.Delete(tell);
+            }
+            catch (Exception e) { Console.WriteLine($"  The restart was not told by email: {e.Message}"); }
+        }, null, TimeSpan.FromSeconds(20), TimeSpan.FromMinutes(10));
+
+        _ = Task.Delay(5000).ContinueWith(_ => { try { File.Delete(loadingNote); } catch (IOException) { } });      // it answers from now on
         await server.RunAsync();
         return 0;
     }

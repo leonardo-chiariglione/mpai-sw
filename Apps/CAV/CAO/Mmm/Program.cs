@@ -671,6 +671,17 @@ if (test?.Friction is { } grip)
     var set = await process.PerformAsync("Property Change", Uc2.C(ProvingGround.ID, with: [Property(ProvingGround.ID, "Friction", grip)]));
     Console.WriteLine($"The grip of the Proving Ground set to {grip} for the test: {set.Http}.");
 }
+// WHAT CAVs THAT WERE ENDED BY FORCE LEFT BEHIND (2027-01-02: 44 GB on Thalia): a CAV deletes its own files when it ends, but not when its program is stopped with the MMM. Each CAV that starts deletes
+// those nobody has written for a day; a day, so that a ride can still be looked into.
+_ = Task.Run(() =>
+{
+    try
+    {
+        foreach (var old in new DirectoryInfo(Path.GetTempPath()).EnumerateFileSystemInfos("mpai-cav-mmm-*").Where(f => f.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-1)).ToList())
+            try { if (old is DirectoryInfo folder) folder.Delete(true); else old.Delete(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+    }
+    catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+});
 var settings = Path.Combine(Path.GetTempPath(), "mpai-cav-mmm-" + Guid.NewGuid().ToString("N") + ".json");
 var storage = Path.Combine(Path.GetTempPath(), "mpai-cav-mmm-" + Guid.NewGuid().ToString("N"));
 File.WriteAllText(settings, all.ToJsonString());

@@ -72,7 +72,7 @@ public partial class NntShell : ComponentBase
             else await ImperceptibilityAsync(symbols, clock);
         }
         catch (OperationCanceledException) { said = "Stopped."; }
-        catch (Exception e) { Console.Error.WriteLine(e); said = "The test could not be run: " + e.Message; }
+        catch (Exception e) { Console.Error.WriteLine(e); said = "The test could not be run: " + Trouble.Of(e); }
         finally { busy = false; stop = null; StateHasChanged(); }
     }
 

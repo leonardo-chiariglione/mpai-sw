@@ -37,7 +37,7 @@ on Start:
 
         # --- said by the Module before it works on the column: a Module does one thing at a time ---
 
-        say (OSD-BTO-V1.5) "Thank you, wait while the model is uploaded." give (PAF-PAV-V1.6)
+        say (OSD-BTO-V1.5) "Thank you, wait while the model is loaded." give (PAF-PAV-V1.6)
 
         # --- the Module is given the page, the point and the machine's ID ---
 

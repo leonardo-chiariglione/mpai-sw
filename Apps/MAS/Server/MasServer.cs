@@ -240,7 +240,7 @@ public sealed class MasServer
             }
 
             // THALIA'S ACCOUNTS AND THE PERSON'S PRIVATE STORAGE (N-66): /Account/..., /Private/... - over https only.
-            if (segs.Length >= 1 && segs[0] is "Account" or "Private" && Accounts is not null)
+            if (segs.Length >= 1 && segs[0] is "Account" or "Private" or "Descriptors" && Accounts is not null)
             {
                 await AccountRoutes(ctx, method, segs);
                 return;
@@ -1019,6 +1019,18 @@ public sealed class MasServer
     public RunCounts? Runs { get; init; }
     public PrivateStorage? Private { get; init; }
 
+    // THE DESCRIPTORS A PERSON REGISTERED (Register for access), in the gallery with everybody's: each is marked with the account that registered it, by a hash, never by the email.
+    public string? Gallery { get; init; }
+    public static string OwnerOf(string email) => "person-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(email.Trim().ToLowerInvariant())))[..24];
+    private List<string> DescriptorsOf(string email, out AIF.SharedStorage.ISharedStorage? store)
+    {
+        store = null;
+        if (Gallery is null || !Directory.Exists(Gallery)) return [];
+        var all = AIF.SharedStorage.RuledStore.SharedAt(Gallery, () => DateTimeOffset.UtcNow).PlainFor(AIF.SharedStorage.StorageHolder.UserAgent, "", "", OwnerOf(email));
+        store = all;
+        return all.MPAI_AIFM_SharedStorage_List("subject:").Where(k => { try { return all.MPAI_AIFM_SharedStorage_GetKeyInfo(k).RequestedBy == OwnerOf(email); } catch (KeyNotFoundException) { return false; } }).ToList();
+    }
+
     // POST /Account/Register {Email, Password}; /Account/Confirm {Email, Code}; /Account/Login {Email, Password} -> {Token}; /Account/Logout (MPAI-Session);
     // /Account/Recover {Email}; /Account/Reset {Email, Code, Password}; /Account/AskUnlock {Email}; /Account/Unlock {Code}.
     // GET /Private (MPAI-Session): what is kept for the person; DELETE /Private/{App}[/{Key}]: the person deletes it.
@@ -1034,6 +1046,15 @@ public sealed class MasServer
         var forwarded = peer is not null && System.Net.IPAddress.IsLoopback(peer) ? ctx.Request.Headers["X-Forwarded-For"].ToString().Split(',')[^1].Trim() : "";
         var guesser = forwarded.Length > 0 ? forwarded : peer?.ToString() ?? "unknown";
         var session = SessionFor(ctx);
+        if (segs[0] == "Descriptors")
+        {
+            if (session is null) { await Write(ctx, 401, "application/json", Json(new { Ok = false, Message = "Enter with your email and password first." })); return; }
+            if (method is not ("GET" or "DELETE") || segs.Length != 1) { await Write(ctx, 405, "application/json", Json(new { Ok = false, Message = "Not a route of the descriptors." })); return; }
+            var mine = DescriptorsOf(session.Email, out var gallery);
+            if (method == "DELETE") foreach (var key in mine) try { gallery!.MPAI_AIFM_SharedStorage_Delete(key); } catch (KeyNotFoundException) { }
+            await Write(ctx, 200, "application/json", Json(new { Ok = true, Count = method == "DELETE" ? 0 : mine.Count, Deleted = method == "DELETE" ? mine.Count : 0 }));
+            return;
+        }
         if (segs[0] == "Private")
         {
             if (session is null || Private is null) { await Write(ctx, 401, "application/json", Json(new { Ok = false, Message = "Enter with your email and password first." })); return; }

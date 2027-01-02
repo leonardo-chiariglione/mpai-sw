@@ -33,7 +33,7 @@ public partial class EaeShell : ComponentBase
 
     private const string Own = "Your recording";
     private List<Mix> mixes = [];
-    private string said = "Listen to a recording, then press Separate the audio objects.";
+    private string said = "Listen to a recording, then press Separate the voices.";
     private bool busy;
     private string selected = "", name = "Enhanced Audioconference Experience", what = "";
     private List<string> manual = [];
@@ -63,7 +63,7 @@ public partial class EaeShell : ComponentBase
             var names = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/eae/recordings")) ?? [];
             mixes = [.. names.Select(n => new Mix { Name = n, Listen = "api/eae/listen/" + Uri.EscapeDataString(n) })];
         }
-        catch (Exception e) { said = "The recordings could not be listed: " + e.Message; }
+        catch (Exception e) { said = "The recordings could not be listed: " + Trouble.Of(e); }
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
     }
@@ -111,7 +111,7 @@ public partial class EaeShell : ComponentBase
             selected = Own;
             said = "Your recording is chosen. Press Separate the voices.";
         }
-        catch (Exception e) { said = "Your recording could not be read: " + e.Message; }
+        catch (Exception e) { said = "Your recording could not be read: " + Trouble.Of(e); }
     }
 
     private async Task SeparateAsync(Mix mix)
@@ -141,7 +141,7 @@ public partial class EaeShell : ComponentBase
                  + (mix.Voices.Count > 0 ? $", in {clock.Elapsed.TotalSeconds:0.0} seconds. Press play on each." : ".");
         }
         catch (OperationCanceledException) { said = "It took too long and was stopped."; }
-        catch (Exception e) { Console.Error.WriteLine(e); said = "The audio objects could not be separated: " + e.Message; }
+        catch (Exception e) { Console.Error.WriteLine(e); said = "The audio objects could not be separated: " + Trouble.Of(e); }
         finally { busy = mix.Working = false; StateHasChanged(); }
     }
 

@@ -117,6 +117,16 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
       <h2>Say a sentence</h2>
       <p class="note">Make sure that your microphone is active.</p>
     </div>
+    <div class="own step">
+      <h2>Your descriptors</h2>
+      <p class="note">@(descriptorsSaid.Length > 0 ? descriptorsSaid : myDescriptors switch
+        {
+            null => "The descriptors you registered are deleted 24 hours after you registered them.",
+            0 => "No descriptors of yours are kept now.",
+            _ => "Your descriptors are kept until 24 hours after you registered them. You can delete them now; the applications that rely on them will then not recognise you."
+        })</p>
+      <div class="picks"><button class="act" disabled="@(!(myDescriptors > 0))" @onclick="DeleteDescriptors">Delete my descriptors</button></div>
+    </div>
     }
     @* HUMAN-CAV INTERACTION (2026-12-23, the user: the same rich page as the other Apps): as Audio Scene Management, Start and In the MKG; the box appears when the CAV waits for typed words *@
     @if (directApp == "HCI" && typing)
@@ -260,7 +270,7 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
       {
       <div class="own step">
         <h2>Choose the languages</h2>
-        <p class="note">Choose the input language and the output language, then press OK. Chinese and Japanese can be used as input only.</p>
+        <p class="note">Choose the input language and the output language, then press OK. A translation into Chinese or Japanese is written, not spoken.</p>
         <label>Input language <select disabled="@(!choosingLanguages)" @bind="langFrom">@foreach (var l in Languages) { <option value="@l.Code">@l.Name</option> }</select></label>
         <label>Output language <select disabled="@(!choosingLanguages)" @bind="langTo">@foreach (var l in Languages) { <option value="@l.Code">@l.Name</option> }</select></label>
         <div class="picks"><button class="act go" disabled="@(!choosingLanguages)" @onclick="LanguagesChosen">OK</button></div>
@@ -269,8 +279,9 @@ else if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP
       <div class="own step typedhere">
         <h2>@(directApp is "MCA" or "CPS" ? "Talk to the avatar" : "Say a sentence")</h2>
         <p class="note">@(directApp == "CPS" ? "Speak to the avatar in English, or type in the box and press Enter. The avatar reads how you feel from your face, your voice and your words, and answers aloud." : directApp == "MCA" ? "Speak to the avatar in English, or type in the box and press Enter. The avatar answers aloud and remembers what was said in this conversation." : "Say a sentence in the input language, or type it in the box and press Enter. The translation appears under the boxes and the avatar says it.")</p>
-        <textarea id="typed" rows="2" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
-        <div class="picks"><button class="act go" disabled="@(!typing)" @onclick="SendTyped">Enter</button></div>
+        <textarea id="typed" rows="2" disabled="@(!typing && !(thinking && runningApp is "MCA" or "CPS" or "MTS"))" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput" @onkeydown="OnTypedKey"></textarea>
+        <div class="picks"><button class="act go" disabled="@(!typing && !(thinking && runningApp is "MCA" or "CPS" or "MTS"))" @onclick="SendTyped">Enter</button></div>
+        @if (thinking && started) { <p class="note">One moment: I am thinking.@(later.Count > 0 ? $" Then I answer \u201c{later.Peek()}\u201d." : "")</p> }
       </div>
     }
     <p class="note status">@StatusLine</p>

@@ -18,6 +18,8 @@ Test/Reports/
 # governed storage: biometrics / runtime data - NEVER commit. Access holds the Controller's data and the data of
 # the Shared Storage (AIF/Communication/SharedStorage is source, not data); machine-local.
 /AIF/Access/
+# the daily copies of the Thalia server: emails, hashes of passwords - NEVER commit (Fetch-Thalia-Copy.ps1)
+/Support/Thalia-copies/
 TestData/
 
 # third-party bankruptcy datasets (CC BY 4.0, 30 MB): re-fetched from UCI, see the README

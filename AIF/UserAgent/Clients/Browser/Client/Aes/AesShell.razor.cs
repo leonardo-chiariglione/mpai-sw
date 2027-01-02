@@ -88,7 +88,7 @@ public partial class AesShell : ComponentBase
             else if (heard is { Length: > 0 }) Keep(Convert.FromBase64String(heard));
             else said = "Nothing was recorded.";
         }
-        catch (Exception e) { said = "The microphone could not be opened: " + e.Message; }
+        catch (Exception e) { said = Trouble.Microphone(e); }
         finally { recording = false; StateHasChanged(); }
     }
 
@@ -122,6 +122,8 @@ public partial class AesShell : ComponentBase
                 .RegisterAcquire("OSD-BSO-V1.5", new SpeechTurns(stop.Cancel, own).AcquireAsync)
                 .RegisterAcquire("MMC-EEM-V2.5", (_, _) => Task.FromResult<string?>(new JsonObject
                     { ["Header"] = "MMC-EEM-V2.5", ["EmotionCategory"] = new JsonObject { [emotion] = new JsonObject() }, ["Degree"] = degree }.ToJsonString()))
+                // the question after a result ("another sentence?"): this page does not ask it; coming to it with no speech means that the voice engine gave none (2027-01-02: "This client acquires no ...")
+                .RegisterAcquire("OSD-BTO-V1.5", (_, _) => { stop.Cancel(); return Task.FromResult<string?>(null); })
                 .RegisterPresent("screen", d =>
                 {
                     if (d.TryGetValue("OSD-BSO-V1.5", out var speech)) { given = speech; stop.Cancel(); }
@@ -134,9 +136,9 @@ public partial class AesShell : ComponentBase
                 result = "data:audio/wav;base64," + Convert.ToBase64String(wav); resultOf = label.ToLowerInvariant();
                 said = $"Here is {(ours ? "our" : "your")} sentence with {resultOf}, in {clock.Elapsed.TotalSeconds:0} seconds.";
             }
-            else said = "The emotion could not be added. " + problem;
+            else { Console.Error.WriteLine("no speech came: " + problem); said = "The emotion could not be added: the voice engine gave no speech. Try again in a minute, or with a shorter sentence."; }
         }
-        catch (Exception e) { Console.Error.WriteLine(e); said = "The emotion could not be added: " + e.Message; }
+        catch (Exception e) { Console.Error.WriteLine(e); said = "The emotion could not be added: " + Trouble.Of(e); }
         finally { busy = false; StateHasChanged(); }
     }
 }

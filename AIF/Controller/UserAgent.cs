@@ -34,6 +34,9 @@ public sealed class UserAgent
     // scope is configured and AIMs are handed no storage.
     private string? _sharedStorageRoot;
 
+    // For whom a Service runs this Controller, where it knows the person: what every write records as RequestedBy (Basic API 4.11.2.6), in place of the client's number. Set before the Module runs.
+    public string? OnBehalfOf { get; set; }
+
     public UserAgent(AmdStore store, string? sharedStorageRoot = null, IClock? clock = null)
     {
         _store = store;
@@ -515,7 +518,7 @@ public sealed class UserAgent
         _controller.SetSharedStorageRoot(_sharedStorageRoot);
         _controller.InstanceOf = module => _instances.GetValueOrDefault(module, "");
         _controller.SessionOf  = module => _sessions.TryGetValue(module, out var s) ? s : _session;
-        _controller.ClientOf   = module => _sessions.TryGetValue(module, out var s) ? s : "";
+        _controller.ClientOf   = module => OnBehalfOf ?? (_sessions.TryGetValue(module, out var s) ? s : "");
         _controller.Now        = () => Clock.Now;
         return AifError.OK;
     }

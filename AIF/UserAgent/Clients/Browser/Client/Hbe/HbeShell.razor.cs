@@ -48,7 +48,7 @@ public partial class HbeShell : ComponentBase
     private async Task LoadAsync()
     {
         try { await ShowAsync(JsonNode.Parse(await Http.GetStringAsync("api/health/state"))!); }
-        catch (Exception e) { said = "The status could not be read: " + e.Message; }
+        catch (Exception e) { said = "The status could not be read: " + Trouble.Of(e); }
     }
 
     private async Task ShowAsync(JsonNode state)
@@ -96,7 +96,7 @@ public partial class HbeShell : ComponentBase
             if (answer.IsSuccessStatusCode) await ShowAsync(body!);
             else said = (string?)body?["error"] ?? "The time was not set.";
         }
-        catch (Exception e) { said = "The time was not set: " + e.Message; }
+        catch (Exception e) { said = "The time was not set: " + Trouble.Of(e); }
         finally { busy = false; }
     }
 }

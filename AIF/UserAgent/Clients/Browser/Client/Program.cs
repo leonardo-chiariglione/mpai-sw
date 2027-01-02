@@ -10,12 +10,13 @@ builder.RootComponents.Add<RcaShell>("#app");
 // This client, as the Service counts it: a random identifier, made when the page
 // starts and sent with every request. It says nothing about the person.
 var clientId = Guid.NewGuid().ToString("N");
+Microsoft.JSInterop.IJSRuntime? page = null;
 builder.Services.AddScoped(_ =>
 {
-    var http = new HttpClient
+    var http = new HttpClient(new WhileLoading(() => page))
     {
         BaseAddress = new Uri(builder.HostEnvironment.BaseAddress),
-        Timeout     = TimeSpan.FromSeconds(180)
+        Timeout     = TimeSpan.FromSeconds(480)      // 180 for the longest answer, and the 5 minutes the Service may take to load
     };
     http.DefaultRequestHeaders.Add("MPAI-Client", clientId);
     return http;
@@ -29,7 +30,7 @@ TaskScheduler.UnobservedTaskException += (_, e) => { Console.Error.WriteLine("UN
 var host = builder.Build();
 
 // The page's script is told of each Controller Instance, to delete those left when the page goes.
-var js = host.Services.GetRequiredService<Microsoft.JSInterop.IJSRuntime>();
+var js = page = host.Services.GetRequiredService<Microsoft.JSInterop.IJSRuntime>();
 Mpai.Mas.Client.RemoteControllerApiAsync.SessionChanged = (path, open) => js.InvokeVoidAsync("rca.session", path, open).AsTask();
 
 await host.RunAsync();

@@ -91,7 +91,7 @@ public class NprWorkflowTests
         Assert.Contains("Choose a newspaper page.", api.Said[0]);
         Assert.Contains("Click on a column and I will read it.", api.Said[1]);
         Assert.True(avatar is not null, "the Portable Avatar was never presented: " + why);
-        Assert.Contains("wait while the model is uploaded", api.Said[2]);
+        Assert.Contains("wait while the model is loaded", api.Said[2]);
         Assert.Equal(new[] { "said", "page", "said", "said", "avatar" }, order);
 
         // The Module was started by the workflow, given the page, the Point and the machine's ID, and stopped by On Stop.

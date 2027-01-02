@@ -51,6 +51,26 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     // WHAT THE PAGE SAYS AT ITS TOP is what the App says of itself (app.json: Name, Demo, Interaction; Start is the first line in the pane).
     private WebAppDirectory.Descriptor? intro;
     private List<string> accessManual = [];
+
+    // MY DESCRIPTORS (2027-01-02): Register for access and Qualify for access say that they can be deleted now; here they are
+    private int? myDescriptors; private string descriptorsSaid = "";
+    private async Task LookAtDescriptors()
+    {
+        try { myDescriptors = (int?)System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync("api/descriptors"))?["count"]; } catch (Exception e) { Console.Error.WriteLine(e); myDescriptors = null; }
+        Refresh();
+    }
+    private async Task DeleteDescriptors()
+    {
+        try
+        {
+            using var answer = await Http.DeleteAsync("api/descriptors");
+            answer.EnsureSuccessStatusCode();
+            myDescriptors = 0;
+            descriptorsSaid = "Your descriptors have been deleted. To be recognised again, use Register for access.";
+        }
+        catch (Exception e) { descriptorsSaid = "Your descriptors were not deleted: " + Trouble.Of(e); }
+        Refresh();
+    }
     private static Microsoft.AspNetCore.Components.RenderFragment Bold(string text) => BoldText.Of(text);
     protected override async Task OnInitializedAsync()
     {
@@ -60,6 +80,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         // HOW TO USE IT beside the steps of Register for access and Qualify for access (2026-12-19): the lines of the App's own descriptor, as the picker shows them
         if (directApp == "SRS") await LoadDamagedAsync();
         if (directApp is "HCI" or "ACR" or "MAC" or "MTS" or "MCA" or "CPS" or "CPP" or "AMQ" or "MQA" or "SRS")
+            if (directApp is "ACR" or "MAC") _ = LookAtDescriptors();
             try { accessManual = [.. System.Text.Json.Nodes.JsonNode.Parse(await Http.GetStringAsync("api/appinfo/" + directApp))!["manual"]!.AsArray().Select(x => (string)x!)]; } catch { }
     }
 
@@ -86,9 +107,8 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     private bool _cameraAsked, _cameraBlockedSaid;
 
     // WHAT TO DO WHEN THE BROWSER REFUSES A DEVICE, in words anyone can follow.
-    private const string MicrophoneBlocked =
-        "This App cannot hear you: your browser has blocked the microphone. Click the padlock to the left of the web address, " +
-        "switch Microphone to Allow, then reload the page. Meanwhile, you can type your questions and press Enter.";
+    private const string MicrophoneBlocked = Trouble.MicrophoneBlocked;
+    private string? endedBecause;
     private const string CameraBlocked =
         "The avatar cannot see your face: your browser has blocked the camera. To allow it, click the padlock to the left " +
         "of the web address and switch Camera to Allow. The conversation goes on without it.";
@@ -115,6 +135,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     [JSInvokable] public void PaneCommand(string words)
     {
         if (typed is not null) { paneHeard = words; typedText = words; SendTyped(); }
+        else if (KeepForLater(words)) paneHeard = words;
         else _ = Js.InvokeVoidAsync("rca.paneWords", "", "I am not waiting for a command now.", voiceOn, true, modeChosen, needsVoice);
         Refresh();
     }
@@ -123,6 +144,15 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
     // and The Response has what the App answers, what it tells the person to do, and last what it waits for - so that a closed microphone is never spoken to in vain. The boxes of this page that do
     // the same are shown only where the page is not in Thalia (typedhere, in hfe.css).
     private bool instructedLast, thinking;
+    // A QUESTION ASKED WHILE THE LAST ONE IS BEING ANSWERED (2027-01-02: it was lost) is kept, and is the next one answered. Only in a conversation or a translation, where the App asks for one sentence
+    // after another: elsewhere the words could answer a question of the App that the person has not read yet.
+    private readonly Queue<string> later = new();
+    private bool KeepForLater(string words)
+    {
+        if (!started || !thinking || runningApp is not ("MCA" or "CPS" or "MTS") || string.IsNullOrWhiteSpace(words) || later.Count >= 5) return false;
+        later.Enqueue(words.Trim());
+        return true;
+    }
     private int listening;
     private string PaneResponse()
     {
@@ -133,7 +163,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             (true, _, _)    => "Type in My Command and press Enter.",
             (_, true, _)    => "Press Voice to speak.",
             (_, _, true)    => $"I am listening{With}: speak.",
-            _               => thinking ? "One moment: I am thinking." : ""
+            _               => thinking ? later.Count == 0 ? "One moment: I am thinking." : $"One moment: I am thinking. Then I answer \"{later.Peek()}\"{(later.Count > 1 ? $" and {later.Count - 1} more" : "")}." : ""
         };
         var said = Shown.Length == 0 ? Instruction : instructedLast && Instruction != Shown ? Shown + "\n\n" + Instruction : Shown;
         var all = waits.Length == 0 ? said : said.Length == 0 ? waits : said + "\n\n" + waits;
@@ -176,7 +206,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             catch (Exception ex)
             {
                 Status("microphone: " + ex.Message);
-                Instruct(ex.Message.Contains("NotAllowed", StringComparison.Ordinal) ? MicrophoneBlocked : "The microphone could not be opened: " + ex.Message);
+                Instruct(Trouble.Microphone(ex));
                 voiceOn = false; Refresh(); return;       // the button stays as it was: Voice was not chosen
             }
             voiceOn = true; modeChosen = true;
@@ -303,8 +333,8 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
 
     private static readonly (string Code, string Name)[] Languages =
     {
-        ("en", "English"),  ("it", "Italiano"), ("es", "Espanol"), ("pt", "Portugues"),
-        ("fr", "Francais"), ("de", "Deutsch"),  ("el", "Ellinika"), ("ja", "Nihongo"), ("zh", "Zhongwen")
+        ("en", "English"),  ("it", "Italiano"), ("es", "Espa\u00f1ol"), ("pt", "Portugu\u00eas"),
+        ("fr", "Fran\u00e7ais"), ("de", "Deutsch"),  ("el", "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac"), ("ja", "\u65e5\u672c\u8a9e"), ("zh", "\u4e2d\u6587")
     };
 
     // ---- running ------------------------------------------------------------
@@ -318,7 +348,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
         // So are the two access Apps (2026-12-10: in Text their welcome was not said, and Start had to be pressed again)
         if (!modeChosen && directApp is "HCI" or "ACR" or "MAC")
             try { await Js.InvokeVoidAsync("rca.unlock"); voiceOn = true; modeChosen = true; }
-            catch (Exception ex) { Instruct(ex.Message.Contains("NotAllowed", StringComparison.Ordinal) ? MicrophoneBlocked : "The microphone could not be opened: " + ex.Message); }
+            catch (Exception ex) { Instruct(Trouble.Microphone(ex)); }
         if (!modeChosen) { modeChosen = true; voiceOn = false; }        // none chosen: Text
         startPressed = true;                                            // an App whose workflow waits for "Start" has it: one press, not two
         // THE MICROPHONE IS NEVER OPENED BY STARTING AN APP (2026-12-06): the person opens it by pressing Voice, and closes the way to it by pressing Text
@@ -375,18 +405,23 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             }
 
             Status($"{app?.Name ?? appId} finished");
+            if (appId is "ACR" or "MAC") { descriptorsSaid = ""; await LookAtDescriptors(); }
         }
         catch (Exception ex)
         {
             Status($"{appId}: {ex.Message}");
             Console.Error.WriteLine(ex);
-            Show("The App stopped: " + ex.Message);       // said where the person reads, not only on the status line (2026-12-06: the app seemed to restart, with no word)
+            endedBecause = "The App stopped: " + Trouble.Of(ex);       // said where the person reads, not only on the status line (2026-12-06: the app seemed to restart, with no word)
         }
         finally
         {
             AppTitle = "";
-            Instruction = "";
+            // a blocked microphone or camera, or what stopped the App, is still said when the App has ended (2027-01-02: "finished" was all that could be read)
+            if (endedBecause is null && Instruction is MicrophoneBlocked or CameraBlocked) endedBecause = Instruction;
+            Instruction = endedBecause ?? "";
+            endedBecause = null;
             Shown = "";
+            later.Clear(); thinking = false;
             lastSpeechWav = null;      // Play again belongs to the run that gave the speech (N-81: it stayed for the next run and after the end, and played the old result)
             // the company panel and its reports belong to the run of Company Performance Prediction (N-81: they stayed on screen into the next App)
             choosingCompany = false; report = previousReport = null; reportName = previousName = null; whatIfRun = false; runAgainWord = RunAgain; companyProblem = null;
@@ -514,7 +549,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             var forThisTurn = !voiceOn && runningApp == "HCI";
             if (forThisTurn)
                 try { await Js.InvokeVoidAsync("rca.unlock"); voiceOn = true; Refresh(); }
-                catch (Exception ex) { forThisTurn = false; Instruct(ex.Message.Contains("NotAllowed", StringComparison.Ordinal) ? MicrophoneBlocked : "The microphone could not be opened: " + ex.Message); }
+                catch (Exception ex) { forThisTurn = false; Instruct(Trouble.Microphone(ex)); }
             var b64 = await ListenAsync(either.Token);
             if (forThisTurn) { voiceOn = false; Refresh(); }
             if (b64 == "!blocked") { Instruct(MicrophoneBlocked); try { await Task.Delay(5000, either.Token); } catch (TaskCanceledException) { } return null; }
@@ -604,7 +639,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             var forThisStep = !voiceOn && runningApp is "ACR" or "MAC";
             if (forThisStep)
                 try { await Js.InvokeVoidAsync("rca.unlock"); voiceOn = true; Refresh(); }
-                catch (Exception ex) { forThisStep = false; Instruct(ex.Message.Contains("NotAllowed", StringComparison.Ordinal) ? MicrophoneBlocked : "The microphone could not be opened: " + ex.Message); }
+                catch (Exception ex) { forThisStep = false; Instruct(Trouble.Microphone(ex)); }
             var b64 = await ListenAsync(either.Token);
             if (forThisStep) { voiceOn = false; Refresh(); }
             // a refused microphone answers at once: wait before the workflow asks to listen again, or it floods the page
@@ -701,6 +736,13 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
             }
             if (!(wanted ?? "").Contains("AppName", StringComparison.OrdinalIgnoreCase))
             {
+                if (later.TryDequeue(out var next))
+                {
+                    await Task.Delay(1500, stop).ContinueWith(_ => { });      // the answer before is seen for a moment
+                    if (stop.IsCancellationRequested) return null;
+                    thinking = true; paneHeard = next; turnMedia = "Text"; Refresh();
+                    return turnWords = MpaiJson.ToJson(BasicTextObject.FromText(next));
+                }
                 var tcs = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
                 typed = tcs; typedText = ""; typing = true;
                 Refresh();
@@ -1286,6 +1328,7 @@ public partial class RcaShell : ComponentBase, IAsyncDisposable
 
     private void SendTyped()
     {
+        if (typed is null && KeepForLater(typedText)) { typedText = ""; Refresh(); return; }
         if (typed is null || string.IsNullOrWhiteSpace(typedText)) return;
         var words = typedText;
         typing = false; thinking = true;

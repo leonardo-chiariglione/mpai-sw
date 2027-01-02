@@ -330,10 +330,11 @@ app.Map("/MPAI/AIFU/{**rest}", async (HttpContext http) =>
 
     HttpResponseMessage answered;
     try { answered = await forward.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, http.RequestAborted); }
-    catch (HttpRequestException) when (thl)          // the Service is starting, or stopped: said, in words
+    catch (HttpRequestException)          // the Service is loading its Models, or stopped: said, in words (2027-01-02: without THL Web too; the page waits for a Service that is loading)
     {
+        if (ServiceStart.Loading(service.Port)) http.Response.Headers["MPAI-Loading"] = "true";
         http.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
-        await http.Response.WriteAsJsonAsync(new Dictionary<string, object> { ["Ok"] = false, ["Message"] = "The service does not answer now: try again in a few minutes." });
+        await http.Response.WriteAsJsonAsync(new Dictionary<string, object> { ["Ok"] = false, ["Message"] = ServiceStart.Loading(service.Port) ? "Thalia is loading its Models: it answers in a minute or two." : "The service does not answer now: try again in a few minutes." });
         return;
     }
     using var response = answered;

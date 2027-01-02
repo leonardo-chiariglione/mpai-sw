@@ -108,7 +108,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
             answer = "The audio scene module stopped. Press Start to start it again.";
         }
         catch (OperationCanceledException) { }
-        catch (Exception e) { Console.Error.WriteLine(e); answer = "The audio scene module could not run: " + e.Message; }
+        catch (Exception e) { Console.Error.WriteLine(e); answer = "The audio scene module could not run: " + Trouble.Of(e); }
         ready = false; started = false; status = ""; StateHasChanged();
     }
 
@@ -452,12 +452,19 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
         typed = back == list.Count ? "" : list[back];
     }
 
+    private static readonly HashSet<string> Orders = ["move", "put", "place", "bring", "take", "turn", "rotate", "translate", "say", "remove", "delete", "erase", "get", "set", "make", "raise", "lower", "save", "open", "load", "play", "stop", "hear", "show", "list", "rename", "call"];
     private void Submit()
     {
         var words = typed.Trim();
         if (words.Length == 0) return;
         typed = "";
-        if (naming is { } name) { name.TrySetResult(words); return; }      // the name of a sound, not a command
+        if (naming is { } name)                                            // the name of a sound, not a command
+        {
+            // AN ORDER IS NOT A NAME (2027-01-02: "move clip777 2 metres to the right" became the name of the sound): said, and the name is still asked for
+            if (words.Length > 40 || words.Split(' ', StringSplitOptions.RemoveEmptyEntries) is { Length: >= 3 } said && Orders.Contains(said[0].ToLowerInvariant()))
+            { typed = words; Tell("That reads as an order, not as a name. Give the sound a short name first, then tell me what to do with it."); return; }
+            name.TrySetResult(words); return;
+        }
         Remember(words);
         heard = words; status = ready ? "Thinking..." : "It is answered when the module has started.";
         Owe(false);
@@ -474,12 +481,16 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
     // THE LIST OF TEST FILES: shown by Load a sound and Load speech, with the person's own files at the end ("Another file"). With no list, only that is offered.
     private string? picking;                            // "sounds" or "speech" while the list is shown
     private List<string> testFiles = [];
+    private Dictionary<string, string> testWords = [];      // what is said in each speech file (2027-01-02: "clip777" says nothing)
 
     private async Task PickAsync(string kind)
     {
         profileShown = false; testFiles = []; picking = kind;
         try { testFiles = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/asm/testfiles/" + kind)) ?? []; }
         catch (Exception e) { Console.WriteLine("[asm] no list of test files: " + e.Message); }
+        if (kind == "speech" && testWords.Count == 0)
+            try { testWords = JsonSerializer.Deserialize<Dictionary<string, string>>(await Http.GetStringAsync("api/asm/testwords")) ?? []; }
+            catch (Exception e) { Console.WriteLine("[asm] no words of the speech files: " + e.Message); }
     }
 
     // "corpus/piano/Some_Piece.ogg" is shown as "piano: Some Piece (OGG)".
@@ -659,7 +670,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
             status = "Ready.";
         }
         catch (OperationCanceledException) { }
-        catch (Exception e) { Console.Error.WriteLine(e); status = "The scene could not be heard: " + e.Message; }
+        catch (Exception e) { Console.Error.WriteLine(e); status = "The scene could not be heard: " + Trouble.Of(e); }
         finally { if (hearing == mine) playing = false; StateHasChanged(); }
     }
 
@@ -677,7 +688,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
         if (on)
         {
             try { await Js.InvokeVoidAsync("rca.unlock"); }
-            catch (Exception e) { status = "microphone: " + e.Message; }          // typing works without a microphone
+            catch (Exception e) { status = "microphone: " + Trouble.Of(e); }          // typing works without a microphone
             return;
         }
         await Js.InvokeVoidAsync("rca.abandonCapture");

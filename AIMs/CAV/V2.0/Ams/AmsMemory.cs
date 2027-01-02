@@ -70,6 +70,10 @@ public sealed class AmsMemory(string instanceId, ISharedStorage? storage) : IAim
         }
     }
 
+    // HOW MANY DECISIONS ARE KEPT (2027-01-02): the latest. Each holds the Full Environment Descriptors it was taken on, and a CAV that stood for hours filled the disk of Thalia (18 GB).
+    // At about 4.5 decisions a second these are the last 11 minutes: more than any ride in the city.
+    public const int Latest = 3000;
+    private readonly Queue<string> keys = new();
     private long kept;
     private bool failed;
     private string? reason;
@@ -79,7 +83,13 @@ public sealed class AmsMemory(string instanceId, ISharedStorage? storage) : IAim
         var record = new JsonObject { ["Decision"] = json.DeepClone(), ["FED"] = fed?.DeepClone() };
         // What the AMS decided can always be read, by whoever the Shared Storage lets (M3233 3.8).
         if (storage is null || failed) return;
-        try { storage.MPAI_AIFM_SharedStorage_Put($"{AmsData.Prefix}decisions/{++kept:D8}-{dataType}", Encoding.UTF8.GetBytes(record.ToJsonString())); }
+        try
+        {
+            var key = $"{AmsData.Prefix}decisions/{++kept:D8}-{dataType}";
+            storage.MPAI_AIFM_SharedStorage_Put(key, Encoding.UTF8.GetBytes(record.ToJsonString()));
+            keys.Enqueue(key);
+            while (keys.Count > Latest) try { storage.MPAI_AIFM_SharedStorage_Delete(keys.Dequeue()); } catch (KeyNotFoundException) { }
+        }
         catch (InvalidOperationException e) { failed = true; reason = e.Message; }
     }
 }

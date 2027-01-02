@@ -77,8 +77,8 @@ static class ThlWeb
             }
             catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { return (0, null); }
         }
-        static string Said((int Status, JsonNode? Body) r, string otherwise) =>
-            r.Status == 0 ? "The service does not answer now: try again in a few minutes." : (string?)(r.Body as JsonObject)?["Message"] ?? otherwise;
+        string Said((int Status, JsonNode? Body) r, string otherwise) =>
+            r.Status == 0 && ServiceStart.Loading(service.BaseAddress!.Port) ? "Thalia has just been started and is loading its Models: try again in a minute." : r.Status == 0 ? "The service does not answer now: try again in a few minutes." : (string?)(r.Body as JsonObject)?["Message"] ?? otherwise;
 
         // ---- the person -----------------------------------------------------------------------------------------------------------------------------
         static string? Session(HttpContext ctx) => ctx.Request.Cookies[SessionCookie] is { Length: > 0 } t ? t : null;
@@ -256,7 +256,7 @@ static class ThlWeb
                         if (NotYet.Contains((string?)item["id"])) item["notInBrowser"] = true;
                     running = await Runs(ctx, w.Token, w.Person, items.Any(i => (string?)i!["id"] == "TEC"));
                 }
-                else problem = "MPAI as a Service does not answer now: its Apps appear here in a few minutes.";
+                else problem = r.Status == 0 && ServiceStart.Loading(service.BaseAddress!.Port) ? "Thalia has just been started and is loading its Models: its Apps appear here in a minute or two." : "MPAI as a Service does not answer now: its Apps appear here in a few minutes.";
             }
             return Results.Json(new JsonObject
             {
@@ -672,6 +672,9 @@ static class ThlWeb
         }
         app.MapGet("/api/asm/testfiles/{kind}", async Task<IResult> (string kind, HttpContext ctx) =>
             await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(TestFiles(kind).Keys));
+        // what is said in each speech file, beside the files
+        app.MapGet("/api/asm/testwords", async Task<IResult> (HttpContext ctx) =>
+            await SignedIn(ctx) is null ? Results.StatusCode(401) : File.Exists(Path.Combine(root, "Test", "Data", "Speech", "words.json")) ? Results.File(Path.Combine(root, "Test", "Data", "Speech", "words.json"), "application/json") : Results.Json(new { }));
         app.MapGet("/api/asm/testfiles/{kind}/{**name}", async Task<IResult> (string kind, string name, HttpContext ctx) =>
         {
             if (await SignedIn(ctx) is null) return Results.StatusCode(401);
@@ -818,6 +821,15 @@ static class ThlWeb
             }
         });
 
+        // THE DESCRIPTORS OF REGISTER FOR ACCESS (2027-01-02: the cards said that they can be deleted now, and nothing did it): how many the person registered, and their deletion
+        foreach (var verb in new[] { HttpMethod.Get, HttpMethod.Delete })
+            app.MapMethods("/api/descriptors", [verb.Method], async Task<IResult> (HttpContext ctx) =>
+            {
+                if (await SignedIn(ctx) is not { } w) return Results.StatusCode(401);
+                var r = await Ask(ctx, verb, "Descriptors", session: w.Token);
+                return r.Status == 200 && r.Body is JsonObject b ? Results.Json(new { ok = true, count = (int?)b["Count"] ?? 0, deleted = (int?)b["Deleted"] ?? 0 })
+                                                                 : Results.Json(new { ok = false, text = Said(r, "The Service did not say.") });
+            });
         app.MapGet("/api/account/private", async Task<IResult> (HttpContext ctx) =>
         {
             if (Session(ctx) is not { } t) return Results.Json(new { ok = false, text = "Sign in first." });

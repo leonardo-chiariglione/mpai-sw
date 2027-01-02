@@ -69,7 +69,7 @@
     {
       <div class="profile files">
         <div class="head"><b>@(picking == "speech" ? "Load speech" : "Load a sound")</b><button class="act" @onclick="() => picking = null">Close</button></div>
-        @foreach (var file in testFiles) { <button class="file" @onclick="() => TestFileChosen(file)">@TestName(file)</button> }
+        @foreach (var file in testFiles) { <button class="file" @onclick="() => TestFileChosen(file)">@TestName(file)@(testWords.TryGetValue(file, out var words) ? $": \u201c{words}\u201d" : "")</button> }
         <label class="act">Another file...<InputFile OnChange='picking == "speech" ? SpeechChosen : SoundChosen' accept='@(picking == "speech" ? ".wav" : ".wav,.flac,.mp3,.ogg,.oga,.opus")' /></label>
       </div>
     }

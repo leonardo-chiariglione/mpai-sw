@@ -66,7 +66,7 @@ public partial class ArpShell : ComponentBase
             var names = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/arp/tapes")) ?? [];
             tapes = [.. names.Select(n => new Tape { Name = n, Listen = "api/arp/listen/" + Uri.EscapeDataString(n) })];
         }
-        catch (Exception e) { said = "The tapes could not be listed: " + e.Message; }
+        catch (Exception e) { said = "The tapes could not be listed: " + Trouble.Of(e); }
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
     }
@@ -138,7 +138,7 @@ public partial class ArpShell : ComponentBase
             tape.Result = Read(master, access);
             said = $"{tape.Name}: {tape.Result.Found.Count switch { 0 => "no irregularity found", 1 => "one irregularity found", var n => $"{n} irregularities found" }}, {tape.Result.Restorations} restoration{(tape.Result.Restorations == 1 ? "" : "s")}, in {clock.Elapsed.TotalSeconds:0} seconds.";
         }
-        catch (Exception e) { Console.Error.WriteLine(e); said = "The tape could not be preserved: " + e.Message; }
+        catch (Exception e) { Console.Error.WriteLine(e); said = "The tape could not be preserved: " + Trouble.Of(e); }
         finally { busy = tape.Working = false; StateHasChanged(); }
     }
 

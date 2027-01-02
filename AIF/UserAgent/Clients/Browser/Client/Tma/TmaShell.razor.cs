@@ -62,7 +62,7 @@ public partial class TmaShell : ComponentBase
             canGive = (bool?)listed["canGive"] ?? false;
             if (programmes.Count > 0) programme = programmes[0];
         }
-        catch (Exception e) { said = "The programmes could not be listed: " + e.Message; }
+        catch (Exception e) { said = "The programmes could not be listed: " + Trouble.Of(e); }
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
     }
@@ -150,7 +150,7 @@ public partial class TmaShell : ComponentBase
             result = Read(events);
             said = $"{programme}: {result.Heading} In {clock.Elapsed.TotalSeconds:0} seconds.";
         }
-        catch (Exception e) { Console.Error.WriteLine(e); said = "The programme could not be analysed: " + e.Message; }
+        catch (Exception e) { Console.Error.WriteLine(e); said = "The programme could not be analysed: " + Trouble.Of(e); }
         finally { busy = false; stop = null; StateHasChanged(); }
     }
 
@@ -166,7 +166,7 @@ public partial class TmaShell : ComponentBase
             var whole = JsonNode.Parse(body)!.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
             eventsUrl = "data:application/json;base64," + Convert.ToBase64String(Encoding.UTF8.GetBytes(whole));
         }
-        catch (Exception e) { said = "The file could not be prepared: " + e.Message; }
+        catch (Exception e) { said = "The file could not be prepared: " + Trouble.Of(e); }
     }
 
     // WHAT THE EVENT DESCRIPTORS SAY: the scenes, the utterances with their speaker and words

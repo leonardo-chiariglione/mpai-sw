@@ -90,6 +90,9 @@ public sealed class RemoteControllerApi : IControllerApi, IDisposable
                 new AuthenticationHeaderValue("Bearer", bearerToken);
     }
 
+    // The session of the person in whose name this client asks, where the Service wants one (Account/Login). Given before the first request.
+    public string Session { init => http.DefaultRequestHeaders.Add("MPAI-Session", value); }
+
     // The SCI, created once and reused. The specification allows the creation
     // response to return an alternative route prefix which MUST then replace
     // /MPAI/AIFU for this SCI - so it is honoured even though our own server

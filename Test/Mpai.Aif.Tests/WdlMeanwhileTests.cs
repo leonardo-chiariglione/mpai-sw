@@ -10,7 +10,7 @@ namespace Mpai.Aif.Tests;
 
 // THE WORKFLOW DESCRIPTION LANGUAGE: 'meanwhile' (night request N-78, 2026-12-06). A rendering written 'meanwhile prompt "..."', 'meanwhile
 // display L' or 'meanwhile present L' is begun and the next step begins at once; it completes before the step after the next begins. So a
-// workflow says words while the Module works - first case Apps/MMC/NPR/MMC-NPR.orch, "Thank you, wait while the model is uploaded." said
+// workflow says words while the Module works - first case Apps/MMC/NPR/MMC-NPR.orch, "Thank you, wait while the model is loaded." said
 // during the 'ask' of the column instead of before it.
 [Trait("Group", "Fast")]
 public class WdlMeanwhileTests(ITestOutputHelper output)
@@ -118,12 +118,12 @@ public class WdlMeanwhileTests(ITestOutputHelper output)
         var folder = Path.Combine(AccessTests.Images, "NPR");
         Skip.IfNot(TestModels.Can("ocr-det") && File.Exists(Path.Combine(folder, "npr-page.png")), "Models/OCR or the page in D:\\Images\\NPR is absent.");
         Skip.IfNot(TestModels.Can("tts-program"), "Text-To-Speech cannot be had.");
-        const string words = "Thank you, wait while the model is uploaded.";
+        const string words = "Thank you, wait while the model is loaded.";
         var speech = await Mpai.Aims.Tts.TtsFactory.Create(TestModels.Settings("1MMC-TTS-V2.5-I01")).ProcessAsync(BasicTextObject.FromText(words));
         var speaking = TimeSpan.FromSeconds(Mpai.Osd.Speech.Audio.FromWav(speech.Data).Seconds);
         // Since 2026-12-13 the App's workflow has the Module say the words (`say`, one thing at a time); `meanwhile` is measured on the same workflow with the words as a prompt.
         var orch = File.ReadAllText(Path.Combine(Repository.Root, "Apps", "MMC", "NPR", "MMC-NPR.orch"));
-        var sayLine = "say (OSD-BTO-V1.5:2) \"" + words + "\" give (PAF-PAV-V1.6)";
+        var sayLine = "say (OSD-BTO-V1.5) \"" + words + "\" give (PAF-PAV-V1.6)";
         Assert.Contains(sayLine, orch);
         // `meanwhile` lets only the NEXT step run beside it: the words are put right before the Module's work (the ask), as the step that is long, and not before the three quick offers.
         const string askLine = "        ask   MachinePortableAvatar (PAF-PAV-V1.6)";

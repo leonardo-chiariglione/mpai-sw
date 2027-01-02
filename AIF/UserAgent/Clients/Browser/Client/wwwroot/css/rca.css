@@ -1,5 +1,6 @@
 html, body { margin: 0; height: 100%; background: #0E1116; color: #DDDDDD; font-family: "Segoe UI", system-ui, sans-serif; }
 .loading { padding: 2em; }
+#loadingbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: #ffd75e; color: #000; border-bottom: 1px solid #5b6273; padding: 10px 16px; font-size: 17px; }
 #blazor-error-ui { display: none; position: fixed; bottom: 0; width: 100%; background: #402020; padding: .6em; }
 .rca { display: flex; flex-direction: column; height: 100vh; padding: 12px 16px; box-sizing: border-box; gap: 8px; }
 header { display: flex; justify-content: space-between; align-items: baseline; }
