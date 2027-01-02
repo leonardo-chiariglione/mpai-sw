@@ -25,7 +25,7 @@ $groups = [ordered]@{}
 # the list of the invited, the start script); the folders of AI the Apps need are its siblings.
 $rebased = @{                       # group -> folder here, folder under the master folder
     'Thalia-web: Service and web host (published)' = @{ From = 'Support\THL-Web'; Into = 'Thalia-web'; Paths = @('service', 'app', 'allowed.txt') }
-    'Thalia-web: start and stop scripts'           = @{ From = 'AllApps\THL\Web'; Into = 'Thalia-web'; Paths = @('Start-THL-Web.ps1', 'Stop-THL-Web.ps1') }
+    'Thalia-web: start and stop scripts'           = @{ From = 'AllApps\THL\Web'; Into = 'Thalia-web'; Paths = @('Start-THL-Web.ps1', 'Stop-THL-Web.ps1', 'Start-Front.ps1', 'Caddyfile', 'maintenance', 'Install-Thalia.ps1', 'Watch-Thalia.ps1', 'Copy-Thalia.ps1', 'Set-Thalia-Tasks.ps1') }
 }
 $groups['Settings, people of the MMM']  = @('Apps\MAS\Service\mas-server-AI.json', 'AIMs\aim-settings.json', 'AllApps\MMM\Registry\people.json')
 $groups['AMDs']                         = @('AIMs\AMDs')
@@ -124,24 +124,7 @@ $ErrorActionPreference = 'Stop'
 $root = 'C:\Thalia'
 $cfg = Join-Path $root 'Apps\MAS\Service\mas-server-AI.json'
 (Get-Content $cfg -Raw -Encoding UTF8).Replace('D:\\AI', 'C:\\Thalia') | Set-Content $cfg -Encoding UTF8
-$ps1 = Join-Path $root 'Thalia-web\Start-THL-Web.ps1'
-$t = Get-Content $ps1 -Raw -Encoding UTF8
-# Thalia-web is a subfolder of the master folder: the master folder is its parent, and its own files are beside the script
-$t = $t.Replace("`$root = (Resolve-Path (Join-Path `$PSScriptRoot '..\..\..')).Path", "`$root = (Resolve-Path (Join-Path `$PSScriptRoot '..')).Path")
-$t = $t.Replace("`$dir = Join-Path `$root 'Support\THL-Web'", "`$dir = `$PSScriptRoot")
-$t = [regex]::Replace($t, "\`$cfg\['Apps'\]\s*=\s*@\([^)]*\)", "`$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'ACR', 'MAC', 'ASM', 'EAE', 'ARP', 'HBE', 'HFE', 'TMA', 'CPP', 'NNT', 'NTI', 'WTI', 'NIR', 'PWI')")
-# the GPU build (service-gpu, made with -p:MpaiOnnxGpu=true) brings its CUDA and cuDNN libraries in runtimes\win-x64\native; cuDNN loads its parts by the search path
-if ($t -notmatch 'runtimes.win-x64.native') { $t = $t -replace "(?m)^(\`$svc = Join-Path \`$dir 'service'[^\r\n]*)", ('$1' + "`r`n" + "`$env:PATH = (Join-Path `$svc 'runtimes\win-x64\native') + ';' + `$env:PATH") }
-Set-Content $ps1 $t -Encoding UTF8
-# the front door (Start-Front.ps1, if it is copied): root is the parent folder, and it listens on the address the router forwards to (2026-12-15)
-$fr = Join-Path $root 'Thalia-web\Start-Front.ps1'
-if (Test-Path $fr) {
-    $f = Get-Content $fr -Raw -Encoding UTF8
-    $f = $f.Replace("`$root = (Resolve-Path (Join-Path `$PSScriptRoot '..\..\..')).Path", "`$root = (Resolve-Path (Join-Path `$PSScriptRoot '..')).Path")
-    $f = $f.Replace("[string]`$LanAddress = ''", "[string]`$LanAddress = '192.168.1.102'")
-    Set-Content $fr $f -Encoding UTF8
-}
-Select-String -Path $ps1 -Pattern "cfg\['Apps'\]" | ForEach-Object { $_.Line }
+# the start scripts are the same files as here: they recognise where they are (2027-01-02)
 Select-String -Path $cfg -Pattern 'C:' | ForEach-Object { $_.Line }
 '@
 if ($To) { $remote = $remote.Replace("'C:\Thalia'", "'$To'"); Invoke-Expression $remote; Write-Host "Done: the files are in $To. On the server they go to C:\Thalia (the same structure)."; return }

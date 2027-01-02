@@ -6,10 +6,14 @@
 # Close the window to stop both.   -Accounts <folder> and -Allowed <file>: for tests.   -NoPublish: use what was published before.
 param([int]$Port = 5110, [int]$ServicePort = 5108, [string]$Accounts = '', [string]$Allowed = '', [string]$Public = 'https://thalia.mpai.community:4443', [switch]$NoPublish)
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
-$dir = Join-Path $root 'Support\THL-Web'
+# WHERE THIS SCRIPT IS (2027-01-02: one script for both; Thalia had a copy of its own, changed by hand): on the PC of the software in <folder>\AllApps\THL\Web; on the Thalia server in <folder>\Thalia-web,
+# beside what it starts.
+$server = -not (Test-Path (Join-Path $PSScriptRoot '..\..\..\AllApps'))
+$root = (Resolve-Path (Join-Path $PSScriptRoot $(if ($server) { '..' } else { '..\..\..' }))).Path
+$dir = if ($server) { $PSScriptRoot } else { Join-Path $root 'Support\THL-Web' }
 $app = Join-Path $dir 'app'
 $svc = Join-Path $dir 'service'      # a copy of the Service of its own: run from the build folder, it kept every other program from building it (Thalia demo hung, 2026-12-04)
+$env:PATH = (Join-Path $svc 'runtimes\win-x64\native') + ';' + $env:PATH      # the CUDA and cuDNN libraries of the graphics-card build sit there; cuDNN loads its parts by the search path
 New-Item -ItemType Directory -Force $dir | Out-Null
 if (-not $Allowed) { $Allowed = Join-Path $dir 'allowed.txt' }
 if (-not (Test-Path $Allowed)) { Write-Host "No list of registered emails yet ($Allowed): it is made at the first registration." -ForegroundColor Yellow }
@@ -50,7 +54,8 @@ $base = Get-Content (Join-Path $root 'Apps\MAS\Service\mas-server-AI.json') -Raw
 $cfg = [ordered]@{}
 foreach ($p in $base.PSObject.Properties) { if ($p.Name -ne 'WarmUpDirectory') { $cfg[$p.Name] = $p.Value } }
 $cfg['ListenUrl']         = "https://localhost:$ServicePort/"
-$cfg['Apps']              = @('MTS', 'MCA', 'CPS', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST', 'AES', 'SME', 'SRS', 'CPP', 'TEC', 'ASM', 'EAE', 'ARP', 'CEC', 'HCI', 'HBE', 'HFE', 'TMA', 'NNT', 'NTI', 'WTI', 'NIR', 'PWI', 'AES', 'SME', 'SRS')
+$cfg['Apps']              = @('MTS', 'MCA', 'CPS', 'AMQ', 'NPR', 'ACR', 'MAC', 'ASM', 'EAE', 'HCI', 'ARP', 'HBE', 'HFE', 'TMA', 'CPP', 'NNT', 'NTI', 'WTI', 'NIR', 'PWI', 'AES', 'SME', 'SRS')
+if (-not $server) { $cfg['Apps'] += @('AMC', 'TST', 'CEC', 'TEC') }      # not offered on Thalia
 $cfg['RequireSession']    = $true
 $cfg['AllowedEmailsFile'] = $Allowed
 if ($Public)   { $cfg['MmmAddress'] = $Public }
