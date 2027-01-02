@@ -428,11 +428,11 @@ static class ThlWeb
         }
         // HEALTH BACK END (2026-12-18): the status of the next federated learning round, its time and how many Front Ends have joined - nobody is named; the Manager sets the time
         HealthRound.Start(root);
-        app.MapGet("/api/health/state", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(HealthRound.State(IsMmmManager(ctx))));
+        app.MapGet("/api/health/state", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is not { } w ? Results.StatusCode(401) : Results.Json(HealthRound.State(IsMmmManager(w.Person))));
         app.MapPost("/api/health/schedule", async Task<IResult> (HttpContext ctx) =>
         {
-            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
-            if (!IsMmmManager(ctx)) return Results.Json(new { error = "Only the Manager sets the time of the round." }, statusCode: 403);
+            if (await SignedIn(ctx) is not { } w) return Results.StatusCode(401);
+            if (!IsMmmManager(w.Person)) return Results.Json(new { error = "Only the Manager sets the time of the round." }, statusCode: 403);
             var said = await Given(ctx);
             var (ok, why) = HealthRound.Schedule((string?)said["at"]);
             return ok ? Results.Json(HealthRound.State(true)) : Results.Json(new { error = why }, statusCode: 400);
@@ -851,7 +851,7 @@ static class ThlWeb
         {
             if (await SignedIn(ctx) is not { } w) return Results.Json(new { ok = false, text = "Sign in with your email and password first." });
             var p = ProfileOf(ctx);
-            if (go == "life" && !IsMmmManager(ctx)) go = null;      // ONE ENTRY (2026-12-09): everybody enters by MMM Life; the apartment's desk is the Manager's, the others enter the world as it is
+            if (go == "life" && !IsMmmManager(w.Person)) go = null;      // ONE ENTRY (2026-12-09): everybody enters by MMM Life; the apartment's desk is the Manager's, the others enter the world as it is
             // every App of the MMM (MMM Life, CAV - take a taxi, MMM Conference "Enter the MMM"): if the world is not up, the press starts it (2026-12-09, the user)
             // always the whole world: the taxi rank, the studio and the meeting are all reached from it
             if (await StartMmmWorld(root, null) is { } why) return Results.Json(new { ok = false, text = why });
@@ -899,8 +899,9 @@ static class ThlWeb
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr window, int how);
 
 
-    private static bool IsMmmManager(HttpContext ctx) =>
-        Environment.GetEnvironmentVariable("THL_MMM_MANAGER") is { Length: > 0 } manager && string.Equals(ctx.Request.Cookies[EmailCookie], manager, StringComparison.OrdinalIgnoreCase);
+    // THE MANAGER IS THE ACCOUNT THAT SIGNED IN (2027-01-02): the email the Service gives for the session, never the one in the browser's cookie, which the person can change
+    private static bool IsMmmManager(Person person) =>
+        Environment.GetEnvironmentVariable("THL_MMM_MANAGER") is { Length: > 0 } manager && string.Equals(person.Email, manager, StringComparison.OrdinalIgnoreCase);
 
     // THE WORLD, STARTED AT THE PRESS (2026-12-05): when nothing answers on its port, AllApps\MMM\Run\Run-Life.ps1 starts it and returns when it answers. One start at a time.
     private static readonly SemaphoreSlim WorldStart = new(1, 1);
