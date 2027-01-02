@@ -17,6 +17,51 @@
 
 # 4443 here too: for a router that forwards its port 4443 unchanged
 thalia.mpai.community:443, thalia.mpai.community:4443 {
+	# MAINTENANCE WORK (2027-01-02): while the file maintenance.on is beside these rules (Install-Thalia.ps1), nobody reaches Thalia: a person reads maintenance.html, and a page that is open is told by the header
+	@maintenance file {
+		root {$THL_WEB}
+		try_files /maintenance.on
+	}
+	handle @maintenance {
+		header MPAI-Maintenance on
+		header Cache-Control no-store
+		header Retry-After 60
+		@person {
+			method GET
+			header Accept *text/html*
+		}
+		handle @person {
+			root * {$THL_WEB}/maintenance
+			rewrite * /maintenance.html
+			file_server {
+				status 503
+			}
+		}
+		handle {
+			header Content-Type application/json
+			respond `{"Ok":false,"ok":false,"maintenance":true,"Message":"Thalia is closed for maintenance work: try again in a few minutes.","text":"Thalia is closed for maintenance work: try again in a few minutes."}` 503
+		}
+	}
+	# A PROGRAM OF THALIA THAT HAS STOPPED by itself (Watch-Thalia.ps1 starts it again): said in words, not with an empty page
+	handle_errors 502 503 504 {
+		header Cache-Control no-store
+		root * {$THL_WEB}/maintenance
+		# the MMM is a program of its own, open only while somebody is in it
+		@world path /viewer /viewer/* /join /join/* /door/*
+		@other not path /viewer /viewer/* /join /join/* /door/*
+		handle @world {
+			rewrite * /mmmclosed.html
+			file_server {
+				status 503
+			}
+		}
+		handle @other {
+			rewrite * /notanswering.html
+			file_server {
+				status 503
+			}
+		}
+	}
 	# the MMM world: its own paths; the rest is THL Web (whose screen asks under /api/ too: only the world's own parts of /api/ go to the world)
 	@mmm {
 		path /viewer /viewer/* /api/v3.0/* /api/v2.2/* /api/link/* /ws/* /door/* /join /join/*

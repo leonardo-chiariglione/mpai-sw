@@ -402,9 +402,21 @@ async function healthNews() {
   bar.append(words, ok); document.body.appendChild(bar);
 }
 setInterval(healthNews, 15000); setTimeout(healthNews, 3000);
+// MAINTENANCE WORK (2027-01-02): a page that is open is told by the front server (its header); it is said over everything, an App that is open included, and goes when Thalia is back
+function maintenance(r) {
+  const on = r.status === 503 && r.headers.has('MPAI-Maintenance'), bar = $('#maintenance');
+  if (!on) { bar?.remove(); return false; }
+  if (!bar) {
+    const b = document.createElement('div'); b.id = 'maintenance'; b.setAttribute('role', 'alert');
+    b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:10000;background:#ffd75e;color:#000;border-bottom:1px solid #6b5200;padding:12px 18px;font-size:17px;text-align:center';
+    b.textContent = 'Thalia is closed for maintenance work, usually for a few minutes. Apps do not answer meanwhile. Leave this page open: this message goes when Thalia is back, and you will have to sign in again.';
+    document.body.appendChild(b);
+  }
+  return true;
+}
 async function load() {
   let text;
-  try { text = await (await fetch('/api/catalogue', { cache: 'no-store' })).text(); }
+  try { const r = await fetch('/api/catalogue', { cache: 'no-store' }); if (maintenance(r)) return; if (!r.ok) throw r.status; text = await r.text(); }
   catch { $('#notice').hidden = false; $('#notice').textContent = 'Thalia does not answer.'; return; }
   if (text === shown) { drawStage(); return; }
   shown = text; catalogue = JSON.parse(text);

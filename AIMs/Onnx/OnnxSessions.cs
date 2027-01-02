@@ -28,6 +28,11 @@ public static class OnnxSessions
         (Environment.GetEnvironmentVariable("MPAI_ONNX_DEVICE") ?? "auto").Trim().ToLowerInvariant();
 
     // Once CUDA has been found absent, it is not tried for every further model.
+    // MODELS THAT STAY ON THE PROCESSOR (2027-01-02): the file names in MPAI_ONNX_CPU, separated by semicolons. Every other model goes to the graphics card; where the card has to hold a language model, the voice
+    // engine and a CAV too, those that take much of it and gain little (the translation: 3.5 GB) leave it the room.
+    private static readonly string[] Processor = (Environment.GetEnvironmentVariable("MPAI_ONNX_CPU") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    private static bool OnTheProcessor(string modelPath) => Processor.Contains(Path.GetFileName(modelPath), StringComparer.OrdinalIgnoreCase);
+
     private static volatile bool cudaAbsent;
     private static readonly ConcurrentDictionary<string, string> said = new(StringComparer.Ordinal);
 
@@ -41,7 +46,7 @@ public static class OnnxSessions
 
     private static InferenceSession CreateOn(string modelPath)
     {
-        if (Device != "cpu" && !cudaAbsent)
+        if (Device != "cpu" && !cudaAbsent && !OnTheProcessor(modelPath))
         {
             SessionOptions? options = null;
             try

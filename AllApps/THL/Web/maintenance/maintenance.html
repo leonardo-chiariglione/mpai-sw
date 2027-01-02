@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thalia - maintenance work</title>
+<style>
+  html, body { height:100%; margin:0; }
+  body { display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; background:#10141c; color:#000; font:17px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width:560px; background:#fff; border:1px solid #5b6273; border-radius:12px; padding:22px 28px; }
+  h1 { margin:0 0 10px; font-size:24px; } p { margin:0 0 12px; }
+</style>
+</head>
+<body>
+<main role="status">
+  <h1>Thalia is closed for maintenance work</h1>
+  <p>Thalia is being updated. It usually takes a few minutes.</p>
+  <p>You can leave this page open: Thalia appears here as soon as it is ready. If you were signed in, you will have to sign in again.</p>
+</main>
+<script>
+  // Thalia is asked every 10 seconds whether it is ready; when it is, the address the person asked for is opened
+  setInterval(async () => { try { const r = await fetch('/', { method: 'HEAD', cache: 'no-store' }); if (r.ok) location.reload(); } catch { } }, 10000);
+</script>
+</body>
+</html>

@@ -40,6 +40,8 @@ if (-not $env:THL_MMM_MANAGER) {
     }
 }
 $env:THL_MMM_ALLOWED = $Allowed
+# the translation stays on the processor (2027-01-02): 3.5 GB of the graphics card are left to the language model, the voice engine and the CAVs
+$env:MPAI_ONNX_CPU = 'encoder_model.onnx;decoder_model.onnx;decoder_with_past_model.onnx'
 # The programs of the software that are not models sit in AppSW (ffmpeg cuts a programme into its pictures and sound); MPAI_FFMPEG says where, as the rest of the software reads it
 $ff = Join-Path $root 'AppSW\ffmpeg\ffmpeg.exe'
 if (Test-Path $ff) { $env:MPAI_FFMPEG = $ff }

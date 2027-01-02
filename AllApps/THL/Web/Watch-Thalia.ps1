@@ -7,6 +7,9 @@ $dir = $PSScriptRoot
 $logs = Join-Path $dir 'logs'; New-Item -ItemType Directory -Force $logs | Out-Null
 $log = Join-Path $logs 'watch.log'; $count = Join-Path $logs 'watch-failures.json'
 $root = (Resolve-Path (Join-Path $dir '..')).Path
+# a notice of maintenance work left behind by an installation that was broken off: nobody could enter
+$closed = Join-Path $dir 'maintenance.on'
+if ((Test-Path $closed) -and (Get-Item $closed).LastWriteTime -lt (Get-Date).AddMinutes(-30)) { Remove-Item $closed -Force; Add-Content $log "$(Get-Date -Format 'yyyy-MM-dd HH:mm') The notice of maintenance work was still there after 30 minutes: taken away." -Encoding utf8 }
 # an installation is going on: its folder of files is there (Install: _staged-<version>), and is not an old one left behind
 if (@(Get-ChildItem $root -Directory -Filter '_staged-*' | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-30) }).Count) { exit 0 }
 

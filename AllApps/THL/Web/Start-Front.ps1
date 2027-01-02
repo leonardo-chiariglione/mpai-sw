@@ -17,6 +17,7 @@ if ($LanAddress) {
 else { $env:LAN_ADDRESS = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4Address.IPAddress }
 $env:CADDY_DATA = (Join-Path $root 'Support\Caddy\data') -replace '\\', '/'
 $env:THL_PORT = "$ThlPort"
+$env:THL_WEB = $PSScriptRoot -replace '\\', '/'          # where maintenance.on and the pages of maintenance work are
 $config = Join-Path $PSScriptRoot 'Caddyfile'
 if ($Check) { & $caddy validate --config $config --adapter caddyfile; exit $LASTEXITCODE }
 try { $null = Invoke-WebRequest "http://localhost:$ThlPort/api/prefs" -UseBasicParsing -TimeoutSec 5 }
